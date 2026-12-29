@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: mimic.borrowed_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2556
-        width: 400
-        height: 452
+        x: 2
+        y: 2
+        width: 200
+        height: 226
       alignment: 9
       pivot: {x: 0.5825, y: 0.007079646}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: mimic.borrowed_01
       rect:
         serializedVersion: 2
-        x: 408
-        y: 2556
-        width: 400
-        height: 452
+        x: 618
+        y: 2
+        width: 198
+        height: 220
       alignment: 9
-      pivot: {x: 0.5675, y: 0.009292035}
+      pivot: {x: 0.5555556, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: mimic.borrowed_02
       rect:
         serializedVersion: 2
-        x: 1624
-        y: 2568
-        width: 396
-        height: 440
+        x: 1028
+        y: 2
+        width: 196
+        height: 214
       alignment: 9
-      pivot: {x: 0.5555556, y: 0.0072727273}
+      pivot: {x: 0.5433673, y: 0.014485981}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: mimic.borrowed_03
       rect:
         serializedVersion: 2
-        x: 2436
-        y: 2580
-        width: 392
-        height: 428
+        x: 1250
+        y: 448
+        width: 190
+        height: 212
       alignment: 9
-      pivot: {x: 0.5433673, y: 0.014485981}
+      pivot: {x: 0.5368421, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: mimic.borrowed_04
       rect:
         serializedVersion: 2
-        x: 3244
-        y: 2584
-        width: 380
-        height: 424
+        x: 2968
+        y: 448
+        width: 186
+        height: 210
       alignment: 9
-      pivot: {x: 0.5368421, y: 0.012264151}
+      pivot: {x: 0.53494626, y: 0.014761905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: mimic.borrowed_05
       rect:
         serializedVersion: 2
-        x: 2044
-        y: 848
-        width: 372
-        height: 420
+        x: 658
+        y: 664
+        width: 192
+        height: 208
       alignment: 9
-      pivot: {x: 0.53494626, y: 0.014761905}
+      pivot: {x: 0.546875, y: 0.014903846}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: mimic.borrowed_06
       rect:
         serializedVersion: 2
-        x: 884
-        y: 424
-        width: 384
-        height: 416
+        x: 1716
+        y: 664
+        width: 202
+        height: 206
       alignment: 9
-      pivot: {x: 0.546875, y: 0.014903846}
+      pivot: {x: 0.5668317, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: mimic.borrowed_07
       rect:
         serializedVersion: 2
-        x: 3456
-        y: 428
-        width: 404
-        height: 412
+        x: 1508
+        y: 664
+        width: 204
+        height: 206
       alignment: 9
-      pivot: {x: 0.5569307, y: 0.012621359}
+      pivot: {x: 0.5735294, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: mimic.borrowed_08
       rect:
         serializedVersion: 2
-        x: 3864
-        y: 428
-        width: 404
-        height: 412
+        x: 1298
+        y: 664
+        width: 206
+        height: 206
       alignment: 9
-      pivot: {x: 0.5668317, y: 0.015048544}
+      pivot: {x: 0.58495146, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: mimic.borrowed_09
       rect:
         serializedVersion: 2
-        x: 4272
-        y: 428
-        width: 408
-        height: 412
+        x: 1922
+        y: 664
+        width: 190
+        height: 206
       alignment: 9
-      pivot: {x: 0.5735294, y: 0.015048544}
+      pivot: {x: 0.59210527, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: mimic.borrowed_10
       rect:
         serializedVersion: 2
-        x: 4684
-        y: 428
-        width: 412
-        height: 412
+        x: 2770
+        y: 448
+        width: 194
+        height: 210
       alignment: 9
-      pivot: {x: 0.58495146, y: 0.015048544}
+      pivot: {x: 0.61340207, y: 0.014761905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: mimic.borrowed_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 412
-        height: 412
+        x: 446
+        y: 664
+        width: 208
+        height: 208
       alignment: 9
-      pivot: {x: 0.60194176, y: 0.015048544}
+      pivot: {x: 0.6514423, y: 0.014903846}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: mimic.borrowed_12
       rect:
         serializedVersion: 2
-        x: 420
-        y: 4
-        width: 380
-        height: 412
+        x: 1080
+        y: 664
+        width: 214
+        height: 206
       alignment: 9
-      pivot: {x: 0.59210527, y: 0.0077669905}
+      pivot: {x: 0.6542056, y: 0.012621359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: mimic.borrowed_13
       rect:
         serializedVersion: 2
-        x: 2420
-        y: 848
-        width: 388
-        height: 420
+        x: 2116
+        y: 664
+        width: 216
+        height: 204
       alignment: 9
-      pivot: {x: 0.61340207, y: 0.014761905}
+      pivot: {x: 0.6550926, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: mimic.borrowed_14
       rect:
         serializedVersion: 2
-        x: 3628
-        y: 2584
-        width: 428
-        height: 424
+        x: 2336
+        y: 664
+        width: 216
+        height: 202
       alignment: 9
-      pivot: {x: 0.61214954, y: 0.012264151}
+      pivot: {x: 0.6481481, y: 0.01039604}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: mimic.borrowed_15
       rect:
         serializedVersion: 2
-        x: 1272
-        y: 424
-        width: 416
-        height: 416
+        x: 2556
+        y: 664
+        width: 214
+        height: 202
       alignment: 9
-      pivot: {x: 0.6514423, y: 0.014903846}
+      pivot: {x: 0.6331776, y: 0.015346535}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: mimic.borrowed_16
       rect:
         serializedVersion: 2
-        x: 804
-        y: 4
-        width: 428
-        height: 412
+        x: 2990
+        y: 664
+        width: 208
+        height: 196
       alignment: 9
-      pivot: {x: 0.6542056, y: 0.012621359}
+      pivot: {x: 0.6514423, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: mimic.borrowed_17
       rect:
         serializedVersion: 2
-        x: 1684
-        y: 8
-        width: 432
-        height: 408
+        x: 3202
+        y: 664
+        width: 208
+        height: 194
       alignment: 9
-      pivot: {x: 0.6550926, y: 0.012745098}
+      pivot: {x: 0.65625, y: 0.008247423}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: mimic.borrowed_18
       rect:
         serializedVersion: 2
-        x: 2120
-        y: 12
-        width: 432
-        height: 404
+        x: 2774
+        y: 664
+        width: 212
+        height: 198
       alignment: 9
-      pivot: {x: 0.6481481, y: 0.01039604}
+      pivot: {x: 0.6462264, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: mimic.borrowed_19
       rect:
         serializedVersion: 2
-        x: 2556
-        y: 12
-        width: 428
-        height: 404
+        x: 854
+        y: 664
+        width: 222
+        height: 206
       alignment: 9
-      pivot: {x: 0.6331776, y: 0.015346535}
+      pivot: {x: 0.6036036, y: 0.010194175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: mimic.borrowed_20
       rect:
         serializedVersion: 2
-        x: 3856
-        y: 24
-        width: 420
-        height: 392
+        x: 3158
+        y: 448
+        width: 222
+        height: 208
       alignment: 9
-      pivot: {x: 0.65, y: 0.008163265}
+      pivot: {x: 0.5945946, y: 0.010096154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: mimic.borrowed_21
       rect:
         serializedVersion: 2
-        x: 4280
-        y: 24
-        width: 416
-        height: 392
+        x: 2
+        y: 664
+        width: 220
+        height: 208
       alignment: 9
-      pivot: {x: 0.6514423, y: 0.010714286}
+      pivot: {x: 0.57954544, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: mimic.borrowed_22
       rect:
         serializedVersion: 2
-        x: 4700
-        y: 28
-        width: 416
-        height: 388
+        x: 226
+        y: 664
+        width: 216
+        height: 208
       alignment: 9
-      pivot: {x: 0.65625, y: 0.008247423}
+      pivot: {x: 0.5578704, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: mimic.borrowed_23
       rect:
         serializedVersion: 2
-        x: 3428
-        y: 20
-        width: 424
-        height: 396
+        x: 2552
+        y: 448
+        width: 214
+        height: 210
       alignment: 9
-      pivot: {x: 0.6462264, y: 0.010606061}
+      pivot: {x: 0.55607474, y: 0.014761905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: mimic.borrowed_24
       rect:
         serializedVersion: 2
-        x: 2988
-        y: 12
-        width: 436
-        height: 404
+        x: 2332
+        y: 448
+        width: 216
+        height: 210
       alignment: 9
-      pivot: {x: 0.6238532, y: 0.007920792}
+      pivot: {x: 0.5648148, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: mimic.borrowed_25
       rect:
         serializedVersion: 2
-        x: 1236
-        y: 4
-        width: 444
-        height: 412
+        x: 1444
+        y: 448
+        width: 218
+        height: 210
       alignment: 9
-      pivot: {x: 0.6036036, y: 0.010194175}
+      pivot: {x: 0.57798165, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: mimic.borrowed_26
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 424
-        width: 444
-        height: 416
+        x: 1666
+        y: 448
+        width: 218
+        height: 210
       alignment: 9
-      pivot: {x: 0.5945946, y: 0.010096154}
+      pivot: {x: 0.5825688, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: mimic.borrowed_27
       rect:
         serializedVersion: 2
-        x: 2140
-        y: 424
-        width: 440
-        height: 416
+        x: 2124
+        y: 2
+        width: 218
+        height: 212
       alignment: 9
-      pivot: {x: 0.57954544, y: 0.0076923077}
+      pivot: {x: 0.58027524, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: mimic.borrowed_28
       rect:
         serializedVersion: 2
-        x: 2584
-        y: 424
-        width: 432
-        height: 416
+        x: 3010
+        y: 2
+        width: 214
+        height: 212
       alignment: 9
-      pivot: {x: 0.5648148, y: 0.0076923077}
+      pivot: {x: 0.5724299, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: mimic.borrowed_29
       rect:
         serializedVersion: 2
-        x: 3020
-        y: 424
-        width: 432
-        height: 416
+        x: 2164
+        y: 232
+        width: 210
+        height: 212
       alignment: 9
-      pivot: {x: 0.5578704, y: 0.0076923077}
+      pivot: {x: 0.56904763, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: mimic.borrowed_30
       rect:
         serializedVersion: 2
-        x: 2812
-        y: 848
-        width: 428
-        height: 420
+        x: 2592
+        y: 232
+        width: 208
+        height: 212
       alignment: 9
-      pivot: {x: 0.55607474, y: 0.014761905}
+      pivot: {x: 0.56009614, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +810,12 @@ TextureImporter:
       name: mimic.borrowed_31
       rect:
         serializedVersion: 2
-        x: 3244
-        y: 848
-        width: 432
-        height: 420
+        x: 214
+        y: 448
+        width: 206
+        height: 212
       alignment: 9
-      pivot: {x: 0.5648148, y: 0.012380952}
+      pivot: {x: 0.55825245, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +832,12 @@ TextureImporter:
       name: mimic.borrowed_32
       rect:
         serializedVersion: 2
-        x: 3680
-        y: 848
-        width: 436
-        height: 420
+        x: 2804
+        y: 232
+        width: 208
+        height: 212
       alignment: 9
-      pivot: {x: 0.5733945, y: 0.01}
+      pivot: {x: 0.55528843, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -841,12 +854,12 @@ TextureImporter:
       name: mimic.borrowed_33
       rect:
         serializedVersion: 2
-        x: 4120
-        y: 848
-        width: 436
-        height: 420
+        x: 3016
+        y: 232
+        width: 208
+        height: 212
       alignment: 9
-      pivot: {x: 0.57798165, y: 0.0076190475}
+      pivot: {x: 0.55528843, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -863,12 +876,12 @@ TextureImporter:
       name: mimic.borrowed_34
       rect:
         serializedVersion: 2
-        x: 4560
-        y: 848
-        width: 436
-        height: 420
+        x: 3228
+        y: 232
+        width: 208
+        height: 212
       alignment: 9
-      pivot: {x: 0.5825688, y: 0.0076190475}
+      pivot: {x: 0.56009614, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -885,252 +898,10 @@ TextureImporter:
       name: mimic.borrowed_35
       rect:
         serializedVersion: 2
-        x: 4060
-        y: 2584
-        width: 436
-        height: 424
-      alignment: 9
-      pivot: {x: 0.58027524, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 76050efedab8f224fa821219597b17e7
-      internalID: -1337069592
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_36
-      rect:
-        serializedVersion: 2
-        x: 4500
-        y: 2584
-        width: 432
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5787037, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fd1ec80bb154cb74591b8a2a0f96b117
-      internalID: -105068311
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_37
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2128
-        width: 428
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5724299, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f3faffa812401c342ae882198835f201
-      internalID: -1350229600
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_38
-      rect:
-        serializedVersion: 2
-        x: 436
-        y: 2128
-        width: 420
-        height: 424
-      alignment: 9
-      pivot: {x: 0.56904763, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0cbb4b8ee8ba2b24a845f0cd179fc4e2
-      internalID: 1453225533
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_39
-      rect:
-        serializedVersion: 2
-        x: 860
-        y: 2128
-        width: 416
-        height: 424
-      alignment: 9
-      pivot: {x: 0.56009614, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: affe54fe654451e47a55bf4927623b3c
-      internalID: -2080169115
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_40
-      rect:
-        serializedVersion: 2
-        x: 1280
-        y: 2128
-        width: 412
-        height: 424
-      alignment: 9
-      pivot: {x: 0.55825245, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ede92bcdd1e0a7441af1d2c00603f134
-      internalID: -688983866
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_41
-      rect:
-        serializedVersion: 2
-        x: 1696
-        y: 2128
-        width: 412
-        height: 424
-      alignment: 9
-      pivot: {x: 0.55825245, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b72ccdc9067acbe4eafea9d4110dc98e
-      internalID: -780527416
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_42
-      rect:
-        serializedVersion: 2
-        x: 2112
-        y: 2128
-        width: 416
-        height: 424
-      alignment: 9
-      pivot: {x: 0.55528843, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4fe11d33101ce7b44979b4919486929b
-      internalID: -896413576
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_43
-      rect:
-        serializedVersion: 2
-        x: 2532
-        y: 2128
-        width: 416
-        height: 424
-      alignment: 9
-      pivot: {x: 0.55528843, y: 0.012264151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ff2cb9bc906d85e498433a1c1a61b549
-      internalID: -456059042
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_44
-      rect:
-        serializedVersion: 2
-        x: 2952
-        y: 2128
-        width: 416
-        height: 424
-      alignment: 9
-      pivot: {x: 0.56009614, y: 0.012264151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6926e6ff056756345b3655f768530c12
-      internalID: -1827046431
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_45
-      rect:
-        serializedVersion: 2
-        x: 3372
-        y: 2128
-        width: 416
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5625, y: 0.012264151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1947ffb0271446a4d98ad7399d3172f5
-      internalID: 91632191
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_46
-      rect:
-        serializedVersion: 2
-        x: 3792
-        y: 2128
-        width: 420
-        height: 424
+        x: 2378
+        y: 232
+        width: 210
+        height: 212
       alignment: 9
       pivot: {x: 0.5642857, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e292d3d27353061469c54bcd2d11bad2
-      internalID: 723861997
+      spriteID: 2f5bea2c724ae5c45a2cf393ac41a1fa
+      internalID: 1363276150
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_47
+      name: mimic.borrowed_36
       rect:
         serializedVersion: 2
-        x: 4216
-        y: 2128
-        width: 424
-        height: 424
+        x: 220
+        y: 232
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5636792, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a1f95b09c1e4c1247810433407909b6c
-      internalID: -1633812915
+      spriteID: f9b97132ef5cf6f4582a943dd57963c3
+      internalID: -1372164287
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_48
+      name: mimic.borrowed_37
       rect:
         serializedVersion: 2
-        x: 4644
-        y: 2128
-        width: 424
-        height: 424
+        x: 436
+        y: 232
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5683962, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c60b83c8fe47a194aa881991ecbe4628
-      internalID: -245210633
+      spriteID: 329408ea37094fe4c98725b9ff4a1776
+      internalID: 1341310247
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_49
+      name: mimic.borrowed_38
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1700
-        width: 424
-        height: 424
+        x: 652
+        y: 232
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5707547, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 90b21cbb81440c445b47a60d7df4917c
-      internalID: 1103952859
+      spriteID: c69f8c07c004ff34e9606c0f90185ff6
+      internalID: -548877473
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_50
+      name: mimic.borrowed_39
       rect:
         serializedVersion: 2
-        x: 432
-        y: 1700
-        width: 424
-        height: 424
+        x: 868
+        y: 232
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5683962, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6025c8ef09aca79418b15bf78f17883e
-      internalID: 447222627
+      spriteID: 02b61f3a574823547a1ff97128a52b27
+      internalID: 1625750268
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_51
+      name: mimic.borrowed_40
       rect:
         serializedVersion: 2
-        x: 860
-        y: 1700
-        width: 424
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5683962, y: 0.00754717}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d228c5ab636bade498439ef5b4a750e1
-      internalID: -744702471
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_52
-      rect:
-        serializedVersion: 2
-        x: 1288
-        y: 1700
-        width: 424
-        height: 424
+        x: 1084
+        y: 232
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5683962, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6212a662a4507ae4b8b0892298116131
-      internalID: -1963318950
+      spriteID: 3ca3943828957f4429516dc40e8cc44e
+      internalID: 1783154295
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_53
+      name: mimic.borrowed_41
       rect:
         serializedVersion: 2
-        x: 1716
-        y: 1700
-        width: 424
-        height: 424
+        x: 1300
+        y: 232
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5660377, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c076da0ce9fdfe40910843473041ad8
-      internalID: 1237886933
+      spriteID: 5cb1056a3de10d5488bd223fa81114da
+      internalID: -1121189712
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_54
+      name: mimic.borrowed_42
       rect:
         serializedVersion: 2
-        x: 2144
-        y: 1700
-        width: 424
-        height: 424
+        x: 1516
+        y: 232
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5660377, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 19d1166c3cec6a94293a6c92ce055f5c
-      internalID: -1461255704
+      spriteID: 3767bbf22c68f964281801cfd08f08db
+      internalID: 702369786
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_55
+      name: mimic.borrowed_43
       rect:
         serializedVersion: 2
-        x: 2572
-        y: 1700
-        width: 424
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5660377, y: 0.00754717}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0af6f1a13d42ee8408c46027d7716e43
-      internalID: 1396004502
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_56
-      rect:
-        serializedVersion: 2
-        x: 3000
-        y: 1700
-        width: 424
-        height: 424
+        x: 1732
+        y: 232
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5683962, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa4cc6831be5f624f9f262b94b1fc5f0
-      internalID: -1042713220
+      spriteID: ee5c37f5eeec8c24a8333c84d3a7e088
+      internalID: -838978345
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_57
+      name: mimic.borrowed_44
       rect:
         serializedVersion: 2
-        x: 3428
-        y: 1700
-        width: 428
-        height: 424
+        x: 3228
+        y: 2
+        width: 214
+        height: 212
       alignment: 9
       pivot: {x: 0.567757, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b5caae448c5b374f835fef3765f42c6
-      internalID: 1964095236
+      spriteID: a101ec758ebaea94cae6d5ed226b2777
+      internalID: 186551140
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_58
+      name: mimic.borrowed_45
       rect:
         serializedVersion: 2
-        x: 3860
-        y: 1700
-        width: 428
-        height: 424
+        x: 2
+        y: 232
+        width: 214
+        height: 212
       alignment: 9
       pivot: {x: 0.57009345, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,42 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ce4e114d9a235649b6de1f616e8dde0
-      internalID: -907995916
+      spriteID: 558fb2063d241b64187fccad1abcea8e
+      internalID: 772122878
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_59
+      name: mimic.borrowed_46
       rect:
         serializedVersion: 2
-        x: 4292
-        y: 1700
-        width: 428
-        height: 424
-      alignment: 9
-      pivot: {x: 0.57476634, y: 0.00754717}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b7446c0bee501ac4d80d44adc1c0dd17
-      internalID: 2079743180
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_60
-      rect:
-        serializedVersion: 2
-        x: 4724
-        y: 1700
-        width: 432
-        height: 424
+        x: 2790
+        y: 2
+        width: 216
+        height: 212
       alignment: 9
       pivot: {x: 0.5763889, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2aedecb56f06a7d40be32c6f27eea465
-      internalID: -146164082
+      spriteID: 7034f38d0828767458ce611de0605c4b
+      internalID: -515682084
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_61
+      name: mimic.borrowed_47
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1272
-        width: 436
-        height: 424
+        x: 2346
+        y: 2
+        width: 218
+        height: 212
       alignment: 9
       pivot: {x: 0.57568806, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,20 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27242355535cde74e86c64e86241bb91
-      internalID: -2105400193
+      spriteID: 825664b42dd46ad46b10f93c02c55bce
+      internalID: -1951184012
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_62
+      name: mimic.borrowed_48
       rect:
         serializedVersion: 2
-        x: 444
-        y: 1272
-        width: 436
-        height: 424
+        x: 2568
+        y: 2
+        width: 218
+        height: 212
       alignment: 9
       pivot: {x: 0.57798165, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1491,42 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c9a3cf6d27c61ad479b706375cb53f51
-      internalID: -1245242344
+      spriteID: c87738cf7a8e58549b059b5beb69ed19
+      internalID: -430054608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_63
+      name: mimic.borrowed_49
       rect:
         serializedVersion: 2
-        x: 884
-        y: 1272
-        width: 436
-        height: 424
-      alignment: 9
-      pivot: {x: 0.57798165, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2b7fc42a6ea7a4246b481cc1ad007a82
-      internalID: -888638440
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_64
-      rect:
-        serializedVersion: 2
-        x: 1324
-        y: 1272
-        width: 440
-        height: 424
+        x: 1228
+        y: 2
+        width: 220
+        height: 212
       alignment: 9
       pivot: {x: 0.57045454, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1535,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd01374516ccc9047a8245946b393328
-      internalID: -668952833
+      spriteID: 3e5870f348149144daab188f00c8e77d
+      internalID: -153796862
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_65
+      name: mimic.borrowed_50
       rect:
         serializedVersion: 2
-        x: 4
-        y: 420
-        width: 436
-        height: 420
+        x: 1888
+        y: 448
+        width: 218
+        height: 210
       alignment: 9
       pivot: {x: 0.5733945, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1557,20 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c1da54e056a67304093487ef5231f507
-      internalID: 1541685124
+      spriteID: 9224bf2de7d07a44e95f76028268d34b
+      internalID: 1660530837
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_66
+      name: mimic.borrowed_51
       rect:
         serializedVersion: 2
-        x: 444
-        y: 420
-        width: 436
-        height: 420
+        x: 2110
+        y: 448
+        width: 218
+        height: 210
       alignment: 9
       pivot: {x: 0.57568806, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1579,20 +1262,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d619b75739b8a7848b972d8f313bebcb
-      internalID: 1512212849
+      spriteID: 7672a55feee89da48af6bb025e51fa51
+      internalID: 1618613824
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_67
+      name: mimic.borrowed_52
       rect:
         serializedVersion: 2
-        x: 1768
-        y: 1272
-        width: 440
-        height: 424
+        x: 1452
+        y: 2
+        width: 220
+        height: 212
       alignment: 9
       pivot: {x: 0.5772727, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1601,42 +1284,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6d45320a3f01164ea2c920ed523627a
-      internalID: 2041909944
+      spriteID: fe770aa604c4d844fb76ee2cc654f224
+      internalID: -1389770188
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_68
+      name: mimic.borrowed_53
       rect:
         serializedVersion: 2
-        x: 2212
-        y: 1272
-        width: 444
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5788288, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: df070ea0e6fbc7543a6c1c8a28897e27
-      internalID: -1360331446
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_69
-      rect:
-        serializedVersion: 2
-        x: 2660
-        y: 1272
-        width: 440
-        height: 424
+        x: 1676
+        y: 2
+        width: 220
+        height: 212
       alignment: 9
       pivot: {x: 0.58181816, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1645,20 +1306,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc120083e08f2b44694b2961ce40b853
-      internalID: 931852128
+      spriteID: 82bd09bc09a294d45879cc81678e4658
+      internalID: 2008753135
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_70
+      name: mimic.borrowed_54
       rect:
         serializedVersion: 2
-        x: 3104
-        y: 1272
-        width: 440
-        height: 424
+        x: 1900
+        y: 2
+        width: 220
+        height: 212
       alignment: 9
       pivot: {x: 0.575, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1667,42 +1328,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 307f6ffca5899f940bcd1400db13b615
-      internalID: 605601256
+      spriteID: 0e887086ba0104949846d3698ae1063a
+      internalID: 2110546726
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_71
+      name: mimic.borrowed_55
       rect:
         serializedVersion: 2
-        x: 3548
-        y: 1272
-        width: 432
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5671296, y: 0.012264151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 00f53d1a499ca78479a1caf1c8fe6064
-      internalID: 191203835
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_72
-      rect:
-        serializedVersion: 2
-        x: 3984
-        y: 1272
-        width: 424
-        height: 424
+        x: 1948
+        y: 232
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5589623, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1711,20 +1350,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c82c6d8c126108a45965f34c10b40a73
-      internalID: -1556960099
+      spriteID: 0a7503e9587e5b5439968e0360b82642
+      internalID: 1415825868
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_73
+      name: mimic.borrowed_56
       rect:
         serializedVersion: 2
-        x: 4412
-        y: 1272
-        width: 416
-        height: 424
+        x: 2
+        y: 448
+        width: 208
+        height: 212
       alignment: 9
       pivot: {x: 0.55288464, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1733,20 +1372,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4db08bd1299f0044f94fd8f2d6aca86a
-      internalID: 1340294176
+      spriteID: da2a761661775c2428c414ba639155d5
+      internalID: 1175742763
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_74
+      name: mimic.borrowed_57
       rect:
         serializedVersion: 2
-        x: 4
-        y: 844
-        width: 412
-        height: 424
+        x: 424
+        y: 448
+        width: 206
+        height: 212
       alignment: 9
       pivot: {x: 0.5436893, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1755,20 +1394,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59a1c1a1c13182c4985603a2c34326fc
-      internalID: -1014916324
+      spriteID: 73b18a5093f4f4b4897e229f56682e79
+      internalID: 2133320015
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_75
+      name: mimic.borrowed_58
       rect:
         serializedVersion: 2
-        x: 420
-        y: 844
-        width: 404
-        height: 424
+        x: 634
+        y: 448
+        width: 202
+        height: 212
       alignment: 9
       pivot: {x: 0.5371287, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1777,42 +1416,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ab5f1baddfd87a41b20380ee0e7dbff
-      internalID: 2055701486
+      spriteID: dd035b99eb7f40c49b1c723e2205b307
+      internalID: 631371224
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_76
+      name: mimic.borrowed_59
       rect:
         serializedVersion: 2
-        x: 828
-        y: 844
-        width: 400
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5325, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b97335d663e68cf4295b76622417a7db
-      internalID: 391581017
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_77
-      rect:
-        serializedVersion: 2
-        x: 1232
-        y: 844
-        width: 400
-        height: 424
+        x: 1046
+        y: 448
+        width: 200
+        height: 212
       alignment: 9
       pivot: {x: 0.535, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1821,20 +1438,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0941ee594af0ae5469f76a7c0f54251d
-      internalID: -1880020550
+      spriteID: 2b269aa49b6b79e44bd7d26b85d06e9c
+      internalID: 587795231
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_78
+      name: mimic.borrowed_60
       rect:
         serializedVersion: 2
-        x: 1636
-        y: 844
-        width: 404
-        height: 424
+        x: 840
+        y: 448
+        width: 202
+        height: 212
       alignment: 9
       pivot: {x: 0.53960395, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1843,20 +1460,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eab9ffa8b9a7af4479006c77fdfcb7bf
-      internalID: 1250252089
+      spriteID: 4107831ef2cc1264bae793673db09181
+      internalID: 894319335
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_79
+      name: mimic.borrowed_61
       rect:
         serializedVersion: 2
-        x: 2832
-        y: 2580
-        width: 408
-        height: 428
+        x: 820
+        y: 2
+        width: 204
+        height: 214
       alignment: 9
       pivot: {x: 0.5416667, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1865,20 +1482,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ead5f44c2084a224d878fe80460b07e8
-      internalID: -92035503
+      spriteID: 0238932eb8eabe54383094066afec268
+      internalID: -36485990
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_80
+      name: mimic.borrowed_62
       rect:
         serializedVersion: 2
-        x: 2024
-        y: 2568
-        width: 408
-        height: 440
+        x: 410
+        y: 2
+        width: 204
+        height: 220
       alignment: 9
       pivot: {x: 0.5514706, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1887,42 +1504,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c671fb3f244ba3441aaa17cda73bab61
-      internalID: -1264019935
+      spriteID: 364c81e819842d84781dd3277ce50223
+      internalID: -761796222
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.borrowed_81
+      name: mimic.borrowed_63
       rect:
         serializedVersion: 2
-        x: 812
-        y: 2556
-        width: 404
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5668317, y: 0.013716814}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8f0de9d84cd7aa54c85c26aaaf82cbd1
-      internalID: -2016251046
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.borrowed_82
-      rect:
-        serializedVersion: 2
-        x: 1220
-        y: 2556
-        width: 400
-        height: 452
+        x: 206
+        y: 2
+        width: 200
+        height: 226
       alignment: 9
       pivot: {x: 0.5825, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1931,8 +1526,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e104c506059e5d49b887ddd0b23c877
-      internalID: 964566804
+      spriteID: eefc948c2a5ccdc419fa849c9d3922e9
+      internalID: -1560542104
       vertices: []
       indices: 
       edges: []
@@ -1986,54 +1581,35 @@ TextureImporter:
       mimic.borrowed_32: 803351370
       mimic.borrowed_33: -2100289968
       mimic.borrowed_34: -1930580214
-      mimic.borrowed_35: -1337069592
-      mimic.borrowed_36: -105068311
-      mimic.borrowed_37: -1350229600
-      mimic.borrowed_38: 1453225533
-      mimic.borrowed_39: -2080169115
-      mimic.borrowed_40: -688983866
-      mimic.borrowed_41: -780527416
-      mimic.borrowed_42: -896413576
-      mimic.borrowed_43: -456059042
-      mimic.borrowed_44: -1827046431
-      mimic.borrowed_45: 91632191
-      mimic.borrowed_46: 723861997
-      mimic.borrowed_47: -1633812915
-      mimic.borrowed_48: -245210633
-      mimic.borrowed_49: 1103952859
-      mimic.borrowed_50: 447222627
-      mimic.borrowed_51: -744702471
-      mimic.borrowed_52: -1963318950
-      mimic.borrowed_53: 1237886933
-      mimic.borrowed_54: -1461255704
-      mimic.borrowed_55: 1396004502
-      mimic.borrowed_56: -1042713220
-      mimic.borrowed_57: 1964095236
-      mimic.borrowed_58: -907995916
-      mimic.borrowed_59: 2079743180
-      mimic.borrowed_60: -146164082
-      mimic.borrowed_61: -2105400193
-      mimic.borrowed_62: -1245242344
-      mimic.borrowed_63: -888638440
-      mimic.borrowed_64: -668952833
-      mimic.borrowed_65: 1541685124
-      mimic.borrowed_66: 1512212849
-      mimic.borrowed_67: 2041909944
-      mimic.borrowed_68: -1360331446
-      mimic.borrowed_69: 931852128
-      mimic.borrowed_70: 605601256
-      mimic.borrowed_71: 191203835
-      mimic.borrowed_72: -1556960099
-      mimic.borrowed_73: 1340294176
-      mimic.borrowed_74: -1014916324
-      mimic.borrowed_75: 2055701486
-      mimic.borrowed_76: 391581017
-      mimic.borrowed_77: -1880020550
-      mimic.borrowed_78: 1250252089
-      mimic.borrowed_79: -92035503
-      mimic.borrowed_80: -1264019935
-      mimic.borrowed_81: -2016251046
-      mimic.borrowed_82: 964566804
+      mimic.borrowed_35: 1363276150
+      mimic.borrowed_36: -1372164287
+      mimic.borrowed_37: 1341310247
+      mimic.borrowed_38: -548877473
+      mimic.borrowed_39: 1625750268
+      mimic.borrowed_40: 1783154295
+      mimic.borrowed_41: -1121189712
+      mimic.borrowed_42: 702369786
+      mimic.borrowed_43: -838978345
+      mimic.borrowed_44: 186551140
+      mimic.borrowed_45: 772122878
+      mimic.borrowed_46: -515682084
+      mimic.borrowed_47: -1951184012
+      mimic.borrowed_48: -430054608
+      mimic.borrowed_49: -153796862
+      mimic.borrowed_50: 1660530837
+      mimic.borrowed_51: 1618613824
+      mimic.borrowed_52: -1389770188
+      mimic.borrowed_53: 2008753135
+      mimic.borrowed_54: 2110546726
+      mimic.borrowed_55: 1415825868
+      mimic.borrowed_56: 1175742763
+      mimic.borrowed_57: 2133320015
+      mimic.borrowed_58: 631371224
+      mimic.borrowed_59: 587795231
+      mimic.borrowed_60: 894319335
+      mimic.borrowed_61: -36485990
+      mimic.borrowed_62: -761796222
+      mimic.borrowed_63: -1560542104
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

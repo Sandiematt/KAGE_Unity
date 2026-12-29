@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: bokkenWrist_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1420
-        width: 316
-        height: 388
+        x: 2
+        y: 212
+        width: 158
+        height: 194
       alignment: 9
       pivot: {x: 0.40189874, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: bokkenWrist_01
       rect:
         serializedVersion: 2
-        x: 936
-        y: 1860
-        width: 300
-        height: 392
+        x: 320
+        y: 2
+        width: 150
+        height: 196
       alignment: 9
       pivot: {x: 0.45666668, y: 0.0127551025}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: bokkenWrist_02
       rect:
         serializedVersion: 2
-        x: 624
-        y: 1844
-        width: 308
-        height: 408
+        x: 162
+        y: 2
+        width: 154
+        height: 204
       alignment: 9
       pivot: {x: 0.49025974, y: 0.009803922}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: bokkenWrist_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1812
-        width: 300
-        height: 440
+        x: 2
+        y: 2
+        width: 156
+        height: 206
       alignment: 9
-      pivot: {x: 0.45666668, y: 0.013636364}
+      pivot: {x: 0.44871795, y: 0.012135922}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: bokkenWrist_04
       rect:
         serializedVersion: 2
-        x: 308
-        y: 1840
-        width: 312
-        height: 412
+        x: 200
+        y: 410
+        width: 214
+        height: 174
       alignment: 9
-      pivot: {x: 0.44871795, y: 0.012135922}
+      pivot: {x: 0.31074765, y: 0.011494253}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: bokkenWrist_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 680
-        width: 428
-        height: 348
+        x: 418
+        y: 410
+        width: 214
+        height: 172
       alignment: 9
-      pivot: {x: 0.31074765, y: 0.011494253}
+      pivot: {x: 0.30140188, y: 0.014534884}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: bokkenWrist_06
       rect:
         serializedVersion: 2
-        x: 436
-        y: 684
-        width: 428
-        height: 344
+        x: 2
+        y: 594
+        width: 214
+        height: 170
       alignment: 9
-      pivot: {x: 0.30140188, y: 0.014534884}
+      pivot: {x: 0.30140188, y: 0.014705882}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: bokkenWrist_07
       rect:
         serializedVersion: 2
-        x: 868
-        y: 688
-        width: 428
-        height: 340
+        x: 424
+        y: 594
+        width: 214
+        height: 168
       alignment: 9
-      pivot: {x: 0.30140188, y: 0.014705882}
+      pivot: {x: 0.30140188, y: 0.011904762}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,54 +304,10 @@ TextureImporter:
       name: bokkenWrist_08
       rect:
         serializedVersion: 2
-        x: 408
-        y: 340
-        width: 428
-        height: 336
-      alignment: 9
-      pivot: {x: 0.30140188, y: 0.011904762}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3739ddaa717710841ba95c55991d71fd
-      internalID: -162898652
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenWrist_09
-      rect:
-        serializedVersion: 2
-        x: 840
-        y: 344
-        width: 428
-        height: 332
-      alignment: 9
-      pivot: {x: 0.30140188, y: 0.009036144}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6aa58f240fb76d64d875d9495e74d160
-      internalID: -313262486
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenWrist_10
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 428
-        height: 328
+        x: 2
+        y: 768
+        width: 214
+        height: 164
       alignment: 9
       pivot: {x: 0.30140188, y: 0.009146341}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,20 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14be0f4e90c453c44a003f072f399633
-      internalID: -1748384286
+      spriteID: 174ac1d74040f7844a146ddd4c5b6fa1
+      internalID: 952123529
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenWrist_11
+      name: bokkenWrist_09
       rect:
         serializedVersion: 2
-        x: 436
-        y: 8
-        width: 424
-        height: 324
+        x: 220
+        y: 768
+        width: 212
+        height: 162
       alignment: 9
       pivot: {x: 0.3042453, y: 0.012345679}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7aaf0f3901cb39a4482340c45632c848
-      internalID: -1945224950
+      spriteID: a1725ff6183bfc84e8e56ad259480b4b
+      internalID: 1431099248
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenWrist_12
+      name: bokkenWrist_10
       rect:
         serializedVersion: 2
-        x: 864
-        y: 16
-        width: 412
-        height: 316
+        x: 436
+        y: 768
+        width: 206
+        height: 158
       alignment: 9
       pivot: {x: 0.3106796, y: 0.00949367}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b27b24c4ea0fefd4d96e7c170273f9df
-      internalID: -1502506000
+      spriteID: 812d0de055a5b2e418758b4ee2e81814
+      internalID: 1918948806
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenWrist_13
+      name: bokkenWrist_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 336
-        width: 400
-        height: 340
+        x: 220
+        y: 594
+        width: 200
+        height: 170
       alignment: 9
       pivot: {x: 0.3125, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6883c6d36b8d24458652bec16bf5dfc
-      internalID: 1717892361
+      spriteID: 20efc2d8a068c33498eb4599fb834a49
+      internalID: 1839985594
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenWrist_14
+      name: bokkenWrist_12
       rect:
         serializedVersion: 2
-        x: 692
-        y: 1056
-        width: 388
-        height: 360
+        x: 2
+        y: 410
+        width: 194
+        height: 180
       alignment: 9
       pivot: {x: 0.31185567, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 87d3566dd11148e419d2e8895cad7679
-      internalID: -2070052139
+      spriteID: 54f25ee4242dc48468eae0efc1041bb5
+      internalID: -80760975
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenWrist_15
+      name: bokkenWrist_13
       rect:
         serializedVersion: 2
-        x: 336
-        y: 1036
-        width: 352
-        height: 380
+        x: 498
+        y: 212
+        width: 176
+        height: 190
       alignment: 9
       pivot: {x: 0.3380682, y: 0.013157895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a51102f214da3c48bd78def0f191737
-      internalID: -1886499328
+      spriteID: 8d2847b7294d6be478d460409d5656fd
+      internalID: -1998202376
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenWrist_16
+      name: bokkenWrist_14
       rect:
         serializedVersion: 2
-        x: 968
-        y: 1424
-        width: 336
-        height: 384
+        x: 326
+        y: 212
+        width: 168
+        height: 192
       alignment: 9
       pivot: {x: 0.3690476, y: 0.013020833}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50609c7c43bb0bc4cb758141780379e5
-      internalID: 506770926
+      spriteID: 1e459c8bd4b0cda489009029f77ec77f
+      internalID: 1863614247
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenWrist_17
+      name: bokkenWrist_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1032
-        width: 328
-        height: 384
-      alignment: 9
-      pivot: {x: 0.38109756, y: 0.010416667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 987adbda5d888d349b5b979b230ec71e
-      internalID: -1691829385
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenWrist_18
-      rect:
-        serializedVersion: 2
-        x: 324
-        y: 1420
-        width: 320
-        height: 388
+        x: 474
+        y: 2
+        width: 160
+        height: 194
       alignment: 9
       pivot: {x: 0.4, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f16a942012e0d04e876a0b31449a802
-      internalID: -986252177
+      spriteID: b63f26297cd292847b9f6ea1b8c133e2
+      internalID: -1732641096
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenWrist_19
+      name: bokkenWrist_16
       rect:
         serializedVersion: 2
-        x: 648
-        y: 1420
-        width: 316
-        height: 388
+        x: 164
+        y: 212
+        width: 158
+        height: 194
       alignment: 9
       pivot: {x: 0.41455695, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,8 +492,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ef0aca4b1540d643b924964f73ff018
-      internalID: 859442233
+      spriteID: 04924759d5106104dba08fea03024747
+      internalID: 313043012
       vertices: []
       indices: 
       edges: []
@@ -573,18 +520,15 @@ TextureImporter:
       bokkenWrist_05: -514878729
       bokkenWrist_06: 1306108413
       bokkenWrist_07: 214057003
-      bokkenWrist_08: -162898652
-      bokkenWrist_09: -313262486
-      bokkenWrist_10: -1748384286
-      bokkenWrist_11: -1945224950
-      bokkenWrist_12: -1502506000
-      bokkenWrist_13: 1717892361
-      bokkenWrist_14: -2070052139
-      bokkenWrist_15: -1886499328
-      bokkenWrist_16: 506770926
-      bokkenWrist_17: -1691829385
-      bokkenWrist_18: -986252177
-      bokkenWrist_19: 859442233
+      bokkenWrist_08: 952123529
+      bokkenWrist_09: 1431099248
+      bokkenWrist_10: 1918948806
+      bokkenWrist_11: 1839985594
+      bokkenWrist_12: -80760975
+      bokkenWrist_13: -1998202376
+      bokkenWrist_14: 1863614247
+      bokkenWrist_15: -1732641096
+      bokkenWrist_16: 313043012
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: mimic.mirror_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 856
-        width: 400
-        height: 452
+        x: 2
+        y: 2
+        width: 200
+        height: 226
       alignment: 9
       pivot: {x: 0.585, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: mimic.mirror_01
       rect:
         serializedVersion: 2
-        x: 1224
-        y: 860
-        width: 404
-        height: 448
+        x: 622
+        y: 2
+        width: 204
+        height: 218
       alignment: 9
-      pivot: {x: 0.57425743, y: 0.009375}
+      pivot: {x: 0.5661765, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: mimic.mirror_02
       rect:
         serializedVersion: 2
-        x: 2052
-        y: 872
-        width: 408
-        height: 436
+        x: 1492
+        y: 232
+        width: 204
+        height: 212
       alignment: 9
-      pivot: {x: 0.5661765, y: 0.009633028}
+      pivot: {x: 0.5661765, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: mimic.mirror_03
       rect:
         serializedVersion: 2
-        x: 2892
-        y: 884
-        width: 408
-        height: 424
+        x: 890
+        y: 448
+        width: 202
+        height: 210
       alignment: 9
-      pivot: {x: 0.5661765, y: 0.012264151}
+      pivot: {x: 0.5569307, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: mimic.mirror_04
       rect:
         serializedVersion: 2
-        x: 4288
-        y: 432
-        width: 404
-        height: 420
+        x: 1096
+        y: 448
+        width: 202
+        height: 210
       alignment: 9
-      pivot: {x: 0.5569307, y: 0.01}
+      pivot: {x: 0.55445546, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: mimic.mirror_05
       rect:
         serializedVersion: 2
-        x: 4696
-        y: 432
-        width: 404
-        height: 420
+        x: 682
+        y: 448
+        width: 204
+        height: 210
       alignment: 9
-      pivot: {x: 0.55445546, y: 0.01}
+      pivot: {x: 0.5563725, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: mimic.mirror_06
       rect:
         serializedVersion: 2
-        x: 5104
-        y: 432
-        width: 404
-        height: 420
+        x: 472
+        y: 448
+        width: 206
+        height: 210
       alignment: 9
-      pivot: {x: 0.5569307, y: 0.01}
+      pivot: {x: 0.55582523, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: mimic.mirror_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 408
-        height: 420
+        x: 1282
+        y: 232
+        width: 206
+        height: 212
       alignment: 9
-      pivot: {x: 0.5563725, y: 0.01}
+      pivot: {x: 0.5631068, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: mimic.mirror_08
       rect:
         serializedVersion: 2
-        x: 416
-        y: 4
-        width: 412
-        height: 420
+        x: 858
+        y: 232
+        width: 208
+        height: 212
       alignment: 9
-      pivot: {x: 0.55582523, y: 0.0076190475}
+      pivot: {x: 0.56009614, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: mimic.mirror_09
       rect:
         serializedVersion: 2
-        x: 3304
-        y: 884
-        width: 412
-        height: 424
+        x: 1070
+        y: 232
+        width: 208
+        height: 212
       alignment: 9
-      pivot: {x: 0.5631068, y: 0.014622642}
+      pivot: {x: 0.5625, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: mimic.mirror_10
       rect:
         serializedVersion: 2
-        x: 3720
-        y: 884
-        width: 416
-        height: 424
+        x: 1922
+        y: 2
+        width: 210
+        height: 212
       alignment: 9
-      pivot: {x: 0.56009614, y: 0.012264151}
+      pivot: {x: 0.5595238, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: mimic.mirror_11
       rect:
         serializedVersion: 2
-        x: 4140
-        y: 884
-        width: 416
-        height: 424
+        x: 2
+        y: 232
+        width: 210
+        height: 212
       alignment: 9
-      pivot: {x: 0.5625, y: 0.012264151}
+      pivot: {x: 0.5595238, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: mimic.mirror_12
       rect:
         serializedVersion: 2
-        x: 4560
-        y: 884
-        width: 416
-        height: 424
+        x: 216
+        y: 232
+        width: 210
+        height: 212
       alignment: 9
-      pivot: {x: 0.56490386, y: 0.012264151}
+      pivot: {x: 0.5595238, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: mimic.mirror_13
       rect:
         serializedVersion: 2
-        x: 4980
-        y: 884
-        width: 420
-        height: 424
+        x: 430
+        y: 232
+        width: 210
+        height: 212
       alignment: 9
-      pivot: {x: 0.5595238, y: 0.012264151}
+      pivot: {x: 0.5642857, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: mimic.mirror_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 428
-        width: 420
-        height: 424
+        x: 644
+        y: 232
+        width: 210
+        height: 212
       alignment: 9
-      pivot: {x: 0.5595238, y: 0.012264151}
+      pivot: {x: 0.56666666, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: mimic.mirror_15
       rect:
         serializedVersion: 2
-        x: 428
-        y: 428
-        width: 420
-        height: 424
+        x: 1274
+        y: 2
+        width: 212
+        height: 212
       alignment: 9
-      pivot: {x: 0.5595238, y: 0.012264151}
+      pivot: {x: 0.5660377, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,20 +480,20 @@ TextureImporter:
       name: mimic.mirror_16
       rect:
         serializedVersion: 2
-        x: 852
-        y: 428
-        width: 420
-        height: 424
+        x: 1490
+        y: 2
+        width: 212
+        height: 212
       alignment: 9
-      pivot: {x: 0.5619048, y: 0.012264151}
+      pivot: {x: 0.5613208, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c880f15fd69f0e439609fcd371b0263
-      internalID: -1547048501
+      spriteID: 70a59ddea7678a34581c070dc9be05f9
+      internalID: 871332756
       vertices: []
       indices: 
       edges: []
@@ -489,120 +502,10 @@ TextureImporter:
       name: mimic.mirror_17
       rect:
         serializedVersion: 2
-        x: 1276
-        y: 428
-        width: 420
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5642857, y: 0.012264151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2e0adcfdf3bdea8478c347c8f8bfd26c
-      internalID: -702839743
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.mirror_18
-      rect:
-        serializedVersion: 2
-        x: 1700
-        y: 428
-        width: 420
-        height: 424
-      alignment: 9
-      pivot: {x: 0.56666666, y: 0.0099056605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a509bfa743c76824cae7d8d91f66db60
-      internalID: -46817237
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.mirror_19
-      rect:
-        serializedVersion: 2
-        x: 2124
-        y: 428
-        width: 424
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5660377, y: 0.0099056605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5e97e457d27e93743857ce6019beed99
-      internalID: 1128209282
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.mirror_20
-      rect:
-        serializedVersion: 2
-        x: 2552
-        y: 428
-        width: 424
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5660377, y: 0.0099056605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e87fa24113b225e4d9822b766b4273ef
-      internalID: -988723656
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.mirror_21
-      rect:
-        serializedVersion: 2
-        x: 2980
-        y: 428
-        width: 424
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5613208, y: 0.012264151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0234cd7815b5a8e488efcbdaa4e78059
-      internalID: -205852037
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.mirror_22
-      rect:
-        serializedVersion: 2
-        x: 832
-        y: 4
-        width: 456
-        height: 420
+        x: 240
+        y: 448
+        width: 228
+        height: 210
       alignment: 9
       pivot: {x: 0.5131579, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 165d9a2230cc04848b83abe43a7e2dcb
-      internalID: 1631605749
+      spriteID: 8085a416f6f3b2648a28c6aad527a006
+      internalID: -1546308854
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_23
+      name: mimic.mirror_18
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 4
-        width: 468
-        height: 420
+        x: 1940
+        y: 232
+        width: 234
+        height: 210
       alignment: 9
       pivot: {x: 0.4871795, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2785065b3d1fc4b43be9152c41989c42
-      internalID: 746286826
+      spriteID: 8f1ab22b7c5e4984297154c23e972d86
+      internalID: -1258119506
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_24
+      name: mimic.mirror_19
       rect:
         serializedVersion: 2
-        x: 3188
-        y: 8
-        width: 472
-        height: 416
+        x: 1302
+        y: 448
+        width: 236
+        height: 208
       alignment: 9
       pivot: {x: 0.47245762, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5eb0ee703e596949abceeca2d264256
-      internalID: 1714443813
+      spriteID: 57475c2fe5ab8af4184bfc214478f8c8
+      internalID: 1102287294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_25
+      name: mimic.mirror_20
       rect:
         serializedVersion: 2
-        x: 3664
-        y: 8
-        width: 464
-        height: 416
+        x: 1780
+        y: 448
+        width: 232
+        height: 208
       alignment: 9
       pivot: {x: 0.47629312, y: 0.010096154}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 411d316484f24ce4f94a5cd54a5c3ed3
-      internalID: 2032323139
+      spriteID: a29d85b86236201488cbd41400258183
+      internalID: 1093800076
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_26
+      name: mimic.mirror_21
       rect:
         serializedVersion: 2
-        x: 4132
-        y: 8
-        width: 460
-        height: 416
-      alignment: 9
-      pivot: {x: 0.48043478, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8ceee23bbc6223d47b732881ebda9dfa
-      internalID: 1712827470
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.mirror_27
-      rect:
-        serializedVersion: 2
-        x: 4596
-        y: 8
-        width: 464
-        height: 416
+        x: 2016
+        y: 448
+        width: 232
+        height: 208
       alignment: 9
       pivot: {x: 0.48060346, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 63fa4791f72a30a4b86c4ca417a5dd75
-      internalID: 1681117823
+      spriteID: 13f079477f38a35449359b9bad9ee2b7
+      internalID: 1822030020
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_28
+      name: mimic.mirror_22
       rect:
         serializedVersion: 2
-        x: 5064
-        y: 8
-        width: 468
-        height: 416
+        x: 1542
+        y: 448
+        width: 234
+        height: 208
       alignment: 9
       pivot: {x: 0.48290598, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c74efa892800eb94196c72e643563064
-      internalID: -1861352945
+      spriteID: 528001d4104972e4eadcacae5c263b55
+      internalID: -761757133
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_29
+      name: mimic.mirror_23
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 4
-        width: 468
-        height: 420
+        x: 2
+        y: 448
+        width: 234
+        height: 210
       alignment: 9
       pivot: {x: 0.48290598, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e1fdeab055fd63c4bb161be54ec97785
-      internalID: -570734088
+      spriteID: d98f2c8b469ac814eb3e8f59e09e3adb
+      internalID: -983513579
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_30
+      name: mimic.mirror_24
       rect:
         serializedVersion: 2
-        x: 2236
-        y: 4
-        width: 472
-        height: 420
-      alignment: 9
-      pivot: {x: 0.4809322, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8471a3a31a15c2c4abc18982afc17c88
-      internalID: -594631047
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.mirror_31
-      rect:
-        serializedVersion: 2
-        x: 2712
-        y: 4
-        width: 472
-        height: 420
+        x: 1700
+        y: 232
+        width: 236
+        height: 210
       alignment: 9
       pivot: {x: 0.4851695, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62f7dc8694710cc4180e399c626884de
-      internalID: 401491732
+      spriteID: bc7bfd95f2b428e4b83877b0126f3a17
+      internalID: 1627250766
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_32
+      name: mimic.mirror_25
       rect:
         serializedVersion: 2
-        x: 3408
-        y: 428
-        width: 448
-        height: 424
+        x: 1046
+        y: 2
+        width: 224
+        height: 212
       alignment: 9
       pivot: {x: 0.5223214, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 416ac66553f3615428174e26dd425b42
-      internalID: 1187429422
+      spriteID: f261f1d5f1a4bf942b427d3c38ac67fc
+      internalID: -610812955
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_33
+      name: mimic.mirror_26
       rect:
         serializedVersion: 2
-        x: 3860
-        y: 428
-        width: 424
-        height: 424
+        x: 1706
+        y: 2
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5613208, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5fa23bae06a4604f83c4197396b35d6
-      internalID: -550047175
+      spriteID: c8491a113f326b046aef03274e17fe55
+      internalID: 505709605
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_34
+      name: mimic.mirror_27
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 880
-        width: 424
-        height: 428
+        x: 830
+        y: 2
+        width: 212
+        height: 214
       alignment: 9
       pivot: {x: 0.5613208, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d94367485f362a740906b6fb651bacc2
-      internalID: -1166105782
+      spriteID: bf04df6664dd69d48901c507bfb451b2
+      internalID: -1168298398
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_35
+      name: mimic.mirror_28
       rect:
         serializedVersion: 2
-        x: 1632
-        y: 864
-        width: 416
-        height: 444
+        x: 410
+        y: 2
+        width: 208
+        height: 222
       alignment: 9
       pivot: {x: 0.5673077, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: abdf71e5b250fd34a92ddc871f549852
-      internalID: 570978146
+      spriteID: d2a323cdac8386f42ae00e428514f546
+      internalID: -1158185575
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.mirror_36
+      name: mimic.mirror_29
       rect:
         serializedVersion: 2
-        x: 408
-        y: 856
-        width: 408
-        height: 452
-      alignment: 9
-      pivot: {x: 0.57598037, y: 0.013716814}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 10d1545f9489d8a43b9a7c09ca2dc3dc
-      internalID: 1594899639
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.mirror_37
-      rect:
-        serializedVersion: 2
-        x: 820
-        y: 856
-        width: 400
-        height: 452
+        x: 206
+        y: 2
+        width: 200
+        height: 226
       alignment: 9
       pivot: {x: 0.5875, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,8 +778,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b474438b04b13d64dbf0198616510310
-      internalID: -107079545
+      spriteID: c2fc00cf6fa23af4f8fb0d8ead745aa9
+      internalID: 1112068403
       vertices: []
       indices: 
       edges: []
@@ -977,28 +814,20 @@ TextureImporter:
       mimic.mirror_13: 1179239356
       mimic.mirror_14: 132273486
       mimic.mirror_15: 251995763
-      mimic.mirror_16: -1547048501
-      mimic.mirror_17: -702839743
-      mimic.mirror_18: -46817237
-      mimic.mirror_19: 1128209282
-      mimic.mirror_20: -988723656
-      mimic.mirror_21: -205852037
-      mimic.mirror_22: 1631605749
-      mimic.mirror_23: 746286826
-      mimic.mirror_24: 1714443813
-      mimic.mirror_25: 2032323139
-      mimic.mirror_26: 1712827470
-      mimic.mirror_27: 1681117823
-      mimic.mirror_28: -1861352945
-      mimic.mirror_29: -570734088
-      mimic.mirror_30: -594631047
-      mimic.mirror_31: 401491732
-      mimic.mirror_32: 1187429422
-      mimic.mirror_33: -550047175
-      mimic.mirror_34: -1166105782
-      mimic.mirror_35: 570978146
-      mimic.mirror_36: 1594899639
-      mimic.mirror_37: -107079545
+      mimic.mirror_16: 871332756
+      mimic.mirror_17: -1546308854
+      mimic.mirror_18: -1258119506
+      mimic.mirror_19: 1102287294
+      mimic.mirror_20: 1093800076
+      mimic.mirror_21: 1822030020
+      mimic.mirror_22: -761757133
+      mimic.mirror_23: -983513579
+      mimic.mirror_24: 1627250766
+      mimic.mirror_25: -610812955
+      mimic.mirror_26: 505709605
+      mimic.mirror_27: -1168298398
+      mimic.mirror_28: -1158185575
+      mimic.mirror_29: 1112068403
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

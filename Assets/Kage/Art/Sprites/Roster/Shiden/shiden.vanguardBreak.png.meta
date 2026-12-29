@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shiden.vanguardBreak_00
       rect:
         serializedVersion: 2
-        x: 4408
-        y: 2204
-        width: 476
-        height: 648
+        x: 2
+        y: 1632
+        width: 238
+        height: 324
       alignment: 9
       pivot: {x: 0.5514706, y: 0.009182098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: shiden.vanguardBreak_01
       rect:
         serializedVersion: 2
-        x: 3940
-        y: 2104
-        width: 464
-        height: 748
+        x: 1322
+        y: 1238
+        width: 232
+        height: 374
       alignment: 9
       pivot: {x: 0.5678879, y: 0.007954545}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: shiden.vanguardBreak_02
       rect:
         serializedVersion: 2
-        x: 492
-        y: 3720
-        width: 480
-        height: 800
+        x: 248
+        y: 2
+        width: 264
+        height: 400
       alignment: 9
-      pivot: {x: 0.553125, y: 0.0049375}
+      pivot: {x: 0.59375, y: 0.0036875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: shiden.vanguardBreak_03
       rect:
         serializedVersion: 2
-        x: 976
-        y: 3720
-        width: 528
-        height: 800
+        x: 1328
+        y: 442
+        width: 306
+        height: 394
       alignment: 9
-      pivot: {x: 0.59375, y: 0.0036875}
+      pivot: {x: 0.65767974, y: 0.0050126906}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shiden.vanguardBreak_04
       rect:
         serializedVersion: 2
-        x: 4808
-        y: 3732
-        width: 612
-        height: 788
+        x: 662
+        y: 1238
+        width: 326
+        height: 388
       alignment: 9
-      pivot: {x: 0.65767974, y: 0.0050126906}
+      pivot: {x: 0.6832822, y: 0.0050902064}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shiden.vanguardBreak_05
       rect:
         serializedVersion: 2
-        x: 2628
-        y: 2076
-        width: 652
-        height: 776
+        x: 992
+        y: 1238
+        width: 326
+        height: 388
       alignment: 9
-      pivot: {x: 0.6832822, y: 0.0050902064}
+      pivot: {x: 0.6832822, y: 0.0038015463}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: shiden.vanguardBreak_06
       rect:
         serializedVersion: 2
-        x: 3284
-        y: 2076
-        width: 652
-        height: 776
+        x: 1322
+        y: 842
+        width: 326
+        height: 390
       alignment: 9
-      pivot: {x: 0.6832822, y: 0.0038015463}
+      pivot: {x: 0.68481594, y: 0.007628205}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: shiden.vanguardBreak_07
       rect:
         serializedVersion: 2
-        x: 5264
-        y: 2864
-        width: 652
-        height: 780
+        x: 2
+        y: 1238
+        width: 326
+        height: 390
       alignment: 9
-      pivot: {x: 0.6832822, y: 0.007628205}
+      pivot: {x: 0.68481594, y: 0.006346154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shiden.vanguardBreak_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2072
-        width: 652
-        height: 780
+        x: 332
+        y: 1238
+        width: 326
+        height: 390
       alignment: 9
-      pivot: {x: 0.68481594, y: 0.007628205}
+      pivot: {x: 0.68481594, y: 0.0050641024}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shiden.vanguardBreak_09
       rect:
         serializedVersion: 2
-        x: 660
-        y: 2072
-        width: 652
-        height: 780
+        x: 2
+        y: 842
+        width: 326
+        height: 392
       alignment: 9
-      pivot: {x: 0.68481594, y: 0.006346154}
+      pivot: {x: 0.6863497, y: 0.0075892857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shiden.vanguardBreak_10
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 2072
-        width: 652
-        height: 780
+        x: 332
+        y: 842
+        width: 326
+        height: 392
       alignment: 9
-      pivot: {x: 0.68481594, y: 0.0050641024}
+      pivot: {x: 0.6863497, y: 0.0075892857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shiden.vanguardBreak_11
       rect:
         serializedVersion: 2
-        x: 1972
-        y: 2072
-        width: 652
-        height: 780
+        x: 662
+        y: 842
+        width: 326
+        height: 392
       alignment: 9
-      pivot: {x: 0.6863497, y: 0.0037820514}
+      pivot: {x: 0.68788344, y: 0.0063137757}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: shiden.vanguardBreak_12
       rect:
         serializedVersion: 2
-        x: 2640
-        y: 2860
-        width: 652
-        height: 784
+        x: 992
+        y: 842
+        width: 326
+        height: 392
       alignment: 9
-      pivot: {x: 0.6863497, y: 0.0075892857}
+      pivot: {x: 0.68788344, y: 0.003762755}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: shiden.vanguardBreak_13
       rect:
         serializedVersion: 2
-        x: 3296
-        y: 2860
-        width: 652
-        height: 784
+        x: 334
+        y: 442
+        width: 328
+        height: 394
       alignment: 9
-      pivot: {x: 0.6863497, y: 0.0075892857}
+      pivot: {x: 0.6852134, y: 0.006281726}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: shiden.vanguardBreak_14
       rect:
         serializedVersion: 2
-        x: 3952
-        y: 2860
-        width: 652
-        height: 784
+        x: 666
+        y: 442
+        width: 328
+        height: 394
       alignment: 9
-      pivot: {x: 0.68788344, y: 0.0063137757}
+      pivot: {x: 0.6852134, y: 0.006281726}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: shiden.vanguardBreak_15
       rect:
         serializedVersion: 2
-        x: 4608
-        y: 2860
-        width: 652
-        height: 784
+        x: 998
+        y: 442
+        width: 326
+        height: 394
       alignment: 9
-      pivot: {x: 0.68788344, y: 0.003762755}
+      pivot: {x: 0.6894172, y: 0.0050126906}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: shiden.vanguardBreak_16
       rect:
         serializedVersion: 2
-        x: 5424
-        y: 3732
-        width: 656
-        height: 788
+        x: 516
+        y: 2
+        width: 328
+        height: 396
       alignment: 9
-      pivot: {x: 0.6852134, y: 0.0075507616}
+      pivot: {x: 0.6867378, y: 0.0075126262}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: shiden.vanguardBreak_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2856
-        width: 656
-        height: 788
+        x: 848
+        y: 2
+        width: 328
+        height: 396
       alignment: 9
-      pivot: {x: 0.6852134, y: 0.006281726}
+      pivot: {x: 0.6867378, y: 0.0075126262}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: shiden.vanguardBreak_18
       rect:
         serializedVersion: 2
-        x: 664
-        y: 2856
-        width: 656
-        height: 788
+        x: 1180
+        y: 2
+        width: 328
+        height: 396
       alignment: 9
-      pivot: {x: 0.6852134, y: 0.006281726}
+      pivot: {x: 0.6867378, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: shiden.vanguardBreak_19
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 2856
-        width: 652
-        height: 788
+        x: 2
+        y: 442
+        width: 328
+        height: 396
       alignment: 9
-      pivot: {x: 0.6894172, y: 0.0050126906}
+      pivot: {x: 0.6882622, y: 0.0037247476}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: shiden.vanguardBreak_20
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 2856
-        width: 656
-        height: 788
+        x: 2
+        y: 2
+        width: 242
+        height: 436
       alignment: 9
-      pivot: {x: 0.6867378, y: 0.0037436548}
+      pivot: {x: 0.536157, y: 0.0068233944}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: shiden.vanguardBreak_21
       rect:
         serializedVersion: 2
-        x: 1508
-        y: 3728
-        width: 656
-        height: 792
+        x: 2
+        y: 2230
+        width: 412
+        height: 256
       alignment: 9
-      pivot: {x: 0.6867378, y: 0.0075126262}
+      pivot: {x: 0.30157766, y: 0.007714844}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: shiden.vanguardBreak_22
       rect:
         serializedVersion: 2
-        x: 2168
-        y: 3728
-        width: 656
-        height: 792
+        x: 818
+        y: 2230
+        width: 414
+        height: 242
       alignment: 9
-      pivot: {x: 0.6867378, y: 0.0075126262}
+      pivot: {x: 0.28442028, y: 0.008161157}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: shiden.vanguardBreak_23
       rect:
         serializedVersion: 2
-        x: 2828
-        y: 3728
-        width: 656
-        height: 792
+        x: 1236
+        y: 2230
+        width: 414
+        height: 242
       alignment: 9
-      pivot: {x: 0.6867378, y: 0.00625}
+      pivot: {x: 0.28442028, y: 0.010227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,20 +656,20 @@ TextureImporter:
       name: shiden.vanguardBreak_24
       rect:
         serializedVersion: 2
-        x: 3488
-        y: 3728
-        width: 656
-        height: 792
+        x: 2
+        y: 2490
+        width: 412
+        height: 242
       alignment: 9
-      pivot: {x: 0.6867378, y: 0.004987374}
+      pivot: {x: 0.28458738, y: 0.012293388}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 33db371a8aa36f04ba7f590266337500
-      internalID: -2097348642
+      spriteID: cef94b9204730224eae70f7a2f09d56b
+      internalID: 1809749064
       vertices: []
       indices: 
       edges: []
@@ -665,20 +678,20 @@ TextureImporter:
       name: shiden.vanguardBreak_25
       rect:
         serializedVersion: 2
-        x: 4148
-        y: 3728
-        width: 656
-        height: 792
+        x: 418
+        y: 2490
+        width: 412
+        height: 242
       alignment: 9
-      pivot: {x: 0.6882622, y: 0.0037247476}
+      pivot: {x: 0.28458738, y: 0.012293388}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 740eebbc175b10448b5248acb0df5e6f
-      internalID: 1644764441
+      spriteID: f231438f1754a924a8917a3562e64aba
+      internalID: 632580678
       vertices: []
       indices: 
       edges: []
@@ -687,20 +700,20 @@ TextureImporter:
       name: shiden.vanguardBreak_26
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3648
-        width: 484
-        height: 872
+        x: 834
+        y: 2490
+        width: 412
+        height: 240
       alignment: 9
-      pivot: {x: 0.536157, y: 0.0068233944}
+      pivot: {x: 0.28458738, y: 0.0061458335}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6fba9c537668264468ced1c650242eed
-      internalID: 1625029090
+      spriteID: 202e0c019a0b03a4fbd496fd2a7a45ce
+      internalID: 926577322
       vertices: []
       indices: 
       edges: []
@@ -709,20 +722,20 @@ TextureImporter:
       name: shiden.vanguardBreak_27
       rect:
         serializedVersion: 2
-        x: 768
-        y: 980
-        width: 824
-        height: 512
+        x: 1250
+        y: 2490
+        width: 412
+        height: 240
       alignment: 9
-      pivot: {x: 0.30157766, y: 0.007714844}
+      pivot: {x: 0.28458738, y: 0.008229166}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 29c564c01ae8e604f8e14b89e6f968d2
-      internalID: 1286776878
+      spriteID: fcbbc193cb3ff1c488f35234016fc7e4
+      internalID: 886200303
       vertices: []
       indices: 
       edges: []
@@ -731,20 +744,20 @@ TextureImporter:
       name: shiden.vanguardBreak_28
       rect:
         serializedVersion: 2
-        x: 2392
-        y: 996
-        width: 820
-        height: 496
+        x: 2
+        y: 2736
+        width: 412
+        height: 240
       alignment: 9
-      pivot: {x: 0.28841463, y: 0.0119959675}
+      pivot: {x: 0.28458738, y: 0.008229166}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5d768a51b3341042a44010dfe656602
-      internalID: 1193559085
+      spriteID: 973287e4dca611a40838f4a619b84d4c
+      internalID: 1350112185
       vertices: []
       indices: 
       edges: []
@@ -753,20 +766,20 @@ TextureImporter:
       name: shiden.vanguardBreak_29
       rect:
         serializedVersion: 2
-        x: 3216
-        y: 1008
-        width: 828
-        height: 484
+        x: 418
+        y: 2736
+        width: 412
+        height: 240
       alignment: 9
-      pivot: {x: 0.28442028, y: 0.008161157}
+      pivot: {x: 0.28458738, y: 0.0103125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7df62d757a240074d832d5d50d6d2d94
-      internalID: -576015411
+      spriteID: d84912f340c386c43a73fe9351348612
+      internalID: -1502599945
       vertices: []
       indices: 
       edges: []
@@ -775,20 +788,20 @@ TextureImporter:
       name: shiden.vanguardBreak_30
       rect:
         serializedVersion: 2
-        x: 4048
-        y: 1008
-        width: 828
-        height: 484
+        x: 834
+        y: 2736
+        width: 412
+        height: 240
       alignment: 9
-      pivot: {x: 0.28442028, y: 0.010227272}
+      pivot: {x: 0.28458738, y: 0.0103125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 400b299fa5a93944e83a37dafa18305d
-      internalID: 1879566231
+      spriteID: 31899605306f9a54bb835d7f4b701c3a
+      internalID: -1800246553
       vertices: []
       indices: 
       edges: []
@@ -797,20 +810,20 @@ TextureImporter:
       name: shiden.vanguardBreak_31
       rect:
         serializedVersion: 2
-        x: 4880
-        y: 1008
-        width: 824
-        height: 484
+        x: 1250
+        y: 2736
+        width: 412
+        height: 240
       alignment: 9
-      pivot: {x: 0.28458738, y: 0.012293388}
+      pivot: {x: 0.28337377, y: 0.012395834}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61bd3dcbf2eff6547b8125d6c0cbb7b1
-      internalID: 395222222
+      spriteID: ac109874d738e3a428c1cacc4565ce2c
+      internalID: -608966743
       vertices: []
       indices: 
       edges: []
@@ -819,20 +832,20 @@ TextureImporter:
       name: shiden.vanguardBreak_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 488
-        width: 824
-        height: 484
+        x: 416
+        y: 2980
+        width: 412
+        height: 238
       alignment: 9
-      pivot: {x: 0.28458738, y: 0.012293388}
+      pivot: {x: 0.2809466, y: 0.00829832}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf1ca898b31e3ee428009380e825e002
-      internalID: 833962416
+      spriteID: ae706a9db20209246814b252c7148c0a
+      internalID: 368694635
       vertices: []
       indices: 
       edges: []
@@ -842,229 +855,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 832
-        y: 492
-        width: 824
-        height: 480
-      alignment: 9
-      pivot: {x: 0.28458738, y: 0.0061458335}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cd6708d2674ac3e4fa83219266dbbf7a
-      internalID: -1455388161
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_34
-      rect:
-        serializedVersion: 2
-        x: 1660
-        y: 492
-        width: 824
-        height: 480
-      alignment: 9
-      pivot: {x: 0.28458738, y: 0.0061458335}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 294c5808c56e54746845d278f72b4de8
-      internalID: 1820668839
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_35
-      rect:
-        serializedVersion: 2
-        x: 2488
-        y: 492
-        width: 824
-        height: 480
-      alignment: 9
-      pivot: {x: 0.28458738, y: 0.008229166}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d38e7542501af4f44add22ff728d6934
-      internalID: -1680108401
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_36
-      rect:
-        serializedVersion: 2
-        x: 3316
-        y: 492
-        width: 824
-        height: 480
-      alignment: 9
-      pivot: {x: 0.28458738, y: 0.008229166}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f06ee83790884e443a227b24f5f6a295
-      internalID: -70331342
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_37
-      rect:
-        serializedVersion: 2
-        x: 4144
-        y: 492
-        width: 824
-        height: 480
-      alignment: 9
-      pivot: {x: 0.28458738, y: 0.0103125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8165bdc2ebcd70448b40732b3ee49b77
-      internalID: 1636755997
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_38
-      rect:
-        serializedVersion: 2
-        x: 4972
-        y: 492
-        width: 824
-        height: 480
-      alignment: 9
-      pivot: {x: 0.28458738, y: 0.0103125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4e7200e5bd9142a4ca3a6bdec3cf9663
-      internalID: 262225119
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_39
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 824
-        height: 480
-      alignment: 9
-      pivot: {x: 0.28458738, y: 0.0103125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b20db9fd1b45d2149a661db029491508
-      internalID: 934317681
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_40
-      rect:
-        serializedVersion: 2
-        x: 832
-        y: 4
-        width: 824
-        height: 480
-      alignment: 9
-      pivot: {x: 0.28337377, y: 0.012395834}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 628d0062d6dfb0640bc6a9468a048a6d
-      internalID: -25729917
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_41
-      rect:
-        serializedVersion: 2
-        x: 1660
-        y: 4
-        width: 824
-        height: 480
-      alignment: 9
-      pivot: {x: 0.28337377, y: 0.012395834}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 271aba724982a5749a3876a60cc6f6f2
-      internalID: -817506845
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_42
-      rect:
-        serializedVersion: 2
-        x: 3312
-        y: 8
-        width: 824
-        height: 476
-      alignment: 9
-      pivot: {x: 0.2809466, y: 0.00829832}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d7317d90afcb1f042b315c40f03adf84
-      internalID: -1941109762
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_43
-      rect:
-        serializedVersion: 2
-        x: 4140
-        y: 12
-        width: 816
-        height: 472
+        y: 2980
+        width: 408
+        height: 236
       alignment: 9
       pivot: {x: 0.27634802, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 634af9d539e3953489725126c39be2e3
-      internalID: -1021149279
+      spriteID: c27ea6841f047d4469ea32cb54701002
+      internalID: -353268298
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vanguardBreak_44
+      name: shiden.vanguardBreak_34
       rect:
         serializedVersion: 2
-        x: 4960
-        y: 16
-        width: 820
-        height: 468
+        x: 1244
+        y: 2980
+        width: 410
+        height: 234
       alignment: 9
       pivot: {x: 0.28353658, y: 0.006303419}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 926f1034a21f61941a2d2c11fc3cbaa7
-      internalID: 1104282533
+      spriteID: d6f9d6754e473e9499fdb96001b05fb7
+      internalID: 415779776
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vanguardBreak_45
+      name: shiden.vanguardBreak_35
       rect:
         serializedVersion: 2
-        x: 2488
-        y: 4
-        width: 820
-        height: 480
+        x: 2
+        y: 2980
+        width: 410
+        height: 240
       alignment: 9
       pivot: {x: 0.28841463, y: 0.0061458335}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b10e3d5d8698554199743ec2c068196
-      internalID: 1324344426
+      spriteID: d17951f4ac88b214fa039b0e20d98db0
+      internalID: -1500734886
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vanguardBreak_46
+      name: shiden.vanguardBreak_36
       rect:
         serializedVersion: 2
-        x: 1596
-        y: 992
-        width: 792
-        height: 500
+        x: 418
+        y: 2230
+        width: 396
+        height: 250
       alignment: 9
       pivot: {x: 0.3036616, y: 0.0079}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 164b146465391334db7888a25dc8fb18
-      internalID: 1951283983
+      spriteID: 163d41c6b97016648a14c1aa5977a784
+      internalID: 45172299
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vanguardBreak_47
+      name: shiden.vanguardBreak_37
       rect:
         serializedVersion: 2
-        x: 4
-        y: 976
-        width: 760
-        height: 516
-      alignment: 9
-      pivot: {x: 0.34407896, y: 0.007655039}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0e54be723ce3b6d4aa8201197d16b1a1
-      internalID: -1123316002
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_48
-      rect:
-        serializedVersion: 2
-        x: 4700
-        y: 1548
-        width: 740
-        height: 520
+        x: 1106
+        y: 1960
+        width: 370
+        height: 260
       alignment: 9
       pivot: {x: 0.36418918, y: 0.005673077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8154ad002c08a44418195bbc9d4aa887
-      internalID: -861434930
+      spriteID: 909ed2041bc310f4694ab941b27b67bf
+      internalID: 773085777
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vanguardBreak_49
+      name: shiden.vanguardBreak_38
       rect:
         serializedVersion: 2
-        x: 2476
-        y: 1544
-        width: 740
-        height: 524
+        x: 360
+        y: 1960
+        width: 370
+        height: 262
       alignment: 9
       pivot: {x: 0.36554053, y: 0.011354961}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76ebd6a826889534cb25dc882207b624
-      internalID: 373307207
+      spriteID: 47ac94347a0b0274d974b34900df015b
+      internalID: -808755918
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vanguardBreak_50
+      name: shiden.vanguardBreak_39
       rect:
         serializedVersion: 2
-        x: 3220
-        y: 1544
-        width: 736
-        height: 524
-      alignment: 9
-      pivot: {x: 0.3675272, y: 0.009446565}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51303b7d82f967b4daa569d4f665dad4
-      internalID: -631398969
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_51
-      rect:
-        serializedVersion: 2
-        x: 3960
-        y: 1544
-        width: 736
-        height: 524
+        x: 734
+        y: 1960
+        width: 368
+        height: 262
       alignment: 9
       pivot: {x: 0.3675272, y: 0.005629771}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4381599153a253249810c06fd38254d7
-      internalID: -439858823
+      spriteID: 505955fd5c9c8d644b253d70ebb51f5e
+      internalID: 105535550
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vanguardBreak_52
+      name: shiden.vanguardBreak_40
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 1536
-        width: 708
-        height: 532
+        x: 2
+        y: 1960
+        width: 354
+        height: 266
       alignment: 9
       pivot: {x: 0.3792373, y: 0.007424812}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 39823d804471f5249adaf01862729bde
-      internalID: 777853696
+      spriteID: 73229b15a7cc62c498c45fbc900cd520
+      internalID: 1104173549
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vanguardBreak_53
+      name: shiden.vanguardBreak_41
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 1532
-        width: 636
-        height: 536
+        x: 1072
+        y: 1632
+        width: 318
+        height: 268
       alignment: 9
       pivot: {x: 0.4284591, y: 0.009235075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f134efe709729d844a6bc1b40c154f7e
-      internalID: 2110334439
+      spriteID: 4b07954ce54caae4ba2b677d87fade3c
+      internalID: 842359869
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vanguardBreak_54
+      name: shiden.vanguardBreak_42
       rect:
         serializedVersion: 2
-        x: 544
-        y: 1520
-        width: 576
-        height: 548
+        x: 780
+        y: 1632
+        width: 288
+        height: 274
       alignment: 9
       pivot: {x: 0.46961805, y: 0.010857664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 13be5ac76107dd64f9118779577ebdcb
-      internalID: 749224005
+      spriteID: 43af641c746835543b7b74cb35fdb356
+      internalID: 68288887
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vanguardBreak_55
+      name: shiden.vanguardBreak_43
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1496
-        width: 536
-        height: 572
+        x: 508
+        y: 1632
+        width: 268
+        height: 286
       alignment: 9
       pivot: {x: 0.49533582, y: 0.0069055944}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,42 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88b51c8ba0e46724c89d4210fb37067e
-      internalID: -673294655
+      spriteID: bc17318e06a8e634aa467eabaf5733fd
+      internalID: 2860623
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vanguardBreak_56
+      name: shiden.vanguardBreak_44
       rect:
         serializedVersion: 2
-        x: 5412
-        y: 2256
-        width: 528
-        height: 596
-      alignment: 9
-      pivot: {x: 0.49905303, y: 0.009983221}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9c395ee6a786ff24ca2012afd8ed1131
-      internalID: -1513871634
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vanguardBreak_57
-      rect:
-        serializedVersion: 2
-        x: 4888
-        y: 2248
-        width: 520
-        height: 604
+        x: 244
+        y: 1632
+        width: 260
+        height: 302
       alignment: 9
       pivot: {x: 0.5048077, y: 0.004884106}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,8 +1108,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08b551068e13610499760e914f4a15b7
-      internalID: -1611597079
+      spriteID: cf63dc1404a4d734cbb0da79a1828a61
+      internalID: 578126906
       vertices: []
       indices: 
       edges: []
@@ -1425,40 +1152,27 @@ TextureImporter:
       shiden.vanguardBreak_21: 154797631
       shiden.vanguardBreak_22: 1005349132
       shiden.vanguardBreak_23: 172168322
-      shiden.vanguardBreak_24: -2097348642
-      shiden.vanguardBreak_25: 1644764441
-      shiden.vanguardBreak_26: 1625029090
-      shiden.vanguardBreak_27: 1286776878
-      shiden.vanguardBreak_28: 1193559085
-      shiden.vanguardBreak_29: -576015411
-      shiden.vanguardBreak_30: 1879566231
-      shiden.vanguardBreak_31: 395222222
-      shiden.vanguardBreak_32: 833962416
-      shiden.vanguardBreak_33: -1455388161
-      shiden.vanguardBreak_34: 1820668839
-      shiden.vanguardBreak_35: -1680108401
-      shiden.vanguardBreak_36: -70331342
-      shiden.vanguardBreak_37: 1636755997
-      shiden.vanguardBreak_38: 262225119
-      shiden.vanguardBreak_39: 934317681
-      shiden.vanguardBreak_40: -25729917
-      shiden.vanguardBreak_41: -817506845
-      shiden.vanguardBreak_42: -1941109762
-      shiden.vanguardBreak_43: -1021149279
-      shiden.vanguardBreak_44: 1104282533
-      shiden.vanguardBreak_45: 1324344426
-      shiden.vanguardBreak_46: 1951283983
-      shiden.vanguardBreak_47: -1123316002
-      shiden.vanguardBreak_48: -861434930
-      shiden.vanguardBreak_49: 373307207
-      shiden.vanguardBreak_50: -631398969
-      shiden.vanguardBreak_51: -439858823
-      shiden.vanguardBreak_52: 777853696
-      shiden.vanguardBreak_53: 2110334439
-      shiden.vanguardBreak_54: 749224005
-      shiden.vanguardBreak_55: -673294655
-      shiden.vanguardBreak_56: -1513871634
-      shiden.vanguardBreak_57: -1611597079
+      shiden.vanguardBreak_24: 1809749064
+      shiden.vanguardBreak_25: 632580678
+      shiden.vanguardBreak_26: 926577322
+      shiden.vanguardBreak_27: 886200303
+      shiden.vanguardBreak_28: 1350112185
+      shiden.vanguardBreak_29: -1502599945
+      shiden.vanguardBreak_30: -1800246553
+      shiden.vanguardBreak_31: -608966743
+      shiden.vanguardBreak_32: 368694635
+      shiden.vanguardBreak_33: -353268298
+      shiden.vanguardBreak_34: 415779776
+      shiden.vanguardBreak_35: -1500734886
+      shiden.vanguardBreak_36: 45172299
+      shiden.vanguardBreak_37: 773085777
+      shiden.vanguardBreak_38: -808755918
+      shiden.vanguardBreak_39: 105535550
+      shiden.vanguardBreak_40: 1104173549
+      shiden.vanguardBreak_41: 842359869
+      shiden.vanguardBreak_42: 68288887
+      shiden.vanguardBreak_43: 2860623
+      shiden.vanguardBreak_44: 578126906
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

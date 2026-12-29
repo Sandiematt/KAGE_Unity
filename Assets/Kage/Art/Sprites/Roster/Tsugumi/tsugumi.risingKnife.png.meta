@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tsugumi.risingKnife_00
       rect:
         serializedVersion: 2
-        x: 2024
-        y: 1752
-        width: 576
-        height: 612
+        x: 2148
+        y: 2
+        width: 288
+        height: 306
       alignment: 9
       pivot: {x: 0.5225694, y: 0.009150327}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tsugumi.risingKnife_01
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 1104
-        width: 580
-        height: 596
+        x: 858
+        y: 368
+        width: 290
+        height: 298
       alignment: 9
       pivot: {x: 0.4810345, y: 0.011073826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: tsugumi.risingKnife_02
       rect:
         serializedVersion: 2
-        x: 512
-        y: 524
-        width: 596
-        height: 568
+        x: 2
+        y: 676
+        width: 298
+        height: 284
       alignment: 9
       pivot: {x: 0.45973155, y: 0.008098591}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: tsugumi.risingKnife_03
       rect:
         serializedVersion: 2
-        x: 1736
-        y: 544
-        width: 588
-        height: 548
+        x: 618
+        y: 676
+        width: 280
+        height: 262
       alignment: 9
-      pivot: {x: 0.4506803, y: 0.013868613}
+      pivot: {x: 0.44642857, y: 0.01259542}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tsugumi.risingKnife_04
       rect:
         serializedVersion: 2
-        x: 2328
-        y: 568
-        width: 560
-        height: 524
+        x: 902
+        y: 676
+        width: 268
+        height: 258
       alignment: 9
-      pivot: {x: 0.44642857, y: 0.01259542}
+      pivot: {x: 0.44216418, y: 0.008914729}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tsugumi.risingKnife_05
       rect:
         serializedVersion: 2
-        x: 2892
-        y: 576
-        width: 536
-        height: 516
+        x: 1174
+        y: 676
+        width: 258
+        height: 256
       alignment: 9
-      pivot: {x: 0.44216418, y: 0.008914729}
+      pivot: {x: 0.43992248, y: 0.012890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tsugumi.risingKnife_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 516
-        height: 512
+        x: 1704
+        y: 676
+        width: 258
+        height: 252
       alignment: 9
-      pivot: {x: 0.43992248, y: 0.012890625}
+      pivot: {x: 0.4651163, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tsugumi.risingKnife_07
       rect:
         serializedVersion: 2
-        x: 524
-        y: 8
-        width: 516
-        height: 508
+        x: 1966
+        y: 676
+        width: 258
+        height: 252
       alignment: 9
-      pivot: {x: 0.4515504, y: 0.011023622}
+      pivot: {x: 0.47674417, y: 0.015079365}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tsugumi.risingKnife_08
       rect:
         serializedVersion: 2
-        x: 1592
-        y: 12
-        width: 516
-        height: 504
+        x: 2228
+        y: 676
+        width: 260
+        height: 250
       alignment: 9
-      pivot: {x: 0.4651163, y: 0.011111111}
+      pivot: {x: 0.48653847, y: 0.0112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tsugumi.risingKnife_09
       rect:
         serializedVersion: 2
-        x: 2112
-        y: 12
-        width: 516
-        height: 504
+        x: 1436
+        y: 676
+        width: 264
+        height: 252
       alignment: 9
-      pivot: {x: 0.47674417, y: 0.015079365}
+      pivot: {x: 0.4943182, y: 0.0091269845}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tsugumi.risingKnife_10
       rect:
         serializedVersion: 2
-        x: 3164
-        y: 16
-        width: 520
-        height: 500
+        x: 304
+        y: 676
+        width: 310
+        height: 276
       alignment: 9
-      pivot: {x: 0.48653847, y: 0.0112}
+      pivot: {x: 0.4516129, y: 0.013768116}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tsugumi.risingKnife_11
       rect:
         serializedVersion: 2
-        x: 2632
-        y: 12
-        width: 528
-        height: 504
+        x: 1400
+        y: 368
+        width: 294
+        height: 294
       alignment: 9
-      pivot: {x: 0.4943182, y: 0.0091269845}
+      pivot: {x: 0.49659863, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: tsugumi.risingKnife_12
       rect:
         serializedVersion: 2
-        x: 1044
-        y: 8
-        width: 544
-        height: 508
+        x: 294
+        y: 368
+        width: 284
+        height: 302
       alignment: 9
-      pivot: {x: 0.4944853, y: 0.009055118}
+      pivot: {x: 0.5193662, y: 0.007615894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: tsugumi.risingKnife_13
       rect:
         serializedVersion: 2
-        x: 1112
-        y: 540
-        width: 620
-        height: 552
+        x: 1646
+        y: 2
+        width: 266
+        height: 330
       alignment: 9
-      pivot: {x: 0.4516129, y: 0.013768116}
+      pivot: {x: 0.59398496, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: tsugumi.risingKnife_14
       rect:
         serializedVersion: 2
-        x: 2200
-        y: 1112
-        width: 588
-        height: 588
+        x: 1392
+        y: 2
+        width: 250
+        height: 338
       alignment: 9
-      pivot: {x: 0.49659863, y: 0.007823129}
+      pivot: {x: 0.634, y: 0.008284024}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,98 +458,10 @@ TextureImporter:
       name: tsugumi.risingKnife_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1096
-        width: 568
-        height: 604
-      alignment: 9
-      pivot: {x: 0.5193662, y: 0.007615894}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 70d3dd70c4b41034f83f16f24805b4cc
-      internalID: 636197840
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.risingKnife_16
-      rect:
-        serializedVersion: 2
-        x: 1476
-        y: 1744
-        width: 544
-        height: 620
-      alignment: 9
-      pivot: {x: 0.5496324, y: 0.010645161}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 42d68674258a6dc4b8f243c23e86a54b
-      internalID: -1345147934
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.risingKnife_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1704
-        width: 532
-        height: 660
-      alignment: 9
-      pivot: {x: 0.59398496, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5b63cc484d1f83143bc255a46b1a0b26
-      internalID: 1656437596
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.risingKnife_18
-      rect:
-        serializedVersion: 2
-        x: 3224
-        y: 2416
-        width: 500
-        height: 676
-      alignment: 9
-      pivot: {x: 0.634, y: 0.008284024}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f9249fa4dc62377409b54eacdfd4c264
-      internalID: 596837539
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.risingKnife_19
-      rect:
-        serializedVersion: 2
-        x: 2316
-        y: 2388
-        width: 456
-        height: 704
+        x: 934
+        y: 2
+        width: 228
+        height: 352
       alignment: 9
       pivot: {x: 0.67763156, y: 0.0107954545}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0e26845c60124d46b34dda2c95a49d1
-      internalID: 865367890
+      spriteID: 73e5af6f227fbe341a87ba4baa231a0b
+      internalID: 590762830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_20
+      name: tsugumi.risingKnife_16
       rect:
         serializedVersion: 2
-        x: 940
-        y: 2372
-        width: 468
-        height: 720
+        x: 240
+        y: 2
+        width: 234
+        height: 360
       alignment: 9
       pivot: {x: 0.65384614, y: 0.0063888887}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f79e889094d22084a90dab7dbde29965
-      internalID: 1327908115
+      spriteID: 1424830e081a0a848bacc555648f8e71
+      internalID: 707689563
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_21
+      name: tsugumi.risingKnife_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2368
-        width: 468
-        height: 724
+        x: 2
+        y: 2
+        width: 234
+        height: 362
       alignment: 9
       pivot: {x: 0.65384614, y: 0.009116022}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e96d99f7087c5847b8d19f839fabb12
-      internalID: -1794569713
+      spriteID: 8c2fc3cec45773c46a7ac70707850bb3
+      internalID: -1764320390
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_22
+      name: tsugumi.risingKnife_18
       rect:
         serializedVersion: 2
-        x: 476
-        y: 2368
-        width: 460
-        height: 724
-      alignment: 9
-      pivot: {x: 0.65434784, y: 0.010497238}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 24b937b88ddcd464ea2edfe05fd1447d
-      internalID: -866805167
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.risingKnife_23
-      rect:
-        serializedVersion: 2
-        x: 1412
-        y: 2376
-        width: 452
-        height: 716
+        x: 478
+        y: 2
+        width: 226
+        height: 358
       alignment: 9
       pivot: {x: 0.66150445, y: 0.006424581}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6d91634a5ff8014985cbe9bc09ef33c
-      internalID: -1507399791
+      spriteID: d7c80a24c2ac58f46910a48179a1d08d
+      internalID: -793706452
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_24
+      name: tsugumi.risingKnife_19
       rect:
         serializedVersion: 2
-        x: 1868
-        y: 2380
-        width: 444
-        height: 712
+        x: 708
+        y: 2
+        width: 222
+        height: 356
       alignment: 9
       pivot: {x: 0.6666667, y: 0.009269663}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 19d179a401a62e641bad102ab01024b0
-      internalID: -1966522509
+      spriteID: 7d5402b31cb01c447b4ba7d3da53d4b7
+      internalID: 1330354492
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_25
+      name: tsugumi.risingKnife_20
       rect:
         serializedVersion: 2
-        x: 2776
-        y: 2404
-        width: 444
-        height: 688
+        x: 1166
+        y: 2
+        width: 222
+        height: 344
       alignment: 9
       pivot: {x: 0.6463964, y: 0.0066860467}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6e99a60fb17b194fad95e5fa9567106
-      internalID: 754061188
+      spriteID: abf6f4fb4fe1d0342b2a47f6fbc91ce1
+      internalID: -217055501
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_26
+      name: tsugumi.risingKnife_21
       rect:
         serializedVersion: 2
-        x: 540
-        y: 1704
-        width: 456
-        height: 660
+        x: 1916
+        y: 2
+        width: 228
+        height: 330
       alignment: 9
       pivot: {x: 0.627193, y: 0.006969697}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e4f577256ff1b2438679525acf5fe71
-      internalID: 471919901
+      spriteID: 344736df2017aa0499e52c294601db0a
+      internalID: -981910468
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_27
+      name: tsugumi.risingKnife_22
       rect:
         serializedVersion: 2
-        x: 1000
-        y: 1736
-        width: 472
-        height: 628
-      alignment: 9
-      pivot: {x: 0.5995763, y: 0.008917198}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4651db9e5ece8af4fb5ff9510aa7e84a
-      internalID: 958773690
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.risingKnife_28
-      rect:
-        serializedVersion: 2
-        x: 1708
-        y: 1108
-        width: 488
-        height: 592
+        x: 1152
+        y: 368
+        width: 244
+        height: 296
       alignment: 9
       pivot: {x: 0.56557375, y: 0.012837837}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de8d0eb4d20b08a4486f34fe75b575fa
-      internalID: 1527221959
+      spriteID: 6215044686448a948abb348ea39fedbe
+      internalID: 1549700628
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_29
+      name: tsugumi.risingKnife_23
       rect:
         serializedVersion: 2
-        x: 3308
-        y: 1128
-        width: 492
-        height: 572
+        x: 2214
+        y: 368
+        width: 246
+        height: 286
       alignment: 9
       pivot: {x: 0.5487805, y: 0.00979021}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 71a09e5168bacf349bd3c7e291ae50e5
-      internalID: -1481289303
+      spriteID: c8fc3e2e406363849a684ca7b12965d4
+      internalID: 588218310
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_30
+      name: tsugumi.risingKnife_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 520
-        width: 504
-        height: 572
+        x: 1958
+        y: 368
+        width: 252
+        height: 286
       alignment: 9
       pivot: {x: 0.5277778, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e91fc55c0f13e5a44a65a7c139c509df
-      internalID: -1729970047
+      spriteID: dbba1f2afb75f724ba804644f6e4db5a
+      internalID: 98770926
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_31
+      name: tsugumi.risingKnife_25
       rect:
         serializedVersion: 2
-        x: 2792
-        y: 1112
-        width: 512
-        height: 588
+        x: 1698
+        y: 368
+        width: 256
+        height: 294
       alignment: 9
       pivot: {x: 0.5292969, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 844d5bfce61ecb94490c28a69fac2d34
-      internalID: -1973867221
+      spriteID: 078f6b3801c88f143a8854b536652055
+      internalID: -564495804
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_32
+      name: tsugumi.risingKnife_26
       rect:
         serializedVersion: 2
-        x: 576
-        y: 1096
-        width: 544
-        height: 604
+        x: 582
+        y: 368
+        width: 272
+        height: 302
       alignment: 9
       pivot: {x: 0.52205884, y: 0.012582782}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab5cb5d35800ed44d9a061f8070487a3
-      internalID: -591685906
+      spriteID: 93251281baf67794988754b44fadf0f1
+      internalID: -119823993
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.risingKnife_33
+      name: tsugumi.risingKnife_27
       rect:
         serializedVersion: 2
-        x: 2604
-        y: 1756
-        width: 560
-        height: 608
-      alignment: 9
-      pivot: {x: 0.52678573, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 300dbfc23e0df1f48a361f79d1a5b135
-      internalID: -1204379343
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.risingKnife_34
-      rect:
-        serializedVersion: 2
-        x: 3168
-        y: 1756
-        width: 576
-        height: 608
+        x: 2
+        y: 368
+        width: 288
+        height: 304
       alignment: 9
       pivot: {x: 0.5277778, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,8 +734,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 04cb01f6937292a4282d6b52046f482e
-      internalID: -1934176453
+      spriteID: 74b77b0bd1df94a4a899e7d662eb5857
+      internalID: -1461087790
       vertices: []
       indices: 
       edges: []
@@ -910,26 +769,19 @@ TextureImporter:
       tsugumi.risingKnife_12: 1073120587
       tsugumi.risingKnife_13: -1311248967
       tsugumi.risingKnife_14: 1493686827
-      tsugumi.risingKnife_15: 636197840
-      tsugumi.risingKnife_16: -1345147934
-      tsugumi.risingKnife_17: 1656437596
-      tsugumi.risingKnife_18: 596837539
-      tsugumi.risingKnife_19: 865367890
-      tsugumi.risingKnife_20: 1327908115
-      tsugumi.risingKnife_21: -1794569713
-      tsugumi.risingKnife_22: -866805167
-      tsugumi.risingKnife_23: -1507399791
-      tsugumi.risingKnife_24: -1966522509
-      tsugumi.risingKnife_25: 754061188
-      tsugumi.risingKnife_26: 471919901
-      tsugumi.risingKnife_27: 958773690
-      tsugumi.risingKnife_28: 1527221959
-      tsugumi.risingKnife_29: -1481289303
-      tsugumi.risingKnife_30: -1729970047
-      tsugumi.risingKnife_31: -1973867221
-      tsugumi.risingKnife_32: -591685906
-      tsugumi.risingKnife_33: -1204379343
-      tsugumi.risingKnife_34: -1934176453
+      tsugumi.risingKnife_15: 590762830
+      tsugumi.risingKnife_16: 707689563
+      tsugumi.risingKnife_17: -1764320390
+      tsugumi.risingKnife_18: -793706452
+      tsugumi.risingKnife_19: 1330354492
+      tsugumi.risingKnife_20: -217055501
+      tsugumi.risingKnife_21: -981910468
+      tsugumi.risingKnife_22: 1549700628
+      tsugumi.risingKnife_23: 588218310
+      tsugumi.risingKnife_24: 98770926
+      tsugumi.risingKnife_25: -564495804
+      tsugumi.risingKnife_26: -119823993
+      tsugumi.risingKnife_27: -1461087790
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

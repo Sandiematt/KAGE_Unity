@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: ward.gate_00
       rect:
         serializedVersion: 2
-        x: 3400
-        y: 2288
-        width: 648
-        height: 436
+        x: 996
+        y: 648
+        width: 324
+        height: 218
       alignment: 9
       pivot: {x: 0.38734567, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: ward.gate_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1844
-        width: 640
-        height: 432
+        x: 1706
+        y: 648
+        width: 320
+        height: 216
       alignment: 9
       pivot: {x: 0.3859375, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: ward.gate_02
       rect:
         serializedVersion: 2
-        x: 1328
-        y: 3720
-        width: 604
-        height: 492
+        x: 3056
+        y: 2
+        width: 288
+        height: 286
       alignment: 9
-      pivot: {x: 0.40397352, y: 0.007317073}
+      pivot: {x: 0.4375, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: ward.gate_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3640
-        width: 576
-        height: 572
+        x: 2776
+        y: 2
+        width: 276
+        height: 314
       alignment: 9
-      pivot: {x: 0.4375, y: 0.011538462}
+      pivot: {x: 0.4673913, y: 0.005732484}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: ward.gate_04
       rect:
         serializedVersion: 2
-        x: 3360
-        y: 4392
-        width: 552
-        height: 628
+        x: 2510
+        y: 2
+        width: 262
+        height: 340
       alignment: 9
-      pivot: {x: 0.4673913, y: 0.005732484}
+      pivot: {x: 0.5057252, y: 0.0052941176}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: ward.gate_05
       rect:
         serializedVersion: 2
-        x: 2832
-        y: 4340
-        width: 524
-        height: 680
+        x: 2258
+        y: 2
+        width: 248
+        height: 364
       alignment: 9
-      pivot: {x: 0.5057252, y: 0.0052941176}
+      pivot: {x: 0.55040324, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: ward.gate_06
       rect:
         serializedVersion: 2
-        x: 2332
-        y: 4292
-        width: 496
-        height: 728
+        x: 1778
+        y: 2
+        width: 224
+        height: 388
       alignment: 9
-      pivot: {x: 0.55040324, y: 0.0076923077}
+      pivot: {x: 0.6339286, y: 0.0046391753}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: ward.gate_07
       rect:
         serializedVersion: 2
-        x: 1360
-        y: 4264
-        width: 468
-        height: 756
+        x: 1550
+        y: 2
+        width: 224
+        height: 398
       alignment: 9
-      pivot: {x: 0.59615386, y: 0.008730159}
+      pivot: {x: 0.63839287, y: 0.0057788943}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: ward.gate_08
       rect:
         serializedVersion: 2
-        x: 908
-        y: 4244
-        width: 448
-        height: 776
+        x: 1322
+        y: 2
+        width: 224
+        height: 402
       alignment: 9
-      pivot: {x: 0.6339286, y: 0.0046391753}
+      pivot: {x: 0.63839287, y: 0.008208956}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: ward.gate_09
       rect:
         serializedVersion: 2
-        x: 456
-        y: 4224
-        width: 448
-        height: 796
+        x: 872
+        y: 2
+        width: 222
+        height: 406
       alignment: 9
-      pivot: {x: 0.63839287, y: 0.0057788943}
+      pivot: {x: 0.6328829, y: 0.0056650247}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: ward.gate_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4216
-        width: 448
-        height: 804
+        x: 1098
+        y: 2
+        width: 220
+        height: 406
       alignment: 9
-      pivot: {x: 0.63839287, y: 0.008208956}
+      pivot: {x: 0.62954545, y: 0.0044334973}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: ward.gate_11
       rect:
         serializedVersion: 2
-        x: 3476
-        y: 5036
-        width: 448
-        height: 808
+        x: 2
+        y: 2
+        width: 218
+        height: 408
       alignment: 9
-      pivot: {x: 0.6339286, y: 0.006930693}
+      pivot: {x: 0.6284404, y: 0.008088236}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: ward.gate_12
       rect:
         serializedVersion: 2
-        x: 2584
-        y: 5032
-        width: 444
-        height: 812
+        x: 224
+        y: 2
+        width: 214
+        height: 408
       alignment: 9
-      pivot: {x: 0.6328829, y: 0.0056650247}
+      pivot: {x: 0.6214953, y: 0.006862745}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: ward.gate_13
       rect:
         serializedVersion: 2
-        x: 3032
-        y: 5032
-        width: 440
-        height: 812
+        x: 442
+        y: 2
+        width: 212
+        height: 408
       alignment: 9
-      pivot: {x: 0.62954545, y: 0.0044334973}
+      pivot: {x: 0.615566, y: 0.005637255}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: ward.gate_14
       rect:
         serializedVersion: 2
-        x: 424
-        y: 5028
-        width: 436
-        height: 816
+        x: 658
+        y: 2
+        width: 210
+        height: 408
       alignment: 9
-      pivot: {x: 0.6284404, y: 0.008088236}
+      pivot: {x: 0.60952383, y: 0.004411765}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: ward.gate_15
       rect:
         serializedVersion: 2
-        x: 864
-        y: 5028
-        width: 432
-        height: 816
+        x: 2006
+        y: 2
+        width: 248
+        height: 374
       alignment: 9
-      pivot: {x: 0.625, y: 0.008088236}
+      pivot: {x: 0.5221774, y: 0.007486631}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: ward.gate_16
       rect:
         serializedVersion: 2
-        x: 1300
-        y: 5028
-        width: 428
-        height: 816
+        x: 3348
+        y: 2
+        width: 370
+        height: 262
       alignment: 9
-      pivot: {x: 0.6214953, y: 0.006862745}
+      pivot: {x: 0.36891893, y: 0.0106870225}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: ward.gate_17
       rect:
         serializedVersion: 2
-        x: 1732
-        y: 5028
-        width: 424
-        height: 816
+        x: 2
+        y: 874
+        width: 410
+        height: 188
       alignment: 9
-      pivot: {x: 0.615566, y: 0.005637255}
+      pivot: {x: 0.34390244, y: 0.017553192}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: ward.gate_18
       rect:
         serializedVersion: 2
-        x: 2160
-        y: 5028
-        width: 420
-        height: 816
+        x: 806
+        y: 874
+        width: 418
+        height: 184
       alignment: 9
-      pivot: {x: 0.60952383, y: 0.004411765}
+      pivot: {x: 0.35167465, y: 0.017934782}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: ward.gate_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5024
-        width: 416
-        height: 820
+        x: 3198
+        y: 874
+        width: 414
+        height: 178
       alignment: 9
-      pivot: {x: 0.6081731, y: 0.00804878}
+      pivot: {x: 0.36956522, y: 0.012921348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: ward.gate_20
       rect:
         serializedVersion: 2
-        x: 1832
-        y: 4272
-        width: 496
-        height: 748
+        x: 1188
+        y: 1066
+        width: 412
+        height: 176
       alignment: 9
-      pivot: {x: 0.5221774, y: 0.007486631}
+      pivot: {x: 0.36529127, y: 0.013068181}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: ward.gate_21
       rect:
         serializedVersion: 2
-        x: 584
-        y: 3688
-        width: 740
-        height: 524
+        x: 2004
+        y: 1066
+        width: 410
+        height: 174
       alignment: 9
-      pivot: {x: 0.36891893, y: 0.0106870225}
+      pivot: {x: 0.35731706, y: 0.013218391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: ward.gate_22
       rect:
         serializedVersion: 2
-        x: 1544
-        y: 1464
-        width: 820
-        height: 376
+        x: 3224
+        y: 1066
+        width: 406
+        height: 172
       alignment: 9
-      pivot: {x: 0.34390244, y: 0.017553192}
+      pivot: {x: 0.3497537, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: ward.gate_23
       rect:
         serializedVersion: 2
-        x: 3144
-        y: 1472
-        width: 836
-        height: 368
+        x: 2418
+        y: 1066
+        width: 400
+        height: 174
       alignment: 9
-      pivot: {x: 0.35167465, y: 0.017934782}
+      pivot: {x: 0.33125, y: 0.018965518}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: ward.gate_24
       rect:
         serializedVersion: 2
-        x: 1568
-        y: 1088
-        width: 836
-        height: 360
+        x: 2822
+        y: 1066
+        width: 398
+        height: 174
       alignment: 9
-      pivot: {x: 0.36124402, y: 0.012777777}
+      pivot: {x: 0.32663316, y: 0.016091954}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: ward.gate_25
       rect:
         serializedVersion: 2
-        x: 2364
-        y: 720
-        width: 828
-        height: 356
+        x: 1604
+        y: 1066
+        width: 396
+        height: 176
       alignment: 9
-      pivot: {x: 0.36956522, y: 0.012921348}
+      pivot: {x: 0.3270202, y: 0.01875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: ward.gate_26
       rect:
         serializedVersion: 2
-        x: 1576
-        y: 360
-        width: 824
-        height: 352
+        x: 2
+        y: 1066
+        width: 392
+        height: 178
       alignment: 9
-      pivot: {x: 0.36529127, y: 0.013068181}
+      pivot: {x: 0.3252551, y: 0.012921348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: ward.gate_27
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 820
-        height: 348
+        x: 794
+        y: 1066
+        width: 390
+        height: 178
       alignment: 9
-      pivot: {x: 0.35731706, y: 0.013218391}
+      pivot: {x: 0.32564104, y: 0.010112359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: ward.gate_28
       rect:
         serializedVersion: 2
-        x: 2432
-        y: 8
-        width: 812
-        height: 344
+        x: 2016
+        y: 874
+        width: 390
+        height: 180
       alignment: 9
-      pivot: {x: 0.3497537, y: 0.010465116}
+      pivot: {x: 0.32564104, y: 0.018333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,186 +766,10 @@ TextureImporter:
       name: ward.gate_29
       rect:
         serializedVersion: 2
-        x: 3248
-        y: 8
-        width: 804
-        height: 344
-      alignment: 9
-      pivot: {x: 0.34079602, y: 0.010465116}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0ab59c09951146c4dbad1542157e49ab
-      internalID: -190858391
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_30
-      rect:
-        serializedVersion: 2
-        x: 828
-        y: 4
-        width: 800
-        height: 348
-      alignment: 9
-      pivot: {x: 0.33125, y: 0.018965518}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: efa5b91b9401a8540b12ddc7a3917ce4
-      internalID: 1260184333
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_31
-      rect:
-        serializedVersion: 2
-        x: 1632
-        y: 4
-        width: 796
-        height: 348
-      alignment: 9
-      pivot: {x: 0.32663316, y: 0.016091954}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 675ff40f80c4aae408054211583b999e
-      internalID: 502179427
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_32
-      rect:
-        serializedVersion: 2
-        x: 2404
-        y: 360
-        width: 792
-        height: 352
-      alignment: 9
-      pivot: {x: 0.3270202, y: 0.01875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 91f62e523ac084e42a2c74a97a0fd327
-      internalID: 1579344571
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_33
-      rect:
-        serializedVersion: 2
-        x: 3200
-        y: 360
-        width: 788
-        height: 352
-      alignment: 9
-      pivot: {x: 0.32614213, y: 0.010227272}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1d9c5b5e7f40b25428b91390e5269905
-      internalID: -685084994
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_34
-      rect:
-        serializedVersion: 2
-        x: 3196
-        y: 720
-        width: 784
-        height: 356
-      alignment: 9
-      pivot: {x: 0.3252551, y: 0.012921348}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0b35413075d8bd4795850cbabbf8192
-      internalID: -614803969
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_35
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 356
-        width: 780
-        height: 356
-      alignment: 9
-      pivot: {x: 0.32564104, y: 0.010112359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 17dc27b17ba2db2488442ea122bc5250
-      internalID: -94379744
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_36
-      rect:
-        serializedVersion: 2
-        x: 2408
-        y: 1088
-        width: 780
-        height: 360
-      alignment: 9
-      pivot: {x: 0.32564104, y: 0.018333333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e24576e898aa3824b87285198faae747
-      internalID: 1038786432
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_37
-      rect:
-        serializedVersion: 2
-        x: 3192
-        y: 1088
-        width: 780
-        height: 360
+        x: 2410
+        y: 874
+        width: 390
+        height: 180
       alignment: 9
       pivot: {x: 0.32692307, y: 0.015555556}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 795f7d2c3f7179842890bf5db8949344
-      internalID: 102944185
+      spriteID: fa7321c767db633468a2a17fe8e83982
+      internalID: 1015475749
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_38
+      name: ward.gate_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 716
-        width: 780
-        height: 360
+        x: 2804
+        y: 874
+        width: 390
+        height: 180
       alignment: 9
       pivot: {x: 0.32820514, y: 0.018333333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9d185b030f10f84c918ff665cf9394b
-      internalID: -246288999
+      spriteID: 83d4702baa232cb44a6ceb937456900e
+      internalID: -1694410543
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_39
+      name: ward.gate_31
       rect:
         serializedVersion: 2
-        x: 788
-        y: 716
-        width: 784
-        height: 360
-      alignment: 9
-      pivot: {x: 0.32908162, y: 0.018333333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cd335f82d65d12944946c5974db183d5
-      internalID: -2060105519
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_40
-      rect:
-        serializedVersion: 2
-        x: 788
-        y: 356
-        width: 784
-        height: 356
+        x: 398
+        y: 1066
+        width: 392
+        height: 178
       alignment: 9
       pivot: {x: 0.33035713, y: 0.010112359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7bf55d66a1d725b4eae5d849423ef34c
-      internalID: -834153037
+      spriteID: 98d391970e2550440847c3aeef8e669b
+      internalID: 1835933219
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_41
+      name: ward.gate_32
       rect:
         serializedVersion: 2
-        x: 1576
-        y: 716
-        width: 784
-        height: 360
+        x: 1620
+        y: 874
+        width: 392
+        height: 180
       alignment: 9
       pivot: {x: 0.33035713, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b8cf2c747a1eed43b876b6e1913ea30
-      internalID: -52746068
+      spriteID: 300cf43f6f7f8574baea68cf197016eb
+      internalID: -471186897
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_42
+      name: ward.gate_33
       rect:
         serializedVersion: 2
-        x: 784
-        y: 1084
-        width: 780
-        height: 364
-      alignment: 9
-      pivot: {x: 0.33205128, y: 0.00989011}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c5c4528136da8f940be0363d637dea8c
-      internalID: -1247057759
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_43
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1080
-        width: 776
-        height: 368
+        x: 1228
+        y: 874
+        width: 388
+        height: 184
       alignment: 9
       pivot: {x: 0.33247423, y: 0.009782609}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: edd083a1226bedf4ba9500c105f0dead
-      internalID: -1672981405
+      spriteID: 2444bf8f5d6c2264fafcc638a22706b4
+      internalID: 776603478
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_44
+      name: ward.gate_34
       rect:
         serializedVersion: 2
-        x: 2368
-        y: 1464
-        width: 772
-        height: 376
+        x: 416
+        y: 874
+        width: 386
+        height: 188
       alignment: 9
       pivot: {x: 0.3341969, y: 0.012234042}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b9dff9c74303ab34b8ab57b93ad36cbb
-      internalID: -1727924553
+      spriteID: 791ef97655eb52b4cac0f012169b53a8
+      internalID: -166722525
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_45
+      name: ward.gate_35
       rect:
         serializedVersion: 2
-        x: 772
-        y: 1456
-        width: 768
-        height: 384
+        x: 3182
+        y: 648
+        width: 384
+        height: 192
       alignment: 9
       pivot: {x: 0.3359375, y: 0.014583333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2502cb82e2d498343a7ab9e8dd9046be
-      internalID: 518790390
+      spriteID: a45fb1e345e098e41938bad6ea58c08c
+      internalID: -314284819
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_46
+      name: ward.gate_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1452
-        width: 764
-        height: 388
+        x: 2796
+        y: 648
+        width: 382
+        height: 194
       alignment: 9
       pivot: {x: 0.33769634, y: 0.0092783505}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e5691b6b2d2e5434092dfe372da2f418
-      internalID: 1325129046
+      spriteID: c7157a25393fdb540a215e552db466ca
+      internalID: 225116293
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_47
+      name: ward.gate_37
       rect:
         serializedVersion: 2
-        x: 2932
-        y: 1876
-        width: 760
-        height: 400
+        x: 2412
+        y: 648
+        width: 380
+        height: 200
       alignment: 9
       pivot: {x: 0.34342104, y: 0.0115}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 56fb60a21db37e24fb13f9ce0e5ea560
-      internalID: -1097444701
+      spriteID: 77860a4ab9b881740810473927723d81
+      internalID: 648662370
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_48
+      name: ward.gate_38
       rect:
         serializedVersion: 2
-        x: 2168
-        y: 1868
-        width: 760
-        height: 408
-      alignment: 9
-      pivot: {x: 0.34605262, y: 0.00882353}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe4ffec199a6e9b45ae5622833494e6e
-      internalID: 1434915288
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_49
-      rect:
-        serializedVersion: 2
-        x: 1408
-        y: 1856
-        width: 756
-        height: 420
+        x: 2030
+        y: 648
+        width: 378
+        height: 210
       alignment: 9
       pivot: {x: 0.3531746, y: 0.013333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 24fdd58dce9cb4b4b84bed39422d45ec
-      internalID: 846539925
+      spriteID: 8a447d5623fabea48bac9ed5832a07e3
+      internalID: -2052086662
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_50
+      name: ward.gate_39
       rect:
         serializedVersion: 2
-        x: 648
-        y: 1844
-        width: 756
-        height: 432
+        x: 1324
+        y: 648
+        width: 378
+        height: 216
       alignment: 9
       pivot: {x: 0.35978836, y: 0.015277778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd7cf1631c485dc498011d9c96537e52
-      internalID: 1883099753
+      spriteID: 62c770230ec121b4b8a597af78c31562
+      internalID: 807815966
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_51
+      name: ward.gate_40
       rect:
         serializedVersion: 2
-        x: 668
-        y: 2284
-        width: 760
-        height: 440
-      alignment: 9
-      pivot: {x: 0.36578947, y: 0.008181818}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1c73d67e6f6ff674babebfbeedb8db28
-      internalID: -479015014
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_52
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2728
-        width: 760
-        height: 448
+        x: 2280
+        y: 414
+        width: 380
+        height: 224
       alignment: 9
       pivot: {x: 0.37236843, y: 0.008035715}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc353607479efd94392d10657a875f2b
-      internalID: -1373359368
+      spriteID: 0207c631d966f094cbb24a72a7b86cdb
+      internalID: 1829185563
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_53
+      name: ward.gate_41
       rect:
         serializedVersion: 2
-        x: 1516
-        y: 3184
-        width: 760
-        height: 452
+        x: 1142
+        y: 414
+        width: 380
+        height: 226
       alignment: 9
       pivot: {x: 0.37763157, y: 0.0123893805}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 486d32a02489e5948893c565f8bb6b89
-      internalID: -339535631
+      spriteID: e994a2fe2317d0145bcf7b14b28e9006
+      internalID: 9238902
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_54
+      name: ward.gate_42
       rect:
         serializedVersion: 2
-        x: 2280
-        y: 3184
-        width: 760
-        height: 452
+        x: 1526
+        y: 414
+        width: 380
+        height: 226
       alignment: 9
       pivot: {x: 0.38157895, y: 0.010176991}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa94f2cb9676c8542bb21c87d426c241
-      internalID: -545789548
+      spriteID: 1ef32cbc74c73b44d88eec119bad0c05
+      internalID: -833266598
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_55
+      name: ward.gate_43
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3180
-        width: 760
-        height: 456
+        x: 382
+        y: 414
+        width: 380
+        height: 228
       alignment: 9
       pivot: {x: 0.3868421, y: 0.012280702}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,42 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: faba479845e6d28478308e57998c01ab
-      internalID: -1648450875
+      spriteID: 2381c1ff95367f94bbfe549576f891e3
+      internalID: 1025418363
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_56
+      name: ward.gate_44
       rect:
         serializedVersion: 2
-        x: 1936
-        y: 3752
-        width: 756
-        height: 460
-      alignment: 9
-      pivot: {x: 0.39417988, y: 0.014347826}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bb3e5da59dea65c4d9b326ae34b92a1f
-      internalID: -1421913580
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_57
-      rect:
-        serializedVersion: 2
-        x: 2696
-        y: 3752
-        width: 752
-        height: 460
+        x: 2
+        y: 414
+        width: 376
+        height: 230
       alignment: 9
       pivot: {x: 0.3962766, y: 0.014347826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d2bc4170b438c7f478b39951074a612e
-      internalID: 1476365193
+      spriteID: 916e08011cf00a242add04fc950f1662
+      internalID: -1871187769
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_58
+      name: ward.gate_45
       rect:
         serializedVersion: 2
-        x: 768
-        y: 3180
-        width: 744
-        height: 456
+        x: 766
+        y: 414
+        width: 372
+        height: 228
       alignment: 9
       pivot: {x: 0.40053764, y: 0.012280702}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7aefe71089b3a774daa03bc9f706d41e
-      internalID: -1152830627
+      spriteID: 0c7c62390a84a084b835ad144f383bdf
+      internalID: 1127690011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_59
+      name: ward.gate_46
       rect:
         serializedVersion: 2
-        x: 3044
-        y: 3184
-        width: 732
-        height: 452
+        x: 1910
+        y: 414
+        width: 366
+        height: 226
       alignment: 9
       pivot: {x: 0.40300545, y: 0.010176991}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0cb4d283749b83641a4eadc2d8ca3305
-      internalID: -1617520321
+      spriteID: 6f36b97ed3d8e784e9193e4e1db1f7f1
+      internalID: -1994899596
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_60
+      name: ward.gate_47
       rect:
         serializedVersion: 2
-        x: 768
-        y: 2728
-        width: 716
-        height: 448
+        x: 2664
+        y: 414
+        width: 358
+        height: 224
       alignment: 9
       pivot: {x: 0.40642458, y: 0.010267857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,42 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f3810ff580e2144dae4caccaf648f1e
-      internalID: -762105410
+      spriteID: e6f723f34a0208542a03dece25a8c17d
+      internalID: 320476762
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_61
+      name: ward.gate_48
       rect:
         serializedVersion: 2
-        x: 1488
-        y: 2728
-        width: 704
-        height: 448
-      alignment: 9
-      pivot: {x: 0.40767047, y: 0.014732143}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 08da26e9311a3f240ba0b3bc856e89fe
-      internalID: 181658435
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_62
-      rect:
-        serializedVersion: 2
-        x: 2196
-        y: 2732
-        width: 692
-        height: 444
+        x: 3026
+        y: 414
+        width: 346
+        height: 222
       alignment: 9
       pivot: {x: 0.40751445, y: 0.008108108}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1491,20 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4bf7f9e4ee6603f43a2072684edd8834
-      internalID: -400033271
+      spriteID: e8d2a399a5757b3478c9e35fd04c4e8d
+      internalID: 876235314
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_63
+      name: ward.gate_49
       rect:
         serializedVersion: 2
-        x: 2892
-        y: 2732
-        width: 676
-        height: 444
+        x: 3376
+        y: 414
+        width: 338
+        height: 222
       alignment: 9
       pivot: {x: 0.40828404, y: 0.012612613}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d335dd0aa4d26dd4992fcc7585e3d1f5
-      internalID: 1731569806
+      spriteID: e9185594c574c15488b011317709381a
+      internalID: -1604709595
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_64
+      name: ward.gate_50
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2280
-        width: 660
-        height: 444
+        x: 2
+        y: 648
+        width: 330
+        height: 222
       alignment: 9
       pivot: {x: 0.4090909, y: 0.014864865}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1535,42 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 688a0d87453220b418ca09a7088bd86a
-      internalID: -1647616457
+      spriteID: 65053a0ad40f15644bbb21162721b34d
+      internalID: -1548223211
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_65
+      name: ward.gate_51
       rect:
         serializedVersion: 2
-        x: 1432
-        y: 2284
-        width: 652
-        height: 440
-      alignment: 9
-      pivot: {x: 0.40644172, y: 0.008181818}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8ea45ef6d9b2af14c8012a5c2231a074
-      internalID: 545597979
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.gate_66
-      rect:
-        serializedVersion: 2
-        x: 2088
-        y: 2284
-        width: 652
-        height: 440
+        x: 336
+        y: 648
+        width: 326
+        height: 220
       alignment: 9
       pivot: {x: 0.398773, y: 0.008181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1579,20 +1262,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 174929ba2321b6e4baecf6aeaff6fe48
-      internalID: 1686046258
+      spriteID: 047f3942973abf545b247ab7d25ab76e
+      internalID: 1765690557
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.gate_67
+      name: ward.gate_52
       rect:
         serializedVersion: 2
-        x: 2744
-        y: 2284
-        width: 652
-        height: 440
+        x: 666
+        y: 648
+        width: 326
+        height: 220
       alignment: 9
       pivot: {x: 0.39263803, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1601,8 +1284,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 78e877f56e226b24a9d25bc4f5b3ab2b
-      internalID: -545209992
+      spriteID: 610638c721128fe4b89e57053f518a86
+      internalID: -397670824
       vertices: []
       indices: 
       edges: []
@@ -1650,45 +1333,30 @@ TextureImporter:
       ward.gate_26: 1524828295
       ward.gate_27: -63476794
       ward.gate_28: 461959075
-      ward.gate_29: -190858391
-      ward.gate_30: 1260184333
-      ward.gate_31: 502179427
-      ward.gate_32: 1579344571
-      ward.gate_33: -685084994
-      ward.gate_34: -614803969
-      ward.gate_35: -94379744
-      ward.gate_36: 1038786432
-      ward.gate_37: 102944185
-      ward.gate_38: -246288999
-      ward.gate_39: -2060105519
-      ward.gate_40: -834153037
-      ward.gate_41: -52746068
-      ward.gate_42: -1247057759
-      ward.gate_43: -1672981405
-      ward.gate_44: -1727924553
-      ward.gate_45: 518790390
-      ward.gate_46: 1325129046
-      ward.gate_47: -1097444701
-      ward.gate_48: 1434915288
-      ward.gate_49: 846539925
-      ward.gate_50: 1883099753
-      ward.gate_51: -479015014
-      ward.gate_52: -1373359368
-      ward.gate_53: -339535631
-      ward.gate_54: -545789548
-      ward.gate_55: -1648450875
-      ward.gate_56: -1421913580
-      ward.gate_57: 1476365193
-      ward.gate_58: -1152830627
-      ward.gate_59: -1617520321
-      ward.gate_60: -762105410
-      ward.gate_61: 181658435
-      ward.gate_62: -400033271
-      ward.gate_63: 1731569806
-      ward.gate_64: -1647616457
-      ward.gate_65: 545597979
-      ward.gate_66: 1686046258
-      ward.gate_67: -545209992
+      ward.gate_29: 1015475749
+      ward.gate_30: -1694410543
+      ward.gate_31: 1835933219
+      ward.gate_32: -471186897
+      ward.gate_33: 776603478
+      ward.gate_34: -166722525
+      ward.gate_35: -314284819
+      ward.gate_36: 225116293
+      ward.gate_37: 648662370
+      ward.gate_38: -2052086662
+      ward.gate_39: 807815966
+      ward.gate_40: 1829185563
+      ward.gate_41: 9238902
+      ward.gate_42: -833266598
+      ward.gate_43: 1025418363
+      ward.gate_44: -1871187769
+      ward.gate_45: 1127690011
+      ward.gate_46: -1994899596
+      ward.gate_47: 320476762
+      ward.gate_48: 876235314
+      ward.gate_49: -1604709595
+      ward.gate_50: -1548223211
+      ward.gate_51: 1765690557
+      ward.gate_52: -397670824
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

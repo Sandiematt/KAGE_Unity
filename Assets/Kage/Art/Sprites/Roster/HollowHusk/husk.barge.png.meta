@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: husk.barge_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2392
-        width: 412
-        height: 492
+        x: 694
+        y: 272
+        width: 206
+        height: 246
       alignment: 9
       pivot: {x: 0.47815534, y: 0.006707317}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: husk.barge_01
       rect:
         serializedVersion: 2
-        x: 1736
-        y: 3408
-        width: 416
-        height: 512
+        x: 2418
+        y: 2
+        width: 208
+        height: 256
       alignment: 9
       pivot: {x: 0.52403843, y: 0.0025390624}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: husk.barge_02
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 3400
-        width: 408
-        height: 520
+        x: 2220
+        y: 2
+        width: 194
+        height: 262
       alignment: 9
-      pivot: {x: 0.5857843, y: 0.0025}
+      pivot: {x: 0.6159794, y: 0.00629771}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: husk.barge_03
       rect:
         serializedVersion: 2
-        x: 924
-        y: 4460
-        width: 388
-        height: 524
+        x: 2012
+        y: 2
+        width: 204
+        height: 262
       alignment: 9
-      pivot: {x: 0.6159794, y: 0.00629771}
+      pivot: {x: 0.60784316, y: 0.004389313}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: husk.barge_04
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 4460
-        width: 408
-        height: 524
+        x: 1796
+        y: 2
+        width: 212
+        height: 262
       alignment: 9
-      pivot: {x: 0.60784316, y: 0.004389313}
+      pivot: {x: 0.6037736, y: 0.002480916}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: husk.barge_05
       rect:
         serializedVersion: 2
-        x: 1728
-        y: 4460
-        width: 424
-        height: 524
+        x: 1576
+        y: 2
+        width: 216
+        height: 262
       alignment: 9
-      pivot: {x: 0.6037736, y: 0.002480916}
+      pivot: {x: 0.6041667, y: 0.002480916}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: husk.barge_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3924
-        width: 432
-        height: 524
+        x: 466
+        y: 2
+        width: 218
+        height: 262
       alignment: 9
-      pivot: {x: 0.6041667, y: 0.002480916}
+      pivot: {x: 0.603211, y: 0.002480916}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: husk.barge_07
       rect:
         serializedVersion: 2
-        x: 440
-        y: 3924
-        width: 432
-        height: 524
+        x: 688
+        y: 2
+        width: 218
+        height: 262
       alignment: 9
-      pivot: {x: 0.6064815, y: 0.002480916}
+      pivot: {x: 0.6055046, y: 0.002480916}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: husk.barge_08
       rect:
         serializedVersion: 2
-        x: 876
-        y: 3924
-        width: 436
-        height: 524
+        x: 910
+        y: 2
+        width: 218
+        height: 262
       alignment: 9
-      pivot: {x: 0.603211, y: 0.002480916}
+      pivot: {x: 0.60779816, y: 0.002480916}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: husk.barge_09
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 3924
-        width: 436
-        height: 524
+        x: 1132
+        y: 2
+        width: 218
+        height: 262
       alignment: 9
-      pivot: {x: 0.6055046, y: 0.002480916}
+      pivot: {x: 0.61009175, y: 0.002480916}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: husk.barge_10
       rect:
         serializedVersion: 2
-        x: 1756
-        y: 3924
-        width: 436
-        height: 524
+        x: 1354
+        y: 2
+        width: 218
+        height: 262
       alignment: 9
-      pivot: {x: 0.6055046, y: 0.002480916}
+      pivot: {x: 0.6146789, y: 0.002480916}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: husk.barge_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3396
-        width: 436
-        height: 524
+        x: 2
+        y: 2
+        width: 224
+        height: 266
       alignment: 9
-      pivot: {x: 0.60779816, y: 0.002480916}
+      pivot: {x: 0.60491073, y: 0.002443609}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: husk.barge_12
       rect:
         serializedVersion: 2
-        x: 444
-        y: 3396
-        width: 436
-        height: 524
+        x: 230
+        y: 2
+        width: 232
+        height: 264
       alignment: 9
-      pivot: {x: 0.61009175, y: 0.002480916}
+      pivot: {x: 0.5625, y: 0.0005681818}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: husk.barge_13
       rect:
         serializedVersion: 2
-        x: 884
-        y: 3396
-        width: 436
-        height: 524
+        x: 2
+        y: 272
+        width: 244
+        height: 250
       alignment: 9
-      pivot: {x: 0.6146789, y: 0.002480916}
+      pivot: {x: 0.5163934, y: 0.0066}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: husk.barge_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4452
-        width: 448
-        height: 532
+        x: 2630
+        y: 2
+        width: 252
+        height: 252
       alignment: 9
-      pivot: {x: 0.60491073, y: 0.002443609}
+      pivot: {x: 0.50793654, y: 0.008531746}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: husk.barge_15
       rect:
         serializedVersion: 2
-        x: 456
-        y: 4456
-        width: 464
-        height: 528
+        x: 904
+        y: 272
+        width: 258
+        height: 244
       alignment: 9
-      pivot: {x: 0.5625, y: 0.0005681818}
+      pivot: {x: 0.5, y: 0.004713115}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: husk.barge_16
       rect:
         serializedVersion: 2
-        x: 512
-        y: 2892
-        width: 472
-        height: 500
+        x: 1812
+        y: 272
+        width: 252
+        height: 238
       alignment: 9
-      pivot: {x: 0.5211864, y: 0.0086}
+      pivot: {x: 0.48809522, y: 0.006932773}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: husk.barge_17
       rect:
         serializedVersion: 2
-        x: 988
-        y: 2892
-        width: 488
-        height: 500
+        x: 2522
+        y: 272
+        width: 248
+        height: 236
       alignment: 9
-      pivot: {x: 0.5163934, y: 0.0066}
+      pivot: {x: 0.47580644, y: 0.0006355932}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: husk.barge_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2888
-        width: 504
-        height: 504
+        x: 2774
+        y: 272
+        width: 242
+        height: 236
       alignment: 9
-      pivot: {x: 0.50793654, y: 0.008531746}
+      pivot: {x: 0.46694216, y: 0.0027542373}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: husk.barge_19
       rect:
         serializedVersion: 2
-        x: 864
-        y: 2396
-        width: 516
-        height: 488
+        x: 2544
+        y: 526
+        width: 238
+        height: 230
       alignment: 9
-      pivot: {x: 0.5, y: 0.004713115}
+      pivot: {x: 0.47268906, y: 0.009347826}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: husk.barge_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1908
-        width: 512
-        height: 480
+        x: 2786
+        y: 526
+        width: 238
+        height: 230
       alignment: 9
-      pivot: {x: 0.49609375, y: 0.000625}
+      pivot: {x: 0.47478992, y: 0.002826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,142 +590,10 @@ TextureImporter:
       name: husk.barge_21
       rect:
         serializedVersion: 2
-        x: 932
-        y: 1912
-        width: 504
-        height: 476
-      alignment: 9
-      pivot: {x: 0.48809522, y: 0.006932773}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bbe93e8dc9219f7469537b4676470036
-      internalID: 1166604602
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.barge_22
-      rect:
-        serializedVersion: 2
-        x: 452
-        y: 1432
-        width: 496
-        height: 472
-      alignment: 9
-      pivot: {x: 0.47580644, y: 0.0006355932}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bd89ba4b21af17f4f8aa8b039f2eb31e
-      internalID: 1321349399
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.barge_23
-      rect:
-        serializedVersion: 2
-        x: 952
-        y: 1432
-        width: 484
-        height: 472
-      alignment: 9
-      pivot: {x: 0.46694216, y: 0.0027542373}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2ec30d4878ada7a428dd2a03f3fd1353
-      internalID: -1634407520
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.barge_24
-      rect:
-        serializedVersion: 2
-        x: 908
-        y: 480
-        width: 480
-        height: 468
-      alignment: 9
-      pivot: {x: 0.46666667, y: 0.009188035}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: da44eab326688e248a725c99499dd0c1
-      internalID: -1789785009
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.barge_25
-      rect:
-        serializedVersion: 2
-        x: 1396
-        y: 12
-        width: 476
-        height: 460
-      alignment: 9
-      pivot: {x: 0.47268906, y: 0.009347826}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 38402f1c64e91f94ebc83f0e866b8571
-      internalID: 351452255
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.barge_26
-      rect:
-        serializedVersion: 2
-        x: 1876
-        y: 12
-        width: 476
-        height: 460
-      alignment: 9
-      pivot: {x: 0.47478992, y: 0.002826087}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6e493cde0285125449cdc81882e6074d
-      internalID: 1440130322
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.barge_27
-      rect:
-        serializedVersion: 2
-        x: 460
-        y: 8
-        width: 468
-        height: 464
+        x: 2072
+        y: 526
+        width: 234
+        height: 232
       alignment: 9
       pivot: {x: 0.48290598, y: 0.007112069}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fcebc56462db04a4aabc0263b4d86bb9
-      internalID: -1148340348
+      spriteID: 552dee7b9d850a44b9d86348d6884fb7
+      internalID: -558620486
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_28
+      name: husk.barge_22
       rect:
         serializedVersion: 2
-        x: 932
-        y: 8
-        width: 460
-        height: 464
+        x: 2310
+        y: 526
+        width: 230
+        height: 232
       alignment: 9
       pivot: {x: 0.49565217, y: 0.0049568964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e90d6e6013e27c043897dfc750a75921
-      internalID: 1424946477
+      spriteID: 2bc7989f1d543c44b9d0c681bda09811
+      internalID: 1890640367
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_29
+      name: husk.barge_23
       rect:
         serializedVersion: 2
-        x: 1392
-        y: 480
-        width: 460
-        height: 468
+        x: 1608
+        y: 526
+        width: 230
+        height: 234
       alignment: 9
       pivot: {x: 0.4978261, y: 0.009188035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a46e82ab54188844c886963b90562fe2
-      internalID: 1881083490
+      spriteID: c8f6d3cdef454a9458c318931ca53079
+      internalID: -22427726
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_30
+      name: husk.barge_24
       rect:
         serializedVersion: 2
-        x: 1856
-        y: 480
-        width: 456
-        height: 468
-      alignment: 9
-      pivot: {x: 0.5065789, y: 0.00491453}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 94458f0d7e37537438cd541c69c45b7c
-      internalID: -1833087485
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.barge_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 452
-        height: 468
+        x: 1842
+        y: 526
+        width: 226
+        height: 234
       alignment: 9
       pivot: {x: 0.51106197, y: 0.0027777778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d89b1b911f470a44bb435a6ca4b8bc06
-      internalID: 467615277
+      spriteID: 7c3334091c42a7842945c43b2a68e2d6
+      internalID: 128332962
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_32
+      name: husk.barge_25
       rect:
         serializedVersion: 2
-        x: 1440
-        y: 1432
-        width: 452
-        height: 472
+        x: 2
+        y: 526
+        width: 226
+        height: 236
       alignment: 9
       pivot: {x: 0.5132743, y: 0.0091101695}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53fdf3abfb7dd96459a84d2d78ed9584
-      internalID: -1523685824
+      spriteID: 8b2bb35c900d4d344b2255df3dcd5d6f
+      internalID: 1614560582
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_33
+      name: husk.barge_26
       rect:
         serializedVersion: 2
-        x: 1896
-        y: 1432
-        width: 452
-        height: 472
+        x: 232
+        y: 526
+        width: 226
+        height: 236
       alignment: 9
       pivot: {x: 0.5154867, y: 0.0091101695}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f38e54c852b763e45bd1aaf0fa8d169d
-      internalID: 1222466816
+      spriteID: d44760a9ba814a948bb49f87cf1a820b
+      internalID: 435662342
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_34
+      name: husk.barge_27
       rect:
         serializedVersion: 2
-        x: 4
-        y: 952
-        width: 452
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5154867, y: 0.0069915256}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0837af661561d60478a63caee411eb2c
-      internalID: 1770013340
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.barge_35
-      rect:
-        serializedVersion: 2
-        x: 460
-        y: 952
-        width: 452
-        height: 472
+        x: 462
+        y: 526
+        width: 226
+        height: 236
       alignment: 9
       pivot: {x: 0.5176991, y: 0.0069915256}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: db7aa48ac6545b1408055df43beffbc1
-      internalID: 1049115918
+      spriteID: 6089043eac9315b408387e0c3842d5ad
+      internalID: 1408741159
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_36
+      name: husk.barge_28
       rect:
         serializedVersion: 2
-        x: 916
-        y: 952
-        width: 452
-        height: 472
+        x: 692
+        y: 526
+        width: 226
+        height: 236
       alignment: 9
       pivot: {x: 0.5176991, y: 0.0069915256}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1a91dd140edfedd478e1010adaddf766
-      internalID: 890596539
+      spriteID: 37f8701fdf6f5954d88d9174a8a7f377
+      internalID: 1206238313
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_37
+      name: husk.barge_29
       rect:
         serializedVersion: 2
-        x: 1372
-        y: 952
-        width: 452
-        height: 472
+        x: 922
+        y: 526
+        width: 226
+        height: 236
       alignment: 9
       pivot: {x: 0.5199115, y: 0.0048728813}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 078be3db570c1e94ab94b82d19dc8375
-      internalID: 2013616110
+      spriteID: cfeaef963529bc44da6ee4b9cd61bcb7
+      internalID: -1508543238
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_38
+      name: husk.barge_30
       rect:
         serializedVersion: 2
-        x: 1828
-        y: 952
-        width: 448
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5245536, y: 0.0048728813}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f4423b1e85e63114983a8ea1568ed5c9
-      internalID: -1796744581
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.barge_39
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 476
-        width: 448
-        height: 472
+        x: 1152
+        y: 526
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.52678573, y: 0.0027542373}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 561d63d1efaf58149b107cebd92ff085
-      internalID: -251929729
+      spriteID: 45dc11aef39d0b543b71d559b007f09c
+      internalID: 1699779991
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_40
+      name: husk.barge_31
       rect:
         serializedVersion: 2
-        x: 456
-        y: 476
-        width: 448
-        height: 472
+        x: 1380
+        y: 526
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.52901787, y: 0.0027542373}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9e7ad3de0f886747adfc598d154600a
-      internalID: -1184987557
+      spriteID: 24a4165334de33e41aa4b17eaa6588f1
+      internalID: 1515156158
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_41
+      name: husk.barge_32
       rect:
         serializedVersion: 2
-        x: 1440
-        y: 1912
-        width: 448
-        height: 476
+        x: 2068
+        y: 272
+        width: 224
+        height: 238
       alignment: 9
       pivot: {x: 0.52901787, y: 0.009033614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fb9f34c4654cba245bb208efe136183f
-      internalID: -753569254
+      spriteID: 12f3b7513f28df44ea317ef71de1d5e6
+      internalID: -2037562343
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_42
+      name: husk.barge_33
       rect:
         serializedVersion: 2
-        x: 1892
-        y: 1912
-        width: 448
-        height: 476
-      alignment: 9
-      pivot: {x: 0.53125, y: 0.009033614}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 120ea44f8d6f81e46afd2d95794b17de
-      internalID: -1549379204
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.barge_43
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1428
-        width: 444
-        height: 476
+        x: 2296
+        y: 272
+        width: 222
+        height: 238
       alignment: 9
       pivot: {x: 0.5315315, y: 0.0027310925}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4161be1f4ab3bf843970ee7465298912
-      internalID: 107442369
+      spriteID: 4114cc0d554cb284f9f22bc674d3369d
+      internalID: -730228643
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_44
+      name: husk.barge_34
       rect:
         serializedVersion: 2
-        x: 1804
-        y: 2400
-        width: 444
-        height: 484
+        x: 1378
+        y: 272
+        width: 222
+        height: 242
       alignment: 9
       pivot: {x: 0.5225225, y: 0.0026859504}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d81d5e84547d7e249868f0ac3407c3e4
-      internalID: -795986894
+      spriteID: 8b8b3a9c4ada9ab4282fa212bf1b3d80
+      internalID: 737420557
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_45
+      name: husk.barge_35
       rect:
         serializedVersion: 2
-        x: 420
-        y: 2392
-        width: 440
-        height: 492
+        x: 470
+        y: 272
+        width: 220
+        height: 246
       alignment: 9
       pivot: {x: 0.5113636, y: 0.004674797}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06ab38c9f895d1e48ab3ed766530b9c5
-      internalID: -1640380199
+      spriteID: 685f1f6e9efc10148941485067d3dd4c
+      internalID: 223048305
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_46
+      name: husk.barge_36
       rect:
         serializedVersion: 2
-        x: 1480
-        y: 2896
-        width: 432
-        height: 496
+        x: 250
+        y: 272
+        width: 216
+        height: 248
       alignment: 9
       pivot: {x: 0.5023148, y: 0.0046370965}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9c19233c15cf0e9429d3eb8442f5972e
-      internalID: -1813556630
+      spriteID: cee017d80c8c5b240a1ed21efee313f8
+      internalID: -568595117
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_47
+      name: husk.barge_37
       rect:
         serializedVersion: 2
-        x: 1916
-        y: 2896
-        width: 424
-        height: 496
-      alignment: 9
-      pivot: {x: 0.48820755, y: 0.008669355}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e7d89def2657f2b48884f3c9cec2f0cc
-      internalID: -1218091424
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.barge_48
-      rect:
-        serializedVersion: 2
-        x: 1384
-        y: 2396
-        width: 416
-        height: 488
+        x: 1166
+        y: 272
+        width: 208
+        height: 244
       alignment: 9
       pivot: {x: 0.47596154, y: 0.006762295}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: acb46d1fcdcf4c2439d680d1b2dc7c9a
-      internalID: -1958427078
+      spriteID: c60af712c736c1643982c7bac5fac47e
+      internalID: 511606955
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.barge_49
+      name: husk.barge_38
       rect:
         serializedVersion: 2
-        x: 520
-        y: 1908
-        width: 408
-        height: 480
+        x: 1604
+        y: 272
+        width: 204
+        height: 240
       alignment: 9
       pivot: {x: 0.46813726, y: 0.006875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,8 +976,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a32b295ae60782408c98943b7118fca
-      internalID: 1528747960
+      spriteID: fd52d46f69f203a44bcf299753f6223c
+      internalID: -813566076
       vertices: []
       indices: 
       edges: []
@@ -1246,35 +1017,24 @@ TextureImporter:
       husk.barge_18: 1601246164
       husk.barge_19: 76999303
       husk.barge_20: 1473304550
-      husk.barge_21: 1166604602
-      husk.barge_22: 1321349399
-      husk.barge_23: -1634407520
-      husk.barge_24: -1789785009
-      husk.barge_25: 351452255
-      husk.barge_26: 1440130322
-      husk.barge_27: -1148340348
-      husk.barge_28: 1424946477
-      husk.barge_29: 1881083490
-      husk.barge_30: -1833087485
-      husk.barge_31: 467615277
-      husk.barge_32: -1523685824
-      husk.barge_33: 1222466816
-      husk.barge_34: 1770013340
-      husk.barge_35: 1049115918
-      husk.barge_36: 890596539
-      husk.barge_37: 2013616110
-      husk.barge_38: -1796744581
-      husk.barge_39: -251929729
-      husk.barge_40: -1184987557
-      husk.barge_41: -753569254
-      husk.barge_42: -1549379204
-      husk.barge_43: 107442369
-      husk.barge_44: -795986894
-      husk.barge_45: -1640380199
-      husk.barge_46: -1813556630
-      husk.barge_47: -1218091424
-      husk.barge_48: -1958427078
-      husk.barge_49: 1528747960
+      husk.barge_21: -558620486
+      husk.barge_22: 1890640367
+      husk.barge_23: -22427726
+      husk.barge_24: 128332962
+      husk.barge_25: 1614560582
+      husk.barge_26: 435662342
+      husk.barge_27: 1408741159
+      husk.barge_28: 1206238313
+      husk.barge_29: -1508543238
+      husk.barge_30: 1699779991
+      husk.barge_31: 1515156158
+      husk.barge_32: -2037562343
+      husk.barge_33: -730228643
+      husk.barge_34: 737420557
+      husk.barge_35: 223048305
+      husk.barge_36: -568595117
+      husk.barge_37: 511606955
+      husk.barge_38: -813566076
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: airKick_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1728
-        width: 256
-        height: 440
+        x: 2
+        y: 2
+        width: 128
+        height: 220
       alignment: 9
       pivot: {x: 0.61328125, y: 0.013636364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: airKick_01
       rect:
         serializedVersion: 2
-        x: 332
-        y: 28
-        width: 320
-        height: 276
+        x: 168
+        y: 1840
+        width: 160
+        height: 138
       alignment: 9
       pivot: {x: 0.61875, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: airKick_02
       rect:
         serializedVersion: 2
-        x: 656
-        y: 36
-        width: 304
-        height: 268
+        x: 214
+        y: 1666
+        width: 206
+        height: 170
       alignment: 9
-      pivot: {x: 0.6677632, y: -0.6455224}
+      pivot: {x: 0.56796116, y: 0.01764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: airKick_03
       rect:
         serializedVersion: 2
-        x: 856
-        y: 312
-        width: 412
-        height: 340
+        x: 214
+        y: 1490
+        width: 208
+        height: 170
       alignment: 9
-      pivot: {x: 0.56796116, y: 0.01764706}
+      pivot: {x: 0.5673077, y: 0.011764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: airKick_04
       rect:
         serializedVersion: 2
-        x: 1272
-        y: 312
-        width: 416
-        height: 340
+        x: 2
+        y: 1666
+        width: 208
+        height: 170
       alignment: 9
-      pivot: {x: 0.5673077, y: 0.011764706}
+      pivot: {x: 0.56971157, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: airKick_05
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 312
-        width: 416
-        height: 340
+        x: 2
+        y: 1490
+        width: 208
+        height: 172
       alignment: 9
-      pivot: {x: 0.56971157, y: 0.00882353}
+      pivot: {x: 0.56971157, y: 0.017441861}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: airKick_06
       rect:
         serializedVersion: 2
-        x: 868
-        y: 660
-        width: 416
-        height: 344
+        x: 2
+        y: 1314
+        width: 210
+        height: 172
       alignment: 9
-      pivot: {x: 0.56971157, y: 0.017441861}
+      pivot: {x: 0.56666666, y: 0.014534884}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: airKick_07
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 660
-        width: 420
-        height: 344
+        x: 216
+        y: 1314
+        width: 210
+        height: 172
       alignment: 9
-      pivot: {x: 0.56666666, y: 0.014534884}
+      pivot: {x: 0.56904763, y: 0.011627907}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: airKick_08
       rect:
         serializedVersion: 2
-        x: 1712
-        y: 660
-        width: 420
-        height: 344
+        x: 218
+        y: 1136
+        width: 212
+        height: 172
       alignment: 9
-      pivot: {x: 0.56904763, y: 0.011627907}
+      pivot: {x: 0.5660377, y: 0.008720931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: airKick_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 308
-        width: 420
-        height: 344
+        x: 2
+        y: 1136
+        width: 212
+        height: 174
       alignment: 9
-      pivot: {x: 0.56904763, y: 0.011627907}
+      pivot: {x: 0.5660377, y: 0.01724138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: airKick_10
       rect:
         serializedVersion: 2
-        x: 428
-        y: 308
-        width: 424
-        height: 344
+        x: 2
+        y: 958
+        width: 214
+        height: 174
       alignment: 9
-      pivot: {x: 0.5660377, y: 0.008720931}
+      pivot: {x: 0.56542057, y: 0.014367816}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: airKick_11
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 1012
-        width: 424
-        height: 348
+        x: 220
+        y: 958
+        width: 214
+        height: 174
       alignment: 9
-      pivot: {x: 0.5660377, y: 0.01724138}
+      pivot: {x: 0.567757, y: 0.00862069}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: airKick_12
       rect:
         serializedVersion: 2
-        x: 1736
-        y: 1012
-        width: 424
-        height: 348
+        x: 222
+        y: 778
+        width: 214
+        height: 176
       alignment: 9
-      pivot: {x: 0.5683962, y: 0.014367816}
+      pivot: {x: 0.57009345, y: 0.017045455}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,76 +414,10 @@ TextureImporter:
       name: airKick_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 656
-        width: 428
-        height: 348
-      alignment: 9
-      pivot: {x: 0.56542057, y: 0.014367816}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 688ce769f419d954884e1dfbc5c4f26a
-      internalID: -69077987
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: airKick_14
-      rect:
-        serializedVersion: 2
-        x: 436
-        y: 656
-        width: 428
-        height: 348
-      alignment: 9
-      pivot: {x: 0.567757, y: 0.00862069}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7e201961105074148b54a9c021ddf832
-      internalID: 1145542864
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: airKick_15
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1008
-        width: 428
-        height: 352
-      alignment: 9
-      pivot: {x: 0.57009345, y: 0.017045455}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a266e6df3a0f5b541a5215225517fc45
-      internalID: -61210135
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: airKick_16
-      rect:
-        serializedVersion: 2
-        x: 436
-        y: 1008
-        width: 432
-        height: 352
+        x: 224
+        y: 596
+        width: 216
+        height: 176
       alignment: 9
       pivot: {x: 0.5671296, y: 0.014204546}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d909d6809fafd9149a2c0a0641aeaf3e
-      internalID: 1032912513
+      spriteID: eba371c0b0ef89a46a5d7f49d5e4bcb0
+      internalID: 1699929086
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: airKick_17
+      name: airKick_14
       rect:
         serializedVersion: 2
-        x: 872
-        y: 1008
-        width: 432
-        height: 352
+        x: 2
+        y: 778
+        width: 216
+        height: 176
       alignment: 9
       pivot: {x: 0.5694444, y: 0.011363637}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8521013365c592a44b589dbfa9602180
-      internalID: -1483632416
+      spriteID: 686af9b0999f971489a6b28573dcd043
+      internalID: -2131144864
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: airKick_18
+      name: airKick_15
       rect:
         serializedVersion: 2
-        x: 900
-        y: 1368
-        width: 436
-        height: 356
-      alignment: 9
-      pivot: {x: 0.5665138, y: 0.016853932}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 022eee9d6db23f647826c6a2bf21dcf6
-      internalID: 1974857054
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: airKick_19
-      rect:
-        serializedVersion: 2
-        x: 1340
-        y: 1368
-        width: 436
-        height: 356
+        x: 2
+        y: 596
+        width: 218
+        height: 178
       alignment: 9
       pivot: {x: 0.5711009, y: 0.008426966}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 89ac543219a113b4aba1bc1a8c81fe3f
-      internalID: -1985707989
+      spriteID: afbaf02911073fd4a93883affd8c50fa
+      internalID: 1408674278
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: airKick_20
+      name: airKick_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1364
-        width: 440
-        height: 360
+        x: 230
+        y: 412
+        width: 220
+        height: 180
       alignment: 9
       pivot: {x: 0.57045454, y: 0.013888889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 65e7671396b97e84ca490396d7fd1653
-      internalID: -1795187642
+      spriteID: e97ed1dce4a12bd46a150e53f60bcf02
+      internalID: -1396415015
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: airKick_21
+      name: airKick_17
       rect:
         serializedVersion: 2
-        x: 1276
-        y: 1804
-        width: 440
-        height: 364
+        x: 228
+        y: 226
+        width: 220
+        height: 182
       alignment: 9
       pivot: {x: 0.575, y: 0.016483517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5c3436a1dc7b2f4bab5059f0ab851bd
-      internalID: 859084156
+      spriteID: 2983b2220a5be7f48ac838b0289cfb83
+      internalID: 582177632
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: airKick_22
+      name: airKick_18
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 1804
-        width: 444
-        height: 364
+        x: 2
+        y: 226
+        width: 222
+        height: 182
       alignment: 9
       pivot: {x: 0.5743243, y: 0.008241759}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cea8cb2aca2b8754d8bc0273518daa22
-      internalID: -1644035732
+      spriteID: 146f55a9af4e8ba4aa3018b98a389727
+      internalID: -515965115
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: airKick_23
+      name: airKick_19
       rect:
         serializedVersion: 2
-        x: 828
-        y: 1800
-        width: 444
-        height: 368
-      alignment: 9
-      pivot: {x: 0.5788288, y: 0.010869565}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e6284c53a826b334f8a299c47079c28c
-      internalID: -1621237760
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: airKick_24
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 1364
-        width: 448
-        height: 360
+        x: 2
+        y: 412
+        width: 224
+        height: 180
       alignment: 9
       pivot: {x: 0.61383927, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 02eff3920170a1d4595ed86a8ace9dbc
-      internalID: -1105940215
+      spriteID: d1ba62e6e797f194ea0dca4c4f5db82c
+      internalID: -543142139
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: airKick_25
+      name: airKick_20
       rect:
         serializedVersion: 2
-        x: 964
-        y: 40
-        width: 408
-        height: 264
+        x: 2
+        y: 1994
+        width: 204
+        height: 132
       alignment: 9
       pivot: {x: 0.6519608, y: 0.018939395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d29dca64d8fdf174aa6f734cbc7558ae
-      internalID: 146187149
+      spriteID: 450087f45d0dc0b40b4370f0b2912124
+      internalID: -141175262
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: airKick_26
+      name: airKick_21
       rect:
         serializedVersion: 2
-        x: 1376
-        y: 56
-        width: 344
-        height: 248
+        x: 210
+        y: 1994
+        width: 172
+        height: 124
       alignment: 9
       pivot: {x: 0.5552326, y: 0.016129032}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 447969f715ccc154ba7884eb8f9af4d4
-      internalID: 931618490
+      spriteID: 293958c72be77c043bbb240f2e316e7f
+      internalID: 1667607981
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: airKick_27
+      name: airKick_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 324
-        height: 300
+        x: 2
+        y: 1840
+        width: 162
+        height: 150
       alignment: 9
       pivot: {x: 0.46296296, y: 0.02}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: abbfd020a536f4448a997df0f3bfdd77
-      internalID: -780676065
+      spriteID: 677d66e7c8d419240b7057d0e17e8971
+      internalID: 539986732
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: airKick_28
+      name: airKick_23
       rect:
         serializedVersion: 2
-        x: 1780
-        y: 1368
-        width: 296
-        height: 356
-      alignment: 9
-      pivot: {x: 0.39527026, y: 0.011235955}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 30abdb64fc8eb8f4c98e4159b1f944d1
-      internalID: 1739478239
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: airKick_29
-      rect:
-        serializedVersion: 2
-        x: 536
-        y: 1792
-        width: 288
-        height: 376
+        x: 272
+        y: 2
+        width: 144
+        height: 188
       alignment: 9
       pivot: {x: 0.4236111, y: 0.013297873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aac472d6c68396c42b08ddeced5f7fb6
-      internalID: -346554326
+      spriteID: bd3a2348054470c4d83b621ca740b4d9
+      internalID: -1568471988
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: airKick_30
+      name: airKick_24
       rect:
         serializedVersion: 2
-        x: 264
-        y: 1784
-        width: 268
-        height: 384
+        x: 134
+        y: 2
+        width: 134
+        height: 192
       alignment: 9
       pivot: {x: 0.48134327, y: 0.010416667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,8 +668,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6594661341f983d4c8d07f5dbc45045c
-      internalID: 385870397
+      spriteID: 2fb732a48f4c57d4bad716fb1de26035
+      internalID: 1484287612
       vertices: []
       indices: 
       edges: []
@@ -820,24 +701,18 @@ TextureImporter:
       airKick_10: 491713302
       airKick_11: 768977703
       airKick_12: -1466174461
-      airKick_13: -69077987
-      airKick_14: 1145542864
-      airKick_15: -61210135
-      airKick_16: 1032912513
-      airKick_17: -1483632416
-      airKick_18: 1974857054
-      airKick_19: -1985707989
-      airKick_20: -1795187642
-      airKick_21: 859084156
-      airKick_22: -1644035732
-      airKick_23: -1621237760
-      airKick_24: -1105940215
-      airKick_25: 146187149
-      airKick_26: 931618490
-      airKick_27: -780676065
-      airKick_28: 1739478239
-      airKick_29: -346554326
-      airKick_30: 385870397
+      airKick_13: 1699929086
+      airKick_14: -2131144864
+      airKick_15: 1408674278
+      airKick_16: -1396415015
+      airKick_17: 582177632
+      airKick_18: -515965115
+      airKick_19: -543142139
+      airKick_20: -141175262
+      airKick_21: 1667607981
+      airKick_22: 539986732
+      airKick_23: -1568471988
+      airKick_24: 1484287612
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

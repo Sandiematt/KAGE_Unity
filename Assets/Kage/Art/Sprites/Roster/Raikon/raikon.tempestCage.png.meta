@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.tempestCage_00
       rect:
         serializedVersion: 2
-        x: 3660
-        y: 3664
-        width: 540
-        height: 640
+        x: 1206
+        y: 360
+        width: 270
+        height: 320
       alignment: 9
       pivot: {x: 0.5833333, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.tempestCage_01
       rect:
         serializedVersion: 2
-        x: 1680
-        y: 3008
-        width: 616
-        height: 636
+        x: 1814
+        y: 360
+        width: 308
+        height: 318
       alignment: 9
       pivot: {x: 0.5032467, y: 0.0056603774}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.tempestCage_02
       rect:
         serializedVersion: 2
-        x: 2300
-        y: 3008
-        width: 712
-        height: 636
+        x: 318
+        y: 360
+        width: 320
+        height: 320
       alignment: 9
-      pivot: {x: 0.43117976, y: 0.0056603774}
+      pivot: {x: 0.4921875, y: 0.005625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.tempestCage_03
       rect:
         serializedVersion: 2
-        x: 4204
-        y: 3664
-        width: 640
-        height: 640
+        x: 2258
+        y: 2
+        width: 276
+        height: 328
       alignment: 9
-      pivot: {x: 0.4921875, y: 0.005625}
+      pivot: {x: 0.5887681, y: 0.0054878048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.tempestCage_04
       rect:
         serializedVersion: 2
-        x: 3300
-        y: 4360
-        width: 552
-        height: 656
+        x: 1110
+        y: 2
+        width: 266
+        height: 336
       alignment: 9
-      pivot: {x: 0.5887681, y: 0.0054878048}
+      pivot: {x: 0.62593985, y: 0.009821429}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.tempestCage_05
       rect:
         serializedVersion: 2
-        x: 2764
-        y: 4344
-        width: 532
-        height: 672
+        x: 554
+        y: 2
+        width: 262
+        height: 344
       alignment: 9
-      pivot: {x: 0.62593985, y: 0.009821429}
+      pivot: {x: 0.65076333, y: 0.008139535}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.tempestCage_06
       rect:
         serializedVersion: 2
-        x: 1104
-        y: 4328
-        width: 524
-        height: 688
+        x: 820
+        y: 2
+        width: 286
+        height: 342
       alignment: 9
-      pivot: {x: 0.65076333, y: 0.008139535}
+      pivot: {x: 0.5944056, y: 0.005263158}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.tempestCage_07
       rect:
         serializedVersion: 2
-        x: 544
-        y: 4324
-        width: 556
-        height: 692
+        x: 1680
+        y: 2
+        width: 286
+        height: 328
       alignment: 9
-      pivot: {x: 0.61690646, y: 0.005202312}
+      pivot: {x: 0.5769231, y: 0.010060975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.tempestCage_08
       rect:
         serializedVersion: 2
-        x: 2188
-        y: 4332
-        width: 572
-        height: 684
+        x: 1970
+        y: 2
+        width: 284
+        height: 328
       alignment: 9
-      pivot: {x: 0.5944056, y: 0.005263158}
+      pivot: {x: 0.5757042, y: 0.0054878048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.tempestCage_09
       rect:
         serializedVersion: 2
-        x: 3856
-        y: 4360
-        width: 572
-        height: 656
+        x: 642
+        y: 360
+        width: 280
+        height: 320
       alignment: 9
-      pivot: {x: 0.5769231, y: 0.010060975}
+      pivot: {x: 0.56785715, y: 0.005625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.tempestCage_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3648
-        width: 568
-        height: 656
+        x: 1896
+        y: 686
+        width: 262
+        height: 302
       alignment: 9
-      pivot: {x: 0.5757042, y: 0.0054878048}
+      pivot: {x: 0.54198474, y: 0.009271523}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.tempestCage_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3004
-        width: 560
-        height: 640
+        x: 2
+        y: 1294
+        width: 252
+        height: 292
       alignment: 9
-      pivot: {x: 0.56785715, y: 0.005625}
+      pivot: {x: 0.5257937, y: 0.009589041}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.tempestCage_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2380
-        width: 544
-        height: 620
+        x: 2338
+        y: 1294
+        width: 242
+        height: 284
       alignment: 9
-      pivot: {x: 0.5514706, y: 0.010645161}
+      pivot: {x: 0.50619835, y: 0.008098591}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.tempestCage_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1772
-        width: 524
-        height: 604
+        x: 1344
+        y: 1294
+        width: 236
+        height: 288
       alignment: 9
-      pivot: {x: 0.54198474, y: 0.009271523}
+      pivot: {x: 0.48728815, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.tempestCage_14
       rect:
         serializedVersion: 2
-        x: 4412
-        y: 1184
-        width: 504
-        height: 584
+        x: 2162
+        y: 686
+        width: 240
+        height: 302
       alignment: 9
-      pivot: {x: 0.5257937, y: 0.009589041}
+      pivot: {x: 0.50625, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.tempestCage_15
       rect:
         serializedVersion: 2
-        x: 1400
-        y: 12
-        width: 484
-        height: 568
+        x: 2794
+        y: 686
+        width: 250
+        height: 300
       alignment: 9
-      pivot: {x: 0.50619835, y: 0.008098591}
+      pivot: {x: 0.508, y: 0.011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.tempestCage_16
       rect:
         serializedVersion: 2
-        x: 3460
-        y: 20
-        width: 476
-        height: 560
+        x: 2476
+        y: 360
+        width: 262
+        height: 310
       alignment: 9
-      pivot: {x: 0.4852941, y: 0.0064285714}
+      pivot: {x: 0.51717556, y: 0.0074193547}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.tempestCage_17
       rect:
         serializedVersion: 2
-        x: 4296
-        y: 592
-        width: 472
-        height: 576
+        x: 2
+        y: 360
+        width: 312
+        height: 322
       alignment: 9
-      pivot: {x: 0.48728815, y: 0.007986112}
+      pivot: {x: 0.57051283, y: 0.005590062}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.tempestCage_18
       rect:
         serializedVersion: 2
-        x: 532
-        y: 1772
-        width: 480
-        height: 604
+        x: 2842
+        y: 2
+        width: 336
+        height: 322
       alignment: 9
-      pivot: {x: 0.50625, y: 0.010927152}
+      pivot: {x: 0.5952381, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.tempestCage_19
       rect:
         serializedVersion: 2
-        x: 3152
-        y: 1776
-        width: 500
-        height: 600
+        x: 2126
+        y: 360
+        width: 346
+        height: 316
       alignment: 9
-      pivot: {x: 0.508, y: 0.011}
+      pivot: {x: 0.6040462, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: raikon.tempestCage_20
       rect:
         serializedVersion: 2
-        x: 552
-        y: 2380
-        width: 524
-        height: 620
+        x: 2742
+        y: 360
+        width: 284
+        height: 308
       alignment: 9
-      pivot: {x: 0.51717556, y: 0.0074193547}
+      pivot: {x: 0.5334507, y: 0.005844156}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: raikon.tempestCage_21
       rect:
         serializedVersion: 2
-        x: 568
-        y: 3004
-        width: 552
-        height: 640
+        x: 2
+        y: 994
+        width: 396
+        height: 296
       alignment: 9
-      pivot: {x: 0.52717394, y: 0.00875}
+      pivot: {x: 0.37247476, y: 0.011148648}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: raikon.tempestCage_22
       rect:
         serializedVersion: 2
-        x: 2356
-        y: 3660
-        width: 624
-        height: 644
+        x: 258
+        y: 1294
+        width: 398
+        height: 290
       alignment: 9
-      pivot: {x: 0.57051283, y: 0.005590062}
+      pivot: {x: 0.36809045, y: 0.01137931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: raikon.tempestCage_23
       rect:
         serializedVersion: 2
-        x: 2984
-        y: 3660
-        width: 672
-        height: 644
+        x: 2584
+        y: 1294
+        width: 394
+        height: 280
       alignment: 9
-      pivot: {x: 0.5952381, y: 0.008695652}
+      pivot: {x: 0.3616751, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: raikon.tempestCage_24
       rect:
         serializedVersion: 2
-        x: 4208
-        y: 3012
-        width: 692
-        height: 632
+        x: 1950
+        y: 1294
+        width: 384
+        height: 284
       alignment: 9
-      pivot: {x: 0.6040462, y: 0.007278481}
+      pivot: {x: 0.3815104, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: raikon.tempestCage_25
       rect:
         serializedVersion: 2
-        x: 1080
-        y: 2384
-        width: 568
-        height: 616
+        x: 1584
+        y: 1294
+        width: 362
+        height: 286
       alignment: 9
-      pivot: {x: 0.5334507, y: 0.005844156}
+      pivot: {x: 0.41436464, y: 0.008041958}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: raikon.tempestCage_26
       rect:
         serializedVersion: 2
-        x: 1016
-        y: 1772
-        width: 580
-        height: 604
+        x: 1008
+        y: 1294
+        width: 332
+        height: 288
       alignment: 9
-      pivot: {x: 0.51724136, y: 0.009271523}
+      pivot: {x: 0.45933735, y: 0.011458334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,164 +722,10 @@ TextureImporter:
       name: raikon.tempestCage_27
       rect:
         serializedVersion: 2
-        x: 768
-        y: 1176
-        width: 792
-        height: 592
-      alignment: 9
-      pivot: {x: 0.37247476, y: 0.011148648}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6a52da55344c1f24abd4240ed6fb3dd0
-      internalID: 606873402
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.tempestCage_28
-      rect:
-        serializedVersion: 2
-        x: 2804
-        y: 588
-        width: 796
-        height: 580
-      alignment: 9
-      pivot: {x: 0.36809045, y: 0.01137931}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8980f411b2fb1734f97df9a712ffbb38
-      internalID: 1807414889
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.tempestCage_29
-      rect:
-        serializedVersion: 2
-        x: 1888
-        y: 12
-        width: 796
-        height: 568
-      alignment: 9
-      pivot: {x: 0.36557788, y: 0.009859155}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8c47f7a1d36bfda43b6db3f266cedec5
-      internalID: -1710728484
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.tempestCage_30
-      rect:
-        serializedVersion: 2
-        x: 3940
-        y: 20
-        width: 788
-        height: 560
-      alignment: 9
-      pivot: {x: 0.3616751, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e010ce67dd2a2e649b1bbfd448ee59aa
-      internalID: 561145818
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.tempestCage_31
-      rect:
-        serializedVersion: 2
-        x: 2688
-        y: 12
-        width: 768
-        height: 568
-      alignment: 9
-      pivot: {x: 0.3815104, y: 0.011619719}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ec7a1a9d55d73f342a9135796f7a924b
-      internalID: -1510363945
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.tempestCage_32
-      rect:
-        serializedVersion: 2
-        x: 672
-        y: 8
-        width: 724
-        height: 572
-      alignment: 9
-      pivot: {x: 0.41436464, y: 0.008041958}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1f08894647e354c4a9cd92fe55efa5f0
-      internalID: 192390326
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.tempestCage_33
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 664
-        height: 576
-      alignment: 9
-      pivot: {x: 0.45933735, y: 0.011458334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a07f5d8fcec4c4845a15a4a7fe1eacf4
-      internalID: 967357944
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.tempestCage_34
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4308
-        width: 536
-        height: 708
+        x: 2
+        y: 2
+        width: 268
+        height: 354
       alignment: 9
       pivot: {x: 0.58768654, y: 0.007909604}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9db216d6ee54beb46aee4fb906ed7211
-      internalID: -595507115
+      spriteID: 6c3020f9c69cc724dbededb502e7aebe
+      internalID: -437551045
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_35
+      name: raikon.tempestCage_28
       rect:
         serializedVersion: 2
-        x: 3016
-        y: 3008
-        width: 524
-        height: 636
-      alignment: 9
-      pivot: {x: 0.610687, y: 0.0056603774}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 98b7c5a11695f064abb28fc7613c9fca
-      internalID: 618474416
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.tempestCage_36
-      rect:
-        serializedVersion: 2
-        x: 1632
-        y: 4328
-        width: 552
-        height: 688
+        x: 274
+        y: 2
+        width: 276
+        height: 344
       alignment: 9
       pivot: {x: 0.6032609, y: 0.0066860467}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 583411513319e974f897da9686e7ff2d
-      internalID: 935705193
+      spriteID: 3571352f56f737348a0a0147d004a985
+      internalID: -1199253481
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_37
+      name: raikon.tempestCage_29
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 2392
-        width: 756
-        height: 608
+        x: 388
+        y: 686
+        width: 378
+        height: 304
       alignment: 9
       pivot: {x: 0.4563492, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c9fee6b85522a84419a87efa22f50c0c
-      internalID: 300797638
+      spriteID: ebe77258304bf074fac4575d64dd9993
+      internalID: 2137197232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_38
+      name: raikon.tempestCage_30
       rect:
         serializedVersion: 2
-        x: 2412
-        y: 2392
-        width: 764
-        height: 608
+        x: 2
+        y: 686
+        width: 382
+        height: 304
       alignment: 9
       pivot: {x: 0.45287958, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ce412c40bc64e0418f5d5eccd6ddd35
-      internalID: -973751263
+      spriteID: ea825731b81b35c4abede3d6aca57cc8
+      internalID: 455010285
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_39
+      name: raikon.tempestCage_31
       rect:
         serializedVersion: 2
-        x: 3180
-        y: 2392
-        width: 772
-        height: 608
-      alignment: 9
-      pivot: {x: 0.44818652, y: 0.010855263}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 265f36369b7557a42930e3ce739b5c5e
-      internalID: 2135073606
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.tempestCage_40
-      rect:
-        serializedVersion: 2
-        x: 1600
-        y: 1772
-        width: 772
-        height: 604
+        x: 1116
+        y: 686
+        width: 386
+        height: 302
       alignment: 9
       pivot: {x: 0.44170985, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e97d111aeed36645aab65cc54dda83d
-      internalID: -161937576
+      spriteID: 9ad2bd21181325242a02b9de05ec0a88
+      internalID: 289564606
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_41
+      name: raikon.tempestCage_32
       rect:
         serializedVersion: 2
-        x: 2376
-        y: 1772
-        width: 772
-        height: 604
+        x: 1506
+        y: 686
+        width: 386
+        height: 302
       alignment: 9
       pivot: {x: 0.43523315, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee9da98cf5e9ad64ba3f61d786205bf2
-      internalID: 1538700654
+      spriteID: 661e2bdccc4e1e14f8a9afe588c70fef
+      internalID: -3660167
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_42
+      name: raikon.tempestCage_33
       rect:
         serializedVersion: 2
-        x: 3656
-        y: 1776
-        width: 768
-        height: 600
+        x: 2406
+        y: 686
+        width: 384
+        height: 300
       alignment: 9
       pivot: {x: 0.42708334, y: 0.0076666665}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b08710a98b7156f4baa479e083307e8e
-      internalID: 1137352920
+      spriteID: dd0da86b72998dc40ab2773fb02f479f
+      internalID: 219191909
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_43
+      name: raikon.tempestCage_34
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1172
-        width: 760
-        height: 596
-      alignment: 9
-      pivot: {x: 0.41842106, y: 0.009395973}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 69d73c8a8c425624badcdc7ab018427a
-      internalID: -573182982
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.tempestCage_44
-      rect:
-        serializedVersion: 2
-        x: 1564
-        y: 1176
-        width: 732
-        height: 592
+        x: 402
+        y: 994
+        width: 366
+        height: 296
       alignment: 9
       pivot: {x: 0.4112022, y: 0.006081081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a6ea332dcc9bab4a80fa3b48df4dc14
-      internalID: 724343639
+      spriteID: 3c4f524d4908f194b97ee1045921811f
+      internalID: 632857673
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_45
+      name: raikon.tempestCage_35
       rect:
         serializedVersion: 2
-        x: 2300
-        y: 1180
-        width: 700
-        height: 588
+        x: 772
+        y: 994
+        width: 350
+        height: 294
       alignment: 9
       pivot: {x: 0.41428572, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dbd269036891bac42a83c6ad1131634e
-      internalID: -632445972
+      spriteID: 8a764413679e70b4b937afc29e56a7e6
+      internalID: 314253360
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_46
+      name: raikon.tempestCage_36
       rect:
         serializedVersion: 2
-        x: 3004
-        y: 1180
-        width: 700
-        height: 588
+        x: 1126
+        y: 994
+        width: 350
+        height: 294
       alignment: 9
       pivot: {x: 0.41428572, y: 0.01122449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38189473438c5a54ab723664eb4b3931
-      internalID: -92091561
+      spriteID: c90b4fab2b7eb1b48af1ff6539da3b88
+      internalID: 79283973
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_47
+      name: raikon.tempestCage_37
       rect:
         serializedVersion: 2
-        x: 3708
-        y: 1180
-        width: 700
-        height: 588
+        x: 1480
+        y: 994
+        width: 350
+        height: 294
       alignment: 9
       pivot: {x: 0.41285715, y: 0.01122449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 031340eb425f74849b226eda37421aec
-      internalID: 1222998570
+      spriteID: 993460a3f7b8655468c29b42944c7d83
+      internalID: -329320531
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_48
+      name: raikon.tempestCage_38
       rect:
         serializedVersion: 2
-        x: 4
-        y: 584
-        width: 696
-        height: 584
+        x: 1834
+        y: 994
+        width: 348
+        height: 292
       alignment: 9
       pivot: {x: 0.41379312, y: 0.0061643836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b69048c2ae2eab49a876cb5b597f934
-      internalID: -686258976
+      spriteID: 1e4e9f3c49067084dbc9f3a30602b168
+      internalID: -1792642984
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_49
+      name: raikon.tempestCage_39
       rect:
         serializedVersion: 2
-        x: 704
-        y: 584
-        width: 696
-        height: 584
+        x: 2186
+        y: 994
+        width: 348
+        height: 292
       alignment: 9
       pivot: {x: 0.41235632, y: 0.0061643836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d02a8a18644d0794f9f402cf54d3e082
-      internalID: 1358241225
+      spriteID: 161baebe0c68b854392b2b4be6c9f141
+      internalID: -1698485892
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_50
+      name: raikon.tempestCage_40
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 584
-        width: 696
-        height: 584
+        x: 2538
+        y: 994
+        width: 348
+        height: 292
       alignment: 9
       pivot: {x: 0.41235632, y: 0.007876712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c195180a603c6454797e8ca30f085477
-      internalID: -1040390399
+      spriteID: 9e66c557e4ce7b34da0968a1a63908ca
+      internalID: 1540774816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_51
+      name: raikon.tempestCage_41
       rect:
         serializedVersion: 2
-        x: 2104
-        y: 584
-        width: 696
-        height: 584
+        x: 2890
+        y: 994
+        width: 348
+        height: 292
       alignment: 9
       pivot: {x: 0.41235632, y: 0.007876712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d40eeb9534abe58459a985d3e5e296a3
-      internalID: -822180459
+      spriteID: 92ec5a5f72fac2140a33b57f586f8dd5
+      internalID: -430821849
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_52
+      name: raikon.tempestCage_42
       rect:
         serializedVersion: 2
-        x: 3604
-        y: 588
-        width: 688
-        height: 580
+        x: 660
+        y: 1294
+        width: 344
+        height: 290
       alignment: 9
       pivot: {x: 0.40843022, y: 0.009655172}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 250a4c3b76c6c85418aafa8d2faf2bd1
-      internalID: 1532100922
+      spriteID: 7efb699ac48f1e649931155c47ba7dde
+      internalID: 1254126238
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_53
+      name: raikon.tempestCage_43
       rect:
         serializedVersion: 2
-        x: 3956
-        y: 2392
-        width: 684
-        height: 608
+        x: 770
+        y: 686
+        width: 342
+        height: 304
       alignment: 9
       pivot: {x: 0.45614034, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e4117b522bb2c5a409225f249ce7f0fc
-      internalID: 343086173
+      spriteID: cf877695ce364b2428dfe8862d83c64d
+      internalID: 802719592
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_54
+      name: raikon.tempestCage_44
       rect:
         serializedVersion: 2
-        x: 3544
-        y: 3008
-        width: 660
-        height: 636
+        x: 1480
+        y: 360
+        width: 330
+        height: 318
       alignment: 9
       pivot: {x: 0.50454545, y: 0.0056603774}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ea42352ac0627f3499080e3dc4555b1c
-      internalID: 1390917059
+      spriteID: 646ae04ae63a0ec4ea0d3316bc6eab7f
+      internalID: 35137981
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_55
+      name: raikon.tempestCage_45
       rect:
         serializedVersion: 2
-        x: 1172
-        y: 3652
-        width: 600
-        height: 652
+        x: 2538
+        y: 2
+        width: 300
+        height: 326
       alignment: 9
       pivot: {x: 0.555, y: 0.0070552146}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f40e1cc13c3da394893361e35dd3ec69
-      internalID: 1861419053
+      spriteID: 73c39787d70c5f2409c32b1b540e5aba
+      internalID: -728911085
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_56
+      name: raikon.tempestCage_46
       rect:
         serializedVersion: 2
-        x: 576
-        y: 3648
-        width: 592
-        height: 656
+        x: 1380
+        y: 2
+        width: 296
+        height: 328
       alignment: 9
       pivot: {x: 0.5523649, y: 0.007012195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95b42d487b1e2444d97a1dc80296d56a
-      internalID: -1925033973
+      spriteID: 8f5c22d8e3ecd3c4e87eb8974bf491d5
+      internalID: 310324692
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.tempestCage_57
+      name: raikon.tempestCage_47
       rect:
         serializedVersion: 2
-        x: 1776
-        y: 3656
-        width: 576
-        height: 648
-      alignment: 9
-      pivot: {x: 0.5590278, y: 0.010185185}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7b5d67d9e4da07143a77f9fa559d2e48
-      internalID: 12321583
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.tempestCage_58
-      rect:
-        serializedVersion: 2
-        x: 1124
-        y: 3004
-        width: 552
-        height: 640
+        x: 926
+        y: 360
+        width: 276
+        height: 320
       alignment: 9
       pivot: {x: 0.57608694, y: 0.0103125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,8 +1174,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e68652cd14e0d1e478f6c9a65658b872
-      internalID: -451350887
+      spriteID: e9e3c6598d4f0cb4ba05d9ce46bc26de
+      internalID: 648369645
       vertices: []
       indices: 
       edges: []
@@ -1450,38 +1221,27 @@ TextureImporter:
       raikon.tempestCage_24: 1647091663
       raikon.tempestCage_25: -1132286237
       raikon.tempestCage_26: -1435713310
-      raikon.tempestCage_27: 606873402
-      raikon.tempestCage_28: 1807414889
-      raikon.tempestCage_29: -1710728484
-      raikon.tempestCage_30: 561145818
-      raikon.tempestCage_31: -1510363945
-      raikon.tempestCage_32: 192390326
-      raikon.tempestCage_33: 967357944
-      raikon.tempestCage_34: -595507115
-      raikon.tempestCage_35: 618474416
-      raikon.tempestCage_36: 935705193
-      raikon.tempestCage_37: 300797638
-      raikon.tempestCage_38: -973751263
-      raikon.tempestCage_39: 2135073606
-      raikon.tempestCage_40: -161937576
-      raikon.tempestCage_41: 1538700654
-      raikon.tempestCage_42: 1137352920
-      raikon.tempestCage_43: -573182982
-      raikon.tempestCage_44: 724343639
-      raikon.tempestCage_45: -632445972
-      raikon.tempestCage_46: -92091561
-      raikon.tempestCage_47: 1222998570
-      raikon.tempestCage_48: -686258976
-      raikon.tempestCage_49: 1358241225
-      raikon.tempestCage_50: -1040390399
-      raikon.tempestCage_51: -822180459
-      raikon.tempestCage_52: 1532100922
-      raikon.tempestCage_53: 343086173
-      raikon.tempestCage_54: 1390917059
-      raikon.tempestCage_55: 1861419053
-      raikon.tempestCage_56: -1925033973
-      raikon.tempestCage_57: 12321583
-      raikon.tempestCage_58: -451350887
+      raikon.tempestCage_27: -437551045
+      raikon.tempestCage_28: -1199253481
+      raikon.tempestCage_29: 2137197232
+      raikon.tempestCage_30: 455010285
+      raikon.tempestCage_31: 289564606
+      raikon.tempestCage_32: -3660167
+      raikon.tempestCage_33: 219191909
+      raikon.tempestCage_34: 632857673
+      raikon.tempestCage_35: 314253360
+      raikon.tempestCage_36: 79283973
+      raikon.tempestCage_37: -329320531
+      raikon.tempestCage_38: -1792642984
+      raikon.tempestCage_39: -1698485892
+      raikon.tempestCage_40: 1540774816
+      raikon.tempestCage_41: -430821849
+      raikon.tempestCage_42: 1254126238
+      raikon.tempestCage_43: 802719592
+      raikon.tempestCage_44: 35137981
+      raikon.tempestCage_45: -728911085
+      raikon.tempestCage_46: 310324692
+      raikon.tempestCage_47: 648369645
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

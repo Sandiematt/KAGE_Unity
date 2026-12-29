@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kspar.uppercut_00
       rect:
         serializedVersion: 2
-        x: 1776
-        y: 388
-        width: 276
-        height: 392
+        x: 898
+        y: 2
+        width: 138
+        height: 196
       alignment: 9
       pivot: {x: 0.45289856, y: 0.010204081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kspar.uppercut_01
       rect:
         serializedVersion: 2
-        x: 2644
-        y: 408
-        width: 268
-        height: 372
+        x: 444
+        y: 208
+        width: 134
+        height: 186
       alignment: 9
       pivot: {x: 0.4402985, y: 0.010752688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: kspar.uppercut_02
       rect:
         serializedVersion: 2
-        x: 2940
-        y: 12
-        width: 268
-        height: 360
+        x: 742
+        y: 398
+        width: 134
+        height: 180
       alignment: 9
       pivot: {x: 0.42910448, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: kspar.uppercut_03
       rect:
         serializedVersion: 2
-        x: 3212
-        y: 16
-        width: 276
-        height: 356
+        x: 880
+        y: 398
+        width: 138
+        height: 172
       alignment: 9
-      pivot: {x: 0.44927537, y: 0.016853932}
+      pivot: {x: 0.4710145, y: 0.008720931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kspar.uppercut_04
       rect:
         serializedVersion: 2
-        x: 3492
-        y: 28
-        width: 276
-        height: 344
+        x: 600
+        y: 398
+        width: 138
+        height: 182
       alignment: 9
-      pivot: {x: 0.4710145, y: 0.008720931}
+      pivot: {x: 0.5, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kspar.uppercut_05
       rect:
         serializedVersion: 2
-        x: 1184
-        y: 8
-        width: 276
-        height: 364
+        x: 300
+        y: 208
+        width: 140
+        height: 186
       alignment: 9
-      pivot: {x: 0.5, y: 0.010989011}
+      pivot: {x: 0.53571427, y: 0.016129032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kspar.uppercut_06
       rect:
         serializedVersion: 2
-        x: 2916
-        y: 408
-        width: 280
-        height: 372
+        x: 152
+        y: 208
+        width: 144
+        height: 186
       alignment: 9
-      pivot: {x: 0.53571427, y: 0.016129032}
+      pivot: {x: 0.5625, y: 0.016129032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kspar.uppercut_07
       rect:
         serializedVersion: 2
-        x: 3200
-        y: 408
-        width: 288
-        height: 372
+        x: 582
+        y: 208
+        width: 146
+        height: 184
       alignment: 9
-      pivot: {x: 0.5625, y: 0.016129032}
+      pivot: {x: 0.58219177, y: 0.013586956}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kspar.uppercut_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 292
-        height: 368
+        x: 732
+        y: 208
+        width: 146
+        height: 184
       alignment: 9
-      pivot: {x: 0.57191783, y: 0.008152174}
+      pivot: {x: 0.5890411, y: 0.016304348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kspar.uppercut_09
       rect:
         serializedVersion: 2
-        x: 300
-        y: 4
-        width: 292
-        height: 368
+        x: 2
+        y: 398
+        width: 146
+        height: 182
       alignment: 9
-      pivot: {x: 0.58219177, y: 0.013586956}
+      pivot: {x: 0.5890411, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kspar.uppercut_10
       rect:
         serializedVersion: 2
-        x: 596
-        y: 4
-        width: 292
-        height: 368
+        x: 152
+        y: 398
+        width: 146
+        height: 182
       alignment: 9
-      pivot: {x: 0.5890411, y: 0.016304348}
+      pivot: {x: 0.58219177, y: 0.016483517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: kspar.uppercut_11
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 8
-        width: 292
-        height: 364
-      alignment: 9
-      pivot: {x: 0.5890411, y: 0.010989011}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4762e83197e99ee42baa24f760101037
-      internalID: 696965065
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.uppercut_12
-      rect:
-        serializedVersion: 2
-        x: 1760
-        y: 8
-        width: 292
-        height: 364
-      alignment: 9
-      pivot: {x: 0.5856164, y: 0.013736264}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: beb8619573e5ce9499b981d221c540f5
-      internalID: -2126578945
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.uppercut_13
-      rect:
-        serializedVersion: 2
-        x: 2056
-        y: 8
-        width: 292
-        height: 364
-      alignment: 9
-      pivot: {x: 0.58219177, y: 0.016483517}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a83970988ff78834dbddc1fd04ddfb59
-      internalID: 796391939
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.uppercut_14
-      rect:
-        serializedVersion: 2
-        x: 2352
-        y: 8
-        width: 292
-        height: 364
+        x: 302
+        y: 398
+        width: 146
+        height: 182
       alignment: 9
       pivot: {x: 0.57191783, y: 0.013736264}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27cea5d6fb9d80d49946fb828a567ced
-      internalID: 1892918368
+      spriteID: 60aba2f578baae5499fa63dc8e08ce6e
+      internalID: -434762540
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.uppercut_15
+      name: kspar.uppercut_12
       rect:
         serializedVersion: 2
-        x: 2648
-        y: 8
-        width: 288
-        height: 364
+        x: 452
+        y: 398
+        width: 144
+        height: 182
       alignment: 9
       pivot: {x: 0.5659722, y: 0.008241759}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab6d3dd945da7904e8737808157d0d87
-      internalID: -1190496847
+      spriteID: d4e8a705003f3764ea9141d4025d154c
+      internalID: -990695777
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.uppercut_16
+      name: kspar.uppercut_13
       rect:
         serializedVersion: 2
-        x: 892
-        y: 4
-        width: 288
-        height: 368
+        x: 882
+        y: 208
+        width: 144
+        height: 184
       alignment: 9
       pivot: {x: 0.5555556, y: 0.010869565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d40f6b1783c1a1144a2f45d3d01ecf5c
-      internalID: 1346269032
+      spriteID: 8bce2f6226a3e5f46bf2b5d3bec4b244
+      internalID: 338387103
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.uppercut_17
+      name: kspar.uppercut_14
       rect:
         serializedVersion: 2
-        x: 3492
-        y: 408
-        width: 292
-        height: 372
+        x: 2
+        y: 208
+        width: 146
+        height: 186
       alignment: 9
       pivot: {x: 0.5410959, y: 0.010752688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f4c5f229d2c719f4689d91f3976e94b4
-      internalID: 103214185
+      spriteID: 1e86ac784a4ea7c4994b96dcb38d54ca
+      internalID: 206377863
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.uppercut_18
+      name: kspar.uppercut_15
       rect:
         serializedVersion: 2
-        x: 2344
-        y: 396
-        width: 296
-        height: 384
-      alignment: 9
-      pivot: {x: 0.5337838, y: 0.015625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 33cd63fac7fa3974699bf5c81841d8dd
-      internalID: -93561052
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.uppercut_19
-      rect:
-        serializedVersion: 2
-        x: 304
-        y: 380
-        width: 300
-        height: 400
+        x: 154
+        y: 2
+        width: 150
+        height: 200
       alignment: 9
       pivot: {x: 0.53, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 129539646098fb5489539bee1882c520
-      internalID: 549421002
+      spriteID: 3960ed7c32607254a955337a2a863ddb
+      internalID: 1578039140
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.uppercut_20
+      name: kspar.uppercut_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 376
-        width: 296
-        height: 404
+        x: 2
+        y: 2
+        width: 148
+        height: 202
       alignment: 9
       pivot: {x: 0.5101351, y: 0.014851485}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b347c63ba3c1bd94797dc14b8c9fbc26
-      internalID: 122253398
+      spriteID: 95e7b21be78b5b74186a01448a2a0e82
+      internalID: -940998002
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.uppercut_21
+      name: kspar.uppercut_17
       rect:
         serializedVersion: 2
-        x: 608
-        y: 380
-        width: 292
-        height: 400
+        x: 308
+        y: 2
+        width: 146
+        height: 200
       alignment: 9
       pivot: {x: 0.49315068, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3654205456d253c458bd74889cf576ce
-      internalID: 308120250
+      spriteID: 4219e1c34b5df7e4db62b284fd52abed
+      internalID: -1654190362
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.uppercut_22
+      name: kspar.uppercut_18
       rect:
         serializedVersion: 2
-        x: 904
-        y: 380
-        width: 288
-        height: 400
-      alignment: 9
-      pivot: {x: 0.49305555, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5b0d051eee575544cb29a67f5569d057
-      internalID: 407973622
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.uppercut_23
-      rect:
-        serializedVersion: 2
-        x: 1196
-        y: 384
-        width: 288
-        height: 396
+        x: 458
+        y: 2
+        width: 144
+        height: 198
       alignment: 9
       pivot: {x: 0.48958334, y: 0.007575758}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3f1954e0cbc3b3438b5d9214cb0b2b9
-      internalID: -808284367
+      spriteID: e34bb1ca28374574f9a92ecdbfc5c3a0
+      internalID: -262050508
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.uppercut_24
+      name: kspar.uppercut_19
       rect:
         serializedVersion: 2
-        x: 1488
-        y: 384
-        width: 284
-        height: 396
+        x: 606
+        y: 2
+        width: 142
+        height: 198
       alignment: 9
       pivot: {x: 0.48943663, y: 0.012626262}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e87f3e988f6ae54382650debf30f2d4
-      internalID: 294663013
+      spriteID: 5e4897041a6c27d419b436a300351e3b
+      internalID: -1511001763
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.uppercut_25
+      name: kspar.uppercut_20
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 388
-        width: 284
-        height: 392
+        x: 752
+        y: 2
+        width: 142
+        height: 196
       alignment: 9
       pivot: {x: 0.48591548, y: 0.0076530613}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,8 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07b98da56019561418cfd77885c95765
-      internalID: -725362837
+      spriteID: 6f6fe18b9b52e8e41a5e5b956a5a02ba
+      internalID: 1428965716
       vertices: []
       indices: 
       edges: []
@@ -708,21 +611,16 @@ TextureImporter:
       kspar.uppercut_08: -420963513
       kspar.uppercut_09: -1772197073
       kspar.uppercut_10: -1291004401
-      kspar.uppercut_11: 696965065
-      kspar.uppercut_12: -2126578945
-      kspar.uppercut_13: 796391939
-      kspar.uppercut_14: 1892918368
-      kspar.uppercut_15: -1190496847
-      kspar.uppercut_16: 1346269032
-      kspar.uppercut_17: 103214185
-      kspar.uppercut_18: -93561052
-      kspar.uppercut_19: 549421002
-      kspar.uppercut_20: 122253398
-      kspar.uppercut_21: 308120250
-      kspar.uppercut_22: 407973622
-      kspar.uppercut_23: -808284367
-      kspar.uppercut_24: 294663013
-      kspar.uppercut_25: -725362837
+      kspar.uppercut_11: -434762540
+      kspar.uppercut_12: -990695777
+      kspar.uppercut_13: 338387103
+      kspar.uppercut_14: 206377863
+      kspar.uppercut_15: 1578039140
+      kspar.uppercut_16: -940998002
+      kspar.uppercut_17: -1654190362
+      kspar.uppercut_18: -262050508
+      kspar.uppercut_19: -1511001763
+      kspar.uppercut_20: 1428965716
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

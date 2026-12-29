@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.sheatheCross_00
       rect:
         serializedVersion: 2
-        x: 4856
-        y: 1824
-        width: 432
-        height: 624
+        x: 822
+        y: 368
+        width: 216
+        height: 312
       alignment: 9
       pivot: {x: 0.49305555, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.sheatheCross_01
       rect:
         serializedVersion: 2
-        x: 5352
-        y: 604
-        width: 472
-        height: 580
+        x: 914
+        y: 994
+        width: 236
+        height: 290
       alignment: 9
       pivot: {x: 0.52330506, y: 0.01137931}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.sheatheCross_02
       rect:
         serializedVersion: 2
-        x: 3120
-        y: 1820
-        width: 452
-        height: 628
+        x: 1434
+        y: 688
+        width: 226
+        height: 298
       alignment: 9
-      pivot: {x: 0.5132743, y: 0.005732484}
+      pivot: {x: 0.5221239, y: 0.0077181207}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.sheatheCross_03
       rect:
         serializedVersion: 2
-        x: 5772
-        y: 1212
-        width: 452
-        height: 596
+        x: 578
+        y: 688
+        width: 230
+        height: 300
       alignment: 9
-      pivot: {x: 0.5221239, y: 0.0077181207}
+      pivot: {x: 0.5217391, y: 0.0076666665}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.sheatheCross_04
       rect:
         serializedVersion: 2
-        x: 5308
-        y: 1208
-        width: 460
-        height: 600
+        x: 2464
+        y: 368
+        width: 254
+        height: 304
       alignment: 9
-      pivot: {x: 0.5217391, y: 0.0076666665}
+      pivot: {x: 0.47834647, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.sheatheCross_05
       rect:
         serializedVersion: 2
-        x: 2376
-        y: 1200
-        width: 508
-        height: 608
+        x: 248
+        y: 368
+        width: 234
+        height: 316
       alignment: 9
-      pivot: {x: 0.47834647, y: 0.009210526}
+      pivot: {x: 0.53205127, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.sheatheCross_06
       rect:
         serializedVersion: 2
-        x: 1704
-        y: 1816
-        width: 468
-        height: 632
+        x: 1360
+        y: 368
+        width: 236
+        height: 310
       alignment: 9
-      pivot: {x: 0.53205127, y: 0.010443038}
+      pivot: {x: 0.56991524, y: 0.010645161}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.sheatheCross_07
       rect:
         serializedVersion: 2
-        x: 2176
-        y: 1816
-        width: 452
-        height: 632
+        x: 318
+        y: 688
+        width: 256
+        height: 302
       alignment: 9
-      pivot: {x: 0.55088496, y: 0.008860759}
+      pivot: {x: 0.5546875, y: 0.009271523}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.sheatheCross_08
       rect:
         serializedVersion: 2
-        x: 5712
-        y: 1828
-        width: 472
-        height: 620
+        x: 1664
+        y: 688
+        width: 276
+        height: 296
       alignment: 9
-      pivot: {x: 0.56991524, y: 0.010645161}
+      pivot: {x: 0.5507246, y: 0.011148648}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.sheatheCross_09
       rect:
         serializedVersion: 2
-        x: 3524
-        y: 1204
-        width: 512
-        height: 604
+        x: 2842
+        y: 688
+        width: 284
+        height: 292
       alignment: 9
-      pivot: {x: 0.5546875, y: 0.009271523}
+      pivot: {x: 0.5387324, y: 0.0061643836}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.sheatheCross_10
       rect:
         serializedVersion: 2
-        x: 1240
-        y: 592
-        width: 552
-        height: 592
+        x: 1470
+        y: 994
+        width: 266
+        height: 288
       alignment: 9
-      pivot: {x: 0.5507246, y: 0.011148648}
+      pivot: {x: 0.4981203, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.sheatheCross_11
       rect:
         serializedVersion: 2
-        x: 3596
-        y: 600
-        width: 568
-        height: 584
+        x: 2418
+        y: 994
+        width: 248
+        height: 286
       alignment: 9
-      pivot: {x: 0.5387324, y: 0.0061643836}
+      pivot: {x: 0.4576613, y: 0.006293706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.sheatheCross_12
       rect:
         serializedVersion: 2
-        x: 5828
-        y: 604
-        width: 560
-        height: 580
+        x: 2
+        y: 994
+        width: 314
+        height: 290
       alignment: 9
-      pivot: {x: 0.51964283, y: 0.009655172}
+      pivot: {x: 0.3121019, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.sheatheCross_13
       rect:
         serializedVersion: 2
-        x: 2340
-        y: 8
-        width: 532
-        height: 576
+        x: 2086
+        y: 994
+        width: 328
+        height: 286
       alignment: 9
-      pivot: {x: 0.4981203, y: 0.00625}
+      pivot: {x: 0.35060975, y: 0.008041958}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.sheatheCross_14
       rect:
         serializedVersion: 2
-        x: 3504
-        y: 12
-        width: 496
-        height: 572
+        x: 2670
+        y: 994
+        width: 338
+        height: 284
       alignment: 9
-      pivot: {x: 0.4576613, y: 0.006293706}
+      pivot: {x: 0.37869823, y: 0.0063380282}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.sheatheCross_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 520
-        height: 580
+        x: 1740
+        y: 994
+        width: 342
+        height: 286
       alignment: 9
-      pivot: {x: 0.3903846, y: 0.01137931}
+      pivot: {x: 0.3991228, y: 0.00979021}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.sheatheCross_16
       rect:
         serializedVersion: 2
-        x: 528
-        y: 4
-        width: 628
-        height: 580
+        x: 1154
+        y: 994
+        width: 312
+        height: 288
       alignment: 9
-      pivot: {x: 0.3121019, y: 0.007931034}
+      pivot: {x: 0.4695513, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.sheatheCross_17
       rect:
         serializedVersion: 2
-        x: 4004
-        y: 12
-        width: 656
-        height: 572
+        x: 240
+        y: 2
+        width: 258
+        height: 348
       alignment: 9
-      pivot: {x: 0.35060975, y: 0.008041958}
+      pivot: {x: 0.55813956, y: 0.009482759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.sheatheCross_18
       rect:
         serializedVersion: 2
-        x: 5352
-        y: 16
-        width: 676
-        height: 568
+        x: 502
+        y: 2
+        width: 246
+        height: 332
       alignment: 9
-      pivot: {x: 0.37869823, y: 0.0063380282}
+      pivot: {x: 0.6178862, y: 0.009939759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.sheatheCross_19
       rect:
         serializedVersion: 2
-        x: 4664
-        y: 12
-        width: 684
-        height: 572
+        x: 2
+        y: 368
+        width: 242
+        height: 316
       alignment: 9
-      pivot: {x: 0.3991228, y: 0.00979021}
+      pivot: {x: 0.6095041, y: 0.008860759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: raikon.sheatheCross_20
       rect:
         serializedVersion: 2
-        x: 2876
-        y: 8
-        width: 624
-        height: 576
+        x: 2
+        y: 2
+        width: 234
+        height: 362
       alignment: 9
-      pivot: {x: 0.4695513, y: 0.00625}
+      pivot: {x: 0.57905984, y: 0.009116022}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: raikon.sheatheCross_21
       rect:
         serializedVersion: 2
-        x: 996
-        y: 2496
-        width: 516
-        height: 680
+        x: 2258
+        y: 2
+        width: 338
+        height: 318
       alignment: 9
-      pivot: {x: 0.5503876, y: 0.0067647058}
+      pivot: {x: 0.35650888, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: raikon.sheatheCross_22
       rect:
         serializedVersion: 2
-        x: 476
-        y: 2480
-        width: 516
-        height: 696
+        x: 486
+        y: 368
+        width: 332
+        height: 314
       alignment: 9
-      pivot: {x: 0.55813956, y: 0.009482759}
+      pivot: {x: 0.375, y: 0.010509554}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: raikon.sheatheCross_23
       rect:
         serializedVersion: 2
-        x: 1516
-        y: 2512
-        width: 492
-        height: 664
+        x: 1816
+        y: 368
+        width: 324
+        height: 306
       alignment: 9
-      pivot: {x: 0.6178862, y: 0.009939759}
+      pivot: {x: 0.39969134, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,164 +656,10 @@ TextureImporter:
       name: raikon.sheatheCross_24
       rect:
         serializedVersion: 2
-        x: 2632
-        y: 1816
-        width: 484
-        height: 632
-      alignment: 9
-      pivot: {x: 0.6095041, y: 0.008860759}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2246fa207f6bfa64593a3d70aa21efaf
-      internalID: -1508802970
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_25
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2452
-        width: 468
-        height: 724
-      alignment: 9
-      pivot: {x: 0.57905984, y: 0.009116022}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4a7824e10a1ae1e4d81486060000eb4e
-      internalID: 2099781717
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_26
-      rect:
-        serializedVersion: 2
-        x: 2984
-        y: 2532
-        width: 612
-        height: 644
-      alignment: 9
-      pivot: {x: 0.37745097, y: 0.008695652}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b305823a96e73954fa930519b8d2fb03
-      internalID: 193542646
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_27
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1812
-        width: 676
-        height: 636
-      alignment: 9
-      pivot: {x: 0.35650888, y: 0.008805032}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bab595846557fa44e908e2de9987eb1f
-      internalID: -1560262682
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_28
-      rect:
-        serializedVersion: 2
-        x: 3576
-        y: 1820
-        width: 664
-        height: 628
-      alignment: 9
-      pivot: {x: 0.375, y: 0.010509554}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d7c14b666c5258947ba3cde0e64f2b28
-      internalID: 331074618
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_29
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1188
-        width: 656
-        height: 620
-      alignment: 9
-      pivot: {x: 0.3887195, y: 0.0074193547}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1a3b404cbda260a449a233980b48bfc4
-      internalID: 1031944914
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_30
-      rect:
-        serializedVersion: 2
-        x: 1724
-        y: 1196
-        width: 648
-        height: 612
-      alignment: 9
-      pivot: {x: 0.39969134, y: 0.00751634}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 95dbe5c9df5e73647ab04232edbf71d3
-      internalID: -507913875
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_31
-      rect:
-        serializedVersion: 2
-        x: 4040
-        y: 1204
-        width: 636
-        height: 604
+        x: 2722
+        y: 368
+        width: 318
+        height: 302
       alignment: 9
       pivot: {x: 0.4119497, y: 0.007615894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f4087cf1d01e1324aa787ce3237ea00c
-      internalID: -2000938274
+      spriteID: 9f8dd7df2ec30c74ea390050b0b4508f
+      internalID: 777167930
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_32
+      name: raikon.sheatheCross_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 588
-        width: 620
-        height: 596
+        x: 812
+        y: 688
+        width: 310
+        height: 298
       alignment: 9
       pivot: {x: 0.42580646, y: 0.0060402686}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f852183cf15c32149b84d93301c6033d
-      internalID: 1241612033
+      spriteID: 6d3d29f396c62504795605ab40b2136d
+      internalID: -1674708568
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_33
+      name: raikon.sheatheCross_26
       rect:
         serializedVersion: 2
-        x: 2396
-        y: 596
-        width: 604
-        height: 588
+        x: 1944
+        y: 688
+        width: 302
+        height: 294
       alignment: 9
       pivot: {x: 0.44039735, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c5135217a467b2640b4b80c268afa1d6
-      internalID: -243541760
+      spriteID: 4ec303ef33e9f60448e5c8e4bc7d834e
+      internalID: -850606024
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_34
+      name: raikon.sheatheCross_27
       rect:
         serializedVersion: 2
-        x: 4168
-        y: 600
-        width: 596
-        height: 584
-      alignment: 9
-      pivot: {x: 0.44798657, y: 0.007876712}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d9fc66ac4e8652a4c9c353a97a93a322
-      internalID: -2131305082
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_35
-      rect:
-        serializedVersion: 2
-        x: 1160
-        y: 4
-        width: 588
-        height: 580
+        x: 320
+        y: 994
+        width: 294
+        height: 290
       alignment: 9
       pivot: {x: 0.45238096, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c4eb43b380f9f5429603fa48cb129ad
-      internalID: -1059822127
+      spriteID: 76b947fe1e1934645be1e5d21faaa136
+      internalID: 1419544202
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_36
+      name: raikon.sheatheCross_28
       rect:
         serializedVersion: 2
-        x: 1752
-        y: 4
-        width: 584
-        height: 580
+        x: 618
+        y: 994
+        width: 292
+        height: 290
       alignment: 9
       pivot: {x: 0.4520548, y: 0.009655172}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d22e0ee191b59d3438d86a318ac1a428
-      internalID: -641326881
+      spriteID: b3831a2e0a90d754eab112151e98ed08
+      internalID: 2071418936
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_37
+      name: raikon.sheatheCross_29
       rect:
         serializedVersion: 2
-        x: 4768
-        y: 600
-        width: 580
-        height: 584
+        x: 2548
+        y: 688
+        width: 290
+        height: 292
       alignment: 9
       pivot: {x: 0.45, y: 0.009589041}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c7aa23a05128bc4280a7fb3dadcf1f4
-      internalID: 55639320
+      spriteID: 114c33b759d3de74d82a7356d5134f4c
+      internalID: -1342139460
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_38
+      name: raikon.sheatheCross_30
       rect:
         serializedVersion: 2
-        x: 3004
-        y: 596
-        width: 588
-        height: 588
+        x: 2250
+        y: 688
+        width: 294
+        height: 294
       alignment: 9
       pivot: {x: 0.4387755, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a1d0628ef2d064d4aa484d2ec882e494
-      internalID: -1583665189
+      spriteID: 3410b50b16689964db1f888b7e2282b1
+      internalID: 101701808
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_39
+      name: raikon.sheatheCross_31
       rect:
         serializedVersion: 2
-        x: 1796
-        y: 592
-        width: 596
-        height: 592
-      alignment: 9
-      pivot: {x: 0.42785236, y: 0.00777027}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a9dcbef6b493f6a44947f4683216759c
-      internalID: -633885122
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_40
-      rect:
-        serializedVersion: 2
-        x: 628
-        y: 588
-        width: 608
-        height: 596
+        x: 1126
+        y: 688
+        width: 304
+        height: 298
       alignment: 9
       pivot: {x: 0.41447368, y: 0.0060402686}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4583d3e63aa658640b36a76279a547b0
-      internalID: 1918095896
+      spriteID: a40d4232af4bd8e448d291212c2b458e
+      internalID: -532364946
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_41
+      name: raikon.sheatheCross_32
       rect:
         serializedVersion: 2
-        x: 4680
-        y: 1204
-        width: 624
-        height: 604
+        x: 2
+        y: 688
+        width: 312
+        height: 302
       alignment: 9
       pivot: {x: 0.40064102, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c350ab36d409f894483a74d87f311607
-      internalID: -1724135998
+      spriteID: 3afb0342e2b021d4594208e51b7fdc72
+      internalID: -452847247
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_42
+      name: raikon.sheatheCross_33
       rect:
         serializedVersion: 2
-        x: 2888
-        y: 1200
-        width: 632
-        height: 608
+        x: 2144
+        y: 368
+        width: 316
+        height: 304
       alignment: 9
       pivot: {x: 0.3908228, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 63eb3c95b8178a4438de7fae3438fa64
-      internalID: 1763376201
+      spriteID: 292d29ca445813f40886a0916fa40655
+      internalID: -1300183768
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_43
+      name: raikon.sheatheCross_34
       rect:
         serializedVersion: 2
-        x: 664
-        y: 1188
-        width: 628
-        height: 620
+        x: 1042
+        y: 368
+        width: 314
+        height: 310
       alignment: 9
       pivot: {x: 0.37420383, y: 0.009032258}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 16d8d84f988c2414c8d6827e8e919c38
-      internalID: 1504095184
+      spriteID: 55a9d8ea71e70734a8884ab114f4428f
+      internalID: -584293899
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_44
+      name: raikon.sheatheCross_35
       rect:
         serializedVersion: 2
-        x: 4244
-        y: 1820
-        width: 608
-        height: 628
-      alignment: 9
-      pivot: {x: 0.36019737, y: 0.005732484}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3cafe5a0a17d6fa43a18a8ea70c3568d
-      internalID: 1111906869
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_45
-      rect:
-        serializedVersion: 2
-        x: 684
-        y: 1812
-        width: 576
-        height: 636
+        x: 2600
+        y: 2
+        width: 288
+        height: 318
       alignment: 9
       pivot: {x: 0.3472222, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6982d472f692034a95d1db250e75f65
-      internalID: 2081602119
+      spriteID: 658f35e6c7f32be4cbd45c9bce35394f
+      internalID: -700415070
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_46
+      name: raikon.sheatheCross_36
       rect:
         serializedVersion: 2
-        x: 5108
-        y: 2536
-        width: 540
-        height: 640
+        x: 1754
+        y: 2
+        width: 270
+        height: 320
       alignment: 9
       pivot: {x: 0.33333334, y: 0.0071875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f6a941b0d2b2594bb0f7289b7396428
-      internalID: -1034272583
+      spriteID: 65973731116563241acda774dcb4e946
+      internalID: 1792658807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_47
+      name: raikon.sheatheCross_37
       rect:
         serializedVersion: 2
-        x: 3600
-        y: 2532
-        width: 524
-        height: 644
+        x: 994
+        y: 2
+        width: 262
+        height: 322
       alignment: 9
       pivot: {x: 0.35114503, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bde2f7212e0e27e418512271e1887d79
-      internalID: -1799157914
+      spriteID: 533ceaf03b2bc01489b2b92586766883
+      internalID: 1148501362
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_48
+      name: raikon.sheatheCross_38
       rect:
         serializedVersion: 2
-        x: 4128
-        y: 2532
-        width: 508
-        height: 644
+        x: 1260
+        y: 2
+        width: 254
+        height: 322
       alignment: 9
       pivot: {x: 0.37598425, y: 0.005590062}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c3463b6ee8f5eb41a3a5773b72474ca
-      internalID: -1947002901
+      spriteID: e38db33c89dc98b43a57d31792e151cf
+      internalID: -1298563096
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_49
+      name: raikon.sheatheCross_39
       rect:
         serializedVersion: 2
-        x: 2012
-        y: 2528
-        width: 488
-        height: 648
-      alignment: 9
-      pivot: {x: 0.39959016, y: 0.010185185}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 332aa86457b22f34eaaed52686eca9f2
-      internalID: 2038026028
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_50
-      rect:
-        serializedVersion: 2
-        x: 2504
-        y: 2528
-        width: 476
-        height: 648
+        x: 752
+        y: 2
+        width: 238
+        height: 324
       alignment: 9
       pivot: {x: 0.4159664, y: 0.010185185}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 042152b6f1711cd4ba4a2d3586b77050
-      internalID: -586352912
+      spriteID: 40e9f5cf3c273d1429481210a724884f
+      internalID: -499574721
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_51
+      name: raikon.sheatheCross_40
       rect:
         serializedVersion: 2
-        x: 4640
-        y: 2532
-        width: 464
-        height: 644
+        x: 1518
+        y: 2
+        width: 232
+        height: 322
       alignment: 9
       pivot: {x: 0.43103448, y: 0.005590062}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0fb84306540d45441a11f12014815aef
-      internalID: 945128401
+      spriteID: 90a069f67c80e8a4596f9b7d8d5d36ec
+      internalID: -10673205
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_52
+      name: raikon.sheatheCross_41
       rect:
         serializedVersion: 2
-        x: 5652
-        y: 2536
-        width: 452
-        height: 640
+        x: 2028
+        y: 2
+        width: 226
+        height: 320
       alignment: 9
       pivot: {x: 0.44690266, y: 0.005625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 63d70430230cfc34682544eb415904bf
-      internalID: -670442298
+      spriteID: 72fa3da79efa50a42ab97f3d1fecb7ea
+      internalID: -272488999
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_53
+      name: raikon.sheatheCross_42
       rect:
         serializedVersion: 2
-        x: 1264
-        y: 1812
-        width: 436
-        height: 636
+        x: 2892
+        y: 2
+        width: 218
+        height: 318
       alignment: 9
       pivot: {x: 0.4701835, y: 0.010377359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5fcbcada8b3766842886f8e3018d273f
-      internalID: 900558043
+      spriteID: c6a08fd675da4d448bb5f5fad8ec085a
+      internalID: -1784176090
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.sheatheCross_54
+      name: raikon.sheatheCross_43
       rect:
         serializedVersion: 2
-        x: 5292
-        y: 1824
-        width: 416
-        height: 624
-      alignment: 9
-      pivot: {x: 0.49759614, y: 0.007371795}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e84918a11bfa94a40acd1941e40ee89e
-      internalID: 2085162353
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.sheatheCross_55
-      rect:
-        serializedVersion: 2
-        x: 1296
-        y: 1192
-        width: 424
-        height: 616
+        x: 1600
+        y: 368
+        width: 212
+        height: 308
       alignment: 9
       pivot: {x: 0.49292454, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,8 +1086,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95243ebbe53691047b2dede4162ce149
-      internalID: -1890110231
+      spriteID: 2692e62de7df40e4eb5112a08c792bc3
+      internalID: -1875162038
       vertices: []
       indices: 
       edges: []
@@ -1381,38 +1130,26 @@ TextureImporter:
       raikon.sheatheCross_21: 857064548
       raikon.sheatheCross_22: -1005736728
       raikon.sheatheCross_23: 1439618013
-      raikon.sheatheCross_24: -1508802970
-      raikon.sheatheCross_25: 2099781717
-      raikon.sheatheCross_26: 193542646
-      raikon.sheatheCross_27: -1560262682
-      raikon.sheatheCross_28: 331074618
-      raikon.sheatheCross_29: 1031944914
-      raikon.sheatheCross_30: -507913875
-      raikon.sheatheCross_31: -2000938274
-      raikon.sheatheCross_32: 1241612033
-      raikon.sheatheCross_33: -243541760
-      raikon.sheatheCross_34: -2131305082
-      raikon.sheatheCross_35: -1059822127
-      raikon.sheatheCross_36: -641326881
-      raikon.sheatheCross_37: 55639320
-      raikon.sheatheCross_38: -1583665189
-      raikon.sheatheCross_39: -633885122
-      raikon.sheatheCross_40: 1918095896
-      raikon.sheatheCross_41: -1724135998
-      raikon.sheatheCross_42: 1763376201
-      raikon.sheatheCross_43: 1504095184
-      raikon.sheatheCross_44: 1111906869
-      raikon.sheatheCross_45: 2081602119
-      raikon.sheatheCross_46: -1034272583
-      raikon.sheatheCross_47: -1799157914
-      raikon.sheatheCross_48: -1947002901
-      raikon.sheatheCross_49: 2038026028
-      raikon.sheatheCross_50: -586352912
-      raikon.sheatheCross_51: 945128401
-      raikon.sheatheCross_52: -670442298
-      raikon.sheatheCross_53: 900558043
-      raikon.sheatheCross_54: 2085162353
-      raikon.sheatheCross_55: -1890110231
+      raikon.sheatheCross_24: 777167930
+      raikon.sheatheCross_25: -1674708568
+      raikon.sheatheCross_26: -850606024
+      raikon.sheatheCross_27: 1419544202
+      raikon.sheatheCross_28: 2071418936
+      raikon.sheatheCross_29: -1342139460
+      raikon.sheatheCross_30: 101701808
+      raikon.sheatheCross_31: -532364946
+      raikon.sheatheCross_32: -452847247
+      raikon.sheatheCross_33: -1300183768
+      raikon.sheatheCross_34: -584293899
+      raikon.sheatheCross_35: -700415070
+      raikon.sheatheCross_36: 1792658807
+      raikon.sheatheCross_37: 1148501362
+      raikon.sheatheCross_38: -1298563096
+      raikon.sheatheCross_39: -499574721
+      raikon.sheatheCross_40: -10673205
+      raikon.sheatheCross_41: -272488999
+      raikon.sheatheCross_42: -1784176090
+      raikon.sheatheCross_43: -1875162038
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: ward.lintel_00
       rect:
         serializedVersion: 2
-        x: 2672
-        y: 1284
-        width: 648
-        height: 436
+        x: 342
+        y: 1512
+        width: 324
+        height: 218
       alignment: 9
       pivot: {x: 0.38734567, y: 0.015137615}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: ward.lintel_01
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 380
-        width: 636
-        height: 424
+        x: 674
+        y: 1958
+        width: 318
+        height: 212
       alignment: 9
       pivot: {x: 0.39150944, y: 0.008490566}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: ward.lintel_02
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 404
-        width: 624
-        height: 400
+        x: 2
+        y: 2176
+        width: 304
+        height: 192
       alignment: 9
-      pivot: {x: 0.40384614, y: 0.0115}
+      pivot: {x: 0.4161184, y: 0.0171875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: ward.lintel_03
       rect:
         serializedVersion: 2
-        x: 3228
-        y: 420
-        width: 608
-        height: 384
+        x: 310
+        y: 2176
+        width: 296
+        height: 184
       alignment: 9
-      pivot: {x: 0.4161184, y: 0.0171875}
+      pivot: {x: 0.43074325, y: 0.009782609}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: ward.lintel_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 592
-        height: 368
+        x: 610
+        y: 2176
+        width: 292
+        height: 178
       alignment: 9
-      pivot: {x: 0.43074325, y: 0.009782609}
+      pivot: {x: 0.44178084, y: 0.015730336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: ward.lintel_05
       rect:
         serializedVersion: 2
-        x: 600
-        y: 16
-        width: 584
-        height: 356
+        x: 906
+        y: 2176
+        width: 286
+        height: 172
       alignment: 9
-      pivot: {x: 0.44178084, y: 0.015730336}
+      pivot: {x: 0.45804197, y: 0.022093024}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: ward.lintel_06
       rect:
         serializedVersion: 2
-        x: 1188
-        y: 28
-        width: 572
-        height: 344
+        x: 2
+        y: 2372
+        width: 282
+        height: 170
       alignment: 9
-      pivot: {x: 0.45804197, y: 0.022093024}
+      pivot: {x: 0.46453902, y: 0.019411765}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: ward.lintel_07
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 28
-        width: 568
-        height: 344
+        x: 288
+        y: 2372
+        width: 282
+        height: 170
       alignment: 9
-      pivot: {x: 0.46302816, y: 0.025}
+      pivot: {x: 0.4574468, y: 0.022352941}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: ward.lintel_08
       rect:
         serializedVersion: 2
-        x: 2336
-        y: 32
-        width: 564
-        height: 340
+        x: 996
+        y: 1958
+        width: 308
+        height: 196
       alignment: 9
-      pivot: {x: 0.46453902, y: 0.019411765}
+      pivot: {x: 0.42532468, y: 0.011734694}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: ward.lintel_09
       rect:
         serializedVersion: 2
-        x: 2904
-        y: 32
-        width: 564
-        height: 340
+        x: 598
+        y: 838
+        width: 322
+        height: 342
       alignment: 9
-      pivot: {x: 0.4574468, y: 0.022352941}
+      pivot: {x: 0.431677, y: 0.008187135}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: ward.lintel_10
       rect:
         serializedVersion: 2
-        x: 2608
-        y: 412
-        width: 616
-        height: 392
+        x: 2
+        y: 838
+        width: 306
+        height: 368
       alignment: 9
-      pivot: {x: 0.42532468, y: 0.011734694}
+      pivot: {x: 0.46732026, y: 0.0048913043}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: ward.lintel_11
       rect:
         serializedVersion: 2
-        x: 2472
-        y: 1872
-        width: 652
-        height: 536
+        x: 530
+        y: 422
+        width: 284
+        height: 394
       alignment: 9
-      pivot: {x: 0.41257668, y: 0.008582089}
+      pivot: {x: 0.5105634, y: 0.007106599}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: ward.lintel_12
       rect:
         serializedVersion: 2
-        x: 3352
-        y: 2552
-        width: 644
-        height: 684
+        x: 1048
+        y: 2
+        width: 268
+        height: 412
       alignment: 9
-      pivot: {x: 0.431677, y: 0.008187135}
+      pivot: {x: 0.54850745, y: 0.0080097085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: ward.lintel_13
       rect:
         serializedVersion: 2
-        x: 2168
-        y: 2500
-        width: 612
-        height: 736
+        x: 2
+        y: 422
+        width: 266
+        height: 412
       alignment: 9
-      pivot: {x: 0.46732026, y: 0.0048913043}
+      pivot: {x: 0.5582707, y: 0.004368932}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: ward.lintel_14
       rect:
         serializedVersion: 2
-        x: 1052
-        y: 2448
-        width: 568
-        height: 788
+        x: 782
+        y: 2
+        width: 262
+        height: 414
       alignment: 9
-      pivot: {x: 0.5105634, y: 0.007106599}
+      pivot: {x: 0.5687023, y: 0.0055555557}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: ward.lintel_15
       rect:
         serializedVersion: 2
-        x: 3112
-        y: 3252
-        width: 536
-        height: 824
+        x: 2
+        y: 2
+        width: 260
+        height: 416
       alignment: 9
-      pivot: {x: 0.54850745, y: 0.0080097085}
+      pivot: {x: 0.5673077, y: 0.007932693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: ward.lintel_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2412
-        width: 532
-        height: 824
+        x: 266
+        y: 2
+        width: 256
+        height: 416
       alignment: 9
-      pivot: {x: 0.5582707, y: 0.004368932}
+      pivot: {x: 0.5722656, y: 0.0055288463}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: ward.lintel_17
       rect:
         serializedVersion: 2
-        x: 2052
-        y: 3248
-        width: 528
-        height: 828
+        x: 526
+        y: 2
+        width: 252
+        height: 416
       alignment: 9
-      pivot: {x: 0.5625, y: 0.006763285}
+      pivot: {x: 0.5734127, y: 0.0043269233}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: ward.lintel_18
       rect:
         serializedVersion: 2
-        x: 2584
-        y: 3248
-        width: 524
-        height: 828
+        x: 272
+        y: 422
+        width: 254
+        height: 404
       alignment: 9
-      pivot: {x: 0.5687023, y: 0.0055555557}
+      pivot: {x: 0.53937006, y: 0.006930693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,120 +546,10 @@ TextureImporter:
       name: ward.lintel_19
       rect:
         serializedVersion: 2
-        x: 504
-        y: 3244
-        width: 520
-        height: 832
-      alignment: 9
-      pivot: {x: 0.5673077, y: 0.007932693}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fd6bd352b2732954c8e768543e8eea65
-      internalID: -1435791897
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.lintel_20
-      rect:
-        serializedVersion: 2
-        x: 1028
-        y: 3244
-        width: 512
-        height: 832
-      alignment: 9
-      pivot: {x: 0.5722656, y: 0.0055288463}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 08f1ebcd299439c4cac91b82c4daadea
-      internalID: -1429808446
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.lintel_21
-      rect:
-        serializedVersion: 2
-        x: 1544
-        y: 3244
-        width: 504
-        height: 832
-      alignment: 9
-      pivot: {x: 0.5734127, y: 0.0043269233}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 92dd0050e8b556e48ad8aae9d140247d
-      internalID: -1092250218
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.lintel_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3240
-        width: 496
-        height: 836
-      alignment: 9
-      pivot: {x: 0.57258064, y: 0.007894737}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f452fbc3921c6ce4b903994250d2a11c
-      internalID: -1177092000
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.lintel_23
-      rect:
-        serializedVersion: 2
-        x: 540
-        y: 2428
-        width: 508
-        height: 808
-      alignment: 9
-      pivot: {x: 0.53937006, y: 0.006930693}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 36417e5472a97e1428c66bb5855c98ec
-      internalID: 1159392098
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.lintel_24
-      rect:
-        serializedVersion: 2
-        x: 1624
-        y: 2468
-        width: 540
-        height: 768
+        x: 818
+        y: 422
+        width: 270
+        height: 384
       alignment: 9
       pivot: {x: 0.49074075, y: 0.0046875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4295e3af171989e41acab06b08962052
-      internalID: 1306894016
+      spriteID: a7310fad238e3e54188bb9f3c9cb5fed
+      internalID: -1991053167
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_25
+      name: ward.lintel_20
       rect:
         serializedVersion: 2
-        x: 2784
-        y: 2508
-        width: 564
-        height: 728
+        x: 312
+        y: 838
+        width: 282
+        height: 364
       alignment: 9
       pivot: {x: 0.45212767, y: 0.0063186814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f7982a2669ff8748b3ff81f2694ff2a
-      internalID: 2113596876
+      spriteID: 511adf03aa9ef7d45a1b8d638aa52492
+      internalID: -734461254
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_26
+      name: ward.lintel_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1724
-        width: 584
-        height: 684
+        x: 924
+        y: 838
+        width: 292
+        height: 342
       alignment: 9
       pivot: {x: 0.42979452, y: 0.005263158}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 186845741a1b300428ebd7e21d849217
-      internalID: 1933940727
+      spriteID: dae95287e188afc41aa5068139c6a5cb
+      internalID: -1423843247
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_27
+      name: ward.lintel_22
       rect:
         serializedVersion: 2
-        x: 592
-        y: 1768
-        width: 600
-        height: 640
-      alignment: 9
-      pivot: {x: 0.41666666, y: 0.005625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8dad6d28f00c9aa46815ac2178b04ecf
-      internalID: -971285714
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.lintel_28
-      rect:
-        serializedVersion: 2
-        x: 1196
-        y: 1812
-        width: 624
-        height: 596
+        x: 2
+        y: 1210
+        width: 312
+        height: 298
       alignment: 9
       pivot: {x: 0.4150641, y: 0.0060402686}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08af41b81ebac8e419e8535dbf2ee2fe
-      internalID: 1232178999
+      spriteID: 625a3b8e70d4ce14c8299d15083ead12
+      internalID: -1196703227
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_29
+      name: ward.lintel_23
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 1852
-        width: 644
-        height: 556
+        x: 318
+        y: 1210
+        width: 322
+        height: 278
       alignment: 9
       pivot: {x: 0.41770187, y: 0.010071943}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 22993b0098796c34c917c08c5fc7c045
-      internalID: 817276794
+      spriteID: 194ae6be195f9c04e8be210a2a57153c
+      internalID: -40869496
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_30
+      name: ward.lintel_24
       rect:
         serializedVersion: 2
-        x: 3128
-        y: 1896
-        width: 656
-        height: 512
+        x: 644
+        y: 1210
+        width: 328
+        height: 256
       alignment: 9
       pivot: {x: 0.4222561, y: 0.00703125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eda0dc7770edd824cb8b1b88dda202db
-      internalID: -1687067168
+      spriteID: ef50f03be0bdc4745a2e8a9f428ae431
+      internalID: 1015725869
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_31
+      name: ward.lintel_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1248
-        width: 664
-        height: 472
+        x: 976
+        y: 1210
+        width: 332
+        height: 236
       alignment: 9
       pivot: {x: 0.42771083, y: 0.007627119}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b0e173d6ca628894f987a28889d263cc
-      internalID: 1417820384
+      spriteID: d21e15e0a47fffb4493f8941f0d377ca
+      internalID: -428903016
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_32
+      name: ward.lintel_26
       rect:
         serializedVersion: 2
-        x: 672
-        y: 1264
-        width: 672
-        height: 456
-      alignment: 9
-      pivot: {x: 0.42559522, y: 0.007894737}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 763b2ce4653873141959788ee259c3f6
-      internalID: -2036448490
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.lintel_33
-      rect:
-        serializedVersion: 2
-        x: 1348
-        y: 1276
-        width: 672
-        height: 444
+        x: 2
+        y: 1512
+        width: 336
+        height: 222
       alignment: 9
       pivot: {x: 0.41964287, y: 0.012612613}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc872c61dee65174d818e6d1895ad021
-      internalID: 466552787
+      spriteID: f0ad8f241995fcd45982b8665178f6e7
+      internalID: 174366118
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_34
+      name: ward.lintel_27
       rect:
         serializedVersion: 2
-        x: 3252
-        y: 816
-        width: 672
-        height: 428
+        x: 976
+        y: 1738
+        width: 336
+        height: 214
       alignment: 9
       pivot: {x: 0.41369048, y: 0.010747664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ecaa7562c4f03a34ba9e256c9b92b1ab
-      internalID: 454848956
+      spriteID: 17a39d05ad1a21847988ad721e429d68
+      internalID: -1019542435
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_35
+      name: ward.lintel_28
       rect:
         serializedVersion: 2
-        x: 4
-        y: 376
-        width: 668
-        height: 428
+        x: 2
+        y: 1958
+        width: 334
+        height: 214
       alignment: 9
       pivot: {x: 0.4071856, y: 0.010747664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ed901eb18a97f9548b224ae17a3f3a7f
-      internalID: 1485613937
+      spriteID: 9030266d5a9ab0349805aef6ed7f5380
+      internalID: 1135327643
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_36
+      name: ward.lintel_29
       rect:
         serializedVersion: 2
-        x: 676
-        y: 376
-        width: 660
-        height: 428
+        x: 340
+        y: 1958
+        width: 330
+        height: 214
       alignment: 9
       pivot: {x: 0.4030303, y: 0.008411215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a62b7a67f67ee184eb368ed02b032f50
-      internalID: 1573010585
+      spriteID: bdafbdf554a86784385cb3df0df455a7
+      internalID: 1033387789
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_37
+      name: ward.lintel_30
       rect:
         serializedVersion: 2
-        x: 656
-        y: 812
-        width: 656
-        height: 432
-      alignment: 9
-      pivot: {x: 0.39481708, y: 0.015277778}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2926404d6f0bdb44ea5f2b4481ae1d82
-      internalID: 470217794
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.lintel_38
-      rect:
-        serializedVersion: 2
-        x: 1316
-        y: 812
-        width: 648
-        height: 432
+        x: 2
+        y: 1738
+        width: 324
+        height: 216
       alignment: 9
       pivot: {x: 0.3904321, y: 0.015277778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a086712ed73553d4e83404259b4eded9
-      internalID: 308916448
+      spriteID: 10efbc7a2a0cb7344bc2da0819e49905
+      internalID: 1246783354
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_39
+      name: ward.lintel_31
       rect:
         serializedVersion: 2
-        x: 1968
-        y: 812
-        width: 640
-        height: 432
+        x: 330
+        y: 1738
+        width: 320
+        height: 216
       alignment: 9
       pivot: {x: 0.3828125, y: 0.010648148}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 23f73fee06c5fa045b9f122e2226edaf
-      internalID: 1922894793
+      spriteID: c0a8f28e97e28d64e87be793e94e9fa6
+      internalID: 426012157
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_40
+      name: ward.lintel_32
       rect:
         serializedVersion: 2
-        x: 2612
-        y: 812
-        width: 636
-        height: 432
+        x: 654
+        y: 1738
+        width: 318
+        height: 216
       alignment: 9
       pivot: {x: 0.3773585, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f89ea4c4e98211741a5400082f440822
-      internalID: -2083478966
+      spriteID: 2dcaf4f60d7fe8f4e996f8562b7a1eb1
+      internalID: -707423474
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_41
+      name: ward.lintel_33
       rect:
         serializedVersion: 2
-        x: 3324
-        y: 1284
-        width: 636
-        height: 436
+        x: 998
+        y: 1512
+        width: 318
+        height: 218
       alignment: 9
       pivot: {x: 0.3773585, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe5504203311a5f4db9f4289c5bd61b5
-      internalID: 1087784149
+      spriteID: 522a36ddd75756c459a7fc3299f2a107
+      internalID: 428803772
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.lintel_42
+      name: ward.lintel_34
       rect:
         serializedVersion: 2
-        x: 2024
-        y: 1280
-        width: 644
-        height: 440
-      alignment: 9
-      pivot: {x: 0.38198757, y: 0.012727273}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 98b09f1d4161c994bb2d472395e6c661
-      internalID: -477400441
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.lintel_43
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 808
-        width: 648
-        height: 436
+        x: 670
+        y: 1512
+        width: 324
+        height: 218
       alignment: 9
       pivot: {x: 0.38734567, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,8 +888,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2724169a5c14d7742a9707d47b25dafc
-      internalID: -889504422
+      spriteID: 95917f5a30af03948ac2a600fda6bf0a
+      internalID: 1855547505
       vertices: []
       indices: 
       edges: []
@@ -1112,31 +927,22 @@ TextureImporter:
       ward.lintel_16: 839767944
       ward.lintel_17: -1804331133
       ward.lintel_18: 107013724
-      ward.lintel_19: -1435791897
-      ward.lintel_20: -1429808446
-      ward.lintel_21: -1092250218
-      ward.lintel_22: -1177092000
-      ward.lintel_23: 1159392098
-      ward.lintel_24: 1306894016
-      ward.lintel_25: 2113596876
-      ward.lintel_26: 1933940727
-      ward.lintel_27: -971285714
-      ward.lintel_28: 1232178999
-      ward.lintel_29: 817276794
-      ward.lintel_30: -1687067168
-      ward.lintel_31: 1417820384
-      ward.lintel_32: -2036448490
-      ward.lintel_33: 466552787
-      ward.lintel_34: 454848956
-      ward.lintel_35: 1485613937
-      ward.lintel_36: 1573010585
-      ward.lintel_37: 470217794
-      ward.lintel_38: 308916448
-      ward.lintel_39: 1922894793
-      ward.lintel_40: -2083478966
-      ward.lintel_41: 1087784149
-      ward.lintel_42: -477400441
-      ward.lintel_43: -889504422
+      ward.lintel_19: -1991053167
+      ward.lintel_20: -734461254
+      ward.lintel_21: -1423843247
+      ward.lintel_22: -1196703227
+      ward.lintel_23: -40869496
+      ward.lintel_24: 1015725869
+      ward.lintel_25: -428903016
+      ward.lintel_26: 174366118
+      ward.lintel_27: -1019542435
+      ward.lintel_28: 1135327643
+      ward.lintel_29: 1033387789
+      ward.lintel_30: 1246783354
+      ward.lintel_31: 426012157
+      ward.lintel_32: -707423474
+      ward.lintel_33: 428803772
+      ward.lintel_34: 1855547505
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

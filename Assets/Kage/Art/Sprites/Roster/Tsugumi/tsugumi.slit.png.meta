@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tsugumi.slit_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1736
-        width: 576
-        height: 612
+        x: 610
+        y: 2
+        width: 288
+        height: 306
       alignment: 9
       pivot: {x: 0.5260417, y: 0.009150327}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: tsugumi.slit_01
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 1740
-        width: 560
-        height: 608
+        x: 1532
+        y: 2
+        width: 270
+        height: 302
       alignment: 9
-      pivot: {x: 0.51785713, y: 0.0075657894}
+      pivot: {x: 0.5277778, y: 0.012582782}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: tsugumi.slit_02
       rect:
         serializedVersion: 2
-        x: 3608
-        y: 1744
-        width: 540
-        height: 604
+        x: 2112
+        y: 2
+        width: 248
+        height: 298
       alignment: 9
-      pivot: {x: 0.5277778, y: 0.012582782}
+      pivot: {x: 0.5604839, y: 0.0077181207}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: tsugumi.slit_03
       rect:
         serializedVersion: 2
-        x: 612
-        y: 1136
-        width: 496
-        height: 596
+        x: 2364
+        y: 2
+        width: 232
+        height: 296
       alignment: 9
-      pivot: {x: 0.5604839, y: 0.0077181207}
+      pivot: {x: 0.5840517, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tsugumi.slit_04
       rect:
         serializedVersion: 2
-        x: 1112
-        y: 1140
-        width: 464
-        height: 592
+        x: 2600
+        y: 2
+        width: 230
+        height: 294
       alignment: 9
-      pivot: {x: 0.5840517, y: 0.009459459}
+      pivot: {x: 0.57173914, y: 0.01122449}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tsugumi.slit_05
       rect:
         serializedVersion: 2
-        x: 2160
-        y: 1144
-        width: 460
-        height: 588
+        x: 3112
+        y: 2
+        width: 226
+        height: 290
       alignment: 9
-      pivot: {x: 0.57173914, y: 0.01122449}
+      pivot: {x: 0.5641593, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tsugumi.slit_06
       rect:
         serializedVersion: 2
-        x: 2624
-        y: 1152
-        width: 452
-        height: 580
+        x: 3342
+        y: 2
+        width: 222
+        height: 286
       alignment: 9
-      pivot: {x: 0.5641593, y: 0.007931034}
+      pivot: {x: 0.5563063, y: 0.008041958}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tsugumi.slit_07
       rect:
         serializedVersion: 2
-        x: 3632
-        y: 1156
-        width: 448
-        height: 576
+        x: 3568
+        y: 2
+        width: 222
+        height: 286
       alignment: 9
-      pivot: {x: 0.56026787, y: 0.007986112}
+      pivot: {x: 0.5540541, y: 0.0132867135}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tsugumi.slit_08
       rect:
         serializedVersion: 2
-        x: 4084
-        y: 1160
-        width: 444
-        height: 572
+        x: 528
+        y: 312
+        width: 224
+        height: 284
       alignment: 9
-      pivot: {x: 0.5563063, y: 0.008041958}
+      pivot: {x: 0.5535714, y: 0.013380282}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tsugumi.slit_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 556
-        width: 444
-        height: 572
+        x: 756
+        y: 312
+        width: 232
+        height: 280
       alignment: 9
-      pivot: {x: 0.5540541, y: 0.0132867135}
+      pivot: {x: 0.5603448, y: 0.008214286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tsugumi.slit_10
       rect:
         serializedVersion: 2
-        x: 452
-        y: 560
-        width: 448
-        height: 568
+        x: 276
+        y: 312
+        width: 248
+        height: 284
       alignment: 9
-      pivot: {x: 0.5535714, y: 0.013380282}
+      pivot: {x: 0.5766129, y: 0.008098591}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tsugumi.slit_11
       rect:
         serializedVersion: 2
-        x: 1948
-        y: 564
-        width: 456
-        height: 564
+        x: 992
+        y: 312
+        width: 314
+        height: 276
       alignment: 9
-      pivot: {x: 0.5504386, y: 0.009929078}
+      pivot: {x: 0.44267517, y: 0.013768116}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: tsugumi.slit_12
       rect:
         serializedVersion: 2
-        x: 2408
-        y: 568
-        width: 464
-        height: 560
+        x: 1310
+        y: 312
+        width: 312
+        height: 274
       alignment: 9
-      pivot: {x: 0.5603448, y: 0.008214286}
+      pivot: {x: 0.4471154, y: 0.010218978}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: tsugumi.slit_13
       rect:
         serializedVersion: 2
-        x: 904
-        y: 560
-        width: 496
-        height: 568
+        x: 1902
+        y: 312
+        width: 306
+        height: 272
       alignment: 9
-      pivot: {x: 0.5766129, y: 0.008098591}
+      pivot: {x: 0.45751634, y: 0.012132353}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,98 +436,10 @@ TextureImporter:
       name: tsugumi.slit_14
       rect:
         serializedVersion: 2
-        x: 2876
-        y: 576
-        width: 628
-        height: 552
-      alignment: 9
-      pivot: {x: 0.44267517, y: 0.013768116}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2f4d169437fb62947bed487f1e3403d4
-      internalID: -726881205
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.slit_15
-      rect:
-        serializedVersion: 2
-        x: 3508
-        y: 580
-        width: 624
-        height: 548
-      alignment: 9
-      pivot: {x: 0.4471154, y: 0.010218978}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aa28d6db1cf20024cbaa332689869a97
-      internalID: -1382705945
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.slit_16
-      rect:
-        serializedVersion: 2
-        x: 4136
-        y: 580
-        width: 620
-        height: 548
-      alignment: 9
-      pivot: {x: 0.4516129, y: 0.013868613}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cb0cf868a83a85347b1406f53b65f8be
-      internalID: 1367260310
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.slit_17
-      rect:
-        serializedVersion: 2
-        x: 552
-        y: 8
-        width: 612
-        height: 544
-      alignment: 9
-      pivot: {x: 0.45751634, y: 0.012132353}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 34805392868d55c449774f19a8433fb6
-      internalID: -776942239
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.slit_18
-      rect:
-        serializedVersion: 2
-        x: 1168
-        y: 12
-        width: 604
-        height: 540
+        x: 2212
+        y: 312
+        width: 302
+        height: 270
       alignment: 9
       pivot: {x: 0.46357617, y: 0.01037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cadeec23c8f14fc49b58c378863bbc37
-      internalID: -434139683
+      spriteID: 7d41a92a7f2ccfd449b81134424c5edf
+      internalID: -1043561156
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_19
+      name: tsugumi.slit_15
       rect:
         serializedVersion: 2
-        x: 1776
-        y: 12
-        width: 592
-        height: 540
+        x: 2518
+        y: 312
+        width: 296
+        height: 270
       alignment: 9
       pivot: {x: 0.47297296, y: 0.014074074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 35a7a9738d3635c4d8690a6527c1f4d2
-      internalID: 1886092452
+      spriteID: b73cfa5528bfdfd4d91b5ae18d110d06
+      internalID: -2085189908
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_20
+      name: tsugumi.slit_16
       rect:
         serializedVersion: 2
-        x: 2924
-        y: 16
-        width: 580
-        height: 536
+        x: 3096
+        y: 312
+        width: 290
+        height: 268
       alignment: 9
       pivot: {x: 0.4827586, y: 0.012313433}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f970b33ca4e7a1a4a94c7e053675cd0c
-      internalID: 1255140464
+      spriteID: 8a1a9c70ce5f49e498dcdcbdbe4c8787
+      internalID: -998700654
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_21
+      name: tsugumi.slit_17
       rect:
         serializedVersion: 2
-        x: 3508
-        y: 16
-        width: 564
-        height: 536
+        x: 3390
+        y: 312
+        width: 282
+        height: 268
       alignment: 9
       pivot: {x: 0.4964539, y: 0.014179105}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5a27a1db22d79d45b69d6c1306f3bfb
-      internalID: 380091230
+      spriteID: c11534f72fcd6814c81af274eb1efc31
+      internalID: 906538940
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_22
+      name: tsugumi.slit_18
       rect:
         serializedVersion: 2
-        x: 4076
-        y: 16
-        width: 552
-        height: 536
-      alignment: 9
-      pivot: {x: 0.5072464, y: 0.014179105}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: be158b28137db0c4abb083db1837b1c4
-      internalID: 1627037645
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.slit_23
-      rect:
-        serializedVersion: 2
-        x: 2372
-        y: 12
-        width: 548
-        height: 540
+        x: 2818
+        y: 312
+        width: 274
+        height: 270
       alignment: 9
       pivot: {x: 0.5182482, y: 0.01037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3038d6879e2765747b3101b03ff37ceb
-      internalID: -158743234
+      spriteID: 18fba144a0692cb4586af8fc21141e4a
+      internalID: 1353581524
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_24
+      name: tsugumi.slit_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 544
-        height: 548
+        x: 1626
+        y: 312
+        width: 272
+        height: 274
       alignment: 9
       pivot: {x: 0.5257353, y: 0.013868613}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 185209e6e58cb98409a87b1f71e0f586
-      internalID: 2127591788
+      spriteID: 12f6fba2f82ba104790278e794f2f0f0
+      internalID: -785694720
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_25
+      name: tsugumi.slit_20
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 560
-        width: 540
-        height: 568
+        x: 2
+        y: 312
+        width: 270
+        height: 284
       alignment: 9
       pivot: {x: 0.5185185, y: 0.013380282}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4c5f48a1469e0e54fa7d3eee8c6d1493
-      internalID: -1142512453
+      spriteID: c229649e6c868b945a03d6adf9c3a664
+      internalID: -23270348
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_26
+      name: tsugumi.slit_21
       rect:
         serializedVersion: 2
-        x: 3080
-        y: 1152
-        width: 548
-        height: 580
+        x: 2834
+        y: 2
+        width: 274
+        height: 290
       alignment: 9
       pivot: {x: 0.520073, y: 0.01137931}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6274b009f11384549966f538748c8042
-      internalID: -522972525
+      spriteID: 296da9191de329541a81d5ae8dfbd493
+      internalID: -1297147106
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_27
+      name: tsugumi.slit_22
       rect:
         serializedVersion: 2
-        x: 1580
-        y: 1140
-        width: 576
-        height: 592
-      alignment: 9
-      pivot: {x: 0.5295139, y: 0.012837837}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5cd9a4c8f44c6ea488012983018782ed
-      internalID: 534803190
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.slit_28
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1132
-        width: 604
-        height: 600
+        x: 1806
+        y: 2
+        width: 302
+        height: 300
       alignment: 9
       pivot: {x: 0.53807944, y: 0.012666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06afe10d5264cd841bfadc4ca938c05b
-      internalID: -1831611414
+      spriteID: f1e7826f674c0a441ae064234e5888b0
+      internalID: -793334300
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_29
+      name: tsugumi.slit_23
       rect:
         serializedVersion: 2
-        x: 4152
-        y: 1744
-        width: 620
-        height: 604
+        x: 1218
+        y: 2
+        width: 310
+        height: 302
       alignment: 9
       pivot: {x: 0.5435484, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfe0f660de6a9d84f8da840137376db8
-      internalID: -763498423
+      spriteID: 982b1180fd004b547af703b609e1da6a
+      internalID: -1132294319
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_30
+      name: tsugumi.slit_24
       rect:
         serializedVersion: 2
-        x: 2356
-        y: 1740
-        width: 624
-        height: 608
+        x: 902
+        y: 2
+        width: 312
+        height: 304
       alignment: 9
       pivot: {x: 0.5432692, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2dab7ed6770f0fd4fa660c7532cb0f36
-      internalID: 543322429
+      spriteID: 25690cf837f4e7641a8bc8c9c3dac94d
+      internalID: 719140712
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_31
+      name: tsugumi.slit_25
       rect:
         serializedVersion: 2
-        x: 2984
-        y: 1740
-        width: 620
-        height: 608
-      alignment: 9
-      pivot: {x: 0.5387097, y: 0.009210526}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 03f19c1fd9ddab54195cd7b9171f3be4
-      internalID: -279988663
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.slit_32
-      rect:
-        serializedVersion: 2
-        x: 584
-        y: 1736
-        width: 608
-        height: 612
+        x: 2
+        y: 2
+        width: 304
+        height: 306
       alignment: 9
       pivot: {x: 0.53289473, y: 0.012418301}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc019ce0337e6b440b732e7b74477137
-      internalID: -1084495737
+      spriteID: 4a84807962007c24096efcae26a8f305
+      internalID: -1414747664
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.slit_33
+      name: tsugumi.slit_26
       rect:
         serializedVersion: 2
-        x: 1196
-        y: 1736
-        width: 592
-        height: 612
+        x: 310
+        y: 2
+        width: 296
+        height: 306
       alignment: 9
       pivot: {x: 0.5287162, y: 0.012418301}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,8 +712,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 35ee091da8d11d842b3be35eeb079d6f
-      internalID: 638482449
+      spriteID: 56a24a994449b3f468f33a410d28b718
+      internalID: 1213986347
       vertices: []
       indices: 
       edges: []
@@ -887,26 +746,19 @@ TextureImporter:
       tsugumi.slit_11: -2125513406
       tsugumi.slit_12: 921033396
       tsugumi.slit_13: -1300600822
-      tsugumi.slit_14: -726881205
-      tsugumi.slit_15: -1382705945
-      tsugumi.slit_16: 1367260310
-      tsugumi.slit_17: -776942239
-      tsugumi.slit_18: -434139683
-      tsugumi.slit_19: 1886092452
-      tsugumi.slit_20: 1255140464
-      tsugumi.slit_21: 380091230
-      tsugumi.slit_22: 1627037645
-      tsugumi.slit_23: -158743234
-      tsugumi.slit_24: 2127591788
-      tsugumi.slit_25: -1142512453
-      tsugumi.slit_26: -522972525
-      tsugumi.slit_27: 534803190
-      tsugumi.slit_28: -1831611414
-      tsugumi.slit_29: -763498423
-      tsugumi.slit_30: 543322429
-      tsugumi.slit_31: -279988663
-      tsugumi.slit_32: -1084495737
-      tsugumi.slit_33: 638482449
+      tsugumi.slit_14: -1043561156
+      tsugumi.slit_15: -2085189908
+      tsugumi.slit_16: -998700654
+      tsugumi.slit_17: 906538940
+      tsugumi.slit_18: 1353581524
+      tsugumi.slit_19: -785694720
+      tsugumi.slit_20: -23270348
+      tsugumi.slit_21: -1297147106
+      tsugumi.slit_22: -793334300
+      tsugumi.slit_23: -1132294319
+      tsugumi.slit_24: 719140712
+      tsugumi.slit_25: -1414747664
+      tsugumi.slit_26: 1213986347
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

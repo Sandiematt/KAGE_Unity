@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shiden.chargingThrust_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3184
-        width: 540
-        height: 592
+        x: 842
+        y: 378
+        width: 270
+        height: 296
       alignment: 9
       pivot: {x: 0.66944444, y: 0.004983108}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: shiden.chargingThrust_01
       rect:
         serializedVersion: 2
-        x: 4236
-        y: 3216
-        width: 640
-        height: 560
+        x: 2
+        y: 978
+        width: 320
+        height: 280
       alignment: 9
       pivot: {x: 0.66484374, y: 0.008839286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: shiden.chargingThrust_02
       rect:
         serializedVersion: 2
-        x: 2668
-        y: 1036
-        width: 676
-        height: 516
+        x: 344
+        y: 3138
+        width: 338
+        height: 254
       alignment: 9
-      pivot: {x: 0.6664201, y: 0.0115310075}
+      pivot: {x: 0.66494083, y: 0.009744095}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: shiden.chargingThrust_03
       rect:
         serializedVersion: 2
-        x: 4764
-        y: 520
-        width: 676
-        height: 508
+        x: 686
+        y: 3138
+        width: 338
+        height: 254
       alignment: 9
-      pivot: {x: 0.66494083, y: 0.009744095}
+      pivot: {x: 0.6575444, y: 0.0077755908}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shiden.chargingThrust_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 676
-        height: 508
+        x: 1028
+        y: 3138
+        width: 338
+        height: 254
       alignment: 9
-      pivot: {x: 0.6575444, y: 0.0077755908}
+      pivot: {x: 0.6501479, y: 0.0077755908}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shiden.chargingThrust_05
       rect:
         serializedVersion: 2
-        x: 684
-        y: 4
-        width: 676
-        height: 508
+        x: 2
+        y: 3398
+        width: 338
+        height: 254
       alignment: 9
-      pivot: {x: 0.6501479, y: 0.0077755908}
+      pivot: {x: 0.6412722, y: 0.0077755908}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: shiden.chargingThrust_06
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 4
-        width: 676
-        height: 508
+        x: 344
+        y: 3398
+        width: 338
+        height: 254
       alignment: 9
-      pivot: {x: 0.64571005, y: 0.0077755908}
+      pivot: {x: 0.6368343, y: 0.005807087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: shiden.chargingThrust_07
       rect:
         serializedVersion: 2
-        x: 2044
-        y: 4
-        width: 676
-        height: 508
+        x: 686
+        y: 3398
+        width: 338
+        height: 254
       alignment: 9
-      pivot: {x: 0.6412722, y: 0.0077755908}
+      pivot: {x: 0.63091713, y: 0.005807087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shiden.chargingThrust_08
       rect:
         serializedVersion: 2
-        x: 2724
-        y: 4
-        width: 676
-        height: 508
+        x: 1028
+        y: 3398
+        width: 338
+        height: 254
       alignment: 9
-      pivot: {x: 0.6368343, y: 0.005807087}
+      pivot: {x: 0.6220414, y: 0.005807087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shiden.chargingThrust_09
       rect:
         serializedVersion: 2
-        x: 3404
-        y: 4
-        width: 676
-        height: 508
+        x: 1210
+        y: 2614
+        width: 338
+        height: 256
       alignment: 9
-      pivot: {x: 0.63091713, y: 0.005807087}
+      pivot: {x: 0.61464494, y: 0.011621093}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shiden.chargingThrust_10
       rect:
         serializedVersion: 2
-        x: 4084
-        y: 4
-        width: 676
-        height: 508
+        x: 2
+        y: 2878
+        width: 338
+        height: 256
       alignment: 9
-      pivot: {x: 0.62647927, y: 0.005807087}
+      pivot: {x: 0.60724854, y: 0.011621093}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shiden.chargingThrust_11
       rect:
         serializedVersion: 2
-        x: 4764
-        y: 4
-        width: 676
-        height: 508
+        x: 344
+        y: 2878
+        width: 338
+        height: 256
       alignment: 9
-      pivot: {x: 0.6220414, y: 0.005807087}
+      pivot: {x: 0.5968935, y: 0.009667968}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: shiden.chargingThrust_12
       rect:
         serializedVersion: 2
-        x: 5040
-        y: 1040
-        width: 676
-        height: 512
+        x: 686
+        y: 2878
+        width: 338
+        height: 256
       alignment: 9
-      pivot: {x: 0.61464494, y: 0.011621093}
+      pivot: {x: 0.5924556, y: 0.009667968}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: shiden.chargingThrust_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 516
-        width: 676
-        height: 512
+        x: 1028
+        y: 2878
+        width: 338
+        height: 256
       alignment: 9
-      pivot: {x: 0.60724854, y: 0.011621093}
+      pivot: {x: 0.58801776, y: 0.009667968}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: shiden.chargingThrust_14
       rect:
         serializedVersion: 2
-        x: 684
-        y: 516
-        width: 676
-        height: 512
+        x: 2
+        y: 3138
+        width: 338
+        height: 256
       alignment: 9
-      pivot: {x: 0.60133135, y: 0.009667968}
+      pivot: {x: 0.57618344, y: 0.007714844}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: shiden.chargingThrust_15
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 516
-        width: 676
-        height: 512
+        x: 868
+        y: 2614
+        width: 338
+        height: 258
       alignment: 9
-      pivot: {x: 0.5968935, y: 0.009667968}
+      pivot: {x: 0.4918639, y: 0.009593023}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: shiden.chargingThrust_16
       rect:
         serializedVersion: 2
-        x: 2044
-        y: 516
-        width: 676
-        height: 512
+        x: 2
+        y: 2614
+        width: 354
+        height: 260
       alignment: 9
-      pivot: {x: 0.5924556, y: 0.009667968}
+      pivot: {x: 0.365113, y: 0.011442307}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: shiden.chargingThrust_17
       rect:
         serializedVersion: 2
-        x: 2724
-        y: 516
-        width: 676
-        height: 512
+        x: 982
+        y: 2348
+        width: 394
+        height: 260
       alignment: 9
-      pivot: {x: 0.58801776, y: 0.009667968}
+      pivot: {x: 0.3293147, y: 0.0075961538}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: shiden.chargingThrust_18
       rect:
         serializedVersion: 2
-        x: 3404
-        y: 516
-        width: 676
-        height: 512
+        x: 492
+        y: 2348
+        width: 486
+        height: 260
       alignment: 9
-      pivot: {x: 0.5835799, y: 0.007714844}
+      pivot: {x: 0.27006173, y: 0.005673077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: shiden.chargingThrust_19
       rect:
         serializedVersion: 2
-        x: 4084
-        y: 516
-        width: 676
-        height: 512
+        x: 1006
+        y: 1538
+        width: 490
+        height: 268
       alignment: 9
-      pivot: {x: 0.57618344, y: 0.007714844}
+      pivot: {x: 0.2780612, y: 0.011100747}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: shiden.chargingThrust_20
       rect:
         serializedVersion: 2
-        x: 3348
-        y: 1036
-        width: 676
-        height: 516
+        x: 930
+        y: 684
+        width: 498
+        height: 280
       alignment: 9
-      pivot: {x: 0.4918639, y: 0.009593023}
+      pivot: {x: 0.28664657, y: 0.008839286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: shiden.chargingThrust_21
       rect:
         serializedVersion: 2
-        x: 4948
-        y: 1564
-        width: 708
-        height: 520
+        x: 812
+        y: 978
+        width: 504
+        height: 272
       alignment: 9
-      pivot: {x: 0.365113, y: 0.011442307}
+      pivot: {x: 0.29414684, y: 0.009099265}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: shiden.chargingThrust_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1032
-        width: 788
-        height: 520
+        x: 1002
+        y: 1262
+        width: 504
+        height: 268
       alignment: 9
-      pivot: {x: 0.3293147, y: 0.0075961538}
+      pivot: {x: 0.29315478, y: 0.011100747}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: shiden.chargingThrust_23
       rect:
         serializedVersion: 2
-        x: 796
-        y: 1032
-        width: 892
-        height: 520
+        x: 1002
+        y: 2082
+        width: 488
+        height: 262
       alignment: 9
-      pivot: {x: 0.29204035, y: 0.005673077}
+      pivot: {x: 0.26383197, y: 0.0075381678}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: shiden.chargingThrust_24
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 1032
-        width: 972
-        height: 520
+        x: 994
+        y: 1810
+        width: 488
+        height: 264
       alignment: 9
-      pivot: {x: 0.27006173, y: 0.005673077}
+      pivot: {x: 0.2617828, y: 0.005587121}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,142 +678,10 @@ TextureImporter:
       name: shiden.chargingThrust_25
       rect:
         serializedVersion: 2
-        x: 4988
-        y: 2644
-        width: 980
-        height: 536
-      alignment: 9
-      pivot: {x: 0.2780612, y: 0.011100747}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: af6a27d5a1a38f9498c703f67bb88e0f
-      internalID: 240840506
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.chargingThrust_26
-      rect:
-        serializedVersion: 2
-        x: 4880
-        y: 3216
-        width: 996
-        height: 560
-      alignment: 9
-      pivot: {x: 0.28664657, y: 0.008839286}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f63539c5d61b591499e6c276c1a52be9
-      internalID: -590360001
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.chargingThrust_27
-      rect:
-        serializedVersion: 2
-        x: 972
-        y: 2636
-        width: 1008
-        height: 544
-      alignment: 9
-      pivot: {x: 0.29414684, y: 0.009099265}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1de8d940960c74f40b5db1ba0cccf80c
-      internalID: -1214611836
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.chargingThrust_28
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2088
-        width: 1008
-        height: 536
-      alignment: 9
-      pivot: {x: 0.29315478, y: 0.011100747}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c36d979f28af6524392d71725ecf529d
-      internalID: -1630289404
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.chargingThrust_29
-      rect:
-        serializedVersion: 2
-        x: 1000
-        y: 1560
-        width: 976
-        height: 524
-      alignment: 9
-      pivot: {x: 0.26383197, y: 0.0075381678}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bc48f80402fdd41469af297e235c8ed2
-      internalID: 1652794883
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.chargingThrust_30
-      rect:
-        serializedVersion: 2
-        x: 4992
-        y: 2096
-        width: 976
-        height: 528
-      alignment: 9
-      pivot: {x: 0.2617828, y: 0.005587121}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d1516b2ef34188e41ae93f6666897d4b
-      internalID: 1337816325
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.chargingThrust_31
-      rect:
-        serializedVersion: 2
-        x: 1016
-        y: 2088
-        width: 976
-        height: 536
+        x: 2
+        y: 1810
+        width: 488
+        height: 268
       alignment: 9
       pivot: {x: 0.2607582, y: 0.009235075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f76dbbe58c110e647a89ae0742fb8645
-      internalID: 1393758172
+      spriteID: c21c115647a97594997b0c2258c5ec27
+      internalID: -205366152
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_32
+      name: shiden.chargingThrust_26
       rect:
         serializedVersion: 2
-        x: 4028
-        y: 1036
-        width: 1008
-        height: 516
+        x: 360
+        y: 2614
+        width: 504
+        height: 258
       alignment: 9
       pivot: {x: 0.2891865, y: 0.007655039}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f854e5e3b51ac3b48b953a54160cc491
-      internalID: 1467390817
+      spriteID: bffb4c23e38f0f44584cc88477739f50
+      internalID: 844593695
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_33
+      name: shiden.chargingThrust_27
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 1560
-        width: 992
-        height: 524
+        x: 2
+        y: 2082
+        width: 496
+        height: 262
       alignment: 9
       pivot: {x: 0.28074595, y: 0.0075381678}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a912b0103ac18744a87cb686b7bf05c5
-      internalID: 1110802352
+      spriteID: 71264b4b5bd167d44af62c6eb532e07b
+      internalID: 1424696033
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_34
+      name: shiden.chargingThrust_28
       rect:
         serializedVersion: 2
-        x: 2964
-        y: 2640
-        width: 1008
-        height: 540
+        x: 494
+        y: 1262
+        width: 504
+        height: 270
       alignment: 9
       pivot: {x: 0.29414684, y: 0.011018518}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 42760b3fec6af5b45a4edd5b19dfb1f0
-      internalID: 2077006490
+      spriteID: fd9646cca8f2d4243aeeb6a7b62bf8cb
+      internalID: -139160571
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_35
+      name: shiden.chargingThrust_29
       rect:
         serializedVersion: 2
-        x: 3996
-        y: 2092
-        width: 992
-        height: 532
+        x: 494
+        y: 1810
+        width: 496
+        height: 266
       alignment: 9
       pivot: {x: 0.27570564, y: 0.007424812}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd65d557ef472c942a923fdea1dc011f
-      internalID: -1205720075
+      spriteID: 2f46d3f8a2506e04483618a9b018d62d
+      internalID: 152908063
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_36
+      name: shiden.chargingThrust_30
       rect:
         serializedVersion: 2
-        x: 2976
-        y: 1560
-        width: 972
-        height: 524
+        x: 2
+        y: 2348
+        width: 486
+        height: 262
       alignment: 9
       pivot: {x: 0.27314815, y: 0.005629771}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f8cb9cfb004a54249b9acc18751cc969
-      internalID: -889307375
+      spriteID: 24637c4858065d746a1dc3e454526626
+      internalID: 241828916
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_37
+      name: shiden.chargingThrust_31
       rect:
         serializedVersion: 2
-        x: 3976
-        y: 2640
-        width: 1008
-        height: 540
-      alignment: 9
-      pivot: {x: 0.29414684, y: 0.009166666}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 69dedcc4b865de14a900f5ba1ac600cf
-      internalID: -2136793938
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.chargingThrust_38
-      rect:
-        serializedVersion: 2
-        x: 1996
-        y: 2088
-        width: 1008
-        height: 536
+        x: 2
+        y: 1538
+        width: 504
+        height: 268
       alignment: 9
       pivot: {x: 0.29414684, y: 0.007369403}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a8848204ce4ac64390b74f250e96f58
-      internalID: 1103154168
+      spriteID: 80a325682c6f7f54f9a8f96849e98438
+      internalID: -1481514739
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_39
+      name: shiden.chargingThrust_32
       rect:
         serializedVersion: 2
-        x: 3952
-        y: 1560
-        width: 992
-        height: 524
+        x: 502
+        y: 2082
+        width: 496
+        height: 262
       alignment: 9
       pivot: {x: 0.28377017, y: 0.0075381678}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 633302cb29dc30f4aae55c33c9a45211
-      internalID: -122937598
+      spriteID: a76767669db8e984aa09d039340ea36d
+      internalID: 1639509442
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_40
+      name: shiden.chargingThrust_33
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1556
-        width: 992
-        height: 528
-      alignment: 9
-      pivot: {x: 0.28377017, y: 0.0074810605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 04dddc2180901904b80de82ac00e1ddd
-      internalID: -857528757
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.chargingThrust_41
-      rect:
-        serializedVersion: 2
-        x: 3008
-        y: 2088
-        width: 984
-        height: 536
+        x: 510
+        y: 1538
+        width: 492
+        height: 268
       alignment: 9
       pivot: {x: 0.28607723, y: 0.009235075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61292d849873a6c48a8c87625adbc753
-      internalID: -590920318
+      spriteID: 2f953a06b845143428079d8234c7ee95
+      internalID: -496872384
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_42
+      name: shiden.chargingThrust_34
       rect:
         serializedVersion: 2
-        x: 1984
-        y: 2636
-        width: 976
-        height: 544
+        x: 2
+        y: 1262
+        width: 488
+        height: 272
       alignment: 9
       pivot: {x: 0.28842214, y: 0.0072610294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe896a82aee0abf4faf544394795524b
-      internalID: -877454938
+      spriteID: 50307e289a3737843be7737354bf0f34
+      internalID: 1302176378
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_43
+      name: shiden.chargingThrust_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2628
-        width: 964
-        height: 552
+        x: 326
+        y: 978
+        width: 482
+        height: 276
       alignment: 9
       pivot: {x: 0.2909751, y: 0.0053442027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5cebfe8205b773b418a0f0b297b14c7a
-      internalID: -373921643
+      spriteID: baeba4c1a6b372b408d85af2b0c38a2f
+      internalID: 198639110
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_44
+      name: shiden.chargingThrust_36
       rect:
         serializedVersion: 2
-        x: 3280
-        y: 3212
-        width: 952
-        height: 564
-      alignment: 9
-      pivot: {x: 0.29464287, y: 0.008776596}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5f96d8c146a64d1449ec09e174e161c2
-      internalID: 1416718086
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.chargingThrust_45
-      rect:
-        serializedVersion: 2
-        x: 2344
-        y: 3204
-        width: 932
-        height: 572
+        x: 460
+        y: 684
+        width: 466
+        height: 286
       alignment: 9
       pivot: {x: 0.2998927, y: 0.0069055944}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf1c14fb586b36344ba5d3d486b0828a
-      internalID: 1320319845
+      spriteID: 3863a36bdb272a844b5613e609645ace
+      internalID: 1354367166
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_46
+      name: shiden.chargingThrust_37
       rect:
         serializedVersion: 2
-        x: 1432
-        y: 3196
-        width: 908
-        height: 580
+        x: 2
+        y: 684
+        width: 454
+        height: 290
       alignment: 9
       pivot: {x: 0.30671805, y: 0.005086207}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e8c13f05e1797c5409a86dd6a2677a52
-      internalID: 1762540690
+      spriteID: 2582e4638a9b66441a7ffb84878f4b03
+      internalID: 1759668999
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_47
+      name: shiden.chargingThrust_38
       rect:
         serializedVersion: 2
-        x: 548
-        y: 3188
-        width: 880
-        height: 588
+        x: 1116
+        y: 378
+        width: 440
+        height: 294
       alignment: 9
       pivot: {x: 0.31420454, y: 0.006717687}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cbf2379e7bbf6224bae865b666610418
-      internalID: -263443294
+      spriteID: 3a913d2584e1ab342beaa962d3e6dc0e
+      internalID: 383671040
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_48
+      name: shiden.chargingThrust_39
       rect:
         serializedVersion: 2
-        x: 5124
-        y: 3928
-        width: 848
-        height: 596
+        x: 414
+        y: 378
+        width: 424
+        height: 298
       alignment: 9
       pivot: {x: 0.32370284, y: 0.009983221}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 02f780c90d25e464c9602b878bcd5fee
-      internalID: 1709003140
+      spriteID: 801c58eae70ccb3429666fc9af3bd3e9
+      internalID: 2125256166
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_49
+      name: shiden.chargingThrust_40
       rect:
         serializedVersion: 2
-        x: 4304
-        y: 3920
-        width: 816
-        height: 604
+        x: 2
+        y: 378
+        width: 408
+        height: 302
       alignment: 9
       pivot: {x: 0.33394608, y: 0.008195364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 339d68f03955ce54b861cae829df27d6
-      internalID: -342517471
+      spriteID: f2015e84ebbab494ea3a0b46b481a6fd
+      internalID: 700352096
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_50
+      name: shiden.chargingThrust_41
       rect:
         serializedVersion: 2
-        x: 3516
-        y: 3884
-        width: 784
-        height: 640
-      alignment: 9
-      pivot: {x: 0.3450255, y: 0.009296875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aeae9618548938c4aaed877c5a75d975
-      internalID: -1696996808
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.chargingThrust_51
-      rect:
-        serializedVersion: 2
-        x: 2760
-        y: 3852
-        width: 752
-        height: 672
+        x: 1048
+        y: 2
+        width: 376
+        height: 336
       alignment: 9
       pivot: {x: 0.3570479, y: 0.008854167}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c5fd0c1e2881b145bea65d277a25851
-      internalID: 288049072
+      spriteID: f89cc8e6aa97917498fd385a07029e2c
+      internalID: 1912087772
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_52
+      name: shiden.chargingThrust_42
       rect:
         serializedVersion: 2
-        x: 2036
-        y: 3828
-        width: 720
-        height: 696
+        x: 684
+        y: 2
+        width: 360
+        height: 348
       alignment: 9
       pivot: {x: 0.37013888, y: 0.004238506}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a085ad0ddbfc824ea35af643dd874df
-      internalID: 123586264
+      spriteID: 5e8603d679a90624b928c52f9d85523b
+      internalID: -1122875336
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_53
+      name: shiden.chargingThrust_43
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 3804
-        width: 692
-        height: 720
+        x: 334
+        y: 2
+        width: 346
+        height: 360
       alignment: 9
       pivot: {x: 0.38222542, y: 0.008263889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,42 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9519230ab76017d4db4b6dfe65299dfc
-      internalID: 760780233
+      spriteID: 9f281c6db4b60fc4ab32fa6e8f3514aa
+      internalID: -1120325180
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.chargingThrust_54
+      name: shiden.chargingThrust_44
       rect:
         serializedVersion: 2
-        x: 664
-        y: 3792
-        width: 672
-        height: 732
-      alignment: 9
-      pivot: {x: 0.390625, y: 0.0040300544}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cfd503fcd72308245b10a2316da0771d
-      internalID: 1770824446
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.chargingThrust_55
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3780
-        width: 656
-        height: 744
+        x: 2
+        y: 2
+        width: 328
+        height: 372
       alignment: 9
       pivot: {x: 0.39862806, y: 0.006653226}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,8 +1108,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57cef47bcb732ef4c8909a3355be4ff0
-      internalID: -217817612
+      spriteID: 5b55287ef7aaadb40b2a42cb8dcf6b03
+      internalID: -1094444074
       vertices: []
       indices: 
       edges: []
@@ -1382,37 +1153,26 @@ TextureImporter:
       shiden.chargingThrust_22: -1210722847
       shiden.chargingThrust_23: 1857414647
       shiden.chargingThrust_24: -126093786
-      shiden.chargingThrust_25: 240840506
-      shiden.chargingThrust_26: -590360001
-      shiden.chargingThrust_27: -1214611836
-      shiden.chargingThrust_28: -1630289404
-      shiden.chargingThrust_29: 1652794883
-      shiden.chargingThrust_30: 1337816325
-      shiden.chargingThrust_31: 1393758172
-      shiden.chargingThrust_32: 1467390817
-      shiden.chargingThrust_33: 1110802352
-      shiden.chargingThrust_34: 2077006490
-      shiden.chargingThrust_35: -1205720075
-      shiden.chargingThrust_36: -889307375
-      shiden.chargingThrust_37: -2136793938
-      shiden.chargingThrust_38: 1103154168
-      shiden.chargingThrust_39: -122937598
-      shiden.chargingThrust_40: -857528757
-      shiden.chargingThrust_41: -590920318
-      shiden.chargingThrust_42: -877454938
-      shiden.chargingThrust_43: -373921643
-      shiden.chargingThrust_44: 1416718086
-      shiden.chargingThrust_45: 1320319845
-      shiden.chargingThrust_46: 1762540690
-      shiden.chargingThrust_47: -263443294
-      shiden.chargingThrust_48: 1709003140
-      shiden.chargingThrust_49: -342517471
-      shiden.chargingThrust_50: -1696996808
-      shiden.chargingThrust_51: 288049072
-      shiden.chargingThrust_52: 123586264
-      shiden.chargingThrust_53: 760780233
-      shiden.chargingThrust_54: 1770824446
-      shiden.chargingThrust_55: -217817612
+      shiden.chargingThrust_25: -205366152
+      shiden.chargingThrust_26: 844593695
+      shiden.chargingThrust_27: 1424696033
+      shiden.chargingThrust_28: -139160571
+      shiden.chargingThrust_29: 152908063
+      shiden.chargingThrust_30: 241828916
+      shiden.chargingThrust_31: -1481514739
+      shiden.chargingThrust_32: 1639509442
+      shiden.chargingThrust_33: -496872384
+      shiden.chargingThrust_34: 1302176378
+      shiden.chargingThrust_35: 198639110
+      shiden.chargingThrust_36: 1354367166
+      shiden.chargingThrust_37: 1759668999
+      shiden.chargingThrust_38: 383671040
+      shiden.chargingThrust_39: 2125256166
+      shiden.chargingThrust_40: 700352096
+      shiden.chargingThrust_41: 1912087772
+      shiden.chargingThrust_42: -1122875336
+      shiden.chargingThrust_43: -1120325180
+      shiden.chargingThrust_44: -1094444074
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

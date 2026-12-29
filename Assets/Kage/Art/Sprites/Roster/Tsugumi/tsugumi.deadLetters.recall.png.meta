@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_00
       rect:
         serializedVersion: 2
-        x: 6332
-        y: 1988
-        width: 456
-        height: 528
+        x: 1202
+        y: 1798
+        width: 228
+        height: 264
       alignment: 9
       pivot: {x: 0.49561402, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_01
       rect:
         serializedVersion: 2
-        x: 3384
-        y: 1984
-        width: 452
-        height: 532
+        x: 2484
+        y: 1522
+        width: 226
+        height: 266
       alignment: 9
       pivot: {x: 0.49336284, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_02
       rect:
         serializedVersion: 2
-        x: 6792
-        y: 1988
-        width: 452
-        height: 528
+        x: 1434
+        y: 1798
+        width: 222
+        height: 264
       alignment: 9
-      pivot: {x: 0.48672566, y: 0.010606061}
+      pivot: {x: 0.48873875, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1444
-        width: 444
-        height: 528
+        x: 1660
+        y: 1798
+        width: 220
+        height: 264
       alignment: 9
-      pivot: {x: 0.48873875, y: 0.010606061}
+      pivot: {x: 0.48636365, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_04
       rect:
         serializedVersion: 2
-        x: 452
-        y: 1444
-        width: 440
-        height: 528
+        x: 1884
+        y: 1798
+        width: 218
+        height: 264
       alignment: 9
-      pivot: {x: 0.48636365, y: 0.0125}
+      pivot: {x: 0.48623854, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_05
       rect:
         serializedVersion: 2
-        x: 896
-        y: 1444
-        width: 436
-        height: 528
+        x: 2328
+        y: 1798
+        width: 216
+        height: 264
       alignment: 9
-      pivot: {x: 0.48623854, y: 0.0125}
+      pivot: {x: 0.4861111, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_06
       rect:
         serializedVersion: 2
-        x: 1336
-        y: 1444
-        width: 436
-        height: 528
+        x: 2106
+        y: 1798
+        width: 218
+        height: 264
       alignment: 9
-      pivot: {x: 0.48165137, y: 0.0125}
+      pivot: {x: 0.48623854, y: 0.008712121}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_07
       rect:
         serializedVersion: 2
-        x: 1776
-        y: 1444
-        width: 432
-        height: 528
+        x: 1498
+        y: 1522
+        width: 220
+        height: 268
       alignment: 9
-      pivot: {x: 0.4861111, y: 0.010606061}
+      pivot: {x: 0.49318182, y: 0.012313433}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_08
       rect:
         serializedVersion: 2
-        x: 2212
-        y: 1444
-        width: 436
-        height: 528
+        x: 770
+        y: 1240
+        width: 224
+        height: 278
       alignment: 9
-      pivot: {x: 0.48623854, y: 0.008712121}
+      pivot: {x: 0.5245536, y: 0.010071943}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_09
       rect:
         serializedVersion: 2
-        x: 1452
-        y: 1980
-        width: 440
-        height: 536
+        x: 2060
+        y: 948
+        width: 228
+        height: 286
       alignment: 9
-      pivot: {x: 0.49318182, y: 0.012313433}
+      pivot: {x: 0.54385966, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1976
-        width: 444
-        height: 540
+        x: 794
+        y: 650
+        width: 236
+        height: 292
       alignment: 9
-      pivot: {x: 0.5045045, y: 0.01037037}
+      pivot: {x: 0.55932206, y: 0.007876712}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2520
-        width: 448
-        height: 556
+        x: 1232
+        y: 336
+        width: 244
+        height: 300
       alignment: 9
-      pivot: {x: 0.5245536, y: 0.010071943}
+      pivot: {x: 0.57377046, y: 0.012666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_12
       rect:
         serializedVersion: 2
-        x: 2584
-        y: 3084
-        width: 456
-        height: 572
+        x: 2352
+        y: 2
+        width: 252
+        height: 310
       alignment: 9
-      pivot: {x: 0.54385966, y: 0.011538462}
+      pivot: {x: 0.6031746, y: 0.012258065}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_13
       rect:
         serializedVersion: 2
-        x: 1080
-        y: 3664
-        width: 472
-        height: 584
+        x: 1856
+        y: 2
+        width: 252
+        height: 312
       alignment: 9
-      pivot: {x: 0.55932206, y: 0.007876712}
+      pivot: {x: 0.609127, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_14
       rect:
         serializedVersion: 2
-        x: 2956
-        y: 4272
-        width: 488
-        height: 600
+        x: 1368
+        y: 2
+        width: 250
+        height: 314
       alignment: 9
-      pivot: {x: 0.57377046, y: 0.012666667}
+      pivot: {x: 0.612, y: 0.008917198}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_15
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 4264
-        width: 504
-        height: 608
+        x: 902
+        y: 2
+        width: 232
+        height: 318
       alignment: 9
-      pivot: {x: 0.5813492, y: 0.0075657894}
+      pivot: {x: 0.62931037, y: 0.007232704}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_16
       rect:
         serializedVersion: 2
-        x: 6064
-        y: 4920
-        width: 504
-        height: 620
+        x: 446
+        y: 2
+        width: 226
+        height: 326
       alignment: 9
-      pivot: {x: 0.6031746, y: 0.012258065}
+      pivot: {x: 0.63716817, y: 0.0101227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_17
       rect:
         serializedVersion: 2
-        x: 4608
-        y: 4916
-        width: 504
-        height: 624
+        x: 2
+        y: 2
+        width: 218
+        height: 330
       alignment: 9
-      pivot: {x: 0.609127, y: 0.010576923}
+      pivot: {x: 0.6444954, y: 0.006969697}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_18
       rect:
         serializedVersion: 2
-        x: 3640
-        y: 4912
-        width: 500
-        height: 628
+        x: 224
+        y: 2
+        width: 218
+        height: 330
       alignment: 9
-      pivot: {x: 0.612, y: 0.008917198}
+      pivot: {x: 0.6330275, y: 0.011515152}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_19
       rect:
         serializedVersion: 2
-        x: 2696
-        y: 4908
-        width: 484
-        height: 632
+        x: 676
+        y: 2
+        width: 222
+        height: 320
       alignment: 9
-      pivot: {x: 0.6198347, y: 0.008860759}
+      pivot: {x: 0.6216216, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_20
       rect:
         serializedVersion: 2
-        x: 2228
-        y: 4904
-        width: 464
-        height: 636
+        x: 1138
+        y: 2
+        width: 226
+        height: 316
       alignment: 9
-      pivot: {x: 0.62931037, y: 0.007232704}
+      pivot: {x: 0.6106195, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_21
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 4888
-        width: 452
-        height: 652
+        x: 1622
+        y: 2
+        width: 230
+        height: 314
       alignment: 9
-      pivot: {x: 0.63716817, y: 0.0101227}
+      pivot: {x: 0.6043478, y: 0.010509554}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_22
       rect:
         serializedVersion: 2
-        x: 444
-        y: 4880
-        width: 436
-        height: 660
+        x: 2112
+        y: 2
+        width: 236
+        height: 312
       alignment: 9
-      pivot: {x: 0.6444954, y: 0.006969697}
+      pivot: {x: 0.5995763, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4876
-        width: 436
-        height: 664
+        x: 2
+        y: 336
+        width: 238
+        height: 310
       alignment: 9
-      pivot: {x: 0.63990825, y: 0.009939759}
+      pivot: {x: 0.5966387, y: 0.0074193547}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_24
       rect:
         serializedVersion: 2
-        x: 884
-        y: 4880
-        width: 436
-        height: 660
+        x: 244
+        y: 336
+        width: 242
+        height: 308
       alignment: 9
-      pivot: {x: 0.6330275, y: 0.011515152}
+      pivot: {x: 0.58264464, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_25
       rect:
         serializedVersion: 2
-        x: 1780
-        y: 4900
-        width: 444
-        height: 640
+        x: 490
+        y: 336
+        width: 242
+        height: 306
       alignment: 9
-      pivot: {x: 0.6216216, y: 0.00875}
+      pivot: {x: 0.58264464, y: 0.009150327}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_26
       rect:
         serializedVersion: 2
-        x: 3184
-        y: 4908
-        width: 452
-        height: 632
+        x: 736
+        y: 336
+        width: 244
+        height: 304
       alignment: 9
-      pivot: {x: 0.6106195, y: 0.010443038}
+      pivot: {x: 0.579918, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_27
       rect:
         serializedVersion: 2
-        x: 4144
-        y: 4912
-        width: 460
-        height: 628
+        x: 984
+        y: 336
+        width: 244
+        height: 302
       alignment: 9
-      pivot: {x: 0.6043478, y: 0.010509554}
+      pivot: {x: 0.5778689, y: 0.009271523}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_28
       rect:
         serializedVersion: 2
-        x: 5116
-        y: 4916
-        width: 468
-        height: 624
+        x: 1480
+        y: 336
+        width: 252
+        height: 298
       alignment: 9
-      pivot: {x: 0.6025641, y: 0.007371795}
+      pivot: {x: 0.5575397, y: 0.011073826}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_29
       rect:
         serializedVersion: 2
-        x: 5588
-        y: 4916
-        width: 472
-        height: 624
+        x: 1736
+        y: 336
+        width: 256
+        height: 296
       alignment: 9
-      pivot: {x: 0.5995763, y: 0.010576923}
+      pivot: {x: 0.55078125, y: 0.011148648}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_30
       rect:
         serializedVersion: 2
-        x: 6572
-        y: 4920
-        width: 476
-        height: 620
+        x: 2
+        y: 650
+        width: 256
+        height: 294
       alignment: 9
-      pivot: {x: 0.5966387, y: 0.0074193547}
+      pivot: {x: 0.54296875, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +810,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4252
-        width: 480
-        height: 620
+        x: 1996
+        y: 336
+        width: 254
+        height: 296
       alignment: 9
-      pivot: {x: 0.5875, y: 0.012258065}
+      pivot: {x: 0.54133856, y: 0.00777027}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +832,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_32
       rect:
         serializedVersion: 2
-        x: 488
-        y: 4256
-        width: 484
-        height: 616
+        x: 536
+        y: 650
+        width: 254
+        height: 292
       alignment: 9
-      pivot: {x: 0.58264464, y: 0.010714286}
+      pivot: {x: 0.53543305, y: 0.013013699}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -841,12 +854,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_33
       rect:
         serializedVersion: 2
-        x: 976
-        y: 4260
-        width: 484
-        height: 612
+        x: 1292
+        y: 650
+        width: 252
+        height: 290
       alignment: 9
-      pivot: {x: 0.58264464, y: 0.009150327}
+      pivot: {x: 0.53174603, y: 0.009655172}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -863,12 +876,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_34
       rect:
         serializedVersion: 2
-        x: 1972
-        y: 4264
-        width: 488
-        height: 608
+        x: 2
+        y: 948
+        width: 252
+        height: 288
       alignment: 9
-      pivot: {x: 0.579918, y: 0.009210526}
+      pivot: {x: 0.53571427, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -885,12 +898,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_35
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 4268
-        width: 488
-        height: 604
+        x: 258
+        y: 948
+        width: 252
+        height: 288
       alignment: 9
-      pivot: {x: 0.5778689, y: 0.009271523}
+      pivot: {x: 0.53373015, y: 0.013194445}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -907,12 +920,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_36
       rect:
         serializedVersion: 2
-        x: 3448
-        y: 4272
-        width: 492
-        height: 600
+        x: 1548
+        y: 948
+        width: 254
+        height: 286
       alignment: 9
-      pivot: {x: 0.5691057, y: 0.011}
+      pivot: {x: 0.53346455, y: 0.0132867135}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -929,12 +942,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_37
       rect:
         serializedVersion: 2
-        x: 3944
-        y: 4276
-        width: 504
-        height: 596
+        x: 2292
+        y: 948
+        width: 254
+        height: 284
       alignment: 9
-      pivot: {x: 0.5575397, y: 0.011073826}
+      pivot: {x: 0.53740156, y: 0.013380282}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -951,12 +964,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_38
       rect:
         serializedVersion: 2
-        x: 4452
-        y: 4280
-        width: 512
-        height: 592
+        x: 266
+        y: 1240
+        width: 256
+        height: 278
       alignment: 9
-      pivot: {x: 0.55078125, y: 0.011148648}
+      pivot: {x: 0.5390625, y: 0.013669065}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -973,12 +986,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_39
       rect:
         serializedVersion: 2
-        x: 5480
-        y: 4284
-        width: 516
-        height: 588
+        x: 2402
+        y: 1240
+        width: 256
+        height: 272
       alignment: 9
-      pivot: {x: 0.54651165, y: 0.00952381}
+      pivot: {x: 0.5332031, y: 0.008455883}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -995,12 +1008,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_40
       rect:
         serializedVersion: 2
-        x: 6000
-        y: 4284
-        width: 512
-        height: 588
+        x: 748
+        y: 1522
+        width: 254
+        height: 268
       alignment: 9
-      pivot: {x: 0.54296875, y: 0.007823129}
+      pivot: {x: 0.52952754, y: 0.012313433}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1017,12 +1030,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_41
       rect:
         serializedVersion: 2
-        x: 4968
-        y: 4280
-        width: 508
-        height: 592
+        x: 2
+        y: 1798
+        width: 246
+        height: 264
       alignment: 9
-      pivot: {x: 0.54133856, y: 0.00777027}
+      pivot: {x: 0.5142276, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1039,12 +1052,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_42
       rect:
         serializedVersion: 2
-        x: 1556
-        y: 3664
-        width: 508
-        height: 584
+        x: 252
+        y: 1798
+        width: 244
+        height: 264
       alignment: 9
-      pivot: {x: 0.53543305, y: 0.013013699}
+      pivot: {x: 0.50409836, y: 0.01439394}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1061,12 +1074,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_43
       rect:
         serializedVersion: 2
-        x: 2612
-        y: 3668
-        width: 504
-        height: 580
+        x: 506
+        y: 1522
+        width: 238
+        height: 270
       alignment: 9
-      pivot: {x: 0.53174603, y: 0.009655172}
+      pivot: {x: 0.48739496, y: 0.012222222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1083,12 +1096,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_44
       rect:
         serializedVersion: 2
-        x: 3120
-        y: 3668
-        width: 504
-        height: 580
+        x: 1258
+        y: 1522
+        width: 236
+        height: 268
       alignment: 9
-      pivot: {x: 0.53174603, y: 0.013103448}
+      pivot: {x: 0.4809322, y: 0.014179105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1105,12 +1118,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_45
       rect:
         serializedVersion: 2
-        x: 4644
-        y: 3672
-        width: 504
-        height: 576
+        x: 2244
+        y: 1522
+        width: 236
+        height: 266
       alignment: 9
-      pivot: {x: 0.53571427, y: 0.009722223}
+      pivot: {x: 0.4809322, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1127,12 +1140,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_46
       rect:
         serializedVersion: 2
-        x: 5152
-        y: 3672
-        width: 504
-        height: 576
+        x: 2002
+        y: 1522
+        width: 238
+        height: 266
       alignment: 9
-      pivot: {x: 0.53373015, y: 0.013194445}
+      pivot: {x: 0.48319328, y: 0.008646617}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1149,12 +1162,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_47
       rect:
         serializedVersion: 2
-        x: 3044
-        y: 3084
-        width: 508
-        height: 572
+        x: 2
+        y: 1522
+        width: 238
+        height: 272
       alignment: 9
-      pivot: {x: 0.53346455, y: 0.0132867135}
+      pivot: {x: 0.5, y: 0.008455883}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1171,12 +1184,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_48
       rect:
         serializedVersion: 2
-        x: 5188
-        y: 3088
-        width: 508
-        height: 568
+        x: 526
+        y: 1240
+        width: 240
+        height: 278
       alignment: 9
-      pivot: {x: 0.53740156, y: 0.013380282}
+      pivot: {x: 0.5125, y: 0.011870503}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1193,12 +1206,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_49
       rect:
         serializedVersion: 2
-        x: 6188
-        y: 3096
-        width: 512
-        height: 560
+        x: 2550
+        y: 948
+        width: 242
+        height: 282
       alignment: 9
-      pivot: {x: 0.5371094, y: 0.01}
+      pivot: {x: 0.53305787, y: 0.008156029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1215,12 +1228,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_50
       rect:
         serializedVersion: 2
-        x: 456
-        y: 2520
-        width: 512
-        height: 556
+        x: 1022
+        y: 948
+        width: 248
+        height: 288
       alignment: 9
-      pivot: {x: 0.5390625, y: 0.013669065}
+      pivot: {x: 0.5544355, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1237,12 +1250,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_51
       rect:
         serializedVersion: 2
-        x: 4768
-        y: 2532
-        width: 512
-        height: 544
+        x: 2528
+        y: 336
+        width: 264
+        height: 294
       alignment: 9
-      pivot: {x: 0.5332031, y: 0.008455883}
+      pivot: {x: 0.59090906, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1259,12 +1272,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_52
       rect:
         serializedVersion: 2
-        x: 1896
-        y: 1980
-        width: 508
-        height: 536
+        x: 2254
+        y: 336
+        width: 270
+        height: 294
       alignment: 9
-      pivot: {x: 0.52952754, y: 0.012313433}
+      pivot: {x: 0.6037037, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1281,12 +1294,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_53
       rect:
         serializedVersion: 2
-        x: 3840
-        y: 1984
-        width: 500
-        height: 532
+        x: 1274
+        y: 948
+        width: 270
+        height: 286
       alignment: 9
-      pivot: {x: 0.524, y: 0.010526316}
+      pivot: {x: 0.6148148, y: 0.008041958}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1303,12 +1316,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_54
       rect:
         serializedVersion: 2
-        x: 2652
-        y: 1444
-        width: 492
-        height: 528
+        x: 1548
+        y: 650
+        width: 272
+        height: 288
       alignment: 9
-      pivot: {x: 0.5142276, y: 0.0125}
+      pivot: {x: 0.6139706, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1325,12 +1338,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_55
       rect:
         serializedVersion: 2
-        x: 3148
-        y: 1444
-        width: 488
-        height: 528
+        x: 262
+        y: 650
+        width: 270
+        height: 292
       alignment: 9
-      pivot: {x: 0.50409836, y: 0.01439394}
+      pivot: {x: 0.6166667, y: 0.013013699}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1347,12 +1360,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_56
       rect:
         serializedVersion: 2
-        x: 3640
-        y: 1444
-        width: 480
-        height: 528
+        x: 1824
+        y: 650
+        width: 268
+        height: 288
       alignment: 9
-      pivot: {x: 0.49583334, y: 0.010606061}
+      pivot: {x: 0.61380595, y: 0.013194445}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1369,12 +1382,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_57
       rect:
         serializedVersion: 2
-        x: 452
-        y: 1976
-        width: 476
-        height: 540
+        x: 2096
+        y: 650
+        width: 260
+        height: 288
       alignment: 9
-      pivot: {x: 0.48739496, y: 0.012222222}
+      pivot: {x: 0.6096154, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1391,12 +1404,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_58
       rect:
         serializedVersion: 2
-        x: 2408
-        y: 1980
-        width: 472
-        height: 536
+        x: 2360
+        y: 650
+        width: 256
+        height: 288
       alignment: 9
-      pivot: {x: 0.4809322, y: 0.014179105}
+      pivot: {x: 0.6015625, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1413,12 +1426,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_59
       rect:
         serializedVersion: 2
-        x: 4344
-        y: 1984
-        width: 472
-        height: 532
+        x: 1034
+        y: 650
+        width: 254
+        height: 290
       alignment: 9
-      pivot: {x: 0.4809322, y: 0.014285714}
+      pivot: {x: 0.5944882, y: 0.013103448}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1435,12 +1448,12 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_60
       rect:
         serializedVersion: 2
-        x: 4820
-        y: 1984
-        width: 472
-        height: 532
+        x: 514
+        y: 948
+        width: 250
+        height: 288
       alignment: 9
-      pivot: {x: 0.48305085, y: 0.010526316}
+      pivot: {x: 0.59, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1457,428 +1470,10 @@ TextureImporter:
       name: tsugumi.deadLetters.recall_61
       rect:
         serializedVersion: 2
-        x: 5296
-        y: 1984
-        width: 476
-        height: 532
-      alignment: 9
-      pivot: {x: 0.48319328, y: 0.008646617}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8b174a4e8792c3342afb9518a19b8af8
-      internalID: -98240768
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_62
-      rect:
-        serializedVersion: 2
-        x: 5284
-        y: 2532
-        width: 476
-        height: 544
-      alignment: 9
-      pivot: {x: 0.5, y: 0.008455883}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1eb604796dd21c84da8b34c4876d73cf
-      internalID: -26766126
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_63
-      rect:
-        serializedVersion: 2
-        x: 972
-        y: 2520
-        width: 480
-        height: 556
-      alignment: 9
-      pivot: {x: 0.5125, y: 0.011870503}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 859e17016fe338d4f9d481d0574ea066
-      internalID: -1046923168
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_64
-      rect:
-        serializedVersion: 2
-        x: 5700
-        y: 3092
-        width: 484
-        height: 564
-      alignment: 9
-      pivot: {x: 0.53305787, y: 0.008156029}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ad4f55ac9129c314fbd910d432e3f60a
-      internalID: -2096752941
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_65
-      rect:
-        serializedVersion: 2
-        x: 5660
-        y: 3672
-        width: 496
-        height: 576
-      alignment: 9
-      pivot: {x: 0.5544355, y: 0.009722223}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 30561e810accaa54fb9ec1d95aa9b66c
-      internalID: 1563345841
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_66
-      rect:
-        serializedVersion: 2
-        x: 6516
-        y: 4284
-        width: 512
-        height: 588
-      alignment: 9
-      pivot: {x: 0.5761719, y: 0.01122449}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c7847734fa758684db8574e54b816bd6
-      internalID: -405243962
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_67
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3660
-        width: 528
-        height: 588
-      alignment: 9
-      pivot: {x: 0.59090906, y: 0.00952381}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 87dd35a8de129da4090ebb56d9afe34e
-      internalID: 239431152
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_68
-      rect:
-        serializedVersion: 2
-        x: 536
-        y: 3660
-        width: 540
-        height: 588
-      alignment: 9
-      pivot: {x: 0.6037037, y: 0.00952381}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 74119116724816e47a698bbc9ad0a88b
-      internalID: 603589254
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_69
-      rect:
-        serializedVersion: 2
-        x: 3556
-        y: 3084
-        width: 540
-        height: 572
-      alignment: 9
-      pivot: {x: 0.6148148, y: 0.008041958}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d920aed23e6663348a69ece87686cafb
-      internalID: -442407851
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_70
-      rect:
-        serializedVersion: 2
-        x: 6704
-        y: 3096
-        width: 544
-        height: 560
-      alignment: 9
-      pivot: {x: 0.6121324, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bc8f9faee42ce014d8b9b9e7f881ea3a
-      internalID: 1683584271
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_71
-      rect:
-        serializedVersion: 2
-        x: 6160
-        y: 3672
-        width: 544
-        height: 576
-      alignment: 9
-      pivot: {x: 0.6139706, y: 0.007986112}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d1e3434acdc64347966c2253710379c
-      internalID: -305623118
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_72
-      rect:
-        serializedVersion: 2
-        x: 2068
-        y: 3664
-        width: 540
-        height: 584
-      alignment: 9
-      pivot: {x: 0.6166667, y: 0.013013699}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 02a288638bf24c74a8f559f14f9b11b3
-      internalID: -916073474
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_73
-      rect:
-        serializedVersion: 2
-        x: 6708
-        y: 3672
-        width: 536
-        height: 576
-      alignment: 9
-      pivot: {x: 0.61380595, y: 0.013194445}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8b82d3082a5c8354ca03b00116f402c2
-      internalID: 1613900519
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_74
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3080
-        width: 528
-        height: 576
-      alignment: 9
-      pivot: {x: 0.6155303, y: 0.011458334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 645c7a9860868c24284a82d6b517b68a
-      internalID: 956309049
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_75
-      rect:
-        serializedVersion: 2
-        x: 536
-        y: 3080
-        width: 520
-        height: 576
-      alignment: 9
-      pivot: {x: 0.6096154, y: 0.009722223}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8fee10703584be347adcc3e3e8af52a2
-      internalID: -457117498
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_76
-      rect:
-        serializedVersion: 2
-        x: 1060
-        y: 3080
-        width: 512
-        height: 576
-      alignment: 9
-      pivot: {x: 0.6015625, y: 0.007986112}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e2b4d4720f14d604d8b4f5b65443cdea
-      internalID: -1888030910
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_77
-      rect:
-        serializedVersion: 2
-        x: 3628
-        y: 3668
-        width: 508
-        height: 580
-      alignment: 9
-      pivot: {x: 0.5944882, y: 0.013103448}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1bf21b9972d7a9c4da8086a7a6d81f29
-      internalID: -1164202535
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_78
-      rect:
-        serializedVersion: 2
-        x: 4140
-        y: 3668
-        width: 500
-        height: 580
-      alignment: 9
-      pivot: {x: 0.592, y: 0.01137931}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 851ecb4989b74424ea80c11f63f4c074
-      internalID: -1804055744
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_79
-      rect:
-        serializedVersion: 2
-        x: 1576
-        y: 3080
-        width: 500
-        height: 576
-      alignment: 9
-      pivot: {x: 0.59, y: 0.007986112}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 32d2e9245ab1a2b419dcc48fe2fdcb03
-      internalID: -768163775
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_80
-      rect:
-        serializedVersion: 2
-        x: 2080
-        y: 3080
-        width: 500
-        height: 576
+        x: 768
+        y: 948
+        width: 250
+        height: 288
       alignment: 9
       pivot: {x: 0.584, y: 0.013194445}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1887,20 +1482,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15892c555141add4a92ce19bd556ef8e
-      internalID: 1871850647
+      spriteID: 2babb6264bacac74b9497a68f58f2dfa
+      internalID: -1175714618
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_81
+      name: tsugumi.deadLetters.recall_62
       rect:
         serializedVersion: 2
-        x: 4100
-        y: 3084
-        width: 500
-        height: 572
+        x: 1806
+        y: 948
+        width: 250
+        height: 286
       alignment: 9
       pivot: {x: 0.584, y: 0.00979021}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1909,42 +1504,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d34acfb64b54589478e95618d00e9dbc
-      internalID: -1121775877
+      spriteID: 131326dfdf6ed2b4ba5c292b46805165
+      internalID: 446793803
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_82
+      name: tsugumi.deadLetters.recall_63
       rect:
         serializedVersion: 2
-        x: 4604
-        y: 3084
-        width: 580
-        height: 572
-      alignment: 9
-      pivot: {x: 0.50517243, y: 0.0132867135}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b3c586e80bf584940b33c923fad89e26
-      internalID: -1463903688
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_83
-      rect:
-        serializedVersion: 2
-        x: 1456
-        y: 2520
-        width: 520
-        height: 556
+        x: 2
+        y: 1240
+        width: 260
+        height: 278
       alignment: 9
       pivot: {x: 0.575, y: 0.011870503}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1953,20 +1526,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae7b17b85bf9e1f499f6e84403eef771
-      internalID: 717694458
+      spriteID: cf28bdca970e5dd4a919b668eecd26e2
+      internalID: -967988415
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_84
+      name: tsugumi.deadLetters.recall_64
       rect:
         serializedVersion: 2
-        x: 2884
-        y: 1980
-        width: 496
-        height: 536
+        x: 1006
+        y: 1522
+        width: 248
+        height: 268
       alignment: 9
       pivot: {x: 0.57459676, y: 0.010447761}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1975,20 +1548,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e17c95444849fa340bf30b13e009f699
-      internalID: -261865812
+      spriteID: 9dd7ad92089b8b1448075ebf789924d7
+      internalID: 1831305094
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_85
+      name: tsugumi.deadLetters.recall_65
       rect:
         serializedVersion: 2
-        x: 932
-        y: 1976
-        width: 516
-        height: 540
+        x: 244
+        y: 1522
+        width: 258
+        height: 270
       alignment: 9
       pivot: {x: 0.5968992, y: 0.012222222}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1997,42 +1570,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e98e90235ff79a447ae171a1c7738300
-      internalID: 613400268
+      spriteID: 678c81aa3d7602f4aba79ec980d60cec
+      internalID: 1921560415
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_86
+      name: tsugumi.deadLetters.recall_66
       rect:
         serializedVersion: 2
-        x: 5764
-        y: 2532
-        width: 532
-        height: 544
-      alignment: 9
-      pivot: {x: 0.61278194, y: 0.012132353}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3fcf3c54061c7504aaff1145760e239e
-      internalID: -813056758
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_87
-      rect:
-        serializedVersion: 2
-        x: 2532
-        y: 2528
-        width: 544
-        height: 548
+        x: 1842
+        y: 1240
+        width: 272
+        height: 274
       alignment: 9
       pivot: {x: 0.6194853, y: 0.010218978}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2041,20 +1592,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd3f5d8fd743df84b9cab2d26521dcf5
-      internalID: -964436968
+      spriteID: 691af69a9c338884fbdd8ddff97f7f4b
+      internalID: 1349902555
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_88
+      name: tsugumi.deadLetters.recall_67
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 2524
-        width: 548
-        height: 552
+        x: 998
+        y: 1240
+        width: 274
+        height: 276
       alignment: 9
       pivot: {x: 0.6167883, y: 0.013768116}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2063,20 +1614,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 238bcbc46b86ec848bd1f20e66e046bc
-      internalID: 520632386
+      spriteID: 0f0b67b7fa3501f4fa5747eeefc64316
+      internalID: -1841336846
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_89
+      name: tsugumi.deadLetters.recall_68
       rect:
         serializedVersion: 2
-        x: 3080
-        y: 2528
-        width: 556
-        height: 548
+        x: 1560
+        y: 1240
+        width: 278
+        height: 274
       alignment: 9
       pivot: {x: 0.5935252, y: 0.00839416}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2085,42 +1636,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2de18048c4743004eac39d7ad3a3f2ac
-      internalID: -716065219
+      spriteID: 77b45d7fae0743841867872d078115b5
+      internalID: -585744244
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_90
+      name: tsugumi.deadLetters.recall_69
       rect:
         serializedVersion: 2
-        x: 3640
-        y: 2528
-        width: 560
-        height: 548
-      alignment: 9
-      pivot: {x: 0.55892855, y: 0.010218978}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 82457fa9d84c1e947adef0c52536356f
-      internalID: 2056422140
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_91
-      rect:
-        serializedVersion: 2
-        x: 4204
-        y: 2528
-        width: 560
-        height: 548
+        x: 1276
+        y: 1240
+        width: 280
+        height: 274
       alignment: 9
       pivot: {x: 0.5321429, y: 0.013868613}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2129,20 +1658,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41843aca5ebdf654eadb1da512f784bf
-      internalID: 56469446
+      spriteID: 00690cfa1c7c24f499bf687476a5b9ef
+      internalID: 2033208739
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_92
+      name: tsugumi.deadLetters.recall_70
       rect:
         serializedVersion: 2
-        x: 6300
-        y: 2532
-        width: 560
-        height: 544
+        x: 2118
+        y: 1240
+        width: 280
+        height: 272
       alignment: 9
       pivot: {x: 0.50714284, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2151,20 +1680,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b3f994fc933df54ea423826febd408d
-      internalID: 883966432
+      spriteID: 5f7b1d4e4132c6b46ac10d44cdfbb04c
+      internalID: -1217808761
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_93
+      name: tsugumi.deadLetters.recall_71
       rect:
         serializedVersion: 2
-        x: 5776
-        y: 1984
-        width: 552
-        height: 532
+        x: 1722
+        y: 1522
+        width: 276
+        height: 266
       alignment: 9
       pivot: {x: 0.49456522, y: 0.012406015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2173,20 +1702,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 045c8463f0f578e448a3887071af48f4
-      internalID: 1237519308
+      spriteID: ff71ea58e94ae944983fc3c4f48c07d6
+      internalID: -1175852465
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_94
+      name: tsugumi.deadLetters.recall_72
       rect:
         serializedVersion: 2
-        x: 3316
-        y: 924
-        width: 540
-        height: 516
+        x: 1440
+        y: 2066
+        width: 270
+        height: 258
       alignment: 9
       pivot: {x: 0.49074075, y: 0.014728682}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2195,42 +1724,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 525ca81c55286c54a951f0fb3d975f83
-      internalID: -192118539
+      spriteID: 14a74342b56a8ac419511508f4cb0228
+      internalID: -1523303412
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_95
+      name: tsugumi.deadLetters.recall_73
       rect:
         serializedVersion: 2
-        x: 3860
-        y: 924
-        width: 520
-        height: 516
-      alignment: 9
-      pivot: {x: 0.5, y: 0.008914729}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c0e7a1cb5121a7644b78d18de0d6cea3
-      internalID: 1351140675
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_96
-      rect:
-        serializedVersion: 2
-        x: 1392
-        y: 920
-        width: 492
-        height: 520
+        x: 728
+        y: 2066
+        width: 246
+        height: 260
       alignment: 9
       pivot: {x: 0.5142276, y: 0.01076923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2239,20 +1746,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb2064eda33e7374f9d3cb13810a0c69
-      internalID: -687304034
+      spriteID: 76519f9c9df67bd4790971e516755b83
+      internalID: -731018136
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_97
+      name: tsugumi.deadLetters.recall_74
       rect:
         serializedVersion: 2
-        x: 6492
-        y: 1448
-        width: 476
-        height: 524
+        x: 2548
+        y: 1798
+        width: 238
+        height: 262
       alignment: 9
       pivot: {x: 0.53781515, y: 0.008778626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2261,20 +1768,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 298e0ccdb4957c6439bc5a0ab545d2ce
-      internalID: -1321457667
+      spriteID: f91dc35e07c32fb459e464e7d1006763
+      internalID: 1819675511
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_98
+      name: tsugumi.deadLetters.recall_75
       rect:
         serializedVersion: 2
-        x: 4384
-        y: 924
-        width: 484
-        height: 516
+        x: 1714
+        y: 2066
+        width: 242
+        height: 258
       alignment: 9
       pivot: {x: 0.57438016, y: 0.010852713}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2283,20 +1790,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a17108ba5c0c114d8c06bd787d6e226
-      internalID: 42365165
+      spriteID: e3e1d2779dc45e04fa5248a0e56d39d8
+      internalID: 1795910514
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_99
+      name: tsugumi.deadLetters.recall_76
       rect:
         serializedVersion: 2
-        x: 1888
-        y: 920
-        width: 508
-        height: 520
+        x: 470
+        y: 2066
+        width: 254
+        height: 260
       alignment: 9
       pivot: {x: 0.54527557, y: 0.0088461535}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2305,42 +1812,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44f2599bced104e428af9518147a27d3
-      internalID: -2125167437
+      spriteID: af86bc86476d9b94797c3da6c6e89694
+      internalID: -255339991
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_100
+      name: tsugumi.deadLetters.recall_77
       rect:
         serializedVersion: 2
-        x: 4124
-        y: 1444
-        width: 508
-        height: 528
-      alignment: 9
-      pivot: {x: 0.53937006, y: 0.01439394}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 89737c8d7244da248899ff00e283c198
-      internalID: -707258639
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_101
-      rect:
-        serializedVersion: 2
-        x: 5760
-        y: 940
-        width: 496
-        height: 500
+        x: 2186
+        y: 2066
+        width: 248
+        height: 250
       alignment: 9
       pivot: {x: 0.51814514, y: 0.0132}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2349,20 +1834,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28d5b0f76a8bb1f45874e540641d72cf
-      internalID: -1618514637
+      spriteID: a9e8485e59fd87c4ba835cffc700132f
+      internalID: -1110826612
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_102
+      name: tsugumi.deadLetters.recall_78
       rect:
         serializedVersion: 2
-        x: 6696
-        y: 968
-        width: 480
-        height: 472
+        x: 2
+        y: 2332
+        width: 240
+        height: 236
       alignment: 9
       pivot: {x: 0.48333332, y: 0.016101696}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2371,42 +1856,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c87a90ac9eefd241a1999ac60aa397e
-      internalID: -1449899264
+      spriteID: c1eaab61b4c1ec545ab80bdd9e6564af
+      internalID: 425240751
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_103
+      name: tsugumi.deadLetters.recall_79
       rect:
         serializedVersion: 2
-        x: 436
-        y: 456
-        width: 480
-        height: 456
-      alignment: 9
-      pivot: {x: 0.46666667, y: 0.016666668}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2392173cc2d39fd4db5309fe1bdb6760
-      internalID: -1726248570
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_104
-      rect:
-        serializedVersion: 2
-        x: 6456
-        y: 476
-        width: 476
-        height: 436
+        x: 2
+        y: 2572
+        width: 238
+        height: 218
       alignment: 9
       pivot: {x: 0.44957983, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2415,20 +1878,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ccbc7bb8e7df93843b1eb9d0e2d5c22e
-      internalID: 225745371
+      spriteID: 92d07fbfb69bed04abe61b43794a55ba
+      internalID: -1909976517
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_105
+      name: tsugumi.deadLetters.recall_80
       rect:
         serializedVersion: 2
-        x: 2336
-        y: 12
-        width: 476
-        height: 428
+        x: 1442
+        y: 2572
+        width: 238
+        height: 214
       alignment: 9
       pivot: {x: 0.42647058, y: 0.015420561}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2437,20 +1900,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fbb5677aa43bf314d986174052f3add2
-      internalID: 1374019325
+      spriteID: f54f0afadd1282e40af4e26b4c0e7a8c
+      internalID: 942881114
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_106
+      name: tsugumi.deadLetters.recall_81
       rect:
         serializedVersion: 2
-        x: 6212
-        y: 24
-        width: 476
-        height: 416
+        x: 2414
+        y: 2572
+        width: 238
+        height: 208
       alignment: 9
       pivot: {x: 0.39285713, y: 0.011057693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2459,42 +1922,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 055c029c4aba2124b9b1ae4ddfde2c74
-      internalID: -314289202
+      spriteID: 628dca19e4292514da7a735038a08c31
+      internalID: -266991830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_107
+      name: tsugumi.deadLetters.recall_82
       rect:
         serializedVersion: 2
-        x: 4264
-        y: 20
-        width: 480
-        height: 420
-      alignment: 9
-      pivot: {x: 0.38541666, y: 0.015714286}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fbeee917dc08cef4eafd711084729e78
-      internalID: -1113933600
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_108
-      rect:
-        serializedVersion: 2
-        x: 4748
-        y: 20
-        width: 480
-        height: 420
+        x: 2170
+        y: 2572
+        width: 240
+        height: 210
       alignment: 9
       pivot: {x: 0.3875, y: 0.013333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2503,20 +1944,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a4021e9b8fece54da8773ce97ce520a
-      internalID: -780471484
+      spriteID: 9a2235bd6af40c14b928ea0ad0404fee
+      internalID: -1470390127
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_109
+      name: tsugumi.deadLetters.recall_83
       rect:
         serializedVersion: 2
-        x: 2816
-        y: 12
-        width: 472
-        height: 428
+        x: 1684
+        y: 2572
+        width: 236
+        height: 214
       alignment: 9
       pivot: {x: 0.39618644, y: 0.015420561}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2525,20 +1966,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9cb0751b643b299408d8bd28063ba6a5
-      internalID: 323725707
+      spriteID: 06c31c9106cbb2641ab85db3df9f00fa
+      internalID: -1491344944
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_110
+      name: tsugumi.deadLetters.recall_84
       rect:
         serializedVersion: 2
-        x: 1424
-        y: 8
-        width: 464
-        height: 432
+        x: 716
+        y: 2572
+        width: 232
+        height: 216
       alignment: 9
       pivot: {x: 0.4051724, y: 0.010648148}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2547,42 +1988,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 34b6e600b6846d044bcd37832b35a68e
-      internalID: -89360326
+      spriteID: bd4dc316b62d9d84aaa242f57d40a362
+      internalID: -245868383
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_111
+      name: tsugumi.deadLetters.recall_85
       rect:
         serializedVersion: 2
-        x: 3692
-        y: 472
-        width: 456
-        height: 440
-      alignment: 9
-      pivot: {x: 0.41447368, y: 0.017272728}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bf7873c2d3ea89c429e2849953c61b35
-      internalID: 1941590493
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_112
-      rect:
-        serializedVersion: 2
-        x: 1820
-        y: 468
-        width: 456
-        height: 444
+        x: 1390
+        y: 2332
+        width: 228
+        height: 222
       alignment: 9
       pivot: {x: 0.41666666, y: 0.017117117}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2591,20 +2010,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3575c20aff9a25548a1b8e01fa0545c0
-      internalID: 2125383855
+      spriteID: 668e72d4cc0e9b04c9de579056290234
+      internalID: 2036999115
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_113
+      name: tsugumi.deadLetters.recall_86
       rect:
         serializedVersion: 2
-        x: 4152
-        y: 472
-        width: 460
-        height: 440
+        x: 1860
+        y: 2332
+        width: 230
+        height: 220
       alignment: 9
       pivot: {x: 0.4173913, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2613,20 +2032,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b3f81c62e31781847af56edda01a646f
-      internalID: 2029403496
+      spriteID: f47bfe20a5415cc4e89e413601c3551d
+      internalID: 34568479
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_114
+      name: tsugumi.deadLetters.recall_87
       rect:
         serializedVersion: 2
-        x: 2280
-        y: 468
-        width: 460
-        height: 444
+        x: 1156
+        y: 2332
+        width: 230
+        height: 222
       alignment: 9
       pivot: {x: 0.42391303, y: 0.014864865}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2635,20 +2054,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6f780f4697410284faaa81ef3756351f
-      internalID: 1325427351
+      spriteID: 6e3d0e218190aeb4dbba7fbac438b55a
+      internalID: 500182379
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_115
+      name: tsugumi.deadLetters.recall_88
       rect:
         serializedVersion: 2
-        x: 920
-        y: 464
-        width: 464
-        height: 448
+        x: 464
+        y: 2332
+        width: 232
+        height: 224
       alignment: 9
       pivot: {x: 0.42672414, y: 0.016964287}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2657,42 +2076,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dbb6cc32adb84c545b6488d74d612171
-      internalID: -1959348610
+      spriteID: 1b55cadb564571945b37a1c2dab1a460
+      internalID: 1131551236
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_116
+      name: tsugumi.deadLetters.recall_89
       rect:
         serializedVersion: 2
-        x: 2744
-        y: 468
-        width: 472
-        height: 444
-      alignment: 9
-      pivot: {x: 0.4279661, y: 0.017117117}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7843afbb5ae55554f966020c0fc9df27
-      internalID: -204399275
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_117
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 476
-        height: 436
+        x: 244
+        y: 2572
+        width: 238
+        height: 218
       alignment: 9
       pivot: {x: 0.42857143, y: 0.015137615}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2701,20 +2098,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5004418ad2d6894a88c5f791c63bfa4
-      internalID: 383769550
+      spriteID: 79d9c05e8b5e0264a87b51474596bcd1
+      internalID: -1332713843
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_118
+      name: tsugumi.deadLetters.recall_90
       rect:
         serializedVersion: 2
-        x: 3292
-        y: 12
-        width: 480
-        height: 428
+        x: 1198
+        y: 2572
+        width: 240
+        height: 214
       alignment: 9
       pivot: {x: 0.425, y: 0.01775701}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2723,20 +2120,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a550513eafc0e642b89f5cd4a585a08
-      internalID: 255194655
+      spriteID: b4f71bb35516f8141b2c00e3fa1afac6
+      internalID: 1456285096
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_119
+      name: tsugumi.deadLetters.recall_91
       rect:
         serializedVersion: 2
-        x: 5232
-        y: 20
-        width: 484
-        height: 420
+        x: 1924
+        y: 2572
+        width: 242
+        height: 210
       alignment: 9
       pivot: {x: 0.4214876, y: 0.010952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2745,42 +2142,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3773b84cd7c90143b9a4e5a52d8b074
-      internalID: -1029528459
+      spriteID: ef384f76b48d3ba42bfe6b3fb93211d6
+      internalID: 923248548
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_120
+      name: tsugumi.deadLetters.recall_92
       rect:
         serializedVersion: 2
-        x: 5720
-        y: 20
-        width: 488
-        height: 420
-      alignment: 9
-      pivot: {x: 0.41188523, y: 0.013333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ee225f79c30a2d44cab8cd6f02c33259
-      internalID: 95602454
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_121
-      rect:
-        serializedVersion: 2
-        x: 3776
-        y: 12
-        width: 484
-        height: 428
+        x: 952
+        y: 2572
+        width: 242
+        height: 214
       alignment: 9
       pivot: {x: 0.4070248, y: 0.015420561}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2789,20 +2164,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f6b18ea7c7f8fc8428c61104254de553
-      internalID: 1763616591
+      spriteID: e7ea8df6ee9ed414caf93c9c1b3641a4
+      internalID: -515440187
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_122
+      name: tsugumi.deadLetters.recall_93
       rect:
         serializedVersion: 2
-        x: 484
-        y: 4
-        width: 480
-        height: 436
+        x: 2548
+        y: 2332
+        width: 240
+        height: 218
       alignment: 9
       pivot: {x: 0.40208334, y: 0.017431192}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2811,20 +2186,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b993ce92b8fcab4688210a50bae0f75
-      internalID: -408043529
+      spriteID: a632b3cd55b7e5a49925c73d7420d024
+      internalID: -771271955
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_123
+      name: tsugumi.deadLetters.recall_94
       rect:
         serializedVersion: 2
-        x: 4616
-        y: 472
-        width: 468
-        height: 440
+        x: 1622
+        y: 2332
+        width: 234
+        height: 220
       alignment: 9
       pivot: {x: 0.39957264, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2833,20 +2208,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a1a5a9f7b06c514cbcc0d491a9d11a7
-      internalID: 1114898139
+      spriteID: 1504e7ebb44b90c4ea76fc438fa2cfe7
+      internalID: -658439608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_124
+      name: tsugumi.deadLetters.recall_95
       rect:
         serializedVersion: 2
-        x: 3220
-        y: 468
-        width: 468
-        height: 444
+        x: 918
+        y: 2332
+        width: 234
+        height: 222
       alignment: 9
       pivot: {x: 0.4059829, y: 0.012612613}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2855,42 +2230,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b5d35efadeaf4941a00b37726008c91
-      internalID: -2031572833
+      spriteID: 6f2dc2b9d93569e4ab56df6641db0d08
+      internalID: 1139011341
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_125
+      name: tsugumi.deadLetters.recall_96
       rect:
         serializedVersion: 2
-        x: 5088
-        y: 472
-        width: 464
-        height: 440
-      alignment: 9
-      pivot: {x: 0.40948275, y: 0.010454546}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fca569d6a9483be44a0ae147bb50cfc2
-      internalID: 1134129494
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_126
-      rect:
-        serializedVersion: 2
-        x: 5556
-        y: 472
-        width: 460
-        height: 440
+        x: 2094
+        y: 2332
+        width: 230
+        height: 220
       alignment: 9
       pivot: {x: 0.40434784, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2899,20 +2252,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a9dfaab73b40424cb10c7f1245f4178
-      internalID: 440301289
+      spriteID: 301272c03eb85514993b0d093866938c
+      internalID: 895275274
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_127
+      name: tsugumi.deadLetters.recall_97
       rect:
         serializedVersion: 2
-        x: 968
-        y: 4
-        width: 452
-        height: 436
+        x: 486
+        y: 2572
+        width: 226
+        height: 218
       alignment: 9
       pivot: {x: 0.40044248, y: 0.015137615}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2921,42 +2274,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc7d3331461d1194fac2dbdfba7dedf0
-      internalID: -363609045
+      spriteID: c65f530233672764581e345acdc2d36c
+      internalID: -424187246
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_128
+      name: tsugumi.deadLetters.recall_98
       rect:
         serializedVersion: 2
-        x: 1892
-        y: 8
-        width: 440
-        height: 432
-      alignment: 9
-      pivot: {x: 0.39772728, y: 0.0129629625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe794c6ef84c13745b9c1e4818fa15cd
-      internalID: 868613108
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_129
-      rect:
-        serializedVersion: 2
-        x: 6020
-        y: 472
-        width: 432
-        height: 440
+        x: 2328
+        y: 2332
+        width: 216
+        height: 220
       alignment: 9
       pivot: {x: 0.3935185, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2965,20 +2296,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25c02a61c619ce948af17857b720dcab
-      internalID: 1127118229
+      spriteID: 3324cfd0a4ff20241aeb3efcfed6243f
+      internalID: -1294428585
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_130
+      name: tsugumi.deadLetters.recall_99
       rect:
         serializedVersion: 2
-        x: 1388
-        y: 464
-        width: 428
-        height: 448
+        x: 700
+        y: 2332
+        width: 214
+        height: 224
       alignment: 9
       pivot: {x: 0.39252338, y: 0.016964287}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2987,20 +2318,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae4f3eef7ec6bf04a934e4859e95f30b
-      internalID: -1004077322
+      spriteID: a71ec7d849a5813469179d17aecf2fa6
+      internalID: -1562297230
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_131
+      name: tsugumi.deadLetters.recall_100
       rect:
         serializedVersion: 2
-        x: 4
-        y: 444
-        width: 428
-        height: 468
+        x: 246
+        y: 2332
+        width: 214
+        height: 234
       alignment: 9
       pivot: {x: 0.3995327, y: 0.00982906}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3009,20 +2340,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6401f33f78554414da201967bf8cd001
-      internalID: -248045437
+      spriteID: f198e1abfd18e3746a48ba3c838e4d28
+      internalID: -448663670
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_132
+      name: tsugumi.deadLetters.recall_101
       rect:
         serializedVersion: 2
-        x: 6260
-        y: 952
-        width: 432
-        height: 488
+        x: 2438
+        y: 2066
+        width: 216
+        height: 244
       alignment: 9
       pivot: {x: 0.41203704, y: 0.011475409}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3031,42 +2362,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ac9101b8e2a092458cea1e05743923c
-      internalID: -392357183
+      spriteID: 117b7b7356cd27e40bac0980c36fdd06
+      internalID: 542517364
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_133
+      name: tsugumi.deadLetters.recall_102
       rect:
         serializedVersion: 2
-        x: 5320
-        y: 936
-        width: 436
-        height: 504
-      alignment: 9
-      pivot: {x: 0.43348625, y: 0.011111111}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 82600cb679c884b4caee9e3f3bf865f6
-      internalID: 317658624
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_134
-      rect:
-        serializedVersion: 2
-        x: 4872
-        y: 924
-        width: 444
-        height: 516
+        x: 1960
+        y: 2066
+        width: 222
+        height: 258
       alignment: 9
       pivot: {x: 0.4527027, y: 0.014728682}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3075,20 +2384,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e992ed5c5bfd40f4685fd0c329ce9a5d
-      internalID: -1271038513
+      spriteID: 2074fe2747299f445aec09731e5e3205
+      internalID: 1848267510
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_135
+      name: tsugumi.deadLetters.recall_103
       rect:
         serializedVersion: 2
-        x: 2400
-        y: 920
-        width: 452
-        height: 520
+        x: 1210
+        y: 2066
+        width: 226
+        height: 260
       alignment: 9
       pivot: {x: 0.46238938, y: 0.014615385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3097,20 +2406,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fec88ccdfedcd0f4bbd0163b2cdbf0d4
-      internalID: -724598407
+      spriteID: 23dde6ee566d37043b60c0d8d368ce68
+      internalID: 611896045
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_136
+      name: tsugumi.deadLetters.recall_104
       rect:
         serializedVersion: 2
-        x: 2856
-        y: 920
-        width: 456
-        height: 520
+        x: 978
+        y: 2066
+        width: 228
+        height: 260
       alignment: 9
       pivot: {x: 0.4758772, y: 0.01076923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3119,42 +2428,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d15f4b6063575a4ca536462f15dfc3f
-      internalID: 933824499
+      spriteID: 0366414375857054cadd850588dfde2e
+      internalID: -1708578845
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_137
+      name: tsugumi.deadLetters.recall_105
       rect:
         serializedVersion: 2
-        x: 4
-        y: 916
-        width: 456
-        height: 524
-      alignment: 9
-      pivot: {x: 0.4890351, y: 0.014503817}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cfeb57f40ec458b49b115f1654ba4586
-      internalID: -840805372
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_138
-      rect:
-        serializedVersion: 2
-        x: 464
-        y: 916
-        width: 460
-        height: 524
+        x: 2
+        y: 2066
+        width: 230
+        height: 262
       alignment: 9
       pivot: {x: 0.4978261, y: 0.01259542}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3163,20 +2450,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8b84b141c6856b943991877b946f9cd9
-      internalID: -1762979070
+      spriteID: 5549aa2f60da1fe4eb1241235ceaff49
+      internalID: -421892460
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_139
+      name: tsugumi.deadLetters.recall_106
       rect:
         serializedVersion: 2
-        x: 928
-        y: 916
-        width: 460
-        height: 524
+        x: 236
+        y: 2066
+        width: 230
+        height: 262
       alignment: 9
       pivot: {x: 0.50652176, y: 0.0106870225}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3185,20 +2472,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76098eef3213f4c4681781120fd4969b
-      internalID: 732032470
+      spriteID: b82e13bede71de54b822ce3fdebac2e8
+      internalID: 1937056208
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_140
+      name: tsugumi.deadLetters.recall_107
       rect:
         serializedVersion: 2
-        x: 4636
-        y: 1444
-        width: 460
-        height: 528
+        x: 500
+        y: 1798
+        width: 230
+        height: 264
       alignment: 9
       pivot: {x: 0.51086956, y: 0.01439394}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3207,20 +2494,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c79f1a388ff5cfc4e804d588fbf1ed57
-      internalID: 321364765
+      spriteID: afacc79c2738cd04caed67bbd7730a45
+      internalID: 1270369025
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_141
+      name: tsugumi.deadLetters.recall_108
       rect:
         serializedVersion: 2
-        x: 5100
-        y: 1444
-        width: 460
-        height: 528
+        x: 734
+        y: 1798
+        width: 230
+        height: 264
       alignment: 9
       pivot: {x: 0.51086956, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3229,42 +2516,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15d739012c7b20342921c0be912c6661
-      internalID: -342534316
+      spriteID: 2961f8d183643254b92674d0b6eeb2a8
+      internalID: -303441130
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_142
+      name: tsugumi.deadLetters.recall_109
       rect:
         serializedVersion: 2
-        x: 5564
-        y: 1444
-        width: 460
-        height: 528
-      alignment: 9
-      pivot: {x: 0.50652176, y: 0.008712121}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 938a4624796fa7b45a1a63e6b2daabf2
-      internalID: 968604552
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.deadLetters.recall_143
-      rect:
-        serializedVersion: 2
-        x: 6028
-        y: 1444
-        width: 460
-        height: 528
+        x: 968
+        y: 1798
+        width: 230
+        height: 264
       alignment: 9
       pivot: {x: 0.4978261, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3273,8 +2538,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7cc23c11b2158b543bb8937ad85b9105
-      internalID: -591523734
+      spriteID: 2f12db9ff08943740b5ae9d21c385b9d
+      internalID: -1031323716
       vertices: []
       indices: 
       edges: []
@@ -3304,54 +2569,20 @@ TextureImporter:
       tsugumi.deadLetters.recall_08: -948478654
       tsugumi.deadLetters.recall_09: -2035212810
       tsugumi.deadLetters.recall_10: 785971527
-      tsugumi.deadLetters.recall_100: -707258639
-      tsugumi.deadLetters.recall_101: -1618514637
-      tsugumi.deadLetters.recall_102: -1449899264
-      tsugumi.deadLetters.recall_103: -1726248570
-      tsugumi.deadLetters.recall_104: 225745371
-      tsugumi.deadLetters.recall_105: 1374019325
-      tsugumi.deadLetters.recall_106: -314289202
-      tsugumi.deadLetters.recall_107: -1113933600
-      tsugumi.deadLetters.recall_108: -780471484
-      tsugumi.deadLetters.recall_109: 323725707
+      tsugumi.deadLetters.recall_100: -448663670
+      tsugumi.deadLetters.recall_101: 542517364
+      tsugumi.deadLetters.recall_102: 1848267510
+      tsugumi.deadLetters.recall_103: 611896045
+      tsugumi.deadLetters.recall_104: -1708578845
+      tsugumi.deadLetters.recall_105: -421892460
+      tsugumi.deadLetters.recall_106: 1937056208
+      tsugumi.deadLetters.recall_107: 1270369025
+      tsugumi.deadLetters.recall_108: -303441130
+      tsugumi.deadLetters.recall_109: -1031323716
       tsugumi.deadLetters.recall_11: 8181697
-      tsugumi.deadLetters.recall_110: -89360326
-      tsugumi.deadLetters.recall_111: 1941590493
-      tsugumi.deadLetters.recall_112: 2125383855
-      tsugumi.deadLetters.recall_113: 2029403496
-      tsugumi.deadLetters.recall_114: 1325427351
-      tsugumi.deadLetters.recall_115: -1959348610
-      tsugumi.deadLetters.recall_116: -204399275
-      tsugumi.deadLetters.recall_117: 383769550
-      tsugumi.deadLetters.recall_118: 255194655
-      tsugumi.deadLetters.recall_119: -1029528459
       tsugumi.deadLetters.recall_12: 45933555
-      tsugumi.deadLetters.recall_120: 95602454
-      tsugumi.deadLetters.recall_121: 1763616591
-      tsugumi.deadLetters.recall_122: -408043529
-      tsugumi.deadLetters.recall_123: 1114898139
-      tsugumi.deadLetters.recall_124: -2031572833
-      tsugumi.deadLetters.recall_125: 1134129494
-      tsugumi.deadLetters.recall_126: 440301289
-      tsugumi.deadLetters.recall_127: -363609045
-      tsugumi.deadLetters.recall_128: 868613108
-      tsugumi.deadLetters.recall_129: 1127118229
       tsugumi.deadLetters.recall_13: 1533356296
-      tsugumi.deadLetters.recall_130: -1004077322
-      tsugumi.deadLetters.recall_131: -248045437
-      tsugumi.deadLetters.recall_132: -392357183
-      tsugumi.deadLetters.recall_133: 317658624
-      tsugumi.deadLetters.recall_134: -1271038513
-      tsugumi.deadLetters.recall_135: -724598407
-      tsugumi.deadLetters.recall_136: 933824499
-      tsugumi.deadLetters.recall_137: -840805372
-      tsugumi.deadLetters.recall_138: -1762979070
-      tsugumi.deadLetters.recall_139: 732032470
       tsugumi.deadLetters.recall_14: -1724531794
-      tsugumi.deadLetters.recall_140: 321364765
-      tsugumi.deadLetters.recall_141: -342534316
-      tsugumi.deadLetters.recall_142: 968604552
-      tsugumi.deadLetters.recall_143: -591523734
       tsugumi.deadLetters.recall_15: -1776975717
       tsugumi.deadLetters.recall_16: -1862750400
       tsugumi.deadLetters.recall_17: 2022696753
@@ -3398,45 +2629,45 @@ TextureImporter:
       tsugumi.deadLetters.recall_58: 1088238015
       tsugumi.deadLetters.recall_59: 78349276
       tsugumi.deadLetters.recall_60: -29798581
-      tsugumi.deadLetters.recall_61: -98240768
-      tsugumi.deadLetters.recall_62: -26766126
-      tsugumi.deadLetters.recall_63: -1046923168
-      tsugumi.deadLetters.recall_64: -2096752941
-      tsugumi.deadLetters.recall_65: 1563345841
-      tsugumi.deadLetters.recall_66: -405243962
-      tsugumi.deadLetters.recall_67: 239431152
-      tsugumi.deadLetters.recall_68: 603589254
-      tsugumi.deadLetters.recall_69: -442407851
-      tsugumi.deadLetters.recall_70: 1683584271
-      tsugumi.deadLetters.recall_71: -305623118
-      tsugumi.deadLetters.recall_72: -916073474
-      tsugumi.deadLetters.recall_73: 1613900519
-      tsugumi.deadLetters.recall_74: 956309049
-      tsugumi.deadLetters.recall_75: -457117498
-      tsugumi.deadLetters.recall_76: -1888030910
-      tsugumi.deadLetters.recall_77: -1164202535
-      tsugumi.deadLetters.recall_78: -1804055744
-      tsugumi.deadLetters.recall_79: -768163775
-      tsugumi.deadLetters.recall_80: 1871850647
-      tsugumi.deadLetters.recall_81: -1121775877
-      tsugumi.deadLetters.recall_82: -1463903688
-      tsugumi.deadLetters.recall_83: 717694458
-      tsugumi.deadLetters.recall_84: -261865812
-      tsugumi.deadLetters.recall_85: 613400268
-      tsugumi.deadLetters.recall_86: -813056758
-      tsugumi.deadLetters.recall_87: -964436968
-      tsugumi.deadLetters.recall_88: 520632386
-      tsugumi.deadLetters.recall_89: -716065219
-      tsugumi.deadLetters.recall_90: 2056422140
-      tsugumi.deadLetters.recall_91: 56469446
-      tsugumi.deadLetters.recall_92: 883966432
-      tsugumi.deadLetters.recall_93: 1237519308
-      tsugumi.deadLetters.recall_94: -192118539
-      tsugumi.deadLetters.recall_95: 1351140675
-      tsugumi.deadLetters.recall_96: -687304034
-      tsugumi.deadLetters.recall_97: -1321457667
-      tsugumi.deadLetters.recall_98: 42365165
-      tsugumi.deadLetters.recall_99: -2125167437
+      tsugumi.deadLetters.recall_61: -1175714618
+      tsugumi.deadLetters.recall_62: 446793803
+      tsugumi.deadLetters.recall_63: -967988415
+      tsugumi.deadLetters.recall_64: 1831305094
+      tsugumi.deadLetters.recall_65: 1921560415
+      tsugumi.deadLetters.recall_66: 1349902555
+      tsugumi.deadLetters.recall_67: -1841336846
+      tsugumi.deadLetters.recall_68: -585744244
+      tsugumi.deadLetters.recall_69: 2033208739
+      tsugumi.deadLetters.recall_70: -1217808761
+      tsugumi.deadLetters.recall_71: -1175852465
+      tsugumi.deadLetters.recall_72: -1523303412
+      tsugumi.deadLetters.recall_73: -731018136
+      tsugumi.deadLetters.recall_74: 1819675511
+      tsugumi.deadLetters.recall_75: 1795910514
+      tsugumi.deadLetters.recall_76: -255339991
+      tsugumi.deadLetters.recall_77: -1110826612
+      tsugumi.deadLetters.recall_78: 425240751
+      tsugumi.deadLetters.recall_79: -1909976517
+      tsugumi.deadLetters.recall_80: 942881114
+      tsugumi.deadLetters.recall_81: -266991830
+      tsugumi.deadLetters.recall_82: -1470390127
+      tsugumi.deadLetters.recall_83: -1491344944
+      tsugumi.deadLetters.recall_84: -245868383
+      tsugumi.deadLetters.recall_85: 2036999115
+      tsugumi.deadLetters.recall_86: 34568479
+      tsugumi.deadLetters.recall_87: 500182379
+      tsugumi.deadLetters.recall_88: 1131551236
+      tsugumi.deadLetters.recall_89: -1332713843
+      tsugumi.deadLetters.recall_90: 1456285096
+      tsugumi.deadLetters.recall_91: 923248548
+      tsugumi.deadLetters.recall_92: -515440187
+      tsugumi.deadLetters.recall_93: -771271955
+      tsugumi.deadLetters.recall_94: -658439608
+      tsugumi.deadLetters.recall_95: 1139011341
+      tsugumi.deadLetters.recall_96: 895275274
+      tsugumi.deadLetters.recall_97: -424187246
+      tsugumi.deadLetters.recall_98: -1294428585
+      tsugumi.deadLetters.recall_99: -1562297230
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

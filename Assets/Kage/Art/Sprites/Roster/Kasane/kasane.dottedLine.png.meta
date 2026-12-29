@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kasane.dottedLine_00
       rect:
         serializedVersion: 2
-        x: 3188
-        y: 1756
-        width: 524
-        height: 624
+        x: 2160
+        y: 342
+        width: 262
+        height: 312
       alignment: 9
       pivot: {x: 0.45610687, y: 0.0068910257}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kasane.dottedLine_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1752
-        width: 516
-        height: 628
+        x: 1898
+        y: 342
+        width: 258
+        height: 314
       alignment: 9
       pivot: {x: 0.49031007, y: 0.011624204}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kasane.dottedLine_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1132
-        width: 512
-        height: 616
+        x: 2426
+        y: 342
+        width: 262
+        height: 312
       alignment: 9
-      pivot: {x: 0.5058594, y: 0.008603896}
+      pivot: {x: 0.50763357, y: 0.00849359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kasane.dottedLine_03
       rect:
         serializedVersion: 2
-        x: 3716
-        y: 1756
-        width: 524
-        height: 624
+        x: 1094
+        y: 342
+        width: 264
+        height: 314
       alignment: 9
-      pivot: {x: 0.50763357, y: 0.00849359}
+      pivot: {x: 0.5151515, y: 0.006847134}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kasane.dottedLine_04
       rect:
         serializedVersion: 2
-        x: 524
-        y: 1752
-        width: 528
-        height: 628
+        x: 278
+        y: 342
+        width: 270
+        height: 316
       alignment: 9
-      pivot: {x: 0.5151515, y: 0.006847134}
+      pivot: {x: 0.5185185, y: 0.009968354}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kasane.dottedLine_05
       rect:
         serializedVersion: 2
-        x: 3280
-        y: 2400
-        width: 540
-        height: 632
+        x: 2
+        y: 342
+        width: 272
+        height: 318
       alignment: 9
-      pivot: {x: 0.5185185, y: 0.009968354}
+      pivot: {x: 0.5257353, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kasane.dottedLine_06
       rect:
         serializedVersion: 2
-        x: 2732
-        y: 2396
-        width: 544
-        height: 636
+        x: 2318
+        y: 2
+        width: 274
+        height: 322
       alignment: 9
-      pivot: {x: 0.5257353, y: 0.008333334}
+      pivot: {x: 0.5510949, y: 0.0066770185}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kasane.dottedLine_07
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 2392
-        width: 544
-        height: 640
+        x: 2040
+        y: 2
+        width: 274
+        height: 324
       alignment: 9
-      pivot: {x: 0.53860295, y: 0.00671875}
+      pivot: {x: 0.56386864, y: 0.008179013}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kasane.dottedLine_08
       rect:
         serializedVersion: 2
-        x: 556
-        y: 2388
-        width: 548
-        height: 644
+        x: 1764
+        y: 2
+        width: 272
+        height: 326
       alignment: 9
-      pivot: {x: 0.5510949, y: 0.0066770185}
+      pivot: {x: 0.5753676, y: 0.006595092}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kasane.dottedLine_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2384
-        width: 548
-        height: 648
+        x: 1666
+        y: 664
+        width: 276
+        height: 296
       alignment: 9
-      pivot: {x: 0.56386864, y: 0.008179013}
+      pivot: {x: 0.4963768, y: 0.0072635133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kasane.dottedLine_10
       rect:
         serializedVersion: 2
-        x: 4684
-        y: 3056
-        width: 544
-        height: 652
+        x: 786
+        y: 664
+        width: 294
+        height: 296
       alignment: 9
-      pivot: {x: 0.5753676, y: 0.006595092}
+      pivot: {x: 0.4744898, y: 0.008952702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kasane.dottedLine_11
       rect:
         serializedVersion: 2
-        x: 3824
-        y: 2400
-        width: 576
-        height: 632
+        x: 1084
+        y: 664
+        width: 290
+        height: 296
       alignment: 9
-      pivot: {x: 0.5104167, y: 0.0083860755}
+      pivot: {x: 0.47068965, y: 0.0106418915}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kasane.dottedLine_12
       rect:
         serializedVersion: 2
-        x: 2640
-        y: 1156
-        width: 552
-        height: 592
+        x: 1378
+        y: 664
+        width: 284
+        height: 296
       alignment: 9
-      pivot: {x: 0.4963768, y: 0.0072635133}
+      pivot: {x: 0.47007042, y: 0.012331081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kasane.dottedLine_13
       rect:
         serializedVersion: 2
-        x: 3196
-        y: 1156
-        width: 588
-        height: 592
+        x: 266
+        y: 664
+        width: 272
+        height: 306
       alignment: 9
-      pivot: {x: 0.4744898, y: 0.008952702}
+      pivot: {x: 0.4852941, y: 0.007026144}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kasane.dottedLine_14
       rect:
         serializedVersion: 2
-        x: 3788
-        y: 1156
-        width: 580
-        height: 592
+        x: 1362
+        y: 342
+        width: 264
+        height: 314
       alignment: 9
-      pivot: {x: 0.47068965, y: 0.0106418915}
+      pivot: {x: 0.4905303, y: 0.010031847}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kasane.dottedLine_15
       rect:
         serializedVersion: 2
-        x: 4372
-        y: 1156
-        width: 568
-        height: 592
+        x: 2870
+        y: 2
+        width: 264
+        height: 320
       alignment: 9
-      pivot: {x: 0.47007042, y: 0.012331081}
+      pivot: {x: 0.4905303, y: 0.00671875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kasane.dottedLine_16
       rect:
         serializedVersion: 2
-        x: 2076
-        y: 1144
-        width: 560
-        height: 604
+        x: 1482
+        y: 2
+        width: 278
+        height: 328
       alignment: 9
-      pivot: {x: 0.47678572, y: 0.0120860925}
+      pivot: {x: 0.5179856, y: 0.008079268}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kasane.dottedLine_17
       rect:
         serializedVersion: 2
-        x: 1044
-        y: 1136
-        width: 544
-        height: 612
+        x: 598
+        y: 2
+        width: 292
+        height: 334
       alignment: 9
-      pivot: {x: 0.4852941, y: 0.007026144}
+      pivot: {x: 0.5496575, y: 0.009431138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kasane.dottedLine_18
       rect:
         serializedVersion: 2
-        x: 1056
-        y: 1752
-        width: 528
-        height: 628
+        x: 894
+        y: 2
+        width: 292
+        height: 334
       alignment: 9
-      pivot: {x: 0.4905303, y: 0.010031847}
+      pivot: {x: 0.5599315, y: 0.0064371256}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kasane.dottedLine_19
       rect:
         serializedVersion: 2
-        x: 1656
-        y: 2392
-        width: 528
-        height: 640
+        x: 300
+        y: 2
+        width: 294
+        height: 334
       alignment: 9
-      pivot: {x: 0.4905303, y: 0.00671875}
+      pivot: {x: 0.56632656, y: 0.0064371256}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: kasane.dottedLine_20
       rect:
         serializedVersion: 2
-        x: 4124
-        y: 3052
-        width: 556
-        height: 656
+        x: 2
+        y: 2
+        width: 294
+        height: 336
       alignment: 9
-      pivot: {x: 0.5179856, y: 0.008079268}
+      pivot: {x: 0.57653064, y: 0.0108630955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: kasane.dottedLine_21
       rect:
         serializedVersion: 2
-        x: 1192
-        y: 3040
-        width: 580
-        height: 668
+        x: 1190
+        y: 2
+        width: 288
+        height: 334
       alignment: 9
-      pivot: {x: 0.54310346, y: 0.010928144}
+      pivot: {x: 0.5850694, y: 0.009431138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: kasane.dottedLine_22
       rect:
         serializedVersion: 2
-        x: 1776
-        y: 3040
-        width: 584
-        height: 668
+        x: 2596
+        y: 2
+        width: 270
+        height: 320
       alignment: 9
-      pivot: {x: 0.5496575, y: 0.009431138}
+      pivot: {x: 0.58518517, y: 0.00671875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: kasane.dottedLine_23
       rect:
         serializedVersion: 2
-        x: 2364
-        y: 3040
-        width: 584
-        height: 668
+        x: 234
+        y: 976
+        width: 286
+        height: 268
       alignment: 9
-      pivot: {x: 0.5599315, y: 0.0064371256}
+      pivot: {x: 0.57342654, y: 0.013619403}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,164 +656,10 @@ TextureImporter:
       name: kasane.dottedLine_24
       rect:
         serializedVersion: 2
-        x: 2952
-        y: 3040
-        width: 588
-        height: 668
-      alignment: 9
-      pivot: {x: 0.56632656, y: 0.0064371256}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c0beaa339ec5a5b499c825676a345b3a
-      internalID: -828267922
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_25
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3036
-        width: 588
-        height: 672
-      alignment: 9
-      pivot: {x: 0.57653064, y: 0.0108630955}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 01b6bd48f225fe84fa2173b133c75c26
-      internalID: -1299237089
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_26
-      rect:
-        serializedVersion: 2
-        x: 596
-        y: 3036
-        width: 592
-        height: 672
-      alignment: 9
-      pivot: {x: 0.5827703, y: 0.009375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9d028046b88eb034d9305eb473f78c38
-      internalID: 779896728
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_27
-      rect:
-        serializedVersion: 2
-        x: 3544
-        y: 3040
-        width: 576
-        height: 668
-      alignment: 9
-      pivot: {x: 0.5850694, y: 0.009431138}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 62dd1f7f17588964bb591bb76c1f5a17
-      internalID: 990141134
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_28
-      rect:
-        serializedVersion: 2
-        x: 2188
-        y: 2392
-        width: 540
-        height: 640
-      alignment: 9
-      pivot: {x: 0.58518517, y: 0.00671875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9b3542766c77b4b4db27088831bb9a0e
-      internalID: -1539823967
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_29
-      rect:
-        serializedVersion: 2
-        x: 932
-        y: 556
-        width: 564
-        height: 572
-      alignment: 9
-      pivot: {x: 0.57624114, y: 0.011013986}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 223ec0efc149b154f97f66cdbd913029
-      internalID: -1146260122
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_30
-      rect:
-        serializedVersion: 2
-        x: 3808
-        y: 592
-        width: 572
-        height: 536
-      alignment: 9
-      pivot: {x: 0.57342654, y: 0.013619403}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 364e8f38d175f4f4b86a13e74ad48210
-      internalID: -1245833823
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 588
-        height: 528
+        x: 524
+        y: 976
+        width: 294
+        height: 264
       alignment: 9
       pivot: {x: 0.57482994, y: 0.013825757}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d610203e94c37f14f9b5528f60a9eb17
-      internalID: 83387861
+      spriteID: 1b3170dfbd9cda14eb0dacd2f7b6e62a
+      internalID: 1471313135
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_32
+      name: kasane.dottedLine_25
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 12
-        width: 596
-        height: 520
+        x: 1388
+        y: 976
+        width: 298
+        height: 260
       alignment: 9
       pivot: {x: 0.5805369, y: 0.014038461}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2705a8f0b980894cacff879aaa3d1c2
-      internalID: -1615061840
+      spriteID: 8f733e3d223b564488f68404b2b8483e
+      internalID: 698607001
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_33
+      name: kasane.dottedLine_26
       rect:
         serializedVersion: 2
-        x: 4084
-        y: 20
-        width: 604
-        height: 512
+        x: 2278
+        y: 976
+        width: 302
+        height: 256
       alignment: 9
       pivot: {x: 0.58278143, y: 0.012304688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20a2751ffee7fa14ab5349bff8a5a5ad
-      internalID: 1701219776
+      spriteID: cb44a5196aae2094487842e7065943a3
+      internalID: -1255870706
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_34
+      name: kasane.dottedLine_27
       rect:
         serializedVersion: 2
-        x: 4692
-        y: 20
-        width: 600
-        height: 512
+        x: 2584
+        y: 976
+        width: 300
+        height: 256
       alignment: 9
       pivot: {x: 0.5783333, y: 0.008398438}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 55522941171679b4fb685585365ca2f2
-      internalID: 960359664
+      spriteID: 4c1f8519a0a11c543a5e14278ce818c2
+      internalID: 304376777
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_35
+      name: kasane.dottedLine_28
       rect:
         serializedVersion: 2
-        x: 2900
-        y: 16
-        width: 592
-        height: 516
-      alignment: 9
-      pivot: {x: 0.5793919, y: 0.014147287}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 461121bcce6ffb34a859c53b07ed5712
-      internalID: 432749722
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_36
-      rect:
-        serializedVersion: 2
-        x: 3496
-        y: 16
-        width: 584
-        height: 516
+        x: 1982
+        y: 976
+        width: 292
+        height: 258
       alignment: 9
       pivot: {x: 0.58047944, y: 0.010271318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 60fbcda47e7bacb49b6f2ead433ed68c
-      internalID: -1815383416
+      spriteID: 06f75d9eee716964f8a8fb7e483dbdcf
+      internalID: 973678817
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_37
+      name: kasane.dottedLine_29
       rect:
         serializedVersion: 2
-        x: 2320
-        y: 12
-        width: 576
-        height: 520
+        x: 1690
+        y: 976
+        width: 288
+        height: 260
       alignment: 9
       pivot: {x: 0.5746528, y: 0.010192308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b0558a2d63e51a842ac9e0b4e2ebc5ba
-      internalID: 148304565
+      spriteID: 07b9f6d092f2cea4badb025a56a760d5
+      internalID: 1971231859
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_38
+      name: kasane.dottedLine_30
       rect:
         serializedVersion: 2
-        x: 1148
-        y: 8
-        width: 568
-        height: 524
+        x: 1100
+        y: 976
+        width: 284
+        height: 262
       alignment: 9
       pivot: {x: 0.5669014, y: 0.010114504}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a485a165d513c2243a23f09786cbb53a
-      internalID: -974653160
+      spriteID: 3bc06b0b60528c54bb0d41ddf6287a40
+      internalID: 443367489
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_39
+      name: kasane.dottedLine_31
       rect:
         serializedVersion: 2
-        x: 596
-        y: 4
-        width: 548
-        height: 528
+        x: 822
+        y: 976
+        width: 274
+        height: 264
       alignment: 9
       pivot: {x: 0.560219, y: 0.008143939}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ba62cafebc99154582ce5e7bf3fc626
-      internalID: 362515286
+      spriteID: 0de988924652a0b44a2e336aefa6395b
+      internalID: -79430594
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_40
+      name: kasane.dottedLine_32
       rect:
         serializedVersion: 2
-        x: 4384
-        y: 592
-        width: 536
-        height: 536
-      alignment: 9
-      pivot: {x: 0.54477614, y: 0.013619403}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 858fffca0e5e08d4d89b011c4f0087ae
-      internalID: 1071686597
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_41
-      rect:
-        serializedVersion: 2
-        x: 3348
-        y: 588
-        width: 456
-        height: 540
+        x: 2
+        y: 976
+        width: 228
+        height: 270
       alignment: 9
       pivot: {x: 0.45833334, y: 0.013518519}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7020eafdfdb7b1243bf3db3b54799316
-      internalID: 1712810014
+      spriteID: 49e33dc2e31eee346aa0dcae0e4c0f07
+      internalID: 502821924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_42
+      name: kasane.dottedLine_33
       rect:
         serializedVersion: 2
-        x: 2888
-        y: 580
-        width: 456
-        height: 548
+        x: 2882
+        y: 664
+        width: 228
+        height: 274
       alignment: 9
       pivot: {x: 0.45833334, y: 0.009671533}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0dd352a4dc43a144ea8059bf1f85f063
-      internalID: -1004326438
+      spriteID: 2106fd1a100e5ed439bedb05788ab51a
+      internalID: -79032757
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_43
+      name: kasane.dottedLine_34
       rect:
         serializedVersion: 2
-        x: 2428
-        y: 572
-        width: 456
-        height: 556
-      alignment: 9
-      pivot: {x: 0.45614034, y: 0.009532374}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 60f26f42fab32af44b5b8093bb851bf3
-      internalID: -1147007810
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_44
-      rect:
-        serializedVersion: 2
-        x: 1964
-        y: 564
-        width: 460
-        height: 564
+        x: 2648
+        y: 664
+        width: 230
+        height: 282
       alignment: 9
       pivot: {x: 0.45217392, y: 0.009397163}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ba7edc2fec5a6b48bbb038b060a0952
-      internalID: 132747855
+      spriteID: e145314a97954ee45b25f7f0a230cedc
+      internalID: -1005553628
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_45
+      name: kasane.dottedLine_35
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 556
-        width: 460
-        height: 572
+        x: 2414
+        y: 664
+        width: 230
+        height: 286
       alignment: 9
       pivot: {x: 0.4478261, y: 0.009265734}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b32771741ce6f045bc7cc6cbcd91284
-      internalID: 616818917
+      spriteID: 3957f6486670a2649b2c3c5d5aad0432
+      internalID: -643582287
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_46
+      name: kasane.dottedLine_36
       rect:
         serializedVersion: 2
-        x: 468
-        y: 548
-        width: 460
-        height: 580
+        x: 2180
+        y: 664
+        width: 230
+        height: 290
       alignment: 9
       pivot: {x: 0.4456522, y: 0.010862069}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 74423920d579f0249918f6bb87f19888
-      internalID: 118960339
+      spriteID: 026bd86edf79d0745aafe9da2124952d
+      internalID: 1363335678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_47
+      name: kasane.dottedLine_37
       rect:
         serializedVersion: 2
-        x: 4
-        y: 536
-        width: 460
-        height: 592
+        x: 1946
+        y: 664
+        width: 230
+        height: 296
       alignment: 9
       pivot: {x: 0.43695652, y: 0.0106418915}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc806b21250f4bb4e8d89cbbaa34d25a
-      internalID: -1533664291
+      spriteID: de24356cf1173964ca0ba88bedd218d0
+      internalID: -1923329964
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_48
+      name: kasane.dottedLine_38
       rect:
         serializedVersion: 2
-        x: 1592
-        y: 1140
-        width: 480
-        height: 608
+        x: 542
+        y: 664
+        width: 240
+        height: 304
       alignment: 9
       pivot: {x: 0.44583333, y: 0.012006579}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d1479bd980fcc5c4db80dd423eadc4b0
-      internalID: -1598252317
+      spriteID: 5dd00044ef3cedb4eb9a51c3be1f2492
+      internalID: 255149394
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_49
+      name: kasane.dottedLine_39
       rect:
         serializedVersion: 2
-        x: 4772
-        y: 1760
-        width: 508
-        height: 620
-      alignment: 9
-      pivot: {x: 0.4625984, y: 0.0117741935}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 042be4075787a0449852597c5f98f7f9
-      internalID: 698000045
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_50
-      rect:
-        serializedVersion: 2
-        x: 1588
-        y: 1752
-        width: 528
-        height: 628
+        x: 1630
+        y: 342
+        width: 264
+        height: 314
       alignment: 9
       pivot: {x: 0.47348484, y: 0.010031847}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c478c4d910df3e54886130cecd5bd4eb
-      internalID: -713427679
+      spriteID: 2134ac4364b331f44a211e964f5d3e4c
+      internalID: 2121739212
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_51
+      name: kasane.dottedLine_40
       rect:
         serializedVersion: 2
-        x: 4404
-        y: 2400
-        width: 536
-        height: 632
+        x: 552
+        y: 342
+        width: 268
+        height: 316
       alignment: 9
       pivot: {x: 0.4738806, y: 0.011550633}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd3db928ee71fd043a508f04d15737f8
-      internalID: 1609797871
+      spriteID: 1cbcb4a1ea34e0345a7bc3bac4d99981
+      internalID: -1814439818
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_52
+      name: kasane.dottedLine_41
       rect:
         serializedVersion: 2
-        x: 2120
-        y: 1752
-        width: 532
-        height: 628
+        x: 824
+        y: 342
+        width: 266
+        height: 314
       alignment: 9
       pivot: {x: 0.4699248, y: 0.006847134}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,42 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 12ade2804c05b574a943e5930b4050bb
-      internalID: -810830925
+      spriteID: 14de15666461ac9429061d1751b0971c
+      internalID: -1849613844
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_53
+      name: kasane.dottedLine_42
       rect:
         serializedVersion: 2
-        x: 2656
-        y: 1752
-        width: 528
-        height: 628
-      alignment: 9
-      pivot: {x: 0.46212122, y: 0.011624204}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 45c3ddc5841477940b935472681bc7c4
-      internalID: -1630588486
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.dottedLine_54
-      rect:
-        serializedVersion: 2
-        x: 4244
-        y: 1756
-        width: 524
-        height: 624
+        x: 2692
+        y: 342
+        width: 262
+        height: 312
       alignment: 9
       pivot: {x: 0.45610687, y: 0.011698718}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8cd62c9216c98c74096284687120eef6
-      internalID: -1310554122
+      spriteID: c40cac7ce536bc443b5c0aa896618805
+      internalID: -972836868
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.dottedLine_55
+      name: kasane.dottedLine_43
       rect:
         serializedVersion: 2
-        x: 520
-        y: 1132
-        width: 520
-        height: 616
+        x: 2
+        y: 664
+        width: 260
+        height: 308
       alignment: 9
       pivot: {x: 0.45192307, y: 0.0069805193}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,8 +1086,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cefe9d10122b873408d144f27f0d7fcd
-      internalID: 1572065682
+      spriteID: 95be77a676ed358428d2d05e27014524
+      internalID: 1075477866
       vertices: []
       indices: 
       edges: []
@@ -1381,38 +1130,26 @@ TextureImporter:
       kasane.dottedLine_21: 324576789
       kasane.dottedLine_22: -474392445
       kasane.dottedLine_23: 1329581024
-      kasane.dottedLine_24: -828267922
-      kasane.dottedLine_25: -1299237089
-      kasane.dottedLine_26: 779896728
-      kasane.dottedLine_27: 990141134
-      kasane.dottedLine_28: -1539823967
-      kasane.dottedLine_29: -1146260122
-      kasane.dottedLine_30: -1245833823
-      kasane.dottedLine_31: 83387861
-      kasane.dottedLine_32: -1615061840
-      kasane.dottedLine_33: 1701219776
-      kasane.dottedLine_34: 960359664
-      kasane.dottedLine_35: 432749722
-      kasane.dottedLine_36: -1815383416
-      kasane.dottedLine_37: 148304565
-      kasane.dottedLine_38: -974653160
-      kasane.dottedLine_39: 362515286
-      kasane.dottedLine_40: 1071686597
-      kasane.dottedLine_41: 1712810014
-      kasane.dottedLine_42: -1004326438
-      kasane.dottedLine_43: -1147007810
-      kasane.dottedLine_44: 132747855
-      kasane.dottedLine_45: 616818917
-      kasane.dottedLine_46: 118960339
-      kasane.dottedLine_47: -1533664291
-      kasane.dottedLine_48: -1598252317
-      kasane.dottedLine_49: 698000045
-      kasane.dottedLine_50: -713427679
-      kasane.dottedLine_51: 1609797871
-      kasane.dottedLine_52: -810830925
-      kasane.dottedLine_53: -1630588486
-      kasane.dottedLine_54: -1310554122
-      kasane.dottedLine_55: 1572065682
+      kasane.dottedLine_24: 1471313135
+      kasane.dottedLine_25: 698607001
+      kasane.dottedLine_26: -1255870706
+      kasane.dottedLine_27: 304376777
+      kasane.dottedLine_28: 973678817
+      kasane.dottedLine_29: 1971231859
+      kasane.dottedLine_30: 443367489
+      kasane.dottedLine_31: -79430594
+      kasane.dottedLine_32: 502821924
+      kasane.dottedLine_33: -79032757
+      kasane.dottedLine_34: -1005553628
+      kasane.dottedLine_35: -643582287
+      kasane.dottedLine_36: 1363335678
+      kasane.dottedLine_37: -1923329964
+      kasane.dottedLine_38: 255149394
+      kasane.dottedLine_39: 2121739212
+      kasane.dottedLine_40: -1814439818
+      kasane.dottedLine_41: -1849613844
+      kasane.dottedLine_42: -972836868
+      kasane.dottedLine_43: 1075477866
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

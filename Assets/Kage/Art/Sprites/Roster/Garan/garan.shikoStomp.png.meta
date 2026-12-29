@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.shikoStomp_00
       rect:
         serializedVersion: 2
-        x: 956
-        y: 996
-        width: 484
-        height: 520
+        x: 2148
+        y: 296
+        width: 242
+        height: 260
       alignment: 9
       pivot: {x: 0.49690083, y: 0.010288461}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: garan.shikoStomp_01
       rect:
         serializedVersion: 2
-        x: 1852
-        y: 1024
-        width: 464
-        height: 492
+        x: 1902
+        y: 296
+        width: 242
+        height: 262
       alignment: 9
-      pivot: {x: 0.44935346, y: 0.012906504}
+      pivot: {x: 0.5154959, y: 0.010209924}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.shikoStomp_02
       rect:
         serializedVersion: 2
-        x: 468
-        y: 992
-        width: 484
-        height: 524
+        x: 702
+        y: 2
+        width: 272
+        height: 286
       alignment: 9
-      pivot: {x: 0.5154959, y: 0.010209924}
+      pivot: {x: 0.6240809, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.shikoStomp_03
       rect:
         serializedVersion: 2
-        x: 1800
-        y: 2672
-        width: 544
-        height: 572
+        x: 1592
+        y: 2
+        width: 254
+        height: 282
       alignment: 9
-      pivot: {x: 0.6240809, y: 0.0058566434}
+      pivot: {x: 0.59940946, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.shikoStomp_04
       rect:
         serializedVersion: 2
-        x: 404
-        y: 2096
-        width: 508
-        height: 564
+        x: 472
+        y: 296
+        width: 256
+        height: 280
       alignment: 9
-      pivot: {x: 0.59940946, y: 0.011258866}
+      pivot: {x: 0.6064453, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.shikoStomp_05
       rect:
         serializedVersion: 2
-        x: 936
-        y: 1524
-        width: 512
-        height: 560
+        x: 732
+        y: 296
+        width: 250
+        height: 280
       alignment: 9
-      pivot: {x: 0.6064453, y: 0.005982143}
+      pivot: {x: 0.593, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.shikoStomp_06
       rect:
         serializedVersion: 2
-        x: 1452
-        y: 1524
-        width: 508
-        height: 560
+        x: 986
+        y: 296
+        width: 246
+        height: 280
       alignment: 9
-      pivot: {x: 0.59744096, y: 0.005982143}
+      pivot: {x: 0.5863821, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.shikoStomp_07
       rect:
         serializedVersion: 2
-        x: 1964
-        y: 1524
-        width: 500
-        height: 560
+        x: 1850
+        y: 2
+        width: 244
+        height: 282
       alignment: 9
-      pivot: {x: 0.593, y: 0.005982143}
+      pivot: {x: 0.58709013, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.shikoStomp_08
       rect:
         serializedVersion: 2
-        x: 2468
-        y: 1524
-        width: 492
-        height: 560
+        x: 2098
+        y: 2
+        width: 244
+        height: 282
       alignment: 9
-      pivot: {x: 0.5863821, y: 0.005982143}
+      pivot: {x: 0.585041, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.shikoStomp_09
       rect:
         serializedVersion: 2
-        x: 916
-        y: 2096
-        width: 488
-        height: 564
+        x: 2346
+        y: 2
+        width: 244
+        height: 282
       alignment: 9
-      pivot: {x: 0.58709013, y: 0.011258866}
+      pivot: {x: 0.5829918, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.shikoStomp_10
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 2096
-        width: 488
-        height: 564
+        x: 2594
+        y: 2
+        width: 244
+        height: 282
       alignment: 9
-      pivot: {x: 0.585041, y: 0.011258866}
+      pivot: {x: 0.58094263, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.shikoStomp_11
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 2096
-        width: 488
-        height: 564
+        x: 2
+        y: 296
+        width: 244
+        height: 282
       alignment: 9
-      pivot: {x: 0.5829918, y: 0.011258866}
+      pivot: {x: 0.58094263, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.shikoStomp_12
       rect:
         serializedVersion: 2
-        x: 2392
-        y: 2096
-        width: 488
-        height: 564
+        x: 212
+        y: 2
+        width: 280
+        height: 288
       alignment: 9
-      pivot: {x: 0.5829918, y: 0.011258866}
+      pivot: {x: 0.60089284, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.shikoStomp_13
       rect:
         serializedVersion: 2
-        x: 2884
-        y: 2096
-        width: 488
-        height: 564
+        x: 2808
+        y: 582
+        width: 214
+        height: 232
       alignment: 9
-      pivot: {x: 0.58094263, y: 0.011258866}
+      pivot: {x: 0.5292056, y: 0.0072198277}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.shikoStomp_14
       rect:
         serializedVersion: 2
-        x: 3376
-        y: 2096
-        width: 488
-        height: 564
+        x: 2372
+        y: 582
+        width: 214
+        height: 234
       alignment: 9
-      pivot: {x: 0.58094263, y: 0.011258866}
+      pivot: {x: 0.53154206, y: 0.011431624}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.shikoStomp_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1520
-        width: 488
-        height: 564
+        x: 2590
+        y: 582
+        width: 214
+        height: 234
       alignment: 9
-      pivot: {x: 0.58094263, y: 0.011258866}
+      pivot: {x: 0.53154206, y: 0.009294872}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.shikoStomp_16
       rect:
         serializedVersion: 2
-        x: 420
-        y: 2668
-        width: 560
-        height: 576
+        x: 1508
+        y: 582
+        width: 212
+        height: 236
       alignment: 9
-      pivot: {x: 0.60089284, y: 0.009288195}
+      pivot: {x: 0.5365566, y: 0.011334746}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.shikoStomp_17
       rect:
         serializedVersion: 2
-        x: 3440
-        y: 16
-        width: 428
-        height: 464
+        x: 1724
+        y: 582
+        width: 212
+        height: 236
       alignment: 9
-      pivot: {x: 0.5292056, y: 0.0072198277}
+      pivot: {x: 0.5365566, y: 0.011334746}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.shikoStomp_18
       rect:
         serializedVersion: 2
-        x: 2144
-        y: 12
-        width: 428
-        height: 468
+        x: 1940
+        y: 582
+        width: 212
+        height: 236
       alignment: 9
-      pivot: {x: 0.53154206, y: 0.011431624}
+      pivot: {x: 0.5389151, y: 0.009216102}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.shikoStomp_19
       rect:
         serializedVersion: 2
-        x: 2576
-        y: 12
-        width: 428
-        height: 468
+        x: 2156
+        y: 582
+        width: 212
+        height: 236
       alignment: 9
-      pivot: {x: 0.53154206, y: 0.009294872}
+      pivot: {x: 0.5389151, y: 0.0070974575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: garan.shikoStomp_20
       rect:
         serializedVersion: 2
-        x: 3008
-        y: 12
-        width: 428
-        height: 468
+        x: 644
+        y: 582
+        width: 212
+        height: 238
       alignment: 9
-      pivot: {x: 0.53154206, y: 0.0071581197}
+      pivot: {x: 0.5389151, y: 0.011239496}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,20 +590,20 @@ TextureImporter:
       name: garan.shikoStomp_21
       rect:
         serializedVersion: 2
-        x: 432
-        y: 8
-        width: 424
-        height: 472
+        x: 860
+        y: 582
+        width: 212
+        height: 238
       alignment: 9
-      pivot: {x: 0.5365566, y: 0.011334746}
+      pivot: {x: 0.5389151, y: 0.009138656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f97c85e5c1e46784798f242253a1c1f2
-      internalID: 1685270641
+      spriteID: 7a3e06b8fb04db04aa82b73914eb027f
+      internalID: -1685510137
       vertices: []
       indices: 
       edges: []
@@ -599,20 +612,20 @@ TextureImporter:
       name: garan.shikoStomp_22
       rect:
         serializedVersion: 2
-        x: 860
-        y: 8
-        width: 424
-        height: 472
+        x: 1076
+        y: 582
+        width: 212
+        height: 238
       alignment: 9
-      pivot: {x: 0.5365566, y: 0.011334746}
+      pivot: {x: 0.5389151, y: 0.009138656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f1a86420eeade5845bd85ac11f378799
-      internalID: 2084984077
+      spriteID: d49640e8adccb504683e7f7731e9e45f
+      internalID: -1124759986
       vertices: []
       indices: 
       edges: []
@@ -621,20 +634,20 @@ TextureImporter:
       name: garan.shikoStomp_23
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 8
-        width: 424
-        height: 472
+        x: 1292
+        y: 582
+        width: 212
+        height: 238
       alignment: 9
-      pivot: {x: 0.5389151, y: 0.009216102}
+      pivot: {x: 0.5412736, y: 0.007037815}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee61b5eae80a9a1448c574f90ac8bbff
-      internalID: -1896985684
+      spriteID: cf3ef57e1a9ccb242b99d38ca33fc8fa
+      internalID: -470014267
       vertices: []
       indices: 
       edges: []
@@ -643,164 +656,10 @@ TextureImporter:
       name: garan.shikoStomp_24
       rect:
         serializedVersion: 2
-        x: 1716
-        y: 8
-        width: 424
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5389151, y: 0.0070974575}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 592940e3530f9f14d8755fa0993f7f6c
-      internalID: -566242660
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.shikoStomp_25
-      rect:
-        serializedVersion: 2
-        x: 1700
-        y: 488
-        width: 424
-        height: 476
-      alignment: 9
-      pivot: {x: 0.5389151, y: 0.013340336}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4456d73907f1a1a4a817098a9d2e3f15
-      internalID: -1544407425
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.shikoStomp_26
-      rect:
-        serializedVersion: 2
-        x: 2128
-        y: 488
-        width: 424
-        height: 476
-      alignment: 9
-      pivot: {x: 0.5389151, y: 0.011239496}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9db9dcb7ea4627e4fba8d2aaa487ef14
-      internalID: 1912082330
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.shikoStomp_27
-      rect:
-        serializedVersion: 2
-        x: 2556
-        y: 488
-        width: 424
-        height: 476
-      alignment: 9
-      pivot: {x: 0.5389151, y: 0.009138656}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e6c788c07d266d41b873fe4847301d8
-      internalID: 85132128
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.shikoStomp_28
-      rect:
-        serializedVersion: 2
-        x: 2984
-        y: 488
-        width: 424
-        height: 476
-      alignment: 9
-      pivot: {x: 0.5389151, y: 0.009138656}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e634ae46540ddba43a2f7d2910cc8cbe
-      internalID: 1461411717
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.shikoStomp_29
-      rect:
-        serializedVersion: 2
-        x: 3412
-        y: 488
-        width: 424
-        height: 476
-      alignment: 9
-      pivot: {x: 0.5412736, y: 0.007037815}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 093a593424fc6884781b5b0a07416e90
-      internalID: -1845599623
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.shikoStomp_30
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 424
-        height: 476
-      alignment: 9
-      pivot: {x: 0.5412736, y: 0.007037815}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4e378060a937f2846a4af9408d953ba8
-      internalID: 1266876680
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.shikoStomp_31
-      rect:
-        serializedVersion: 2
-        x: 3168
-        y: 1036
-        width: 420
-        height: 480
+        x: 2822
+        y: 296
+        width: 210
+        height: 240
       alignment: 9
       pivot: {x: 0.54642856, y: 0.013229167}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 929a555b905787c4ab026f66ee3a79ed
-      internalID: -1638266704
+      spriteID: 6f60b327ff9165046a44d4c269ef7992
+      internalID: 990853561
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_32
+      name: garan.shikoStomp_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 484
-        width: 420
-        height: 480
+        x: 2
+        y: 582
+        width: 210
+        height: 240
       alignment: 9
       pivot: {x: 0.54642856, y: 0.011145833}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be0553364c8e7284ea2c53a25c8da6da
-      internalID: -830762040
+      spriteID: b038e726098c2254ba5e9345001fcba9
+      internalID: -624735016
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_33
+      name: garan.shikoStomp_26
       rect:
         serializedVersion: 2
-        x: 428
-        y: 484
-        width: 420
-        height: 480
+        x: 216
+        y: 582
+        width: 210
+        height: 240
       alignment: 9
       pivot: {x: 0.54642856, y: 0.0090625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ff4405425ca38e49ae5bfe23d73c6fc
-      internalID: 1245082044
+      spriteID: 7b42bd93c58877545bab3308f4bcad14
+      internalID: -674053303
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_34
+      name: garan.shikoStomp_27
       rect:
         serializedVersion: 2
-        x: 852
-        y: 484
-        width: 420
-        height: 480
-      alignment: 9
-      pivot: {x: 0.54642856, y: 0.0090625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b748710b3328c3743b8b1739e3ac952f
-      internalID: 76695133
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.shikoStomp_35
-      rect:
-        serializedVersion: 2
-        x: 1276
-        y: 484
-        width: 420
-        height: 480
+        x: 430
+        y: 582
+        width: 210
+        height: 240
       alignment: 9
       pivot: {x: 0.5488095, y: 0.0069791665}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f4086a8a92254374e9fae302bce25034
-      internalID: -558509113
+      spriteID: 7d2d666c5f5e6af4da23b2f4ff4162d1
+      internalID: -1109424432
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_36
+      name: garan.shikoStomp_28
       rect:
         serializedVersion: 2
-        x: 2320
-        y: 1032
-        width: 420
-        height: 484
+        x: 2394
+        y: 296
+        width: 210
+        height: 242
       alignment: 9
       pivot: {x: 0.5488095, y: 0.0131198345}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 192e3fd1d9920574ea771be018ad1cbf
-      internalID: -1591902057
+      spriteID: cb6adb3dedf74e64d9646a3e9e9bf41d
+      internalID: -1628574942
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_37
+      name: garan.shikoStomp_29
       rect:
         serializedVersion: 2
-        x: 2744
-        y: 1032
-        width: 420
-        height: 484
+        x: 2608
+        y: 296
+        width: 210
+        height: 242
       alignment: 9
       pivot: {x: 0.5488095, y: 0.011053719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ea847e94cddb9774790ceab0c531f8c1
-      internalID: 1155332301
+      spriteID: 2497d793805575b45a67eb5bb02ef5f8
+      internalID: 1051072200
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_38
+      name: garan.shikoStomp_30
       rect:
         serializedVersion: 2
-        x: 1444
-        y: 1008
-        width: 404
-        height: 508
-      alignment: 9
-      pivot: {x: 0.5829208, y: 0.0065944884}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c67556f6b02cf7148a184a583c7f00d4
-      internalID: -958882684
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.shikoStomp_39
-      rect:
-        serializedVersion: 2
-        x: 3408
-        y: 1532
-        width: 408
-        height: 552
+        x: 1460
+        y: 296
+        width: 204
+        height: 276
       alignment: 9
       pivot: {x: 0.58455884, y: 0.007880434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e188fbc20592c048999e6c5277117e9
-      internalID: 60914568
+      spriteID: 446400155ec12c7488b12d76039fae5d
+      internalID: -1162527007
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_40
+      name: garan.shikoStomp_31
       rect:
         serializedVersion: 2
-        x: 2348
-        y: 2672
-        width: 404
-        height: 572
+        x: 978
+        y: 2
+        width: 202
+        height: 286
       alignment: 9
       pivot: {x: 0.5928218, y: 0.011101399}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0dca7cff2e7a8a4fac932aba8484672
-      internalID: -1441522606
+      spriteID: 1fa090db5bca94241b18fe5308151c91
+      internalID: -1827167483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_41
+      name: garan.shikoStomp_32
       rect:
         serializedVersion: 2
-        x: 2756
-        y: 2672
-        width: 404
-        height: 572
+        x: 1184
+        y: 2
+        width: 202
+        height: 286
       alignment: 9
       pivot: {x: 0.5928218, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9fd515437b1fcd4799c024ca8452861
-      internalID: 87789860
+      spriteID: a0b64a45c3dcd344986a1a98589982cf
+      internalID: -1824965018
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_42
+      name: garan.shikoStomp_33
       rect:
         serializedVersion: 2
-        x: 984
-        y: 2668
-        width: 404
-        height: 576
-      alignment: 9
-      pivot: {x: 0.5928218, y: 0.011024306}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: af640facd1627b64182c31bb01cc9f05
-      internalID: 360503914
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.shikoStomp_43
-      rect:
-        serializedVersion: 2
-        x: 1392
-        y: 2668
-        width: 404
-        height: 576
+        x: 496
+        y: 2
+        width: 202
+        height: 288
       alignment: 9
       pivot: {x: 0.59529704, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d6ccbdc0a685f0499cb2366911efb65
-      internalID: 2044523469
+      spriteID: 092c9c11fe2e00a488f39d41490e97ae
+      internalID: -660481685
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_44
+      name: garan.shikoStomp_34
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2664
-        width: 412
-        height: 580
+        x: 2
+        y: 2
+        width: 206
+        height: 290
       alignment: 9
       pivot: {x: 0.57888347, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 503dc5c65ec82234197bb750d6271ccd
-      internalID: -520184980
+      spriteID: 5cd4e103e060a0d4181308b326c5a0bd
+      internalID: 424976952
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_45
+      name: garan.shikoStomp_35
       rect:
         serializedVersion: 2
-        x: 496
-        y: 1520
-        width: 436
-        height: 564
+        x: 250
+        y: 296
+        width: 218
+        height: 282
       alignment: 9
       pivot: {x: 0.53784406, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 49c1f3d315f529d4db6078637440c080
-      internalID: -420888645
+      spriteID: 2890f7acee28ee3409219c38a6f0227c
+      internalID: -1947995250
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_46
+      name: garan.shikoStomp_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 968
-        width: 460
-        height: 548
+        x: 1668
+        y: 296
+        width: 230
+        height: 274
       alignment: 9
       pivot: {x: 0.49456522, y: 0.009762773}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 054f03d0707abc344b71126a5496b991
-      internalID: 19573846
+      spriteID: c8f37b4fefbf3a640a520bb27f5a3586
+      internalID: -1983706139
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_47
+      name: garan.shikoStomp_37
       rect:
         serializedVersion: 2
-        x: 2964
-        y: 1524
-        width: 440
-        height: 560
+        x: 1236
+        y: 296
+        width: 220
+        height: 280
       alignment: 9
       pivot: {x: 0.48295453, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20414d3defada0944aef9b655652d9ea
-      internalID: 687405845
+      spriteID: 7dd0cb5c68fbfa34a948d10dec28a5f5
+      internalID: -635912263
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.shikoStomp_48
+      name: garan.shikoStomp_38
       rect:
         serializedVersion: 2
-        x: 3164
-        y: 2672
-        width: 412
-        height: 572
-      alignment: 9
-      pivot: {x: 0.4696602, y: 0.011101399}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1708ed29c5c97c7479fe6b4207ae2b07
-      internalID: -990464062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.shikoStomp_49
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2088
-        width: 396
-        height: 572
+        x: 1390
+        y: 2
+        width: 198
+        height: 286
       alignment: 9
       pivot: {x: 0.44823232, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,8 +976,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5abcd316d87795d4e821047a8f368f05
-      internalID: 103161522
+      spriteID: e7a951f6912546541b236d76c0931ad5
+      internalID: 1159550550
       vertices: []
       indices: 
       edges: []
@@ -1246,35 +1017,24 @@ TextureImporter:
       garan.shikoStomp_18: -1543862921
       garan.shikoStomp_19: -1673734215
       garan.shikoStomp_20: -1678131222
-      garan.shikoStomp_21: 1685270641
-      garan.shikoStomp_22: 2084984077
-      garan.shikoStomp_23: -1896985684
-      garan.shikoStomp_24: -566242660
-      garan.shikoStomp_25: -1544407425
-      garan.shikoStomp_26: 1912082330
-      garan.shikoStomp_27: 85132128
-      garan.shikoStomp_28: 1461411717
-      garan.shikoStomp_29: -1845599623
-      garan.shikoStomp_30: 1266876680
-      garan.shikoStomp_31: -1638266704
-      garan.shikoStomp_32: -830762040
-      garan.shikoStomp_33: 1245082044
-      garan.shikoStomp_34: 76695133
-      garan.shikoStomp_35: -558509113
-      garan.shikoStomp_36: -1591902057
-      garan.shikoStomp_37: 1155332301
-      garan.shikoStomp_38: -958882684
-      garan.shikoStomp_39: 60914568
-      garan.shikoStomp_40: -1441522606
-      garan.shikoStomp_41: 87789860
-      garan.shikoStomp_42: 360503914
-      garan.shikoStomp_43: 2044523469
-      garan.shikoStomp_44: -520184980
-      garan.shikoStomp_45: -420888645
-      garan.shikoStomp_46: 19573846
-      garan.shikoStomp_47: 687405845
-      garan.shikoStomp_48: -990464062
-      garan.shikoStomp_49: 103161522
+      garan.shikoStomp_21: -1685510137
+      garan.shikoStomp_22: -1124759986
+      garan.shikoStomp_23: -470014267
+      garan.shikoStomp_24: 990853561
+      garan.shikoStomp_25: -624735016
+      garan.shikoStomp_26: -674053303
+      garan.shikoStomp_27: -1109424432
+      garan.shikoStomp_28: -1628574942
+      garan.shikoStomp_29: 1051072200
+      garan.shikoStomp_30: -1162527007
+      garan.shikoStomp_31: -1827167483
+      garan.shikoStomp_32: -1824965018
+      garan.shikoStomp_33: -660481685
+      garan.shikoStomp_34: 424976952
+      garan.shikoStomp_35: -1947995250
+      garan.shikoStomp_36: -1983706139
+      garan.shikoStomp_37: -635912263
+      garan.shikoStomp_38: 1159550550
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

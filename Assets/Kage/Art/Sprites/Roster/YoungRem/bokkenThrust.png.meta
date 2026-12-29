@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: bokkenThrust_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 392
-        width: 272
-        height: 416
+        x: 2
+        y: 2
+        width: 136
+        height: 208
       alignment: 9
       pivot: {x: 0.52205884, y: 0.012019231}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: bokkenThrust_01
       rect:
         serializedVersion: 2
-        x: 1368
-        y: 408
-        width: 328
-        height: 400
+        x: 736
+        y: 2
+        width: 164
+        height: 200
       alignment: 9
       pivot: {x: 0.4542683, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: bokkenThrust_02
       rect:
         serializedVersion: 2
-        x: 1700
-        y: 408
-        width: 352
-        height: 400
+        x: 556
+        y: 2
+        width: 176
+        height: 200
       alignment: 9
       pivot: {x: 0.4090909, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: bokkenThrust_03
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 412
-        width: 356
-        height: 396
+        x: 904
+        y: 2
+        width: 180
+        height: 198
       alignment: 9
-      pivot: {x: 0.40730336, y: 0.01010101}
+      pivot: {x: 0.40555555, y: 0.012626262}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: bokkenThrust_04
       rect:
         serializedVersion: 2
-        x: 2416
-        y: 412
-        width: 360
-        height: 396
+        x: 1088
+        y: 2
+        width: 180
+        height: 198
       alignment: 9
-      pivot: {x: 0.40555555, y: 0.012626262}
+      pivot: {x: 0.40833333, y: 0.015151516}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: bokkenThrust_05
       rect:
         serializedVersion: 2
-        x: 2780
-        y: 412
-        width: 360
-        height: 396
+        x: 2
+        y: 214
+        width: 192
+        height: 192
       alignment: 9
-      pivot: {x: 0.40833333, y: 0.015151516}
+      pivot: {x: 0.3828125, y: 0.0078125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: bokkenThrust_06
       rect:
         serializedVersion: 2
-        x: 3428
-        y: 416
-        width: 364
-        height: 392
+        x: 942
+        y: 214
+        width: 208
+        height: 184
       alignment: 9
-      pivot: {x: 0.4065934, y: 0.0076530613}
+      pivot: {x: 0.31490386, y: 0.010869565}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: bokkenThrust_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 384
-        height: 384
+        x: 1356
+        y: 214
+        width: 206
+        height: 182
       alignment: 9
-      pivot: {x: 0.3828125, y: 0.0078125}
+      pivot: {x: 0.3106796, y: 0.013736264}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: bokkenThrust_08
       rect:
         serializedVersion: 2
-        x: 2604
-        y: 20
-        width: 416
-        height: 368
+        x: 1566
+        y: 214
+        width: 202
+        height: 182
       alignment: 9
-      pivot: {x: 0.31490386, y: 0.010869565}
+      pivot: {x: 0.32178217, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: bokkenThrust_09
       rect:
         serializedVersion: 2
-        x: 3424
-        y: 24
-        width: 412
-        height: 364
+        x: 1154
+        y: 214
+        width: 198
+        height: 184
       alignment: 9
-      pivot: {x: 0.3106796, y: 0.013736264}
+      pivot: {x: 0.33585858, y: 0.016304348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: bokkenThrust_10
       rect:
         serializedVersion: 2
-        x: 3840
-        y: 24
-        width: 404
-        height: 364
+        x: 746
+        y: 214
+        width: 192
+        height: 186
       alignment: 9
-      pivot: {x: 0.32178217, y: 0.010989011}
+      pivot: {x: 0.34635416, y: 0.016129032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: bokkenThrust_11
       rect:
         serializedVersion: 2
-        x: 3024
-        y: 20
-        width: 396
-        height: 368
-      alignment: 9
-      pivot: {x: 0.33585858, y: 0.016304348}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2e8e8cc8e5384b74eb629b69a46ced0c
-      internalID: 394660904
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenThrust_12
-      rect:
-        serializedVersion: 2
-        x: 1840
-        y: 16
-        width: 384
-        height: 372
-      alignment: 9
-      pivot: {x: 0.34635416, y: 0.016129032}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bc953884b56242448aeeacbd2893ea7a
-      internalID: 2013430206
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenThrust_13
-      rect:
-        serializedVersion: 2
-        x: 2228
-        y: 16
-        width: 372
-        height: 372
-      alignment: 9
-      pivot: {x: 0.36021507, y: 0.010752688}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 58f1af76d3aabab469f413cfe1e1971a
-      internalID: -675640308
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenThrust_14
-      rect:
-        serializedVersion: 2
-        x: 1484
-        y: 12
-        width: 352
-        height: 376
+        x: 566
+        y: 214
+        width: 176
+        height: 188
       alignment: 9
       pivot: {x: 0.375, y: 0.010638298}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15f18998793325242af661829d8ec615
-      internalID: -1017381255
+      spriteID: 034591b24a878884dafc777e4fea43e7
+      internalID: -1632093919
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenThrust_15
+      name: bokkenThrust_12
       rect:
         serializedVersion: 2
-        x: 392
-        y: 4
-        width: 352
-        height: 384
+        x: 386
+        y: 214
+        width: 176
+        height: 192
       alignment: 9
       pivot: {x: 0.34375, y: 0.015625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3a587015c5a14541ab57a30d6edac1a
-      internalID: 633443908
+      spriteID: 20ce0eb06b336774e8347d01a829b1d4
+      internalID: -1565312000
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenThrust_16
+      name: bokkenThrust_13
       rect:
         serializedVersion: 2
-        x: 748
-        y: 4
-        width: 368
-        height: 384
+        x: 198
+        y: 214
+        width: 184
+        height: 192
       alignment: 9
       pivot: {x: 0.35054347, y: 0.013020833}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61be3d0447556a24e9609ccf415747aa
-      internalID: 1069218264
+      spriteID: 9eaa0da2972378f418a1e4539208516e
+      internalID: 1735605296
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenThrust_17
+      name: bokkenThrust_14
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 8
-        width: 360
-        height: 380
-      alignment: 9
-      pivot: {x: 0.3611111, y: 0.013157895}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 14d34aaa2dd3458419a541a9ddc48dea
-      internalID: 1421289287
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenThrust_18
-      rect:
-        serializedVersion: 2
-        x: 4112
-        y: 420
-        width: 340
-        height: 388
+        x: 1576
+        y: 2
+        width: 170
+        height: 194
       alignment: 9
       pivot: {x: 0.3852941, y: 0.010309278}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05be4a9bc08277546a4f2bb6429e3945
-      internalID: -92434842
+      spriteID: 9966ff96b048b724a97bcdd10d9c07be
+      internalID: -813368660
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenThrust_19
+      name: bokkenThrust_15
       rect:
         serializedVersion: 2
-        x: 3796
-        y: 416
-        width: 312
-        height: 392
+        x: 1416
+        y: 2
+        width: 156
+        height: 196
       alignment: 9
       pivot: {x: 0.42628205, y: 0.0076530613}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a83bf350193b86d45a82749d46609bf5
-      internalID: 1400244814
+      spriteID: 4f11606f9246cb846a618730eb914da8
+      internalID: 334323901
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenThrust_20
+      name: bokkenThrust_16
       rect:
         serializedVersion: 2
-        x: 3144
-        y: 412
-        width: 280
-        height: 396
+        x: 1272
+        y: 2
+        width: 140
+        height: 198
       alignment: 9
       pivot: {x: 0.4857143, y: 0.01010101}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 642c99b748e9e81408cb52a7f464ffe4
-      internalID: 163005525
+      spriteID: 9288641b5ce4fac47a2c56b57ee5c526
+      internalID: -798143444
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenThrust_21
+      name: bokkenThrust_17
       rect:
         serializedVersion: 2
-        x: 824
-        y: 400
-        width: 264
-        height: 408
+        x: 420
+        y: 2
+        width: 132
+        height: 204
       alignment: 9
       pivot: {x: 0.5151515, y: 0.014705882}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5cf07d1fbb2f0094c8ecbca358815b8d
-      internalID: -1631387421
+      spriteID: 2c1925eba925cd045a428a7139e3c1da
+      internalID: -357568590
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenThrust_22
+      name: bokkenThrust_18
       rect:
         serializedVersion: 2
-        x: 280
-        y: 396
-        width: 268
-        height: 412
+        x: 142
+        y: 2
+        width: 134
+        height: 206
       alignment: 9
       pivot: {x: 0.50373137, y: 0.009708738}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1db2f9101636386478a1b0712a6392ab
-      internalID: -1330935187
+      spriteID: d95ea61a18f33e64691f3b86e398d03b
+      internalID: 1199297160
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenThrust_23
+      name: bokkenThrust_19
       rect:
         serializedVersion: 2
-        x: 552
-        y: 396
-        width: 268
-        height: 412
-      alignment: 9
-      pivot: {x: 0.50373137, y: 0.012135922}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 48d35472e1163c44fa1201d15af77b1e
-      internalID: -421979764
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenThrust_24
-      rect:
-        serializedVersion: 2
-        x: 1092
-        y: 400
-        width: 272
-        height: 408
+        x: 280
+        y: 2
+        width: 136
+        height: 204
       alignment: 9
       pivot: {x: 0.49632353, y: 0.014705882}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 477bb5a6bd840f24d8fe9a46ab464101
-      internalID: 342029468
+      spriteID: bc4a271b3a01fd14b99d9e4b9a16a197
+      internalID: -1216533614
       vertices: []
       indices: 
       edges: []
@@ -686,20 +589,15 @@ TextureImporter:
       bokkenThrust_08: -1314247113
       bokkenThrust_09: -1957918325
       bokkenThrust_10: -1931802982
-      bokkenThrust_11: 394660904
-      bokkenThrust_12: 2013430206
-      bokkenThrust_13: -675640308
-      bokkenThrust_14: -1017381255
-      bokkenThrust_15: 633443908
-      bokkenThrust_16: 1069218264
-      bokkenThrust_17: 1421289287
-      bokkenThrust_18: -92434842
-      bokkenThrust_19: 1400244814
-      bokkenThrust_20: 163005525
-      bokkenThrust_21: -1631387421
-      bokkenThrust_22: -1330935187
-      bokkenThrust_23: -421979764
-      bokkenThrust_24: 342029468
+      bokkenThrust_11: -1632093919
+      bokkenThrust_12: -1565312000
+      bokkenThrust_13: 1735605296
+      bokkenThrust_14: -813368660
+      bokkenThrust_15: 334323901
+      bokkenThrust_16: -798143444
+      bokkenThrust_17: -357568590
+      bokkenThrust_18: 1199297160
+      bokkenThrust_19: -1216533614
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

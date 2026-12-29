@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: sayo.firstDraw_00
       rect:
         serializedVersion: 2
-        x: 2040
-        y: 1168
-        width: 380
-        height: 612
+        x: 1036
+        y: 2
+        width: 190
+        height: 306
       alignment: 9
       pivot: {x: 0.625, y: 0.010375817}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: sayo.firstDraw_01
       rect:
         serializedVersion: 2
-        x: 3632
-        y: 1180
-        width: 400
-        height: 600
+        x: 1426
+        y: 2
+        width: 200
+        height: 300
       alignment: 9
       pivot: {x: 0.58625, y: 0.0055833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: sayo.firstDraw_02
       rect:
         serializedVersion: 2
-        x: 4468
-        y: 1192
-        width: 408
-        height: 588
+        x: 1848
+        y: 2
+        width: 204
+        height: 294
       alignment: 9
       pivot: {x: 0.5477941, y: 0.0107993195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: sayo.firstDraw_03
       rect:
         serializedVersion: 2
-        x: 644
-        y: 576
-        width: 412
-        height: 572
+        x: 980
+        y: 320
+        width: 208
+        height: 284
       alignment: 9
-      pivot: {x: 0.5206311, y: 0.007604895}
+      pivot: {x: 0.515625, y: 0.007658451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: sayo.firstDraw_04
       rect:
         serializedVersion: 2
-        x: 3880
-        y: 580
-        width: 416
-        height: 568
+        x: 766
+        y: 320
+        width: 210
+        height: 284
       alignment: 9
-      pivot: {x: 0.515625, y: 0.007658451}
+      pivot: {x: 0.51785713, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: sayo.firstDraw_05
       rect:
         serializedVersion: 2
-        x: 4300
-        y: 580
-        width: 420
-        height: 568
+        x: 1474
+        y: 320
+        width: 210
+        height: 282
       alignment: 9
-      pivot: {x: 0.51785713, y: 0.009419014}
+      pivot: {x: 0.5202381, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: sayo.firstDraw_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 420
-        height: 564
+        x: 2236
+        y: 320
+        width: 210
+        height: 280
       alignment: 9
-      pivot: {x: 0.5202381, y: 0.0059397165}
+      pivot: {x: 0.51785713, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: sayo.firstDraw_07
       rect:
         serializedVersion: 2
-        x: 428
-        y: 4
-        width: 424
-        height: 564
+        x: 2450
+        y: 320
+        width: 210
+        height: 280
       alignment: 9
-      pivot: {x: 0.5176887, y: 0.011258866}
+      pivot: {x: 0.51309526, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: sayo.firstDraw_08
       rect:
         serializedVersion: 2
-        x: 1416
-        y: 8
-        width: 420
-        height: 560
+        x: 2664
+        y: 320
+        width: 208
+        height: 278
       alignment: 9
-      pivot: {x: 0.51785713, y: 0.009553571}
+      pivot: {x: 0.50841343, y: 0.007823741}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: sayo.firstDraw_09
       rect:
         serializedVersion: 2
-        x: 1840
-        y: 8
-        width: 420
-        height: 560
+        x: 2876
+        y: 320
+        width: 206
+        height: 278
       alignment: 9
-      pivot: {x: 0.51309526, y: 0.011339285}
+      pivot: {x: 0.5012136, y: 0.009622302}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: sayo.firstDraw_10
       rect:
         serializedVersion: 2
-        x: 3352
-        y: 12
-        width: 416
-        height: 556
+        x: 3322
+        y: 320
+        width: 200
+        height: 274
       alignment: 9
-      pivot: {x: 0.50841343, y: 0.007823741}
+      pivot: {x: 0.49125, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: sayo.firstDraw_11
       rect:
         serializedVersion: 2
-        x: 3772
-        y: 12
-        width: 412
-        height: 556
+        x: 3526
+        y: 320
+        width: 204
+        height: 272
       alignment: 9
-      pivot: {x: 0.5012136, y: 0.009622302}
+      pivot: {x: 0.46936274, y: 0.009834559}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: sayo.firstDraw_12
       rect:
         serializedVersion: 2
-        x: 4740
-        y: 16
-        width: 404
-        height: 552
+        x: 3086
+        y: 320
+        width: 232
+        height: 274
       alignment: 9
-      pivot: {x: 0.50123763, y: 0.0060688406}
+      pivot: {x: 0.41702586, y: 0.009762773}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: sayo.firstDraw_13
       rect:
         serializedVersion: 2
-        x: 5148
-        y: 20
-        width: 400
-        height: 548
+        x: 228
+        y: 320
+        width: 282
+        height: 284
       alignment: 9
-      pivot: {x: 0.49125, y: 0.0061131385}
+      pivot: {x: 0.3608156, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: sayo.firstDraw_14
       rect:
         serializedVersion: 2
-        x: 6020
-        y: 24
-        width: 408
-        height: 544
+        x: 3588
+        y: 2
+        width: 290
+        height: 286
       alignment: 9
-      pivot: {x: 0.46936274, y: 0.009834559}
+      pivot: {x: 0.36637932, y: 0.011101399}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: sayo.firstDraw_15
       rect:
         serializedVersion: 2
-        x: 5552
-        y: 20
-        width: 464
-        height: 548
+        x: 3292
+        y: 2
+        width: 292
+        height: 286
       alignment: 9
-      pivot: {x: 0.41702586, y: 0.009762773}
+      pivot: {x: 0.37243152, y: 0.007604895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: sayo.firstDraw_16
       rect:
         serializedVersion: 2
-        x: 4724
-        y: 580
-        width: 564
-        height: 568
+        x: 2688
+        y: 2
+        width: 300
+        height: 286
       alignment: 9
-      pivot: {x: 0.3608156, y: 0.011179578}
+      pivot: {x: 0.36916667, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,98 +502,10 @@ TextureImporter:
       name: sayo.firstDraw_17
       rect:
         serializedVersion: 2
-        x: 5292
-        y: 580
-        width: 572
-        height: 568
-      alignment: 9
-      pivot: {x: 0.36451048, y: 0.007658451}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 235313389d123044dac1230341e6ef8a
-      internalID: -427539130
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.firstDraw_18
-      rect:
-        serializedVersion: 2
-        x: 1060
-        y: 576
-        width: 580
-        height: 572
-      alignment: 9
-      pivot: {x: 0.36637932, y: 0.011101399}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 703c3269f7d71df4ca5fe961918e8388
-      internalID: 418007937
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.firstDraw_19
-      rect:
-        serializedVersion: 2
-        x: 1644
-        y: 576
-        width: 584
-        height: 572
-      alignment: 9
-      pivot: {x: 0.37243152, y: 0.007604895}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 17eaea7640777724aa41f22dda48e6d7
-      internalID: -1366885458
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.firstDraw_20
-      rect:
-        serializedVersion: 2
-        x: 2232
-        y: 576
-        width: 600
-        height: 572
-      alignment: 9
-      pivot: {x: 0.36916667, y: 0.0058566434}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ed283580fbd4c0f4ea1e23930eca275e
-      internalID: -292440209
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.firstDraw_21
-      rect:
-        serializedVersion: 2
-        x: 4880
-        y: 1204
-        width: 612
-        height: 576
+        x: 2378
+        y: 2
+        width: 306
+        height: 288
       alignment: 9
       pivot: {x: 0.37009802, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b6cd4be318b263498d69035a2bc54d9
-      internalID: -989042660
+      spriteID: 6938126d55483f445b9fe2a44c0ad131
+      internalID: -265122314
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_22
+      name: sayo.firstDraw_18
       rect:
         serializedVersion: 2
-        x: 5496
-        y: 1204
-        width: 620
-        height: 576
-      alignment: 9
-      pivot: {x: 0.3717742, y: 0.007552083}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 77f2eea3ea3a7b849b15ff1654231f5b
-      internalID: -332022595
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.firstDraw_23
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 572
-        width: 636
-        height: 576
+        x: 2056
+        y: 2
+        width: 318
+        height: 288
       alignment: 9
       pivot: {x: 0.3812893, y: 0.005815972}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b5aff1a951ab714ab6071b0c1be2469
-      internalID: -87620299
+      spriteID: 8959c9063e7d66a408af08103454c6fb
+      internalID: 1836335568
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_24
+      name: sayo.firstDraw_19
       rect:
         serializedVersion: 2
-        x: 2836
-        y: 576
-        width: 592
-        height: 572
+        x: 2992
+        y: 2
+        width: 296
+        height: 286
       alignment: 9
       pivot: {x: 0.4197635, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 512866d22fa1de64db3ed96fcb6a9a7b
-      internalID: -631288498
+      spriteID: 1a7a196024e999e48af5fc9e8195dd2a
+      internalID: 767949079
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_25
+      name: sayo.firstDraw_20
       rect:
         serializedVersion: 2
-        x: 856
-        y: 4
-        width: 556
-        height: 564
+        x: 1192
+        y: 320
+        width: 278
+        height: 282
       alignment: 9
       pivot: {x: 0.45053956, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59a247d436b4fb54898c35d1f9a133a9
-      internalID: 1049838517
+      spriteID: 08a43ae57e065c54da60be4d16ff532d
+      internalID: 1395880063
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_26
+      name: sayo.firstDraw_21
       rect:
         serializedVersion: 2
-        x: 2264
-        y: 8
-        width: 552
-        height: 560
+        x: 1688
+        y: 320
+        width: 276
+        height: 280
       alignment: 9
       pivot: {x: 0.45561594, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5bf078212b00ba4089f88b87f885953
-      internalID: -988068299
+      spriteID: 48cbef32f27693a418a260b0b45e18a2
+      internalID: 1263085581
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_27
+      name: sayo.firstDraw_22
       rect:
         serializedVersion: 2
-        x: 4188
-        y: 12
-        width: 548
-        height: 556
-      alignment: 9
-      pivot: {x: 0.45711678, y: 0.0060251798}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d6565138f51b03c45814f48495677ae2
-      internalID: -1998265658
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.firstDraw_28
-      rect:
-        serializedVersion: 2
-        x: 2820
-        y: 8
-        width: 528
-        height: 560
+        x: 1968
+        y: 320
+        width: 264
+        height: 280
       alignment: 9
       pivot: {x: 0.46685606, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c56d40dfada089449aa41e786b406ad7
-      internalID: -1040230307
+      spriteID: 171b2cc66e0d48847a86f91082354b84
+      internalID: 891728624
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_29
+      name: sayo.firstDraw_23
       rect:
         serializedVersion: 2
-        x: 5868
-        y: 580
-        width: 496
-        height: 568
+        x: 514
+        y: 320
+        width: 248
+        height: 284
       alignment: 9
       pivot: {x: 0.4889113, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d29008bf14eed404297c34560337f661
-      internalID: 1547315458
+      spriteID: b807140dafa6f244f964b0d326ec3645
+      internalID: -1785903244
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_30
+      name: sayo.firstDraw_24
       rect:
         serializedVersion: 2
-        x: 3432
-        y: 576
-        width: 444
-        height: 572
+        x: 2
+        y: 320
+        width: 222
+        height: 286
       alignment: 9
       pivot: {x: 0.5394144, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 674f0753adcbe204dae3c3fe9bbe7522
-      internalID: 125890844
+      spriteID: 89d2631a1f9ea0740b4810905fcf34e4
+      internalID: -115287884
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_31
+      name: sayo.firstDraw_25
       rect:
         serializedVersion: 2
-        x: 4036
-        y: 1188
-        width: 428
-        height: 592
+        x: 1630
+        y: 2
+        width: 214
+        height: 296
       alignment: 9
       pivot: {x: 0.5525701, y: 0.010726351}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0217c07e318309c44b3f9ebeac148d3b
-      internalID: -839190643
+      spriteID: f1e4cae5437a3e04d98e597419cdbdc0
+      internalID: -355873473
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_32
+      name: sayo.firstDraw_26
       rect:
         serializedVersion: 2
-        x: 2424
-        y: 1168
-        width: 416
-        height: 612
+        x: 622
+        y: 2
+        width: 208
+        height: 306
       alignment: 9
       pivot: {x: 0.5612981, y: 0.010375817}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 925474d4c20a951408e2a96efcce76e6
-      internalID: 1112162414
+      spriteID: b65e74b154f8d4d48856343bdc1603da
+      internalID: -1745082385
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_33
+      name: sayo.firstDraw_27
       rect:
         serializedVersion: 2
-        x: 1228
-        y: 1160
-        width: 400
-        height: 620
-      alignment: 9
-      pivot: {x: 0.58375, y: 0.010241935}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 67f70c4839ae61348b36ddfb326db9ed
-      internalID: -1685569698
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.firstDraw_34
-      rect:
-        serializedVersion: 2
-        x: 404
-        y: 1156
-        width: 416
-        height: 624
+        x: 204
+        y: 2
+        width: 208
+        height: 312
       alignment: 9
       pivot: {x: 0.56850964, y: 0.006971154}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3ebe8124a7d64e4e91f434d90f6482d
-      internalID: 1972443849
+      spriteID: d791cd0e889440f4dba2e409f4a253e3
+      internalID: 87357935
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_35
+      name: sayo.firstDraw_28
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1152
-        width: 396
-        height: 628
+        x: 2
+        y: 2
+        width: 198
+        height: 314
       alignment: 9
       pivot: {x: 0.6098485, y: 0.008519108}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 054f0184cf4d5d143bd8d4dcae6b345d
-      internalID: 1077530729
+      spriteID: 0c810db9d6493844cb7086263af0f5d9
+      internalID: -866573742
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_36
+      name: sayo.firstDraw_29
       rect:
         serializedVersion: 2
-        x: 824
-        y: 1156
-        width: 400
-        height: 624
-      alignment: 9
-      pivot: {x: 0.61125, y: 0.006971154}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 24ac60d073d520444884364999a47b6c
-      internalID: 154914352
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.firstDraw_37
-      rect:
-        serializedVersion: 2
-        x: 1632
-        y: 1160
-        width: 404
-        height: 620
+        x: 416
+        y: 2
+        width: 202
+        height: 310
       alignment: 9
       pivot: {x: 0.61262375, y: 0.007016129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b7bad14eeabbff48b9ae226a0414592
-      internalID: 1381432876
+      spriteID: 7705fabc7d0c1d5409fb62fa92e41bd4
+      internalID: 1286921253
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_38
+      name: sayo.firstDraw_30
       rect:
         serializedVersion: 2
-        x: 2844
-        y: 1168
-        width: 396
-        height: 612
+        x: 834
+        y: 2
+        width: 198
+        height: 306
       alignment: 9
       pivot: {x: 0.6376263, y: 0.007107843}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb84ea78ef103d74e96569b16a8de379
-      internalID: 91407624
+      spriteID: 5087f3fe0daf31446a72b488c1a6e766
+      internalID: -390554845
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.firstDraw_39
+      name: sayo.firstDraw_31
       rect:
         serializedVersion: 2
-        x: 3244
-        y: 1172
-        width: 384
-        height: 608
+        x: 1230
+        y: 2
+        width: 192
+        height: 304
       alignment: 9
       pivot: {x: 0.64192706, y: 0.0055098683}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57b4e558435e25144b0320da7b4bda85
-      internalID: 1254085638
+      spriteID: af8573f976faaa0489322dc3b21fe426
+      internalID: -2050854498
       vertices: []
       indices: 
       edges: []
@@ -1022,29 +859,21 @@ TextureImporter:
       sayo.firstDraw_14: -86375056
       sayo.firstDraw_15: -46101789
       sayo.firstDraw_16: -598575290
-      sayo.firstDraw_17: -427539130
-      sayo.firstDraw_18: 418007937
-      sayo.firstDraw_19: -1366885458
-      sayo.firstDraw_20: -292440209
-      sayo.firstDraw_21: -989042660
-      sayo.firstDraw_22: -332022595
-      sayo.firstDraw_23: -87620299
-      sayo.firstDraw_24: -631288498
-      sayo.firstDraw_25: 1049838517
-      sayo.firstDraw_26: -988068299
-      sayo.firstDraw_27: -1998265658
-      sayo.firstDraw_28: -1040230307
-      sayo.firstDraw_29: 1547315458
-      sayo.firstDraw_30: 125890844
-      sayo.firstDraw_31: -839190643
-      sayo.firstDraw_32: 1112162414
-      sayo.firstDraw_33: -1685569698
-      sayo.firstDraw_34: 1972443849
-      sayo.firstDraw_35: 1077530729
-      sayo.firstDraw_36: 154914352
-      sayo.firstDraw_37: 1381432876
-      sayo.firstDraw_38: 91407624
-      sayo.firstDraw_39: 1254085638
+      sayo.firstDraw_17: -265122314
+      sayo.firstDraw_18: 1836335568
+      sayo.firstDraw_19: 767949079
+      sayo.firstDraw_20: 1395880063
+      sayo.firstDraw_21: 1263085581
+      sayo.firstDraw_22: 891728624
+      sayo.firstDraw_23: -1785903244
+      sayo.firstDraw_24: -115287884
+      sayo.firstDraw_25: -355873473
+      sayo.firstDraw_26: -1745082385
+      sayo.firstDraw_27: 87357935
+      sayo.firstDraw_28: -866573742
+      sayo.firstDraw_29: 1286921253
+      sayo.firstDraw_30: -390554845
+      sayo.firstDraw_31: -2050854498
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

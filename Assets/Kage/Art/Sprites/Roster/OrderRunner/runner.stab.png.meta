@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: runner.stab_00
       rect:
         serializedVersion: 2
-        x: 3136
-        y: 20
-        width: 392
-        height: 360
+        x: 1338
+        y: 206
+        width: 196
+        height: 180
       alignment: 9
       pivot: {x: 0.45408162, y: 0.014444444}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: runner.stab_01
       rect:
         serializedVersion: 2
-        x: 1804
-        y: 8
-        width: 332
-        height: 372
+        x: 818
+        y: 206
+        width: 166
+        height: 186
       alignment: 9
       pivot: {x: 0.5, y: 0.011290323}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: runner.stab_02
       rect:
         serializedVersion: 2
-        x: 2140
-        y: 12
-        width: 300
-        height: 368
+        x: 1538
+        y: 206
+        width: 150
+        height: 180
       alignment: 9
-      pivot: {x: 0.50666666, y: 0.008695652}
+      pivot: {x: 0.50666666, y: 0.008888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: runner.stab_03
       rect:
         serializedVersion: 2
-        x: 3532
-        y: 20
-        width: 300
-        height: 360
+        x: 1184
+        y: 206
+        width: 150
+        height: 182
       alignment: 9
-      pivot: {x: 0.50666666, y: 0.008888889}
+      pivot: {x: 0.51, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: runner.stab_04
       rect:
         serializedVersion: 2
-        x: 2444
-        y: 16
-        width: 300
-        height: 364
+        x: 666
+        y: 206
+        width: 148
+        height: 188
       alignment: 9
-      pivot: {x: 0.51, y: 0.011538462}
+      pivot: {x: 0.5202703, y: 0.016489362}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: runner.stab_05
       rect:
         serializedVersion: 2
-        x: 2876
-        y: 408
-        width: 296
-        height: 376
+        x: 494
+        y: 2
+        width: 144
+        height: 192
       alignment: 9
-      pivot: {x: 0.5202703, y: 0.016489362}
+      pivot: {x: 0.5347222, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: runner.stab_06
       rect:
         serializedVersion: 2
-        x: 876
-        y: 400
-        width: 288
-        height: 384
+        x: 150
+        y: 2
+        width: 144
+        height: 196
       alignment: 9
-      pivot: {x: 0.5347222, y: 0.0109375}
+      pivot: {x: 0.5833333, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: runner.stab_07
       rect:
         serializedVersion: 2
-        x: 296
-        y: 392
-        width: 284
-        height: 392
+        x: 298
+        y: 2
+        width: 192
+        height: 192
       alignment: 9
-      pivot: {x: 0.54577464, y: 0.013265306}
+      pivot: {x: 0.5651042, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: runner.stab_08
       rect:
         serializedVersion: 2
-        x: 584
-        y: 392
-        width: 288
-        height: 392
+        x: 2
+        y: 206
+        width: 228
+        height: 188
       alignment: 9
-      pivot: {x: 0.5833333, y: 0.010714286}
+      pivot: {x: 0.5219298, y: 0.011170213}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,54 +326,10 @@ TextureImporter:
       name: runner.stab_09
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 400
-        width: 384
-        height: 384
-      alignment: 9
-      pivot: {x: 0.5651042, y: 0.0109375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 11574877e6c58a344b8b80d50b78bd5a
-      internalID: -441085577
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: runner.stab_10
-      rect:
-        serializedVersion: 2
-        x: 3176
-        y: 408
-        width: 456
-        height: 376
-      alignment: 9
-      pivot: {x: 0.5219298, y: 0.011170213}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 11c88501c126bc54299528384aa6a46d
-      internalID: -1826735369
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: runner.stab_11
-      rect:
-        serializedVersion: 2
-        x: 3636
-        y: 408
-        width: 468
-        height: 376
+        x: 938
+        y: 2
+        width: 234
+        height: 188
       alignment: 9
       pivot: {x: 0.517094, y: 0.013829787}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 657fd91b49d54c7409c0eda5eded8cc1
-      internalID: 1771128180
+      spriteID: 75cd0c213fbd173438ad39a724e4f573
+      internalID: 1473023933
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.stab_12
+      name: runner.stab_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 468
-        height: 376
+        x: 1176
+        y: 2
+        width: 234
+        height: 188
       alignment: 9
       pivot: {x: 0.51495725, y: 0.013829787}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f62bd5a9dae64942bd019e365e3487f
-      internalID: -230675358
+      spriteID: cd5846df668efe34bb9f56079653eddb
+      internalID: -1912873524
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.stab_13
+      name: runner.stab_11
       rect:
         serializedVersion: 2
-        x: 476
-        y: 4
-        width: 468
-        height: 376
+        x: 1414
+        y: 2
+        width: 234
+        height: 188
       alignment: 9
       pivot: {x: 0.5106838, y: 0.011170213}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a1842e7e74b6fe4896decbd8f65b736
-      internalID: -1971250602
+      spriteID: edb66821ed3dbdd49a0375655407ad06
+      internalID: -1864884968
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.stab_14
+      name: runner.stab_12
       rect:
         serializedVersion: 2
-        x: 1828
-        y: 404
-        width: 460
-        height: 380
-      alignment: 9
-      pivot: {x: 0.50869566, y: 0.01631579}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fccf0222d98f8f14ab40d5b7ce425033
-      internalID: 251246944
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: runner.stab_15
-      rect:
-        serializedVersion: 2
-        x: 948
-        y: 4
-        width: 452
-        height: 376
+        x: 234
+        y: 206
+        width: 226
+        height: 188
       alignment: 9
       pivot: {x: 0.5, y: 0.016489362}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64d16fcc5833e3c4c9bc222d67e962d9
-      internalID: -1492801151
+      spriteID: 10e6216c65d4ca741be11aa4156d7c1d
+      internalID: 1409732615
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.stab_16
+      name: runner.stab_13
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 4
-        width: 396
-        height: 376
+        x: 464
+        y: 206
+        width: 198
+        height: 188
       alignment: 9
       pivot: {x: 0.4722222, y: 0.016489362}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f6bd0aaf17aef5449a7d793e0609ee9
-      internalID: 1210528288
+      spriteID: 504973474b56203419e8272094c5b4ef
+      internalID: 1873412137
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.stab_17
+      name: runner.stab_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 384
-        width: 288
-        height: 400
+        x: 2
+        y: 2
+        width: 144
+        height: 200
       alignment: 9
       pivot: {x: 0.5972222, y: 0.0105}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee0866c50500bfa4a98c1cfe1cdf6406
-      internalID: 1755378117
+      spriteID: c53515ff114bda1429e1c4a05daa2283
+      internalID: -1217001126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.stab_18
+      name: runner.stab_15
       rect:
         serializedVersion: 2
-        x: 2292
-        y: 404
-        width: 272
-        height: 380
+        x: 798
+        y: 2
+        width: 136
+        height: 190
       alignment: 9
       pivot: {x: 0.5735294, y: 0.011052632}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 657289010b0b9aa4f98721c6a61015ea
-      internalID: 78813215
+      spriteID: 68211b70c01df7f4f89b11fc2eeff42d
+      internalID: -1539009997
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.stab_19
+      name: runner.stab_16
       rect:
         serializedVersion: 2
-        x: 1556
-        y: 400
-        width: 268
-        height: 384
-      alignment: 9
-      pivot: {x: 0.55597013, y: 0.016145833}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a0913c5d2b7fb2c4688ca3bef2e64335
-      internalID: -1616516015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: runner.stab_20
-      rect:
-        serializedVersion: 2
-        x: 2568
-        y: 404
-        width: 304
-        height: 380
+        x: 642
+        y: 2
+        width: 152
+        height: 190
       alignment: 9
       pivot: {x: 0.51644737, y: 0.01368421}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 276c1c94da4961f40a953f614d2d7144
-      internalID: 154153739
+      spriteID: 7a6afa507a9053749bac0643dffdf83d
+      internalID: -1313760660
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.stab_21
+      name: runner.stab_17
       rect:
         serializedVersion: 2
-        x: 2748
-        y: 16
-        width: 384
-        height: 364
+        x: 988
+        y: 206
+        width: 192
+        height: 182
       alignment: 9
       pivot: {x: 0.45572916, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,8 +514,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be7b1429a9c31644d97e18c40533cd49
-      internalID: -1063943380
+      spriteID: 86cea8de94a766341bfc3058df45a317
+      internalID: 82731249
       vertices: []
       indices: 
       edges: []
@@ -618,19 +543,15 @@ TextureImporter:
       runner.stab_06: 1471317033
       runner.stab_07: -447157945
       runner.stab_08: -351175569
-      runner.stab_09: -441085577
-      runner.stab_10: -1826735369
-      runner.stab_11: 1771128180
-      runner.stab_12: -230675358
-      runner.stab_13: -1971250602
-      runner.stab_14: 251246944
-      runner.stab_15: -1492801151
-      runner.stab_16: 1210528288
-      runner.stab_17: 1755378117
-      runner.stab_18: 78813215
-      runner.stab_19: -1616516015
-      runner.stab_20: 154153739
-      runner.stab_21: -1063943380
+      runner.stab_09: 1473023933
+      runner.stab_10: -1912873524
+      runner.stab_11: -1864884968
+      runner.stab_12: 1409732615
+      runner.stab_13: 1873412137
+      runner.stab_14: -1217001126
+      runner.stab_15: -1539009997
+      runner.stab_16: -1313760660
+      runner.stab_17: 82731249
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.mirageSeverance_00
       rect:
         serializedVersion: 2
-        x: 1884
-        y: 588
-        width: 556
-        height: 640
+        x: 1542
+        y: 362
+        width: 278
+        height: 320
       alignment: 9
       pivot: {x: 0.573741, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.mirageSeverance_01
       rect:
         serializedVersion: 2
-        x: 7128
-        y: 1296
-        width: 544
-        height: 648
+        x: 658
+        y: 362
+        width: 272
+        height: 324
       alignment: 9
       pivot: {x: 0.5790441, y: 0.0055555557}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.mirageSeverance_02
       rect:
         serializedVersion: 2
-        x: 6628
-        y: 1292
-        width: 496
-        height: 652
+        x: 1654
+        y: 2
+        width: 250
+        height: 340
       alignment: 9
-      pivot: {x: 0.6189516, y: 0.0055214725}
+      pivot: {x: 0.672, y: 0.0052941176}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.mirageSeverance_03
       rect:
         serializedVersion: 2
-        x: 3736
-        y: 1264
-        width: 500
-        height: 680
+        x: 1190
+        y: 2
+        width: 228
+        height: 350
       alignment: 9
-      pivot: {x: 0.672, y: 0.0052941176}
+      pivot: {x: 0.67105263, y: 0.008}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.mirageSeverance_04
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 1244
-        width: 456
-        height: 700
+        x: 1422
+        y: 2
+        width: 228
+        height: 350
       alignment: 9
-      pivot: {x: 0.67105263, y: 0.008}
+      pivot: {x: 0.67105263, y: 0.0065714284}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.mirageSeverance_05
       rect:
         serializedVersion: 2
-        x: 2820
-        y: 1244
-        width: 456
-        height: 700
+        x: 270
+        y: 2
+        width: 226
+        height: 352
       alignment: 9
-      pivot: {x: 0.67105263, y: 0.0065714284}
+      pivot: {x: 0.6792035, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.mirageSeverance_06
       rect:
         serializedVersion: 2
-        x: 3280
-        y: 1244
-        width: 452
-        height: 700
+        x: 500
+        y: 2
+        width: 226
+        height: 352
       alignment: 9
-      pivot: {x: 0.67699116, y: 0.0051428573}
+      pivot: {x: 0.6792035, y: 0.0065340907}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.mirageSeverance_07
       rect:
         serializedVersion: 2
-        x: 536
-        y: 1240
-        width: 452
-        height: 704
+        x: 730
+        y: 2
+        width: 226
+        height: 352
       alignment: 9
-      pivot: {x: 0.6792035, y: 0.009375}
+      pivot: {x: 0.6792035, y: 0.0065340907}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.mirageSeverance_08
       rect:
         serializedVersion: 2
-        x: 992
-        y: 1240
-        width: 452
-        height: 704
+        x: 960
+        y: 2
+        width: 226
+        height: 352
       alignment: 9
-      pivot: {x: 0.6792035, y: 0.0065340907}
+      pivot: {x: 0.6792035, y: 0.005113636}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.mirageSeverance_09
       rect:
         serializedVersion: 2
-        x: 1448
-        y: 1240
-        width: 452
-        height: 704
+        x: 2
+        y: 2
+        width: 264
+        height: 356
       alignment: 9
-      pivot: {x: 0.6792035, y: 0.0065340907}
+      pivot: {x: 0.63257575, y: 0.0050561796}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.mirageSeverance_10
       rect:
         serializedVersion: 2
-        x: 1904
-        y: 1240
-        width: 452
-        height: 704
+        x: 2
+        y: 362
+        width: 314
+        height: 334
       alignment: 9
-      pivot: {x: 0.6792035, y: 0.005113636}
+      pivot: {x: 0.5812102, y: 0.008383233}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.mirageSeverance_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1232
-        width: 528
-        height: 712
+        x: 320
+        y: 362
+        width: 334
+        height: 324
       alignment: 9
-      pivot: {x: 0.63257575, y: 0.0050561796}
+      pivot: {x: 0.5898204, y: 0.0070987656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.mirageSeverance_12
       rect:
         serializedVersion: 2
-        x: 5428
-        y: 1276
-        width: 628
-        height: 668
+        x: 2180
+        y: 362
+        width: 356
+        height: 298
       alignment: 9
-      pivot: {x: 0.5812102, y: 0.008383233}
+      pivot: {x: 0.6025281, y: 0.009395973}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.mirageSeverance_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 580
-        width: 668
-        height: 648
+        x: 398
+        y: 700
+        width: 390
+        height: 290
       alignment: 9
-      pivot: {x: 0.5898204, y: 0.0070987656}
+      pivot: {x: 0.38076922, y: 0.009655172}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.mirageSeverance_14
       rect:
         serializedVersion: 2
-        x: 3152
-        y: 632
-        width: 712
-        height: 596
+        x: 2
+        y: 700
+        width: 392
+        height: 290
       alignment: 9
-      pivot: {x: 0.6025281, y: 0.009395973}
+      pivot: {x: 0.3864796, y: 0.01137931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.mirageSeverance_15
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 16
-        width: 556
-        height: 560
+        x: 792
+        y: 700
+        width: 388
+        height: 290
       alignment: 9
-      pivot: {x: 0.5, y: 0.0064285714}
+      pivot: {x: 0.3943299, y: 0.01137931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.mirageSeverance_16
       rect:
         serializedVersion: 2
-        x: 3868
-        y: 648
-        width: 780
-        height: 580
+        x: 1536
+        y: 700
+        width: 382
+        height: 286
       alignment: 9
-      pivot: {x: 0.38076922, y: 0.009655172}
+      pivot: {x: 0.39921466, y: 0.006293706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.mirageSeverance_17
       rect:
         serializedVersion: 2
-        x: 4652
-        y: 648
-        width: 784
-        height: 580
+        x: 1922
+        y: 700
+        width: 376
+        height: 286
       alignment: 9
-      pivot: {x: 0.3864796, y: 0.01137931}
+      pivot: {x: 0.40824467, y: 0.00979021}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.mirageSeverance_18
       rect:
         serializedVersion: 2
-        x: 5440
-        y: 648
-        width: 776
-        height: 580
+        x: 2
+        y: 994
+        width: 362
+        height: 280
       alignment: 9
-      pivot: {x: 0.3943299, y: 0.01137931}
+      pivot: {x: 0.40607736, y: 0.0064285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,98 +546,10 @@ TextureImporter:
       name: raikon.mirageSeverance_19
       rect:
         serializedVersion: 2
-        x: 6920
-        y: 656
-        width: 764
-        height: 572
-      alignment: 9
-      pivot: {x: 0.39921466, y: 0.006293706}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fa51a02fa10a0ac40acd83b97add0748
-      internalID: 692199270
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.mirageSeverance_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 752
-        height: 572
-      alignment: 9
-      pivot: {x: 0.40824467, y: 0.00979021}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f4c408b25a361724bab9e9c3ce29692f
-      internalID: 35457517
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.mirageSeverance_21
-      rect:
-        serializedVersion: 2
-        x: 760
-        y: 12
-        width: 736
-        height: 564
-      alignment: 9
-      pivot: {x: 0.4076087, y: 0.0063829785}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 941b4f8da6ab2cc46b57c09d7b664065
-      internalID: 698022806
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.mirageSeverance_22
-      rect:
-        serializedVersion: 2
-        x: 2060
-        y: 16
-        width: 724
-        height: 560
-      alignment: 9
-      pivot: {x: 0.40607736, y: 0.0064285714}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 37f284e19c2d135439a12298970e78d0
-      internalID: 113150312
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.mirageSeverance_23
-      rect:
-        serializedVersion: 2
-        x: 2788
-        y: 16
-        width: 720
-        height: 560
+        x: 368
+        y: 994
+        width: 360
+        height: 280
       alignment: 9
       pivot: {x: 0.40833333, y: 0.0064285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e946020b723948448eb410a01b90dc3
-      internalID: -1790259349
+      spriteID: 03f558407e2a5764ba23c470455f5691
+      internalID: 613604564
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.mirageSeverance_24
+      name: raikon.mirageSeverance_20
       rect:
         serializedVersion: 2
-        x: 3512
-        y: 16
-        width: 720
-        height: 560
+        x: 732
+        y: 994
+        width: 360
+        height: 280
       alignment: 9
       pivot: {x: 0.40694445, y: 0.0064285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d71bafb98614d14eb65dbb7a31cf4c9
-      internalID: 162005585
+      spriteID: d0e082ad645b68e48abef48deebee094
+      internalID: 1085100129
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.mirageSeverance_25
+      name: raikon.mirageSeverance_21
       rect:
         serializedVersion: 2
-        x: 4236
-        y: 16
-        width: 720
-        height: 560
+        x: 1096
+        y: 994
+        width: 360
+        height: 280
       alignment: 9
       pivot: {x: 0.40555555, y: 0.008214286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 005ca23a865e06647b400e33477e8312
-      internalID: 1275522823
+      spriteID: 0dc3f2eaa44b93f48997bf4eb2dcf6a8
+      internalID: 194994729
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.mirageSeverance_26
+      name: raikon.mirageSeverance_22
       rect:
         serializedVersion: 2
-        x: 4960
-        y: 16
-        width: 716
-        height: 560
+        x: 1460
+        y: 994
+        width: 358
+        height: 280
       alignment: 9
       pivot: {x: 0.40642458, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5dea389099445140b8bccceaeff3ce9
-      internalID: 1960454667
+      spriteID: f718811e130d9284fb534d9f054a76cb
+      internalID: -542696207
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.mirageSeverance_27
+      name: raikon.mirageSeverance_23
       rect:
         serializedVersion: 2
-        x: 5680
-        y: 16
-        width: 716
-        height: 560
+        x: 1822
+        y: 994
+        width: 358
+        height: 280
       alignment: 9
       pivot: {x: 0.40642458, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5077f7bd16450a943a9181deccfe26dd
-      internalID: -1775422997
+      spriteID: 91e183ef696fead4bb426f8a2172206a
+      internalID: -238028914
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.mirageSeverance_28
+      name: raikon.mirageSeverance_24
       rect:
         serializedVersion: 2
-        x: 6400
-        y: 16
-        width: 716
-        height: 560
+        x: 2184
+        y: 994
+        width: 358
+        height: 280
       alignment: 9
       pivot: {x: 0.40502793, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c42c1d79cad4e6641a68d42eb38aa455
-      internalID: -813936794
+      spriteID: 639dec393a889b742b5d57baec73220f
+      internalID: -1617297791
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.mirageSeverance_29
+      name: raikon.mirageSeverance_25
       rect:
         serializedVersion: 2
-        x: 7120
-        y: 20
-        width: 700
-        height: 556
-      alignment: 9
-      pivot: {x: 0.39714286, y: 0.011870503}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8eba37fcf5a84f84b936f0d0138f2cac
-      internalID: -954222143
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.mirageSeverance_30
-      rect:
-        serializedVersion: 2
-        x: 6220
-        y: 652
-        width: 696
-        height: 576
+        x: 1184
+        y: 700
+        width: 348
+        height: 288
       alignment: 9
       pivot: {x: 0.41091955, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 008edeb5701383e4a9908f3a0e0eb648
-      internalID: 2114892333
+      spriteID: 97d35f1385029164998beb292de0b38f
+      internalID: 968286994
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.mirageSeverance_31
+      name: raikon.mirageSeverance_26
       rect:
         serializedVersion: 2
-        x: 2444
-        y: 616
-        width: 704
-        height: 612
+        x: 1824
+        y: 362
+        width: 352
+        height: 306
       alignment: 9
       pivot: {x: 0.45738637, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2125973bfc776a94c8b82931e14d4526
-      internalID: 2142684055
+      spriteID: bb2d8b5675bb06f4f97815d571a13da3
+      internalID: 1443045564
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.mirageSeverance_32
+      name: raikon.mirageSeverance_27
       rect:
         serializedVersion: 2
-        x: 676
-        y: 584
-        width: 656
-        height: 644
+        x: 934
+        y: 362
+        width: 328
+        height: 322
       alignment: 9
       pivot: {x: 0.50762194, y: 0.005590062}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc162e97e36f29e4a961b4816c7a0382
-      internalID: 1535992673
+      spriteID: 59a7d93d71d61eb4dbd9dfc4ad42991a
+      internalID: 699534349
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.mirageSeverance_33
+      name: raikon.mirageSeverance_28
       rect:
         serializedVersion: 2
-        x: 4240
-        y: 1272
-        width: 596
-        height: 672
+        x: 1908
+        y: 2
+        width: 298
+        height: 336
       alignment: 9
       pivot: {x: 0.55536914, y: 0.006845238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68f1dc404699a1d49b8d32faf8af6d3b
-      internalID: -1510386352
+      spriteID: f1bb6db09ce8d6c4f979c3d6cf24fdd9
+      internalID: -1869979563
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.mirageSeverance_34
+      name: raikon.mirageSeverance_29
       rect:
         serializedVersion: 2
-        x: 4840
-        y: 1272
-        width: 584
-        height: 672
+        x: 2210
+        y: 2
+        width: 292
+        height: 336
       alignment: 9
       pivot: {x: 0.5582192, y: 0.006845238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6f9c55944938cf34f8ef85581391f07b
-      internalID: -1831635144
+      spriteID: d295aa7058cce924fa17750680594e89
+      internalID: 521382239
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.mirageSeverance_35
+      name: raikon.mirageSeverance_30
       rect:
         serializedVersion: 2
-        x: 6060
-        y: 1288
-        width: 564
-        height: 656
-      alignment: 9
-      pivot: {x: 0.57092196, y: 0.0054878048}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d9a24dc30cf841d4b9978fb3a7878aad
-      internalID: -1918222308
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.mirageSeverance_36
-      rect:
-        serializedVersion: 2
-        x: 1336
-        y: 584
-        width: 544
-        height: 644
+        x: 1266
+        y: 362
+        width: 272
+        height: 322
       alignment: 9
       pivot: {x: 0.58455884, y: 0.005590062}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,8 +800,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 99647e156499410449ccbecb1f310b0b
-      internalID: 2098285286
+      spriteID: 5d1bccf5b85323d4ea22e37f4964ea21
+      internalID: -448491752
       vertices: []
       indices: 
       edges: []
@@ -958,24 +839,18 @@ TextureImporter:
       raikon.mirageSeverance_16: 572642064
       raikon.mirageSeverance_17: -2130777984
       raikon.mirageSeverance_18: 2006021936
-      raikon.mirageSeverance_19: 692199270
-      raikon.mirageSeverance_20: 35457517
-      raikon.mirageSeverance_21: 698022806
-      raikon.mirageSeverance_22: 113150312
-      raikon.mirageSeverance_23: -1790259349
-      raikon.mirageSeverance_24: 162005585
-      raikon.mirageSeverance_25: 1275522823
-      raikon.mirageSeverance_26: 1960454667
-      raikon.mirageSeverance_27: -1775422997
-      raikon.mirageSeverance_28: -813936794
-      raikon.mirageSeverance_29: -954222143
-      raikon.mirageSeverance_30: 2114892333
-      raikon.mirageSeverance_31: 2142684055
-      raikon.mirageSeverance_32: 1535992673
-      raikon.mirageSeverance_33: -1510386352
-      raikon.mirageSeverance_34: -1831635144
-      raikon.mirageSeverance_35: -1918222308
-      raikon.mirageSeverance_36: 2098285286
+      raikon.mirageSeverance_19: 613604564
+      raikon.mirageSeverance_20: 1085100129
+      raikon.mirageSeverance_21: 194994729
+      raikon.mirageSeverance_22: -542696207
+      raikon.mirageSeverance_23: -238028914
+      raikon.mirageSeverance_24: -1617297791
+      raikon.mirageSeverance_25: 968286994
+      raikon.mirageSeverance_26: 1443045564
+      raikon.mirageSeverance_27: 699534349
+      raikon.mirageSeverance_28: -1869979563
+      raikon.mirageSeverance_29: 521382239
+      raikon.mirageSeverance_30: -448491752
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

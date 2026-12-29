@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: ward.hinge_00
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 4672
-        width: 648
-        height: 436
+        x: 2
+        y: 856
+        width: 324
+        height: 218
       alignment: 9
       pivot: {x: 0.38734567, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: ward.hinge_01
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 4232
-        width: 640
-        height: 432
+        x: 674
+        y: 856
+        width: 320
+        height: 216
       alignment: 9
       pivot: {x: 0.3859375, y: 0.0129629625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: ward.hinge_02
       rect:
         serializedVersion: 2
-        x: 2232
-        y: 5864
-        width: 596
-        height: 552
+        x: 652
+        y: 2
+        width: 250
+        height: 338
       alignment: 9
-      pivot: {x: 0.40771812, y: 0.008333334}
+      pivot: {x: 0.5, y: 0.0053254436}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: ward.hinge_03
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 5740
-        width: 500
-        height: 676
+        x: 220
+        y: 2
+        width: 210
+        height: 382
       alignment: 9
-      pivot: {x: 0.5, y: 0.0053254436}
+      pivot: {x: 0.6142857, y: 0.008638743}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: ward.hinge_04
       rect:
         serializedVersion: 2
-        x: 436
-        y: 5652
-        width: 420
-        height: 764
+        x: 434
+        y: 2
+        width: 214
+        height: 346
       alignment: 9
-      pivot: {x: 0.6142857, y: 0.008638743}
+      pivot: {x: 0.6214953, y: 0.009537572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: ward.hinge_05
       rect:
         serializedVersion: 2
-        x: 860
-        y: 5724
-        width: 428
-        height: 692
+        x: 906
+        y: 2
+        width: 216
+        height: 306
       alignment: 9
-      pivot: {x: 0.6214953, y: 0.009537572}
+      pivot: {x: 0.625, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: ward.hinge_06
       rect:
         serializedVersion: 2
-        x: 1796
-        y: 5804
-        width: 432
-        height: 612
+        x: 594
+        y: 392
+        width: 274
+        height: 238
       alignment: 9
-      pivot: {x: 0.625, y: 0.00751634}
+      pivot: {x: 0.7007299, y: 0.009663866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: ward.hinge_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5112
-        width: 480
-        height: 528
+        x: 304
+        y: 392
+        width: 286
+        height: 238
       alignment: 9
-      pivot: {x: 0.66041666, y: 0.006818182}
+      pivot: {x: 0.71503496, y: 0.009663866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: ward.hinge_08
       rect:
         serializedVersion: 2
-        x: 488
-        y: 5164
-        width: 548
-        height: 476
+        x: 2
+        y: 392
+        width: 298
+        height: 238
       alignment: 9
-      pivot: {x: 0.7007299, y: 0.009663866}
+      pivot: {x: 0.72315437, y: 0.009663866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: ward.hinge_09
       rect:
         serializedVersion: 2
-        x: 1040
-        y: 5164
-        width: 572
-        height: 476
+        x: 2
+        y: 2
+        width: 214
+        height: 386
       alignment: 9
-      pivot: {x: 0.71503496, y: 0.009663866}
+      pivot: {x: 0.6214953, y: 0.004663212}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: ward.hinge_10
       rect:
         serializedVersion: 2
-        x: 1616
-        y: 5164
-        width: 596
-        height: 476
+        x: 2
+        y: 634
+        width: 378
+        height: 218
       alignment: 9
-      pivot: {x: 0.72315437, y: 0.009663866}
+      pivot: {x: 0.3690476, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: ward.hinge_11
       rect:
         serializedVersion: 2
-        x: 2216
-        y: 5164
-        width: 616
-        height: 476
+        x: 2
+        y: 1078
+        width: 398
+        height: 214
       alignment: 9
-      pivot: {x: 0.73214287, y: 0.007563025}
+      pivot: {x: 0.36180905, y: 0.010747664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: ward.hinge_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5644
-        width: 428
-        height: 772
+        x: 372
+        y: 1296
+        width: 412
+        height: 206
       alignment: 9
-      pivot: {x: 0.6214953, y: 0.004663212}
+      pivot: {x: 0.36529127, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: ward.hinge_13
       rect:
         serializedVersion: 2
-        x: 1992
-        y: 4672
-        width: 756
-        height: 436
+        x: 2
+        y: 1508
+        width: 404
+        height: 204
       alignment: 9
-      pivot: {x: 0.3690476, y: 0.010550459}
+      pivot: {x: 0.36881188, y: 0.006372549}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: ward.hinge_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3796
-        width: 796
-        height: 428
+        x: 410
+        y: 1508
+        width: 390
+        height: 204
       alignment: 9
-      pivot: {x: 0.36180905, y: 0.010747664}
+      pivot: {x: 0.37692308, y: 0.01127451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: ward.hinge_15
       rect:
         serializedVersion: 2
-        x: 2228
-        y: 3804
-        width: 816
-        height: 420
+        x: 804
+        y: 1508
+        width: 370
+        height: 204
       alignment: 9
-      pivot: {x: 0.3615196, y: 0.008571428}
+      pivot: {x: 0.38783783, y: 0.01372549}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: ward.hinge_16
       rect:
         serializedVersion: 2
-        x: 1472
-        y: 3380
-        width: 824
-        height: 412
+        x: 378
+        y: 1716
+        width: 268
+        height: 202
       alignment: 9
-      pivot: {x: 0.36529127, y: 0.008737864}
+      pivot: {x: 0.5205224, y: 0.011386138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: ward.hinge_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2960
-        width: 808
-        height: 408
+        x: 650
+        y: 1716
+        width: 226
+        height: 200
       alignment: 9
-      pivot: {x: 0.36881188, y: 0.006372549}
+      pivot: {x: 0.61283183, y: 0.0065}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: ward.hinge_18
       rect:
         serializedVersion: 2
-        x: 816
-        y: 2960
-        width: 780
-        height: 408
+        x: 880
+        y: 1716
+        width: 224
+        height: 200
       alignment: 9
-      pivot: {x: 0.37692308, y: 0.01127451}
+      pivot: {x: 0.61383927, y: 0.0115}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: ward.hinge_19
       rect:
         serializedVersion: 2
-        x: 1600
-        y: 2960
-        width: 740
-        height: 408
+        x: 2
+        y: 1922
+        width: 224
+        height: 198
       alignment: 9
-      pivot: {x: 0.38783783, y: 0.01372549}
+      pivot: {x: 0.60714287, y: 0.011616162}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: ward.hinge_20
       rect:
         serializedVersion: 2
-        x: 2344
-        y: 2964
-        width: 652
-        height: 404
+        x: 606
+        y: 1922
+        width: 332
+        height: 190
       alignment: 9
-      pivot: {x: 0.43404907, y: 0.008910891}
+      pivot: {x: 0.7319277, y: 0.009473684}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: ward.hinge_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2552
-        width: 536
-        height: 404
+        x: 756
+        y: 2124
+        width: 332
+        height: 184
       alignment: 9
-      pivot: {x: 0.5205224, y: 0.011386138}
+      pivot: {x: 0.73042166, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: ward.hinge_22
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 2556
-        width: 452
-        height: 400
+        x: 2
+        y: 3036
+        width: 330
+        height: 172
       alignment: 9
-      pivot: {x: 0.61283183, y: 0.0065}
+      pivot: {x: 0.72727275, y: 0.01627907}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: ward.hinge_23
       rect:
         serializedVersion: 2
-        x: 1748
-        y: 2556
-        width: 448
-        height: 400
+        x: 336
+        y: 3036
+        width: 260
+        height: 166
       alignment: 9
-      pivot: {x: 0.61383927, y: 0.0115}
+      pivot: {x: 0.6557692, y: 0.013855422}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: ward.hinge_24
       rect:
         serializedVersion: 2
-        x: 2200
-        y: 2560
-        width: 448
-        height: 396
+        x: 600
+        y: 3036
+        width: 198
+        height: 162
       alignment: 9
-      pivot: {x: 0.60714287, y: 0.011616162}
+      pivot: {x: 0.54545456, y: 0.02037037}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: ward.hinge_25
       rect:
         serializedVersion: 2
-        x: 752
-        y: 2160
-        width: 576
-        height: 388
+        x: 390
+        y: 2502
+        width: 278
+        height: 176
       alignment: 9
-      pivot: {x: 0.6927083, y: 0.0092783505}
+      pivot: {x: 0.40467626, y: 0.013068181}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: ward.hinge_26
       rect:
         serializedVersion: 2
-        x: 2080
-        y: 2168
-        width: 664
-        height: 380
+        x: 764
+        y: 2316
+        width: 378
+        height: 178
       alignment: 9
-      pivot: {x: 0.7319277, y: 0.009473684}
+      pivot: {x: 0.3042328, y: 0.018539326}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,186 +722,10 @@ TextureImporter:
       name: ward.hinge_27
       rect:
         serializedVersion: 2
-        x: 1504
-        y: 1780
-        width: 664
-        height: 368
-      alignment: 9
-      pivot: {x: 0.73042166, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 638f0c1c9fff96846aecfbbf13913211
-      internalID: 1192273960
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_28
-      rect:
-        serializedVersion: 2
-        x: 764
-        y: 1412
-        width: 660
-        height: 356
-      alignment: 9
-      pivot: {x: 0.7318182, y: 0.012921348}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe769c3201d0a6745b8e9c63194f9473
-      internalID: 299014443
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_29
-      rect:
-        serializedVersion: 2
-        x: 784
-        y: 704
-        width: 660
-        height: 344
-      alignment: 9
-      pivot: {x: 0.72727275, y: 0.01627907}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d60e97611ed8fcf4fa853b1c0b99a346
-      internalID: 608771851
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_30
-      rect:
-        serializedVersion: 2
-        x: 1588
-        y: 16
-        width: 520
-        height: 332
-      alignment: 9
-      pivot: {x: 0.6557692, y: 0.013855422}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b9e4fcd187ec6aa4eaf063b419afcde9
-      internalID: 1300194240
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_31
-      rect:
-        serializedVersion: 2
-        x: 2112
-        y: 24
-        width: 396
-        height: 324
-      alignment: 9
-      pivot: {x: 0.54545456, y: 0.02037037}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7a0ba9742b84d0c4d9f7160c3b103ecd
-      internalID: -1690373829
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_32
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1052
-        width: 556
-        height: 352
-      alignment: 9
-      pivot: {x: 0.40467626, y: 0.013068181}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: be8a7c22bb5ac3e4497530b5e843a508
-      internalID: 397652638
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_33
-      rect:
-        serializedVersion: 2
-        x: 1428
-        y: 1412
-        width: 756
-        height: 356
-      alignment: 9
-      pivot: {x: 0.3042328, y: 0.018539326}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f399b324d7dc57c469a8a00f93368fce
-      internalID: -657077159
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_34
-      rect:
-        serializedVersion: 2
-        x: 564
-        y: 1052
-        width: 772
-        height: 352
-      alignment: 9
-      pivot: {x: 0.31217617, y: 0.01590909}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 004d757e19089c349b933ba59592cd0e
-      internalID: 919637325
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_35
-      rect:
-        serializedVersion: 2
-        x: 2112
-        y: 1056
-        width: 784
-        height: 348
+        x: 672
+        y: 2502
+        width: 392
+        height: 174
       alignment: 9
       pivot: {x: 0.32142857, y: 0.013218391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ccb2109373d5a0d4f821832708ad7fda
-      internalID: 2106428256
+      spriteID: 207e476286be7e449bb54fe433c4d814
+      internalID: -1562310556
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_36
+      name: ward.hinge_28
       rect:
         serializedVersion: 2
-        x: 1448
-        y: 704
-        width: 792
-        height: 344
+        x: 406
+        y: 2860
+        width: 396
+        height: 172
       alignment: 9
       pivot: {x: 0.3320707, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b59b5840f40102941b0f3e145c1f7760
-      internalID: 1983395432
+      spriteID: 6e90791b3c08e934db0a7ff16073a5e0
+      internalID: -765625822
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_37
+      name: ward.hinge_29
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 704
-        width: 800
-        height: 344
+        x: 800
+        y: 2682
+        width: 400
+        height: 172
       alignment: 9
       pivot: {x: 0.3375, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8b440804177d8bb4a851c6957c1c0306
-      internalID: 1647438292
+      spriteID: b92c88e28ed6f9a448746ce32d841ead
+      internalID: 1172266833
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_38
+      name: ward.hinge_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 352
-        width: 804
-        height: 344
-      alignment: 9
-      pivot: {x: 0.3432836, y: 0.010465116}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 61bb61890b8983b4490555d4b1fd5df5
-      internalID: 2032172865
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_39
-      rect:
-        serializedVersion: 2
-        x: 812
-        y: 352
-        width: 804
-        height: 344
+        x: 394
+        y: 2682
+        width: 402
+        height: 172
       alignment: 9
       pivot: {x: 0.34577113, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c555977abb08ed7449e36e754b226c40
-      internalID: 18262791
+      spriteID: 9d7c73e7d03909946989c93c31fa4bca
+      internalID: 2071667317
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_40
+      name: ward.hinge_31
       rect:
         serializedVersion: 2
-        x: 1620
-        y: 352
-        width: 800
-        height: 344
+        x: 2
+        y: 2860
+        width: 400
+        height: 172
       alignment: 9
       pivot: {x: 0.34375, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6477b5b8661ba84ab90a95ccc66de6e
-      internalID: 758349735
+      spriteID: 14b89073515e7c3419de1a56a9fafb1e
+      internalID: -754974641
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_41
+      name: ward.hinge_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 792
-        height: 344
+        x: 806
+        y: 2860
+        width: 396
+        height: 172
       alignment: 9
       pivot: {x: 0.33964646, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: adbccefb2356aaf4181d7127689698e4
-      internalID: -1155432789
+      spriteID: 8b161233a64ac0844bcfe08cbb940e18
+      internalID: -824116579
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_42
+      name: ward.hinge_33
       rect:
         serializedVersion: 2
-        x: 800
-        y: 4
-        width: 784
-        height: 344
-      alignment: 9
-      pivot: {x: 0.33673468, y: 0.013372093}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 316df2783e920754081bfd4e9350e9fe
-      internalID: 487139597
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_43
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 700
-        width: 776
-        height: 348
+        x: 2
+        y: 2682
+        width: 388
+        height: 174
       alignment: 9
       pivot: {x: 0.33376288, y: 0.013218391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e913f7e4115e814bbc9eef2fa15b662
-      internalID: 649041069
+      spriteID: bf02efcf6bb9b8d4788f58ffb3c0f522
+      internalID: -1701831311
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_44
+      name: ward.hinge_34
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 1052
-        width: 768
-        height: 352
+        x: 2
+        y: 2502
+        width: 384
+        height: 176
       alignment: 9
       pivot: {x: 0.3294271, y: 0.013068181}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bdb648e7fd70c6d46a55c20eb0f8b58b
-      internalID: -1236996443
+      spriteID: d3ff676499295b54ba94f5f4ccab8cc7
+      internalID: -394107421
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_45
+      name: ward.hinge_35
       rect:
         serializedVersion: 2
-        x: 2188
-        y: 1412
-        width: 760
-        height: 356
+        x: 380
+        y: 2316
+        width: 380
+        height: 178
       alignment: 9
       pivot: {x: 0.3276316, y: 0.012921348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b0abe3b520b9ddc4f961f2115c2284ba
-      internalID: -369914117
+      spriteID: 9c173d5124327e042a5b5c5859ac9c91
+      internalID: 134878080
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_46
+      name: ward.hinge_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1408
-        width: 756
-        height: 360
-      alignment: 9
-      pivot: {x: 0.32804233, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 528bbc59b08b68f46a0d88f3fc96f261
-      internalID: 816049467
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_47
-      rect:
-        serializedVersion: 2
-        x: 2172
-        y: 1784
-        width: 748
-        height: 364
+        x: 2
+        y: 2316
+        width: 374
+        height: 182
       alignment: 9
       pivot: {x: 0.3302139, y: 0.00989011}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d8a46639159fce74f9b8d686ff68484d
-      internalID: -1276302812
+      spriteID: ecddb0984974c804ab920f2ee86aa9fb
+      internalID: 415704910
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_48
+      name: ward.hinge_37
       rect:
         serializedVersion: 2
-        x: 752
-        y: 1776
-        width: 748
-        height: 372
+        x: 378
+        y: 2124
+        width: 374
+        height: 186
       alignment: 9
       pivot: {x: 0.3328877, y: 0.017741935}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 43ce904f6d677b44f9cd327ecdd4a9b3
-      internalID: -1916361715
+      spriteID: bbbf6ceb92a7e804ba7087aa49d3a04f
+      internalID: -509822235
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_49
+      name: ward.hinge_38
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1772
-        width: 744
-        height: 376
+        x: 2
+        y: 2124
+        width: 372
+        height: 188
       alignment: 9
       pivot: {x: 0.3373656, y: 0.017553192}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5c9a13fe4eea5a4891c877e8ff367b4
-      internalID: 2052852188
+      spriteID: a23958f1188c5334480dfbc48af3b210
+      internalID: 353504335
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_50
+      name: ward.hinge_39
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 2164
-        width: 744
-        height: 384
+        x: 230
+        y: 1922
+        width: 372
+        height: 192
       alignment: 9
       pivot: {x: 0.34811828, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4873aba3ff966624f8f09f27759586cc
-      internalID: -566025321
+      spriteID: a0fd4a7bdf5b7ce43b5f6a6337405137
+      internalID: 1645998387
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_51
+      name: ward.hinge_40
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2152
-        width: 744
-        height: 396
-      alignment: 9
-      pivot: {x: 0.35752687, y: 0.014141414}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7055a2969ffb4c849bb9073042d2ba7d
-      internalID: 1458837123
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_52
-      rect:
-        serializedVersion: 2
-        x: 544
-        y: 2552
-        width: 744
-        height: 404
+        x: 2
+        y: 1716
+        width: 372
+        height: 202
       alignment: 9
       pivot: {x: 0.3655914, y: 0.011386138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5cfcefd20eee7564ba4f45174284d2ee
-      internalID: -1983801558
+      spriteID: e472cfab54402364086b1f9cc9af5e2d
+      internalID: 904543031
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_53
+      name: ward.hinge_41
       rect:
         serializedVersion: 2
-        x: 2300
-        y: 3380
-        width: 740
-        height: 412
+        x: 788
+        y: 1296
+        width: 370
+        height: 206
       alignment: 9
       pivot: {x: 0.3716216, y: 0.016019417}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73b144e30ff673346a0e8338f6369a4f
-      internalID: 721340778
+      spriteID: af8847e4c25ece24faf0641623b4ea4a
+      internalID: 1700630823
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_54
+      name: ward.hinge_42
       rect:
         serializedVersion: 2
-        x: 736
-        y: 3376
-        width: 732
-        height: 416
+        x: 2
+        y: 1296
+        width: 366
+        height: 208
       alignment: 9
       pivot: {x: 0.37978142, y: 0.013461539}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8e8ecc6cb3d2d954b8ee5dbd306ccb07
-      internalID: 1466506415
+      spriteID: f7f347364ea5cc0448b43e61f2cea811
+      internalID: 937275340
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_55
+      name: ward.hinge_43
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3372
-        width: 728
-        height: 420
-      alignment: 9
-      pivot: {x: 0.38324177, y: 0.010952381}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 257c8328dc8f29945bfda3343c3c5de0
-      internalID: -379630347
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_56
-      rect:
-        serializedVersion: 2
-        x: 1508
-        y: 3800
-        width: 716
-        height: 424
+        x: 758
+        y: 1078
+        width: 358
+        height: 212
       alignment: 9
       pivot: {x: 0.3896648, y: 0.010849057}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3d2fe8f60e212c74cab18669b70a012c
-      internalID: -1050806304
+      spriteID: d836d147b432cde488cde037103d704c
+      internalID: -868788149
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_57
+      name: ward.hinge_44
       rect:
         serializedVersion: 2
-        x: 804
-        y: 3796
-        width: 700
-        height: 428
+        x: 404
+        y: 1078
+        width: 350
+        height: 214
       alignment: 9
       pivot: {x: 0.39857143, y: 0.008411215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 094adc90bacb5594081d0e4a299780bb
-      internalID: 1177425057
+      spriteID: 20c30c5fbe6c2974c86420eec27bff89
+      internalID: 108163281
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_58
+      name: ward.hinge_45
       rect:
         serializedVersion: 2
-        x: 1984
-        y: 4232
-        width: 680
-        height: 432
+        x: 330
+        y: 856
+        width: 340
+        height: 216
       alignment: 9
       pivot: {x: 0.40882352, y: 0.010648148}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3d6140be3859c8498dd95318f661afe
-      internalID: 693935666
+      spriteID: b29bb8840111c1644897723243a4629c
+      internalID: -2135235329
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_59
+      name: ward.hinge_46
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4228
-        width: 672
-        height: 436
+        x: 384
+        y: 634
+        width: 336
+        height: 218
       alignment: 9
       pivot: {x: 0.40922618, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,42 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 714dc4bb44d088c43bca98ad67cedd63
-      internalID: -101688154
+      spriteID: 6717a8b2e5ee6ee448dd9413f3594c97
+      internalID: 1093054315
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_60
+      name: ward.hinge_47
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4668
-        width: 668
-        height: 440
-      alignment: 9
-      pivot: {x: 0.4041916, y: 0.015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c2f00b2c3d196a64d9beeed5aeae8636
-      internalID: 277738956
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.hinge_61
-      rect:
-        serializedVersion: 2
-        x: 676
-        y: 4668
-        width: 660
-        height: 440
+        x: 872
+        y: 392
+        width: 330
+        height: 220
       alignment: 9
       pivot: {x: 0.39848486, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,20 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e8d8f97d1a795ae479407294fde21227
-      internalID: -2101437101
+      spriteID: c6541bd7b9c249844a7f564e2f513acb
+      internalID: -20944287
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.hinge_62
+      name: ward.hinge_48
       rect:
         serializedVersion: 2
-        x: 680
-        y: 4228
-        width: 656
-        height: 436
+        x: 724
+        y: 634
+        width: 328
+        height: 218
       alignment: 9
       pivot: {x: 0.3932927, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1491,8 +1196,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b2dea37f082606440a78cb27c69a8a8a
-      internalID: 1755173003
+      spriteID: 89a7f06e80dc3114287b7ec8a8218394
+      internalID: -732018368
       vertices: []
       indices: 
       edges: []
@@ -1538,42 +1243,28 @@ TextureImporter:
       ward.hinge_24: -58949672
       ward.hinge_25: 812746684
       ward.hinge_26: 730562528
-      ward.hinge_27: 1192273960
-      ward.hinge_28: 299014443
-      ward.hinge_29: 608771851
-      ward.hinge_30: 1300194240
-      ward.hinge_31: -1690373829
-      ward.hinge_32: 397652638
-      ward.hinge_33: -657077159
-      ward.hinge_34: 919637325
-      ward.hinge_35: 2106428256
-      ward.hinge_36: 1983395432
-      ward.hinge_37: 1647438292
-      ward.hinge_38: 2032172865
-      ward.hinge_39: 18262791
-      ward.hinge_40: 758349735
-      ward.hinge_41: -1155432789
-      ward.hinge_42: 487139597
-      ward.hinge_43: 649041069
-      ward.hinge_44: -1236996443
-      ward.hinge_45: -369914117
-      ward.hinge_46: 816049467
-      ward.hinge_47: -1276302812
-      ward.hinge_48: -1916361715
-      ward.hinge_49: 2052852188
-      ward.hinge_50: -566025321
-      ward.hinge_51: 1458837123
-      ward.hinge_52: -1983801558
-      ward.hinge_53: 721340778
-      ward.hinge_54: 1466506415
-      ward.hinge_55: -379630347
-      ward.hinge_56: -1050806304
-      ward.hinge_57: 1177425057
-      ward.hinge_58: 693935666
-      ward.hinge_59: -101688154
-      ward.hinge_60: 277738956
-      ward.hinge_61: -2101437101
-      ward.hinge_62: 1755173003
+      ward.hinge_27: -1562310556
+      ward.hinge_28: -765625822
+      ward.hinge_29: 1172266833
+      ward.hinge_30: 2071667317
+      ward.hinge_31: -754974641
+      ward.hinge_32: -824116579
+      ward.hinge_33: -1701831311
+      ward.hinge_34: -394107421
+      ward.hinge_35: 134878080
+      ward.hinge_36: 415704910
+      ward.hinge_37: -509822235
+      ward.hinge_38: 353504335
+      ward.hinge_39: 1645998387
+      ward.hinge_40: 904543031
+      ward.hinge_41: 1700630823
+      ward.hinge_42: 937275340
+      ward.hinge_43: -868788149
+      ward.hinge_44: 108163281
+      ward.hinge_45: -2135235329
+      ward.hinge_46: 1093054315
+      ward.hinge_47: -20944287
+      ward.hinge_48: -732018368
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

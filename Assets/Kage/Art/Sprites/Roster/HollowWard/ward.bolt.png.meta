@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: ward.bolt_00
       rect:
         serializedVersion: 2
-        x: 664
-        y: 1628
-        width: 640
-        height: 436
+        x: 1000
+        y: 2
+        width: 320
+        height: 218
       alignment: 9
       pivot: {x: 0.396875, y: 0.008256881}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: ward.bolt_01
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 1628
-        width: 608
-        height: 436
+        x: 1324
+        y: 2
+        width: 304
+        height: 218
       alignment: 9
       pivot: {x: 0.42105263, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: ward.bolt_02
       rect:
         serializedVersion: 2
-        x: 4612
-        y: 1640
-        width: 572
-        height: 424
+        x: 2334
+        y: 2
+        width: 286
+        height: 212
       alignment: 9
       pivot: {x: 0.44755244, y: 0.013207547}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: ward.bolt_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1200
-        width: 556
-        height: 420
+        x: 2904
+        y: 2
+        width: 274
+        height: 208
       alignment: 9
-      pivot: {x: 0.4622302, y: 0.013333334}
+      pivot: {x: 0.49635038, y: 0.011057693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: ward.bolt_04
       rect:
         serializedVersion: 2
-        x: 1272
-        y: 1204
-        width: 548
-        height: 416
+        x: 2624
+        y: 2
+        width: 276
+        height: 208
       alignment: 9
-      pivot: {x: 0.49635038, y: 0.011057693}
+      pivot: {x: 0.5326087, y: 0.015865386}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: ward.bolt_05
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 1204
-        width: 552
-        height: 416
+        x: 3542
+        y: 2
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.5326087, y: 0.015865386}
+      pivot: {x: 0.5507246, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: ward.bolt_06
       rect:
         serializedVersion: 2
-        x: 2380
-        y: 1208
-        width: 552
-        height: 412
+        x: 2
+        y: 226
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.5507246, y: 0.008737864}
+      pivot: {x: 0.5833333, y: 0.011165049}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: ward.bolt_07
       rect:
         serializedVersion: 2
-        x: 2936
-        y: 1208
-        width: 552
-        height: 412
+        x: 282
+        y: 226
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.56884056, y: 0.011165049}
+      pivot: {x: 0.5960145, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: ward.bolt_08
       rect:
         serializedVersion: 2
-        x: 3492
-        y: 1208
-        width: 552
-        height: 412
+        x: 562
+        y: 226
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.5833333, y: 0.011165049}
+      pivot: {x: 0.60688406, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: ward.bolt_09
       rect:
         serializedVersion: 2
-        x: 4048
-        y: 1208
-        width: 552
-        height: 412
+        x: 842
+        y: 226
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.5960145, y: 0.008737864}
+      pivot: {x: 0.6195652, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: ward.bolt_10
       rect:
         serializedVersion: 2
-        x: 4604
-        y: 1208
-        width: 552
-        height: 412
+        x: 2990
+        y: 226
+        width: 450
+        height: 194
       alignment: 9
-      pivot: {x: 0.60688406, y: 0.008737864}
+      pivot: {x: 0.38666666, y: 0.0092783505}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: ward.bolt_11
       rect:
         serializedVersion: 2
-        x: 5160
-        y: 1208
-        width: 552
-        height: 412
+        x: 3444
+        y: 226
+        width: 440
+        height: 194
       alignment: 9
-      pivot: {x: 0.6195652, y: 0.008737864}
+      pivot: {x: 0.36136365, y: 0.01185567}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: ward.bolt_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 784
-        width: 588
-        height: 412
+        x: 2
+        y: 436
+        width: 432
+        height: 194
       alignment: 9
-      pivot: {x: 0.457483, y: 0.011165049}
+      pivot: {x: 0.3414352, y: 0.017010309}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: ward.bolt_13
       rect:
         serializedVersion: 2
-        x: 5028
-        y: 808
-        width: 900
-        height: 388
+        x: 438
+        y: 436
+        width: 426
+        height: 192
       alignment: 9
-      pivot: {x: 0.38666666, y: 0.0092783505}
+      pivot: {x: 0.3274648, y: 0.011979166}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: ward.bolt_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 392
-        width: 880
-        height: 388
+        x: 868
+        y: 436
+        width: 420
+        height: 192
       alignment: 9
-      pivot: {x: 0.36136365, y: 0.01185567}
+      pivot: {x: 0.31785715, y: 0.011979166}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: ward.bolt_15
       rect:
         serializedVersion: 2
-        x: 888
-        y: 392
-        width: 864
-        height: 388
+        x: 1292
+        y: 436
+        width: 416
+        height: 192
       alignment: 9
-      pivot: {x: 0.3414352, y: 0.017010309}
+      pivot: {x: 0.31009614, y: 0.011979166}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: ward.bolt_16
       rect:
         serializedVersion: 2
-        x: 2560
-        y: 396
-        width: 852
-        height: 384
+        x: 1712
+        y: 436
+        width: 414
+        height: 192
       alignment: 9
-      pivot: {x: 0.3274648, y: 0.011979166}
+      pivot: {x: 0.307971, y: 0.011979166}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,98 +502,10 @@ TextureImporter:
       name: ward.bolt_17
       rect:
         serializedVersion: 2
-        x: 3416
-        y: 396
-        width: 848
-        height: 384
-      alignment: 9
-      pivot: {x: 0.32429245, y: 0.011979166}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ec1304014590ee841a435ab4ac9dbed2
-      internalID: 438443797
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.bolt_18
-      rect:
-        serializedVersion: 2
-        x: 4268
-        y: 396
-        width: 840
-        height: 384
-      alignment: 9
-      pivot: {x: 0.31785715, y: 0.011979166}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c45f10a636c07124eaf659f0b4fc02e3
-      internalID: 925555506
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.bolt_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 832
-        height: 384
-      alignment: 9
-      pivot: {x: 0.31009614, y: 0.011979166}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 03c500fe82e5a9242ab0cea75fc43d98
-      internalID: 1738505703
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.bolt_20
-      rect:
-        serializedVersion: 2
-        x: 840
-        y: 4
-        width: 828
-        height: 384
-      alignment: 9
-      pivot: {x: 0.307971, y: 0.011979166}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b65ef2af51d912d45b2525b6250e6a85
-      internalID: 1911937673
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.bolt_21
-      rect:
-        serializedVersion: 2
-        x: 1672
-        y: 4
-        width: 824
-        height: 384
+        x: 2966
+        y: 436
+        width: 412
+        height: 192
       alignment: 9
       pivot: {x: 0.30825242, y: 0.011979166}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e26b80d00ad66f642ad4f6b6f41fe78e
-      internalID: 45698147
+      spriteID: dcb2454b98cc795488cc8389d0cbf47f
+      internalID: 1144816965
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_22
+      name: ward.bolt_18
       rect:
         serializedVersion: 2
-        x: 2500
-        y: 4
-        width: 828
-        height: 384
-      alignment: 9
-      pivot: {x: 0.3115942, y: 0.011979166}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1eb824d83ec29ba49bea08cfbde98cc9
-      internalID: -1696791656
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.bolt_23
-      rect:
-        serializedVersion: 2
-        x: 3332
-        y: 4
-        width: 828
-        height: 384
+        x: 2130
+        y: 436
+        width: 414
+        height: 192
       alignment: 9
       pivot: {x: 0.3188406, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4357240989d99114ea30990b1a65d1c4
-      internalID: 1823026075
+      spriteID: 1807102a84139e04c9a376cdb325c305
+      internalID: -418932926
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_24
+      name: ward.bolt_19
       rect:
         serializedVersion: 2
-        x: 4164
-        y: 4
-        width: 828
-        height: 384
+        x: 2548
+        y: 436
+        width: 414
+        height: 192
       alignment: 9
       pivot: {x: 0.3236715, y: 0.011979166}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ac2e79361b4467419b29b1b9af3e724
-      internalID: 272944017
+      spriteID: 15fda831e87da6241be72565f6b471d2
+      internalID: -371930527
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_25
+      name: ward.bolt_20
       rect:
         serializedVersion: 2
-        x: 4996
-        y: 4
-        width: 820
-        height: 384
+        x: 3382
+        y: 436
+        width: 410
+        height: 192
       alignment: 9
       pivot: {x: 0.32439023, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd020c6fef98ed74ca2d2a7be9472b3a
-      internalID: 1212048191
+      spriteID: c7ed2e7d87b6c1541a6b4e0a1e4db8ce
+      internalID: 697400864
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_26
+      name: ward.bolt_21
       rect:
         serializedVersion: 2
-        x: 1756
-        y: 392
-        width: 800
-        height: 388
-      alignment: 9
-      pivot: {x: 0.3275, y: 0.01443299}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0315776fd03c098428e346a8fbb7623f
-      internalID: -643053664
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.bolt_27
-      rect:
-        serializedVersion: 2
-        x: 4248
-        y: 804
-        width: 776
-        height: 392
+        x: 2598
+        y: 226
+        width: 388
+        height: 196
       alignment: 9
       pivot: {x: 0.33118558, y: 0.016836734}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3313409aa06e09a44a53b664498546b7
-      internalID: 779458477
+      spriteID: cfbf55ff32129b84c899d8017d3766cd
+      internalID: -1724078028
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_28
+      name: ward.bolt_22
       rect:
         serializedVersion: 2
-        x: 2756
-        y: 800
-        width: 752
-        height: 396
+        x: 1848
+        y: 226
+        width: 376
+        height: 198
       alignment: 9
       pivot: {x: 0.33909574, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3e60237945a5ab4bb3c28b299888f0c
-      internalID: -749829651
+      spriteID: cce4fd179d529ba48974a60c54d6736a
+      internalID: -1813242944
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_29
+      name: ward.bolt_23
       rect:
         serializedVersion: 2
-        x: 3512
-        y: 800
-        width: 732
-        height: 396
+        x: 2228
+        y: 226
+        width: 366
+        height: 198
       alignment: 9
       pivot: {x: 0.34699455, y: 0.014141414}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14e4f7844248d9442862ab4fda69d19c
-      internalID: 1787581638
+      spriteID: e488be10dd4b3284e8a9c0ae1775eedd
+      internalID: -1383446436
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_30
+      name: ward.bolt_24
       rect:
         serializedVersion: 2
-        x: 2032
-        y: 796
-        width: 720
-        height: 400
+        x: 1484
+        y: 226
+        width: 360
+        height: 200
       alignment: 9
       pivot: {x: 0.35555556, y: 0.014}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c5f890391e602441b42b880201d7abc
-      internalID: 983670701
+      spriteID: fb8bdfd30e77fb74b9e8fb7f94f66e62
+      internalID: 786913781
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_31
+      name: ward.bolt_25
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 788
-        width: 716
-        height: 408
+        x: 1122
+        y: 226
+        width: 358
+        height: 204
       alignment: 9
       pivot: {x: 0.36871508, y: 0.016176471}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb96c7a1e9f51b74f8a8183982916988
-      internalID: 789287506
+      spriteID: c227f19f0a951be42a767511d2d37283
+      internalID: 1772243675
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_32
+      name: ward.bolt_26
       rect:
         serializedVersion: 2
-        x: 596
-        y: 784
-        width: 712
-        height: 412
+        x: 3182
+        y: 2
+        width: 356
+        height: 206
       alignment: 9
       pivot: {x: 0.37921348, y: 0.011165049}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64297b949c5124b4fb9d187f6d99d573
-      internalID: 830342018
+      spriteID: d6716f6bc3cbf6a48b3da5eca2092c96
+      internalID: -175826593
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_33
+      name: ward.bolt_27
       rect:
         serializedVersion: 2
-        x: 564
-        y: 1200
-        width: 704
-        height: 420
-      alignment: 9
-      pivot: {x: 0.3877841, y: 0.015714286}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 33388d98f46cf58448d84e0d45b912f2
-      internalID: 1097067672
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.bolt_34
-      rect:
-        serializedVersion: 2
-        x: 5188
-        y: 1640
-        width: 700
-        height: 424
+        x: 1980
+        y: 2
+        width: 350
+        height: 212
       alignment: 9
       pivot: {x: 0.39285713, y: 0.013207547}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f1f57742a7f3d6a40a74413ca89cd9a9
-      internalID: -816102405
+      spriteID: 984af712da5b9b5499b0bd5192a76b78
+      internalID: 977438788
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_35
+      name: ward.bolt_28
       rect:
         serializedVersion: 2
-        x: 3920
-        y: 1636
-        width: 688
-        height: 428
+        x: 1632
+        y: 2
+        width: 344
+        height: 214
       alignment: 9
       pivot: {x: 0.39534885, y: 0.010747664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bcdd1c817341c8e4aa215bd175542841
-      internalID: -1952831523
+      spriteID: 3edb125655a0a6e4a80abd64f34d0189
+      internalID: -1157422561
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_36
+      name: ward.bolt_29
       rect:
         serializedVersion: 2
-        x: 3244
-        y: 1632
-        width: 672
-        height: 432
-      alignment: 9
-      pivot: {x: 0.39880952, y: 0.010648148}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1b5e36cca49237c479c30d57e8a1ebd3
-      internalID: 1860152994
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.bolt_37
-      rect:
-        serializedVersion: 2
-        x: 1920
-        y: 1628
-        width: 664
-        height: 436
+        x: 334
+        y: 2
+        width: 332
+        height: 218
       alignment: 9
       pivot: {x: 0.3990964, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 627cfa8b2dd65ce4c80a2b1ad89eb285
-      internalID: 658095629
+      spriteID: 26cfd69dd2fbc804ca3102df8da378eb
+      internalID: -677860285
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_38
+      name: ward.bolt_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1624
-        width: 656
-        height: 440
+        x: 2
+        y: 2
+        width: 328
+        height: 220
       alignment: 9
       pivot: {x: 0.39634147, y: 0.012727273}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3417e60a3cd87be4ca5aa125543e2e04
-      internalID: -2038928291
+      spriteID: a228aa9832d992345a64c4f88ad646db
+      internalID: -1017274720
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.bolt_39
+      name: ward.bolt_31
       rect:
         serializedVersion: 2
-        x: 2588
-        y: 1628
-        width: 652
-        height: 436
+        x: 670
+        y: 2
+        width: 326
+        height: 218
       alignment: 9
       pivot: {x: 0.39263803, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dd1ff85e527295c4f891f424adcf0ae6
-      internalID: 1487161693
+      spriteID: 923881cb5d2e5db45a0faaacd84e16d8
+      internalID: -1936360788
       vertices: []
       indices: 
       edges: []
@@ -1022,29 +859,21 @@ TextureImporter:
       ward.bolt_14: 1625591248
       ward.bolt_15: -406583430
       ward.bolt_16: 843544219
-      ward.bolt_17: 438443797
-      ward.bolt_18: 925555506
-      ward.bolt_19: 1738505703
-      ward.bolt_20: 1911937673
-      ward.bolt_21: 45698147
-      ward.bolt_22: -1696791656
-      ward.bolt_23: 1823026075
-      ward.bolt_24: 272944017
-      ward.bolt_25: 1212048191
-      ward.bolt_26: -643053664
-      ward.bolt_27: 779458477
-      ward.bolt_28: -749829651
-      ward.bolt_29: 1787581638
-      ward.bolt_30: 983670701
-      ward.bolt_31: 789287506
-      ward.bolt_32: 830342018
-      ward.bolt_33: 1097067672
-      ward.bolt_34: -816102405
-      ward.bolt_35: -1952831523
-      ward.bolt_36: 1860152994
-      ward.bolt_37: 658095629
-      ward.bolt_38: -2038928291
-      ward.bolt_39: 1487161693
+      ward.bolt_17: 1144816965
+      ward.bolt_18: -418932926
+      ward.bolt_19: -371930527
+      ward.bolt_20: 697400864
+      ward.bolt_21: -1724078028
+      ward.bolt_22: -1813242944
+      ward.bolt_23: -1383446436
+      ward.bolt_24: 786913781
+      ward.bolt_25: 1772243675
+      ward.bolt_26: -175826593
+      ward.bolt_27: 977438788
+      ward.bolt_28: -1157422561
+      ward.bolt_29: -677860285
+      ward.bolt_30: -1017274720
+      ward.bolt_31: -1936360788
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

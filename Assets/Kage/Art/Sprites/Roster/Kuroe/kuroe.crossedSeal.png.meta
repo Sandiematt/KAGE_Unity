@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kuroe.crossedSeal_00
       rect:
         serializedVersion: 2
-        x: 3224
-        y: 2568
-        width: 564
-        height: 564
+        x: 1402
+        y: 378
+        width: 282
+        height: 282
       alignment: 9
       pivot: {x: 0.47340426, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kuroe.crossedSeal_01
       rect:
         serializedVersion: 2
-        x: 4956
-        y: 2580
-        width: 524
-        height: 552
+        x: 1982
+        y: 378
+        width: 262
+        height: 276
       alignment: 9
       pivot: {x: 0.509542, y: 0.010144928}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kuroe.crossedSeal_02
       rect:
         serializedVersion: 2
-        x: 2272
-        y: 2492
-        width: 436
-        height: 640
+        x: 1564
+        y: 2
+        width: 206
+        height: 364
       alignment: 9
-      pivot: {x: 0.5619266, y: 0.0103125}
+      pivot: {x: 0.565534, y: 0.009065934}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kuroe.crossedSeal_03
       rect:
         serializedVersion: 2
-        x: 4540
-        y: 3160
-        width: 412
-        height: 728
+        x: 666
+        y: 2
+        width: 204
+        height: 372
       alignment: 9
-      pivot: {x: 0.565534, y: 0.009065934}
+      pivot: {x: 0.5539216, y: 0.0048387097}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kuroe.crossedSeal_04
       rect:
         serializedVersion: 2
-        x: 496
-        y: 3144
-        width: 408
-        height: 744
+        x: 246
+        y: 2
+        width: 206
+        height: 372
       alignment: 9
-      pivot: {x: 0.5539216, y: 0.0048387097}
+      pivot: {x: 0.5485437, y: 0.006182796}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kuroe.crossedSeal_05
       rect:
         serializedVersion: 2
-        x: 908
-        y: 3144
-        width: 412
-        height: 744
+        x: 456
+        y: 2
+        width: 206
+        height: 372
       alignment: 9
-      pivot: {x: 0.5485437, y: 0.006182796}
+      pivot: {x: 0.55097085, y: 0.0075268815}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kuroe.crossedSeal_06
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 3144
-        width: 412
-        height: 744
+        x: 874
+        y: 2
+        width: 206
+        height: 370
       alignment: 9
-      pivot: {x: 0.55097085, y: 0.0075268815}
+      pivot: {x: 0.55097085, y: 0.008918919}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kuroe.crossedSeal_07
       rect:
         serializedVersion: 2
-        x: 2224
-        y: 3148
-        width: 412
-        height: 740
+        x: 1346
+        y: 2
+        width: 214
+        height: 366
       alignment: 9
-      pivot: {x: 0.55097085, y: 0.004864865}
+      pivot: {x: 0.55607474, y: 0.004918033}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kuroe.crossedSeal_08
       rect:
         serializedVersion: 2
-        x: 2640
-        y: 3148
-        width: 412
-        height: 740
+        x: 852
+        y: 378
+        width: 254
+        height: 300
       alignment: 9
-      pivot: {x: 0.55097085, y: 0.008918919}
+      pivot: {x: 0.6043307, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kuroe.crossedSeal_09
       rect:
         serializedVersion: 2
-        x: 3588
-        y: 3156
-        width: 428
-        height: 732
+        x: 1916
+        y: 1746
+        width: 394
+        height: 190
       alignment: 9
-      pivot: {x: 0.55607474, y: 0.004918033}
+      pivot: {x: 0.3604061, y: -0.0063157897}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kuroe.crossedSeal_10
       rect:
         serializedVersion: 2
-        x: 2712
-        y: 2532
-        width: 508
-        height: 600
+        x: 1146
+        y: 1746
+        width: 382
+        height: 198
       alignment: 9
-      pivot: {x: 0.6043307, y: 0.009333333}
+      pivot: {x: 0.35078534, y: 0.0065656565}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kuroe.crossedSeal_11
       rect:
         serializedVersion: 2
-        x: 760
-        y: 8
-        width: 700
-        height: 408
+        x: 1532
+        y: 1746
+        width: 380
+        height: 198
       alignment: 9
-      pivot: {x: 0.43142858, y: 0.00882353}
+      pivot: {x: 0.34736842, y: 0.0065656565}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kuroe.crossedSeal_12
       rect:
         serializedVersion: 2
-        x: 5280
-        y: 36
-        width: 788
-        height: 380
+        x: 764
+        y: 1746
+        width: 378
+        height: 200
       alignment: 9
-      pivot: {x: 0.3604061, y: -0.0063157897}
+      pivot: {x: 0.34391534, y: 0.0015}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kuroe.crossedSeal_13
       rect:
         serializedVersion: 2
-        x: 2984
-        y: 20
-        width: 764
-        height: 396
+        x: 382
+        y: 1746
+        width: 378
+        height: 202
       alignment: 9
-      pivot: {x: 0.35078534, y: 0.0065656565}
+      pivot: {x: 0.34126985, y: -0.000990099}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kuroe.crossedSeal_14
       rect:
         serializedVersion: 2
-        x: 3752
-        y: 20
-        width: 760
-        height: 396
+        x: 2
+        y: 1746
+        width: 376
+        height: 206
       alignment: 9
-      pivot: {x: 0.34736842, y: 0.0065656565}
+      pivot: {x: 0.33776596, y: -0.0009708738}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kuroe.crossedSeal_15
       rect:
         serializedVersion: 2
-        x: 4516
-        y: 20
-        width: 760
-        height: 396
+        x: 1622
+        y: 1494
+        width: 384
+        height: 214
       alignment: 9
-      pivot: {x: 0.34473684, y: -0.001010101}
+      pivot: {x: 0.3450521, y: -0.031308413}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kuroe.crossedSeal_16
       rect:
         serializedVersion: 2
-        x: 2224
-        y: 16
-        width: 756
-        height: 400
+        x: 2010
+        y: 1494
+        width: 402
+        height: 210
       alignment: 9
-      pivot: {x: 0.34391534, y: 0.0015}
+      pivot: {x: 0.37562189, y: -0.017619047}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kuroe.crossedSeal_17
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 12
-        width: 756
-        height: 404
+        x: 1226
+        y: 1494
+        width: 392
+        height: 218
       alignment: 9
-      pivot: {x: 0.34126985, y: -0.000990099}
+      pivot: {x: 0.3890306, y: -0.012385321}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kuroe.crossedSeal_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 752
-        height: 412
+        x: 350
+        y: 714
+        width: 340
+        height: 266
       alignment: 9
-      pivot: {x: 0.33776596, y: -0.0009708738}
+      pivot: {x: 0.45441177, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kuroe.crossedSeal_19
       rect:
         serializedVersion: 2
-        x: 2440
-        y: 476
-        width: 736
-        height: 436
+        x: 1084
+        y: 2
+        width: 258
+        height: 366
       alignment: 9
-      pivot: {x: 0.33152175, y: -0.003211009}
+      pivot: {x: 0.622093, y: 0.009016394}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: kuroe.crossedSeal_20
       rect:
         serializedVersion: 2
-        x: 3968
-        y: 484
-        width: 768
-        height: 428
+        x: 570
+        y: 378
+        width: 278
+        height: 332
       alignment: 9
-      pivot: {x: 0.3450521, y: -0.031308413}
+      pivot: {x: 0.6672662, y: 0.008433735}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: kuroe.crossedSeal_21
       rect:
         serializedVersion: 2
-        x: 4740
-        y: 492
-        width: 804
-        height: 420
+        x: 2
+        y: 378
+        width: 280
+        height: 332
       alignment: 9
-      pivot: {x: 0.37562189, y: -0.017619047}
+      pivot: {x: 0.67142856, y: 0.008433735}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: kuroe.crossedSeal_22
       rect:
         serializedVersion: 2
-        x: 3180
-        y: 476
-        width: 784
-        height: 436
+        x: 286
+        y: 378
+        width: 280
+        height: 332
       alignment: 9
-      pivot: {x: 0.3890306, y: -0.012385321}
+      pivot: {x: 0.675, y: 0.006927711}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: kuroe.crossedSeal_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1932
-        width: 680
-        height: 532
+        x: 1774
+        y: 2
+        width: 282
+        height: 332
       alignment: 9
-      pivot: {x: 0.45441177, y: 0.010526316}
+      pivot: {x: 0.677305, y: 0.006927711}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: kuroe.crossedSeal_24
       rect:
         serializedVersion: 2
-        x: 3056
-        y: 3148
-        width: 528
-        height: 740
+        x: 2060
+        y: 2
+        width: 282
+        height: 332
       alignment: 9
-      pivot: {x: 0.6003788, y: 0.004864865}
+      pivot: {x: 0.6826241, y: 0.006927711}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: kuroe.crossedSeal_25
       rect:
         serializedVersion: 2
-        x: 4020
-        y: 3156
-        width: 516
-        height: 732
+        x: 2
+        y: 2
+        width: 240
+        height: 372
       alignment: 9
-      pivot: {x: 0.622093, y: 0.009016394}
+      pivot: {x: 0.62708336, y: 0.0034946236}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,186 +700,10 @@ TextureImporter:
       name: kuroe.crossedSeal_26
       rect:
         serializedVersion: 2
-        x: 4956
-        y: 3224
-        width: 556
-        height: 664
-      alignment: 9
-      pivot: {x: 0.6672662, y: 0.008433735}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5d34214fe2080cf42b22de38a70f3c30
-      internalID: 1444354999
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_27
-      rect:
-        serializedVersion: 2
-        x: 5516
-        y: 3224
-        width: 560
-        height: 664
-      alignment: 9
-      pivot: {x: 0.67142856, y: 0.008433735}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dbe60de207e110f48b430293937c8072
-      internalID: -187780304
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_28
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2468
-        width: 560
-        height: 664
-      alignment: 9
-      pivot: {x: 0.675, y: 0.006927711}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8292f8a12ed7e0540b235ace44698e98
-      internalID: -678437010
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_29
-      rect:
-        serializedVersion: 2
-        x: 568
-        y: 2468
-        width: 564
-        height: 664
-      alignment: 9
-      pivot: {x: 0.67375886, y: 0.006927711}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3fefac67c4c8b554889405828ba4dfdb
-      internalID: 1200738003
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_30
-      rect:
-        serializedVersion: 2
-        x: 1136
-        y: 2468
-        width: 564
-        height: 664
-      alignment: 9
-      pivot: {x: 0.677305, y: 0.006927711}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e86f34e3595326c4090f2ca4e8e92c2a
-      internalID: -285755547
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_31
-      rect:
-        serializedVersion: 2
-        x: 1704
-        y: 2468
-        width: 564
-        height: 664
-      alignment: 9
-      pivot: {x: 0.6826241, y: 0.006927711}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 06739aba77e8aa64ebaa1bb0542d0922
-      internalID: -1030135212
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_32
-      rect:
-        serializedVersion: 2
-        x: 1740
-        y: 3144
-        width: 480
-        height: 744
-      alignment: 9
-      pivot: {x: 0.62708336, y: 0.0034946236}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7eb70585c07fa5241860ed9f9822f6e4
-      internalID: -1532527413
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_33
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3136
-        width: 488
-        height: 752
-      alignment: 9
-      pivot: {x: 0.63729507, y: 0.008776596}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aae0013d8bc703645a472cba5a514d05
-      internalID: -553248338
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_34
-      rect:
-        serializedVersion: 2
-        x: 688
-        y: 1932
-        width: 688
-        height: 532
+        x: 2
+        y: 714
+        width: 344
+        height: 266
       alignment: 9
       pivot: {x: 0.45494187, y: 0.006766917}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18b5cbb23ed8a654d96912d28ea7c4a2
-      internalID: 443064935
+      spriteID: 417acf873b38337448b4391795863f70
+      internalID: -232046118
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_35
+      name: kuroe.crossedSeal_27
       rect:
         serializedVersion: 2
-        x: 820
-        y: 424
-        width: 800
-        height: 488
+        x: 822
+        y: 1494
+        width: 400
+        height: 244
       alignment: 9
       pivot: {x: 0.39875, y: 0.011475409}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e89879d8303c2784b89c3536cf81efb6
-      internalID: 1507297678
+      spriteID: 60058c379f8049f4388668c40ba3d44b
+      internalID: -401668840
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_36
+      name: kuroe.crossedSeal_28
       rect:
         serializedVersion: 2
-        x: 1624
-        y: 424
-        width: 812
-        height: 488
+        x: 412
+        y: 1494
+        width: 406
+        height: 244
       alignment: 9
       pivot: {x: 0.40270936, y: 0.011475409}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc505d2aec217154b9841688fa3dbe88
-      internalID: -1307680155
+      spriteID: bc3d13635b29e3f48a5658a288c28ca1
+      internalID: 1862580058
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_37
+      name: kuroe.crossedSeal_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 420
-        width: 812
-        height: 492
-      alignment: 9
-      pivot: {x: 0.4051724, y: 0.011382114}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d18fd1cac6b14742a242a2c04ef0eb6
-      internalID: 1264347696
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_38
-      rect:
-        serializedVersion: 2
-        x: 4064
-        y: 920
-        width: 812
-        height: 496
+        x: 1634
+        y: 1240
+        width: 406
+        height: 248
       alignment: 9
       pivot: {x: 0.40270936, y: 0.011290323}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb90630afda833b4b8abdd739e210138
-      internalID: 2056721343
+      spriteID: 79d07878340ad6e4c86974a8d3ff2fb0
+      internalID: -1589249335
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_39
+      name: kuroe.crossedSeal_30
       rect:
         serializedVersion: 2
-        x: 4880
-        y: 920
-        width: 812
-        height: 496
+        x: 2
+        y: 1494
+        width: 406
+        height: 248
       alignment: 9
       pivot: {x: 0.39901477, y: 0.0052419356}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4c84120b4d1759e4c8b071bf1a474afb
-      internalID: -219169635
+      spriteID: a389705e18d5cc44ca40a5cf34aa4496
+      internalID: 1391340924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_40
+      name: kuroe.crossedSeal_31
       rect:
         serializedVersion: 2
-        x: 5324
-        y: 1428
-        width: 808
-        height: 500
+        x: 1958
+        y: 984
+        width: 404
+        height: 250
       alignment: 9
       pivot: {x: 0.39975247, y: 0.0112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 373e5d279ae77a548827b51cd1474f06
-      internalID: 20806795
+      spriteID: b2e802d7cf5af70499c3b92b6c836ca3
+      internalID: 1886335120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_41
+      name: kuroe.crossedSeal_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 916
-        width: 808
-        height: 500
+        x: 2
+        y: 1240
+        width: 404
+        height: 250
       alignment: 9
       pivot: {x: 0.39851484, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4045134090161ee479efdb1de6744ab6
-      internalID: -2038912040
+      spriteID: 2910db0fd180f2c41b9d6f0a61b1f2d8
+      internalID: -566304540
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_42
+      name: kuroe.crossedSeal_33
       rect:
         serializedVersion: 2
-        x: 816
-        y: 916
-        width: 808
-        height: 500
-      alignment: 9
-      pivot: {x: 0.39851484, y: 0.0092}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6fec894bbcc3a0d4193ba60ce7de098f
-      internalID: 1512199390
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_43
-      rect:
-        serializedVersion: 2
-        x: 1628
-        y: 916
-        width: 808
-        height: 500
+        x: 410
+        y: 1240
+        width: 404
+        height: 250
       alignment: 9
       pivot: {x: 0.39851484, y: 0.0072}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91f02189fa017644a955c0f58fb68cbe
-      internalID: 168986464
+      spriteID: 1484595cc8f1a7644972665b2213176e
+      internalID: 386426663
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_44
+      name: kuroe.crossedSeal_34
       rect:
         serializedVersion: 2
-        x: 2440
-        y: 916
-        width: 808
-        height: 500
+        x: 818
+        y: 1240
+        width: 404
+        height: 250
       alignment: 9
       pivot: {x: 0.39851484, y: 0.0072}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cffd2ecdc6e6f0e48bb8448bdec0bedb
-      internalID: -1986519211
+      spriteID: 11d4e5e3055516e4e901e807f15ada72
+      internalID: -1314311980
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_45
+      name: kuroe.crossedSeal_35
       rect:
         serializedVersion: 2
-        x: 3252
-        y: 916
-        width: 808
-        height: 500
+        x: 1226
+        y: 1240
+        width: 404
+        height: 250
       alignment: 9
       pivot: {x: 0.39727724, y: 0.0072}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0d9ec3a4b823a34da880ea6dd827cbd
-      internalID: 1624472755
+      spriteID: 7a3df4641bb6cda4eb14cde171eb1df4
+      internalID: 1074055003
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_46
+      name: kuroe.crossedSeal_36
       rect:
         serializedVersion: 2
-        x: 620
-        y: 1424
-        width: 808
-        height: 504
+        x: 826
+        y: 984
+        width: 404
+        height: 252
       alignment: 9
       pivot: {x: 0.39727724, y: 0.013095238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb87a51b728494047b8465610a38633f
-      internalID: 755917347
+      spriteID: f9f567375a4320847b5baed81de81178
+      internalID: 261413924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_47
+      name: kuroe.crossedSeal_37
       rect:
         serializedVersion: 2
-        x: 1432
-        y: 1424
-        width: 808
-        height: 504
+        x: 1234
+        y: 984
+        width: 404
+        height: 252
       alignment: 9
       pivot: {x: 0.39727724, y: 0.013095238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a07469d874dd3c243aff1f702435516a
-      internalID: -1527920392
+      spriteID: 1d955950eb8ff374bb1f5bec7c34e750
+      internalID: 1200155531
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_48
+      name: kuroe.crossedSeal_38
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 1424
-        width: 808
-        height: 504
-      alignment: 9
-      pivot: {x: 0.39727724, y: 0.013095238}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 886e193a00461be4e812390cc4baea9f
-      internalID: -2141530686
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_49
-      rect:
-        serializedVersion: 2
-        x: 3056
-        y: 1424
-        width: 816
-        height: 504
+        x: 2
+        y: 984
+        width: 408
+        height: 252
       alignment: 9
       pivot: {x: 0.39583334, y: 0.0091269845}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f51de6e863435e4983b52b06ef387cb
-      internalID: -170301093
+      spriteID: 0a740e8b7b72919488aa06c104340ecd
+      internalID: 677090183
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_50
+      name: kuroe.crossedSeal_39
       rect:
         serializedVersion: 2
-        x: 3876
-        y: 1424
-        width: 816
-        height: 504
+        x: 414
+        y: 984
+        width: 408
+        height: 252
       alignment: 9
       pivot: {x: 0.3970588, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62b2d274b9b26434494174e142f29c40
-      internalID: -2050495227
+      spriteID: b11d682ce8da14d4dbdb82c6f0c4d12b
+      internalID: 261194415
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_51
+      name: kuroe.crossedSeal_40
       rect:
         serializedVersion: 2
-        x: 4892
-        y: 1956
-        width: 808
-        height: 508
-      alignment: 9
-      pivot: {x: 0.38613862, y: 0.011023622}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5533ca0a76bc8ff4487c2da2b2b613ca
-      internalID: 1631107929
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_52
-      rect:
-        serializedVersion: 2
-        x: 4096
-        y: 1952
-        width: 792
-        height: 512
+        x: 1728
+        y: 714
+        width: 396
+        height: 256
       alignment: 9
       pivot: {x: 0.39267677, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 245cfdd69feaed845aec75e19e841ec7
-      internalID: -467516909
+      spriteID: 0896d096fc57e63498add355bf920461
+      internalID: -1370425223
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_53
+      name: kuroe.crossedSeal_41
       rect:
         serializedVersion: 2
-        x: 2684
-        y: 1944
-        width: 748
-        height: 520
+        x: 1350
+        y: 714
+        width: 374
+        height: 260
       alignment: 9
       pivot: {x: 0.40240642, y: 0.012692308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d4381f3abb4c2b749855939471b2fa9c
-      internalID: 642513744
+      spriteID: 3f72d0f7b5aef0440b550bbddd8090df
+      internalID: 1545523553
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_54
+      name: kuroe.crossedSeal_42
       rect:
         serializedVersion: 2
-        x: 1380
-        y: 1940
-        width: 696
-        height: 524
+        x: 694
+        y: 714
+        width: 348
+        height: 262
       alignment: 9
       pivot: {x: 0.40948275, y: 0.01259542}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f343479114c195643a2375ad684c1d04
-      internalID: -1203774509
+      spriteID: 0c086bfbe5942b845b869b5e56dcb9b4
+      internalID: 1627284466
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_55
+      name: kuroe.crossedSeal_43
       rect:
         serializedVersion: 2
-        x: 3436
-        y: 1948
-        width: 656
-        height: 516
-      alignment: 9
-      pivot: {x: 0.41463414, y: 0.012790698}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e4739b4995adf5640a6d81dd02cd3418
-      internalID: -1546152889
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_56
-      rect:
-        serializedVersion: 2
-        x: 4696
-        y: 1424
-        width: 624
-        height: 504
+        x: 1642
+        y: 984
+        width: 312
+        height: 252
       alignment: 9
       pivot: {x: 0.4246795, y: 0.0091269845}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 469136ce6d6514848a7d5eeff85986dc
-      internalID: -1608393659
+      spriteID: 621a30ea53dba384697e333fbdafd1d6
+      internalID: 1460788526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_57
+      name: kuroe.crossedSeal_44
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1420
-        width: 612
-        height: 508
+        x: 2128
+        y: 714
+        width: 306
+        height: 254
       alignment: 9
       pivot: {x: 0.42973855, y: 0.011023622}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 131d3ad93f73c40468908100af6e3d63
-      internalID: -922267254
+      spriteID: 9b807535e90458b478754c06660f915c
+      internalID: 553731518
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_58
+      name: kuroe.crossedSeal_45
       rect:
         serializedVersion: 2
-        x: 2080
-        y: 1940
-        width: 600
-        height: 524
+        x: 1046
+        y: 714
+        width: 300
+        height: 262
       alignment: 9
       pivot: {x: 0.43333334, y: 0.006870229}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,42 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: baba581f9bd53344494dc0eed997f810
-      internalID: -1158008545
+      spriteID: 32c203301ce461e40b19a4bc3b103ce5
+      internalID: 653231317
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_59
+      name: kuroe.crossedSeal_46
       rect:
         serializedVersion: 2
-        x: 5484
-        y: 2588
-        width: 588
-        height: 544
-      alignment: 9
-      pivot: {x: 0.44047618, y: 0.008455883}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 031ac5bc847734a4186b3f6219013a18
-      internalID: -715949420
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.crossedSeal_60
-      rect:
-        serializedVersion: 2
-        x: 4372
-        y: 2576
-        width: 580
-        height: 556
+        x: 1688
+        y: 378
+        width: 290
+        height: 278
       alignment: 9
       pivot: {x: 0.44827586, y: 0.00647482}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: db15d7df7628ac540a31934584e9ac9c
-      internalID: 593796422
+      spriteID: 6480f7a43e2108944bcdf7b7b9bafc48
+      internalID: 274972546
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.crossedSeal_61
+      name: kuroe.crossedSeal_47
       rect:
         serializedVersion: 2
-        x: 3792
-        y: 2568
-        width: 576
-        height: 564
+        x: 1110
+        y: 378
+        width: 288
+        height: 282
       alignment: 9
       pivot: {x: 0.45833334, y: 0.008156029}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,8 +1174,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f26feea1987543543b46082689e5600d
-      internalID: -1978254459
+      spriteID: 02f4b125aa70a91478661f28d1d3ace7
+      internalID: 1259928284
       vertices: []
       indices: 
       edges: []
@@ -1515,42 +1220,28 @@ TextureImporter:
       kuroe.crossedSeal_23: -1713582627
       kuroe.crossedSeal_24: 498847872
       kuroe.crossedSeal_25: -887392589
-      kuroe.crossedSeal_26: 1444354999
-      kuroe.crossedSeal_27: -187780304
-      kuroe.crossedSeal_28: -678437010
-      kuroe.crossedSeal_29: 1200738003
-      kuroe.crossedSeal_30: -285755547
-      kuroe.crossedSeal_31: -1030135212
-      kuroe.crossedSeal_32: -1532527413
-      kuroe.crossedSeal_33: -553248338
-      kuroe.crossedSeal_34: 443064935
-      kuroe.crossedSeal_35: 1507297678
-      kuroe.crossedSeal_36: -1307680155
-      kuroe.crossedSeal_37: 1264347696
-      kuroe.crossedSeal_38: 2056721343
-      kuroe.crossedSeal_39: -219169635
-      kuroe.crossedSeal_40: 20806795
-      kuroe.crossedSeal_41: -2038912040
-      kuroe.crossedSeal_42: 1512199390
-      kuroe.crossedSeal_43: 168986464
-      kuroe.crossedSeal_44: -1986519211
-      kuroe.crossedSeal_45: 1624472755
-      kuroe.crossedSeal_46: 755917347
-      kuroe.crossedSeal_47: -1527920392
-      kuroe.crossedSeal_48: -2141530686
-      kuroe.crossedSeal_49: -170301093
-      kuroe.crossedSeal_50: -2050495227
-      kuroe.crossedSeal_51: 1631107929
-      kuroe.crossedSeal_52: -467516909
-      kuroe.crossedSeal_53: 642513744
-      kuroe.crossedSeal_54: -1203774509
-      kuroe.crossedSeal_55: -1546152889
-      kuroe.crossedSeal_56: -1608393659
-      kuroe.crossedSeal_57: -922267254
-      kuroe.crossedSeal_58: -1158008545
-      kuroe.crossedSeal_59: -715949420
-      kuroe.crossedSeal_60: 593796422
-      kuroe.crossedSeal_61: -1978254459
+      kuroe.crossedSeal_26: -232046118
+      kuroe.crossedSeal_27: -401668840
+      kuroe.crossedSeal_28: 1862580058
+      kuroe.crossedSeal_29: -1589249335
+      kuroe.crossedSeal_30: 1391340924
+      kuroe.crossedSeal_31: 1886335120
+      kuroe.crossedSeal_32: -566304540
+      kuroe.crossedSeal_33: 386426663
+      kuroe.crossedSeal_34: -1314311980
+      kuroe.crossedSeal_35: 1074055003
+      kuroe.crossedSeal_36: 261413924
+      kuroe.crossedSeal_37: 1200155531
+      kuroe.crossedSeal_38: 677090183
+      kuroe.crossedSeal_39: 261194415
+      kuroe.crossedSeal_40: -1370425223
+      kuroe.crossedSeal_41: 1545523553
+      kuroe.crossedSeal_42: 1627284466
+      kuroe.crossedSeal_43: 1460788526
+      kuroe.crossedSeal_44: 553731518
+      kuroe.crossedSeal_45: 653231317
+      kuroe.crossedSeal_46: 274972546
+      kuroe.crossedSeal_47: 1259928284
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: DropWeapon_00
       rect:
         serializedVersion: 2
-        x: 1516
-        y: 36
-        width: 276
-        height: 360
+        x: 1334
+        y: 220
+        width: 138
+        height: 180
       alignment: 9
       pivot: {x: 0.5036232, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: DropWeapon_01
       rect:
         serializedVersion: 2
-        x: 1796
-        y: 44
-        width: 288
-        height: 352
+        x: 1476
+        y: 220
+        width: 144
+        height: 176
       alignment: 9
       pivot: {x: 0.4965278, y: 0.014204546}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: DropWeapon_02
       rect:
         serializedVersion: 2
-        x: 2088
-        y: 52
-        width: 300
-        height: 344
+        x: 1624
+        y: 220
+        width: 150
+        height: 172
       alignment: 9
       pivot: {x: 0.49, y: 0.014534884}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: DropWeapon_03
       rect:
         serializedVersion: 2
-        x: 2392
-        y: 64
-        width: 312
-        height: 332
+        x: 1778
+        y: 220
+        width: 156
+        height: 166
       alignment: 9
       pivot: {x: 0.48397437, y: 0.009036144}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: DropWeapon_04
       rect:
         serializedVersion: 2
-        x: 2708
-        y: 72
-        width: 320
-        height: 324
+        x: 1938
+        y: 220
+        width: 160
+        height: 162
       alignment: 9
       pivot: {x: 0.48125, y: 0.012345679}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: DropWeapon_05
       rect:
         serializedVersion: 2
-        x: 3032
-        y: 84
-        width: 332
-        height: 312
+        x: 2102
+        y: 220
+        width: 166
+        height: 156
       alignment: 9
       pivot: {x: 0.4759036, y: 0.012820513}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,12 +260,12 @@ TextureImporter:
       name: DropWeapon_06
       rect:
         serializedVersion: 2
-        x: 3368
-        y: 96
-        width: 344
-        height: 300
+        x: 1174
+        y: 220
+        width: 156
+        height: 182
       alignment: 9
-      pivot: {x: 0.4738372, y: 0.013333334}
+      pivot: {x: 0.4871795, y: 0.013736264}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: DropWeapon_07
       rect:
         serializedVersion: 2
-        x: 1200
-        y: 32
-        width: 312
-        height: 364
+        x: 2
+        y: 2
+        width: 142
+        height: 214
       alignment: 9
-      pivot: {x: 0.4871795, y: 0.013736264}
+      pivot: {x: 0.46830985, y: 0.011682243}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: DropWeapon_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 820
-        width: 284
-        height: 428
+        x: 1030
+        y: 220
+        width: 140
+        height: 188
       alignment: 9
-      pivot: {x: 0.46830985, y: 0.011682243}
+      pivot: {x: 0.45714286, y: 0.007978723}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: DropWeapon_09
       rect:
         serializedVersion: 2
-        x: 916
-        y: 20
-        width: 280
-        height: 376
+        x: 880
+        y: 220
+        width: 146
+        height: 192
       alignment: 9
-      pivot: {x: 0.45714286, y: 0.007978723}
+      pivot: {x: 0.46917808, y: 0.015625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: DropWeapon_10
       rect:
         serializedVersion: 2
-        x: 620
-        y: 12
-        width: 292
-        height: 384
+        x: 564
+        y: 220
+        width: 154
+        height: 196
       alignment: 9
-      pivot: {x: 0.46917808, y: 0.015625}
+      pivot: {x: 0.48701298, y: 0.010204081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: DropWeapon_11
       rect:
         serializedVersion: 2
-        x: 316
-        y: 8
-        width: 300
-        height: 388
+        x: 722
+        y: 220
+        width: 154
+        height: 196
       alignment: 9
-      pivot: {x: 0.48, y: 0.012886598}
+      pivot: {x: 0.48701298, y: 0.0127551025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: DropWeapon_12
       rect:
         serializedVersion: 2
-        x: 3260
-        y: 424
-        width: 308
-        height: 392
+        x: 140
+        y: 220
+        width: 144
+        height: 200
       alignment: 9
-      pivot: {x: 0.48701298, y: 0.010204081}
+      pivot: {x: 0.46180555, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: DropWeapon_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 308
-        height: 392
+        x: 1748
+        y: 2
+        width: 126
+        height: 206
       alignment: 9
-      pivot: {x: 0.48701298, y: 0.0127551025}
+      pivot: {x: 0.41269842, y: 0.009708738}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: DropWeapon_14
       rect:
         serializedVersion: 2
-        x: 2424
-        y: 416
-        width: 288
-        height: 400
+        x: 1618
+        y: 2
+        width: 126
+        height: 208
       alignment: 9
-      pivot: {x: 0.46180555, y: 0.0125}
+      pivot: {x: 0.42460316, y: 0.014423077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: DropWeapon_15
       rect:
         serializedVersion: 2
-        x: 788
-        y: 408
-        width: 272
-        height: 408
+        x: 950
+        y: 2
+        width: 126
+        height: 210
       alignment: 9
-      pivot: {x: 0.44485295, y: 0.009803922}
+      pivot: {x: 0.44047618, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: DropWeapon_16
       rect:
         serializedVersion: 2
-        x: 532
-        y: 404
-        width: 252
-        height: 412
+        x: 554
+        y: 2
+        width: 128
+        height: 210
       alignment: 9
-      pivot: {x: 0.41269842, y: 0.009708738}
+      pivot: {x: 0.44140625, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,98 +502,10 @@ TextureImporter:
       name: DropWeapon_17
       rect:
         serializedVersion: 2
-        x: 2652
-        y: 832
-        width: 252
-        height: 416
-      alignment: 9
-      pivot: {x: 0.42460316, y: 0.014423077}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d40ef2869ca1ae94a846fba2101f3b09
-      internalID: 475773347
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropWeapon_18
-      rect:
-        serializedVersion: 2
-        x: 816
-        y: 828
-        width: 252
-        height: 420
-      alignment: 9
-      pivot: {x: 0.44047618, y: 0.014285714}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 802c65ead090dd84c8bf6c9189736723
-      internalID: -811725231
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropWeapon_19
-      rect:
-        serializedVersion: 2
-        x: 1072
-        y: 828
-        width: 256
-        height: 420
-      alignment: 9
-      pivot: {x: 0.44140625, y: 0.00952381}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8a98301b0f654414da90a771a03eae78
-      internalID: 619675579
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropWeapon_20
-      rect:
-        serializedVersion: 2
-        x: 1332
-        y: 828
-        width: 260
-        height: 420
-      alignment: 9
-      pivot: {x: 0.45, y: 0.007142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 50b7b7ce4a5b87549b9f02771088c6ea
-      internalID: 1806315321
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropWeapon_21
-      rect:
-        serializedVersion: 2
-        x: 1596
-        y: 828
-        width: 264
-        height: 420
+        x: 282
+        y: 2
+        width: 132
+        height: 210
       alignment: 9
       pivot: {x: 0.4431818, y: 0.011904762}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0df4040d5116b7e4ab8854eb9a0412ef
-      internalID: 597321622
+      spriteID: 428b411f46bc57444a1566f87f59a858
+      internalID: 1526220467
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_22
+      name: DropWeapon_18
       rect:
         serializedVersion: 2
-        x: 1864
-        y: 828
-        width: 264
-        height: 420
+        x: 418
+        y: 2
+        width: 132
+        height: 210
       alignment: 9
       pivot: {x: 0.4469697, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f392db5015721c647b0d3142257ecbc0
-      internalID: 485723067
+      spriteID: 360d9e7afe2776942bf6ba6a9bb46c90
+      internalID: -1443255029
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_23
+      name: DropWeapon_19
       rect:
         serializedVersion: 2
-        x: 2908
-        y: 832
-        width: 264
-        height: 416
+        x: 1080
+        y: 2
+        width: 132
+        height: 208
       alignment: 9
       pivot: {x: 0.4469697, y: 0.009615385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6cc0a84e16a7cd4881bfdf20653d5fc
-      internalID: -864179631
+      spriteID: 8d876915ed7dbda4dace21c4a0851629
+      internalID: 458415853
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_24
+      name: DropWeapon_20
       rect:
         serializedVersion: 2
-        x: 3176
-        y: 832
-        width: 260
-        height: 416
+        x: 1352
+        y: 2
+        width: 130
+        height: 208
       alignment: 9
       pivot: {x: 0.45384616, y: 0.009615385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28f70caa0861515459ba67a19361251c
-      internalID: 2006366114
+      spriteID: 5d38ea6c0fa5d414b9bf3896b5729195
+      internalID: 775630309
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_25
+      name: DropWeapon_21
       rect:
         serializedVersion: 2
-        x: 3440
-        y: 832
-        width: 256
-        height: 416
-      alignment: 9
-      pivot: {x: 0.4609375, y: 0.009615385}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ab719780fa15297489778b5fed0b7984
-      internalID: 1338586867
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropWeapon_26
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 400
-        width: 256
-        height: 416
+        x: 1486
+        y: 2
+        width: 128
+        height: 208
       alignment: 9
       pivot: {x: 0.46484375, y: 0.009615385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f691cba9dd9a7ef48827d6351b919b3b
-      internalID: 1109891111
+      spriteID: fab008df6a09a674eb721ee5327ceef9
+      internalID: 2131322512
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_27
+      name: DropWeapon_22
       rect:
         serializedVersion: 2
-        x: 2132
-        y: 828
-        width: 256
-        height: 420
+        x: 686
+        y: 2
+        width: 128
+        height: 210
       alignment: 9
       pivot: {x: 0.46484375, y: 0.011904762}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3c8728a21d5e574bb401fb9c0fdf0d4
-      internalID: -1189082593
+      spriteID: 854a82f5445492947bea6c664e050fe5
+      internalID: 113372443
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_28
+      name: DropWeapon_23
       rect:
         serializedVersion: 2
-        x: 2392
-        y: 828
-        width: 256
-        height: 420
+        x: 818
+        y: 2
+        width: 128
+        height: 210
       alignment: 9
       pivot: {x: 0.46484375, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b55f6943e84cf4a4c83062e1a6233653
-      internalID: 1109469431
+      spriteID: 53e3f12d7d01dae4cbe1e6b07f4603ce
+      internalID: -674086627
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_29
+      name: DropWeapon_24
       rect:
         serializedVersion: 2
-        x: 292
-        y: 824
-        width: 256
-        height: 424
-      alignment: 9
-      pivot: {x: 0.46484375, y: 0.009433962}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3e4857ab4ea79404eaa3708a0b118673
-      internalID: -847547483
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropWeapon_30
-      rect:
-        serializedVersion: 2
-        x: 552
-        y: 824
-        width: 260
-        height: 424
+        x: 148
+        y: 2
+        width: 130
+        height: 212
       alignment: 9
       pivot: {x: 0.4653846, y: 0.011792453}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3980a874410c35642a374ae99125f1d6
-      internalID: 1267579384
+      spriteID: 39ad07ff833f3194f8529a7016132fbc
+      internalID: 1032604285
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_31
+      name: DropWeapon_25
       rect:
         serializedVersion: 2
-        x: 264
-        y: 400
-        width: 264
-        height: 416
+        x: 1216
+        y: 2
+        width: 132
+        height: 208
       alignment: 9
       pivot: {x: 0.46969697, y: 0.009615385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 22a7824fb99f024428da60e10d28c02c
-      internalID: 1963949235
+      spriteID: 37f3535d844a1bd45a949b740be762f8
+      internalID: -1512324978
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_32
+      name: DropWeapon_26
       rect:
         serializedVersion: 2
-        x: 1064
-        y: 408
-        width: 268
-        height: 408
+        x: 1878
+        y: 2
+        width: 134
+        height: 204
       alignment: 9
       pivot: {x: 0.4738806, y: 0.007352941}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c2db4fc7412d3c44f881eba411b84c7e
-      internalID: 1500061002
+      spriteID: 51005338e4ffec44bb3c6e4685450553
+      internalID: 959123472
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_33
+      name: DropWeapon_27
       rect:
         serializedVersion: 2
-        x: 1880
-        y: 412
-        width: 268
-        height: 404
-      alignment: 9
-      pivot: {x: 0.4738806, y: 0.014851485}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7114cfbf0d76cbc4f8e95c8f0569c085
-      internalID: 1527989024
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropWeapon_34
-      rect:
-        serializedVersion: 2
-        x: 2716
-        y: 416
-        width: 268
-        height: 400
+        x: 288
+        y: 220
+        width: 134
+        height: 200
       alignment: 9
       pivot: {x: 0.4738806, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf25e12fee65a5441ba95d7a87c8c0e4
-      internalID: -181965372
+      spriteID: 081adf252068b644c8754203fa32065b
+      internalID: -746616655
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_35
+      name: DropWeapon_28
       rect:
         serializedVersion: 2
-        x: 2988
-        y: 416
-        width: 268
-        height: 400
+        x: 426
+        y: 220
+        width: 134
+        height: 200
       alignment: 9
       pivot: {x: 0.4738806, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c726a1b77a2cbe4ba830477d4c6abb5
-      internalID: 1718683053
+      spriteID: d59f76f4c0535134989a593d43eb4e80
+      internalID: -1489345940
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_36
+      name: DropWeapon_29
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 412
-        width: 268
-        height: 404
+        x: 2
+        y: 220
+        width: 134
+        height: 202
       alignment: 9
       pivot: {x: 0.4738806, y: 0.00990099}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 887143bb530405548b4462e1c09892e2
-      internalID: -751847039
+      spriteID: 44f1dabea356f874cbbfd78cc5f8ae79
+      internalID: -1967059042
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_37
+      name: DropWeapon_30
       rect:
         serializedVersion: 2
-        x: 1336
-        y: 408
-        width: 268
-        height: 408
+        x: 2016
+        y: 2
+        width: 134
+        height: 204
       alignment: 9
       pivot: {x: 0.4738806, y: 0.009803922}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 219484446f7c9714e8d3552d33708bf1
-      internalID: 1417824841
+      spriteID: 773ac85eddb458b4ca4c17390da08ec3
+      internalID: -2002449766
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropWeapon_38
+      name: DropWeapon_31
       rect:
         serializedVersion: 2
-        x: 1608
-        y: 408
-        width: 268
-        height: 408
+        x: 2154
+        y: 2
+        width: 134
+        height: 204
       alignment: 9
       pivot: {x: 0.4738806, y: 0.007352941}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5143d71493371954bb866064409a3a66
-      internalID: -110173421
+      spriteID: 8d73889dfa3e71045848e7fab9070508
+      internalID: 801752589
       vertices: []
       indices: 
       edges: []
@@ -1000,28 +859,21 @@ TextureImporter:
       DropWeapon_14: -13937575
       DropWeapon_15: -248756750
       DropWeapon_16: 597579186
-      DropWeapon_17: 475773347
-      DropWeapon_18: -811725231
-      DropWeapon_19: 619675579
-      DropWeapon_20: 1806315321
-      DropWeapon_21: 597321622
-      DropWeapon_22: 485723067
-      DropWeapon_23: -864179631
-      DropWeapon_24: 2006366114
-      DropWeapon_25: 1338586867
-      DropWeapon_26: 1109891111
-      DropWeapon_27: -1189082593
-      DropWeapon_28: 1109469431
-      DropWeapon_29: -847547483
-      DropWeapon_30: 1267579384
-      DropWeapon_31: 1963949235
-      DropWeapon_32: 1500061002
-      DropWeapon_33: 1527989024
-      DropWeapon_34: -181965372
-      DropWeapon_35: 1718683053
-      DropWeapon_36: -751847039
-      DropWeapon_37: 1417824841
-      DropWeapon_38: -110173421
+      DropWeapon_17: 1526220467
+      DropWeapon_18: -1443255029
+      DropWeapon_19: 458415853
+      DropWeapon_20: 775630309
+      DropWeapon_21: 2131322512
+      DropWeapon_22: 113372443
+      DropWeapon_23: -674086627
+      DropWeapon_24: 1032604285
+      DropWeapon_25: -1512324978
+      DropWeapon_26: 959123472
+      DropWeapon_27: -746616655
+      DropWeapon_28: -1489345940
+      DropWeapon_29: -1967059042
+      DropWeapon_30: -2002449766
+      DropWeapon_31: 801752589
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

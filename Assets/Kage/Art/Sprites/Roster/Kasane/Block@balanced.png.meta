@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Block@balanced_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2408
-        width: 480
-        height: 664
+        x: 2
+        y: 2
+        width: 240
+        height: 332
       alignment: 9
       pivot: {x: 0.51875, y: 0.009487952}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Block@balanced_01
       rect:
         serializedVersion: 2
-        x: 488
-        y: 2428
-        width: 476
-        height: 644
+        x: 2
+        y: 338
+        width: 238
+        height: 322
       alignment: 9
       pivot: {x: 0.51890755, y: 0.009782609}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Block@balanced_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1788
-        width: 472
-        height: 616
+        x: 2
+        y: 664
+        width: 236
+        height: 308
       alignment: 9
       pivot: {x: 0.5127119, y: 0.010227272}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: Block@balanced_03
       rect:
         serializedVersion: 2
-        x: 480
-        y: 1812
-        width: 472
-        height: 592
+        x: 2
+        y: 1876
+        width: 236
+        height: 296
       alignment: 9
       pivot: {x: 0.5169492, y: 0.0106418915}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,8 +206,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 726a016f1e39b574c8581bee5743e1af
-      internalID: -1372562509
+      spriteID: 88bb2bf552c645241bfb0ea919c59404
+      internalID: 887521769
       vertices: []
       indices: 
       edges: []
@@ -203,10 +216,10 @@ TextureImporter:
       name: Block@balanced_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1192
-        width: 468
-        height: 592
+        x: 2
+        y: 2176
+        width: 234
+        height: 296
       alignment: 9
       pivot: {x: 0.51282054, y: 0.012331081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,8 +228,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5f886f8a54012a749ace05bf86d0a95b
-      internalID: 1039890881
+      spriteID: 1f114c9d4c3f26c4d9ef5131fdd01c61
+      internalID: -294225657
       vertices: []
       indices: 
       edges: []
@@ -225,10 +238,10 @@ TextureImporter:
       name: Block@balanced_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 464
-        height: 588
+        x: 2
+        y: 2476
+        width: 232
+        height: 294
       alignment: 9
       pivot: {x: 0.5064655, y: 0.007312925}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -237,8 +250,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e3949c9fed0f764aa36bef622d100ed
-      internalID: -220489970
+      spriteID: 4e5fd4bd883a0c54aa55c12a9610f6bc
+      internalID: 1903578471
       vertices: []
       indices: 
       edges: []
@@ -247,32 +260,10 @@ TextureImporter:
       name: Block@balanced_06
       rect:
         serializedVersion: 2
-        x: 472
-        y: 4
-        width: 524
-        height: 588
-      alignment: 9
-      pivot: {x: 0.4389313, y: 0.009013605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6ef103c67eb86ef40be942a40df5ed87
-      internalID: -568997231
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Block@balanced_07
-      rect:
-        serializedVersion: 2
-        x: 476
-        y: 1192
-        width: 532
-        height: 592
+        x: 2
+        y: 976
+        width: 266
+        height: 296
       alignment: 9
       pivot: {x: 0.42105263, y: 0.012331081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,20 +272,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 60d23824894fb94449ace41af3e406e7
-      internalID: 101582845
+      spriteID: fcc8a373bfffb8547afbc5cf1e58c095
+      internalID: -765745326
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Block@balanced_08
+      name: Block@balanced_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 596
-        width: 528
-        height: 592
+        x: 2
+        y: 1276
+        width: 264
+        height: 296
       alignment: 9
       pivot: {x: 0.4185606, y: 0.008952702}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,20 +294,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 606dc1590a92e6946bf931f7d33af690
-      internalID: 133608221
+      spriteID: a53358f536741584f99b82698ff5b942
+      internalID: 1008027714
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Block@balanced_09
+      name: Block@balanced_08
       rect:
         serializedVersion: 2
-        x: 536
-        y: 596
-        width: 524
-        height: 592
+        x: 2
+        y: 1576
+        width: 262
+        height: 296
       alignment: 9
       pivot: {x: 0.41984734, y: 0.0072635133}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,8 +316,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 483e20ab139fdb84787969f0c6a06b08
-      internalID: -992680862
+      spriteID: fecf856fa01d5af4aacb69a43f0511c9
+      internalID: 384494016
       vertices: []
       indices: 
       edges: []
@@ -348,13 +339,12 @@ TextureImporter:
       Block@balanced_00: -1717155511
       Block@balanced_01: 1395771234
       Block@balanced_02: -935192233
-      Block@balanced_03: -1372562509
-      Block@balanced_04: 1039890881
-      Block@balanced_05: -220489970
-      Block@balanced_06: -568997231
-      Block@balanced_07: 101582845
-      Block@balanced_08: 133608221
-      Block@balanced_09: -992680862
+      Block@balanced_03: 887521769
+      Block@balanced_04: -294225657
+      Block@balanced_05: 1903578471
+      Block@balanced_06: -765745326
+      Block@balanced_07: 1008027714
+      Block@balanced_08: 384494016
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tsugumi.glassScissor_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 528
-        width: 460
-        height: 528
+        x: 1704
+        y: 952
+        width: 230
+        height: 264
       alignment: 9
       pivot: {x: 0.49565217, y: 0.008712121}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tsugumi.glassScissor_01
       rect:
         serializedVersion: 2
-        x: 4148
-        y: 1120
-        width: 456
-        height: 548
+        x: 322
+        y: 670
+        width: 228
+        height: 274
       alignment: 9
       pivot: {x: 0.5197368, y: 0.012043796}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: tsugumi.glassScissor_02
       rect:
         serializedVersion: 2
-        x: 3064
-        y: 1104
-        width: 444
-        height: 564
+        x: 1776
+        y: 344
+        width: 222
+        height: 290
       alignment: 9
-      pivot: {x: 0.5247748, y: 0.013475177}
+      pivot: {x: 0.5563063, y: 0.013103448}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: tsugumi.glassScissor_03
       rect:
         serializedVersion: 2
-        x: 2616
-        y: 1088
-        width: 444
-        height: 580
+        x: 1536
+        y: 344
+        width: 236
+        height: 296
       alignment: 9
-      pivot: {x: 0.5563063, y: 0.013103448}
+      pivot: {x: 0.6038136, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tsugumi.glassScissor_04
       rect:
         serializedVersion: 2
-        x: 2140
-        y: 1076
-        width: 472
-        height: 592
+        x: 1040
+        y: 344
+        width: 242
+        height: 302
       alignment: 9
-      pivot: {x: 0.6038136, y: 0.009459459}
+      pivot: {x: 0.62603307, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tsugumi.glassScissor_05
       rect:
         serializedVersion: 2
-        x: 588
-        y: 1064
-        width: 484
-        height: 604
+        x: 498
+        y: 344
+        width: 244
+        height: 306
       alignment: 9
-      pivot: {x: 0.62603307, y: 0.010927152}
+      pivot: {x: 0.6454918, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tsugumi.glassScissor_06
       rect:
         serializedVersion: 2
-        x: 6944
-        y: 1736
-        width: 488
-        height: 612
+        x: 244
+        y: 344
+        width: 250
+        height: 318
       alignment: 9
-      pivot: {x: 0.6454918, y: 0.00751634}
+      pivot: {x: 0.642, y: 0.011949685}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tsugumi.glassScissor_07
       rect:
         serializedVersion: 2
-        x: 6444
-        y: 1724
-        width: 496
-        height: 624
+        x: 1736
+        y: 2
+        width: 252
+        height: 322
       alignment: 9
-      pivot: {x: 0.641129, y: 0.012179487}
+      pivot: {x: 0.6388889, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tsugumi.glassScissor_08
       rect:
         serializedVersion: 2
-        x: 5940
-        y: 1712
-        width: 500
-        height: 636
+        x: 994
+        y: 2
+        width: 254
+        height: 326
       alignment: 9
-      pivot: {x: 0.642, y: 0.011949685}
+      pivot: {x: 0.63582677, y: 0.008588957}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tsugumi.glassScissor_09
       rect:
         serializedVersion: 2
-        x: 4952
-        y: 1704
-        width: 504
-        height: 644
+        x: 492
+        y: 2
+        width: 250
+        height: 330
       alignment: 9
-      pivot: {x: 0.6388889, y: 0.008695652}
+      pivot: {x: 0.646, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tsugumi.glassScissor_10
       rect:
         serializedVersion: 2
-        x: 2928
-        y: 1696
-        width: 508
-        height: 652
+        x: 246
+        y: 2
+        width: 242
+        height: 334
       alignment: 9
-      pivot: {x: 0.63582677, y: 0.008588957}
+      pivot: {x: 0.661157, y: 0.0068862275}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tsugumi.glassScissor_11
       rect:
         serializedVersion: 2
-        x: 1468
-        y: 1688
-        width: 500
-        height: 660
+        x: 2
+        y: 2
+        width: 240
+        height: 338
       alignment: 9
-      pivot: {x: 0.646, y: 0.01}
+      pivot: {x: 0.66041666, y: 0.008284024}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: tsugumi.glassScissor_12
       rect:
         serializedVersion: 2
-        x: 976
-        y: 1684
-        width: 488
-        height: 664
+        x: 554
+        y: 670
+        width: 330
+        height: 272
       alignment: 9
-      pivot: {x: 0.6659836, y: 0.006927711}
+      pivot: {x: 0.45909092, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: tsugumi.glassScissor_13
       rect:
         serializedVersion: 2
-        x: 488
-        y: 1680
-        width: 484
-        height: 668
+        x: 888
+        y: 670
+        width: 328
+        height: 266
       alignment: 9
-      pivot: {x: 0.661157, y: 0.0068862275}
+      pivot: {x: 0.46189025, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: tsugumi.glassScissor_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1672
-        width: 480
-        height: 676
+        x: 2
+        y: 952
+        width: 324
+        height: 264
       alignment: 9
-      pivot: {x: 0.66041666, y: 0.008284024}
+      pivot: {x: 0.4675926, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: tsugumi.glassScissor_15
       rect:
         serializedVersion: 2
-        x: 1076
-        y: 1064
-        width: 564
-        height: 604
+        x: 2
+        y: 1220
+        width: 320
+        height: 262
       alignment: 9
-      pivot: {x: 0.54787236, y: 0.010927152}
+      pivot: {x: 0.4734375, y: 0.014503817}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: tsugumi.glassScissor_16
       rect:
         serializedVersion: 2
-        x: 4608
-        y: 1124
-        width: 660
-        height: 544
+        x: 330
+        y: 952
+        width: 324
+        height: 264
       alignment: 9
-      pivot: {x: 0.45909092, y: 0.010294118}
+      pivot: {x: 0.4691358, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: tsugumi.glassScissor_17
       rect:
         serializedVersion: 2
-        x: 5272
-        y: 1136
-        width: 656
-        height: 532
+        x: 1708
+        y: 670
+        width: 326
+        height: 264
       alignment: 9
-      pivot: {x: 0.46189025, y: 0.010526316}
+      pivot: {x: 0.46625766, y: 0.008712121}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: tsugumi.glassScissor_18
       rect:
         serializedVersion: 2
-        x: 468
-        y: 528
-        width: 648
-        height: 528
+        x: 2
+        y: 670
+        width: 316
+        height: 278
       alignment: 9
-      pivot: {x: 0.4675926, y: 0.0125}
+      pivot: {x: 0.47943038, y: 0.011870503}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: tsugumi.glassScissor_19
       rect:
         serializedVersion: 2
-        x: 4504
-        y: 532
-        width: 640
-        height: 524
+        x: 1286
+        y: 344
+        width: 246
+        height: 300
       alignment: 9
-      pivot: {x: 0.4734375, y: 0.014503817}
+      pivot: {x: 0.61178863, y: 0.0076666665}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: tsugumi.glassScissor_20
       rect:
         serializedVersion: 2
-        x: 5148
-        y: 532
-        width: 644
-        height: 524
+        x: 2
+        y: 344
+        width: 238
+        height: 322
       alignment: 9
-      pivot: {x: 0.4704969, y: 0.008778626}
+      pivot: {x: 0.6239496, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: tsugumi.glassScissor_21
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 528
-        width: 648
-        height: 528
+        x: 1498
+        y: 2
+        width: 234
+        height: 326
       alignment: 9
-      pivot: {x: 0.4691358, y: 0.0125}
+      pivot: {x: 0.66239315, y: 0.0101227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: tsugumi.glassScissor_22
       rect:
         serializedVersion: 2
-        x: 1772
-        y: 528
-        width: 652
-        height: 528
+        x: 1252
+        y: 2
+        width: 242
+        height: 326
       alignment: 9
-      pivot: {x: 0.46625766, y: 0.008712121}
+      pivot: {x: 0.6528926, y: 0.0101227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: tsugumi.glassScissor_23
       rect:
         serializedVersion: 2
-        x: 3512
-        y: 1112
-        width: 632
-        height: 556
+        x: 746
+        y: 2
+        width: 244
+        height: 328
       alignment: 9
-      pivot: {x: 0.47943038, y: 0.011870503}
+      pivot: {x: 0.6352459, y: 0.011585366}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,164 +656,10 @@ TextureImporter:
       name: tsugumi.glassScissor_24
       rect:
         serializedVersion: 2
-        x: 1644
-        y: 1068
-        width: 492
-        height: 600
-      alignment: 9
-      pivot: {x: 0.61178863, y: 0.0076666665}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 622eb96fb8c08d348b1ff9d046bd6ffc
-      internalID: 952253601
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_25
-      rect:
-        serializedVersion: 2
-        x: 5460
-        y: 1704
-        width: 476
-        height: 644
-      alignment: 9
-      pivot: {x: 0.6239496, y: 0.008695652}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fb2eae5ddf9a8de47b004db63ef4a553
-      internalID: 469462702
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_26
-      rect:
-        serializedVersion: 2
-        x: 1972
-        y: 1692
-        width: 460
-        height: 656
-      alignment: 9
-      pivot: {x: 0.6456522, y: 0.007012195}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 43f0fb58dafdd7940aef5a0a4c78a51b
-      internalID: -593516267
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_27
-      rect:
-        serializedVersion: 2
-        x: 3440
-        y: 1696
-        width: 468
-        height: 652
-      alignment: 9
-      pivot: {x: 0.66239315, y: 0.0101227}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0b70d8f94c20f0145ba55028bcfca6cb
-      internalID: -536984938
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_28
-      rect:
-        serializedVersion: 2
-        x: 3912
-        y: 1696
-        width: 484
-        height: 652
-      alignment: 9
-      pivot: {x: 0.6528926, y: 0.0101227}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 751373c2fe556f746ac815202918f29f
-      internalID: 232303608
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_29
-      rect:
-        serializedVersion: 2
-        x: 2436
-        y: 1692
-        width: 488
-        height: 656
-      alignment: 9
-      pivot: {x: 0.6352459, y: 0.011585366}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bb922503f01824546b0139689b4e1fac
-      internalID: -1509370249
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_30
-      rect:
-        serializedVersion: 2
-        x: 4400
-        y: 1696
-        width: 548
-        height: 652
-      alignment: 9
-      pivot: {x: 0.60583943, y: 0.008588957}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fb151f48f3baf504b823fbcc11313779
-      internalID: 1745413818
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1060
-        width: 580
-        height: 608
+        x: 746
+        y: 344
+        width: 290
+        height: 304
       alignment: 9
       pivot: {x: 0.5672414, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b66259bc7b004c344b06c02e17a9b38c
-      internalID: -540355283
+      spriteID: 6e9b270c824d4b649bd4ad1428ca628a
+      internalID: 684643593
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_32
+      name: tsugumi.glassScissor_25
       rect:
         serializedVersion: 2
-        x: 2428
-        y: 528
-        width: 636
-        height: 528
+        x: 658
+        y: 952
+        width: 318
+        height: 264
       alignment: 9
       pivot: {x: 0.4606918, y: 0.01439394}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 42d7f5ed5e7b35f46989f0811622b1ec
-      internalID: -364525170
+      spriteID: 114cd96fe77bbb6469ca09386baa1d6f
+      internalID: -1095522901
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_33
+      name: tsugumi.glassScissor_26
       rect:
         serializedVersion: 2
-        x: 6748
-        y: 536
-        width: 616
-        height: 520
+        x: 806
+        y: 1220
+        width: 308
+        height: 260
       alignment: 9
       pivot: {x: 0.45454547, y: 0.012692308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77cbdd1d15f4dab4eb2998011ecdfab5
-      internalID: 2120695133
+      spriteID: a92dfe350cb2f2448832a81784ba9d78
+      internalID: -2110791758
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_34
+      name: tsugumi.glassScissor_27
       rect:
         serializedVersion: 2
-        x: 1524
-        y: 12
-        width: 584
-        height: 512
-      alignment: 9
-      pivot: {x: 0.43150684, y: 0.008984375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ca7e0c6180992a74fb3e1b24d26fa610
-      internalID: -678566286
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_35
-      rect:
-        serializedVersion: 2
-        x: 2648
-        y: 16
-        width: 544
-        height: 508
+        x: 2
+        y: 1486
+        width: 272
+        height: 254
       alignment: 9
       pivot: {x: 0.40625, y: 0.012992126}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a11de568d0b0b7408a1a4174a90989e
-      internalID: 1724334338
+      spriteID: 9c7f0244ecb715c4e80e1fe8bb9a16a1
+      internalID: -360178874
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_36
+      name: tsugumi.glassScissor_28
       rect:
         serializedVersion: 2
-        x: 2112
-        y: 12
-        width: 532
-        height: 512
+        x: 1644
+        y: 1220
+        width: 266
+        height: 256
       alignment: 9
       pivot: {x: 0.40225562, y: 0.012890625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c95999fc2e3025d47b88339ce2a7effc
-      internalID: -1239262813
+      spriteID: fc6b24feef83dcb4b8417a47d3d5cd29
+      internalID: 153177495
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_37
+      name: tsugumi.glassScissor_29
       rect:
         serializedVersion: 2
-        x: 3196
-        y: 16
-        width: 528
-        height: 508
+        x: 278
+        y: 1486
+        width: 264
+        height: 254
       alignment: 9
       pivot: {x: 0.40530303, y: 0.01496063}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5371c3fbbc62b3049ad0c81a2be0ebd7
-      internalID: -635174291
+      spriteID: 6add50007cc7bc444bf94d2cfb0231dc
+      internalID: 1293461522
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_38
+      name: tsugumi.glassScissor_30
       rect:
         serializedVersion: 2
-        x: 3728
-        y: 24
-        width: 528
-        height: 500
+        x: 818
+        y: 1486
+        width: 264
+        height: 250
       alignment: 9
       pivot: {x: 0.40719697, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a6b8385e462c2b4bbb42bf031c69ff7
-      internalID: -739561766
+      spriteID: 5772b7c7ed0b0ba42bf6ef6085cd875c
+      internalID: 1156413509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_39
+      name: tsugumi.glassScissor_31
       rect:
         serializedVersion: 2
-        x: 4260
-        y: 24
-        width: 524
-        height: 500
+        x: 1086
+        y: 1486
+        width: 262
+        height: 250
       alignment: 9
       pivot: {x: 0.41030535, y: 0.0132}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 002f9f2148f0497478567078aadc333b
-      internalID: -302310723
+      spriteID: 594d5574a7325234fbb5a3b3383fa9f1
+      internalID: 1363323283
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_40
+      name: tsugumi.glassScissor_32
       rect:
         serializedVersion: 2
-        x: 4788
-        y: 24
-        width: 524
-        height: 500
-      alignment: 9
-      pivot: {x: 0.41030535, y: 0.0152}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 943da5f6ab740964bb22acd30e6c58f1
-      internalID: 1433416440
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_41
-      rect:
-        serializedVersion: 2
-        x: 5316
-        y: 24
-        width: 520
-        height: 500
+        x: 1352
+        y: 1486
+        width: 260
+        height: 250
       alignment: 9
       pivot: {x: 0.41346154, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 298a29a041f5a3d499f92682ed5715c7
-      internalID: -987426899
+      spriteID: c56486b9936be42449bdf59f2f2b21ca
+      internalID: 1185237683
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_42
+      name: tsugumi.glassScissor_33
       rect:
         serializedVersion: 2
-        x: 5840
-        y: 24
-        width: 520
-        height: 500
+        x: 1616
+        y: 1486
+        width: 260
+        height: 250
       alignment: 9
       pivot: {x: 0.41538462, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 45245799836e08c45b112077e2aadf4e
-      internalID: -1645944053
+      spriteID: 699f5689f015a0544bb85e1ffe1b3e70
+      internalID: -2065118150
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_43
+      name: tsugumi.glassScissor_34
       rect:
         serializedVersion: 2
-        x: 6364
-        y: 24
-        width: 528
-        height: 500
-      alignment: 9
-      pivot: {x: 0.42424244, y: 0.0132}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 76bb06081727f884ab3d9e0106f5defc
-      internalID: 1322152440
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_44
-      rect:
-        serializedVersion: 2
-        x: 6896
-        y: 24
-        width: 536
-        height: 500
+        x: 546
+        y: 1486
+        width: 268
+        height: 250
       alignment: 9
       pivot: {x: 0.43843284, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 99931447a2043e5489017ada7b739f7f
-      internalID: -851716024
+      spriteID: 681a0676bd702db40956875fa417da45
+      internalID: 55247559
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_45
+      name: tsugumi.glassScissor_35
       rect:
         serializedVersion: 2
-        x: 480
-        y: 8
-        width: 524
-        height: 516
+        x: 1118
+        y: 1220
+        width: 262
+        height: 258
       alignment: 9
       pivot: {x: 0.4408397, y: 0.014728682}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a14f5126131a2cf4c88dbe6b8ab4fb43
-      internalID: -1521497945
+      spriteID: 6022ec56260ceea4bb499ed3d6992cd0
+      internalID: -1839178442
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_46
+      name: tsugumi.glassScissor_36
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 8
-        width: 512
-        height: 516
+        x: 1384
+        y: 1220
+        width: 256
+        height: 258
       alignment: 9
       pivot: {x: 0.4453125, y: 0.010852713}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f7e64978b867c7a4f858aa52b9bc276a
-      internalID: -2044556624
+      spriteID: 3b51c2b172e78404e8e92ad328066404
+      internalID: 966132196
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_47
+      name: tsugumi.glassScissor_37
       rect:
         serializedVersion: 2
-        x: 5932
-        y: 1136
-        width: 496
-        height: 532
+        x: 1220
+        y: 670
+        width: 248
+        height: 266
       alignment: 9
       pivot: {x: 0.46774194, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aba6fdf76404a6c46876df5b15ebf233
-      internalID: 1299588075
+      spriteID: 25d90c42e2e235248b4a96ff3eb9335d
+      internalID: 218989311
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_48
+      name: tsugumi.glassScissor_38
       rect:
         serializedVersion: 2
-        x: 3068
-        y: 528
-        width: 480
-        height: 528
+        x: 980
+        y: 952
+        width: 240
+        height: 264
       alignment: 9
       pivot: {x: 0.49375, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 665a0d42269c2454682fc844821befd6
-      internalID: 2046028218
+      spriteID: c24a9b3465fca6440ae1e195a12a3c2d
+      internalID: 949988288
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_49
+      name: tsugumi.glassScissor_39
       rect:
         serializedVersion: 2
-        x: 6432
-        y: 1136
-        width: 468
-        height: 532
-      alignment: 9
-      pivot: {x: 0.51495725, y: 0.012406015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8cfa07a0683644040a646e8f1186ea3d
-      internalID: -194595857
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_50
-      rect:
-        serializedVersion: 2
-        x: 6904
-        y: 1136
-        width: 464
-        height: 532
+        x: 1472
+        y: 670
+        width: 232
+        height: 266
       alignment: 9
       pivot: {x: 0.5301724, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 155ff1c8750214a47a139cd4f8be729b
-      internalID: -88931666
+      spriteID: 076280835a2ce8746a8a48ad7175fe11
+      internalID: -1465210532
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_51
+      name: tsugumi.glassScissor_40
       rect:
         serializedVersion: 2
-        x: 3552
-        y: 528
-        width: 468
-        height: 528
+        x: 1466
+        y: 952
+        width: 234
+        height: 264
       alignment: 9
       pivot: {x: 0.53846157, y: 0.008712121}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e481712bf017054292e5b4a71ea4843
-      internalID: -142347536
+      spriteID: ec07b0bf3d9ddb045869b5dfe22ca4d8
+      internalID: 1842120762
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_52
+      name: tsugumi.glassScissor_41
       rect:
         serializedVersion: 2
-        x: 4024
-        y: 528
-        width: 476
-        height: 528
+        x: 1224
+        y: 952
+        width: 238
+        height: 264
       alignment: 9
       pivot: {x: 0.5420168, y: 0.01439394}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a1f3a45f1366cd42814ff6350258a50
-      internalID: 657216748
+      spriteID: b645a72455bbe374e9fddf0bf1f0cc36
+      internalID: 1075278307
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_53
+      name: tsugumi.glassScissor_42
       rect:
         serializedVersion: 2
-        x: 5796
-        y: 532
-        width: 476
-        height: 524
+        x: 326
+        y: 1220
+        width: 238
+        height: 262
       alignment: 9
       pivot: {x: 0.539916, y: 0.01259542}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7959597b73e973a478447f87b7658db8
-      internalID: -993787372
+      spriteID: 130ce2434298be146b2ef264ea0cd596
+      internalID: -1795721287
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.glassScissor_54
+      name: tsugumi.glassScissor_43
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 472
-        height: 520
-      alignment: 9
-      pivot: {x: 0.52330506, y: 0.0088461535}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dbce4069530762247b3e5e6461025b6b
-      internalID: -1499999847
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.glassScissor_55
-      rect:
-        serializedVersion: 2
-        x: 6276
-        y: 532
-        width: 468
-        height: 524
+        x: 568
+        y: 1220
+        width: 234
+        height: 262
       alignment: 9
       pivot: {x: 0.5, y: 0.01259542}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,8 +1086,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa1a39b80087b3b41b0bb8dd2d79169e
-      internalID: -1750432419
+      spriteID: e5960553ddf205c41806794d3b6d398e
+      internalID: 1351639413
       vertices: []
       indices: 
       edges: []
@@ -1381,38 +1130,26 @@ TextureImporter:
       tsugumi.glassScissor_21: -1397387146
       tsugumi.glassScissor_22: 1572608603
       tsugumi.glassScissor_23: -1861463736
-      tsugumi.glassScissor_24: 952253601
-      tsugumi.glassScissor_25: 469462702
-      tsugumi.glassScissor_26: -593516267
-      tsugumi.glassScissor_27: -536984938
-      tsugumi.glassScissor_28: 232303608
-      tsugumi.glassScissor_29: -1509370249
-      tsugumi.glassScissor_30: 1745413818
-      tsugumi.glassScissor_31: -540355283
-      tsugumi.glassScissor_32: -364525170
-      tsugumi.glassScissor_33: 2120695133
-      tsugumi.glassScissor_34: -678566286
-      tsugumi.glassScissor_35: 1724334338
-      tsugumi.glassScissor_36: -1239262813
-      tsugumi.glassScissor_37: -635174291
-      tsugumi.glassScissor_38: -739561766
-      tsugumi.glassScissor_39: -302310723
-      tsugumi.glassScissor_40: 1433416440
-      tsugumi.glassScissor_41: -987426899
-      tsugumi.glassScissor_42: -1645944053
-      tsugumi.glassScissor_43: 1322152440
-      tsugumi.glassScissor_44: -851716024
-      tsugumi.glassScissor_45: -1521497945
-      tsugumi.glassScissor_46: -2044556624
-      tsugumi.glassScissor_47: 1299588075
-      tsugumi.glassScissor_48: 2046028218
-      tsugumi.glassScissor_49: -194595857
-      tsugumi.glassScissor_50: -88931666
-      tsugumi.glassScissor_51: -142347536
-      tsugumi.glassScissor_52: 657216748
-      tsugumi.glassScissor_53: -993787372
-      tsugumi.glassScissor_54: -1499999847
-      tsugumi.glassScissor_55: -1750432419
+      tsugumi.glassScissor_24: 684643593
+      tsugumi.glassScissor_25: -1095522901
+      tsugumi.glassScissor_26: -2110791758
+      tsugumi.glassScissor_27: -360178874
+      tsugumi.glassScissor_28: 153177495
+      tsugumi.glassScissor_29: 1293461522
+      tsugumi.glassScissor_30: 1156413509
+      tsugumi.glassScissor_31: 1363323283
+      tsugumi.glassScissor_32: 1185237683
+      tsugumi.glassScissor_33: -2065118150
+      tsugumi.glassScissor_34: 55247559
+      tsugumi.glassScissor_35: -1839178442
+      tsugumi.glassScissor_36: 966132196
+      tsugumi.glassScissor_37: 218989311
+      tsugumi.glassScissor_38: 949988288
+      tsugumi.glassScissor_39: -1465210532
+      tsugumi.glassScissor_40: 1842120762
+      tsugumi.glassScissor_41: 1075278307
+      tsugumi.glassScissor_42: -1795721287
+      tsugumi.glassScissor_43: 1351639413
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

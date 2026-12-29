@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: ledgerFang_00
       rect:
         serializedVersion: 2
-        x: 1144
-        y: 1700
-        width: 520
-        height: 620
+        x: 1108
+        y: 330
+        width: 260
+        height: 310
       alignment: 9
       pivot: {x: 0.45384616, y: 0.006935484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: ledgerFang_01
       rect:
         serializedVersion: 2
-        x: 4076
-        y: 2344
-        width: 484
-        height: 628
+        x: 2
+        y: 330
+        width: 242
+        height: 314
       alignment: 9
       pivot: {x: 0.49586776, y: 0.011624204}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: ledgerFang_02
       rect:
         serializedVersion: 2
-        x: 1668
-        y: 1700
-        width: 480
-        height: 620
+        x: 580
+        y: 648
+        width: 254
+        height: 306
       alignment: 9
-      pivot: {x: 0.5, y: 0.008548387}
+      pivot: {x: 0.503937, y: 0.007026144}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: ledgerFang_03
       rect:
         serializedVersion: 2
-        x: 5568
-        y: 1708
-        width: 508
-        height: 612
+        x: 2
+        y: 648
+        width: 258
+        height: 308
       alignment: 9
-      pivot: {x: 0.503937, y: 0.007026144}
+      pivot: {x: 0.50581396, y: 0.0069805193}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: ledgerFang_04
       rect:
         serializedVersion: 2
-        x: 3332
-        y: 1704
-        width: 516
-        height: 616
+        x: 288
+        y: 2
+        width: 274
+        height: 324
       alignment: 9
-      pivot: {x: 0.50581396, y: 0.0069805193}
+      pivot: {x: 0.5328467, y: 0.0066358023}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: ledgerFang_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2324
-        width: 548
-        height: 648
+        x: 2
+        y: 2
+        width: 282
+        height: 324
       alignment: 9
-      pivot: {x: 0.5328467, y: 0.0066358023}
+      pivot: {x: 0.54964536, y: 0.008179013}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: ledgerFang_06
       rect:
         serializedVersion: 2
-        x: 556
-        y: 2324
-        width: 564
-        height: 648
+        x: 566
+        y: 2
+        width: 296
+        height: 320
       alignment: 9
-      pivot: {x: 0.54964536, y: 0.008179013}
+      pivot: {x: 0.5658784, y: 0.00828125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: ledgerFang_07
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 2328
-        width: 580
-        height: 644
+        x: 866
+        y: 2
+        width: 304
+        height: 318
       alignment: 9
-      pivot: {x: 0.5603448, y: 0.008229814}
+      pivot: {x: 0.56085527, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: ledgerFang_08
       rect:
         serializedVersion: 2
-        x: 1708
-        y: 2332
-        width: 592
-        height: 640
+        x: 1174
+        y: 2
+        width: 304
+        height: 316
       alignment: 9
-      pivot: {x: 0.5658784, y: 0.00828125}
+      pivot: {x: 0.5690789, y: 0.011550633}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: ledgerFang_09
       rect:
         serializedVersion: 2
-        x: 2304
-        y: 2336
-        width: 608
-        height: 636
+        x: 514
+        y: 330
+        width: 306
+        height: 310
       alignment: 9
-      pivot: {x: 0.56085527, y: 0.0099056605}
+      pivot: {x: 0.57679737, y: 0.008548387}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: ledgerFang_10
       rect:
         serializedVersion: 2
-        x: 2916
-        y: 2340
-        width: 608
-        height: 632
+        x: 1372
+        y: 330
+        width: 308
+        height: 308
       alignment: 9
-      pivot: {x: 0.5690789, y: 0.011550633}
+      pivot: {x: 0.5779221, y: 0.010227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: ledgerFang_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1696
-        width: 608
-        height: 624
+        x: 264
+        y: 648
+        width: 312
+        height: 306
       alignment: 9
-      pivot: {x: 0.5756579, y: 0.0068910257}
+      pivot: {x: 0.5769231, y: 0.011928105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: ledgerFang_12
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 1700
-        width: 612
-        height: 620
+        x: 620
+        y: 960
+        width: 334
+        height: 294
       alignment: 9
-      pivot: {x: 0.57679737, y: 0.008548387}
+      pivot: {x: 0.59431136, y: 0.007312925}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: ledgerFang_13
       rect:
         serializedVersion: 2
-        x: 3852
-        y: 1704
-        width: 616
-        height: 616
+        x: 1776
+        y: 648
+        width: 264
+        height: 296
       alignment: 9
-      pivot: {x: 0.5779221, y: 0.010227272}
+      pivot: {x: 0.46780303, y: 0.012331081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: ledgerFang_14
       rect:
         serializedVersion: 2
-        x: 6080
-        y: 1708
-        width: 624
-        height: 612
+        x: 2
+        y: 960
+        width: 264
+        height: 296
       alignment: 9
-      pivot: {x: 0.5769231, y: 0.011928105}
+      pivot: {x: 0.4715909, y: 0.008952702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: ledgerFang_15
       rect:
         serializedVersion: 2
-        x: 2932
-        y: 1104
-        width: 668
-        height: 588
+        x: 1426
+        y: 648
+        width: 346
+        height: 296
       alignment: 9
-      pivot: {x: 0.59431136, y: 0.007312925}
+      pivot: {x: 0.36271676, y: 0.012331081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: ledgerFang_16
       rect:
         serializedVersion: 2
-        x: 4300
-        y: 1108
-        width: 704
-        height: 584
+        x: 270
+        y: 960
+        width: 346
+        height: 294
       alignment: 9
-      pivot: {x: 0.60227275, y: 0.009075343}
+      pivot: {x: 0.36127168, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: ledgerFang_17
       rect:
         serializedVersion: 2
-        x: 1172
-        y: 1100
-        width: 528
-        height: 592
+        x: 958
+        y: 960
+        width: 336
+        height: 290
       alignment: 9
-      pivot: {x: 0.46780303, y: 0.012331081}
+      pivot: {x: 0.3705357, y: 0.007413793}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: ledgerFang_18
       rect:
         serializedVersion: 2
-        x: 1704
-        y: 1100
-        width: 528
-        height: 592
+        x: 1298
+        y: 960
+        width: 342
+        height: 288
       alignment: 9
-      pivot: {x: 0.4715909, y: 0.008952702}
+      pivot: {x: 0.36988303, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: ledgerFang_19
       rect:
         serializedVersion: 2
-        x: 2236
-        y: 1100
-        width: 692
-        height: 592
+        x: 1644
+        y: 960
+        width: 336
+        height: 284
       alignment: 9
-      pivot: {x: 0.36271676, y: 0.012331081}
+      pivot: {x: 0.38244048, y: 0.009330986}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: ledgerFang_20
       rect:
         serializedVersion: 2
-        x: 3604
-        y: 1104
-        width: 692
-        height: 588
+        x: 324
+        y: 1260
+        width: 270
+        height: 270
       alignment: 9
-      pivot: {x: 0.36127168, y: 0.010714286}
+      pivot: {x: 0.5092593, y: 0.009814815}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: ledgerFang_21
       rect:
         serializedVersion: 2
-        x: 5008
-        y: 1108
-        width: 684
-        height: 584
+        x: 932
+        y: 1260
+        width: 278
+        height: 256
       alignment: 9
-      pivot: {x: 0.36549708, y: 0.009075343}
+      pivot: {x: 0.5215827, y: 0.012304688}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: ledgerFang_22
       rect:
         serializedVersion: 2
-        x: 5696
-        y: 1112
-        width: 672
-        height: 580
+        x: 1564
+        y: 1260
+        width: 280
+        height: 252
       alignment: 9
-      pivot: {x: 0.3705357, y: 0.007413793}
+      pivot: {x: 0.53571427, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,164 +634,10 @@ TextureImporter:
       name: ledgerFang_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 504
-        width: 684
-        height: 576
-      alignment: 9
-      pivot: {x: 0.36988303, y: 0.0109375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 38e3f7c0d0974e04da8b922faaac11a4
-      internalID: 1371369577
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_24
-      rect:
-        serializedVersion: 2
-        x: 692
-        y: 512
-        width: 672
-        height: 568
-      alignment: 9
-      pivot: {x: 0.38244048, y: 0.009330986}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ff7727638e6b38246bed3673418388ad
-      internalID: -24910015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_25
-      rect:
-        serializedVersion: 2
-        x: 1368
-        y: 520
-        width: 612
-        height: 560
-      alignment: 9
-      pivot: {x: 0.42647058, y: 0.009464285}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b3eb669c62100ac4589f0dc9babfd753
-      internalID: 597550635
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_26
-      rect:
-        serializedVersion: 2
-        x: 2604
-        y: 540
-        width: 540
-        height: 540
-      alignment: 9
-      pivot: {x: 0.5092593, y: 0.009814815}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: df9438b36fff28848aefc5e46fa1fe33
-      internalID: -1731035335
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_27
-      rect:
-        serializedVersion: 2
-        x: 5132
-        y: 568
-        width: 556
-        height: 512
-      alignment: 9
-      pivot: {x: 0.5215827, y: 0.012304688}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a6b5ea61fb2041a4f88ec78b84ea3baa
-      internalID: 619711734
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_28
-      rect:
-        serializedVersion: 2
-        x: 5692
-        y: 576
-        width: 560
-        height: 504
-      alignment: 9
-      pivot: {x: 0.53571427, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 661f8f470e49df94685c3b6254f80e0e
-      internalID: 664027253
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_29
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 600
-        height: 496
-      alignment: 9
-      pivot: {x: 0.56, y: 0.012701613}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 63aa522a5df74f6498ea9444f5af0701
-      internalID: -1074960015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_30
-      rect:
-        serializedVersion: 2
-        x: 1320
-        y: 8
-        width: 580
-        height: 492
+        x: 2
+        y: 1534
+        width: 290
+        height: 246
       alignment: 9
       pivot: {x: 0.5275862, y: 0.008739837}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84cfc36affd6a314290644af6e4bbbcf
-      internalID: -693576893
+      spriteID: 53e11a5faf92400468968d1fe484c855
+      internalID: 677265275
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_31
+      name: ledgerFang_24
       rect:
         serializedVersion: 2
-        x: 1904
-        y: 12
-        width: 776
-        height: 488
+        x: 296
+        y: 1534
+        width: 388
+        height: 244
       alignment: 9
       pivot: {x: 0.4007732, y: 0.008811476}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc1cc2ba101208b4587de5aba1a6a619
-      internalID: 401288819
+      spriteID: 2b50077c90f3f5b499b60b6d78fd9150
+      internalID: 477484705
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_32
+      name: ledgerFang_25
       rect:
         serializedVersion: 2
-        x: 3404
-        y: 16
-        width: 768
-        height: 484
+        x: 1050
+        y: 1534
+        width: 384
+        height: 242
       alignment: 9
       pivot: {x: 0.40885416, y: 0.008884298}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f986ad6e84ea184989a28376173c2a7
-      internalID: -2086874929
+      spriteID: 11b9db437654de4459b439eeb7ad4715
+      internalID: 1815424960
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_33
+      name: ledgerFang_26
       rect:
         serializedVersion: 2
-        x: 4904
-        y: 20
-        width: 752
-        height: 480
-      alignment: 9
-      pivot: {x: 0.42021278, y: 0.008958333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 74394567f2ce0274ab8b6bb06e901aa9
-      internalID: 1013255776
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_34
-      rect:
-        serializedVersion: 2
-        x: 5660
-        y: 24
-        width: 728
-        height: 476
+        x: 1804
+        y: 1534
+        width: 364
+        height: 238
       alignment: 9
       pivot: {x: 0.43818682, y: 0.009033614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c7358a448ac6a674b8f9618c52b2d0e9
-      internalID: 346236982
+      spriteID: dec15d29da3e42442a20491685b27766
+      internalID: -1286867802
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_35
+      name: ledgerFang_27
       rect:
         serializedVersion: 2
-        x: 4176
-        y: 16
-        width: 724
-        height: 484
+        x: 1438
+        y: 1534
+        width: 362
+        height: 242
       alignment: 9
       pivot: {x: 0.4364641, y: 0.015082644}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c85ae6c0188de944b136276508d5f88
-      internalID: 628815226
+      spriteID: ae8e25aaf49bec54085812ba97439292
+      internalID: -1397323316
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_36
+      name: ledgerFang_28
       rect:
         serializedVersion: 2
-        x: 2684
-        y: 12
-        width: 716
-        height: 488
+        x: 688
+        y: 1534
+        width: 358
+        height: 244
       alignment: 9
       pivot: {x: 0.4385475, y: 0.012909836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c3014be15eb66e1489f2fbeaabb2b126
-      internalID: 251403859
+      spriteID: 95f39cae1683f1f42be1399a09e5a185
+      internalID: 477365758
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_37
+      name: ledgerFang_29
       rect:
         serializedVersion: 2
-        x: 608
-        y: 4
-        width: 708
-        height: 496
+        x: 1848
+        y: 1260
+        width: 354
+        height: 248
       alignment: 9
       pivot: {x: 0.43926555, y: 0.014717742}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee74a34602ac90741ba08c9ff27b10e4
-      internalID: -1967574676
+      spriteID: e7773401debac794c98aa1b2008be2ef
+      internalID: -1046243977
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_38
+      name: ledgerFang_30
       rect:
         serializedVersion: 2
-        x: 6256
-        y: 576
-        width: 692
-        height: 504
+        x: 1214
+        y: 1260
+        width: 346
+        height: 252
       alignment: 9
       pivot: {x: 0.43786126, y: 0.010515873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6a11780dd7739549bf155547546e4cb
-      internalID: 832408873
+      spriteID: ea8563cb009231d4e8c36780b7833849
+      internalID: -1144339605
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_39
+      name: ledgerFang_31
       rect:
         serializedVersion: 2
-        x: 4452
-        y: 564
-        width: 676
-        height: 516
-      alignment: 9
-      pivot: {x: 0.4304734, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cd5350c97424b2846a1c7f2f5261cbb0
-      internalID: -2144272624
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_40
-      rect:
-        serializedVersion: 2
-        x: 3788
-        y: 548
-        width: 660
-        height: 532
+        x: 598
+        y: 1260
+        width: 330
+        height: 266
       alignment: 9
       pivot: {x: 0.41969696, y: 0.013721804}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee4393b4caeb0e943ba481b3b0f9387d
-      internalID: 168981318
+      spriteID: 9a60f0f9c7fce574f9299b2343965c22
+      internalID: 1959002358
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_41
+      name: ledgerFang_32
       rect:
         serializedVersion: 2
-        x: 3148
-        y: 540
-        width: 636
-        height: 540
+        x: 2
+        y: 1260
+        width: 318
+        height: 270
       alignment: 9
       pivot: {x: 0.41037735, y: 0.009814815}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a97685ac8ebe26b408903b147a5bf253
-      internalID: -1157654675
+      spriteID: e6fd08dbe63420c4582600c018b95b38
+      internalID: -444548232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_42
+      name: ledgerFang_33
       rect:
         serializedVersion: 2
         x: 1984
-        y: 520
-        width: 616
-        height: 560
+        y: 960
+        width: 308
+        height: 280
       alignment: 9
       pivot: {x: 0.4025974, y: 0.009464285}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5e8a3da34d4f8d45b3520b25bc34729
-      internalID: -2006094480
+      spriteID: 2efcc66896e1f81418e16d5d4757c59a
+      internalID: -800635382
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_43
+      name: ledgerFang_34
       rect:
         serializedVersion: 2
-        x: 6372
-        y: 1112
-        width: 592
-        height: 580
-      alignment: 9
-      pivot: {x: 0.39527026, y: 0.012586207}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c2fb341cdd48d724db4b6d542dbfec79
-      internalID: 234171586
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_44
-      rect:
-        serializedVersion: 2
-        x: 584
-        y: 1096
-        width: 584
-        height: 596
+        x: 1130
+        y: 648
+        width: 292
+        height: 298
       alignment: 9
       pivot: {x: 0.40582192, y: 0.012248322}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 822df243a0f16034da61690aec5dbce5
-      internalID: 1002866181
+      spriteID: a678d245ae3aee945afe4e16fd8b7e8d
+      internalID: -974394186
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_45
+      name: ledgerFang_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1084
-        width: 576
-        height: 608
+        x: 838
+        y: 648
+        width: 288
+        height: 304
       alignment: 9
       pivot: {x: 0.41666666, y: 0.008717106}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf029e72d6fe871478f5b88fc8fcce72
-      internalID: 312270277
+      spriteID: 662f56cf47b11674f9c2e227b4e02dec
+      internalID: 1614480482
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_46
+      name: ledgerFang_36
       rect:
         serializedVersion: 2
-        x: 4472
-        y: 1704
-        width: 568
-        height: 616
+        x: 1684
+        y: 330
+        width: 284
+        height: 308
       alignment: 9
       pivot: {x: 0.42429578, y: 0.0118506495}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a1c3d8fdabe69349aad937ce101f20a
-      internalID: -1572951932
+      spriteID: 2929e2da654eb0d4babe45736705048d
+      internalID: 1667819661
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_47
+      name: ledgerFang_37
       rect:
         serializedVersion: 2
-        x: 2768
-        y: 1700
-        width: 560
-        height: 620
+        x: 824
+        y: 330
+        width: 280
+        height: 310
       alignment: 9
       pivot: {x: 0.4375, y: 0.006935484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 282a8885e450b9946a72d69e80a6c920
-      internalID: 704610034
+      spriteID: 912bbe958ab6ce44eb8d7967ef69d342
+      internalID: -1935049419
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_48
+      name: ledgerFang_38
       rect:
         serializedVersion: 2
-        x: 4564
-        y: 2344
-        width: 556
-        height: 628
-      alignment: 9
-      pivot: {x: 0.45503598, y: 0.011624204}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 15b58a10fbef1c14ba454dd199e12b2d
-      internalID: -1642638652
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_49
-      rect:
-        serializedVersion: 2
-        x: 5124
-        y: 2344
-        width: 544
-        height: 628
+        x: 1758
+        y: 2
+        width: 272
+        height: 314
       alignment: 9
       pivot: {x: 0.4742647, y: 0.006847134}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9140c79f84786b4b99f01e92240b762
-      internalID: -527768524
+      spriteID: 3c6240c0995ff9c49a818a1b31259d33
+      internalID: -1278354800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_50
+      name: ledgerFang_39
       rect:
         serializedVersion: 2
-        x: 3528
-        y: 2340
-        width: 544
-        height: 632
+        x: 1482
+        y: 2
+        width: 272
+        height: 316
       alignment: 9
       pivot: {x: 0.47610295, y: 0.011550633}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1423fce330ce75147ad1f5c442c08d9c
-      internalID: 590525497
+      spriteID: 2f08311d57abfd14588ae2fc86098d32
+      internalID: -1870471722
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_51
+      name: ledgerFang_40
       rect:
         serializedVersion: 2
-        x: 5672
-        y: 2344
-        width: 536
-        height: 628
+        x: 2034
+        y: 2
+        width: 268
+        height: 314
       alignment: 9
       pivot: {x: 0.47201493, y: 0.006847134}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,42 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4ad8016ea8d1fb4b88e54181f06fc5b
-      internalID: -2028620996
+      spriteID: 8b2b8463211d7a14aa96a99576186b4c
+      internalID: -787978449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_52
+      name: ledgerFang_41
       rect:
         serializedVersion: 2
-        x: 6212
-        y: 2344
-        width: 528
-        height: 628
-      alignment: 9
-      pivot: {x: 0.46780303, y: 0.011624204}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ba458864b62b7314faaf9839747a1e00
-      internalID: -318511400
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ledgerFang_53
-      rect:
-        serializedVersion: 2
-        x: 616
-        y: 1696
-        width: 524
-        height: 624
+        x: 248
+        y: 330
+        width: 262
+        height: 312
       alignment: 9
       pivot: {x: 0.45801526, y: 0.011698718}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a1751f23704b4c047926e658cfb8d92c
-      internalID: -886484110
+      spriteID: 3a0dd017b506e244aabdd2d219dcb2ec
+      internalID: 626976543
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ledgerFang_54
+      name: ledgerFang_42
       rect:
         serializedVersion: 2
-        x: 5044
-        y: 1704
-        width: 520
-        height: 616
+        x: 1972
+        y: 330
+        width: 260
+        height: 308
       alignment: 9
       pivot: {x: 0.45192307, y: 0.0069805193}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,8 +1064,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f4ec0ff1c791c641b28a6d51b5fea0d
-      internalID: 2013380816
+      spriteID: 3d9e46f30f50fe74794318d83bf0bed2
+      internalID: 1255306287
       vertices: []
       indices: 
       edges: []
@@ -1358,38 +1107,26 @@ TextureImporter:
       ledgerFang_20: 1320699747
       ledgerFang_21: 864800162
       ledgerFang_22: 362544631
-      ledgerFang_23: 1371369577
-      ledgerFang_24: -24910015
-      ledgerFang_25: 597550635
-      ledgerFang_26: -1731035335
-      ledgerFang_27: 619711734
-      ledgerFang_28: 664027253
-      ledgerFang_29: -1074960015
-      ledgerFang_30: -693576893
-      ledgerFang_31: 401288819
-      ledgerFang_32: -2086874929
-      ledgerFang_33: 1013255776
-      ledgerFang_34: 346236982
-      ledgerFang_35: 628815226
-      ledgerFang_36: 251403859
-      ledgerFang_37: -1967574676
-      ledgerFang_38: 832408873
-      ledgerFang_39: -2144272624
-      ledgerFang_40: 168981318
-      ledgerFang_41: -1157654675
-      ledgerFang_42: -2006094480
-      ledgerFang_43: 234171586
-      ledgerFang_44: 1002866181
-      ledgerFang_45: 312270277
-      ledgerFang_46: -1572951932
-      ledgerFang_47: 704610034
-      ledgerFang_48: -1642638652
-      ledgerFang_49: -527768524
-      ledgerFang_50: 590525497
-      ledgerFang_51: -2028620996
-      ledgerFang_52: -318511400
-      ledgerFang_53: -886484110
-      ledgerFang_54: 2013380816
+      ledgerFang_23: 677265275
+      ledgerFang_24: 477484705
+      ledgerFang_25: 1815424960
+      ledgerFang_26: -1286867802
+      ledgerFang_27: -1397323316
+      ledgerFang_28: 477365758
+      ledgerFang_29: -1046243977
+      ledgerFang_30: -1144339605
+      ledgerFang_31: 1959002358
+      ledgerFang_32: -444548232
+      ledgerFang_33: -800635382
+      ledgerFang_34: -974394186
+      ledgerFang_35: 1614480482
+      ledgerFang_36: 1667819661
+      ledgerFang_37: -1935049419
+      ledgerFang_38: -1278354800
+      ledgerFang_39: -1870471722
+      ledgerFang_40: -787978449
+      ledgerFang_41: 626976543
+      ledgerFang_42: 1255306287
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

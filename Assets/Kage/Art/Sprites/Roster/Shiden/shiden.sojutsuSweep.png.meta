@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shiden.sojutsuSweep_00
       rect:
         serializedVersion: 2
-        x: 4908
-        y: 2348
-        width: 488
-        height: 608
+        x: 1926
+        y: 2
+        width: 244
+        height: 304
       alignment: 9
       pivot: {x: 0.5317623, y: 0.0048519736}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: shiden.sojutsuSweep_01
       rect:
         serializedVersion: 2
-        x: 2472
-        y: 1576
-        width: 484
-        height: 576
+        x: 264
+        y: 404
+        width: 242
+        height: 288
       alignment: 9
       pivot: {x: 0.5237603, y: 0.010329861}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_02
       rect:
         serializedVersion: 2
-        x: 4988
-        y: 1632
-        width: 604
-        height: 520
+        x: 1258
+        y: 702
+        width: 414
+        height: 254
       alignment: 9
-      pivot: {x: 0.57698673, y: 0.009519231}
+      pivot: {x: 0.68900967, y: 0.005807087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 512
-        width: 828
-        height: 508
+        x: 828
+        y: 702
+        width: 426
+        height: 254
       alignment: 9
-      pivot: {x: 0.68900967, y: 0.005807087}
+      pivot: {x: 0.69424886, y: 0.011712599}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_04
       rect:
         serializedVersion: 2
-        x: 836
-        y: 512
-        width: 852
-        height: 508
+        x: 1676
+        y: 702
+        width: 426
+        height: 252
       alignment: 9
-      pivot: {x: 0.69424886, y: 0.011712599}
+      pivot: {x: 0.69659626, y: 0.007837302}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_05
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 516
-        width: 852
-        height: 504
+        x: 2106
+        y: 702
+        width: 426
+        height: 252
       alignment: 9
-      pivot: {x: 0.69659626, y: 0.007837302}
+      pivot: {x: 0.69424886, y: 0.009821429}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_06
       rect:
         serializedVersion: 2
-        x: 2548
-        y: 516
-        width: 852
-        height: 504
+        x: 2
+        y: 962
+        width: 424
+        height: 252
       alignment: 9
-      pivot: {x: 0.69424886, y: 0.009821429}
+      pivot: {x: 0.6939858, y: 0.011805556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_07
       rect:
         serializedVersion: 2
-        x: 3404
-        y: 516
-        width: 848
-        height: 504
+        x: 1502
+        y: 962
+        width: 422
+        height: 250
       alignment: 9
-      pivot: {x: 0.6963443, y: 0.011805556}
+      pivot: {x: 0.69609004, y: 0.0059}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_08
       rect:
         serializedVersion: 2
-        x: 4256
-        y: 516
-        width: 848
-        height: 504
+        x: 1928
+        y: 962
+        width: 420
+        height: 250
       alignment: 9
-      pivot: {x: 0.6939858, y: 0.011805556}
+      pivot: {x: 0.69345236, y: 0.0079}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_09
       rect:
         serializedVersion: 2
-        x: 2136
-        y: 8
-        width: 844
-        height: 500
+        x: 2352
+        y: 962
+        width: 336
+        height: 250
       alignment: 9
-      pivot: {x: 0.69609004, y: 0.0059}
+      pivot: {x: 0.6316964, y: 0.0099}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_10
       rect:
         serializedVersion: 2
-        x: 2984
-        y: 8
-        width: 844
-        height: 500
+        x: 2378
+        y: 404
+        width: 308
+        height: 258
       alignment: 9
-      pivot: {x: 0.6937204, y: 0.0059}
+      pivot: {x: 0.42288962, y: 0.0057170545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_11
       rect:
         serializedVersion: 2
-        x: 3832
-        y: 8
-        width: 840
-        height: 500
+        x: 1532
+        y: 404
+        width: 454
+        height: 258
       alignment: 9
-      pivot: {x: 0.69345236, y: 0.0079}
+      pivot: {x: 0.30121145, y: 0.0115310075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_12
       rect:
         serializedVersion: 2
-        x: 4676
-        y: 8
-        width: 672
-        height: 500
+        x: 2
+        y: 702
+        width: 480
+        height: 256
       alignment: 9
-      pivot: {x: 0.6316964, y: 0.0099}
+      pivot: {x: 0.29739583, y: 0.005761719}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1024
-        width: 616
-        height: 516
+        x: 430
+        y: 962
+        width: 402
+        height: 252
       alignment: 9
-      pivot: {x: 0.42288962, y: 0.0057170545}
+      pivot: {x: 0.3613184, y: 0.0058531747}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_14
       rect:
         serializedVersion: 2
-        x: 624
-        y: 1024
-        width: 908
-        height: 516
+        x: 1172
+        y: 962
+        width: 326
+        height: 252
       alignment: 9
-      pivot: {x: 0.30121145, y: 0.0115310075}
+      pivot: {x: 0.45322084, y: 0.011805556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_15
       rect:
         serializedVersion: 2
-        x: 3000
-        y: 1028
-        width: 940
-        height: 512
+        x: 836
+        y: 962
+        width: 332
+        height: 252
       alignment: 9
-      pivot: {x: 0.29734042, y: 0.005761719}
+      pivot: {x: 0.44653615, y: 0.009821429}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_16
       rect:
         serializedVersion: 2
-        x: 3944
-        y: 1028
-        width: 960
-        height: 512
+        x: 486
+        y: 702
+        width: 338
+        height: 256
       alignment: 9
-      pivot: {x: 0.29739583, y: 0.005761719}
+      pivot: {x: 0.42825443, y: 0.011621093}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 804
-        height: 504
+        x: 1990
+        y: 404
+        width: 384
+        height: 258
       alignment: 9
-      pivot: {x: 0.3613184, y: 0.0058531747}
+      pivot: {x: 0.36002603, y: 0.007655039}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: shiden.sojutsuSweep_18
       rect:
         serializedVersion: 2
-        x: 812
-        y: 4
-        width: 652
-        height: 504
+        x: 1542
+        y: 2
+        width: 380
+        height: 334
       alignment: 9
-      pivot: {x: 0.45322084, y: 0.011805556}
+      pivot: {x: 0.3875, y: 0.0044161677}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,120 +546,10 @@ TextureImporter:
       name: shiden.sojutsuSweep_19
       rect:
         serializedVersion: 2
-        x: 1468
-        y: 4
-        width: 664
-        height: 504
-      alignment: 9
-      pivot: {x: 0.44653615, y: 0.009821429}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ad4055731a3003947a57a1c8b1528178
-      internalID: -624446357
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.sojutsuSweep_20
-      rect:
-        serializedVersion: 2
-        x: 4908
-        y: 1028
-        width: 676
-        height: 512
-      alignment: 9
-      pivot: {x: 0.42825443, y: 0.011621093}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d31643accd132f4a82215876ff58319
-      internalID: -1690196712
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.sojutsuSweep_21
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 1024
-        width: 688
-        height: 516
-      alignment: 9
-      pivot: {x: 0.39026162, y: 0.0115310075}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bef82f4e16368fa4a973defed8d8bd00
-      internalID: 1610473393
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.sojutsuSweep_22
-      rect:
-        serializedVersion: 2
-        x: 2228
-        y: 1024
-        width: 768
-        height: 516
-      alignment: 9
-      pivot: {x: 0.36002603, y: 0.007655039}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 61d3e2f657b04ff46b9321835a8eb6a6
-      internalID: -1415991648
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.sojutsuSweep_23
-      rect:
-        serializedVersion: 2
-        x: 4144
-        y: 2288
-        width: 760
-        height: 668
-      alignment: 9
-      pivot: {x: 0.3875, y: 0.0044161677}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6d74d022e9969d244b5fb49ad8ed2d4d
-      internalID: 1882714089
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.sojutsuSweep_24
-      rect:
-        serializedVersion: 2
-        x: 1632
-        y: 2176
-        width: 692
-        height: 780
+        x: 516
+        y: 2
+        width: 346
+        height: 390
       alignment: 9
       pivot: {x: 0.4197977, y: 0.006346154}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f10b659534bb4df4bbd7f653e653ce49
-      internalID: -1704050111
+      spriteID: bd0cad27a6daa9940875ba9e72e26359
+      internalID: 363430682
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_25
+      name: shiden.sojutsuSweep_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2156
-        width: 604
-        height: 800
-      alignment: 9
-      pivot: {x: 0.44619206, y: 0.0074375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c50d171b49a825548adf455d35774688
-      internalID: -88580125
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.sojutsuSweep_26
-      rect:
-        serializedVersion: 2
-        x: 612
-        y: 2160
-        width: 528
-        height: 796
+        x: 2
+        y: 2
+        width: 264
+        height: 398
       alignment: 9
       pivot: {x: 0.46685606, y: 0.00370603}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07f1c70dded03b44292ef3ae10f587f2
-      internalID: -1355860178
+      spriteID: 160418b650cc4fe4f98843a217f0165d
+      internalID: -756481254
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_27
+      name: shiden.sojutsuSweep_21
       rect:
         serializedVersion: 2
-        x: 1144
-        y: 2172
-        width: 484
-        height: 784
+        x: 270
+        y: 2
+        width: 242
+        height: 392
       alignment: 9
       pivot: {x: 0.4803719, y: 0.0075892857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a488b6d2f9b6f1c40bf5949364aea7c7
-      internalID: 240686131
+      spriteID: 33478cba757fc424fab49d9cea04f5da
+      internalID: 1500421645
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_28
+      name: shiden.sojutsuSweep_22
       rect:
         serializedVersion: 2
-        x: 2328
-        y: 2192
-        width: 440
-        height: 764
+        x: 866
+        y: 2
+        width: 220
+        height: 382
       alignment: 9
       pivot: {x: 0.4806818, y: 0.0064790575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d2e26f64d4533544a574c43d0d45e90
-      internalID: -1030644888
+      spriteID: ff5535549ad656548856380349aac695
+      internalID: -1942767034
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_29
+      name: shiden.sojutsuSweep_23
       rect:
         serializedVersion: 2
-        x: 3248
-        y: 2236
-        width: 428
-        height: 720
+        x: 1090
+        y: 2
+        width: 214
+        height: 360
       alignment: 9
       pivot: {x: 0.45911214, y: 0.008263889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 503be0761b3f13641a89d298591186a5
-      internalID: -13803064
+      spriteID: ee97f9ca97a85bd499f2d55f01f4c4e5
+      internalID: -211901342
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_30
+      name: shiden.sojutsuSweep_24
       rect:
         serializedVersion: 2
-        x: 2772
-        y: 2196
-        width: 472
-        height: 760
-      alignment: 9
-      pivot: {x: 0.4904661, y: 0.006513158}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8b570186b43d37749a87fd521526317e
-      internalID: -232928233
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.sojutsuSweep_31
-      rect:
-        serializedVersion: 2
-        x: 3680
-        y: 2272
-        width: 460
-        height: 684
+        x: 1308
+        y: 2
+        width: 230
+        height: 342
       alignment: 9
       pivot: {x: 0.4597826, y: 0.00869883}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7162a08bcbb78c947b02a7ccde1f1eb0
-      internalID: 1724054913
+      spriteID: 86d80fe677487ef498a42ec948d36c2f
+      internalID: -1229000842
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_32
+      name: shiden.sojutsuSweep_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1544
-        width: 436
-        height: 608
+        x: 2174
+        y: 2
+        width: 218
+        height: 304
       alignment: 9
       pivot: {x: 0.4690367, y: 0.009786184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3aae0b96c14fd5f478474db45a83abef
-      internalID: -2049996131
+      spriteID: 77b030788be60e445963c025865253b2
+      internalID: -2005084430
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_33
+      name: shiden.sojutsuSweep_26
       rect:
         serializedVersion: 2
-        x: 1488
-        y: 1564
-        width: 460
-        height: 588
-      alignment: 9
-      pivot: {x: 0.49239132, y: 0.005017007}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1376a213c19a99b4184d1290ac1ae995
-      internalID: -842909770
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.sojutsuSweep_34
-      rect:
-        serializedVersion: 2
-        x: 3480
-        y: 1592
-        width: 480
-        height: 560
+        x: 772
+        y: 404
+        width: 240
+        height: 280
       alignment: 9
       pivot: {x: 0.51979166, y: 0.005267857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 227ce685edb8d6740908cb0647eb1f57
-      internalID: -1450036800
+      spriteID: b138bd1cdad7fa442b4696875173d9d3
+      internalID: 228492301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_35
+      name: shiden.sojutsuSweep_27
       rect:
         serializedVersion: 2
-        x: 4484
-        y: 1604
-        width: 500
-        height: 548
+        x: 1278
+        y: 404
+        width: 250
+        height: 274
       alignment: 9
       pivot: {x: 0.529, y: 0.0072080293}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0d23beacd6f1434d8105038afff8f78
-      internalID: 43860092
+      spriteID: aeff630ce791fcb4786c8b68cc9f5f8b
+      internalID: 371070243
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_36
+      name: shiden.sojutsuSweep_28
       rect:
         serializedVersion: 2
-        x: 3964
-        y: 1600
-        width: 516
-        height: 552
+        x: 1016
+        y: 404
+        width: 258
+        height: 276
       alignment: 9
       pivot: {x: 0.5164729, y: 0.008967391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 66bfbcad98f19ed4a82f873f021a4b10
-      internalID: -2015714275
+      spriteID: f1e975157fce4a844b8ef2c136e00353
+      internalID: 797482691
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_37
+      name: shiden.sojutsuSweep_29
       rect:
         serializedVersion: 2
-        x: 2960
-        y: 1584
-        width: 516
-        height: 568
+        x: 510
+        y: 404
+        width: 258
+        height: 284
       alignment: 9
       pivot: {x: 0.5145349, y: 0.005193662}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f79d8607bedde5a43877bffd75d3047e
-      internalID: 760765096
+      spriteID: f22cccf1378126a4d8bc81a62d3c2fa9
+      internalID: -1833669781
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_38
+      name: shiden.sojutsuSweep_30
       rect:
         serializedVersion: 2
-        x: 1952
-        y: 1564
-        width: 516
-        height: 588
+        x: 2
+        y: 404
+        width: 258
+        height: 294
       alignment: 9
       pivot: {x: 0.5125969, y: 0.010119048}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4884e1577de06084ab3af9bcf6d37e13
-      internalID: -2071159818
+      spriteID: b168f0ecf8ee2d447935b08d0864b19e
+      internalID: -335282725
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.sojutsuSweep_39
+      name: shiden.sojutsuSweep_31
       rect:
         serializedVersion: 2
-        x: 968
-        y: 1552
-        width: 516
-        height: 600
-      alignment: 9
-      pivot: {x: 0.50872093, y: 0.00825}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1d92f9944670da24487826047eb0bb51
-      internalID: -919467318
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.sojutsuSweep_40
-      rect:
-        serializedVersion: 2
-        x: 444
-        y: 1548
-        width: 520
-        height: 604
+        x: 2396
+        y: 2
+        width: 260
+        height: 302
       alignment: 9
       pivot: {x: 0.5028846, y: 0.004884106}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 10221089cddce3342aaef43eec710923
-      internalID: 1678911869
+      spriteID: a394d5065b2eadb4ca3e154f68d33d6f
+      internalID: 2022583629
       vertices: []
       indices: 
       edges: []
@@ -1046,28 +861,19 @@ TextureImporter:
       shiden.sojutsuSweep_16: -154288489
       shiden.sojutsuSweep_17: -1486213419
       shiden.sojutsuSweep_18: 1378053331
-      shiden.sojutsuSweep_19: -624446357
-      shiden.sojutsuSweep_20: -1690196712
-      shiden.sojutsuSweep_21: 1610473393
-      shiden.sojutsuSweep_22: -1415991648
-      shiden.sojutsuSweep_23: 1882714089
-      shiden.sojutsuSweep_24: -1704050111
-      shiden.sojutsuSweep_25: -88580125
-      shiden.sojutsuSweep_26: -1355860178
-      shiden.sojutsuSweep_27: 240686131
-      shiden.sojutsuSweep_28: -1030644888
-      shiden.sojutsuSweep_29: -13803064
-      shiden.sojutsuSweep_30: -232928233
-      shiden.sojutsuSweep_31: 1724054913
-      shiden.sojutsuSweep_32: -2049996131
-      shiden.sojutsuSweep_33: -842909770
-      shiden.sojutsuSweep_34: -1450036800
-      shiden.sojutsuSweep_35: 43860092
-      shiden.sojutsuSweep_36: -2015714275
-      shiden.sojutsuSweep_37: 760765096
-      shiden.sojutsuSweep_38: -2071159818
-      shiden.sojutsuSweep_39: -919467318
-      shiden.sojutsuSweep_40: 1678911869
+      shiden.sojutsuSweep_19: 363430682
+      shiden.sojutsuSweep_20: -756481254
+      shiden.sojutsuSweep_21: 1500421645
+      shiden.sojutsuSweep_22: -1942767034
+      shiden.sojutsuSweep_23: -211901342
+      shiden.sojutsuSweep_24: -1229000842
+      shiden.sojutsuSweep_25: -2005084430
+      shiden.sojutsuSweep_26: 228492301
+      shiden.sojutsuSweep_27: 371070243
+      shiden.sojutsuSweep_28: 797482691
+      shiden.sojutsuSweep_29: -1833669781
+      shiden.sojutsuSweep_30: -335282725
+      shiden.sojutsuSweep_31: 2022583629
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

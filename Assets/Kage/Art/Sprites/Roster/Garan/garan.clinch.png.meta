@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.clinch_00
       rect:
         serializedVersion: 2
-        x: 2176
-        y: 3108
-        width: 432
-        height: 568
+        x: 438
+        y: 308
+        width: 216
+        height: 284
       alignment: 9
       pivot: {x: 0.5196759, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: garan.clinch_01
       rect:
         serializedVersion: 2
-        x: 536
-        y: 2536
-        width: 504
-        height: 556
+        x: 1178
+        y: 308
+        width: 286
+        height: 270
       alignment: 9
-      pivot: {x: 0.59424603, y: 0.0060251798}
+      pivot: {x: 0.6424825, y: 0.011759259}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.clinch_02
       rect:
         serializedVersion: 2
-        x: 2040
-        y: 2552
-        width: 572
-        height: 540
+        x: 1774
+        y: 308
+        width: 304
+        height: 264
       alignment: 9
-      pivot: {x: 0.6424825, y: 0.011759259}
+      pivot: {x: 0.65542763, y: 0.006344697}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.clinch_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1996
-        width: 608
-        height: 528
+        x: 2
+        y: 600
+        width: 316
+        height: 262
       alignment: 9
-      pivot: {x: 0.65542763, y: 0.006344697}
+      pivot: {x: 0.659019, y: 0.008301526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.clinch_04
       rect:
         serializedVersion: 2
-        x: 616
-        y: 2000
-        width: 632
-        height: 524
+        x: 322
+        y: 600
+        width: 318
+        height: 260
       alignment: 9
-      pivot: {x: 0.659019, y: 0.008301526}
+      pivot: {x: 0.6564465, y: 0.012211539}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.clinch_05
       rect:
         serializedVersion: 2
-        x: 1252
-        y: 2004
-        width: 636
-        height: 520
+        x: 1300
+        y: 600
+        width: 322
+        height: 258
       alignment: 9
-      pivot: {x: 0.6564465, y: 0.012211539}
+      pivot: {x: 0.6545031, y: 0.010368217}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.clinch_06
       rect:
         serializedVersion: 2
-        x: 2536
-        y: 2008
-        width: 644
-        height: 516
+        x: 1626
+        y: 600
+        width: 322
+        height: 258
       alignment: 9
-      pivot: {x: 0.6545031, y: 0.010368217}
+      pivot: {x: 0.6560559, y: 0.012306201}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.clinch_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1476
-        width: 644
-        height: 516
+        x: 644
+        y: 600
+        width: 324
+        height: 258
       alignment: 9
-      pivot: {x: 0.6560559, y: 0.012306201}
+      pivot: {x: 0.6535494, y: 0.012306201}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.clinch_08
       rect:
         serializedVersion: 2
-        x: 652
-        y: 1476
-        width: 644
-        height: 516
+        x: 972
+        y: 600
+        width: 324
+        height: 258
       alignment: 9
-      pivot: {x: 0.6560559, y: 0.012306201}
+      pivot: {x: 0.6550926, y: 0.012306201}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.clinch_09
       rect:
         serializedVersion: 2
-        x: 1300
-        y: 1476
-        width: 648
-        height: 516
+        x: 662
+        y: 866
+        width: 324
+        height: 256
       alignment: 9
-      pivot: {x: 0.6535494, y: 0.012306201}
+      pivot: {x: 0.6550926, y: 0.0065429686}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.clinch_10
       rect:
         serializedVersion: 2
-        x: 1952
-        y: 1476
-        width: 648
-        height: 516
+        x: 990
+        y: 866
+        width: 324
+        height: 256
       alignment: 9
-      pivot: {x: 0.6550926, y: 0.012306201}
+      pivot: {x: 0.6566358, y: 0.0065429686}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.clinch_11
       rect:
         serializedVersion: 2
-        x: 2604
-        y: 1480
-        width: 648
-        height: 512
+        x: 2
+        y: 866
+        width: 326
+        height: 256
       alignment: 9
-      pivot: {x: 0.6550926, y: 0.0065429686}
+      pivot: {x: 0.6541411, y: 0.0065429686}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.clinch_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 960
-        width: 648
-        height: 512
+        x: 332
+        y: 866
+        width: 326
+        height: 256
       alignment: 9
-      pivot: {x: 0.6550926, y: 0.0065429686}
+      pivot: {x: 0.65720856, y: 0.008496094}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.clinch_13
       rect:
         serializedVersion: 2
-        x: 656
-        y: 960
-        width: 648
-        height: 512
+        x: 1468
+        y: 308
+        width: 302
+        height: 268
       alignment: 9
-      pivot: {x: 0.6566358, y: 0.0065429686}
+      pivot: {x: 0.64983445, y: 0.008115672}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.clinch_14
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 960
-        width: 652
-        height: 512
+        x: 658
+        y: 308
+        width: 264
+        height: 282
       alignment: 9
-      pivot: {x: 0.6541411, y: 0.0065429686}
+      pivot: {x: 0.65625, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.clinch_15
       rect:
         serializedVersion: 2
-        x: 1964
-        y: 960
-        width: 652
-        height: 512
+        x: 794
+        y: 2
+        width: 210
+        height: 294
       alignment: 9
-      pivot: {x: 0.65720856, y: 0.008496094}
+      pivot: {x: 0.64166665, y: 0.0107993195}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.clinch_16
       rect:
         serializedVersion: 2
-        x: 1892
-        y: 2004
-        width: 640
-        height: 520
+        x: 310
+        y: 2
+        width: 154
+        height: 300
       alignment: 9
-      pivot: {x: 0.6539062, y: 0.012211539}
+      pivot: {x: 0.59902596, y: 0.008916667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.clinch_17
       rect:
         serializedVersion: 2
-        x: 2616
-        y: 2556
-        width: 604
-        height: 536
+        x: 162
+        y: 2
+        width: 144
+        height: 302
       alignment: 9
-      pivot: {x: 0.64983445, y: 0.008115672}
+      pivot: {x: 0.5190972, y: 0.007201987}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.clinch_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2528
-        width: 528
-        height: 564
+        x: 2
+        y: 2
+        width: 156
+        height: 302
       alignment: 9
-      pivot: {x: 0.65625, y: 0.009485816}
+      pivot: {x: 0.52403843, y: 0.0055463575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.clinch_19
       rect:
         serializedVersion: 2
-        x: 1876
-        y: 3696
-        width: 420
-        height: 588
+        x: 638
+        y: 2
+        width: 152
+        height: 298
       alignment: 9
-      pivot: {x: 0.64166665, y: 0.0107993195}
+      pivot: {x: 0.51480263, y: 0.00897651}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: garan.clinch_20
       rect:
         serializedVersion: 2
-        x: 920
-        y: 3684
-        width: 308
-        height: 600
+        x: 468
+        y: 2
+        width: 166
+        height: 298
       alignment: 9
-      pivot: {x: 0.59902596, y: 0.008916667}
+      pivot: {x: 0.52259034, y: 0.0072986577}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,120 +590,10 @@ TextureImporter:
       name: garan.clinch_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3680
-        width: 288
-        height: 604
-      alignment: 9
-      pivot: {x: 0.5190972, y: 0.007201987}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dc308d8b8e7d9f94f86c193af57fee98
-      internalID: 380419653
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.clinch_22
-      rect:
-        serializedVersion: 2
-        x: 296
-        y: 3680
-        width: 304
-        height: 604
-      alignment: 9
-      pivot: {x: 0.5115132, y: 0.007201987}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e5e8fd60a507c3d4b84eb5ab1714a00f
-      internalID: 205215434
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.clinch_23
-      rect:
-        serializedVersion: 2
-        x: 604
-        y: 3680
-        width: 312
-        height: 604
-      alignment: 9
-      pivot: {x: 0.52403843, y: 0.0055463575}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 92c27281869c52f45be369ea93025a7f
-      internalID: -2014574139
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.clinch_24
-      rect:
-        serializedVersion: 2
-        x: 1232
-        y: 3688
-        width: 304
-        height: 596
-      alignment: 9
-      pivot: {x: 0.51480263, y: 0.00897651}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 33935bf2934c7ef48a4834ee6e42ca4f
-      internalID: -2120236032
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.clinch_25
-      rect:
-        serializedVersion: 2
-        x: 1540
-        y: 3688
-        width: 332
-        height: 596
-      alignment: 9
-      pivot: {x: 0.52259034, y: 0.0072986577}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 37bcd2df4f5075e4684e4ed9c2b34bed
-      internalID: -908684319
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.clinch_26
-      rect:
-        serializedVersion: 2
-        x: 492
-        y: 3100
-        width: 344
-        height: 576
+        x: 2
+        y: 308
+        width: 172
+        height: 288
       alignment: 9
       pivot: {x: 0.5247093, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 17918d65b242ce24e8d6e047be024236
-      internalID: -1142353221
+      spriteID: e3eaf1962daf39b4f821de2bffd8f638
+      internalID: -407048816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_27
+      name: garan.clinch_22
       rect:
         serializedVersion: 2
-        x: 1756
-        y: 3104
-        width: 416
-        height: 572
-      alignment: 9
-      pivot: {x: 0.49639422, y: 0.009353147}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9dfac9e4d9b20524ead158029e9f8781
-      internalID: -962834057
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.clinch_28
-      rect:
-        serializedVersion: 2
-        x: 1540
-        y: 2548
-        width: 496
-        height: 544
+        x: 926
+        y: 308
+        width: 248
+        height: 272
       alignment: 9
       pivot: {x: 0.46270162, y: 0.0061580883}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2334995097200484292ba246f11415cf
-      internalID: -597664226
+      spriteID: 44ed95d6d6b784e4dbdbac0bbbb6b731
+      internalID: 1468386979
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_29
+      name: garan.clinch_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 456
-        width: 536
-        height: 500
+        x: 1468
+        y: 866
+        width: 268
+        height: 250
       alignment: 9
       pivot: {x: 0.41884327, y: 0.0107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f2548ece532de948b38016c92ec17ef
-      internalID: -581903451
+      spriteID: 2f3b51d7d7d9a5e4182a799b165fc188
+      internalID: 155957795
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_30
+      name: garan.clinch_24
       rect:
         serializedVersion: 2
-        x: 544
-        y: 488
-        width: 584
-        height: 468
+        x: 1740
+        y: 866
+        width: 292
+        height: 234
       alignment: 9
       pivot: {x: 0.42380136, y: 0.011431624}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b1aa77467a65105438115e6c7bf2b9af
-      internalID: 1836090856
+      spriteID: 8f288ddeb5d04f94cbad419f861ee0a2
+      internalID: -1479926793
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_31
+      name: garan.clinch_25
       rect:
         serializedVersion: 2
-        x: 532
-        y: 16
-        width: 568
-        height: 436
+        x: 992
+        y: 1126
+        width: 284
+        height: 218
       alignment: 9
       pivot: {x: 0.45510563, y: 0.00080275227}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 75a0b03f077703c4d903ca750c8ca438
-      internalID: -902386918
+      spriteID: 4127ee3a33c9f64469dba9303a8978c1
+      internalID: 89623834
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_32
+      name: garan.clinch_26
       rect:
         serializedVersion: 2
-        x: 2672
-        y: 44
-        width: 556
-        height: 408
-      alignment: 9
-      pivot: {x: 0.49190646, y: -0.0015931373}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6764a9daee852ce4d9833b5de16c81e1
-      internalID: 326616439
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.clinch_33
-      rect:
-        serializedVersion: 2
-        x: 1104
-        y: 16
-        width: 540
-        height: 436
+        x: 1280
+        y: 1126
+        width: 270
+        height: 218
       alignment: 9
       pivot: {x: 0.51944447, y: 0.007683486}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 267843fc11233bc43a0c9028e3dcb581
-      internalID: 2038756706
+      spriteID: c9e7183f1b29c50438284ce4a19ebaed
+      internalID: 1314127464
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_34
+      name: garan.clinch_27
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 524
-        height: 448
+        x: 726
+        y: 1126
+        width: 262
+        height: 224
       alignment: 9
       pivot: {x: 0.53721374, y: 0.00078125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3d5e4734e09ca764399c9c2a53f0f86f
-      internalID: -1540762037
+      spriteID: 6bdcd155ae35cf54d8200ab0f69d1c39
+      internalID: -899098022
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_35
+      name: garan.clinch_28
       rect:
         serializedVersion: 2
-        x: 2564
-        y: 504
-        width: 520
-        height: 452
+        x: 462
+        y: 1126
+        width: 260
+        height: 226
       alignment: 9
       pivot: {x: 0.5432692, y: 0.0007743363}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8fa7a0dd80341b94cba45f42d98f9ab1
-      internalID: 1894953825
+      spriteID: b9c3913998afe184abe6ce43ec601819
+      internalID: -642735910
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_36
+      name: garan.clinch_29
       rect:
         serializedVersion: 2
-        x: 2044
-        y: 500
-        width: 516
-        height: 456
-      alignment: 9
-      pivot: {x: 0.54748064, y: 0.005153509}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7177533589c425043908ca7281be9d72
-      internalID: 1324804780
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.clinch_37
-      rect:
-        serializedVersion: 2
-        x: 1132
-        y: 496
-        width: 516
-        height: 460
+        x: 2
+        y: 1126
+        width: 258
+        height: 230
       alignment: 9
       pivot: {x: 0.5494186, y: 0.0072826087}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d69588b7d50ea642a9d8f6fa27d94de
-      internalID: -786644543
+      spriteID: 6c29d4d3b659f53488b9ee7b2143a581
+      internalID: -855447929
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_38
+      name: garan.clinch_30
       rect:
         serializedVersion: 2
-        x: 1648
-        y: 20
-        width: 520
-        height: 432
+        x: 1554
+        y: 1126
+        width: 260
+        height: 216
       alignment: 9
       pivot: {x: 0.49134615, y: 0.0054398146}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c9796e804c13eef4e8e1e4ddfd4d778c
-      internalID: 1909276689
+      spriteID: 106e38f551555274583a0894011d00db
+      internalID: 1970427273
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_39
+      name: garan.clinch_31
       rect:
         serializedVersion: 2
-        x: 2172
-        y: 40
-        width: 496
-        height: 412
+        x: 1818
+        y: 1126
+        width: 248
+        height: 206
       alignment: 9
       pivot: {x: 0.46875, y: 0.010558252}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 04d969ae276e87841a0fbac6e097f131
-      internalID: -1066779487
+      spriteID: 57b38c35109ccf0489a77605a5d9d335
+      internalID: 619910994
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_40
+      name: garan.clinch_32
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 496
-        width: 388
-        height: 460
+        x: 264
+        y: 1126
+        width: 194
+        height: 230
       alignment: 9
       pivot: {x: 0.5451031, y: 0.013804348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8427a9499f64a0c41891bbd7c776f587
-      internalID: -1041275120
+      spriteID: 3aefd0dc37a838643a8f52b93a1c8c11
+      internalID: 1065750008
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_41
+      name: garan.clinch_33
       rect:
         serializedVersion: 2
-        x: 2620
-        y: 960
-        width: 292
-        height: 512
+        x: 1318
+        y: 866
+        width: 146
+        height: 256
       alignment: 9
       pivot: {x: 0.43321916, y: 0.012402344}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2411d0a3b90855645ba0286442f2c3ea
-      internalID: 1977325500
+      spriteID: 10d5189c98ae3804faba3cdab1cf9de3
+      internalID: -1934133948
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_42
+      name: garan.clinch_34
       rect:
         serializedVersion: 2
-        x: 1044
-        y: 2544
-        width: 492
-        height: 548
-      alignment: 9
-      pivot: {x: 0.57215446, y: 0.009762773}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6ea34e459d9ddb54fa6aea23163b653f
-      internalID: 1603421109
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.clinch_43
-      rect:
-        serializedVersion: 2
-        x: 2612
-        y: 3108
-        width: 512
-        height: 568
+        x: 178
+        y: 308
+        width: 256
+        height: 284
       alignment: 9
       pivot: {x: 0.6142578, y: 0.007658451}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 97aa4435856821d4b81236697bd05b9a
-      internalID: -431514083
+      spriteID: 2d788cf1e6b8e564fa59bcdc652951ab
+      internalID: 288706121
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_44
+      name: garan.clinch_35
       rect:
         serializedVersion: 2
-        x: 840
-        y: 3100
-        width: 504
-        height: 576
+        x: 1476
+        y: 2
+        width: 252
+        height: 288
       alignment: 9
       pivot: {x: 0.6438492, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 277a80000f69ea54c8887a6d3907791b
-      internalID: 1279428085
+      spriteID: 0a76f29eb1c1f5e479683eaa985b4f97
+      internalID: 1386515009
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_45
+      name: garan.clinch_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3096
-        width: 484
-        height: 580
+        x: 1230
+        y: 2
+        width: 242
+        height: 290
       alignment: 9
       pivot: {x: 0.6373967, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c28132228ca90634c860ac1c2d7f06bf
-      internalID: 1662011930
+      spriteID: c7f5d76e44732a24c99cf4724095b239
+      internalID: 580474464
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_46
+      name: garan.clinch_37
       rect:
         serializedVersion: 2
-        x: 2300
-        y: 3700
-        width: 468
-        height: 584
-      alignment: 9
-      pivot: {x: 0.5972222, y: 0.009160959}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: db75f8b8cf3ee9f40bb94804d5b79ad2
-      internalID: 1372911232
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.clinch_47
-      rect:
-        serializedVersion: 2
-        x: 2772
-        y: 3700
-        width: 436
-        height: 584
+        x: 1008
+        y: 2
+        width: 218
+        height: 292
       alignment: 9
       pivot: {x: 0.5401376, y: 0.010873288}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 55b9960882f2bd6439e36b776e62689c
-      internalID: 1683869144
+      spriteID: 2de21afaff406664a9f94414d8baacb5
+      internalID: -927186238
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.clinch_48
+      name: garan.clinch_38
       rect:
         serializedVersion: 2
-        x: 1348
-        y: 3100
-        width: 404
-        height: 576
+        x: 1732
+        y: 2
+        width: 202
+        height: 288
       alignment: 9
       pivot: {x: 0.4740099, y: 0.005815972}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,8 +976,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a4a0690b28155940a319730bccdd781
-      internalID: -2110883182
+      spriteID: a795bc8ec7f952141a540a32c3fdb719
+      internalID: -1212336681
       vertices: []
       indices: 
       edges: []
@@ -1224,34 +1017,24 @@ TextureImporter:
       garan.clinch_18: -464994903
       garan.clinch_19: -899884180
       garan.clinch_20: -1444332476
-      garan.clinch_21: 380419653
-      garan.clinch_22: 205215434
-      garan.clinch_23: -2014574139
-      garan.clinch_24: -2120236032
-      garan.clinch_25: -908684319
-      garan.clinch_26: -1142353221
-      garan.clinch_27: -962834057
-      garan.clinch_28: -597664226
-      garan.clinch_29: -581903451
-      garan.clinch_30: 1836090856
-      garan.clinch_31: -902386918
-      garan.clinch_32: 326616439
-      garan.clinch_33: 2038756706
-      garan.clinch_34: -1540762037
-      garan.clinch_35: 1894953825
-      garan.clinch_36: 1324804780
-      garan.clinch_37: -786644543
-      garan.clinch_38: 1909276689
-      garan.clinch_39: -1066779487
-      garan.clinch_40: -1041275120
-      garan.clinch_41: 1977325500
-      garan.clinch_42: 1603421109
-      garan.clinch_43: -431514083
-      garan.clinch_44: 1279428085
-      garan.clinch_45: 1662011930
-      garan.clinch_46: 1372911232
-      garan.clinch_47: 1683869144
-      garan.clinch_48: -2110883182
+      garan.clinch_21: -407048816
+      garan.clinch_22: 1468386979
+      garan.clinch_23: 155957795
+      garan.clinch_24: -1479926793
+      garan.clinch_25: 89623834
+      garan.clinch_26: 1314127464
+      garan.clinch_27: -899098022
+      garan.clinch_28: -642735910
+      garan.clinch_29: -855447929
+      garan.clinch_30: 1970427273
+      garan.clinch_31: 619910994
+      garan.clinch_32: 1065750008
+      garan.clinch_33: -1934133948
+      garan.clinch_34: 288706121
+      garan.clinch_35: 1386515009
+      garan.clinch_36: 580474464
+      garan.clinch_37: -927186238
+      garan.clinch_38: -1212336681
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

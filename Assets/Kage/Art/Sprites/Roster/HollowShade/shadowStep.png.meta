@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shadowStep_00
       rect:
         serializedVersion: 2
-        x: 2408
-        y: 424
-        width: 492
-        height: 436
+        x: 1214
+        y: 2
+        width: 246
+        height: 218
       alignment: 9
       pivot: {x: 0.5081301, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: shadowStep_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 408
-        width: 468
-        height: 452
+        x: 2
+        y: 2
+        width: 234
+        height: 226
       alignment: 9
       pivot: {x: 0.5470086, y: 0.007079646}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: shadowStep_02
       rect:
         serializedVersion: 2
-        x: 476
-        y: 412
-        width: 400
-        height: 448
+        x: 240
+        y: 2
+        width: 200
+        height: 224
       alignment: 9
       pivot: {x: 0.65, y: 0.011607143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: shadowStep_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 364
-        height: 400
+        x: 1986
+        y: 232
+        width: 194
+        height: 194
       alignment: 9
-      pivot: {x: 0.7032967, y: 0.013}
+      pivot: {x: 0.6340206, y: 0.013402062}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shadowStep_04
       rect:
         serializedVersion: 2
-        x: 2320
-        y: 16
-        width: 388
-        height: 388
+        x: 1772
+        y: 232
+        width: 210
+        height: 194
       alignment: 9
-      pivot: {x: 0.6340206, y: 0.013402062}
+      pivot: {x: 0.55714285, y: 0.010824743}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shadowStep_05
       rect:
         serializedVersion: 2
-        x: 2712
-        y: 16
-        width: 420
-        height: 388
+        x: 1538
+        y: 232
+        width: 230
+        height: 194
       alignment: 9
-      pivot: {x: 0.55714285, y: 0.010824743}
+      pivot: {x: 0.5565217, y: 0.013402062}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: shadowStep_06
       rect:
         serializedVersion: 2
-        x: 3136
-        y: 16
-        width: 460
-        height: 388
+        x: 738
+        y: 232
+        width: 212
+        height: 196
       alignment: 9
-      pivot: {x: 0.5565217, y: 0.013402062}
+      pivot: {x: 0.5778302, y: 0.015816327}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: shadowStep_07
       rect:
         serializedVersion: 2
-        x: 3600
-        y: 16
-        width: 440
-        height: 388
+        x: 510
+        y: 232
+        width: 224
+        height: 196
       alignment: 9
-      pivot: {x: 0.55, y: 0.010824743}
+      pivot: {x: 0.59598213, y: 0.018367346}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shadowStep_08
       rect:
         serializedVersion: 2
-        x: 888
-        y: 12
-        width: 424
-        height: 392
+        x: 954
+        y: 232
+        width: 290
+        height: 194
       alignment: 9
-      pivot: {x: 0.5778302, y: 0.015816327}
+      pivot: {x: 0.50344825, y: 0.018556701}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shadowStep_09
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 12
-        width: 448
-        height: 392
+        x: 2184
+        y: 232
+        width: 310
+        height: 192
       alignment: 9
-      pivot: {x: 0.59598213, y: 0.018367346}
+      pivot: {x: 0.4983871, y: 0.01875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shadowStep_10
       rect:
         serializedVersion: 2
-        x: 4044
-        y: 16
-        width: 580
-        height: 388
+        x: 2796
+        y: 232
+        width: 304
+        height: 188
       alignment: 9
-      pivot: {x: 0.50344825, y: 0.018556701}
+      pivot: {x: 0.53289473, y: 0.008510638}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shadowStep_11
       rect:
         serializedVersion: 2
-        x: 5204
-        y: 20
-        width: 620
-        height: 384
+        x: 2498
+        y: 232
+        width: 294
+        height: 192
       alignment: 9
-      pivot: {x: 0.4983871, y: 0.01875}
+      pivot: {x: 0.5527211, y: 0.013541667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: shadowStep_12
       rect:
         serializedVersion: 2
-        x: 6420
-        y: 24
-        width: 624
-        height: 380
+        x: 1248
+        y: 232
+        width: 286
+        height: 194
       alignment: 9
-      pivot: {x: 0.51282054, y: 0.026842106}
+      pivot: {x: 0.5646853, y: 0.015979381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,76 +414,10 @@ TextureImporter:
       name: shadowStep_13
       rect:
         serializedVersion: 2
-        x: 7048
-        y: 28
-        width: 608
-        height: 376
-      alignment: 9
-      pivot: {x: 0.53289473, y: 0.008510638}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8808fb44106ed7d4eb407ccde5a15e17
-      internalID: 1595734833
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shadowStep_14
-      rect:
-        serializedVersion: 2
-        x: 5828
-        y: 20
-        width: 588
-        height: 384
-      alignment: 9
-      pivot: {x: 0.5527211, y: 0.013541667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0d484ddc31b7a948b564237725467ad
-      internalID: 357296469
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shadowStep_15
-      rect:
-        serializedVersion: 2
-        x: 4628
-        y: 16
-        width: 572
-        height: 388
-      alignment: 9
-      pivot: {x: 0.5646853, y: 0.015979381}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e1f5450a4af912446b21bc480bc45d5f
-      internalID: -160770516
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shadowStep_16
-      rect:
-        serializedVersion: 2
-        x: 1768
-        y: 12
-        width: 548
-        height: 392
+        x: 232
+        y: 232
+        width: 274
+        height: 196
       alignment: 9
       pivot: {x: 0.58576643, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 938bf8e739cc8bc4fbe76691f679e19c
-      internalID: -1787731678
+      spriteID: 3ed3c3da36f4907449bb0f6aed94299b
+      internalID: -1145140898
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadowStep_17
+      name: shadowStep_14
       rect:
         serializedVersion: 2
-        x: 372
-        y: 4
-        width: 512
-        height: 400
-      alignment: 9
-      pivot: {x: 0.6191406, y: 0.008}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 029f0bed3c01fed4d9136e851a8edb41
-      internalID: 949989107
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shadowStep_18
-      rect:
-        serializedVersion: 2
-        x: 7152
-        y: 456
-        width: 452
-        height: 404
+        x: 2
+        y: 232
+        width: 226
+        height: 202
       alignment: 9
       pivot: {x: 0.6836283, y: 0.01039604}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c3578116b724c434cbb1f46b1b7e2f4b
-      internalID: 1359265786
+      spriteID: 2e675864bfe8a5f4f92509339a98773c
+      internalID: 1121717187
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadowStep_19
+      name: shadowStep_15
       rect:
         serializedVersion: 2
-        x: 6732
-        y: 440
-        width: 416
-        height: 420
+        x: 2888
+        y: 2
+        width: 208
+        height: 210
       alignment: 9
       pivot: {x: 0.7235577, y: 0.014761905}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd2be7305273a994c900a310c306db70
-      internalID: 619604778
+      spriteID: b68fe8a5e7addeb4ea8fd22d3d5f7e77
+      internalID: 600001668
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadowStep_20
+      name: shadowStep_16
       rect:
         serializedVersion: 2
-        x: 5412
-        y: 436
-        width: 416
-        height: 424
+        x: 2676
+        y: 2
+        width: 208
+        height: 212
       alignment: 9
       pivot: {x: 0.68028843, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f6d04a730c6bd9542a5673f90d571b79
-      internalID: -387453903
+      spriteID: 68293655e39463441b22a406a06f24f6
+      internalID: 1797644295
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadowStep_21
+      name: shadowStep_17
       rect:
         serializedVersion: 2
-        x: 5832
-        y: 436
-        width: 424
-        height: 424
+        x: 2460
+        y: 2
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.615566, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 83b93c5d8a258c14aae4565e77748ec3
-      internalID: -1559899867
+      spriteID: 08971e68982bbae45b6cab3efab39a15
+      internalID: -2135188241
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadowStep_22
+      name: shadowStep_18
       rect:
         serializedVersion: 2
-        x: 3436
-        y: 432
-        width: 440
-        height: 428
+        x: 2236
+        y: 2
+        width: 220
+        height: 214
       alignment: 9
       pivot: {x: 0.5568182, y: 0.014485981}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e789573aa0e9d049b4eda2cd7d33993
-      internalID: -1024588481
+      spriteID: c2daa2f0b9bd34f43ac8153c015b8cc6
+      internalID: 226242920
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadowStep_23
+      name: shadowStep_19
       rect:
         serializedVersion: 2
-        x: 6260
-        y: 436
-        width: 468
-        height: 424
-      alignment: 9
-      pivot: {x: 0.52350426, y: 0.00754717}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 33907058b64b9144285c2e49f5903d35
-      internalID: -80578263
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shadowStep_24
-      rect:
-        serializedVersion: 2
-        x: 3880
-        y: 432
-        width: 488
-        height: 428
+        x: 1988
+        y: 2
+        width: 244
+        height: 214
       alignment: 9
       pivot: {x: 0.51229507, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5995170c30665ea4da44d69d36cf1f2d
-      internalID: -653095048
+      spriteID: 69afdcb90b5014c4c86f91d2f767003f
+      internalID: -269158291
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadowStep_25
+      name: shadowStep_20
       rect:
         serializedVersion: 2
-        x: 4372
-        y: 432
-        width: 508
-        height: 428
+        x: 1730
+        y: 2
+        width: 254
+        height: 214
       alignment: 9
       pivot: {x: 0.507874, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a8bf138b8bfbad448da8f792941ca7c
-      internalID: 982470454
+      spriteID: 71e2f136aed87b747b71b045527f11de
+      internalID: 332621591
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadowStep_26
+      name: shadowStep_21
       rect:
         serializedVersion: 2
-        x: 4884
-        y: 432
-        width: 524
-        height: 428
+        x: 1464
+        y: 2
+        width: 262
+        height: 214
       alignment: 9
       pivot: {x: 0.5057252, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 748c733808f3d8f4e96f705d912327cc
-      internalID: 1807495252
+      spriteID: 655445a80d0036c4d81aa43c4f286382
+      internalID: 611758603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadowStep_27
+      name: shadowStep_22
       rect:
         serializedVersion: 2
-        x: 2904
-        y: 424
-        width: 528
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5037879, y: 0.014220184}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1d17a4d2df1a4424b9ba8c095b5059aa
-      internalID: 1187025034
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shadowStep_28
-      rect:
-        serializedVersion: 2
-        x: 880
-        y: 416
-        width: 516
-        height: 444
+        x: 444
+        y: 2
+        width: 258
+        height: 222
       alignment: 9
       pivot: {x: 0.50581396, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d79a9ae4eeccb914c92748336ac6619d
-      internalID: 1804726989
+      spriteID: 72128dce425b0d4428a87879515b751a
+      internalID: 1117634568
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadowStep_29
+      name: shadowStep_23
       rect:
         serializedVersion: 2
-        x: 1400
-        y: 416
-        width: 504
-        height: 444
+        x: 706
+        y: 2
+        width: 252
+        height: 222
       alignment: 9
       pivot: {x: 0.50595236, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d00bee2e6715494db37fb2e7b2a5d18
-      internalID: 751239419
+      spriteID: cf1b19292b6d93e4981bfff50f89d3ee
+      internalID: 992004947
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shadowStep_30
+      name: shadowStep_24
       rect:
         serializedVersion: 2
-        x: 1908
-        y: 420
-        width: 496
-        height: 440
+        x: 962
+        y: 2
+        width: 248
+        height: 220
       alignment: 9
       pivot: {x: 0.5020161, y: 0.014090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,8 +668,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 414a4ae18e5e6a8469a6481eac6211fd
-      internalID: -1513605208
+      spriteID: 3c2beac29f435094e990ec9e24d78507
+      internalID: 1417666298
       vertices: []
       indices: 
       edges: []
@@ -820,24 +701,18 @@ TextureImporter:
       shadowStep_10: -23704202
       shadowStep_11: -2112218819
       shadowStep_12: 1895525370
-      shadowStep_13: 1595734833
-      shadowStep_14: 357296469
-      shadowStep_15: -160770516
-      shadowStep_16: -1787731678
-      shadowStep_17: 949989107
-      shadowStep_18: 1359265786
-      shadowStep_19: 619604778
-      shadowStep_20: -387453903
-      shadowStep_21: -1559899867
-      shadowStep_22: -1024588481
-      shadowStep_23: -80578263
-      shadowStep_24: -653095048
-      shadowStep_25: 982470454
-      shadowStep_26: 1807495252
-      shadowStep_27: 1187025034
-      shadowStep_28: 1804726989
-      shadowStep_29: 751239419
-      shadowStep_30: -1513605208
+      shadowStep_13: -1145140898
+      shadowStep_14: 1121717187
+      shadowStep_15: 600001668
+      shadowStep_16: 1797644295
+      shadowStep_17: -2135188241
+      shadowStep_18: 226242920
+      shadowStep_19: -269158291
+      shadowStep_20: 332621591
+      shadowStep_21: 611758603
+      shadowStep_22: 1117634568
+      shadowStep_23: 992004947
+      shadowStep_24: 1417666298
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kuroe.censure_00
       rect:
         serializedVersion: 2
-        x: 4900
-        y: 44
-        width: 576
-        height: 524
+        x: 1936
+        y: 964
+        width: 288
+        height: 262
       alignment: 9
       pivot: {x: 0.4565972, y: 0.01259542}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kuroe.censure_01
       rect:
         serializedVersion: 2
-        x: 2700
-        y: 32
-        width: 524
-        height: 536
+        x: 1120
+        y: 964
+        width: 262
+        height: 268
       alignment: 9
       pivot: {x: 0.47328246, y: 0.012313433}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kuroe.censure_02
       rect:
         serializedVersion: 2
-        x: 1744
-        y: 24
-        width: 472
-        height: 544
+        x: 2060
+        y: 644
+        width: 228
+        height: 286
       alignment: 9
-      pivot: {x: 0.5211864, y: 0.006617647}
+      pivot: {x: 0.5767544, y: 0.00979021}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kuroe.censure_03
       rect:
         serializedVersion: 2
-        x: 5012
-        y: 632
-        width: 456
-        height: 572
+        x: 1594
+        y: 644
+        width: 228
+        height: 302
       alignment: 9
-      pivot: {x: 0.5767544, y: 0.00979021}
+      pivot: {x: 0.5855263, y: 0.007615894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kuroe.censure_04
       rect:
         serializedVersion: 2
-        x: 4552
-        y: 600
-        width: 456
-        height: 604
+        x: 1142
+        y: 644
+        width: 222
+        height: 312
       alignment: 9
-      pivot: {x: 0.5855263, y: 0.007615894}
+      pivot: {x: 0.5878378, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kuroe.censure_05
       rect:
         serializedVersion: 2
-        x: 3656
-        y: 580
-        width: 444
-        height: 624
+        x: 918
+        y: 644
+        width: 220
+        height: 316
       alignment: 9
-      pivot: {x: 0.5878378, y: 0.008974359}
+      pivot: {x: 0.5931818, y: 0.008860759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kuroe.censure_06
       rect:
         serializedVersion: 2
-        x: 5512
-        y: 1848
-        width: 440
-        height: 632
+        x: 1864
+        y: 2
+        width: 220
+        height: 318
       alignment: 9
-      pivot: {x: 0.5931818, y: 0.008860759}
+      pivot: {x: 0.6159091, y: 0.0056603774}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kuroe.censure_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1844
-        width: 440
-        height: 636
+        x: 1634
+        y: 2
+        width: 226
+        height: 318
       alignment: 9
-      pivot: {x: 0.6, y: 0.007232704}
+      pivot: {x: 0.6238938, y: 0.007232704}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kuroe.censure_08
       rect:
         serializedVersion: 2
-        x: 448
-        y: 1844
-        width: 440
-        height: 636
+        x: 938
+        y: 2
+        width: 228
+        height: 318
       alignment: 9
-      pivot: {x: 0.6159091, y: 0.0056603774}
+      pivot: {x: 0.6315789, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kuroe.censure_09
       rect:
         serializedVersion: 2
-        x: 892
-        y: 1844
-        width: 452
-        height: 636
+        x: 1170
+        y: 2
+        width: 228
+        height: 318
       alignment: 9
-      pivot: {x: 0.6238938, y: 0.007232704}
+      pivot: {x: 0.63377196, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kuroe.censure_10
       rect:
         serializedVersion: 2
-        x: 1348
-        y: 1844
-        width: 456
-        height: 636
+        x: 1402
+        y: 2
+        width: 228
+        height: 318
       alignment: 9
-      pivot: {x: 0.6315789, y: 0.008805032}
+      pivot: {x: 0.6381579, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kuroe.censure_11
       rect:
         serializedVersion: 2
-        x: 1808
-        y: 1844
-        width: 456
-        height: 636
+        x: 2
+        y: 2
+        width: 230
+        height: 318
       alignment: 9
-      pivot: {x: 0.63377196, y: 0.008805032}
+      pivot: {x: 0.6347826, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kuroe.censure_12
       rect:
         serializedVersion: 2
-        x: 2268
-        y: 1844
-        width: 456
-        height: 636
+        x: 236
+        y: 2
+        width: 230
+        height: 318
       alignment: 9
-      pivot: {x: 0.63596493, y: 0.008805032}
+      pivot: {x: 0.6369565, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kuroe.censure_13
       rect:
         serializedVersion: 2
-        x: 2728
-        y: 1844
-        width: 456
-        height: 636
+        x: 470
+        y: 2
+        width: 230
+        height: 318
       alignment: 9
-      pivot: {x: 0.6381579, y: 0.008805032}
+      pivot: {x: 0.6391304, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kuroe.censure_14
       rect:
         serializedVersion: 2
-        x: 3188
-        y: 1844
-        width: 460
-        height: 636
+        x: 962
+        y: 324
+        width: 234
+        height: 316
       alignment: 9
-      pivot: {x: 0.6347826, y: 0.008805032}
+      pivot: {x: 0.64529914, y: 0.0056962026}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kuroe.censure_15
       rect:
         serializedVersion: 2
-        x: 3652
-        y: 1844
-        width: 460
-        height: 636
+        x: 2088
+        y: 2
+        width: 236
+        height: 316
       alignment: 9
-      pivot: {x: 0.6369565, y: 0.008805032}
+      pivot: {x: 0.6461864, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kuroe.censure_16
       rect:
         serializedVersion: 2
-        x: 4116
-        y: 1844
-        width: 460
-        height: 636
+        x: 2328
+        y: 2
+        width: 236
+        height: 316
       alignment: 9
-      pivot: {x: 0.6391304, y: 0.008805032}
+      pivot: {x: 0.64830506, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kuroe.censure_17
       rect:
         serializedVersion: 2
-        x: 4580
-        y: 1844
-        width: 464
-        height: 636
+        x: 2
+        y: 324
+        width: 236
+        height: 316
       alignment: 9
-      pivot: {x: 0.64224136, y: 0.010377359}
+      pivot: {x: 0.6461864, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kuroe.censure_18
       rect:
         serializedVersion: 2
-        x: 5956
-        y: 1848
-        width: 468
-        height: 632
+        x: 242
+        y: 324
+        width: 236
+        height: 316
       alignment: 9
-      pivot: {x: 0.64529914, y: 0.0056962026}
+      pivot: {x: 0.6461864, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kuroe.censure_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1208
-        width: 472
-        height: 632
+        x: 482
+        y: 324
+        width: 236
+        height: 316
       alignment: 9
-      pivot: {x: 0.6461864, y: 0.007278481}
+      pivot: {x: 0.6440678, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: kuroe.censure_20
       rect:
         serializedVersion: 2
-        x: 480
-        y: 1208
-        width: 472
-        height: 632
+        x: 722
+        y: 324
+        width: 236
+        height: 316
       alignment: 9
-      pivot: {x: 0.64830506, y: 0.007278481}
+      pivot: {x: 0.6440678, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: kuroe.censure_21
       rect:
         serializedVersion: 2
-        x: 956
-        y: 1208
-        width: 472
-        height: 632
+        x: 1200
+        y: 324
+        width: 234
+        height: 316
       alignment: 9
-      pivot: {x: 0.6461864, y: 0.007278481}
+      pivot: {x: 0.64529914, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,142 +612,10 @@ TextureImporter:
       name: kuroe.censure_22
       rect:
         serializedVersion: 2
-        x: 1432
-        y: 1208
-        width: 472
-        height: 632
-      alignment: 9
-      pivot: {x: 0.6461864, y: 0.007278481}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9a5f37b117173444b9879740e7e9eba2
-      internalID: -694246211
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.censure_23
-      rect:
-        serializedVersion: 2
-        x: 1908
-        y: 1208
-        width: 472
-        height: 632
-      alignment: 9
-      pivot: {x: 0.6461864, y: 0.007278481}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 95b8c32b0527d5446bd60e4145846985
-      internalID: 680131311
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.censure_24
-      rect:
-        serializedVersion: 2
-        x: 2384
-        y: 1208
-        width: 472
-        height: 632
-      alignment: 9
-      pivot: {x: 0.6440678, y: 0.007278481}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d6bdbf1b95d39ce4fb9a8d6a01e19f70
-      internalID: -1442538125
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.censure_25
-      rect:
-        serializedVersion: 2
-        x: 2860
-        y: 1208
-        width: 472
-        height: 632
-      alignment: 9
-      pivot: {x: 0.6440678, y: 0.007278481}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bec3a7390b88d9f42b82c3a0f08223ba
-      internalID: 1762028386
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.censure_26
-      rect:
-        serializedVersion: 2
-        x: 3336
-        y: 1208
-        width: 472
-        height: 632
-      alignment: 9
-      pivot: {x: 0.6440678, y: 0.007278481}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: de4ab6efc1a95724bbeb27e78ce749e2
-      internalID: 105598826
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.censure_27
-      rect:
-        serializedVersion: 2
-        x: 3812
-        y: 1208
-        width: 468
-        height: 632
-      alignment: 9
-      pivot: {x: 0.64529914, y: 0.007278481}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 23b95887bde05ab409197f35c2dadab9
-      internalID: 193900293
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.censure_28
-      rect:
-        serializedVersion: 2
-        x: 4284
-        y: 1208
-        width: 464
-        height: 632
+        x: 1438
+        y: 324
+        width: 232
+        height: 316
       alignment: 9
       pivot: {x: 0.64224136, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d0435bf0af87e041975d689dd62c2ba
-      internalID: -1476205176
+      spriteID: 13e622ce65104c44b9f05df6f48e72ea
+      internalID: 1771285867
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_29
+      name: kuroe.censure_23
       rect:
         serializedVersion: 2
-        x: 4752
-        y: 1208
-        width: 460
-        height: 632
+        x: 1674
+        y: 324
+        width: 230
+        height: 316
       alignment: 9
       pivot: {x: 0.6369565, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6f4ef68524f66174187667a326b501be
-      internalID: 380663243
+      spriteID: 98736aaa1ceb6aa4fae5f1dbe1b4c0c5
+      internalID: 559080081
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_30
+      name: kuroe.censure_24
       rect:
         serializedVersion: 2
-        x: 5216
-        y: 1208
-        width: 456
-        height: 632
+        x: 1908
+        y: 324
+        width: 228
+        height: 316
       alignment: 9
       pivot: {x: 0.63377196, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ff508ee9d61462f438524553b86a4a3c
-      internalID: -748980406
+      spriteID: 01695118c5aa7854b9938400306b2521
+      internalID: 587311960
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_31
+      name: kuroe.censure_25
       rect:
         serializedVersion: 2
-        x: 5676
-        y: 1208
-        width: 456
-        height: 632
-      alignment: 9
-      pivot: {x: 0.627193, y: 0.007278481}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: baedd49985e168a40beff47f55e027ac
-      internalID: -2024766422
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.censure_32
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 572
-        width: 452
-        height: 632
+        x: 2140
+        y: 324
+        width: 226
+        height: 316
       alignment: 9
       pivot: {x: 0.63053095, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38be6f434b7e0554cb6f941d9df0c07c
-      internalID: -1262757482
+      spriteID: f37010f60607f0a4da9100264326d3da
+      internalID: -659979546
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_33
+      name: kuroe.censure_26
       rect:
         serializedVersion: 2
-        x: 460
-        y: 572
-        width: 452
-        height: 632
+        x: 2370
+        y: 324
+        width: 226
+        height: 316
       alignment: 9
       pivot: {x: 0.6283186, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aaa83f7afd256dd48a9179fbf455a6ee
-      internalID: -2123988622
+      spriteID: 75f1154151eb5d24cad8b01fb2b86613
+      internalID: -1429508887
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_34
+      name: kuroe.censure_27
       rect:
         serializedVersion: 2
-        x: 916
-        y: 572
-        width: 452
-        height: 632
+        x: 2
+        y: 644
+        width: 226
+        height: 316
       alignment: 9
       pivot: {x: 0.6283186, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ef2cbd10501b5524c8904c1b3d306ec3
-      internalID: 1231191388
+      spriteID: b74ead4a181cdd34bbf9044cb546728b
+      internalID: 1580957474
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_35
+      name: kuroe.censure_28
       rect:
         serializedVersion: 2
-        x: 1372
-        y: 572
-        width: 452
-        height: 632
-      alignment: 9
-      pivot: {x: 0.6283186, y: 0.007278481}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e22cf8fbc717db34a8aede499fbb727b
-      internalID: -1985169295
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.censure_36
-      rect:
-        serializedVersion: 2
-        x: 1828
-        y: 572
-        width: 452
-        height: 632
+        x: 232
+        y: 644
+        width: 226
+        height: 316
       alignment: 9
       pivot: {x: 0.6261062, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 026831870436791449d2fe4a42112281
-      internalID: 1748684096
+      spriteID: 165d0413f867b3143b18a1da51ed5d38
+      internalID: 1912043424
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_37
+      name: kuroe.censure_29
       rect:
         serializedVersion: 2
-        x: 2284
-        y: 572
-        width: 452
-        height: 632
+        x: 462
+        y: 644
+        width: 226
+        height: 316
       alignment: 9
       pivot: {x: 0.6238938, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 356d46cff9d6ede47b4d6f089eda3377
-      internalID: -29124390
+      spriteID: 899072540ba716446b1ec40de16888dd
+      internalID: -526545576
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_38
+      name: kuroe.censure_30
       rect:
         serializedVersion: 2
-        x: 2740
-        y: 572
-        width: 444
-        height: 632
+        x: 692
+        y: 644
+        width: 222
+        height: 316
       alignment: 9
       pivot: {x: 0.6171171, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88be670ede5f814498873db7b3e5ec20
-      internalID: -78350189
+      spriteID: cf996fa0811345843a2a0aee9bec2e93
+      internalID: -1531455230
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_39
+      name: kuroe.censure_31
       rect:
         serializedVersion: 2
-        x: 5048
-        y: 1844
-        width: 460
-        height: 636
+        x: 704
+        y: 2
+        width: 230
+        height: 318
       alignment: 9
       pivot: {x: 0.6195652, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d072c170f113ac146b3072183186505b
-      internalID: -2007247237
+      spriteID: 872642c74694e784aa77525b95e6eec6
+      internalID: -1897425673
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_40
+      name: kuroe.censure_32
       rect:
         serializedVersion: 2
-        x: 3188
-        y: 576
-        width: 464
-        height: 628
-      alignment: 9
-      pivot: {x: 0.5948276, y: 0.008917198}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5044983c63325d14391a406a666e8e87
-      internalID: 1805299678
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.censure_41
-      rect:
-        serializedVersion: 2
-        x: 4104
-        y: 596
-        width: 444
-        height: 608
+        x: 1368
+        y: 644
+        width: 222
+        height: 304
       alignment: 9
       pivot: {x: 0.5630631, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c65b575481638640a44df4374630770
-      internalID: 1487414377
+      spriteID: 33a3dbbe40c46ec4f80dcb40a87567fa
+      internalID: 576276754
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_42
+      name: kuroe.censure_33
       rect:
         serializedVersion: 2
-        x: 5472
-        y: 632
-        width: 460
-        height: 572
+        x: 1826
+        y: 644
+        width: 230
+        height: 286
       alignment: 9
       pivot: {x: 0.5673913, y: 0.008041958}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 446aa18178576b542ad97841e471dcb8
-      internalID: -1596551361
+      spriteID: 802b4be26e98bb84c8e85a5bce56b33b
+      internalID: -714708834
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_43
+      name: kuroe.censure_34
       rect:
         serializedVersion: 2
-        x: 2220
-        y: 28
-        width: 476
-        height: 540
+        x: 586
+        y: 964
+        width: 238
+        height: 270
       alignment: 9
       pivot: {x: 0.54831934, y: 0.012222222}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ff2f6c1b0df392a4abc299ed8f46b1d4
-      internalID: 678981409
+      spriteID: e03bd65ba08e9564795bc4b6e814824a
+      internalID: 2009178705
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_44
+      name: kuroe.censure_35
       rect:
         serializedVersion: 2
-        x: 3808
-        y: 40
-        width: 508
-        height: 528
+        x: 1678
+        y: 964
+        width: 254
+        height: 264
       alignment: 9
       pivot: {x: 0.5019685, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1289c3039137e184d9adce812fba7c69
-      internalID: 843622807
+      spriteID: 24c6560a7bde56c499e668fd8c3f7352
+      internalID: 2133309208
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_45
+      name: kuroe.censure_36
       rect:
         serializedVersion: 2
-        x: 5480
-        y: 44
-        width: 532
-        height: 524
+        x: 2228
+        y: 964
+        width: 266
+        height: 262
       alignment: 9
       pivot: {x: 0.4642857, y: 0.006870229}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f6f52546d38b0b142b98c0870e8d8e64
-      internalID: -1184774076
+      spriteID: 9119066e137add943803d7912e4903aa
+      internalID: 1150933209
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_46
+      name: kuroe.censure_37
       rect:
         serializedVersion: 2
-        x: 6016
-        y: 44
-        width: 564
-        height: 524
-      alignment: 9
-      pivot: {x: 0.45921987, y: 0.008778626}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 17061f357bb7fe842b0accd27515e5fb
-      internalID: -734415961
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.censure_47
-      rect:
-        serializedVersion: 2
-        x: 4320
-        y: 40
-        width: 576
-        height: 528
+        x: 1386
+        y: 964
+        width: 288
+        height: 264
       alignment: 9
       pivot: {x: 0.4548611, y: 0.008712121}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c5acc8063cc0984dbbf0c8ea5f4549a
-      internalID: 1140031127
+      spriteID: d5070365eb3cc5f4d99e0f4345478cc8
+      internalID: -73079718
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_48
+      name: kuroe.censure_38
       rect:
         serializedVersion: 2
-        x: 3228
-        y: 32
-        width: 576
-        height: 536
+        x: 828
+        y: 964
+        width: 288
+        height: 268
       alignment: 9
       pivot: {x: 0.4513889, y: 0.008582089}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e26d79ab5ac7ae44acf124e35a59127
-      internalID: 1934632616
+      spriteID: f45396b8aa1b3b34d9471df804ece53e
+      internalID: -278731992
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_49
+      name: kuroe.censure_39
       rect:
         serializedVersion: 2
-        x: 1164
-        y: 20
-        width: 576
-        height: 548
+        x: 294
+        y: 964
+        width: 288
+        height: 274
       alignment: 9
       pivot: {x: 0.4496528, y: 0.010218978}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e6a89b90bcb13c49bfaff67d91d4fc8
-      internalID: 761887240
+      spriteID: 0c7b9dbba1ca8b64984064dd1bc1c53e
+      internalID: 653556462
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_50
+      name: kuroe.censure_40
       rect:
         serializedVersion: 2
-        x: 584
-        y: 12
-        width: 576
-        height: 556
+        x: 2
+        y: 964
+        width: 288
+        height: 278
       alignment: 9
       pivot: {x: 0.4513889, y: 0.008273382}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 826fda4308b874f4eb65d997d1e46053
-      internalID: -1067673021
+      spriteID: 4d0820d61c122484bba90e472518e910
+      internalID: -1872934304
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.censure_51
+      name: kuroe.censure_41
       rect:
         serializedVersion: 2
-        x: 5936
-        y: 640
-        width: 576
-        height: 564
-      alignment: 9
-      pivot: {x: 0.4548611, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ad33e9cecbc47154abd2765127365f89
-      internalID: 431877390
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.censure_52
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 576
-        height: 564
+        x: 2292
+        y: 644
+        width: 288
+        height: 282
       alignment: 9
       pivot: {x: 0.46006945, y: 0.0063829785}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,8 +1042,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9273fbfabf0e9f743a94d35aff56e2c6
-      internalID: 1544566478
+      spriteID: a13ce049f85013143ad78e049a5db565
+      internalID: -1650303749
       vertices: []
       indices: 
       edges: []
@@ -1313,37 +1084,26 @@ TextureImporter:
       kuroe.censure_19: 1441090387
       kuroe.censure_20: 1559475066
       kuroe.censure_21: 448240416
-      kuroe.censure_22: -694246211
-      kuroe.censure_23: 680131311
-      kuroe.censure_24: -1442538125
-      kuroe.censure_25: 1762028386
-      kuroe.censure_26: 105598826
-      kuroe.censure_27: 193900293
-      kuroe.censure_28: -1476205176
-      kuroe.censure_29: 380663243
-      kuroe.censure_30: -748980406
-      kuroe.censure_31: -2024766422
-      kuroe.censure_32: -1262757482
-      kuroe.censure_33: -2123988622
-      kuroe.censure_34: 1231191388
-      kuroe.censure_35: -1985169295
-      kuroe.censure_36: 1748684096
-      kuroe.censure_37: -29124390
-      kuroe.censure_38: -78350189
-      kuroe.censure_39: -2007247237
-      kuroe.censure_40: 1805299678
-      kuroe.censure_41: 1487414377
-      kuroe.censure_42: -1596551361
-      kuroe.censure_43: 678981409
-      kuroe.censure_44: 843622807
-      kuroe.censure_45: -1184774076
-      kuroe.censure_46: -734415961
-      kuroe.censure_47: 1140031127
-      kuroe.censure_48: 1934632616
-      kuroe.censure_49: 761887240
-      kuroe.censure_50: -1067673021
-      kuroe.censure_51: 431877390
-      kuroe.censure_52: 1544566478
+      kuroe.censure_22: 1771285867
+      kuroe.censure_23: 559080081
+      kuroe.censure_24: 587311960
+      kuroe.censure_25: -659979546
+      kuroe.censure_26: -1429508887
+      kuroe.censure_27: 1580957474
+      kuroe.censure_28: 1912043424
+      kuroe.censure_29: -526545576
+      kuroe.censure_30: -1531455230
+      kuroe.censure_31: -1897425673
+      kuroe.censure_32: 576276754
+      kuroe.censure_33: -714708834
+      kuroe.censure_34: 2009178705
+      kuroe.censure_35: 2133309208
+      kuroe.censure_36: 1150933209
+      kuroe.censure_37: -73079718
+      kuroe.censure_38: -278731992
+      kuroe.censure_39: 653556462
+      kuroe.censure_40: -1872934304
+      kuroe.censure_41: -1650303749
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

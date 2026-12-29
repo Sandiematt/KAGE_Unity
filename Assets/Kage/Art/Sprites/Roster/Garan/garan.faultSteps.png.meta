@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.faultSteps_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 496
-        width: 484
-        height: 520
+        x: 1148
+        y: 876
+        width: 242
+        height: 260
       alignment: 9
       pivot: {x: 0.49690083, y: 0.010288461}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: garan.faultSteps_01
       rect:
         serializedVersion: 2
-        x: 3028
-        y: 520
-        width: 472
-        height: 496
+        x: 450
+        y: 1156
+        width: 212
+        height: 258
       alignment: 9
-      pivot: {x: 0.4565678, y: 0.0067540323}
+      pivot: {x: 0.43042454, y: 0.010368217}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.faultSteps_02
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 500
-        width: 424
-        height: 516
+        x: 706
+        y: 2
+        width: 260
+        height: 294
       alignment: 9
-      pivot: {x: 0.43042454, y: 0.010368217}
+      pivot: {x: 0.58942306, y: 0.0107993195}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.faultSteps_03
       rect:
         serializedVersion: 2
-        x: 1400
-        y: 2160
-        width: 520
-        height: 588
+        x: 1382
+        y: 2
+        width: 276
+        height: 284
       alignment: 9
-      pivot: {x: 0.58942306, y: 0.0107993195}
+      pivot: {x: 0.63496375, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.faultSteps_04
       rect:
         serializedVersion: 2
-        x: 2740
-        y: 2180
-        width: 552
-        height: 568
+        x: 2
+        y: 304
+        width: 270
+        height: 282
       alignment: 9
-      pivot: {x: 0.63496375, y: 0.009419014}
+      pivot: {x: 0.61944443, y: 0.007712766}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.faultSteps_05
       rect:
         serializedVersion: 2
-        x: 3296
-        y: 2184
-        width: 540
-        height: 564
+        x: 654
+        y: 590
+        width: 256
+        height: 280
       alignment: 9
-      pivot: {x: 0.61944443, y: 0.007712766}
+      pivot: {x: 0.6064453, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.faultSteps_06
       rect:
         serializedVersion: 2
-        x: 3748
-        y: 1588
-        width: 512
-        height: 560
+        x: 1172
+        y: 590
+        width: 246
+        height: 280
       alignment: 9
-      pivot: {x: 0.6064453, y: 0.005982143}
+      pivot: {x: 0.5863821, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.faultSteps_07
       rect:
         serializedVersion: 2
-        x: 4264
-        y: 1588
-        width: 504
-        height: 560
+        x: 276
+        y: 304
+        width: 244
+        height: 282
       alignment: 9
-      pivot: {x: 0.59821427, y: 0.005982143}
+      pivot: {x: 0.5829918, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.faultSteps_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1020
-        width: 492
-        height: 560
+        x: 524
+        y: 304
+        width: 244
+        height: 282
       alignment: 9
-      pivot: {x: 0.5863821, y: 0.005982143}
+      pivot: {x: 0.58094263, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.faultSteps_09
       rect:
         serializedVersion: 2
-        x: 3840
-        y: 2184
-        width: 488
-        height: 564
+        x: 1268
+        y: 304
+        width: 242
+        height: 282
       alignment: 9
-      pivot: {x: 0.5829918, y: 0.011258866}
+      pivot: {x: 0.5836777, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.faultSteps_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1584
-        width: 488
-        height: 564
+        x: 2
+        y: 2
+        width: 254
+        height: 298
       alignment: 9
-      pivot: {x: 0.58094263, y: 0.011258866}
+      pivot: {x: 0.5777559, y: 0.010654363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.faultSteps_11
       rect:
         serializedVersion: 2
-        x: 496
-        y: 1584
-        width: 484
-        height: 564
+        x: 1394
+        y: 876
+        width: 198
+        height: 260
       alignment: 9
-      pivot: {x: 0.5836777, y: 0.011258866}
+      pivot: {x: 0.48863637, y: 0.008365384}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.faultSteps_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2152
-        width: 508
-        height: 596
+        x: 1504
+        y: 1420
+        width: 214
+        height: 232
       alignment: 9
-      pivot: {x: 0.5777559, y: 0.010654363}
+      pivot: {x: 0.5292056, y: 0.0072198277}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.faultSteps_13
       rect:
         serializedVersion: 2
-        x: 492
-        y: 496
-        width: 396
-        height: 520
+        x: 1070
+        y: 1420
+        width: 212
+        height: 236
       alignment: 9
-      pivot: {x: 0.48863637, y: 0.008365384}
+      pivot: {x: 0.5365566, y: 0.0070974575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.faultSteps_14
       rect:
         serializedVersion: 2
-        x: 4248
-        y: 28
-        width: 428
-        height: 464
+        x: 2
+        y: 1420
+        width: 208
+        height: 242
       alignment: 9
-      pivot: {x: 0.5292056, y: 0.0072198277}
+      pivot: {x: 0.5516827, y: 0.0131198345}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.faultSteps_15
       rect:
         serializedVersion: 2
-        x: 2960
-        y: 20
-        width: 424
-        height: 472
+        x: 1290
+        y: 1156
+        width: 206
+        height: 244
       alignment: 9
-      pivot: {x: 0.5365566, y: 0.0070974575}
+      pivot: {x: 0.559466, y: 0.006864754}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.faultSteps_16
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 12
-        width: 420
-        height: 480
+        x: 872
+        y: 1156
+        width: 204
+        height: 250
       alignment: 9
-      pivot: {x: 0.5440476, y: 0.013229167}
+      pivot: {x: 0.56740195, y: 0.0127}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.faultSteps_17
       rect:
         serializedVersion: 2
-        x: 420
-        y: 8
-        width: 416
-        height: 484
+        x: 666
+        y: 1156
+        width: 202
+        height: 252
       alignment: 9
-      pivot: {x: 0.5516827, y: 0.0131198345}
+      pivot: {x: 0.5730198, y: 0.0125992065}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.faultSteps_18
       rect:
         serializedVersion: 2
-        x: 4332
-        y: 528
-        width: 412
-        height: 488
+        x: 466
+        y: 590
+        width: 184
+        height: 282
       alignment: 9
-      pivot: {x: 0.559466, y: 0.006864754}
+      pivot: {x: 0.5394022, y: 0.007712766}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.faultSteps_19
       rect:
         serializedVersion: 2
-        x: 2616
-        y: 516
-        width: 408
-        height: 500
+        x: 512
+        y: 2
+        width: 190
+        height: 298
       alignment: 9
-      pivot: {x: 0.56740195, y: 0.0127}
+      pivot: {x: 0.54605263, y: 0.0056208055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: garan.faultSteps_20
       rect:
         serializedVersion: 2
-        x: 2208
-        y: 512
-        width: 404
-        height: 504
+        x: 914
+        y: 590
+        width: 254
+        height: 280
       alignment: 9
-      pivot: {x: 0.5730198, y: 0.0125992065}
+      pivot: {x: 0.59940946, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: garan.faultSteps_21
       rect:
         serializedVersion: 2
-        x: 984
-        y: 1584
-        width: 368
-        height: 564
+        x: 1422
+        y: 590
+        width: 246
+        height: 280
       alignment: 9
-      pivot: {x: 0.5394022, y: 0.007712766}
+      pivot: {x: 0.5884146, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,20 +612,20 @@ TextureImporter:
       name: garan.faultSteps_22
       rect:
         serializedVersion: 2
-        x: 516
-        y: 2152
-        width: 380
-        height: 596
+        x: 772
+        y: 304
+        width: 244
+        height: 282
       alignment: 9
-      pivot: {x: 0.54605263, y: 0.0056208055}
+      pivot: {x: 0.58094263, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fa606b535abf79444a8607af485bdd10
-      internalID: -1111226074
+      spriteID: 49b029c3228ab4340b9287e1eec70668
+      internalID: -45518680
       vertices: []
       indices: 
       edges: []
@@ -621,20 +634,20 @@ TextureImporter:
       name: garan.faultSteps_23
       rect:
         serializedVersion: 2
-        x: 500
-        y: 1020
-        width: 508
-        height: 560
+        x: 1020
+        y: 304
+        width: 244
+        height: 282
       alignment: 9
-      pivot: {x: 0.59940946, y: 0.005982143}
+      pivot: {x: 0.58094263, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ea7eb2f5221996478f6f686e1229885
-      internalID: -1348540023
+      spriteID: d9738a8b921118b4b91594f4def23273
+      internalID: -1337679262
       vertices: []
       indices: 
       edges: []
@@ -643,20 +656,20 @@ TextureImporter:
       name: garan.faultSteps_24
       rect:
         serializedVersion: 2
-        x: 1012
-        y: 1020
-        width: 492
-        height: 560
+        x: 2
+        y: 590
+        width: 242
+        height: 282
       alignment: 9
-      pivot: {x: 0.5884146, y: 0.005982143}
+      pivot: {x: 0.5836777, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ebfa129d1381294986c98679dd3887c
-      internalID: 592349282
+      spriteID: 09f6d30f868b5ae47ac15d2198ae8ab4
+      internalID: 1329291898
       vertices: []
       indices: 
       edges: []
@@ -665,98 +678,10 @@ TextureImporter:
       name: garan.faultSteps_25
       rect:
         serializedVersion: 2
-        x: 1356
-        y: 1584
-        width: 488
-        height: 564
-      alignment: 9
-      pivot: {x: 0.58094263, y: 0.011258866}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8fe76662536620c4fbea6df78d757e65
-      internalID: -729522010
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultSteps_26
-      rect:
-        serializedVersion: 2
-        x: 1848
-        y: 1584
-        width: 488
-        height: 564
-      alignment: 9
-      pivot: {x: 0.58094263, y: 0.011258866}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 62647bd70e3e1b84298d97aa4fcb59f2
-      internalID: -1516953824
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultSteps_27
-      rect:
-        serializedVersion: 2
-        x: 2340
-        y: 1584
-        width: 484
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5836777, y: 0.011258866}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7c824984b143d7e47b83b5389047c9df
-      internalID: -529135806
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultSteps_28
-      rect:
-        serializedVersion: 2
-        x: 2828
-        y: 1584
-        width: 484
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5836777, y: 0.011258866}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 734d209b68d4c0948acdd85db046fbb2
-      internalID: 595655110
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultSteps_29
-      rect:
-        serializedVersion: 2
-        x: 900
-        y: 2152
-        width: 496
-        height: 596
+        x: 260
+        y: 2
+        width: 248
+        height: 298
       alignment: 9
       pivot: {x: 0.5715726, y: 0.010654363}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 657ab4d5028e91c46a2d2250cd9a34a3
-      internalID: -1916074212
+      spriteID: d0b5cf60859e3894eb5d37a64141b1d5
+      internalID: -1445864653
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_30
+      name: garan.faultSteps_26
       rect:
         serializedVersion: 2
-        x: 892
-        y: 496
-        width: 396
-        height: 520
+        x: 2
+        y: 1156
+        width: 198
+        height: 260
       alignment: 9
       pivot: {x: 0.49368685, y: 0.010288461}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e662c0fec50320148a1c81c180ccb747
-      internalID: 2072815338
+      spriteID: df39924a41ef38b479b45f41d2f2a8fb
+      internalID: 1290838987
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_31
+      name: garan.faultSteps_27
       rect:
         serializedVersion: 2
-        x: 3816
-        y: 24
-        width: 428
-        height: 468
+        x: 1286
+        y: 1420
+        width: 214
+        height: 234
       alignment: 9
       pivot: {x: 0.53154206, y: 0.0071581197}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1bcd3ae642632354d9b10cb0d37ddcc8
-      internalID: 1820366725
+      spriteID: 74a6cf6e7d2cc2e439f80a3ba108a9bb
+      internalID: 843503129
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_32
+      name: garan.faultSteps_28
       rect:
         serializedVersion: 2
-        x: 3388
-        y: 20
-        width: 424
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5365566, y: 0.009216102}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e82e3247f8030b84da2daa90d63a1199
-      internalID: 766629573
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultSteps_33
-      rect:
-        serializedVersion: 2
-        x: 2108
-        y: 16
-        width: 424
-        height: 476
+        x: 640
+        y: 1420
+        width: 212
+        height: 238
       alignment: 9
       pivot: {x: 0.5389151, y: 0.013340336}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c80764065bf08124c9382fd99209d8c1
-      internalID: 795357020
+      spriteID: abfbce259af1971429599c7d0d769fee
+      internalID: -1828986375
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_34
+      name: garan.faultSteps_29
       rect:
         serializedVersion: 2
-        x: 2536
-        y: 16
-        width: 420
-        height: 476
+        x: 856
+        y: 1420
+        width: 210
+        height: 238
       alignment: 9
       pivot: {x: 0.5440476, y: 0.007037815}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 83f52e173781b94448fa49dcef4719c2
-      internalID: 1496378065
+      spriteID: d6b60835ac9280543939767082cd592b
+      internalID: 1687916108
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_35
+      name: garan.faultSteps_30
       rect:
         serializedVersion: 2
-        x: 1684
-        y: 12
-        width: 420
-        height: 480
+        x: 426
+        y: 1420
+        width: 210
+        height: 240
       alignment: 9
       pivot: {x: 0.5440476, y: 0.0090625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76fcb06950f19d440afdfa348169dffe
-      internalID: 1812135766
+      spriteID: 946c82bbfd10ebd48be5e42a9e5bf3c3
+      internalID: 353662075
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_36
+      name: garan.faultSteps_31
       rect:
         serializedVersion: 2
-        x: 840
-        y: 8
-        width: 416
-        height: 484
+        x: 214
+        y: 1420
+        width: 208
+        height: 242
       alignment: 9
       pivot: {x: 0.5516827, y: 0.0069214874}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3dcc5b700646a24196b4e915e2fbce3
-      internalID: 1204950699
+      spriteID: f8469522065c4bf4ab8a656fee15f07d
+      internalID: 733706295
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_37
+      name: garan.faultSteps_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 412
-        height: 488
+        x: 1500
+        y: 1156
+        width: 206
+        height: 244
       alignment: 9
       pivot: {x: 0.559466, y: 0.008913934}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 734dcc4603e934a47bd2dda4f60d6f34
-      internalID: 92233735
+      spriteID: a628310aa44533d41b2116d036188ad8
+      internalID: 1425058182
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_38
+      name: garan.faultSteps_33
       rect:
         serializedVersion: 2
-        x: 3916
-        y: 524
-        width: 412
-        height: 492
+        x: 1080
+        y: 1156
+        width: 206
+        height: 246
       alignment: 9
       pivot: {x: 0.559466, y: 0.010873984}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 970f02c9e12490e478a6f1dac01daef3
-      internalID: 1632155412
+      spriteID: cc71904864e7f8e4ebac7374acf74770
+      internalID: 2044991286
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_39
+      name: garan.faultSteps_34
       rect:
         serializedVersion: 2
-        x: 3504
-        y: 520
-        width: 408
-        height: 496
-      alignment: 9
-      pivot: {x: 0.56740195, y: 0.008770161}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 66ca392b517bbf7499a4ad846a3512af
-      internalID: -1692112632
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultSteps_40
-      rect:
-        serializedVersion: 2
-        x: 2412
-        y: 1036
-        width: 408
-        height: 544
+        x: 226
+        y: 876
+        width: 204
+        height: 272
       alignment: 9
       pivot: {x: 0.58210784, y: 0.0079963235}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e69e652c203a3d3449985c1fc1119264
-      internalID: -156614196
+      spriteID: b0874c759435cf44893870ff333a56c2
+      internalID: 149469229
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_41
+      name: garan.faultSteps_35
       rect:
         serializedVersion: 2
-        x: 1924
-        y: 2176
-        width: 408
-        height: 572
+        x: 970
+        y: 2
+        width: 204
+        height: 286
       alignment: 9
       pivot: {x: 0.58455884, y: 0.009353147}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 389ae2853c6b55e488acd6d3c68ba31f
-      internalID: 921248768
+      spriteID: e898a0764d372f744b52cf07fbf88505
+      internalID: -1198106679
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_42
+      name: garan.faultSteps_36
       rect:
         serializedVersion: 2
-        x: 1508
-        y: 1028
-        width: 440
-        height: 552
+        x: 2
+        y: 876
+        width: 220
+        height: 276
       alignment: 9
       pivot: {x: 0.5443182, y: 0.011503623}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 23bef61eb51b1dd4b94f1dc0d2dd3e7d
-      internalID: -1751922205
+      spriteID: e32cf4b75dc7f7b47a8c083de4f7fa74
+      internalID: -128819970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_43
+      name: garan.faultSteps_37
       rect:
         serializedVersion: 2
-        x: 2824
-        y: 1040
-        width: 452
-        height: 540
+        x: 434
+        y: 876
+        width: 226
+        height: 270
       alignment: 9
       pivot: {x: 0.52986723, y: 0.009907408}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 808e964607ac93944b49587ad92ba930
-      internalID: 677265025
+      spriteID: 8119ca27af64a9f439ec6c277f837b02
+      internalID: 241516482
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_44
+      name: garan.faultSteps_38
       rect:
         serializedVersion: 2
-        x: 3756
-        y: 1048
-        width: 464
-        height: 532
-      alignment: 9
-      pivot: {x: 0.51616377, y: 0.008176692}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8c2869133d64f1c49b2ff2835d1d4654
-      internalID: 1454521627
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultSteps_45
-      rect:
-        serializedVersion: 2
-        x: 1720
-        y: 500
-        width: 484
-        height: 516
+        x: 204
+        y: 1156
+        width: 242
+        height: 258
       alignment: 9
       pivot: {x: 0.49483472, y: 0.0064922483}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 274eafbefdc5dd046a2d11295c9bdfd2
-      internalID: -581374322
+      spriteID: fdd982efac0475c48bdccaa2cd1c52d4
+      internalID: 1888238341
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_46
+      name: garan.faultSteps_39
       rect:
         serializedVersion: 2
-        x: 4224
-        y: 1056
-        width: 480
-        height: 524
+        x: 904
+        y: 876
+        width: 240
+        height: 262
       alignment: 9
       pivot: {x: 0.496875, y: 0.008301526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0394e481ab4bde44886d74eaea0e35d2
-      internalID: -944922644
+      spriteID: 00a749b4dba84df40b0b7a555b264f6f
+      internalID: -1580036704
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_47
+      name: garan.faultSteps_40
       rect:
         serializedVersion: 2
-        x: 3280
-        y: 1044
-        width: 472
-        height: 536
+        x: 664
+        y: 876
+        width: 236
+        height: 268
       alignment: 9
       pivot: {x: 0.49682203, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0bb2296ac7241314db5153ce5e5df376
-      internalID: -2008899256
+      spriteID: 3d45d4f8224bd9c40b2a464cc6d32540
+      internalID: 1563643201
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_48
+      name: garan.faultSteps_41
       rect:
         serializedVersion: 2
-        x: 1952
-        y: 1028
-        width: 456
-        height: 552
-      alignment: 9
-      pivot: {x: 0.49232456, y: 0.011503623}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3b555f970becc734abc9e48f4bf5f790
-      internalID: -94995207
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultSteps_49
-      rect:
-        serializedVersion: 2
-        x: 3316
-        y: 1584
-        width: 428
-        height: 564
+        x: 248
+        y: 590
+        width: 214
+        height: 282
       alignment: 9
       pivot: {x: 0.4754673, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f881b94fcb3dff14a9238c812457bcfa
-      internalID: 1466857367
+      spriteID: cc56de689a1b62949bfd21ceb43ddaa7
+      internalID: -1591892765
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultSteps_50
+      name: garan.faultSteps_42
       rect:
         serializedVersion: 2
-        x: 2336
-        y: 2176
-        width: 400
-        height: 572
+        x: 1178
+        y: 2
+        width: 200
+        height: 286
       alignment: 9
       pivot: {x: 0.45375, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,8 +1064,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 316ad5e06e6d5b6449f205e950b32f49
-      internalID: 1668944944
+      spriteID: db711a41d6886a2469937725d919bcb2
+      internalID: 342362967
       vertices: []
       indices: 
       edges: []
@@ -1269,35 +1106,27 @@ TextureImporter:
       garan.faultSteps_19: -13279746
       garan.faultSteps_20: -1822755291
       garan.faultSteps_21: 1260078766
-      garan.faultSteps_22: -1111226074
-      garan.faultSteps_23: -1348540023
-      garan.faultSteps_24: 592349282
-      garan.faultSteps_25: -729522010
-      garan.faultSteps_26: -1516953824
-      garan.faultSteps_27: -529135806
-      garan.faultSteps_28: 595655110
-      garan.faultSteps_29: -1916074212
-      garan.faultSteps_30: 2072815338
-      garan.faultSteps_31: 1820366725
-      garan.faultSteps_32: 766629573
-      garan.faultSteps_33: 795357020
-      garan.faultSteps_34: 1496378065
-      garan.faultSteps_35: 1812135766
-      garan.faultSteps_36: 1204950699
-      garan.faultSteps_37: 92233735
-      garan.faultSteps_38: 1632155412
-      garan.faultSteps_39: -1692112632
-      garan.faultSteps_40: -156614196
-      garan.faultSteps_41: 921248768
-      garan.faultSteps_42: -1751922205
-      garan.faultSteps_43: 677265025
-      garan.faultSteps_44: 1454521627
-      garan.faultSteps_45: -581374322
-      garan.faultSteps_46: -944922644
-      garan.faultSteps_47: -2008899256
-      garan.faultSteps_48: -94995207
-      garan.faultSteps_49: 1466857367
-      garan.faultSteps_50: 1668944944
+      garan.faultSteps_22: -45518680
+      garan.faultSteps_23: -1337679262
+      garan.faultSteps_24: 1329291898
+      garan.faultSteps_25: -1445864653
+      garan.faultSteps_26: 1290838987
+      garan.faultSteps_27: 843503129
+      garan.faultSteps_28: -1828986375
+      garan.faultSteps_29: 1687916108
+      garan.faultSteps_30: 353662075
+      garan.faultSteps_31: 733706295
+      garan.faultSteps_32: 1425058182
+      garan.faultSteps_33: 2044991286
+      garan.faultSteps_34: 149469229
+      garan.faultSteps_35: -1198106679
+      garan.faultSteps_36: -128819970
+      garan.faultSteps_37: 241516482
+      garan.faultSteps_38: 1888238341
+      garan.faultSteps_39: -1580036704
+      garan.faultSteps_40: 1563643201
+      garan.faultSteps_41: -1591892765
+      garan.faultSteps_42: 342362967
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

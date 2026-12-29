@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.gateLift_00
       rect:
         serializedVersion: 2
-        x: 400
-        y: 1076
-        width: 420
-        height: 572
+        x: 798
+        y: 310
+        width: 210
+        height: 286
       alignment: 9
       pivot: {x: 0.4940476, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: garan.gateLift_01
       rect:
         serializedVersion: 2
-        x: 2168
-        y: 1084
-        width: 492
-        height: 564
+        x: 1468
+        y: 310
+        width: 246
+        height: 282
       alignment: 9
       pivot: {x: 0.574187, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.gateLift_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 528
-        width: 528
-        height: 540
+        x: 2174
+        y: 310
+        width: 264
+        height: 264
       alignment: 9
-      pivot: {x: 0.62784094, y: 0.008055556}
+      pivot: {x: 0.63920456, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.gateLift_03
       rect:
         serializedVersion: 2
-        x: 1028
-        y: 540
-        width: 528
-        height: 528
+        x: 2
+        y: 602
+        width: 264
+        height: 262
       alignment: 9
-      pivot: {x: 0.63920456, y: 0.008238636}
+      pivot: {x: 0.63920456, y: 0.00639313}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.gateLift_04
       rect:
         serializedVersion: 2
-        x: 1560
-        y: 544
-        width: 528
-        height: 524
+        x: 270
+        y: 602
+        width: 264
+        height: 262
       alignment: 9
-      pivot: {x: 0.63920456, y: 0.00639313}
+      pivot: {x: 0.63920456, y: 0.010209924}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.gateLift_05
       rect:
         serializedVersion: 2
-        x: 2092
-        y: 544
-        width: 528
-        height: 524
+        x: 538
+        y: 602
+        width: 264
+        height: 260
       alignment: 9
-      pivot: {x: 0.63920456, y: 0.010209924}
+      pivot: {x: 0.6373106, y: 0.008365384}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.gateLift_06
       rect:
         serializedVersion: 2
-        x: 2624
-        y: 544
-        width: 528
-        height: 524
+        x: 806
+        y: 602
+        width: 264
+        height: 260
       alignment: 9
-      pivot: {x: 0.63920456, y: 0.012118321}
+      pivot: {x: 0.6354167, y: 0.008365384}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.gateLift_07
       rect:
         serializedVersion: 2
-        x: 3156
-        y: 548
-        width: 528
-        height: 520
+        x: 1074
+        y: 602
+        width: 264
+        height: 260
       alignment: 9
-      pivot: {x: 0.6373106, y: 0.008365384}
+      pivot: {x: 0.63352275, y: 0.012211539}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.gateLift_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 528
-        height: 520
+        x: 1580
+        y: 602
+        width: 266
+        height: 258
       alignment: 9
-      pivot: {x: 0.6354167, y: 0.008365384}
+      pivot: {x: 0.6343985, y: 0.0064922483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.gateLift_09
       rect:
         serializedVersion: 2
-        x: 536
-        y: 4
-        width: 528
-        height: 520
+        x: 2100
+        y: 602
+        width: 260
+        height: 256
       alignment: 9
-      pivot: {x: 0.63352275, y: 0.012211539}
+      pivot: {x: 0.62403846, y: 0.008496094}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.gateLift_10
       rect:
         serializedVersion: 2
-        x: 1540
-        y: 8
-        width: 532
-        height: 516
+        x: 1850
+        y: 602
+        width: 246
+        height: 258
       alignment: 9
-      pivot: {x: 0.6343985, y: 0.0064922483}
+      pivot: {x: 0.6107724, y: 0.012306201}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.gateLift_11
       rect:
         serializedVersion: 2
-        x: 2076
-        y: 8
-        width: 532
-        height: 516
+        x: 1342
+        y: 602
+        width: 234
+        height: 260
       alignment: 9
-      pivot: {x: 0.6306391, y: 0.012306201}
+      pivot: {x: 0.61217946, y: 0.008365384}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.gateLift_12
       rect:
         serializedVersion: 2
-        x: 3108
-        y: 12
-        width: 520
-        height: 512
+        x: 1926
+        y: 310
+        width: 244
+        height: 266
       alignment: 9
-      pivot: {x: 0.62403846, y: 0.008496094}
+      pivot: {x: 0.5604508, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.gateLift_13
       rect:
         serializedVersion: 2
-        x: 2612
-        y: 8
-        width: 492
-        height: 516
+        x: 1718
+        y: 310
+        width: 204
+        height: 272
       alignment: 9
-      pivot: {x: 0.6107724, y: 0.012306201}
+      pivot: {x: 0.5502451, y: 0.0061580883}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.gateLift_14
       rect:
         serializedVersion: 2
-        x: 1068
-        y: 4
-        width: 468
-        height: 520
+        x: 410
+        y: 310
+        width: 162
+        height: 288
       alignment: 9
-      pivot: {x: 0.61217946, y: 0.008365384}
+      pivot: {x: 0.55709875, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.gateLift_15
       rect:
         serializedVersion: 2
-        x: 536
-        y: 536
-        width: 488
-        height: 532
+        x: 2226
+        y: 2
+        width: 160
+        height: 294
       alignment: 9
-      pivot: {x: 0.5604508, y: 0.008176692}
+      pivot: {x: 0.5828125, y: 0.00909864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.gateLift_16
       rect:
         serializedVersion: 2
-        x: 2992
-        y: 1104
-        width: 408
-        height: 544
+        x: 2062
+        y: 2
+        width: 160
+        height: 296
       alignment: 9
-      pivot: {x: 0.5502451, y: 0.0061580883}
+      pivot: {x: 0.5921875, y: 0.005658784}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.gateLift_17
       rect:
         serializedVersion: 2
-        x: 2664
-        y: 1088
-        width: 324
-        height: 560
+        x: 1734
+        y: 2
+        width: 160
+        height: 298
       alignment: 9
-      pivot: {x: 0.53858024, y: 0.005982143}
+      pivot: {x: 0.5953125, y: 0.00897651}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,120 +524,10 @@ TextureImporter:
       name: garan.gateLift_18
       rect:
         serializedVersion: 2
-        x: 2048
-        y: 1672
-        width: 324
-        height: 576
-      alignment: 9
-      pivot: {x: 0.55709875, y: 0.011024306}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3b07254d6e469264e915662ae21e15a7
-      internalID: 795067625
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.gateLift_19
-      rect:
-        serializedVersion: 2
-        x: 1724
-        y: 1660
-        width: 320
-        height: 588
-      alignment: 9
-      pivot: {x: 0.5828125, y: 0.00909864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 48b2543b0ed3c754eb2a311c76270385
-      internalID: 1162084309
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.gateLift_20
-      rect:
-        serializedVersion: 2
-        x: 1400
-        y: 1656
-        width: 320
-        height: 592
-      alignment: 9
-      pivot: {x: 0.5921875, y: 0.005658784}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b88a4294662b70e4495d984f62da3201
-      internalID: -1244460181
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.gateLift_21
-      rect:
-        serializedVersion: 2
-        x: 3340
-        y: 2264
-        width: 324
-        height: 596
-      alignment: 9
-      pivot: {x: 0.587963, y: 0.00897651}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe7eb0feb646e4c47b758b6025eaff7a
-      internalID: 1666395329
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.gateLift_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1652
-        width: 320
-        height: 596
-      alignment: 9
-      pivot: {x: 0.5953125, y: 0.00897651}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 38b5f4de463bc7b4f86c25952c1f00dd
-      internalID: -1874021750
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.gateLift_23
-      rect:
-        serializedVersion: 2
-        x: 328
-        y: 1652
-        width: 320
-        height: 596
+        x: 1898
+        y: 2
+        width: 160
+        height: 298
       alignment: 9
       pivot: {x: 0.5953125, y: 0.0072986577}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d2945378e8b2804ebd1b07621207283
-      internalID: -229537267
+      spriteID: 8f2f6a8450096d747a3ed61e0c99add8
+      internalID: -425320570
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_24
+      name: garan.gateLift_19
       rect:
         serializedVersion: 2
-        x: 652
-        y: 1652
-        width: 324
-        height: 596
+        x: 1568
+        y: 2
+        width: 162
+        height: 298
       alignment: 9
       pivot: {x: 0.5910494, y: 0.0056208055}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7372e7160c6a2ff4e8d87eaecc09e095
-      internalID: 707193153
+      spriteID: 8841409481ca20642949a5800506e0f9
+      internalID: -875174550
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_25
+      name: garan.gateLift_20
       rect:
         serializedVersion: 2
-        x: 2036
-        y: 2260
-        width: 320
-        height: 600
+        x: 1192
+        y: 2
+        width: 160
+        height: 300
       alignment: 9
       pivot: {x: 0.5984375, y: 0.010583334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0015a12cfc437741a6cb7523951fede
-      internalID: 763603705
+      spriteID: 935b320cdd5770c40a6a95479219cbb2
+      internalID: -2111892815
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_26
+      name: garan.gateLift_21
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 2260
-        width: 320
-        height: 600
-      alignment: 9
-      pivot: {x: 0.5984375, y: 0.008916667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 21bcfec939769a843a8432846d309dc3
-      internalID: -1578547560
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.gateLift_27
-      rect:
-        serializedVersion: 2
-        x: 2684
-        y: 2260
-        width: 324
-        height: 600
+        x: 860
+        y: 2
+        width: 162
+        height: 300
       alignment: 9
       pivot: {x: 0.5941358, y: 0.00725}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b46a152bb1027da49b14cf8d57d21ac3
-      internalID: 1167436844
+      spriteID: 8ef2dc2499172d648917bddc3ed42511
+      internalID: 1803812130
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_28
+      name: garan.gateLift_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2252
-        width: 324
-        height: 608
+        x: 354
+        y: 2
+        width: 162
+        height: 304
       alignment: 9
       pivot: {x: 0.60030866, y: 0.0071546054}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 887eef8e52296d3479c947bc37a7bf73
-      internalID: -2134121195
+      spriteID: 44d42965f7fce154f8a8afa7e9c92328
+      internalID: -932455906
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_29
+      name: garan.gateLift_23
       rect:
         serializedVersion: 2
-        x: 3012
-        y: 2260
-        width: 324
-        height: 600
+        x: 1026
+        y: 2
+        width: 162
+        height: 300
       alignment: 9
       pivot: {x: 0.5694444, y: 0.0055833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 733ea588716376f43bc1191ae05434a4
-      internalID: -1644074723
+      spriteID: b948d53c33aa5714a9d5713fc4b02c6b
+      internalID: 1743876066
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_30
+      name: garan.gateLift_24
       rect:
         serializedVersion: 2
-        x: 1028
-        y: 2256
-        width: 332
-        height: 604
+        x: 520
+        y: 2
+        width: 166
+        height: 302
       alignment: 9
       pivot: {x: 0.5075301, y: 0.010513245}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6572a2cd9c5d3c043a31b737f087184c
-      internalID: -1113873689
+      spriteID: c3838efff29367240bfae66738090ba5
+      internalID: -393688952
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_31
+      name: garan.gateLift_25
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 2256
-        width: 332
-        height: 604
-      alignment: 9
-      pivot: {x: 0.49548194, y: 0.007201987}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 04801a41816750548b8f0fcf2c031b4e
-      internalID: 32054786
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.gateLift_32
-      rect:
-        serializedVersion: 2
-        x: 1700
-        y: 2256
-        width: 332
-        height: 604
+        x: 690
+        y: 2
+        width: 166
+        height: 302
       alignment: 9
       pivot: {x: 0.48945785, y: 0.007201987}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8dd0daeb45919344d9380b05b8aa11c5
-      internalID: 503697574
+      spriteID: 6d1f80b688816d14abcd9a53049996d7
+      internalID: -1866903596
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_33
+      name: garan.gateLift_26
       rect:
         serializedVersion: 2
-        x: 332
-        y: 2252
-        width: 332
-        height: 608
+        x: 184
+        y: 2
+        width: 166
+        height: 304
       alignment: 9
       pivot: {x: 0.4804217, y: 0.010444079}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e6a6ef8cb46e4c458ac42cf4c788127
-      internalID: 1204441709
+      spriteID: ab76fddda5742334f9b392f42398ab16
+      internalID: -1157378535
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_34
+      name: garan.gateLift_27
       rect:
         serializedVersion: 2
-        x: 668
-        y: 2252
-        width: 356
-        height: 608
+        x: 2
+        y: 2
+        width: 178
+        height: 304
       alignment: 9
       pivot: {x: 0.5042135, y: 0.008799342}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a710756a06ba6ef48833824db3013382
-      internalID: -1019519487
+      spriteID: 14d73016615bb8843bd3ce423f2d5fce
+      internalID: -2135539505
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_35
+      name: garan.gateLift_28
       rect:
         serializedVersion: 2
-        x: 980
-        y: 1652
-        width: 416
-        height: 596
+        x: 1356
+        y: 2
+        width: 208
+        height: 298
       alignment: 9
       pivot: {x: 0.546875, y: 0.00897651}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08aa9238b813e3241910a63f79daa920
-      internalID: -1506210415
+      spriteID: 604a0d1fac16cec4bb85ba9349988c2d
+      internalID: 576331479
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_36
+      name: garan.gateLift_29
       rect:
         serializedVersion: 2
-        x: 2376
-        y: 1672
-        width: 456
-        height: 576
-      alignment: 9
-      pivot: {x: 0.58004385, y: 0.009288195}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2e801e6607fb25946be0d191a2a20480
-      internalID: 195487886
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.gateLift_37
-      rect:
-        serializedVersion: 2
-        x: 1264
-        y: 1080
-        width: 452
-        height: 568
+        x: 1012
+        y: 310
+        width: 226
+        height: 284
       alignment: 9
       pivot: {x: 0.5674779, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e00dd47519c3654c89236e5025bdc16
-      internalID: 44692345
+      spriteID: 673c82bbb10dbf544a482f4f41583b6e
+      internalID: -357010603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_38
+      name: garan.gateLift_30
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 1080
-        width: 444
-        height: 568
+        x: 1242
+        y: 310
+        width: 222
+        height: 284
       alignment: 9
       pivot: {x: 0.5551802, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6504d037df02b3746895485b6deb79ab
-      internalID: -1089509861
+      spriteID: 3b29ed10b9ad3fd4590ab5a83cd4dd9b
+      internalID: 1654622518
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_39
+      name: garan.gateLift_31
       rect:
         serializedVersion: 2
-        x: 824
-        y: 1076
-        width: 436
-        height: 572
+        x: 576
+        y: 310
+        width: 218
+        height: 286
       alignment: 9
       pivot: {x: 0.5355505, y: 0.009353147}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b9623f568bcceb489e3af4506142d78
-      internalID: 1161598945
+      spriteID: 33df21c7a28cda14d80018befe670d9c
+      internalID: 392508395
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_40
+      name: garan.gateLift_32
       rect:
         serializedVersion: 2
-        x: 2836
-        y: 1672
-        width: 428
-        height: 576
-      alignment: 9
-      pivot: {x: 0.5081776, y: 0.011024306}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b7296e9f63060ad448f1ad8b1b21e3c8
-      internalID: -480514548
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.gateLift_41
-      rect:
-        serializedVersion: 2
-        x: 3268
-        y: 1672
-        width: 408
-        height: 576
+        x: 2
+        y: 310
+        width: 204
+        height: 288
       alignment: 9
       pivot: {x: 0.48161766, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6609c016f7634f4c8de2266f9645344
-      internalID: -954814985
+      spriteID: c63fa2bc48e04ff44b72a9a112a09a4b
+      internalID: 56812829
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.gateLift_42
+      name: garan.gateLift_33
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1072
-        width: 392
-        height: 576
+        x: 210
+        y: 310
+        width: 196
+        height: 288
       alignment: 9
       pivot: {x: 0.45535713, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,8 +866,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5aee4aed5f9fb73459596fe412423326
-      internalID: -1071041796
+      spriteID: 3820157024e466d41b8f5d3765bba0c3
+      internalID: 1461949574
       vertices: []
       indices: 
       edges: []
@@ -1089,31 +904,22 @@ TextureImporter:
       garan.gateLift_15: -21747388
       garan.gateLift_16: -1094912438
       garan.gateLift_17: -17576732
-      garan.gateLift_18: 795067625
-      garan.gateLift_19: 1162084309
-      garan.gateLift_20: -1244460181
-      garan.gateLift_21: 1666395329
-      garan.gateLift_22: -1874021750
-      garan.gateLift_23: -229537267
-      garan.gateLift_24: 707193153
-      garan.gateLift_25: 763603705
-      garan.gateLift_26: -1578547560
-      garan.gateLift_27: 1167436844
-      garan.gateLift_28: -2134121195
-      garan.gateLift_29: -1644074723
-      garan.gateLift_30: -1113873689
-      garan.gateLift_31: 32054786
-      garan.gateLift_32: 503697574
-      garan.gateLift_33: 1204441709
-      garan.gateLift_34: -1019519487
-      garan.gateLift_35: -1506210415
-      garan.gateLift_36: 195487886
-      garan.gateLift_37: 44692345
-      garan.gateLift_38: -1089509861
-      garan.gateLift_39: 1161598945
-      garan.gateLift_40: -480514548
-      garan.gateLift_41: -954814985
-      garan.gateLift_42: -1071041796
+      garan.gateLift_18: -425320570
+      garan.gateLift_19: -875174550
+      garan.gateLift_20: -2111892815
+      garan.gateLift_21: 1803812130
+      garan.gateLift_22: -932455906
+      garan.gateLift_23: 1743876066
+      garan.gateLift_24: -393688952
+      garan.gateLift_25: -1866903596
+      garan.gateLift_26: -1157378535
+      garan.gateLift_27: -2135539505
+      garan.gateLift_28: 576331479
+      garan.gateLift_29: -357010603
+      garan.gateLift_30: 1654622518
+      garan.gateLift_31: 392508395
+      garan.gateLift_32: 56812829
+      garan.gateLift_33: 1461949574
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: utsushi.borrowedCounter_00
       rect:
         serializedVersion: 2
-        x: 4156
-        y: 576
-        width: 476
-        height: 564
+        x: 2
+        y: 862
+        width: 238
+        height: 282
       alignment: 9
       pivot: {x: 0.45378152, y: 0.0063829785}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: utsushi.borrowedCounter_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 572
-        width: 512
-        height: 568
+        x: 798
+        y: 2
+        width: 256
+        height: 284
       alignment: 9
       pivot: {x: 0.44140625, y: 0.0063380282}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: utsushi.borrowedCounter_02
       rect:
         serializedVersion: 2
-        x: 520
-        y: 572
-        width: 520
-        height: 568
+        x: 534
+        y: 2
+        width: 260
+        height: 284
       alignment: 9
       pivot: {x: 0.44807693, y: 0.0063380282}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: utsushi.borrowedCounter_03
       rect:
         serializedVersion: 2
-        x: 1044
-        y: 572
-        width: 524
-        height: 568
+        x: 2
+        y: 2
+        width: 262
+        height: 284
       alignment: 9
-      pivot: {x: 0.44847327, y: 0.008098591}
+      pivot: {x: 0.4522901, y: 0.009859155}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: utsushi.borrowedCounter_04
       rect:
         serializedVersion: 2
-        x: 1572
-        y: 572
-        width: 524
-        height: 568
+        x: 268
+        y: 2
+        width: 262
+        height: 284
       alignment: 9
-      pivot: {x: 0.4522901, y: 0.009859155}
+      pivot: {x: 0.4522901, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: utsushi.borrowedCounter_05
       rect:
         serializedVersion: 2
-        x: 2100
-        y: 572
-        width: 524
-        height: 568
+        x: 2
+        y: 290
+        width: 274
+        height: 282
       alignment: 9
-      pivot: {x: 0.4522901, y: 0.011619719}
+      pivot: {x: 0.47627738, y: 0.0063829785}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: utsushi.borrowedCounter_06
       rect:
         serializedVersion: 2
-        x: 4636
-        y: 576
-        width: 548
-        height: 564
+        x: 280
+        y: 290
+        width: 262
+        height: 282
       alignment: 9
-      pivot: {x: 0.47627738, y: 0.0063829785}
+      pivot: {x: 0.4522901, y: 0.008156029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: utsushi.borrowedCounter_07
       rect:
         serializedVersion: 2
-        x: 5188
-        y: 576
-        width: 524
-        height: 564
+        x: 546
+        y: 290
+        width: 262
+        height: 282
       alignment: 9
-      pivot: {x: 0.4522901, y: 0.008156029}
+      pivot: {x: 0.4522901, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,10 +304,10 @@ TextureImporter:
       name: utsushi.borrowedCounter_08
       rect:
         serializedVersion: 2
-        x: 5716
-        y: 576
-        width: 524
-        height: 564
+        x: 812
+        y: 290
+        width: 262
+        height: 282
       alignment: 9
       pivot: {x: 0.4522901, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,10 +326,10 @@ TextureImporter:
       name: utsushi.borrowedCounter_09
       rect:
         serializedVersion: 2
-        x: 6244
-        y: 576
-        width: 524
-        height: 564
+        x: 1078
+        y: 290
+        width: 262
+        height: 282
       alignment: 9
       pivot: {x: 0.4522901, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,10 +348,10 @@ TextureImporter:
       name: utsushi.borrowedCounter_10
       rect:
         serializedVersion: 2
-        x: 6772
+        x: 2
         y: 576
-        width: 524
-        height: 564
+        width: 262
+        height: 282
       alignment: 9
       pivot: {x: 0.4522901, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -357,10 +370,10 @@ TextureImporter:
       name: utsushi.borrowedCounter_11
       rect:
         serializedVersion: 2
-        x: 7300
+        x: 268
         y: 576
-        width: 524
-        height: 564
+        width: 262
+        height: 282
       alignment: 9
       pivot: {x: 0.4522901, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -379,10 +392,10 @@ TextureImporter:
       name: utsushi.borrowedCounter_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 524
-        height: 564
+        x: 534
+        y: 576
+        width: 262
+        height: 282
       alignment: 9
       pivot: {x: 0.4522901, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -401,12 +414,12 @@ TextureImporter:
       name: utsushi.borrowedCounter_13
       rect:
         serializedVersion: 2
-        x: 532
-        y: 4
-        width: 524
-        height: 564
+        x: 800
+        y: 576
+        width: 262
+        height: 282
       alignment: 9
-      pivot: {x: 0.4522901, y: 0.009929078}
+      pivot: {x: 0.4522901, y: 0.0063829785}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,76 +436,10 @@ TextureImporter:
       name: utsushi.borrowedCounter_14
       rect:
         serializedVersion: 2
-        x: 1060
-        y: 4
-        width: 524
-        height: 564
-      alignment: 9
-      pivot: {x: 0.4522901, y: 0.009929078}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 023304c81e1027842b13fb91002cc1ae
-      internalID: 308973299
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.borrowedCounter_15
-      rect:
-        serializedVersion: 2
-        x: 1588
-        y: 4
-        width: 524
-        height: 564
-      alignment: 9
-      pivot: {x: 0.4522901, y: 0.0063829785}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f7008ccbe5b19f144a4164785d8a7684
-      internalID: -195127716
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.borrowedCounter_16
-      rect:
-        serializedVersion: 2
-        x: 2628
-        y: 572
-        width: 524
-        height: 568
-      alignment: 9
-      pivot: {x: 0.45038167, y: 0.009859155}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9ca3b9ab5bee26843a0ee95143cc1369
-      internalID: 1509455859
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.borrowedCounter_17
-      rect:
-        serializedVersion: 2
-        x: 3112
-        y: 8
-        width: 520
-        height: 560
+        x: 484
+        y: 862
+        width: 260
+        height: 280
       alignment: 9
       pivot: {x: 0.44807693, y: 0.0064285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46b963d920c723644b25985e799ffffb
-      internalID: -579225547
+      spriteID: 6b989946e20c8d04584df509c9bb8180
+      internalID: -1265451699
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCounter_18
+      name: utsushi.borrowedCounter_15
       rect:
         serializedVersion: 2
-        x: 4156
-        y: 16
-        width: 516
-        height: 552
+        x: 1010
+        y: 862
+        width: 258
+        height: 276
       alignment: 9
       pivot: {x: 0.44573644, y: 0.006521739}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3fa10500c4f79149aabc0751016c661
-      internalID: 1143415015
+      spriteID: 9c7c3905755a6e049a9859d1caefe8e1
+      internalID: -1465722469
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCounter_19
+      name: utsushi.borrowedCounter_16
       rect:
         serializedVersion: 2
-        x: 4676
-        y: 28
-        width: 516
-        height: 540
+        x: 2
+        y: 1148
+        width: 258
+        height: 270
       alignment: 9
       pivot: {x: 0.43992248, y: 0.01037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bffff9d80203b1b48bbe46dc7297b5ba
-      internalID: 1100470536
+      spriteID: 912e2b270c476c0418d37e5b8171368f
+      internalID: -691931560
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCounter_20
+      name: utsushi.borrowedCounter_17
       rect:
         serializedVersion: 2
-        x: 5712
-        y: 48
-        width: 512
-        height: 520
+        x: 524
+        y: 1148
+        width: 256
+        height: 260
       alignment: 9
       pivot: {x: 0.4375, y: 0.0069230767}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c5dc7b8192d775f4fa5041ddc1d2e5fc
-      internalID: -1677627638
+      spriteID: 7e90da428730a3f40a7f1c3c6095ba1a
+      internalID: -510775523
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCounter_21
+      name: utsushi.borrowedCounter_18
       rect:
         serializedVersion: 2
-        x: 6228
-        y: 48
-        width: 508
-        height: 520
+        x: 784
+        y: 1148
+        width: 254
+        height: 260
       alignment: 9
       pivot: {x: 0.43897638, y: 0.01076923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3f477160efab60499c7c92dd1025221
-      internalID: 1174358090
+      spriteID: 10dcfeb8a230bf842a4ee43abee45a77
+      internalID: 1985245166
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCounter_22
+      name: utsushi.borrowedCounter_19
       rect:
         serializedVersion: 2
-        x: 6740
-        y: 52
-        width: 508
-        height: 516
-      alignment: 9
-      pivot: {x: 0.43897638, y: 0.008914729}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4264d25d226684d4aa5924eaf9392a94
-      internalID: 1408562779
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.borrowedCounter_23
-      rect:
-        serializedVersion: 2
-        x: 7252
-        y: 52
-        width: 508
-        height: 516
+        x: 1042
+        y: 1148
+        width: 254
+        height: 258
       alignment: 9
       pivot: {x: 0.43897638, y: 0.012790698}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 13d21b7e3fe9e6c4493713a421caea01
-      internalID: -950016856
+      spriteID: f32e83898d9b76d48aae2655def39182
+      internalID: 700047606
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCounter_24
+      name: utsushi.borrowedCounter_20
       rect:
         serializedVersion: 2
-        x: 5196
-        y: 28
-        width: 512
-        height: 540
+        x: 264
+        y: 1148
+        width: 256
+        height: 270
       alignment: 9
       pivot: {x: 0.4375, y: 0.01037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06c802930ce055848befc72760cd7db6
-      internalID: -82680258
+      spriteID: e75db7d5e7384954d9f53e81f4257b93
+      internalID: 1530400942
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCounter_25
+      name: utsushi.borrowedCounter_21
       rect:
         serializedVersion: 2
-        x: 3636
-        y: 12
-        width: 516
-        height: 556
+        x: 748
+        y: 862
+        width: 258
+        height: 278
       alignment: 9
       pivot: {x: 0.4360465, y: 0.00647482}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a4f592d227166144830a4507e29e6b3
-      internalID: 493947755
+      spriteID: 5b441ba2008015f429d55b3b1581cf1b
+      internalID: 1298909682
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCounter_26
+      name: utsushi.borrowedCounter_22
       rect:
         serializedVersion: 2
-        x: 2116
-        y: 4
-        width: 516
-        height: 564
+        x: 1066
+        y: 576
+        width: 258
+        height: 282
       alignment: 9
       pivot: {x: 0.4379845, y: 0.0063829785}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 003689ffabfee884cbc765d6e5c4d8e3
-      internalID: 1089081128
+      spriteID: 5287cd8171a76f248b1f0fb3d1248c87
+      internalID: -1557876077
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCounter_27
+      name: utsushi.borrowedCounter_23
       rect:
         serializedVersion: 2
-        x: 3156
-        y: 572
-        width: 508
-        height: 568
-      alignment: 9
-      pivot: {x: 0.43700787, y: 0.008098591}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e5c5cadd20569b544a754f7e7e50efe6
-      internalID: -1441682953
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.borrowedCounter_28
-      rect:
-        serializedVersion: 2
-        x: 3668
-        y: 572
-        width: 484
-        height: 568
+        x: 1058
+        y: 2
+        width: 242
+        height: 284
       alignment: 9
       pivot: {x: 0.44834712, y: 0.009859155}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1343906e6046cb44192e740f4c848d1b
-      internalID: -1279540462
+      spriteID: d89ee59f6c003c74dbf3abb55667806b
+      internalID: 216765283
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCounter_29
+      name: utsushi.borrowedCounter_24
       rect:
         serializedVersion: 2
-        x: 2636
-        y: 4
-        width: 472
-        height: 564
+        x: 244
+        y: 862
+        width: 236
+        height: 282
       alignment: 9
       pivot: {x: 0.4661017, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,8 +668,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6d6431fd2fa0c24ba38d908479b6249
-      internalID: -1181187792
+      spriteID: d560c22562ee57b4d9d81cd6a9d714dc
+      internalID: 4511916
       vertices: []
       indices: 
       edges: []
@@ -799,22 +702,17 @@ TextureImporter:
       utsushi.borrowedCounter_11: -969220519
       utsushi.borrowedCounter_12: 1459169718
       utsushi.borrowedCounter_13: 1016425216
-      utsushi.borrowedCounter_14: 308973299
-      utsushi.borrowedCounter_15: -195127716
-      utsushi.borrowedCounter_16: 1509455859
-      utsushi.borrowedCounter_17: -579225547
-      utsushi.borrowedCounter_18: 1143415015
-      utsushi.borrowedCounter_19: 1100470536
-      utsushi.borrowedCounter_20: -1677627638
-      utsushi.borrowedCounter_21: 1174358090
-      utsushi.borrowedCounter_22: 1408562779
-      utsushi.borrowedCounter_23: -950016856
-      utsushi.borrowedCounter_24: -82680258
-      utsushi.borrowedCounter_25: 493947755
-      utsushi.borrowedCounter_26: 1089081128
-      utsushi.borrowedCounter_27: -1441682953
-      utsushi.borrowedCounter_28: -1279540462
-      utsushi.borrowedCounter_29: -1181187792
+      utsushi.borrowedCounter_14: -1265451699
+      utsushi.borrowedCounter_15: -1465722469
+      utsushi.borrowedCounter_16: -691931560
+      utsushi.borrowedCounter_17: -510775523
+      utsushi.borrowedCounter_18: 1985245166
+      utsushi.borrowedCounter_19: 700047606
+      utsushi.borrowedCounter_20: 1530400942
+      utsushi.borrowedCounter_21: 1298909682
+      utsushi.borrowedCounter_22: -1557876077
+      utsushi.borrowedCounter_23: 216765283
+      utsushi.borrowedCounter_24: 4511916
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

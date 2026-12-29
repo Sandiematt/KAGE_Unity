@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.chargeStop_00
       rect:
         serializedVersion: 2
-        x: 5212
-        y: 584
-        width: 536
-        height: 560
+        x: 276
+        y: 294
+        width: 268
+        height: 280
       alignment: 9
       pivot: {x: 0.58488804, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: garan.chargeStop_01
       rect:
         serializedVersion: 2
-        x: 5752
-        y: 584
-        width: 540
-        height: 560
+        x: 2
+        y: 294
+        width: 270
+        height: 280
       alignment: 9
       pivot: {x: 0.58055556, y: 0.007767857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.chargeStop_02
       rect:
         serializedVersion: 2
-        x: 6296
-        y: 584
-        width: 544
-        height: 560
+        x: 1898
+        y: 2
+        width: 274
+        height: 280
       alignment: 9
-      pivot: {x: 0.5744485, y: 0.007767857}
+      pivot: {x: 0.57025546, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,10 +194,10 @@ TextureImporter:
       name: garan.chargeStop_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 548
-        height: 560
+        x: 2176
+        y: 2
+        width: 274
+        height: 280
       alignment: 9
       pivot: {x: 0.57025546, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.chargeStop_04
       rect:
         serializedVersion: 2
-        x: 556
-        y: 4
-        width: 548
-        height: 560
+        x: 892
+        y: 2
+        width: 276
+        height: 282
       alignment: 9
-      pivot: {x: 0.57025546, y: 0.005982143}
+      pivot: {x: 0.5661232, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.chargeStop_05
       rect:
         serializedVersion: 2
-        x: 2176
-        y: 580
-        width: 552
-        height: 564
+        x: 1172
+        y: 2
+        width: 276
+        height: 282
       alignment: 9
-      pivot: {x: 0.5661232, y: 0.011258866}
+      pivot: {x: 0.5643116, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.chargeStop_06
       rect:
         serializedVersion: 2
-        x: 2732
-        y: 580
-        width: 552
-        height: 564
+        x: 2454
+        y: 2
+        width: 272
+        height: 280
       alignment: 9
-      pivot: {x: 0.5643116, y: 0.011258866}
+      pivot: {x: 0.5487132, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.chargeStop_07
       rect:
         serializedVersion: 2
-        x: 3288
-        y: 580
-        width: 552
-        height: 564
+        x: 2322
+        y: 294
+        width: 268
+        height: 278
       alignment: 9
-      pivot: {x: 0.553442, y: 0.011258866}
+      pivot: {x: 0.5550373, y: 0.0060251798}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.chargeStop_08
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 4
-        width: 544
-        height: 560
+        x: 2594
+        y: 294
+        width: 268
+        height: 278
       alignment: 9
-      pivot: {x: 0.5487132, y: 0.011339285}
+      pivot: {x: 0.5550373, y: 0.0060251798}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.chargeStop_09
       rect:
         serializedVersion: 2
-        x: 5716
-        y: 8
-        width: 536
-        height: 556
+        x: 548
+        y: 294
+        width: 268
+        height: 280
       alignment: 9
-      pivot: {x: 0.5550373, y: 0.0060251798}
+      pivot: {x: 0.5550373, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.chargeStop_10
       rect:
         serializedVersion: 2
-        x: 6256
-        y: 8
-        width: 536
-        height: 556
+        x: 820
+        y: 294
+        width: 268
+        height: 280
       alignment: 9
-      pivot: {x: 0.5550373, y: 0.0060251798}
+      pivot: {x: 0.556903, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: garan.chargeStop_11
       rect:
         serializedVersion: 2
-        x: 1656
-        y: 4
-        width: 536
-        height: 560
-      alignment: 9
-      pivot: {x: 0.5550373, y: 0.011339285}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 49a9042906eecaf45833de273a2e924c
-      internalID: -234944002
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.chargeStop_12
-      rect:
-        serializedVersion: 2
-        x: 2196
-        y: 4
-        width: 536
-        height: 560
-      alignment: 9
-      pivot: {x: 0.556903, y: 0.011339285}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f319488edd0be6046b75e76763190713
-      internalID: 2076994966
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.chargeStop_13
-      rect:
-        serializedVersion: 2
-        x: 2736
-        y: 4
-        width: 536
-        height: 560
-      alignment: 9
-      pivot: {x: 0.556903, y: 0.011339285}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 74beca4e12fda6042a25c14b015f1659
-      internalID: -1168024576
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.chargeStop_14
-      rect:
-        serializedVersion: 2
-        x: 3276
-        y: 4
-        width: 536
-        height: 560
+        x: 1092
+        y: 294
+        width: 268
+        height: 280
       alignment: 9
       pivot: {x: 0.556903, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6a5d6ed673891e43884cb2f476abfe5
-      internalID: 445161082
+      spriteID: c2dbe3b88d3156445aff67d9dcb67f08
+      internalID: 8763440
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.chargeStop_15
+      name: garan.chargeStop_12
       rect:
         serializedVersion: 2
-        x: 3816
-        y: 4
-        width: 532
-        height: 560
+        x: 1364
+        y: 294
+        width: 266
+        height: 280
       alignment: 9
       pivot: {x: 0.56109023, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5dea8a9a92fb1d46a102f3482474f8f
-      internalID: 550669663
+      spriteID: eace488fa34f10f4ab5171036ddf9472
+      internalID: -440246696
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.chargeStop_16
+      name: garan.chargeStop_13
       rect:
         serializedVersion: 2
-        x: 4352
-        y: 4
-        width: 508
-        height: 560
+        x: 1634
+        y: 294
+        width: 254
+        height: 280
       alignment: 9
       pivot: {x: 0.59940946, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f8e57837c8a74e488b1086d0c434787
-      internalID: 98119519
+      spriteID: fce2c824497c7984a859f8db2d6acc5b
+      internalID: 588626559
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.chargeStop_17
+      name: garan.chargeStop_14
       rect:
         serializedVersion: 2
-        x: 1204
-        y: 576
-        width: 484
-        height: 568
+        x: 402
+        y: 2
+        width: 242
+        height: 284
       alignment: 9
       pivot: {x: 0.6002066, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0dac2c1fdfa8a104d9305c7cf3d32ac9
-      internalID: -1457083205
+      spriteID: 56794b29c776a2e43b28995450aee2ae
+      internalID: 1250990471
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.chargeStop_18
+      name: garan.chargeStop_15
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 576
-        width: 480
-        height: 568
+        x: 648
+        y: 2
+        width: 240
+        height: 284
       alignment: 9
       pivot: {x: 0.5989583, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f1ce1614e14c34743846add1d51ba82b
-      internalID: 1964371711
+      spriteID: 05f3b64302770ac42b93b20541aae06f
+      internalID: -971849266
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.chargeStop_19
+      name: garan.chargeStop_16
       rect:
         serializedVersion: 2
-        x: 3844
-        y: 580
-        width: 480
-        height: 564
-      alignment: 9
-      pivot: {x: 0.59479165, y: 0.0059397165}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1ec69d5d583c7d845a185183bc51022b
-      internalID: -1030231742
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.chargeStop_20
-      rect:
-        serializedVersion: 2
-        x: 4328
-        y: 580
-        width: 472
-        height: 564
+        x: 1452
+        y: 2
+        width: 236
+        height: 282
       alignment: 9
       pivot: {x: 0.5963983, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c05b5c0e65c8ccd409066497867e36ef
-      internalID: -1732536638
+      spriteID: 5fb723f1ea9c81d47bbe3625cbce5399
+      internalID: -641957336
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.chargeStop_21
+      name: garan.chargeStop_17
       rect:
         serializedVersion: 2
-        x: 4864
-        y: 4
-        width: 440
-        height: 560
+        x: 1892
+        y: 294
+        width: 220
+        height: 280
       alignment: 9
       pivot: {x: 0.5647727, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 505de792ef2ff434a8bfc53ad7cb0db1
-      internalID: 220941336
+      spriteID: 55ed2ed2e1ea34d49844e8736777e513
+      internalID: 464214388
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.chargeStop_22
+      name: garan.chargeStop_18
       rect:
         serializedVersion: 2
-        x: 5308
-        y: 4
-        width: 404
-        height: 560
+        x: 2116
+        y: 294
+        width: 202
+        height: 280
       alignment: 9
       pivot: {x: 0.51856434, y: 0.007767857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 22f820989ef8e6948a58ad4535040066
-      internalID: -1181849280
+      spriteID: 62c3e350b103c604d925b0f22fbfd9a2
+      internalID: 1439608206
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.chargeStop_23
+      name: garan.chargeStop_19
       rect:
         serializedVersion: 2
-        x: 4804
-        y: 580
-        width: 404
-        height: 564
+        x: 1692
+        y: 2
+        width: 202
+        height: 282
       alignment: 9
       pivot: {x: 0.48886138, y: 0.007712766}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93d047e956c16fa46a52f7376b1f297d
-      internalID: -2046862120
+      spriteID: 430744215f440334494f24e21ed34506
+      internalID: 254866196
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.chargeStop_24
+      name: garan.chargeStop_20
       rect:
         serializedVersion: 2
-        x: 796
-        y: 572
-        width: 404
-        height: 572
-      alignment: 9
-      pivot: {x: 0.47153464, y: 0.009353147}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d9d45983c10578b4fac7e5db76bdcaf9
-      internalID: 1094210257
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.chargeStop_25
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 568
-        width: 396
-        height: 576
+        x: 2
+        y: 2
+        width: 198
+        height: 288
       alignment: 9
       pivot: {x: 0.45833334, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 03d76d5c33b704c4ea5f6918ff744b24
-      internalID: 1511249098
+      spriteID: c3e2bcaa4d179cd42be34cf38b5bf08b
+      internalID: 229385594
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.chargeStop_26
+      name: garan.chargeStop_21
       rect:
         serializedVersion: 2
-        x: 404
-        y: 568
-        width: 388
-        height: 576
+        x: 204
+        y: 2
+        width: 194
+        height: 288
       alignment: 9
       pivot: {x: 0.44716495, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,8 +602,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae6bba46b60d66c4392a36f06ba69388
-      internalID: -592302056
+      spriteID: 4a2cd5cdbff856740a4a539d76927c93
+      internalID: -105456384
       vertices: []
       indices: 
       edges: []
@@ -730,22 +633,17 @@ TextureImporter:
       garan.chargeStop_08: 340081382
       garan.chargeStop_09: 958699563
       garan.chargeStop_10: -376246235
-      garan.chargeStop_11: -234944002
-      garan.chargeStop_12: 2076994966
-      garan.chargeStop_13: -1168024576
-      garan.chargeStop_14: 445161082
-      garan.chargeStop_15: 550669663
-      garan.chargeStop_16: 98119519
-      garan.chargeStop_17: -1457083205
-      garan.chargeStop_18: 1964371711
-      garan.chargeStop_19: -1030231742
-      garan.chargeStop_20: -1732536638
-      garan.chargeStop_21: 220941336
-      garan.chargeStop_22: -1181849280
-      garan.chargeStop_23: -2046862120
-      garan.chargeStop_24: 1094210257
-      garan.chargeStop_25: 1511249098
-      garan.chargeStop_26: -592302056
+      garan.chargeStop_11: 8763440
+      garan.chargeStop_12: -440246696
+      garan.chargeStop_13: 588626559
+      garan.chargeStop_14: 1250990471
+      garan.chargeStop_15: -971849266
+      garan.chargeStop_16: -641957336
+      garan.chargeStop_17: 464214388
+      garan.chargeStop_18: 1439608206
+      garan.chargeStop_19: 254866196
+      garan.chargeStop_20: 229385594
+      garan.chargeStop_21: -105456384
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

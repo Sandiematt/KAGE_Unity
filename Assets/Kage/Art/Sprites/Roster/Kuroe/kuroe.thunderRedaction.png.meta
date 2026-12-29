@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kuroe.thunderRedaction_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2312
-        width: 560
-        height: 564
+        x: 566
+        y: 1746
+        width: 280
+        height: 282
       alignment: 9
       pivot: {x: 0.525, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kuroe.thunderRedaction_01
       rect:
         serializedVersion: 2
-        x: 3104
-        y: 2332
-        width: 492
-        height: 544
+        x: 678
+        y: 2130
+        width: 246
+        height: 272
       alignment: 9
       pivot: {x: 0.6890244, y: 0.012132353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_02
       rect:
         serializedVersion: 2
-        x: 3132
-        y: 3048
-        width: 472
-        height: 668
+        x: 2
+        y: 1746
+        width: 268
+        height: 380
       alignment: 9
-      pivot: {x: 0.6631356, y: 0.009880239}
+      pivot: {x: 0.51865673, y: 0.004736842}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_03
       rect:
         serializedVersion: 2
-        x: 1992
-        y: 2956
-        width: 536
-        height: 760
+        x: 730
+        y: 1322
+        width: 230
+        height: 400
       alignment: 9
-      pivot: {x: 0.51865673, y: 0.004736842}
+      pivot: {x: 0.62391305, y: 0.00825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_04
       rect:
         serializedVersion: 2
-        x: 992
-        y: 2916
-        width: 460
-        height: 800
+        x: 496
+        y: 1322
+        width: 230
+        height: 412
       alignment: 9
-      pivot: {x: 0.62391305, y: 0.00825}
+      pivot: {x: 0.6065217, y: 0.0067961165}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_05
       rect:
         serializedVersion: 2
-        x: 528
-        y: 2892
-        width: 460
-        height: 824
+        x: 2
+        y: 1322
+        width: 226
+        height: 420
       alignment: 9
-      pivot: {x: 0.6065217, y: 0.0067961165}
+      pivot: {x: 0.6017699, y: 0.004285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_06
       rect:
         serializedVersion: 2
-        x: 2920
-        y: 3748
-        width: 452
-        height: 840
+        x: 756
+        y: 884
+        width: 222
+        height: 432
       alignment: 9
-      pivot: {x: 0.6017699, y: 0.004285714}
+      pivot: {x: 0.5833333, y: 0.005324074}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_07
       rect:
         serializedVersion: 2
-        x: 2468
-        y: 3732
-        width: 448
-        height: 856
+        x: 740
+        y: 444
+        width: 222
+        height: 436
       alignment: 9
-      pivot: {x: 0.59151787, y: 0.0077102804}
+      pivot: {x: 0.5765766, y: 0.006422018}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_08
       rect:
         serializedVersion: 2
-        x: 1004
-        y: 3724
-        width: 444
-        height: 864
+        x: 958
+        y: 2
+        width: 222
+        height: 438
       alignment: 9
-      pivot: {x: 0.5833333, y: 0.005324074}
+      pivot: {x: 0.5675676, y: 0.006392694}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_09
       rect:
         serializedVersion: 2
-        x: 2796
-        y: 5472
-        width: 444
-        height: 872
+        x: 724
+        y: 2
+        width: 230
+        height: 438
       alignment: 9
-      pivot: {x: 0.5765766, y: 0.006422018}
+      pivot: {x: 0.56956524, y: 0.006392694}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5468
-        width: 444
-        height: 876
+        x: 486
+        y: 2
+        width: 234
+        height: 438
       alignment: 9
-      pivot: {x: 0.5675676, y: 0.006392694}
+      pivot: {x: 0.57905984, y: 0.006392694}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_11
       rect:
         serializedVersion: 2
-        x: 452
-        y: 5468
-        width: 444
-        height: 876
+        x: 2
+        y: 2
+        width: 238
+        height: 438
       alignment: 9
-      pivot: {x: 0.5608108, y: 0.004109589}
+      pivot: {x: 0.5777311, y: 0.0075342464}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_12
       rect:
         serializedVersion: 2
-        x: 900
-        y: 5468
-        width: 460
-        height: 876
+        x: 244
+        y: 2
+        width: 238
+        height: 438
       alignment: 9
-      pivot: {x: 0.56956524, y: 0.006392694}
+      pivot: {x: 0.5819328, y: 0.0075342464}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_13
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 5468
-        width: 468
-        height: 876
+        x: 496
+        y: 444
+        width: 240
+        height: 436
       alignment: 9
-      pivot: {x: 0.57905984, y: 0.006392694}
+      pivot: {x: 0.5833333, y: 0.0041284403}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_14
       rect:
         serializedVersion: 2
-        x: 1836
-        y: 5468
-        width: 476
-        height: 876
+        x: 250
+        y: 444
+        width: 242
+        height: 436
       alignment: 9
-      pivot: {x: 0.5777311, y: 0.0075342464}
+      pivot: {x: 0.58264464, y: 0.0052752295}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_15
       rect:
         serializedVersion: 2
-        x: 2316
-        y: 5468
-        width: 476
-        height: 876
+        x: 2
+        y: 444
+        width: 244
+        height: 436
       alignment: 9
-      pivot: {x: 0.5819328, y: 0.0075342464}
+      pivot: {x: 0.5860656, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4592
-        width: 480
-        height: 872
+        x: 2
+        y: 884
+        width: 246
+        height: 434
       alignment: 9
-      pivot: {x: 0.58125, y: 0.0041284403}
+      pivot: {x: 0.58536583, y: 0.0041474653}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_17
       rect:
         serializedVersion: 2
-        x: 488
-        y: 4592
-        width: 480
-        height: 872
+        x: 252
+        y: 884
+        width: 246
+        height: 434
       alignment: 9
-      pivot: {x: 0.5833333, y: 0.0041284403}
+      pivot: {x: 0.58739835, y: 0.0052995393}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_18
       rect:
         serializedVersion: 2
-        x: 972
-        y: 4592
-        width: 484
-        height: 872
+        x: 966
+        y: 444
+        width: 248
+        height: 434
       alignment: 9
-      pivot: {x: 0.58264464, y: 0.0052752295}
+      pivot: {x: 0.5866935, y: 0.0052995393}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_19
       rect:
         serializedVersion: 2
-        x: 1460
-        y: 4592
-        width: 488
-        height: 872
+        x: 502
+        y: 884
+        width: 250
+        height: 432
       alignment: 9
-      pivot: {x: 0.58196723, y: 0.006422018}
+      pivot: {x: 0.59, y: 0.004166667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_20
       rect:
         serializedVersion: 2
-        x: 1952
-        y: 4592
-        width: 488
-        height: 872
+        x: 982
+        y: 884
+        width: 254
+        height: 430
       alignment: 9
-      pivot: {x: 0.5860656, y: 0.0075688073}
+      pivot: {x: 0.5925197, y: 0.005348837}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_21
       rect:
         serializedVersion: 2
-        x: 2444
-        y: 4596
-        width: 492
-        height: 868
+        x: 232
+        y: 1322
+        width: 260
+        height: 418
       alignment: 9
-      pivot: {x: 0.58536583, y: 0.0041474653}
+      pivot: {x: 0.5923077, y: 0.0055023925}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_22
       rect:
         serializedVersion: 2
-        x: 2940
-        y: 4596
-        width: 492
-        height: 868
+        x: 964
+        y: 1322
+        width: 266
+        height: 386
       alignment: 9
-      pivot: {x: 0.58739835, y: 0.0052995393}
+      pivot: {x: 0.5902256, y: 0.005958549}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3720
-        width: 496
-        height: 868
+        x: 2
+        y: 2676
+        width: 366
+        height: 252
       alignment: 9
-      pivot: {x: 0.5866935, y: 0.0052995393}
+      pivot: {x: 0.43442622, y: 0.0091269845}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: kuroe.thunderRedaction_24
       rect:
         serializedVersion: 2
-        x: 504
-        y: 3720
-        width: 496
-        height: 868
+        x: 2
+        y: 3148
+        width: 394
+        height: 204
       alignment: 9
-      pivot: {x: 0.5907258, y: 0.006451613}
+      pivot: {x: 0.39720812, y: -0.018137256}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,164 +678,10 @@ TextureImporter:
       name: kuroe.thunderRedaction_25
       rect:
         serializedVersion: 2
-        x: 1452
-        y: 3724
-        width: 500
-        height: 864
-      alignment: 9
-      pivot: {x: 0.59, y: 0.004166667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7f5591245ed62ea4daeb2b5f982e64db
-      internalID: -940791946
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_26
-      rect:
-        serializedVersion: 2
-        x: 1956
-        y: 3728
-        width: 508
-        height: 860
-      alignment: 9
-      pivot: {x: 0.5925197, y: 0.005348837}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ab0545ab183abef4fb9d582f627256be
-      internalID: -1965950866
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_27
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2880
-        width: 520
-        height: 836
-      alignment: 9
-      pivot: {x: 0.5923077, y: 0.0055023925}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 50683a2725abc5349954ec85db9c6be6
-      internalID: -1977395157
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_28
-      rect:
-        serializedVersion: 2
-        x: 1456
-        y: 2944
-        width: 532
-        height: 772
-      alignment: 9
-      pivot: {x: 0.5902256, y: 0.005958549}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 97a317716bffbfb4bb4ca1e96b1f85cf
-      internalID: -740191510
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_29
-      rect:
-        serializedVersion: 2
-        x: 2532
-        y: 3032
-        width: 596
-        height: 684
-      alignment: 9
-      pivot: {x: 0.53355706, y: 0.009649123}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f1ee78da79c0b1d4a8c442c6468e0f2b
-      internalID: -1389374910
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_30
-      rect:
-        serializedVersion: 2
-        x: 1188
-        y: 1256
-        width: 732
-        height: 504
-      alignment: 9
-      pivot: {x: 0.43442622, y: 0.0091269845}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 799d03a3f4b1c364f823585de9ed21e8
-      internalID: -1032681535
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_31
-      rect:
-        serializedVersion: 2
-        x: 2184
-        y: 824
-        width: 788
-        height: 408
-      alignment: 9
-      pivot: {x: 0.39720812, y: -0.018137256}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b085f01addf2d054da3013e680396519
-      internalID: -2039780909
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_32
-      rect:
-        serializedVersion: 2
-        x: 1448
-        y: 8
-        width: 760
-        height: 392
+        x: 364
+        y: 3558
+        width: 380
+        height: 196
       alignment: 9
       pivot: {x: 0.4, y: -0.018877551}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15f27f675dad10343899922629007f63
-      internalID: 1095064125
+      spriteID: b0db57519d0d131469200b94bb30dc0d
+      internalID: -247209709
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_33
+      name: kuroe.thunderRedaction_26
       rect:
         serializedVersion: 2
-        x: 2164
-        y: 408
-        width: 732
-        height: 396
+        x: 2
+        y: 3356
+        width: 366
+        height: 198
       alignment: 9
       pivot: {x: 0.40300545, y: 0.011616162}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 03848bf59991f134eaf4131ca054934b
-      internalID: 1159132469
+      spriteID: 9a0b2fee60bd12d4c8218e73107f911b
+      internalID: -568910274
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_34
+      name: kuroe.thunderRedaction_27
       rect:
         serializedVersion: 2
-        x: 2212
-        y: 8
-        width: 728
-        height: 392
-      alignment: 9
-      pivot: {x: 0.3956044, y: 0.0040816325}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3feb71dc6bf1907419ca3c32f124c670
-      internalID: -1641673773
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_35
-      rect:
-        serializedVersion: 2
-        x: 2944
-        y: 12
-        width: 724
-        height: 388
+        x: 748
+        y: 3558
+        width: 362
+        height: 194
       alignment: 9
       pivot: {x: 0.39088398, y: -0.0036082475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ff0a10c21a074548b53bfd453a39fe5
-      internalID: 1570545414
+      spriteID: a20d0eb07dc15524a9ae2902d53c59a7
+      internalID: -96397134
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_36
+      name: kuroe.thunderRedaction_28
       rect:
         serializedVersion: 2
-        x: 2900
-        y: 408
-        width: 720
-        height: 396
+        x: 372
+        y: 3356
+        width: 360
+        height: 198
       alignment: 9
       pivot: {x: 0.3875, y: 0.011616162}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5f110007c4be959449b42c07868c5169
-      internalID: 1997843905
+      spriteID: 6366b49da752bb24d834c6be715b4b6c
+      internalID: 630443698
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_37
+      name: kuroe.thunderRedaction_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 720
-        height: 396
+        x: 736
+        y: 3356
+        width: 360
+        height: 198
       alignment: 9
       pivot: {x: 0.38194445, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c066a33d4a4b6d14c89be6271664b924
-      internalID: -123179227
+      spriteID: fa8b5ca05a6e01943a2caa4fe4ae06e8
+      internalID: 752372743
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_38
+      name: kuroe.thunderRedaction_30
       rect:
         serializedVersion: 2
-        x: 728
-        y: 4
-        width: 716
-        height: 396
+        x: 2
+        y: 3558
+        width: 358
+        height: 198
       alignment: 9
       pivot: {x: 0.37988827, y: 0.0065656565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1fe5e6313e90ee643a80afde2c62718b
-      internalID: 1182938467
+      spriteID: 866fe9ccca5662947b9889088b0997ef
+      internalID: -646899457
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_39
+      name: kuroe.thunderRedaction_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 404
-        width: 716
-        height: 400
-      alignment: 9
-      pivot: {x: 0.37569833, y: 0.009}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8a54f5ad7bd1a4544ad42b2ade703f6d
-      internalID: -1284513722
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_40
-      rect:
-        serializedVersion: 2
-        x: 724
-        y: 404
-        width: 716
-        height: 400
+        x: 400
+        y: 3148
+        width: 358
+        height: 200
       alignment: 9
       pivot: {x: 0.37290502, y: 0.004}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 09f0ad1b32166d84cae63d282882f712
-      internalID: 1724168381
+      spriteID: 8cc959b07a3f48e459cf85bdba2721e6
+      internalID: 317170165
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_41
+      name: kuroe.thunderRedaction_32
       rect:
         serializedVersion: 2
-        x: 1444
-        y: 404
-        width: 716
-        height: 400
+        x: 762
+        y: 3148
+        width: 358
+        height: 200
       alignment: 9
       pivot: {x: 0.37011173, y: -0.001}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a659acc6e9332324bbf0ad0b29211e1f
-      internalID: 990823705
+      spriteID: 1b69e651c2e97254999b9f4fc66a1e23
+      internalID: -1059860904
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_42
+      name: kuroe.thunderRedaction_33
       rect:
         serializedVersion: 2
-        x: 2976
-        y: 828
-        width: 716
-        height: 404
-      alignment: 9
-      pivot: {x: 0.3659218, y: 0.0014851486}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 585cdd939d1c2f84692463ee9ca70490
-      internalID: -1906461537
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_43
-      rect:
-        serializedVersion: 2
-        x: 1468
-        y: 820
-        width: 712
-        height: 412
+        x: 738
+        y: 2932
+        width: 356
+        height: 206
       alignment: 9
       pivot: {x: 0.35814607, y: -0.0033980582}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6745ae0e4f29389409d229caac3b086e
-      internalID: -751567328
+      spriteID: 146148d250306df47abe8d8836b1287f
+      internalID: 450920096
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_44
+      name: kuroe.thunderRedaction_34
       rect:
         serializedVersion: 2
-        x: 4
-        y: 808
-        width: 716
-        height: 424
+        x: 376
+        y: 2932
+        width: 358
+        height: 212
       alignment: 9
       pivot: {x: 0.3519553, y: 0.0061320756}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 24eae780b81777648956009dd4a18f03
-      internalID: -407770100
+      spriteID: 00009673ccec942488c46837743348a7
+      internalID: 279518595
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_45
+      name: kuroe.thunderRedaction_35
       rect:
         serializedVersion: 2
-        x: 724
-        y: 808
-        width: 740
-        height: 424
+        x: 2
+        y: 2932
+        width: 370
+        height: 212
       alignment: 9
       pivot: {x: 0.35540542, y: -0.00094339624}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e4324cb1ec512044b8926dca202bbeaf
-      internalID: -249417803
+      spriteID: 864f123ed8fb02d4fb5417a22d5ce991
+      internalID: 1256442868
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_46
+      name: kuroe.thunderRedaction_36
       rect:
         serializedVersion: 2
-        x: 2720
-        y: 1308
-        width: 776
-        height: 452
+        x: 772
+        y: 2676
+        width: 388
+        height: 226
       alignment: 9
       pivot: {x: 0.35953608, y: 0.0123893805}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d52016d89cabf14c8c4a194ff2fb1dc
-      internalID: -959698337
+      spriteID: b6325008939abb34281cf7515bca2c4c
+      internalID: -1914397927
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_47
+      name: kuroe.thunderRedaction_37
       rect:
         serializedVersion: 2
-        x: 1924
-        y: 1268
-        width: 792
-        height: 492
+        x: 372
+        y: 2676
+        width: 396
+        height: 246
       alignment: 9
       pivot: {x: 0.3699495, y: 0.009349594}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b072530d22bb5354dad8336c66b34a30
-      internalID: -2001227918
+      spriteID: 8b8b8230d76bd4842a2dff4a99fe6aaa
+      internalID: 1317869566
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_48
+      name: kuroe.thunderRedaction_38
       rect:
         serializedVersion: 2
-        x: 768
-        y: 1772
-        width: 804
-        height: 536
-      alignment: 9
-      pivot: {x: 0.38059703, y: 0.012313433}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cba76b8640d20f34abcbd648fd9f880e
-      internalID: -1332992779
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_49
-      rect:
-        serializedVersion: 2
-        x: 1728
-        y: 2324
-        width: 792
-        height: 552
+        x: 850
+        y: 1746
+        width: 396
+        height: 276
       alignment: 9
       pivot: {x: 0.3901515, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5773899bb9f3724780b6ba2e3b9a8d1
-      internalID: -714145859
+      spriteID: 88d9cc08d6af7474787253e050135557
+      internalID: -1520263669
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_50
+      name: kuroe.thunderRedaction_39
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1764
-        width: 760
-        height: 544
+        x: 294
+        y: 2130
+        width: 380
+        height: 272
       alignment: 9
       pivot: {x: 0.3881579, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 114250a715cf1d5479cf34479b9b0408
-      internalID: 1805101238
+      spriteID: 69bd01d915d41ca4a9e81ab62c04bbd6
+      internalID: 1887196807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_51
+      name: kuroe.thunderRedaction_40
       rect:
         serializedVersion: 2
-        x: 1576
-        y: 1772
-        width: 712
-        height: 536
-      alignment: 9
-      pivot: {x: 0.39466292, y: 0.012313433}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1adb61a95734d8d4abe83d6c74372242
-      internalID: -1646300131
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_52
-      rect:
-        serializedVersion: 2
-        x: 2872
-        y: 1780
-        width: 656
-        height: 528
+        x: 2
+        y: 2408
+        width: 328
+        height: 264
       alignment: 9
       pivot: {x: 0.4222561, y: 0.008712121}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e9cc5d864bd4b0409f97cb9d5234926
-      internalID: 716796337
+      spriteID: ffb6f6a2151cdf54aa6375ebd72c6d12
+      internalID: 1496259501
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_53
+      name: kuroe.thunderRedaction_41
       rect:
         serializedVersion: 2
-        x: 584
-        y: 1240
-        width: 600
-        height: 520
+        x: 626
+        y: 2408
+        width: 300
+        height: 260
       alignment: 9
       pivot: {x: 0.46, y: 0.0069230767}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84eab5658ec42c447af9327ba65c2786
-      internalID: 617792593
+      spriteID: 546e8871e6a3c6a4aa7e09b2c7412c64
+      internalID: -1120613367
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_54
+      name: kuroe.thunderRedaction_42
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1236
-        width: 576
-        height: 524
+        x: 334
+        y: 2408
+        width: 288
+        height: 262
       alignment: 9
       pivot: {x: 0.4809028, y: 0.01259542}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a621eed16b0c13d45ac08f5aae2a0303
-      internalID: -2115796345
+      spriteID: d8e26640b9a745f40b4933f45b83f4d4
+      internalID: 1362722887
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_55
+      name: kuroe.thunderRedaction_43
       rect:
         serializedVersion: 2
-        x: 2292
-        y: 1772
-        width: 576
-        height: 536
+        x: 928
+        y: 2130
+        width: 288
+        height: 268
       alignment: 9
       pivot: {x: 0.47916666, y: 0.010447761}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 24ddeb3b32e93d449b7fcd1a93aabe43
-      internalID: 2026927189
+      spriteID: ff9ef7c286d689549982b6a16165e4a6
+      internalID: 1555712152
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_56
+      name: kuroe.thunderRedaction_44
       rect:
         serializedVersion: 2
-        x: 2524
-        y: 2328
-        width: 576
-        height: 548
+        x: 2
+        y: 2130
+        width: 288
+        height: 274
       alignment: 9
       pivot: {x: 0.47569445, y: 0.006569343}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9569757c144ef634ba08384f783ddd12
-      internalID: 270109012
+      spriteID: 5f9e067c114d9904e9dea4d5b564acba
+      internalID: -1833450051
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.thunderRedaction_57
+      name: kuroe.thunderRedaction_45
       rect:
         serializedVersion: 2
-        x: 1148
-        y: 2316
-        width: 576
-        height: 560
-      alignment: 9
-      pivot: {x: 0.4704861, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d218fa17a61ae5146a544907ad74fe71
-      internalID: 1772123063
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.thunderRedaction_58
-      rect:
-        serializedVersion: 2
-        x: 568
-        y: 2312
-        width: 576
-        height: 564
+        x: 274
+        y: 1746
+        width: 288
+        height: 282
       alignment: 9
       pivot: {x: 0.4652778, y: 0.008156029}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,8 +1130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 585f35b828ebaf84099d45167bcf7934
-      internalID: -633895492
+      spriteID: 0053dbc5639bb2e4f99d2ed59f1e9cff
+      internalID: -422425388
       vertices: []
       indices: 
       edges: []
@@ -1448,40 +1175,27 @@ TextureImporter:
       kuroe.thunderRedaction_22: -1743890035
       kuroe.thunderRedaction_23: 41902399
       kuroe.thunderRedaction_24: -1961091533
-      kuroe.thunderRedaction_25: -940791946
-      kuroe.thunderRedaction_26: -1965950866
-      kuroe.thunderRedaction_27: -1977395157
-      kuroe.thunderRedaction_28: -740191510
-      kuroe.thunderRedaction_29: -1389374910
-      kuroe.thunderRedaction_30: -1032681535
-      kuroe.thunderRedaction_31: -2039780909
-      kuroe.thunderRedaction_32: 1095064125
-      kuroe.thunderRedaction_33: 1159132469
-      kuroe.thunderRedaction_34: -1641673773
-      kuroe.thunderRedaction_35: 1570545414
-      kuroe.thunderRedaction_36: 1997843905
-      kuroe.thunderRedaction_37: -123179227
-      kuroe.thunderRedaction_38: 1182938467
-      kuroe.thunderRedaction_39: -1284513722
-      kuroe.thunderRedaction_40: 1724168381
-      kuroe.thunderRedaction_41: 990823705
-      kuroe.thunderRedaction_42: -1906461537
-      kuroe.thunderRedaction_43: -751567328
-      kuroe.thunderRedaction_44: -407770100
-      kuroe.thunderRedaction_45: -249417803
-      kuroe.thunderRedaction_46: -959698337
-      kuroe.thunderRedaction_47: -2001227918
-      kuroe.thunderRedaction_48: -1332992779
-      kuroe.thunderRedaction_49: -714145859
-      kuroe.thunderRedaction_50: 1805101238
-      kuroe.thunderRedaction_51: -1646300131
-      kuroe.thunderRedaction_52: 716796337
-      kuroe.thunderRedaction_53: 617792593
-      kuroe.thunderRedaction_54: -2115796345
-      kuroe.thunderRedaction_55: 2026927189
-      kuroe.thunderRedaction_56: 270109012
-      kuroe.thunderRedaction_57: 1772123063
-      kuroe.thunderRedaction_58: -633895492
+      kuroe.thunderRedaction_25: -247209709
+      kuroe.thunderRedaction_26: -568910274
+      kuroe.thunderRedaction_27: -96397134
+      kuroe.thunderRedaction_28: 630443698
+      kuroe.thunderRedaction_29: 752372743
+      kuroe.thunderRedaction_30: -646899457
+      kuroe.thunderRedaction_31: 317170165
+      kuroe.thunderRedaction_32: -1059860904
+      kuroe.thunderRedaction_33: 450920096
+      kuroe.thunderRedaction_34: 279518595
+      kuroe.thunderRedaction_35: 1256442868
+      kuroe.thunderRedaction_36: -1914397927
+      kuroe.thunderRedaction_37: 1317869566
+      kuroe.thunderRedaction_38: -1520263669
+      kuroe.thunderRedaction_39: 1887196807
+      kuroe.thunderRedaction_40: 1496259501
+      kuroe.thunderRedaction_41: -1120613367
+      kuroe.thunderRedaction_42: 1362722887
+      kuroe.thunderRedaction_43: 1555712152
+      kuroe.thunderRedaction_44: -1833450051
+      kuroe.thunderRedaction_45: -422425388
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kuroe.sumiNidan_00
       rect:
         serializedVersion: 2
-        x: 676
-        y: 1004
-        width: 624
-        height: 544
+        x: 1920
+        y: 772
+        width: 312
+        height: 272
       alignment: 9
       pivot: {x: 0.4695513, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kuroe.sumiNidan_01
       rect:
         serializedVersion: 2
-        x: 2284
-        y: 2948
-        width: 488
-        height: 692
+        x: 308
+        y: 404
+        width: 244
+        height: 346
       alignment: 9
       pivot: {x: 0.6045082, y: 0.005202312}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kuroe.sumiNidan_02
       rect:
         serializedVersion: 2
-        x: 2776
-        y: 2948
-        width: 492
-        height: 692
+        x: 284
+        y: 772
+        width: 276
+        height: 324
       alignment: 9
-      pivot: {x: 0.5995935, y: 0.005202312}
+      pivot: {x: 0.64492756, y: 0.010185185}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kuroe.sumiNidan_03
       rect:
         serializedVersion: 2
-        x: 3448
-        y: 2224
-        width: 552
-        height: 648
+        x: 2
+        y: 772
+        width: 278
+        height: 324
       alignment: 9
-      pivot: {x: 0.64492756, y: 0.010185185}
+      pivot: {x: 0.64928055, y: 0.0055555557}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kuroe.sumiNidan_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1552
-        width: 556
-        height: 648
+        x: 1996
+        y: 404
+        width: 280
+        height: 326
       alignment: 9
-      pivot: {x: 0.64928055, y: 0.0055555557}
+      pivot: {x: 0.65, y: 0.0101227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kuroe.sumiNidan_05
       rect:
         serializedVersion: 2
-        x: 2320
-        y: 2220
-        width: 560
-        height: 652
+        x: 1710
+        y: 404
+        width: 282
+        height: 328
       alignment: 9
-      pivot: {x: 0.65, y: 0.0101227}
+      pivot: {x: 0.65425533, y: 0.010060975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kuroe.sumiNidan_06
       rect:
         serializedVersion: 2
-        x: 2884
-        y: 2220
-        width: 560
-        height: 652
+        x: 1422
+        y: 404
+        width: 284
+        height: 328
       alignment: 9
-      pivot: {x: 0.6535714, y: 0.0070552146}
+      pivot: {x: 0.65316904, y: 0.008536586}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kuroe.sumiNidan_07
       rect:
         serializedVersion: 2
-        x: 1180
-        y: 2216
-        width: 564
-        height: 656
+        x: 1132
+        y: 404
+        width: 286
+        height: 330
       alignment: 9
-      pivot: {x: 0.65425533, y: 0.010060975}
+      pivot: {x: 0.6555944, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kuroe.sumiNidan_08
       rect:
         serializedVersion: 2
-        x: 1748
-        y: 2216
-        width: 568
-        height: 656
+        x: 830
+        y: 404
+        width: 298
+        height: 334
       alignment: 9
-      pivot: {x: 0.65316904, y: 0.008536586}
+      pivot: {x: 0.6728188, y: 0.009880239}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kuroe.sumiNidan_09
       rect:
         serializedVersion: 2
-        x: 604
-        y: 2212
-        width: 572
-        height: 660
+        x: 556
+        y: 404
+        width: 270
+        height: 340
       alignment: 9
-      pivot: {x: 0.6555944, y: 0.01}
+      pivot: {x: 0.6259259, y: 0.0097058825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kuroe.sumiNidan_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2204
-        width: 596
-        height: 668
+        x: 564
+        y: 772
+        width: 370
+        height: 306
       alignment: 9
-      pivot: {x: 0.6728188, y: 0.009880239}
+      pivot: {x: 0.43648648, y: 0.010784314}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kuroe.sumiNidan_11
       rect:
         serializedVersion: 2
-        x: 3272
-        y: 2960
-        width: 540
-        height: 680
+        x: 1288
+        y: 1100
+        width: 422
+        height: 250
       alignment: 9
-      pivot: {x: 0.6259259, y: 0.0097058825}
+      pivot: {x: 0.38744077, y: 0.0112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kuroe.sumiNidan_12
       rect:
         serializedVersion: 2
-        x: 2976
-        y: 3668
-        width: 480
-        height: 772
+        x: 2
+        y: 1372
+        width: 368
+        height: 246
       alignment: 9
-      pivot: {x: 0.5833333, y: 0.005958549}
+      pivot: {x: 0.40625, y: 0.005284553}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kuroe.sumiNidan_13
       rect:
         serializedVersion: 2
-        x: 1180
-        y: 1588
-        width: 740
-        height: 612
+        x: 1086
+        y: 1100
+        width: 198
+        height: 256
       alignment: 9
-      pivot: {x: 0.43648648, y: 0.010784314}
+      pivot: {x: 0.7222222, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kuroe.sumiNidan_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 496
-        width: 844
-        height: 500
+        x: 1714
+        y: 1100
+        width: 254
+        height: 248
       alignment: 9
-      pivot: {x: 0.38744077, y: 0.0112}
+      pivot: {x: 0.72047246, y: 0.0072580646}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kuroe.sumiNidan_15
       rect:
         serializedVersion: 2
-        x: 852
-        y: 496
-        width: 796
-        height: 500
+        x: 680
+        y: 1372
+        width: 288
+        height: 246
       alignment: 9
-      pivot: {x: 0.39698493, y: 0.0112}
+      pivot: {x: 0.6857639, y: 0.007317073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kuroe.sumiNidan_16
       rect:
         serializedVersion: 2
-        x: 2164
-        y: 504
-        width: 736
-        height: 492
+        x: 374
+        y: 1372
+        width: 302
+        height: 246
       alignment: 9
-      pivot: {x: 0.40625, y: 0.005284553}
+      pivot: {x: 0.6721854, y: 0.013414634}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kuroe.sumiNidan_17
       rect:
         serializedVersion: 2
-        x: 2748
-        y: 1036
-        width: 396
-        height: 512
+        x: 1358
+        y: 1372
+        width: 326
+        height: 242
       alignment: 9
-      pivot: {x: 0.7222222, y: 0.0109375}
+      pivot: {x: 0.6303681, y: 0.011570248}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kuroe.sumiNidan_18
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 500
-        width: 508
-        height: 496
+        x: 1688
+        y: 1372
+        width: 290
+        height: 240
       alignment: 9
-      pivot: {x: 0.72047246, y: 0.0072580646}
+      pivot: {x: 0.59827584, y: 0.011666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kuroe.sumiNidan_19
       rect:
         serializedVersion: 2
-        x: 2904
-        y: 504
-        width: 576
-        height: 492
+        x: 1982
+        y: 1372
+        width: 274
+        height: 238
       alignment: 9
-      pivot: {x: 0.6857639, y: 0.007317073}
+      pivot: {x: 0.6222628, y: 0.007563025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,142 +568,10 @@ TextureImporter:
       name: kuroe.sumiNidan_20
       rect:
         serializedVersion: 2
-        x: 3484
-        y: 504
-        width: 604
-        height: 492
-      alignment: 9
-      pivot: {x: 0.6721854, y: 0.013414634}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b9c1b79fee9935749abf9135efc35a35
-      internalID: 1111272506
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.sumiNidan_21
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 628
-        height: 488
-      alignment: 9
-      pivot: {x: 0.656051, y: 0.00942623}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c34dc3d104d151348b8a6ef2e0c7675c
-      internalID: -1551283174
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.sumiNidan_22
-      rect:
-        serializedVersion: 2
-        x: 636
-        y: 8
-        width: 652
-        height: 484
-      alignment: 9
-      pivot: {x: 0.6303681, y: 0.011570248}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 56beae22819a63d42921e40db6410e9a
-      internalID: -1678348576
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.sumiNidan_23
-      rect:
-        serializedVersion: 2
-        x: 2060
-        y: 12
-        width: 580
-        height: 480
-      alignment: 9
-      pivot: {x: 0.59827584, y: 0.011666667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 46310bc607022934d928de6f98972cd3
-      internalID: 1772926716
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.sumiNidan_24
-      rect:
-        serializedVersion: 2
-        x: 3292
-        y: 16
-        width: 548
-        height: 476
-      alignment: 9
-      pivot: {x: 0.6222628, y: 0.007563025}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: da1e2802a87c742479a8c6e27dfe9d8e
-      internalID: 1110136295
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.sumiNidan_25
-      rect:
-        serializedVersion: 2
-        x: 2644
-        y: 12
-        width: 644
-        height: 480
-      alignment: 9
-      pivot: {x: 0.51863354, y: 0.011666667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dfd77545c92bcf44eb0d230670687bf6
-      internalID: -991281228
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.sumiNidan_26
-      rect:
-        serializedVersion: 2
-        x: 1292
-        y: 8
-        width: 764
-        height: 484
+        x: 972
+        y: 1372
+        width: 382
+        height: 242
       alignment: 9
       pivot: {x: 0.42931938, y: 0.013636364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b66a6c61ccfad7f4dacd34e9772a7a80
-      internalID: 1307923093
+      spriteID: 4e66af1776908e04b863517def281c66
+      internalID: 1521794130
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_27
+      name: kuroe.sumiNidan_21
       rect:
         serializedVersion: 2
-        x: 1924
-        y: 1588
-        width: 732
-        height: 612
+        x: 938
+        y: 772
+        width: 366
+        height: 306
       alignment: 9
       pivot: {x: 0.5136612, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e10091c3dac1c948b02c276cffbaf4e
-      internalID: -1618455521
+      spriteID: 56739433e252a034f843d3bb0ce7b3f1
+      internalID: -1239358948
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_28
+      name: kuroe.sumiNidan_22
       rect:
         serializedVersion: 2
-        x: 1676
-        y: 2912
-        width: 604
-        height: 728
+        x: 2
+        y: 404
+        width: 302
+        height: 364
       alignment: 9
       pivot: {x: 0.60596025, y: 0.004945055}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 463048c207fcc6949af9a67c08425158
-      internalID: -973610855
+      spriteID: f2a34fbd9b4614a4a9247f7189c55344
+      internalID: -11345936
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_29
+      name: kuroe.sumiNidan_23
       rect:
         serializedVersion: 2
-        x: 1092
-        y: 2900
-        width: 580
-        height: 740
+        x: 1796
+        y: 2
+        width: 290
+        height: 370
       alignment: 9
       pivot: {x: 0.6051724, y: 0.008918919}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 942892f8a3b1b3843a41742ed7ed1d26
-      internalID: 1840835613
+      spriteID: 61e03991b53b9ae47b64eb2380b19d66
+      internalID: 726179126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_30
+      name: kuroe.sumiNidan_24
       rect:
         serializedVersion: 2
-        x: 528
-        y: 2892
-        width: 560
-        height: 748
-      alignment: 9
-      pivot: {x: 0.6, y: 0.007486631}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3f6ea9521ae96274e8159e7ce3f95f6d
-      internalID: -1358389362
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.sumiNidan_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2876
-        width: 520
-        height: 764
+        x: 1532
+        y: 2
+        width: 260
+        height: 382
       alignment: 9
       pivot: {x: 0.61730766, y: 0.007329843}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a4e2f05e470a8042a59fc9e5506804b
-      internalID: -1621733275
+      spriteID: a793f7c3cd3a93341a499be2d49dcfa2
+      internalID: -1469176698
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_32
+      name: kuroe.sumiNidan_25
       rect:
         serializedVersion: 2
-        x: 2508
-        y: 3660
-        width: 464
-        height: 780
+        x: 1056
+        y: 2
+        width: 232
+        height: 390
       alignment: 9
       pivot: {x: 0.67025864, y: 0.0046153846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e5a336d8c90403247a31de33c043510e
-      internalID: -522319043
+      spriteID: 41dba36830bcefd4781e0b935da7df70
+      internalID: -618335111
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_33
+      name: kuroe.sumiNidan_26
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3644
-        width: 420
-        height: 796
+        x: 2
+        y: 2
+        width: 210
+        height: 398
       alignment: 9
       pivot: {x: 0.7, y: 0.007035176}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84674903d523f31449acbf5a220d6b7c
-      internalID: -1800732541
+      spriteID: 016c5f1e448101d48afb0a202e19a93d
+      internalID: -1520240162
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_34
+      name: kuroe.sumiNidan_27
       rect:
         serializedVersion: 2
-        x: 428
-        y: 3644
-        width: 412
-        height: 796
+        x: 216
+        y: 2
+        width: 206
+        height: 398
       alignment: 9
       pivot: {x: 0.7184466, y: 0.0045226132}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fbf0347f32658c741924e526f7d894a8
-      internalID: -1630685518
+      spriteID: fb6d728faf9f7c144b54a87978844828
+      internalID: -101192694
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_35
+      name: kuroe.sumiNidan_28
       rect:
         serializedVersion: 2
-        x: 844
-        y: 3644
-        width: 412
-        height: 796
+        x: 426
+        y: 2
+        width: 206
+        height: 398
       alignment: 9
       pivot: {x: 0.7160194, y: 0.0057788943}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e17b0278731209541861d60f431e4642
-      internalID: 1710363640
+      spriteID: 2387a8b3569cb0e488adafef8c3608e8
+      internalID: -2033990297
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_36
+      name: kuroe.sumiNidan_29
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 3644
-        width: 412
-        height: 796
-      alignment: 9
-      pivot: {x: 0.7160194, y: 0.0057788943}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 66d990feaf3a231468d08431b3b7fd25
-      internalID: -438917023
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.sumiNidan_37
-      rect:
-        serializedVersion: 2
-        x: 1676
-        y: 3644
-        width: 412
-        height: 796
+        x: 636
+        y: 2
+        width: 206
+        height: 398
       alignment: 9
       pivot: {x: 0.71359223, y: 0.007035176}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0bd27446496f7ad419d827b2a2750b19
-      internalID: -1570049429
+      spriteID: 409318d39a9d8474489706bb3793836d
+      internalID: 1054803242
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_38
+      name: kuroe.sumiNidan_30
       rect:
         serializedVersion: 2
-        x: 2092
-        y: 3644
-        width: 412
-        height: 796
+        x: 846
+        y: 2
+        width: 206
+        height: 398
       alignment: 9
       pivot: {x: 0.7111651, y: 0.007035176}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48dfe4c407aa54a46b799ecc7637d082
-      internalID: -217091011
+      spriteID: 4cfbca43b1bd61c4abe98887f7c5422e
+      internalID: -1139898438
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_39
+      name: kuroe.sumiNidan_31
       rect:
         serializedVersion: 2
-        x: 3460
-        y: 3672
-        width: 472
-        height: 768
+        x: 1292
+        y: 2
+        width: 236
+        height: 384
       alignment: 9
       pivot: {x: 0.55932206, y: 0.005989583}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 363eaf3e16cf6d3449125b0394335a16
-      internalID: -1830001221
+      spriteID: df5d4165e0ab4034fafe52a9e8b04a16
+      internalID: 153020666
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_40
+      name: kuroe.sumiNidan_32
       rect:
         serializedVersion: 2
-        x: 564
-        y: 1580
-        width: 612
-        height: 620
-      alignment: 9
-      pivot: {x: 0.42647058, y: 0.009032258}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 175e86bd4035b9a40b97cb2d376e4917
-      internalID: -923697630
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.sumiNidan_41
-      rect:
-        serializedVersion: 2
-        x: 3148
-        y: 1036
-        width: 708
-        height: 512
+        x: 728
+        y: 1100
+        width: 354
+        height: 256
       alignment: 9
       pivot: {x: 0.41101694, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 607be27e65a2b92419d2e793bc408bf3
-      internalID: -1549930274
+      spriteID: 52e3309b327a82f43a57a8c365a0b643
+      internalID: 558177139
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_42
+      name: kuroe.sumiNidan_33
       rect:
         serializedVersion: 2
-        x: 2016
-        y: 1024
-        width: 728
-        height: 524
+        x: 360
+        y: 1100
+        width: 364
+        height: 262
       alignment: 9
       pivot: {x: 0.3997253, y: 0.0106870225}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a418ca85b8164e04aa6f787bbf5f2579
-      internalID: -1272613272
+      spriteID: da1f9b212b44c7e47b78333002d36fdf
+      internalID: 1542249160
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_43
+      name: kuroe.sumiNidan_34
       rect:
         serializedVersion: 2
-        x: 1304
-        y: 1012
-        width: 708
-        height: 536
+        x: 2
+        y: 1100
+        width: 354
+        height: 268
       alignment: 9
       pivot: {x: 0.4039548, y: 0.008582089}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0409e38994374a24bb2caf61f52cfe0e
-      internalID: 1740405161
+      spriteID: 1e70d9b1cf459114898e7a01f9153c5f
+      internalID: -1343277282
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_44
+      name: kuroe.sumiNidan_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1000
-        width: 668
-        height: 548
-      alignment: 9
-      pivot: {x: 0.41766468, y: 0.006569343}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 85ddeb97db0b92d4aaf54b73d09502dd
-      internalID: 1617487522
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.sumiNidan_45
-      rect:
-        serializedVersion: 2
-        x: 3248
-        y: 1640
-        width: 624
-        height: 560
+        x: 1604
+        y: 772
+        width: 312
+        height: 280
       alignment: 9
       pivot: {x: 0.43429488, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c6b3e6608b22b54eb6a8efa3de497e6
-      internalID: -627193660
+      spriteID: dd78cd056478e9342afee19230db1503
+      internalID: -706736354
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.sumiNidan_46
+      name: kuroe.sumiNidan_36
       rect:
         serializedVersion: 2
-        x: 2660
-        y: 1636
-        width: 584
-        height: 564
+        x: 1308
+        y: 772
+        width: 292
+        height: 282
       alignment: 9
       pivot: {x: 0.4520548, y: 0.008156029}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,8 +932,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 719760e1f7f6c0d4aaf038e3f250bb82
-      internalID: -926972999
+      spriteID: f48ace7f299899542ae999039e09d540
+      internalID: -2128001382
       vertices: []
       indices: 
       edges: []
@@ -1179,33 +972,23 @@ TextureImporter:
       kuroe.sumiNidan_17: -1148025708
       kuroe.sumiNidan_18: -613834882
       kuroe.sumiNidan_19: -699476443
-      kuroe.sumiNidan_20: 1111272506
-      kuroe.sumiNidan_21: -1551283174
-      kuroe.sumiNidan_22: -1678348576
-      kuroe.sumiNidan_23: 1772926716
-      kuroe.sumiNidan_24: 1110136295
-      kuroe.sumiNidan_25: -991281228
-      kuroe.sumiNidan_26: 1307923093
-      kuroe.sumiNidan_27: -1618455521
-      kuroe.sumiNidan_28: -973610855
-      kuroe.sumiNidan_29: 1840835613
-      kuroe.sumiNidan_30: -1358389362
-      kuroe.sumiNidan_31: -1621733275
-      kuroe.sumiNidan_32: -522319043
-      kuroe.sumiNidan_33: -1800732541
-      kuroe.sumiNidan_34: -1630685518
-      kuroe.sumiNidan_35: 1710363640
-      kuroe.sumiNidan_36: -438917023
-      kuroe.sumiNidan_37: -1570049429
-      kuroe.sumiNidan_38: -217091011
-      kuroe.sumiNidan_39: -1830001221
-      kuroe.sumiNidan_40: -923697630
-      kuroe.sumiNidan_41: -1549930274
-      kuroe.sumiNidan_42: -1272613272
-      kuroe.sumiNidan_43: 1740405161
-      kuroe.sumiNidan_44: 1617487522
-      kuroe.sumiNidan_45: -627193660
-      kuroe.sumiNidan_46: -926972999
+      kuroe.sumiNidan_20: 1521794130
+      kuroe.sumiNidan_21: -1239358948
+      kuroe.sumiNidan_22: -11345936
+      kuroe.sumiNidan_23: 726179126
+      kuroe.sumiNidan_24: -1469176698
+      kuroe.sumiNidan_25: -618335111
+      kuroe.sumiNidan_26: -1520240162
+      kuroe.sumiNidan_27: -101192694
+      kuroe.sumiNidan_28: -2033990297
+      kuroe.sumiNidan_29: 1054803242
+      kuroe.sumiNidan_30: -1139898438
+      kuroe.sumiNidan_31: 153020666
+      kuroe.sumiNidan_32: 558177139
+      kuroe.sumiNidan_33: 1542249160
+      kuroe.sumiNidan_34: -1343277282
+      kuroe.sumiNidan_35: -706736354
+      kuroe.sumiNidan_36: -2128001382
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: airSlash_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 404
-        height: 436
+        x: 2
+        y: 2
+        width: 202
+        height: 218
       alignment: 9
       pivot: {x: 0.7153465, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: airSlash_01
       rect:
         serializedVersion: 2
-        x: 1016
-        y: 24
-        width: 644
-        height: 416
+        x: 842
+        y: 2
+        width: 322
+        height: 208
       alignment: 9
       pivot: {x: 0.51552796, y: 0.014903846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: airSlash_02
       rect:
         serializedVersion: 2
-        x: 2320
-        y: 28
-        width: 600
-        height: 412
+        x: 1168
+        y: 2
+        width: 300
+        height: 206
       alignment: 9
       pivot: {x: 0.53833336, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: airSlash_03
       rect:
         serializedVersion: 2
-        x: 2924
-        y: 28
-        width: 548
-        height: 412
+        x: 1472
+        y: 2
+        width: 274
+        height: 206
       alignment: 9
       pivot: {x: 0.5839416, y: 0.012621359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: airSlash_04
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 24
-        width: 652
-        height: 416
+        x: 512
+        y: 2
+        width: 326
+        height: 208
       alignment: 9
       pivot: {x: 0.5245399, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: airSlash_05
       rect:
         serializedVersion: 2
-        x: 412
-        y: 16
-        width: 600
-        height: 424
+        x: 208
+        y: 2
+        width: 300
+        height: 212
       alignment: 9
       pivot: {x: 0.5733333, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: airSlash_06
       rect:
         serializedVersion: 2
-        x: 3476
-        y: 28
-        width: 384
-        height: 412
+        x: 1750
+        y: 2
+        width: 192
+        height: 206
       alignment: 9
       pivot: {x: 0.6875, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}

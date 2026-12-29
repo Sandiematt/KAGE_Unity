@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: husk.low_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5200
-        width: 404
-        height: 480
+        x: 210
+        y: 2
+        width: 202
+        height: 240
       alignment: 9
       pivot: {x: 0.45544556, y: 0.008958333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: husk.low_01
       rect:
         serializedVersion: 2
-        x: 832
-        y: 4724
-        width: 396
-        height: 472
+        x: 226
+        y: 722
+        width: 202
+        height: 222
       alignment: 9
-      pivot: {x: 0.43434343, y: 0.0091101695}
+      pivot: {x: 0.41831684, y: 0.00518018}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: husk.low_02
       rect:
         serializedVersion: 2
-        x: 448
-        y: 3336
-        width: 404
-        height: 444
+        x: 2
+        y: 950
+        width: 214
+        height: 212
       alignment: 9
-      pivot: {x: 0.41831684, y: 0.00518018}
+      pivot: {x: 0.44859812, y: 0.0054245284}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: husk.low_03
       rect:
         serializedVersion: 2
-        x: 444
-        y: 2904
-        width: 428
-        height: 424
+        x: 2
+        y: 1166
+        width: 218
+        height: 204
       alignment: 9
-      pivot: {x: 0.44859812, y: 0.0054245284}
+      pivot: {x: 0.45412844, y: 0.0031862746}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: husk.low_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2484
-        width: 436
-        height: 408
+        x: 224
+        y: 1166
+        width: 220
+        height: 198
       alignment: 9
-      pivot: {x: 0.45412844, y: 0.0031862746}
+      pivot: {x: 0.4568182, y: 0.005808081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: husk.low_05
       rect:
         serializedVersion: 2
-        x: 896
-        y: 2496
-        width: 440
-        height: 396
+        x: 2
+        y: 1374
+        width: 222
+        height: 194
       alignment: 9
-      pivot: {x: 0.4568182, y: 0.005808081}
+      pivot: {x: 0.45495495, y: 0.011082474}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: husk.low_06
       rect:
         serializedVersion: 2
-        x: 444
-        y: 2092
-        width: 444
-        height: 388
+        x: 228
+        y: 1374
+        width: 226
+        height: 182
       alignment: 9
-      pivot: {x: 0.45495495, y: 0.011082474}
+      pivot: {x: 0.44690266, y: 0.0063186814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: husk.low_07
       rect:
         serializedVersion: 2
-        x: 892
-        y: 2104
-        width: 448
-        height: 376
+        x: 2
+        y: 1572
+        width: 226
+        height: 176
       alignment: 9
-      pivot: {x: 0.453125, y: 0.006117021}
+      pivot: {x: 0.44026548, y: 0.0036931818}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: husk.low_08
       rect:
         serializedVersion: 2
-        x: 428
-        y: 1720
-        width: 452
-        height: 364
+        x: 232
+        y: 1572
+        width: 224
+        height: 174
       alignment: 9
-      pivot: {x: 0.44690266, y: 0.0063186814}
+      pivot: {x: 0.4375, y: 0.012356322}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: husk.low_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1352
-        width: 452
-        height: 352
+        x: 2
+        y: 1752
+        width: 224
+        height: 172
       alignment: 9
-      pivot: {x: 0.44026548, y: 0.0036931818}
+      pivot: {x: 0.43080357, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: husk.low_10
       rect:
         serializedVersion: 2
-        x: 460
-        y: 1356
-        width: 448
-        height: 348
+        x: 230
+        y: 1752
+        width: 222
+        height: 168
       alignment: 9
-      pivot: {x: 0.4375, y: 0.012356322}
+      pivot: {x: 0.4234234, y: 0.006845238}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: husk.low_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1004
-        width: 448
-        height: 344
+        x: 2
+        y: 1928
+        width: 216
+        height: 166
       alignment: 9
-      pivot: {x: 0.43080357, y: 0.0125}
+      pivot: {x: 0.4097222, y: 0.003915663}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: husk.low_12
       rect:
         serializedVersion: 2
-        x: 456
-        y: 1008
-        width: 444
-        height: 340
+        x: 422
+        y: 1928
+        width: 198
+        height: 162
       alignment: 9
-      pivot: {x: 0.43243244, y: 0.0067647058}
+      pivot: {x: 0.3510101, y: 0.004012346}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: husk.low_13
       rect:
         serializedVersion: 2
-        x: 904
-        y: 1012
-        width: 444
-        height: 336
+        x: 2
+        y: 2098
+        width: 198
+        height: 162
       alignment: 9
-      pivot: {x: 0.4234234, y: 0.006845238}
+      pivot: {x: 0.35353535, y: 0.004012346}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: husk.low_14
       rect:
         serializedVersion: 2
-        x: 400
-        y: 668
-        width: 432
-        height: 332
+        x: 204
+        y: 2098
+        width: 198
+        height: 162
       alignment: 9
-      pivot: {x: 0.4097222, y: 0.003915663}
+      pivot: {x: 0.35353535, y: 0.004012346}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: husk.low_15
       rect:
         serializedVersion: 2
-        x: 836
-        y: 672
-        width: 392
-        height: 328
+        x: 406
+        y: 2098
+        width: 198
+        height: 162
       alignment: 9
-      pivot: {x: 0.3469388, y: 0.0039634146}
+      pivot: {x: 0.35353535, y: 0.004012346}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: husk.low_16
       rect:
         serializedVersion: 2
-        x: 800
-        y: 336
-        width: 396
-        height: 324
+        x: 222
+        y: 1928
+        width: 196
+        height: 164
       alignment: 9
-      pivot: {x: 0.3510101, y: 0.004012346}
+      pivot: {x: 0.34438777, y: 0.0039634146}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: husk.low_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 396
-        height: 324
+        x: 456
+        y: 1752
+        width: 196
+        height: 168
       alignment: 9
-      pivot: {x: 0.35353535, y: 0.004012346}
+      pivot: {x: 0.34438777, y: 0.0038690476}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,120 +524,10 @@ TextureImporter:
       name: husk.low_18
       rect:
         serializedVersion: 2
-        x: 404
-        y: 4
-        width: 396
-        height: 324
-      alignment: 9
-      pivot: {x: 0.35353535, y: 0.004012346}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 77a7279e3962aa049b60167f7756ad3a
-      internalID: -163821958
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.low_19
-      rect:
-        serializedVersion: 2
-        x: 804
-        y: 4
-        width: 396
-        height: 324
-      alignment: 9
-      pivot: {x: 0.35353535, y: 0.004012346}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e6bf5078824773e48acedf76cd0b383e
-      internalID: 227400810
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.low_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 332
-        width: 396
-        height: 328
-      alignment: 9
-      pivot: {x: 0.35353535, y: 0.010060975}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0596ff82ecb672e45815f12efd28750a
-      internalID: 1511100344
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.low_21
-      rect:
-        serializedVersion: 2
-        x: 404
-        y: 332
-        width: 392
-        height: 328
-      alignment: 9
-      pivot: {x: 0.34438777, y: 0.0039634146}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5907e41a7c8925b4b8f3905a8ca47285
-      internalID: 1719749145
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.low_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 664
-        width: 392
-        height: 336
-      alignment: 9
-      pivot: {x: 0.34438777, y: 0.0038690476}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c5f72ce910fa64b4ca01e7062cd5e08a
-      internalID: -699961117
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.low_23
-      rect:
-        serializedVersion: 2
-        x: 912
-        y: 1356
-        width: 420
-        height: 348
+        x: 460
+        y: 1572
+        width: 210
+        height: 174
       alignment: 9
       pivot: {x: 0.3952381, y: 0.0066091954}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c519d28426dfa5541a45475eeec1a7b5
-      internalID: 765779589
+      spriteID: 6e2c9f7dc0a2a974587d4d536c61f7bd
+      internalID: 2118133493
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_24
+      name: husk.low_19
       rect:
         serializedVersion: 2
-        x: 884
-        y: 1724
-        width: 412
-        height: 360
+        x: 458
+        y: 1374
+        width: 206
+        height: 180
       alignment: 9
       pivot: {x: 0.39563107, y: 0.003611111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe410ad51f6069c489af9c3507db2316
-      internalID: 192862330
+      spriteID: 11d17a9782fd27643b9ad941dbc1503a
+      internalID: 491624551
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_25
+      name: husk.low_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1708
-        width: 420
-        height: 376
-      alignment: 9
-      pivot: {x: 0.41904762, y: 0.006117021}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a57af599154248f4bb327db60e266671
-      internalID: 1708443340
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.low_26
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2088
-        width: 436
-        height: 392
+        x: 448
+        y: 1166
+        width: 218
+        height: 196
       alignment: 9
       pivot: {x: 0.4472477, y: 0.005867347}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 720ee2bf11397f14d8d0ab9e395674db
-      internalID: -1791479504
+      spriteID: c5eb271a25ab3b04e9ef35a30fbb859d
+      internalID: -551469848
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_27
+      name: husk.low_21
       rect:
         serializedVersion: 2
         x: 444
-        y: 2484
-        width: 448
-        height: 408
+        y: 950
+        width: 224
+        height: 204
       alignment: 9
       pivot: {x: 0.4642857, y: 0.008088236}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f6bea4c536c015e438085021ace78578
-      internalID: -1426580819
+      spriteID: 09e9a6876c2d26f499f5bba0ae4948c7
+      internalID: -2026433999
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_28
+      name: husk.low_22
       rect:
         serializedVersion: 2
-        x: 876
-        y: 2908
-        width: 440
-        height: 420
+        x: 220
+        y: 950
+        width: 220
+        height: 210
       alignment: 9
       pivot: {x: 0.4568182, y: 0.003095238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 447527a5c00b72749a27d3dba1ce6c05
-      internalID: 2102522471
+      spriteID: eac3c224f38565d46aa8c61489951b9f
+      internalID: 1632263503
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_29
+      name: husk.low_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2896
-        width: 436
-        height: 432
+        x: 432
+        y: 722
+        width: 218
+        height: 216
       alignment: 9
       pivot: {x: 0.45642203, y: 0.005324074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f549b61a1b237214a92d4f5c828d93b5
-      internalID: 1499708488
+      spriteID: f0aad11b6e3d3c14c87471d785a78242
+      internalID: -2110591663
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_30
+      name: husk.low_24
       rect:
         serializedVersion: 2
-        x: 856
-        y: 3336
-        width: 444
-        height: 444
-      alignment: 9
-      pivot: {x: 0.47522524, y: 0.009684685}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 27af5adc671b6c54199b00b8cdec7339
-      internalID: 1771371813
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.low_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3332
-        width: 440
-        height: 448
+        x: 2
+        y: 722
+        width: 220
+        height: 224
       alignment: 9
       pivot: {x: 0.47727272, y: 0.0051339287}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c5925e10ea479341b448319f79bff65
-      internalID: 1374814621
+      spriteID: 6eb263067bd170345acafd8c226c518d
+      internalID: 2025226946
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_32
+      name: husk.low_25
       rect:
         serializedVersion: 2
-        x: 856
-        y: 3788
-        width: 432
-        height: 452
+        x: 432
+        y: 488
+        width: 216
+        height: 226
       alignment: 9
       pivot: {x: 0.47453704, y: 0.0050884956}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 846999a428a9b8d4b9521c228bd23762
-      internalID: -393773475
+      spriteID: 6011caf05974fd14f96c898287813446
+      internalID: -928344456
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_33
+      name: husk.low_26
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3784
-        width: 424
-        height: 456
+        x: 216
+        y: 488
+        width: 212
+        height: 228
       alignment: 9
       pivot: {x: 0.4764151, y: 0.009429825}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e6c94055846a414fa40394e8165077d
-      internalID: 208352820
+      spriteID: 8aa74403510a4754da287fedaca375a3
+      internalID: 919176462
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_34
+      name: husk.low_27
       rect:
         serializedVersion: 2
-        x: 432
-        y: 3784
-        width: 420
-        height: 456
-      alignment: 9
-      pivot: {x: 0.48095238, y: 0.007236842}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fc5951b5677586f4b98a614c5a4ee3e2
-      internalID: -695315385
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.low_35
-      rect:
-        serializedVersion: 2
-        x: 844
-        y: 4256
-        width: 420
-        height: 460
+        x: 2
+        y: 488
+        width: 210
+        height: 230
       alignment: 9
       pivot: {x: 0.47857141, y: 0.009347826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9bfbc6069a862b4cafa936bd4bb6fbb
-      internalID: 260965134
+      spriteID: f0a660ae4f90faf4a9c857d89631cba0
+      internalID: -1117484044
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_36
+      name: husk.low_28
       rect:
         serializedVersion: 2
-        x: 424
-        y: 4252
-        width: 416
-        height: 464
+        x: 422
+        y: 246
+        width: 208
+        height: 232
       alignment: 9
       pivot: {x: 0.48076922, y: 0.007112069}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c66c6138de152c49b8a93bfec188095
-      internalID: 1217416713
+      spriteID: bb16dae6cff56b64fba283cec42e4cbd
+      internalID: -1222125964
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_37
+      name: husk.low_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4244
-        width: 416
-        height: 472
+        x: 210
+        y: 246
+        width: 208
+        height: 236
       alignment: 9
       pivot: {x: 0.47596154, y: 0.0091101695}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7eb6f9bf482a44541a96cbb85dfbc6f6
-      internalID: -1284322369
+      spriteID: 5002d6a44c5860140af832080e5e9db1
+      internalID: 383347085
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_38
+      name: husk.low_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4720
-        width: 412
-        height: 476
+        x: 416
+        y: 2
+        width: 206
+        height: 238
       alignment: 9
       pivot: {x: 0.47330096, y: 0.006932773}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08ec9649e02d41946aecec38c3681a86
-      internalID: 778857836
+      spriteID: ef81749a9cfd9354cb29193c90c74810
+      internalID: 1568555866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_39
+      name: husk.low_31
       rect:
         serializedVersion: 2
-        x: 412
-        y: 5200
-        width: 412
-        height: 480
-      alignment: 9
-      pivot: {x: 0.4684466, y: 0.008958333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 983598950f1fa3b438e51526354435f4
-      internalID: -1162692983
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.low_40
-      rect:
-        serializedVersion: 2
-        x: 828
-        y: 5200
-        width: 408
-        height: 480
+        x: 2
+        y: 2
+        width: 204
+        height: 240
       alignment: 9
       pivot: {x: 0.46813726, y: 0.008958333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e65e16d955f36644992eddc10f98676
-      internalID: 1234960600
+      spriteID: cb57a344cb8d17648858241af275a6c5
+      internalID: 948506807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.low_41
+      name: husk.low_32
       rect:
         serializedVersion: 2
-        x: 420
-        y: 4720
-        width: 408
-        height: 476
+        x: 2
+        y: 246
+        width: 204
+        height: 238
       alignment: 9
       pivot: {x: 0.4632353, y: 0.0027310925}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,8 +844,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ebe3f18ddd7c9444baf53c0e46a1ae05
-      internalID: -1010035872
+      spriteID: af620af31ae28124bb68afc5f276dd7a
+      internalID: 923458931
       vertices: []
       indices: 
       edges: []
@@ -1067,30 +882,21 @@ TextureImporter:
       husk.low_15: 1634340981
       husk.low_16: -742552519
       husk.low_17: -1062922940
-      husk.low_18: -163821958
-      husk.low_19: 227400810
-      husk.low_20: 1511100344
-      husk.low_21: 1719749145
-      husk.low_22: -699961117
-      husk.low_23: 765779589
-      husk.low_24: 192862330
-      husk.low_25: 1708443340
-      husk.low_26: -1791479504
-      husk.low_27: -1426580819
-      husk.low_28: 2102522471
-      husk.low_29: 1499708488
-      husk.low_30: 1771371813
-      husk.low_31: 1374814621
-      husk.low_32: -393773475
-      husk.low_33: 208352820
-      husk.low_34: -695315385
-      husk.low_35: 260965134
-      husk.low_36: 1217416713
-      husk.low_37: -1284322369
-      husk.low_38: 778857836
-      husk.low_39: -1162692983
-      husk.low_40: 1234960600
-      husk.low_41: -1010035872
+      husk.low_18: 2118133493
+      husk.low_19: 491624551
+      husk.low_20: -551469848
+      husk.low_21: -2026433999
+      husk.low_22: 1632263503
+      husk.low_23: -2110591663
+      husk.low_24: 2025226946
+      husk.low_25: -928344456
+      husk.low_26: 919176462
+      husk.low_27: -1117484044
+      husk.low_28: -1222125964
+      husk.low_29: 383347085
+      husk.low_30: 1568555866
+      husk.low_31: 948506807
+      husk.low_32: 923458931
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: bokkenReceive_00
       rect:
         serializedVersion: 2
-        x: 324
-        y: 760
-        width: 316
-        height: 384
+        x: 328
+        y: 2
+        width: 158
+        height: 192
       alignment: 9
       pivot: {x: 0.40822786, y: 0.0078125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: bokkenReceive_01
       rect:
         serializedVersion: 2
-        x: 968
-        y: 764
-        width: 336
-        height: 380
+        x: 490
+        y: 2
+        width: 168
+        height: 190
       alignment: 9
       pivot: {x: 0.375, y: 0.007894737}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: bokkenReceive_02
       rect:
         serializedVersion: 2
-        x: 1968
-        y: 768
-        width: 360
-        height: 376
+        x: 1598
+        y: 2
+        width: 180
+        height: 188
       alignment: 9
       pivot: {x: 0.35, y: 0.007978723}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: bokkenReceive_03
       rect:
         serializedVersion: 2
-        x: 2332
-        y: 768
-        width: 364
-        height: 376
+        x: 1408
+        y: 2
+        width: 186
+        height: 188
       alignment: 9
-      pivot: {x: 0.34615386, y: 0.010638298}
+      pivot: {x: 0.33870968, y: 0.013297873}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: bokkenReceive_04
       rect:
         serializedVersion: 2
-        x: 2700
-        y: 768
-        width: 372
-        height: 376
+        x: 1024
+        y: 2
+        width: 188
+        height: 188
       alignment: 9
-      pivot: {x: 0.33870968, y: 0.013297873}
+      pivot: {x: 0.33510637, y: 0.015957447}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,10 +238,10 @@ TextureImporter:
       name: bokkenReceive_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 376
-        width: 376
-        height: 376
+        x: 1216
+        y: 2
+        width: 188
+        height: 188
       alignment: 9
       pivot: {x: 0.33510637, y: 0.015957447}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,12 +260,12 @@ TextureImporter:
       name: bokkenReceive_06
       rect:
         serializedVersion: 2
-        x: 384
-        y: 376
-        width: 376
-        height: 376
+        x: 2344
+        y: 2
+        width: 192
+        height: 186
       alignment: 9
-      pivot: {x: 0.33510637, y: 0.015957447}
+      pivot: {x: 0.328125, y: 0.016129032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: bokkenReceive_07
       rect:
         serializedVersion: 2
-        x: 1856
-        y: 380
-        width: 384
-        height: 372
+        x: 3586
+        y: 2
+        width: 196
+        height: 182
       alignment: 9
-      pivot: {x: 0.328125, y: 0.016129032}
+      pivot: {x: 0.32142857, y: 0.016483517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: bokkenReceive_08
       rect:
         serializedVersion: 2
-        x: 2648
-        y: 384
-        width: 388
-        height: 368
+        x: 3382
+        y: 2
+        width: 200
+        height: 182
       alignment: 9
-      pivot: {x: 0.32474226, y: 0.016304348}
+      pivot: {x: 0.315, y: 0.016483517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: bokkenReceive_09
       rect:
         serializedVersion: 2
-        x: 1264
-        y: 8
-        width: 392
-        height: 364
+        x: 3174
+        y: 2
+        width: 204
+        height: 182
       alignment: 9
-      pivot: {x: 0.32142857, y: 0.016483517}
+      pivot: {x: 0.30882353, y: 0.013736264}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,54 +348,10 @@ TextureImporter:
       name: bokkenReceive_10
       rect:
         serializedVersion: 2
-        x: 1660
-        y: 8
-        width: 400
-        height: 364
-      alignment: 9
-      pivot: {x: 0.315, y: 0.016483517}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 68b6b3da86dcbe949afee46dadf005e4
-      internalID: -863506367
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenReceive_11
-      rect:
-        serializedVersion: 2
-        x: 2064
-        y: 8
-        width: 408
-        height: 364
-      alignment: 9
-      pivot: {x: 0.30882353, y: 0.013736264}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5150e0cec30159649b64012587dd5ede
-      internalID: 781249096
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenReceive_12
-      rect:
-        serializedVersion: 2
-        x: 2476
-        y: 8
-        width: 412
-        height: 364
+        x: 2964
+        y: 2
+        width: 206
+        height: 182
       alignment: 9
       pivot: {x: 0.30582523, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7040017b5a9bcc4d8d560036fa06cd0
-      internalID: -214031309
+      spriteID: 7a829d84f1190d141944dba49e349f93
+      internalID: 1603139624
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenReceive_13
+      name: bokkenReceive_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 416
-        height: 368
+        x: 2540
+        y: 2
+        width: 208
+        height: 184
       alignment: 9
       pivot: {x: 0.3028846, y: 0.016304348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 34d8e87103509e54abbaf8c913bc352e
-      internalID: -1490584020
+      spriteID: 7470032a5d7592543a0398709f727c4e
+      internalID: -137749336
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenReceive_14
+      name: bokkenReceive_12
       rect:
         serializedVersion: 2
-        x: 424
-        y: 4
-        width: 416
-        height: 368
-      alignment: 9
-      pivot: {x: 0.3028846, y: 0.013586956}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ec31c17e427a18748ab98fc21c700491
-      internalID: 936108891
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenReceive_15
-      rect:
-        serializedVersion: 2
-        x: 844
-        y: 4
-        width: 416
-        height: 368
+        x: 2752
+        y: 2
+        width: 208
+        height: 184
       alignment: 9
       pivot: {x: 0.3028846, y: 0.010869565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8757729d9cc47f64cba30678ea691742
-      internalID: 81390595
+      spriteID: eacaf8fff2abd0f46bb272d84a16f65d
+      internalID: -310490029
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenReceive_16
+      name: bokkenReceive_13
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 380
-        width: 400
-        height: 372
+        x: 2140
+        y: 2
+        width: 200
+        height: 186
       alignment: 9
       pivot: {x: 0.315, y: 0.010752688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9fe736c3ac5df44419e286bafb38bd1a
-      internalID: -1747047115
+      spriteID: f3fab33a096853647aa21cb10f8e2530
+      internalID: -198761072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenReceive_17
+      name: bokkenReceive_14
       rect:
         serializedVersion: 2
-        x: 764
-        y: 376
-        width: 380
-        height: 376
+        x: 830
+        y: 2
+        width: 190
+        height: 188
       alignment: 9
       pivot: {x: 0.33157894, y: 0.013297873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b971a48da8b0fda49ab913923127d027
-      internalID: 837451659
+      spriteID: d76b9d60b542b324c8967faa01126104
+      internalID: 1027771918
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenReceive_18
+      name: bokkenReceive_15
       rect:
         serializedVersion: 2
-        x: 1148
-        y: 376
-        width: 360
-        height: 376
+        x: 1782
+        y: 2
+        width: 180
+        height: 188
       alignment: 9
       pivot: {x: 0.35, y: 0.010638298}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 746ffd89946c7804ea85327fc40c5980
-      internalID: -1093651976
+      spriteID: 073684ab3d53a0a4aae69a4287c8a688
+      internalID: -1266916943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenReceive_19
+      name: bokkenReceive_16
       rect:
         serializedVersion: 2
-        x: 1512
-        y: 376
-        width: 340
-        height: 376
+        x: 1966
+        y: 2
+        width: 170
+        height: 188
       alignment: 9
       pivot: {x: 0.37058824, y: 0.010638298}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8511d0d08a3e5cb4ea19178a3b5a2e30
-      internalID: -1527494507
+      spriteID: 55cbcfd9f124feb449d6d47e2c4399ca
+      internalID: 1088023480
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenReceive_20
+      name: bokkenReceive_17
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 764
-        width: 328
-        height: 380
+        x: 662
+        y: 2
+        width: 164
+        height: 190
       alignment: 9
       pivot: {x: 0.38414633, y: 0.015789473}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b7c25b7bce6aa549ae9f315e2adfee2
-      internalID: 852481466
+      spriteID: a70daa0be98c22b49a59d97f261ef802
+      internalID: -538146829
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenReceive_21
+      name: bokkenReceive_18
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 764
-        width: 324
-        height: 380
-      alignment: 9
-      pivot: {x: 0.3888889, y: 0.007894737}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 28c08f91bc6a90e459268ae259dfa73f
-      internalID: 2029332477
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenReceive_22
-      rect:
-        serializedVersion: 2
-        x: 644
-        y: 760
-        width: 320
-        height: 384
+        x: 164
+        y: 2
+        width: 160
+        height: 192
       alignment: 9
       pivot: {x: 0.4, y: 0.010416667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca5224562fb3ae34dbb77679dd0890b0
-      internalID: -457978990
+      spriteID: 4bdca6a6ba17062469c457a01d3fc75c
+      internalID: 68227584
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenReceive_23
+      name: bokkenReceive_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 756
-        width: 316
-        height: 388
+        x: 2
+        y: 2
+        width: 158
+        height: 194
       alignment: 9
       pivot: {x: 0.41455695, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f8ec6b4f44a09e40a09a4ce4b9b0cb9
-      internalID: 1424862681
+      spriteID: 6d0909e428c5d3b42a020e280607d0d0
+      internalID: -809927978
       vertices: []
       indices: 
       edges: []
@@ -663,20 +588,16 @@ TextureImporter:
       bokkenReceive_07: -1633439857
       bokkenReceive_08: 428568515
       bokkenReceive_09: -2106449031
-      bokkenReceive_10: -863506367
-      bokkenReceive_11: 781249096
-      bokkenReceive_12: -214031309
-      bokkenReceive_13: -1490584020
-      bokkenReceive_14: 936108891
-      bokkenReceive_15: 81390595
-      bokkenReceive_16: -1747047115
-      bokkenReceive_17: 837451659
-      bokkenReceive_18: -1093651976
-      bokkenReceive_19: -1527494507
-      bokkenReceive_20: 852481466
-      bokkenReceive_21: 2029332477
-      bokkenReceive_22: -457978990
-      bokkenReceive_23: 1424862681
+      bokkenReceive_10: 1603139624
+      bokkenReceive_11: -137749336
+      bokkenReceive_12: -310490029
+      bokkenReceive_13: -198761072
+      bokkenReceive_14: 1027771918
+      bokkenReceive_15: -1266916943
+      bokkenReceive_16: 1088023480
+      bokkenReceive_17: -538146829
+      bokkenReceive_18: 68227584
+      bokkenReceive_19: -809927978
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

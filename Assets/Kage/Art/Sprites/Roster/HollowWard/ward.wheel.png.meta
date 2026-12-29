@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: ward.wheel_00
       rect:
         serializedVersion: 2
-        x: 6072
-        y: 2516
-        width: 648
-        height: 436
+        x: 1612
+        y: 308
+        width: 324
+        height: 218
       alignment: 9
       pivot: {x: 0.38734567, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: ward.wheel_01
       rect:
         serializedVersion: 2
-        x: 6724
-        y: 2516
-        width: 620
-        height: 436
+        x: 1940
+        y: 308
+        width: 310
+        height: 218
       alignment: 9
       pivot: {x: 0.3983871, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: ward.wheel_02
       rect:
         serializedVersion: 2
-        x: 6760
-        y: 3084
-        width: 568
-        height: 476
+        x: 2890
+        y: 2
+        width: 258
+        height: 270
       alignment: 9
-      pivot: {x: 0.43133804, y: 0.009663866}
+      pivot: {x: 0.49031007, y: 0.008518519}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: ward.wheel_03
       rect:
         serializedVersion: 2
-        x: 5144
-        y: 3020
-        width: 516
-        height: 540
+        x: 2096
+        y: 2
+        width: 238
+        height: 284
       alignment: 9
-      pivot: {x: 0.49031007, y: 0.008518519}
+      pivot: {x: 0.5441176, y: 0.009859155}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: ward.wheel_04
       rect:
         serializedVersion: 2
-        x: 3656
-        y: 2992
-        width: 476
-        height: 568
+        x: 900
+        y: 2
+        width: 218
+        height: 292
       alignment: 9
-      pivot: {x: 0.5441176, y: 0.009859155}
+      pivot: {x: 0.6055046, y: 0.011301369}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: ward.wheel_05
       rect:
         serializedVersion: 2
-        x: 1784
-        y: 2976
-        width: 436
-        height: 584
+        x: 688
+        y: 2
+        width: 208
+        height: 294
       alignment: 9
-      pivot: {x: 0.6055046, y: 0.011301369}
+      pivot: {x: 0.64903843, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: ward.wheel_06
       rect:
         serializedVersion: 2
-        x: 908
-        y: 2972
-        width: 416
-        height: 588
+        x: 304
+        y: 308
+        width: 308
+        height: 228
       alignment: 9
-      pivot: {x: 0.64903843, y: 0.006122449}
+      pivot: {x: 0.45941558, y: 0.007894737}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: ward.wheel_07
       rect:
         serializedVersion: 2
-        x: 4636
-        y: 3004
-        width: 504
-        height: 556
+        x: 2
+        y: 308
+        width: 298
+        height: 230
       alignment: 9
-      pivot: {x: 0.54960316, y: 0.00647482}
+      pivot: {x: 0.48154363, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: ward.wheel_08
       rect:
         serializedVersion: 2
-        x: 3068
-        y: 2496
-        width: 616
-        height: 456
+        x: 236
+        y: 2
+        width: 218
+        height: 298
       alignment: 9
-      pivot: {x: 0.45941558, y: 0.007894737}
+      pivot: {x: 0.6605505, y: 0.011073826}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: ward.wheel_09
       rect:
         serializedVersion: 2
-        x: 1864
-        y: 2492
-        width: 596
-        height: 460
+        x: 3152
+        y: 2
+        width: 312
+        height: 234
       alignment: 9
-      pivot: {x: 0.48154363, y: 0.01}
+      pivot: {x: 0.4599359, y: 0.014102564}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: ward.wheel_10
       rect:
         serializedVersion: 2
-        x: 468
-        y: 2964
-        width: 436
-        height: 596
+        x: 2338
+        y: 2
+        width: 272
+        height: 270
       alignment: 9
-      pivot: {x: 0.6605505, y: 0.011073826}
+      pivot: {x: 0.5294118, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: ward.wheel_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2484
-        width: 596
-        height: 468
+        x: 2
+        y: 2
+        width: 230
+        height: 302
       alignment: 9
-      pivot: {x: 0.48154363, y: 0.014102564}
+      pivot: {x: 0.62826085, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: ward.wheel_12
       rect:
         serializedVersion: 2
-        x: 604
-        y: 2484
-        width: 624
-        height: 468
+        x: 2614
+        y: 2
+        width: 272
+        height: 270
       alignment: 9
-      pivot: {x: 0.4599359, y: 0.014102564}
+      pivot: {x: 0.5330882, y: 0.01037037}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: ward.wheel_13
       rect:
         serializedVersion: 2
-        x: 5664
-        y: 3020
-        width: 544
-        height: 540
+        x: 3468
+        y: 2
+        width: 300
+        height: 230
       alignment: 9
-      pivot: {x: 0.5294118, y: 0.006666667}
+      pivot: {x: 0.49, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: ward.wheel_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2956
-        width: 460
-        height: 604
+        x: 1122
+        y: 2
+        width: 242
+        height: 288
       alignment: 9
-      pivot: {x: 0.62826085, y: 0.010927152}
+      pivot: {x: 0.61157024, y: 0.011458334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: ward.wheel_15
       rect:
         serializedVersion: 2
-        x: 6212
-        y: 3020
-        width: 544
-        height: 540
+        x: 1596
+        y: 2
+        width: 244
+        height: 286
       alignment: 9
-      pivot: {x: 0.5330882, y: 0.01037037}
+      pivot: {x: 0.6106557, y: 0.008041958}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: ward.wheel_16
       rect:
         serializedVersion: 2
-        x: 1232
-        y: 2488
-        width: 628
-        height: 464
+        x: 616
+        y: 308
+        width: 332
+        height: 226
       alignment: 9
-      pivot: {x: 0.46496814, y: 0.014224138}
+      pivot: {x: 0.4503012, y: 0.0123893805}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: ward.wheel_17
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 2492
-        width: 600
-        height: 460
+        x: 1844
+        y: 2
+        width: 248
+        height: 284
       alignment: 9
-      pivot: {x: 0.49, y: 0.01}
+      pivot: {x: 0.6008065, y: 0.008098591}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: ward.wheel_18
       rect:
         serializedVersion: 2
-        x: 2224
-        y: 2984
-        width: 484
-        height: 576
+        x: 458
+        y: 2
+        width: 226
+        height: 294
       alignment: 9
-      pivot: {x: 0.61157024, y: 0.011458334}
+      pivot: {x: 0.65486723, y: 0.01122449}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: ward.wheel_19
       rect:
         serializedVersion: 2
-        x: 3164
-        y: 2988
-        width: 488
-        height: 572
+        x: 1368
+        y: 2
+        width: 224
+        height: 288
       alignment: 9
-      pivot: {x: 0.6106557, y: 0.008041958}
+      pivot: {x: 0.640625, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: ward.wheel_20
       rect:
         serializedVersion: 2
-        x: 3688
-        y: 2496
-        width: 612
-        height: 456
+        x: 370
+        y: 542
+        width: 308
+        height: 212
       alignment: 9
-      pivot: {x: 0.48856208, y: 0.014473684}
+      pivot: {x: 0.7418831, y: 0.013207547}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: ward.wheel_21
       rect:
         serializedVersion: 2
-        x: 4304
-        y: 2500
-        width: 664
-        height: 452
+        x: 3252
+        y: 542
+        width: 212
+        height: 208
       alignment: 9
-      pivot: {x: 0.4503012, y: 0.0123893805}
+      pivot: {x: 0.625, y: 0.008653847}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: ward.wheel_22
       rect:
         serializedVersion: 2
-        x: 4136
-        y: 2992
-        width: 496
-        height: 568
+        x: 2
+        y: 758
+        width: 396
+        height: 206
       alignment: 9
-      pivot: {x: 0.6008065, y: 0.008098591}
+      pivot: {x: 0.33964646, y: 0.011165049}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: ward.wheel_23
       rect:
         serializedVersion: 2
-        x: 1328
-        y: 2972
-        width: 452
-        height: 588
+        x: 2
+        y: 968
+        width: 414
+        height: 200
       alignment: 9
-      pivot: {x: 0.65486723, y: 0.01122449}
+      pivot: {x: 0.35024154, y: 0.009}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: ward.wheel_24
       rect:
         serializedVersion: 2
-        x: 2712
-        y: 2984
-        width: 448
-        height: 576
+        x: 420
+        y: 968
+        width: 416
+        height: 198
       alignment: 9
-      pivot: {x: 0.640625, y: 0.009722223}
+      pivot: {x: 0.35697114, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: ward.wheel_25
       rect:
         serializedVersion: 2
-        x: 4972
-        y: 2512
-        width: 440
-        height: 440
+        x: 402
+        y: 758
+        width: 392
+        height: 206
       alignment: 9
-      pivot: {x: 0.6340909, y: 0.010454546}
+      pivot: {x: 0.35969388, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: ward.wheel_26
       rect:
         serializedVersion: 2
-        x: 4036
-        y: 2056
-        width: 616
-        height: 424
+        x: 1434
+        y: 542
+        width: 366
+        height: 210
       alignment: 9
-      pivot: {x: 0.7418831, y: 0.013207547}
+      pivot: {x: 0.37021858, y: 0.008571428}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: ward.wheel_27
       rect:
         serializedVersion: 2
-        x: 2184
-        y: 1624
-        width: 424
-        height: 416
+        x: 1804
+        y: 542
+        width: 314
+        height: 208
       alignment: 9
-      pivot: {x: 0.625, y: 0.008653847}
+      pivot: {x: 0.43630573, y: 0.013461539}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: ward.wheel_28
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1204
-        width: 792
-        height: 412
+        x: 2122
+        y: 542
+        width: 286
+        height: 208
       alignment: 9
-      pivot: {x: 0.33964646, y: 0.011165049}
+      pivot: {x: 0.48601398, y: 0.015865386}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: ward.wheel_29
       rect:
         serializedVersion: 2
-        x: 6452
-        y: 1208
-        width: 812
-        height: 408
+        x: 1566
+        y: 758
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.3460591, y: 0.01372549}
+      pivot: {x: 0.5380435, y: 0.013592233}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: ward.wheel_30
       rect:
         serializedVersion: 2
-        x: 1512
-        y: 800
-        width: 828
-        height: 400
+        x: 2412
+        y: 542
+        width: 276
+        height: 208
       alignment: 9
-      pivot: {x: 0.35024154, y: 0.009}
+      pivot: {x: 0.60144925, y: 0.015865386}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +810,12 @@ TextureImporter:
       name: ward.wheel_31
       rect:
         serializedVersion: 2
-        x: 2344
-        y: 804
-        width: 832
-        height: 396
+        x: 1846
+        y: 758
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.35697114, y: 0.016666668}
+      pivot: {x: 0.61050725, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +832,12 @@ TextureImporter:
       name: ward.wheel_32
       rect:
         serializedVersion: 2
-        x: 800
-        y: 1204
-        width: 784
-        height: 412
+        x: 2126
+        y: 758
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.35969388, y: 0.008737864}
+      pivot: {x: 0.6177536, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -841,12 +854,12 @@ TextureImporter:
       name: ward.wheel_33
       rect:
         serializedVersion: 2
-        x: 6756
-        y: 2060
-        width: 732
-        height: 420
+        x: 2406
+        y: 758
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.37021858, y: 0.008571428}
+      pivot: {x: 0.6304348, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -863,12 +876,12 @@ TextureImporter:
       name: ward.wheel_34
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1620
-        width: 680
-        height: 420
+        x: 2686
+        y: 758
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.39558825, y: 0.010952381}
+      pivot: {x: 0.63586956, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -885,12 +898,12 @@ TextureImporter:
       name: ward.wheel_35
       rect:
         serializedVersion: 2
-        x: 2612
-        y: 1624
-        width: 628
-        height: 416
+        x: 2692
+        y: 542
+        width: 276
+        height: 208
       alignment: 9
-      pivot: {x: 0.43630573, y: 0.013461539}
+      pivot: {x: 0.6413044, y: 0.015865386}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -907,230 +920,10 @@ TextureImporter:
       name: ward.wheel_36
       rect:
         serializedVersion: 2
-        x: 3244
-        y: 1624
-        width: 572
-        height: 416
-      alignment: 9
-      pivot: {x: 0.48601398, y: 0.015865386}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 094da68e4ed23e54f8381dfdb526cf5a
-      internalID: -612885132
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_37
-      rect:
-        serializedVersion: 2
-        x: 1588
-        y: 1204
-        width: 552
-        height: 412
-      alignment: 9
-      pivot: {x: 0.5380435, y: 0.013592233}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 66cf8798b4109d849a8656cb0f00a20e
-      internalID: 64426904
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_38
-      rect:
-        serializedVersion: 2
-        x: 3820
-        y: 1624
-        width: 552
-        height: 416
-      alignment: 9
-      pivot: {x: 0.5923913, y: 0.015865386}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1771da662d5b703449881da6c3027a9b
-      internalID: 308932215
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_39
-      rect:
-        serializedVersion: 2
-        x: 4376
-        y: 1624
-        width: 552
-        height: 416
-      alignment: 9
-      pivot: {x: 0.60144925, y: 0.015865386}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0af953338dab052478f1bc54d8222b37
-      internalID: 450627742
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_40
-      rect:
-        serializedVersion: 2
-        x: 2144
-        y: 1204
-        width: 552
-        height: 412
-      alignment: 9
-      pivot: {x: 0.61050725, y: 0.008737864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 12c587d362a87b646b7e2c0bea01a53f
-      internalID: -526856373
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_41
-      rect:
-        serializedVersion: 2
-        x: 2700
-        y: 1204
-        width: 552
-        height: 412
-      alignment: 9
-      pivot: {x: 0.6177536, y: 0.008737864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5ff2235fb9b141b45a14478d4b1a8a54
-      internalID: 1042114863
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_42
-      rect:
-        serializedVersion: 2
-        x: 3256
-        y: 1204
-        width: 552
-        height: 412
-      alignment: 9
-      pivot: {x: 0.625, y: 0.008737864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bd14d0d6c78da624a885265725852901
-      internalID: 338338555
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_43
-      rect:
-        serializedVersion: 2
-        x: 3812
-        y: 1204
-        width: 552
-        height: 412
-      alignment: 9
-      pivot: {x: 0.6304348, y: 0.008737864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4777ff74e6cb7ba43822e7b364e87189
-      internalID: -864191413
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_44
-      rect:
-        serializedVersion: 2
-        x: 4368
-        y: 1204
-        width: 552
-        height: 412
-      alignment: 9
-      pivot: {x: 0.63586956, y: 0.008737864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c85e7b6b6e55237429f35f0d911ed759
-      internalID: -390572103
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_45
-      rect:
-        serializedVersion: 2
-        x: 4932
-        y: 1624
-        width: 552
-        height: 416
-      alignment: 9
-      pivot: {x: 0.6413044, y: 0.015865386}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b8e11217d84d7db44a9e14d04b464717
-      internalID: -1226283246
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_46
-      rect:
-        serializedVersion: 2
-        x: 5488
-        y: 1624
-        width: 552
-        height: 416
+        x: 2972
+        y: 542
+        width: 276
+        height: 208
       alignment: 9
       pivot: {x: 0.5036232, y: 0.015865386}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c496b7cd9d9a4ae4797e6d0e50298f7f
-      internalID: -130463653
+      spriteID: 3dfcce29124472b4e879bc0b3c49e154
+      internalID: -3737965
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_47
+      name: ward.wheel_37
       rect:
         serializedVersion: 2
-        x: 4656
-        y: 2056
-        width: 648
-        height: 424
-      alignment: 9
-      pivot: {x: 0.39969134, y: 0.010849057}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a0820ee5e3902fe48a903fa8e6b2401a
-      internalID: 1752464570
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_48
-      rect:
-        serializedVersion: 2
-        x: 6244
-        y: 808
-        width: 852
-        height: 392
+        x: 1610
+        y: 968
+        width: 426
+        height: 196
       alignment: 9
       pivot: {x: 0.36384976, y: 0.009183673}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5eec86099585f3a48bce25cc8663aada
-      internalID: 775590216
+      spriteID: 3b1980aa504d37e419ddc7f844a73fcd
+      internalID: 2034357371
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_49
+      name: ward.wheel_38
       rect:
         serializedVersion: 2
-        x: 4
-        y: 396
-        width: 844
-        height: 392
+        x: 2040
+        y: 968
+        width: 422
+        height: 196
       alignment: 9
       pivot: {x: 0.34952608, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1c165ce4a3d0bfe4681846dac73e7f23
-      internalID: 797335381
+      spriteID: b7dc943d2c8e21b449a1c62321120665
+      internalID: -786031493
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_50
+      name: ward.wheel_39
       rect:
         serializedVersion: 2
-        x: 2440
-        y: 400
-        width: 840
-        height: 388
-      alignment: 9
-      pivot: {x: 0.3440476, y: 0.0092783505}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: df4048843bc017c4881f9b7e19a6d149
-      internalID: -175130125
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_51
-      rect:
-        serializedVersion: 2
-        x: 3284
-        y: 400
-        width: 840
-        height: 388
+        x: 3264
+        y: 968
+        width: 420
+        height: 194
       alignment: 9
       pivot: {x: 0.33690476, y: 0.01185567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f64d2047e9398ab4d8054a875562e339
-      internalID: 914036689
+      spriteID: dfdac73d2863fcd448361a071e46649f
+      internalID: -1752836546
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_52
+      name: ward.wheel_40
       rect:
         serializedVersion: 2
-        x: 4128
-        y: 400
-        width: 836
-        height: 388
+        x: 2
+        y: 1172
+        width: 418
+        height: 194
       alignment: 9
       pivot: {x: 0.33373207, y: 0.01185567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 570c86b94d73a9c4c96b2923e6eb3537
-      internalID: 1591728823
+      spriteID: 858f2ed5166a01c42911da5c169ae40e
+      internalID: -1458303350
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_53
+      name: ward.wheel_41
       rect:
         serializedVersion: 2
-        x: 4968
-        y: 400
-        width: 832
-        height: 388
+        x: 1268
+        y: 1172
+        width: 416
+        height: 194
       alignment: 9
       pivot: {x: 0.33052886, y: 0.01443299}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 56c1e173867e1064d8710f50054cd5e9
-      internalID: 430832520
+      spriteID: 744fe3a876c89b349826cf4f17ed597c
+      internalID: -435938320
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_54
+      name: ward.wheel_42
       rect:
         serializedVersion: 2
-        x: 5804
-        y: 400
-        width: 832
-        height: 388
+        x: 1688
+        y: 1172
+        width: 416
+        height: 194
       alignment: 9
       pivot: {x: 0.32692307, y: 0.01443299}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cadcddee4069fba4ea42bdcb51a973c3
-      internalID: -591276693
+      spriteID: 302a78844adad964a9715030fa4293ec
+      internalID: 1593867830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_55
+      name: ward.wheel_43
       rect:
         serializedVersion: 2
-        x: 6640
-        y: 400
-        width: 832
-        height: 388
+        x: 2108
+        y: 1172
+        width: 416
+        height: 194
       alignment: 9
       pivot: {x: 0.32932693, y: 0.01443299}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ceffaa54e3cb9f489c67d176be0036a
-      internalID: -2041989054
+      spriteID: 7eea3b2593b26404db68643146c7b7ad
+      internalID: 62617247
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_56
+      name: ward.wheel_44
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 836
-        height: 388
+        x: 424
+        y: 1172
+        width: 418
+        height: 194
       alignment: 9
       pivot: {x: 0.33133972, y: 0.01443299}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f5022413a74f3141898059d2905f0e4
-      internalID: 1441741671
+      spriteID: af36799b6f435a8419c809ac1f0a6552
+      internalID: -70800688
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_57
+      name: ward.wheel_45
       rect:
         serializedVersion: 2
-        x: 844
-        y: 4
-        width: 836
-        height: 388
-      alignment: 9
-      pivot: {x: 0.33133972, y: 0.01443299}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4a47d96f2a973e04b9d7ce9e79402bb1
-      internalID: 70784182
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_58
-      rect:
-        serializedVersion: 2
-        x: 1684
-        y: 4
-        width: 836
-        height: 388
+        x: 846
+        y: 1172
+        width: 418
+        height: 194
       alignment: 9
       pivot: {x: 0.3325359, y: 0.01443299}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,42 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 213ca29294cc914469c94207bc9612b3
-      internalID: 898398806
+      spriteID: cebe9d5a73821564c896ed5cd9a66ffc
+      internalID: -1583540102
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_59
+      name: ward.wheel_46
       rect:
         serializedVersion: 2
-        x: 2524
-        y: 4
-        width: 836
-        height: 388
-      alignment: 9
-      pivot: {x: 0.3325359, y: 0.01443299}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6dc89ebe428888549a02af4793f39c6f
-      internalID: 1842563302
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_60
-      rect:
-        serializedVersion: 2
-        x: 3364
-        y: 4
-        width: 832
-        height: 388
+        x: 2528
+        y: 1172
+        width: 416
+        height: 194
       alignment: 9
       pivot: {x: 0.33173078, y: 0.01443299}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec55b19431948b94eb2e2a06e805722b
-      internalID: 608913309
+      spriteID: 3fb7afb498c6cdb44b1c5f1d6af6e50b
+      internalID: 605258348
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_61
+      name: ward.wheel_47
       rect:
         serializedVersion: 2
-        x: 4200
-        y: 4
-        width: 824
-        height: 388
+        x: 2948
+        y: 1172
+        width: 412
+        height: 194
       alignment: 9
       pivot: {x: 0.3288835, y: 0.01443299}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,20 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3259bf6968a364c4b882c5a9e05aa8ce
-      internalID: 1244842496
+      spriteID: c627159b1f09d4f49b0cec85e2cfb241
+      internalID: -1620635650
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_62
+      name: ward.wheel_48
       rect:
         serializedVersion: 2
-        x: 5028
-        y: 4
-        width: 812
-        height: 388
+        x: 3364
+        y: 1172
+        width: 406
+        height: 194
       alignment: 9
       pivot: {x: 0.3275862, y: 0.01185567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1491,20 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f1e0a583507738545b0a728d582ad02d
-      internalID: 411500202
+      spriteID: b1ea08b1552dafa43a9600c8c0aafcfa
+      internalID: -1303061087
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_63
+      name: ward.wheel_49
       rect:
         serializedVersion: 2
-        x: 852
-        y: 396
-        width: 796
-        height: 392
+        x: 2466
+        y: 968
+        width: 398
+        height: 196
       alignment: 9
       pivot: {x: 0.32914573, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3025dc01f2abc634e93041900ac6a631
-      internalID: -1471091874
+      spriteID: 8a761e2928ca9774e9dc94f084fb8bc2
+      internalID: 186959140
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_64
+      name: ward.wheel_50
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 396
-        width: 784
-        height: 392
+        x: 2868
+        y: 968
+        width: 392
+        height: 196
       alignment: 9
       pivot: {x: 0.33163264, y: 0.009183673}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1535,42 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc7d33f8e75327c4cb579f9ba57efded
-      internalID: -896602255
+      spriteID: ea7ab02092311ad40a117574aaf591a4
+      internalID: -324839011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_65
+      name: ward.wheel_51
       rect:
         serializedVersion: 2
-        x: 3180
-        y: 804
-        width: 772
-        height: 396
-      alignment: 9
-      pivot: {x: 0.33678755, y: 0.014141414}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 40a375170a18d1f4fb60745247e91b9e
-      internalID: 890693899
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_66
-      rect:
-        serializedVersion: 2
-        x: 3956
-        y: 804
-        width: 764
-        height: 396
+        x: 840
+        y: 968
+        width: 382
+        height: 198
       alignment: 9
       pivot: {x: 0.34162304, y: 0.011616162}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1579,20 +1262,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4648cc545e0f6a347aa06cca14d752cb
-      internalID: -1657266413
+      spriteID: 3a39bde4dab73a34ca6cb4bac67eb3d8
+      internalID: -25696742
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_67
+      name: ward.wheel_52
       rect:
         serializedVersion: 2
-        x: 4724
-        y: 804
-        width: 760
-        height: 396
+        x: 1226
+        y: 968
+        width: 380
+        height: 198
       alignment: 9
       pivot: {x: 0.34605262, y: 0.011616162}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1601,42 +1284,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c7ee6d0e796cff49888d102b9338cd4
-      internalID: 1838577735
+      spriteID: 8cd87974b2d73b7499948c0d10d3947f
+      internalID: -1366960601
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_68
+      name: ward.wheel_53
       rect:
         serializedVersion: 2
-        x: 5488
-        y: 804
-        width: 752
-        height: 396
-      alignment: 9
-      pivot: {x: 0.34973404, y: 0.009090909}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ddf1b3fbf55bec244bedec4efb49dd2e
-      internalID: 1201572589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_69
-      rect:
-        serializedVersion: 2
-        x: 760
-        y: 796
-        width: 748
-        height: 404
+        x: 3346
+        y: 758
+        width: 374
+        height: 202
       alignment: 9
       pivot: {x: 0.36096257, y: 0.013861386}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1645,20 +1306,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8fa8987e3cc5b6f42b930dce35233036
-      internalID: 823254042
+      spriteID: a689bf84d9080e244a6d864c1941804c
+      internalID: 569082
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_70
+      name: ward.wheel_54
       rect:
         serializedVersion: 2
-        x: 4
-        y: 792
-        width: 752
-        height: 408
+        x: 2966
+        y: 758
+        width: 376
+        height: 204
       alignment: 9
       pivot: {x: 0.37367022, y: 0.01127451}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1667,20 +1328,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7a0a7699135ad04c80ec7e67c8e1f55
-      internalID: 159317693
+      spriteID: c04a803457346154d8b3380e74dbf9b0
+      internalID: -304892225
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_71
+      name: ward.wheel_55
       rect:
         serializedVersion: 2
-        x: 4924
-        y: 1204
-        width: 760
-        height: 412
+        x: 798
+        y: 758
+        width: 380
+        height: 206
       alignment: 9
       pivot: {x: 0.3868421, y: 0.013592233}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1689,20 +1350,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f9b183864bb53145ad6074954771383
-      internalID: -1922800042
+      spriteID: 78ecfa8dc2686154587534e8089343eb
+      internalID: 800130614
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_72
+      name: ward.wheel_56
       rect:
         serializedVersion: 2
-        x: 5688
-        y: 1204
-        width: 760
-        height: 412
+        x: 1182
+        y: 758
+        width: 380
+        height: 206
       alignment: 9
       pivot: {x: 0.39078948, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1711,42 +1372,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3e3f4b2759d9ce4ba07aab093b91a3a
-      internalID: -1837947520
+      spriteID: 7a0b47973c44e4a46a8384056a1215dd
+      internalID: 502881984
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_73
+      name: ward.wheel_57
       rect:
         serializedVersion: 2
-        x: 6044
-        y: 1624
-        width: 756
-        height: 416
-      alignment: 9
-      pivot: {x: 0.3968254, y: 0.011057693}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f5ba2857382861c49ae585b215d3b9e2
-      internalID: 354793780
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_74
-      rect:
-        serializedVersion: 2
-        x: 688
-        y: 1620
-        width: 748
-        height: 420
+        x: 682
+        y: 542
+        width: 374
+        height: 210
       alignment: 9
       pivot: {x: 0.39839572, y: 0.015714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1755,20 +1394,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c67dd9b9e6d26c04eb5dce5c97ee57bb
-      internalID: -1489924291
+      spriteID: 5cac7dba119fb2845b994d21f79d6384
+      internalID: -209345954
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_75
+      name: ward.wheel_58
       rect:
         serializedVersion: 2
-        x: 1440
-        y: 1620
-        width: 740
-        height: 420
+        x: 1060
+        y: 542
+        width: 370
+        height: 210
       alignment: 9
       pivot: {x: 0.4, y: 0.010952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1777,20 +1416,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c8298529d76697a44afba10ef17e8a85
-      internalID: -697485142
+      spriteID: 80200fc95a7e569409acd05722a0467d
+      internalID: -1327828601
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_76
+      name: ward.wheel_59
       rect:
         serializedVersion: 2
-        x: 5308
-        y: 2056
-        width: 728
-        height: 424
+        x: 2
+        y: 542
+        width: 364
+        height: 212
       alignment: 9
       pivot: {x: 0.39835164, y: 0.013207547}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1799,42 +1438,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8255adcae67c27e4297a277f78da0dc8
-      internalID: 1648311563
+      spriteID: 7ce4f17365999af499c7f3d2e358d4c8
+      internalID: -2078560114
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_77
+      name: ward.wheel_60
       rect:
         serializedVersion: 2
-        x: 6040
-        y: 2056
-        width: 712
-        height: 424
-      alignment: 9
-      pivot: {x: 0.3974719, y: 0.008490566}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f8d02e13d0c00874ebb7d9be7a3c6248
-      internalID: 212953999
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_78
-      rect:
-        serializedVersion: 2
-        x: 2648
-        y: 2052
-        width: 696
-        height: 428
+        x: 2924
+        y: 308
+        width: 348
+        height: 214
       alignment: 9
       pivot: {x: 0.39655173, y: 0.010747664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1843,20 +1460,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a91ecd14014d39408066f123e0db70d
-      internalID: -488572275
+      spriteID: d434b9445c3b1944a82316f186151e10
+      internalID: 1958498774
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_79
+      name: ward.wheel_61
       rect:
         serializedVersion: 2
-        x: 3348
-        y: 2052
-        width: 684
-        height: 428
+        x: 3276
+        y: 308
+        width: 342
+        height: 214
       alignment: 9
       pivot: {x: 0.39473686, y: 0.008411215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1865,20 +1482,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b72feb16c1145cd429624baea8f9f2c3
-      internalID: 1378529627
+      spriteID: 9ea68e37901a2fe448cae3fac3a190c0
+      internalID: -510988236
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_80
+      name: ward.wheel_62
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 2048
-        width: 668
-        height: 432
+        x: 2254
+        y: 308
+        width: 334
+        height: 216
       alignment: 9
       pivot: {x: 0.39520958, y: 0.0129629625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1887,20 +1504,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 806b9738474a5914c9bad4d2922b67cc
-      internalID: 985981977
+      spriteID: 32a3939dfe3e7034f85485f92c44fb3d
+      internalID: -385291239
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_81
+      name: ward.wheel_63
       rect:
         serializedVersion: 2
-        x: 1988
-        y: 2048
-        width: 656
-        height: 432
+        x: 2592
+        y: 308
+        width: 328
+        height: 216
       alignment: 9
       pivot: {x: 0.39481708, y: 0.010648148}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1909,20 +1526,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bdceeed94900b0740977021d44e0eb31
-      internalID: 101643223
+      spriteID: fee853383d4d4634fa5bee9d8d5f0ee8
+      internalID: -46990901
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_82
+      name: ward.wheel_64
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2044
-        width: 652
-        height: 436
+        x: 952
+        y: 308
+        width: 326
+        height: 218
       alignment: 9
       pivot: {x: 0.39417177, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1931,42 +1548,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0d9d8b0d95f02041ac2a927ccb3f397
-      internalID: 1138593015
+      spriteID: ad9d39a693956564485e1350d4ec8a00
+      internalID: 1711437282
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.wheel_83
+      name: ward.wheel_65
       rect:
         serializedVersion: 2
-        x: 5416
-        y: 2512
-        width: 652
-        height: 440
-      alignment: 9
-      pivot: {x: 0.39263803, y: 0.012727273}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f4f6a9793cbc6a941ae398af1ac93d52
-      internalID: 1646482252
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.wheel_84
-      rect:
-        serializedVersion: 2
-        x: 660
-        y: 2044
-        width: 652
-        height: 436
+        x: 1282
+        y: 308
+        width: 326
+        height: 218
       alignment: 9
       pivot: {x: 0.39110428, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1975,8 +1570,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 209513914d96dc141aaa20bf8929321c
-      internalID: 1678379507
+      spriteID: 44f866b68b128d04bb72f24d615ce1a3
+      internalID: -436533971
       vertices: []
       indices: 
       edges: []
@@ -2031,55 +1626,36 @@ TextureImporter:
       ward.wheel_33: -1326290770
       ward.wheel_34: 2085082736
       ward.wheel_35: -1535034067
-      ward.wheel_36: -612885132
-      ward.wheel_37: 64426904
-      ward.wheel_38: 308932215
-      ward.wheel_39: 450627742
-      ward.wheel_40: -526856373
-      ward.wheel_41: 1042114863
-      ward.wheel_42: 338338555
-      ward.wheel_43: -864191413
-      ward.wheel_44: -390572103
-      ward.wheel_45: -1226283246
-      ward.wheel_46: -130463653
-      ward.wheel_47: 1752464570
-      ward.wheel_48: 775590216
-      ward.wheel_49: 797335381
-      ward.wheel_50: -175130125
-      ward.wheel_51: 914036689
-      ward.wheel_52: 1591728823
-      ward.wheel_53: 430832520
-      ward.wheel_54: -591276693
-      ward.wheel_55: -2041989054
-      ward.wheel_56: 1441741671
-      ward.wheel_57: 70784182
-      ward.wheel_58: 898398806
-      ward.wheel_59: 1842563302
-      ward.wheel_60: 608913309
-      ward.wheel_61: 1244842496
-      ward.wheel_62: 411500202
-      ward.wheel_63: -1471091874
-      ward.wheel_64: -896602255
-      ward.wheel_65: 890693899
-      ward.wheel_66: -1657266413
-      ward.wheel_67: 1838577735
-      ward.wheel_68: 1201572589
-      ward.wheel_69: 823254042
-      ward.wheel_70: 159317693
-      ward.wheel_71: -1922800042
-      ward.wheel_72: -1837947520
-      ward.wheel_73: 354793780
-      ward.wheel_74: -1489924291
-      ward.wheel_75: -697485142
-      ward.wheel_76: 1648311563
-      ward.wheel_77: 212953999
-      ward.wheel_78: -488572275
-      ward.wheel_79: 1378529627
-      ward.wheel_80: 985981977
-      ward.wheel_81: 101643223
-      ward.wheel_82: 1138593015
-      ward.wheel_83: 1646482252
-      ward.wheel_84: 1678379507
+      ward.wheel_36: -3737965
+      ward.wheel_37: 2034357371
+      ward.wheel_38: -786031493
+      ward.wheel_39: -1752836546
+      ward.wheel_40: -1458303350
+      ward.wheel_41: -435938320
+      ward.wheel_42: 1593867830
+      ward.wheel_43: 62617247
+      ward.wheel_44: -70800688
+      ward.wheel_45: -1583540102
+      ward.wheel_46: 605258348
+      ward.wheel_47: -1620635650
+      ward.wheel_48: -1303061087
+      ward.wheel_49: 186959140
+      ward.wheel_50: -324839011
+      ward.wheel_51: -25696742
+      ward.wheel_52: -1366960601
+      ward.wheel_53: 569082
+      ward.wheel_54: -304892225
+      ward.wheel_55: 800130614
+      ward.wheel_56: 502881984
+      ward.wheel_57: -209345954
+      ward.wheel_58: -1327828601
+      ward.wheel_59: -2078560114
+      ward.wheel_60: 1958498774
+      ward.wheel_61: -510988236
+      ward.wheel_62: -385291239
+      ward.wheel_63: -46990901
+      ward.wheel_64: 1711437282
+      ward.wheel_65: -436533971
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

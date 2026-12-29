@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.stormFist_00
       rect:
         serializedVersion: 2
-        x: 7168
-        y: 1112
-        width: 396
-        height: 548
+        x: 482
+        y: 908
+        width: 198
+        height: 274
       alignment: 9
       pivot: {x: 0.42550504, y: 0.011587591}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: garan.stormFist_01
       rect:
         serializedVersion: 2
-        x: 6772
-        y: 1108
-        width: 392
-        height: 552
+        x: 1496
+        y: 616
+        width: 196
+        height: 276
       alignment: 9
       pivot: {x: 0.44005102, y: 0.0060688406}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.stormFist_02
       rect:
         serializedVersion: 2
-        x: 5056
-        y: 1096
-        width: 400
-        height: 564
+        x: 834
+        y: 616
+        width: 202
+        height: 282
       alignment: 9
-      pivot: {x: 0.47625, y: 0.011258866}
+      pivot: {x: 0.48638615, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.stormFist_03
       rect:
         serializedVersion: 2
-        x: 5460
-        y: 1096
-        width: 404
-        height: 564
+        x: 626
+        y: 616
+        width: 204
+        height: 284
       alignment: 9
-      pivot: {x: 0.48638615, y: 0.0059397165}
+      pivot: {x: 0.49632353, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.stormFist_04
       rect:
         serializedVersion: 2
-        x: 3808
-        y: 1092
-        width: 408
-        height: 568
+        x: 416
+        y: 616
+        width: 206
+        height: 284
       alignment: 9
-      pivot: {x: 0.49632353, y: 0.011179578}
+      pivot: {x: 0.5012136, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.stormFist_05
       rect:
         serializedVersion: 2
-        x: 4220
-        y: 1092
-        width: 412
-        height: 568
+        x: 2
+        y: 616
+        width: 210
+        height: 288
       alignment: 9
-      pivot: {x: 0.5012136, y: 0.009419014}
+      pivot: {x: 0.5202381, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.stormFist_06
       rect:
         serializedVersion: 2
-        x: 4636
-        y: 1092
-        width: 416
-        height: 568
+        x: 1562
+        y: 310
+        width: 208
+        height: 298
       alignment: 9
-      pivot: {x: 0.50841343, y: 0.007658451}
+      pivot: {x: 0.51802886, y: 0.010654363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.stormFist_07
       rect:
         serializedVersion: 2
-        x: 2572
-        y: 1084
-        width: 420
-        height: 576
+        x: 688
+        y: 310
+        width: 222
+        height: 302
       alignment: 9
-      pivot: {x: 0.5202381, y: 0.011024306}
+      pivot: {x: 0.5506757, y: 0.008857616}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.stormFist_08
       rect:
         serializedVersion: 2
-        x: 1736
-        y: 1064
-        width: 416
-        height: 596
+        x: 914
+        y: 310
+        width: 222
+        height: 302
       alignment: 9
-      pivot: {x: 0.51802886, y: 0.010654363}
+      pivot: {x: 0.5551802, y: 0.007201987}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.stormFist_09
       rect:
         serializedVersion: 2
-        x: 5180
-        y: 1668
-        width: 444
-        height: 604
+        x: 232
+        y: 310
+        width: 224
+        height: 302
       alignment: 9
-      pivot: {x: 0.5506757, y: 0.008857616}
+      pivot: {x: 0.55691963, y: 0.0055463575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.stormFist_10
       rect:
         serializedVersion: 2
-        x: 5628
-        y: 1668
-        width: 444
-        height: 604
+        x: 460
+        y: 310
+        width: 224
+        height: 302
       alignment: 9
-      pivot: {x: 0.5551802, y: 0.007201987}
+      pivot: {x: 0.5613839, y: 0.0055463575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.stormFist_11
       rect:
         serializedVersion: 2
-        x: 6076
-        y: 1668
-        width: 448
-        height: 604
+        x: 2
+        y: 310
+        width: 226
+        height: 302
       alignment: 9
-      pivot: {x: 0.5546875, y: 0.007201987}
+      pivot: {x: 0.5608407, y: 0.0055463575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.stormFist_12
       rect:
         serializedVersion: 2
-        x: 6528
-        y: 1668
-        width: 448
-        height: 604
+        x: 1140
+        y: 310
+        width: 218
+        height: 302
       alignment: 9
-      pivot: {x: 0.55691963, y: 0.0055463575}
+      pivot: {x: 0.5424312, y: 0.0055463575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.stormFist_13
       rect:
         serializedVersion: 2
-        x: 6980
-        y: 1668
-        width: 448
-        height: 604
+        x: 450
+        y: 2
+        width: 218
+        height: 304
       alignment: 9
-      pivot: {x: 0.5613839, y: 0.0055463575}
+      pivot: {x: 0.54931194, y: 0.010444079}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.stormFist_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1056
-        width: 452
-        height: 604
+        x: 2
+        y: 2
+        width: 220
+        height: 304
       alignment: 9
-      pivot: {x: 0.5608407, y: 0.0055463575}
+      pivot: {x: 0.54886365, y: 0.010444079}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.stormFist_15
       rect:
         serializedVersion: 2
-        x: 460
-        y: 1056
-        width: 436
-        height: 604
+        x: 226
+        y: 2
+        width: 220
+        height: 304
       alignment: 9
-      pivot: {x: 0.5424312, y: 0.0055463575}
+      pivot: {x: 0.5511364, y: 0.010444079}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.stormFist_16
       rect:
         serializedVersion: 2
-        x: 900
-        y: 1056
-        width: 436
-        height: 604
+        x: 1546
+        y: 2
+        width: 212
+        height: 304
       alignment: 9
-      pivot: {x: 0.54472476, y: 0.0055463575}
+      pivot: {x: 0.5341981, y: 0.010444079}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.stormFist_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1664
-        width: 436
-        height: 608
+        x: 892
+        y: 2
+        width: 214
+        height: 304
       alignment: 9
-      pivot: {x: 0.54931194, y: 0.010444079}
+      pivot: {x: 0.53154206, y: 0.008799342}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.stormFist_18
       rect:
         serializedVersion: 2
-        x: 444
-        y: 1664
-        width: 440
-        height: 608
+        x: 1110
+        y: 2
+        width: 214
+        height: 304
       alignment: 9
-      pivot: {x: 0.54886365, y: 0.010444079}
+      pivot: {x: 0.5338785, y: 0.008799342}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.stormFist_19
       rect:
         serializedVersion: 2
-        x: 888
-        y: 1664
-        width: 440
-        height: 608
+        x: 1328
+        y: 2
+        width: 214
+        height: 304
       alignment: 9
-      pivot: {x: 0.5511364, y: 0.010444079}
+      pivot: {x: 0.5385514, y: 0.008799342}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: garan.stormFist_20
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 1664
-        width: 444
-        height: 608
+        x: 672
+        y: 2
+        width: 216
+        height: 304
       alignment: 9
-      pivot: {x: 0.5506757, y: 0.010444079}
+      pivot: {x: 0.5358796, y: 0.008799342}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: garan.stormFist_21
       rect:
         serializedVersion: 2
-        x: 1780
-        y: 1664
-        width: 424
-        height: 608
+        x: 1762
+        y: 2
+        width: 206
+        height: 304
       alignment: 9
-      pivot: {x: 0.5341981, y: 0.010444079}
+      pivot: {x: 0.51820385, y: 0.008799342}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: garan.stormFist_22
       rect:
         serializedVersion: 2
-        x: 2208
-        y: 1664
-        width: 428
-        height: 608
+        x: 1362
+        y: 310
+        width: 196
+        height: 300
       alignment: 9
-      pivot: {x: 0.53154206, y: 0.008799342}
+      pivot: {x: 0.47576532, y: 0.00725}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: garan.stormFist_23
       rect:
         serializedVersion: 2
-        x: 2640
-        y: 1664
-        width: 428
-        height: 608
+        x: 1774
+        y: 310
+        width: 206
+        height: 292
       alignment: 9
-      pivot: {x: 0.5338785, y: 0.008799342}
+      pivot: {x: 0.49393204, y: 0.009160959}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: garan.stormFist_24
       rect:
         serializedVersion: 2
-        x: 3072
-        y: 1664
-        width: 428
-        height: 608
+        x: 1040
+        y: 616
+        width: 228
+        height: 280
       alignment: 9
-      pivot: {x: 0.5385514, y: 0.008799342}
+      pivot: {x: 0.5142544, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: garan.stormFist_25
       rect:
         serializedVersion: 2
-        x: 3504
-        y: 1664
-        width: 428
-        height: 608
+        x: 1194
+        y: 908
+        width: 230
+        height: 266
       alignment: 9
-      pivot: {x: 0.5385514, y: 0.008799342}
+      pivot: {x: 0.53152174, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: garan.stormFist_26
       rect:
         serializedVersion: 2
-        x: 3936
-        y: 1664
-        width: 432
-        height: 608
+        x: 498
+        y: 1186
+        width: 226
+        height: 256
       alignment: 9
-      pivot: {x: 0.5358796, y: 0.008799342}
+      pivot: {x: 0.5165929, y: 0.008496094}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: garan.stormFist_27
       rect:
         serializedVersion: 2
-        x: 4372
-        y: 1664
-        width: 412
-        height: 608
+        x: 964
+        y: 1186
+        width: 226
+        height: 248
       alignment: 9
-      pivot: {x: 0.51820385, y: 0.008799342}
+      pivot: {x: 0.49225664, y: 0.0067540323}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,186 +744,10 @@ TextureImporter:
       name: garan.stormFist_28
       rect:
         serializedVersion: 2
-        x: 4788
-        y: 1664
-        width: 388
-        height: 608
-      alignment: 9
-      pivot: {x: 0.4806701, y: 0.008799342}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51313dc98158aaf4bb1e53d905ebb628
-      internalID: 649341990
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_29
-      rect:
-        serializedVersion: 2
-        x: 1340
-        y: 1060
-        width: 392
-        height: 600
-      alignment: 9
-      pivot: {x: 0.47576532, y: 0.00725}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 444a052851c3eb644876b07e5c913ceb
-      internalID: -183810928
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_30
-      rect:
-        serializedVersion: 2
-        x: 2156
-        y: 1076
-        width: 412
-        height: 584
-      alignment: 9
-      pivot: {x: 0.49393204, y: 0.009160959}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c58f29f2680d6f64393fa1199c996654
-      internalID: 529823668
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_31
-      rect:
-        serializedVersion: 2
-        x: 5868
-        y: 1100
-        width: 456
-        height: 560
-      alignment: 9
-      pivot: {x: 0.5142544, y: 0.009553571}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fbd19bb2774a468459dea18a0bfde20e
-      internalID: -1418155939
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_32
-      rect:
-        serializedVersion: 2
-        x: 1492
-        y: 508
-        width: 516
-        height: 544
-      alignment: 9
-      pivot: {x: 0.47771317, y: 0.009834559}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9116301941f27864fa43f08748b119d5
-      internalID: 1245098894
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_33
-      rect:
-        serializedVersion: 2
-        x: 3580
-        y: 520
-        width: 460
-        height: 532
-      alignment: 9
-      pivot: {x: 0.53152174, y: 0.010056391}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f8b44096bb0b7e1449064a58db35191c
-      internalID: 748598433
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_34
-      rect:
-        serializedVersion: 2
-        x: 6548
-        y: 540
-        width: 452
-        height: 512
-      alignment: 9
-      pivot: {x: 0.5165929, y: 0.008496094}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6ec13e1109183564a9c9b3ce30548961
-      internalID: 1616762255
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_35
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 452
-        height: 496
-      alignment: 9
-      pivot: {x: 0.49225664, y: 0.0067540323}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 002e40b8215a18d40ba3722acfcb44e3
-      internalID: -1391398034
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_36
-      rect:
-        serializedVersion: 2
-        x: 460
-        y: 12
-        width: 444
-        height: 488
+        x: 1194
+        y: 1186
+        width: 222
+        height: 244
       alignment: 9
       pivot: {x: 0.47184685, y: 0.006864754}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 544b82a47196ac24a80f32bb53b27235
-      internalID: 251113137
+      spriteID: 85303ca8ee1fea94192ebb4b76d2a579
+      internalID: 410934820
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_37
+      name: garan.stormFist_29
       rect:
         serializedVersion: 2
-        x: 908
-        y: 16
-        width: 436
-        height: 484
+        x: 1420
+        y: 1186
+        width: 218
+        height: 242
       alignment: 9
       pivot: {x: 0.46215597, y: 0.008987604}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18b2dd63f38b51247a1a0064be1120a6
-      internalID: 1242960674
+      spriteID: 6d441e765d75da2418bb435b5a3966ed
+      internalID: 1577534867
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_38
+      name: garan.stormFist_30
       rect:
         serializedVersion: 2
-        x: 1348
-        y: 16
-        width: 436
-        height: 484
-      alignment: 9
-      pivot: {x: 0.45986238, y: 0.008987604}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4797a230dc401cb4eb05a275920ad655
-      internalID: -1378033274
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_39
-      rect:
-        serializedVersion: 2
-        x: 1788
-        y: 16
-        width: 436
-        height: 484
+        x: 1642
+        y: 1186
+        width: 218
+        height: 242
       alignment: 9
       pivot: {x: 0.45986238, y: 0.011053719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 52d48df9fa3a9464b92e86ad99dbf0a4
-      internalID: 2047834128
+      spriteID: ca0a9a5402a264647af47d43648fb9f1
+      internalID: 2088886793
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_40
+      name: garan.stormFist_31
       rect:
         serializedVersion: 2
-        x: 2228
-        y: 16
-        width: 436
-        height: 484
+        x: 2
+        y: 1450
+        width: 218
+        height: 242
       alignment: 9
       pivot: {x: 0.4575688, y: 0.011053719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bacc4911c89566a46910470c825ebb2b
-      internalID: -1351837771
+      spriteID: 2133b69e08d5fa4439bd1973de56c1a6
+      internalID: 108561488
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_41
+      name: garan.stormFist_32
       rect:
         serializedVersion: 2
-        x: 2668
-        y: 16
-        width: 436
-        height: 484
+        x: 224
+        y: 1450
+        width: 218
+        height: 242
       alignment: 9
       pivot: {x: 0.4575688, y: 0.011053719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ed32e5fa7ab73df4187cd36866178c9f
-      internalID: -497122534
+      spriteID: 1358bfabef1a9104b98b272610dc88a0
+      internalID: -407108851
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_42
+      name: garan.stormFist_33
       rect:
         serializedVersion: 2
-        x: 3108
-        y: 16
-        width: 436
-        height: 484
-      alignment: 9
-      pivot: {x: 0.45527524, y: 0.0131198345}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4c5767d8ea2ed9d4094ad1d7c51e7361
-      internalID: -1071304378
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_43
-      rect:
-        serializedVersion: 2
-        x: 3548
-        y: 16
-        width: 436
-        height: 484
+        x: 446
+        y: 1450
+        width: 218
+        height: 242
       alignment: 9
       pivot: {x: 0.45298165, y: 0.0131198345}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6112891993937ba409197a5512d41f65
-      internalID: 705680974
+      spriteID: 5fc9bccd035a8214fad37fc2667b5348
+      internalID: -525958884
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_44
+      name: garan.stormFist_34
       rect:
         serializedVersion: 2
-        x: 3988
-        y: 16
-        width: 436
-        height: 484
+        x: 668
+        y: 1450
+        width: 218
+        height: 242
       alignment: 9
       pivot: {x: 0.45298165, y: 0.0131198345}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f80bbe9b703557a40aea31063072f88a
-      internalID: -1747204537
+      spriteID: f0d2eeec1281d7441b5bb23f5aa3916a
+      internalID: 1014660330
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_45
+      name: garan.stormFist_35
       rect:
         serializedVersion: 2
-        x: 4860
-        y: 20
-        width: 432
-        height: 480
+        x: 1108
+        y: 1450
+        width: 216
+        height: 240
       alignment: 9
       pivot: {x: 0.4548611, y: 0.0069791665}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 34166e7a4c3e79b479924e01c414dd0c
-      internalID: -1869575204
+      spriteID: 2b667cdbeb014ab4e900d2e364cdd636
+      internalID: -1829162700
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_46
+      name: garan.stormFist_36
       rect:
         serializedVersion: 2
-        x: 5296
-        y: 20
-        width: 432
-        height: 480
+        x: 1328
+        y: 1450
+        width: 216
+        height: 240
       alignment: 9
       pivot: {x: 0.4525463, y: 0.0069791665}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 317afa4a0748f90448a0b0994334b97a
-      internalID: 52108391
+      spriteID: 5e36845d25c72bc43a39fa2bd8b2ad1f
+      internalID: 649579241
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_47
+      name: garan.stormFist_37
       rect:
         serializedVersion: 2
-        x: 5732
-        y: 20
-        width: 432
-        height: 480
+        x: 1548
+        y: 1450
+        width: 216
+        height: 240
       alignment: 9
       pivot: {x: 0.4525463, y: 0.0069791665}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 81632ae0612c0ed4c9f3b6dac28641d2
-      internalID: 1383391342
+      spriteID: 00a045f06c2812446acc55769f3cceb0
+      internalID: 58635377
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_48
+      name: garan.stormFist_38
       rect:
         serializedVersion: 2
-        x: 6168
-        y: 20
-        width: 432
-        height: 480
-      alignment: 9
-      pivot: {x: 0.4525463, y: 0.0069791665}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 50f9c427b6f7f194fbdd75bdac1c3348
-      internalID: 1224596531
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_49
-      rect:
-        serializedVersion: 2
-        x: 6604
-        y: 20
-        width: 432
-        height: 480
+        x: 1768
+        y: 1450
+        width: 216
+        height: 240
       alignment: 9
       pivot: {x: 0.4502315, y: 0.0090625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e62fec622a39104292062cd2777ad87
-      internalID: -921736816
+      spriteID: 9cc2ed2817c5cc041b7714589f4b8724
+      internalID: -754337544
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_50
+      name: garan.stormFist_39
       rect:
         serializedVersion: 2
-        x: 7040
-        y: 20
-        width: 432
-        height: 480
-      alignment: 9
-      pivot: {x: 0.44791666, y: 0.0090625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7f66b1024e8c2c644b3a9ef9acd570ee
-      internalID: -327201183
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_51
-      rect:
-        serializedVersion: 2
-        x: 4428
-        y: 16
-        width: 428
-        height: 484
+        x: 890
+        y: 1450
+        width: 214
+        height: 242
       alignment: 9
       pivot: {x: 0.4521028, y: 0.011053719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f104a47e43affb4d9cc5e7c4f474a77
-      internalID: 480085011
+      spriteID: 735754938ce7c7f44a0bf5d46436189a
+      internalID: 1259774305
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_52
+      name: garan.stormFist_40
       rect:
         serializedVersion: 2
-        x: 7004
-        y: 548
-        width: 464
-        height: 504
+        x: 728
+        y: 1186
+        width: 232
+        height: 252
       alignment: 9
       pivot: {x: 0.51400864, y: 0.0066468255}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d808835d5ac29a4492398053214d585
-      internalID: 344492127
+      spriteID: b01b6b3be0deb7349a88b82712e0ee45
+      internalID: -1400292875
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_53
+      name: garan.stormFist_41
       rect:
         serializedVersion: 2
-        x: 5564
-        y: 532
-        width: 484
-        height: 520
+        x: 252
+        y: 1186
+        width: 242
+        height: 260
       alignment: 9
       pivot: {x: 0.552686, y: 0.010288461}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f7f233bbab28114880002a06909d702
-      internalID: 1775505945
+      spriteID: 3e8d451ddc10bd442b5e9d6cf34bd98f
+      internalID: -77748465
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_54
+      name: garan.stormFist_42
       rect:
         serializedVersion: 2
-        x: 6052
-        y: 532
-        width: 492
-        height: 520
+        x: 2
+        y: 1186
+        width: 246
+        height: 260
       alignment: 9
       pivot: {x: 0.5538618, y: 0.0064423075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e0cdc22f596e1e48b00ddfc39527f0f
-      internalID: -1684315882
+      spriteID: a5b8d2fb6977ca94a9d862da86a9d54d
+      internalID: -999080514
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_55
+      name: garan.stormFist_43
       rect:
         serializedVersion: 2
-        x: 4564
-        y: 528
-        width: 492
-        height: 524
-      alignment: 9
-      pivot: {x: 0.55995935, y: 0.012118321}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d41c231a69b0d294a9c44fb40801238c
-      internalID: -405384235
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_56
-      rect:
-        serializedVersion: 2
-        x: 5060
-        y: 528
-        width: 500
-        height: 524
+        x: 1690
+        y: 908
+        width: 250
+        height: 262
       alignment: 9
       pivot: {x: 0.561, y: 0.008301526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84500cf5721a0e84885828a8c62fe241
-      internalID: -92285661
+      spriteID: 1ce856752c3baf844a03dcdf45aedb11
+      internalID: 400195823
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_57
+      name: garan.stormFist_44
       rect:
         serializedVersion: 2
-        x: 4044
-        y: 524
-        width: 516
-        height: 528
+        x: 1428
+        y: 908
+        width: 258
+        height: 264
       alignment: 9
       pivot: {x: 0.56686044, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e84c3e31de80bd4482c19fff1734c4e
-      internalID: 1910314800
+      spriteID: 5f7f8bf00fdbe2f47a66e8543adb8fce
+      internalID: -893955455
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_58
+      name: garan.stormFist_45
       rect:
         serializedVersion: 2
-        x: 3040
-        y: 516
-        width: 536
-        height: 536
+        x: 922
+        y: 908
+        width: 268
+        height: 268
       alignment: 9
       pivot: {x: 0.57742536, y: 0.008115672}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,42 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c9c086188b96684aa6f3d590b003fa7
-      internalID: -1677812558
+      spriteID: bd4422ce38668ca40ba9d97640d30a14
+      internalID: 571445800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_59
+      name: garan.stormFist_46
       rect:
         serializedVersion: 2
-        x: 2012
-        y: 508
-        width: 552
-        height: 544
-      alignment: 9
-      pivot: {x: 0.5661232, y: 0.0079963235}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 56a056217caab5547bd26e5ea88109bf
-      internalID: -2028566321
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_60
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 504
-        width: 532
-        height: 548
+        x: 1696
+        y: 616
+        width: 266
+        height: 274
       alignment: 9
       pivot: {x: 0.54041356, y: 0.007937957}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2257a1d1e2fda24b89b32c4216fa2e5
-      internalID: -1404675602
+      spriteID: ad6bec6501035b24f8afa3744a21c1df
+      internalID: 953384629
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_61
+      name: garan.stormFist_47
       rect:
         serializedVersion: 2
-        x: 540
-        y: 504
-        width: 484
-        height: 548
+        x: 2
+        y: 908
+        width: 242
+        height: 274
       alignment: 9
       pivot: {x: 0.48863637, y: 0.007937957}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,20 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d26f1dbfcfbe384687988daf26340bd
-      internalID: 120910611
+      spriteID: 3d2c0ad6e1f7b1a448f41a65c503d2e6
+      internalID: 828500993
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_62
+      name: garan.stormFist_48
       rect:
         serializedVersion: 2
-        x: 2568
-        y: 508
-        width: 468
-        height: 544
+        x: 684
+        y: 908
+        width: 234
+        height: 272
       alignment: 9
       pivot: {x: 0.4775641, y: 0.0079963235}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1491,20 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b122efedb52865a4993a7cb16514a358
-      internalID: 1244223135
+      spriteID: 1503a4ba3c278484c89f3e54a4202e5d
+      internalID: 484256136
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_63
+      name: garan.stormFist_49
       rect:
         serializedVersion: 2
-        x: 1028
-        y: 504
-        width: 460
-        height: 548
+        x: 248
+        y: 908
+        width: 230
+        height: 274
       alignment: 9
       pivot: {x: 0.47934783, y: 0.007937957}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab8c72c9541014a469f46e141367cfd6
-      internalID: -1309367928
+      spriteID: 2b6ad23e10e6bf040a4247a32fbe0b0e
+      internalID: 491933585
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_64
+      name: garan.stormFist_50
       rect:
         serializedVersion: 2
-        x: 6328
-        y: 1100
-        width: 440
-        height: 560
+        x: 1272
+        y: 616
+        width: 220
+        height: 280
       alignment: 9
       pivot: {x: 0.4715909, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1535,42 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a99fb710f5b7de9429a8043911a3e442
-      internalID: -213132946
+      spriteID: c34a4fd79d5696549b65007339373474
+      internalID: 1171106907
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.stormFist_65
+      name: garan.stormFist_51
       rect:
         serializedVersion: 2
-        x: 3392
-        y: 1088
-        width: 412
-        height: 572
-      alignment: 9
-      pivot: {x: 0.46237865, y: 0.009353147}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8f106ed4b3b207c4b9054effd7d22fee
-      internalID: -1385222703
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.stormFist_66
-      rect:
-        serializedVersion: 2
-        x: 2996
-        y: 1084
-        width: 392
-        height: 576
+        x: 216
+        y: 616
+        width: 196
+        height: 288
       alignment: 9
       pivot: {x: 0.4502551, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1579,8 +1262,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 475f2a1e1cabb164cb77618174420f53
-      internalID: 391404286
+      spriteID: ec3034457e489754d83f134089e9ac86
+      internalID: 2016579464
       vertices: []
       indices: 
       edges: []
@@ -1627,45 +1310,30 @@ TextureImporter:
       garan.stormFist_25: 1681248671
       garan.stormFist_26: 162833906
       garan.stormFist_27: -942354559
-      garan.stormFist_28: 649341990
-      garan.stormFist_29: -183810928
-      garan.stormFist_30: 529823668
-      garan.stormFist_31: -1418155939
-      garan.stormFist_32: 1245098894
-      garan.stormFist_33: 748598433
-      garan.stormFist_34: 1616762255
-      garan.stormFist_35: -1391398034
-      garan.stormFist_36: 251113137
-      garan.stormFist_37: 1242960674
-      garan.stormFist_38: -1378033274
-      garan.stormFist_39: 2047834128
-      garan.stormFist_40: -1351837771
-      garan.stormFist_41: -497122534
-      garan.stormFist_42: -1071304378
-      garan.stormFist_43: 705680974
-      garan.stormFist_44: -1747204537
-      garan.stormFist_45: -1869575204
-      garan.stormFist_46: 52108391
-      garan.stormFist_47: 1383391342
-      garan.stormFist_48: 1224596531
-      garan.stormFist_49: -921736816
-      garan.stormFist_50: -327201183
-      garan.stormFist_51: 480085011
-      garan.stormFist_52: 344492127
-      garan.stormFist_53: 1775505945
-      garan.stormFist_54: -1684315882
-      garan.stormFist_55: -405384235
-      garan.stormFist_56: -92285661
-      garan.stormFist_57: 1910314800
-      garan.stormFist_58: -1677812558
-      garan.stormFist_59: -2028566321
-      garan.stormFist_60: -1404675602
-      garan.stormFist_61: 120910611
-      garan.stormFist_62: 1244223135
-      garan.stormFist_63: -1309367928
-      garan.stormFist_64: -213132946
-      garan.stormFist_65: -1385222703
-      garan.stormFist_66: 391404286
+      garan.stormFist_28: 410934820
+      garan.stormFist_29: 1577534867
+      garan.stormFist_30: 2088886793
+      garan.stormFist_31: 108561488
+      garan.stormFist_32: -407108851
+      garan.stormFist_33: -525958884
+      garan.stormFist_34: 1014660330
+      garan.stormFist_35: -1829162700
+      garan.stormFist_36: 649579241
+      garan.stormFist_37: 58635377
+      garan.stormFist_38: -754337544
+      garan.stormFist_39: 1259774305
+      garan.stormFist_40: -1400292875
+      garan.stormFist_41: -77748465
+      garan.stormFist_42: -999080514
+      garan.stormFist_43: 400195823
+      garan.stormFist_44: -893955455
+      garan.stormFist_45: 571445800
+      garan.stormFist_46: 953384629
+      garan.stormFist_47: 828500993
+      garan.stormFist_48: 484256136
+      garan.stormFist_49: 491933585
+      garan.stormFist_50: 1171106907
+      garan.stormFist_51: 2016579464
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

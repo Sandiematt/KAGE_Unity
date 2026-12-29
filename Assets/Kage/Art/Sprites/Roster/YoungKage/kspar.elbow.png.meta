@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kspar.elbow_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3596
-        width: 288
-        height: 392
+        x: 2
+        y: 2
+        width: 144
+        height: 196
       alignment: 9
       pivot: {x: 0.48958334, y: 0.0127551025}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kspar.elbow_01
       rect:
         serializedVersion: 2
-        x: 292
-        y: 2816
-        width: 296
-        height: 380
+        x: 588
+        y: 2
+        width: 148
+        height: 190
       alignment: 9
       pivot: {x: 0.4864865, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: kspar.elbow_02
       rect:
         serializedVersion: 2
-        x: 284
-        y: 2436
-        width: 308
-        height: 368
+        x: 2
+        y: 202
+        width: 154
+        height: 184
       alignment: 9
       pivot: {x: 0.4707792, y: 0.016304348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: kspar.elbow_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1684
-        width: 308
-        height: 364
+        x: 160
+        y: 202
+        width: 150
+        height: 184
       alignment: 9
-      pivot: {x: 0.48701298, y: 0.010989011}
+      pivot: {x: 0.48333332, y: 0.016304348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kspar.elbow_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2052
-        width: 300
-        height: 368
+        x: 592
+        y: 202
+        width: 136
+        height: 178
       alignment: 9
-      pivot: {x: 0.48333332, y: 0.016304348}
+      pivot: {x: 0.5183824, y: 0.016853932}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kspar.elbow_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1324
-        width: 272
-        height: 356
+        x: 732
+        y: 202
+        width: 140
+        height: 166
       alignment: 9
-      pivot: {x: 0.5183824, y: 0.016853932}
+      pivot: {x: 0.55, y: 0.018072288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kspar.elbow_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 988
-        width: 280
-        height: 332
+        x: 146
+        y: 390
+        width: 140
+        height: 164
       alignment: 9
-      pivot: {x: 0.55, y: 0.018072288}
+      pivot: {x: 0.55714285, y: 0.018292682}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kspar.elbow_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 656
-        width: 280
-        height: 328
+        x: 578
+        y: 390
+        width: 140
+        height: 160
       alignment: 9
-      pivot: {x: 0.55714285, y: 0.018292682}
+      pivot: {x: 0.56785715, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kspar.elbow_08
       rect:
         serializedVersion: 2
-        x: 288
-        y: 660
-        width: 280
-        height: 324
+        x: 722
+        y: 390
+        width: 140
+        height: 160
       alignment: 9
-      pivot: {x: 0.5607143, y: 0.012345679}
+      pivot: {x: 0.56785715, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,20 +326,20 @@ TextureImporter:
       name: kspar.elbow_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 280
-        height: 320
+        x: 290
+        y: 390
+        width: 140
+        height: 162
       alignment: 9
-      pivot: {x: 0.56785715, y: 0.009375}
+      pivot: {x: 0.56785715, y: 0.018518519}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80b6abb0ee5d83d41a38c7595f8f03cf
-      internalID: -1361190186
+      spriteID: 880be9012955457498ce8c6cf95d7a04
+      internalID: -43286432
       vertices: []
       indices: 
       edges: []
@@ -335,20 +348,20 @@ TextureImporter:
       name: kspar.elbow_10
       rect:
         serializedVersion: 2
-        x: 288
-        y: 4
-        width: 280
-        height: 320
+        x: 434
+        y: 390
+        width: 140
+        height: 162
       alignment: 9
-      pivot: {x: 0.56785715, y: 0.009375}
+      pivot: {x: 0.56785715, y: 0.018518519}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e871c4e35af6aa841985190fb60e064e
-      internalID: 1857590597
+      spriteID: 46607d171cf69fa4985cb370c8501e4c
+      internalID: -1765539212
       vertices: []
       indices: 
       edges: []
@@ -357,54 +370,10 @@ TextureImporter:
       name: kspar.elbow_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 328
-        width: 280
-        height: 324
-      alignment: 9
-      pivot: {x: 0.56785715, y: 0.018518519}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cea7c66e2acb95d47a16fd5db64df5df
-      internalID: 524726022
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.elbow_12
-      rect:
-        serializedVersion: 2
-        x: 288
-        y: 328
-        width: 280
-        height: 324
-      alignment: 9
-      pivot: {x: 0.56785715, y: 0.018518519}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 61c135c36a023b542989bf31c177f4ab
-      internalID: -1493672098
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.elbow_13
-      rect:
-        serializedVersion: 2
-        x: 288
-        y: 988
-        width: 280
-        height: 332
+        x: 2
+        y: 390
+        width: 140
+        height: 166
       alignment: 9
       pivot: {x: 0.5535714, y: 0.009036144}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de95ae42dc67fe34984c668467fb6165
-      internalID: -390587345
+      spriteID: d7de232e676650e458504ba54f15f6a2
+      internalID: -1871115430
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.elbow_14
+      name: kspar.elbow_12
       rect:
         serializedVersion: 2
-        x: 280
-        y: 1332
-        width: 276
-        height: 348
-      alignment: 9
-      pivot: {x: 0.53985506, y: 0.014367816}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e4cb918c6619db448617a07feca6550
-      internalID: 930330778
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.elbow_15
-      rect:
-        serializedVersion: 2
-        x: 316
-        y: 1688
-        width: 268
-        height: 360
+        x: 454
+        y: 202
+        width: 134
+        height: 180
       alignment: 9
       pivot: {x: 0.5298507, y: 0.013888889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: add7d870bdac65d4ca489f2bac2ecd4f
-      internalID: -70147057
+      spriteID: 6b0087e11df59504396bca7b7810e6b2
+      internalID: -295712009
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.elbow_16
+      name: kspar.elbow_13
       rect:
         serializedVersion: 2
-        x: 308
-        y: 2052
-        width: 272
-        height: 368
+        x: 314
+        y: 202
+        width: 136
+        height: 184
       alignment: 9
       pivot: {x: 0.5110294, y: 0.016304348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: edc55c545630e014392d0e04dcbe2e8e
-      internalID: 368526345
+      spriteID: bbb147988dc04be4699a479704b050d0
+      internalID: -61560887
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.elbow_17
+      name: kspar.elbow_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2424
-        width: 276
-        height: 380
+        x: 740
+        y: 2
+        width: 138
+        height: 190
       alignment: 9
       pivot: {x: 0.48188406, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f3cae15992a8724196b56cf16f3b69d
-      internalID: -159752945
+      spriteID: f5a7d1c086af1c24ea6e25cf5760825e
+      internalID: -843838872
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.elbow_18
+      name: kspar.elbow_15
       rect:
         serializedVersion: 2
-        x: 292
-        y: 3204
-        width: 284
-        height: 388
+        x: 442
+        y: 2
+        width: 142
+        height: 194
       alignment: 9
       pivot: {x: 0.48239437, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d7f3ca175727c2f4eb80c0022d5cbab6
-      internalID: 1067439816
+      spriteID: efa63be0c4c333e4f927533db87cd91b
+      internalID: -624322286
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.elbow_19
+      name: kspar.elbow_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2808
-        width: 284
-        height: 388
-      alignment: 9
-      pivot: {x: 0.48591548, y: 0.010309278}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 274a099484d406e49bf30a91ba90b9bd
-      internalID: 1662290668
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.elbow_20
-      rect:
-        serializedVersion: 2
-        x: 296
-        y: 3596
-        width: 284
-        height: 392
+        x: 150
+        y: 2
+        width: 142
+        height: 196
       alignment: 9
       pivot: {x: 0.48591548, y: 0.0127551025}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 542669e8dbfdd6843a56e970e0dc6048
-      internalID: 1002223085
+      spriteID: ba1736b3aea40c74382bc7c85de3601e
+      internalID: -1397176113
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.elbow_21
+      name: kspar.elbow_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3200
-        width: 284
-        height: 392
+        x: 296
+        y: 2
+        width: 142
+        height: 196
       alignment: 9
       pivot: {x: 0.48591548, y: 0.010204081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,8 +514,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92a1271a631da8741b2a73bba9a9c8a8
-      internalID: -892852636
+      spriteID: f9e0a613fd91baf439cc707190f2a2f3
+      internalID: -2105773174
       vertices: []
       indices: 
       edges: []
@@ -618,19 +543,15 @@ TextureImporter:
       kspar.elbow_06: 1262912327
       kspar.elbow_07: 1440714313
       kspar.elbow_08: -1348017608
-      kspar.elbow_09: -1361190186
-      kspar.elbow_10: 1857590597
-      kspar.elbow_11: 524726022
-      kspar.elbow_12: -1493672098
-      kspar.elbow_13: -390587345
-      kspar.elbow_14: 930330778
-      kspar.elbow_15: -70147057
-      kspar.elbow_16: 368526345
-      kspar.elbow_17: -159752945
-      kspar.elbow_18: 1067439816
-      kspar.elbow_19: 1662290668
-      kspar.elbow_20: 1002223085
-      kspar.elbow_21: -892852636
+      kspar.elbow_09: -43286432
+      kspar.elbow_10: -1765539212
+      kspar.elbow_11: -1871115430
+      kspar.elbow_12: -295712009
+      kspar.elbow_13: -61560887
+      kspar.elbow_14: -843838872
+      kspar.elbow_15: -624322286
+      kspar.elbow_16: -1397176113
+      kspar.elbow_17: -2105773174
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.hornRam_00
       rect:
         serializedVersion: 2
-        x: 3176
-        y: 1024
-        width: 580
-        height: 564
+        x: 1330
+        y: 616
+        width: 290
+        height: 282
       alignment: 9
       pivot: {x: 0.25258622, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: garan.hornRam_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1592
-        width: 388
-        height: 584
+        x: 530
+        y: 320
+        width: 194
+        height: 292
       alignment: 9
       pivot: {x: 0.26417527, y: 0.00744863}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.hornRam_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2180
-        width: 292
-        height: 648
+        x: 208
+        y: 2
+        width: 186
+        height: 314
       alignment: 9
-      pivot: {x: 0.38869864, y: 0.008256173}
+      pivot: {x: 0.51209676, y: 0.0069267517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.hornRam_03
       rect:
         serializedVersion: 2
-        x: 300
-        y: 2200
-        width: 372
-        height: 628
+        x: 1478
+        y: 2
+        width: 242
+        height: 294
       alignment: 9
-      pivot: {x: 0.51209676, y: 0.0069267517}
+      pivot: {x: 0.6208678, y: 0.007397959}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.hornRam_04
       rect:
         serializedVersion: 2
-        x: 3084
-        y: 2240
-        width: 484
-        height: 588
+        x: 1214
+        y: 2
+        width: 260
+        height: 294
       alignment: 9
-      pivot: {x: 0.6208678, y: 0.007397959}
+      pivot: {x: 0.6451923, y: 0.0107993195}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.hornRam_05
       rect:
         serializedVersion: 2
-        x: 3572
-        y: 2240
-        width: 520
-        height: 588
+        x: 2
+        y: 320
+        width: 260
+        height: 292
       alignment: 9
-      pivot: {x: 0.6451923, y: 0.0107993195}
+      pivot: {x: 0.6451923, y: 0.00744863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.hornRam_06
       rect:
         serializedVersion: 2
-        x: 396
-        y: 1592
-        width: 520
-        height: 584
+        x: 266
+        y: 320
+        width: 260
+        height: 292
       alignment: 9
-      pivot: {x: 0.6451923, y: 0.00744863}
+      pivot: {x: 0.6451923, y: 0.010873288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.hornRam_07
       rect:
         serializedVersion: 2
-        x: 920
-        y: 1592
-        width: 520
-        height: 584
+        x: 728
+        y: 320
+        width: 260
+        height: 290
       alignment: 9
-      pivot: {x: 0.6451923, y: 0.00744863}
+      pivot: {x: 0.6451923, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.hornRam_08
       rect:
         serializedVersion: 2
-        x: 1444
-        y: 1592
-        width: 520
-        height: 584
+        x: 992
+        y: 320
+        width: 260
+        height: 290
       alignment: 9
-      pivot: {x: 0.6451923, y: 0.010873288}
+      pivot: {x: 0.6451923, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.hornRam_09
       rect:
         serializedVersion: 2
-        x: 1968
-        y: 1596
-        width: 520
-        height: 580
+        x: 1256
+        y: 320
+        width: 260
+        height: 290
       alignment: 9
-      pivot: {x: 0.6451923, y: 0.005775862}
+      pivot: {x: 0.6451923, y: 0.010948276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.hornRam_10
       rect:
         serializedVersion: 2
-        x: 2492
-        y: 1596
-        width: 520
-        height: 580
+        x: 1120
+        y: 904
+        width: 298
+        height: 272
       alignment: 9
-      pivot: {x: 0.6451923, y: 0.0075}
+      pivot: {x: 0.6552013, y: 0.009834559}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.hornRam_11
       rect:
         serializedVersion: 2
-        x: 3016
-        y: 1596
-        width: 520
-        height: 580
+        x: 336
+        y: 1190
+        width: 354
+        height: 214
       alignment: 9
-      pivot: {x: 0.6451923, y: 0.0075}
+      pivot: {x: 0.57274014, y: 0.007827103}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.hornRam_12
       rect:
         serializedVersion: 2
-        x: 3540
-        y: 1596
-        width: 520
-        height: 580
+        x: 1050
+        y: 1190
+        width: 356
+        height: 208
       alignment: 9
-      pivot: {x: 0.6451923, y: 0.010948276}
+      pivot: {x: 0.568118, y: 0.008052885}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.hornRam_13
       rect:
         serializedVersion: 2
-        x: 2296
-        y: 472
-        width: 596
-        height: 544
+        x: 1410
+        y: 1190
+        width: 356
+        height: 202
       alignment: 9
-      pivot: {x: 0.6552013, y: 0.009834559}
+      pivot: {x: 0.568118, y: 0.015717821}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.hornRam_14
       rect:
         serializedVersion: 2
-        x: 668
-        y: 20
-        width: 708
-        height: 428
+        x: 694
+        y: 1190
+        width: 352
+        height: 210
       alignment: 9
-      pivot: {x: 0.57274014, y: 0.007827103}
+      pivot: {x: 0.56178975, y: 0.015119048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.hornRam_15
       rect:
         serializedVersion: 2
-        x: 2088
-        y: 32
-        width: 712
-        height: 416
+        x: 2
+        y: 1190
+        width: 330
+        height: 222
       alignment: 9
-      pivot: {x: 0.568118, y: 0.008052885}
+      pivot: {x: 0.53712124, y: 0.007545045}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,98 +480,10 @@ TextureImporter:
       name: garan.hornRam_16
       rect:
         serializedVersion: 2
-        x: 2804
-        y: 36
-        width: 712
-        height: 412
-      alignment: 9
-      pivot: {x: 0.568118, y: 0.012985437}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3f7f46cd6e78e9d4aa39ca55689b60d6
-      internalID: -1757136019
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.hornRam_17
-      rect:
-        serializedVersion: 2
-        x: 3520
-        y: 44
-        width: 712
-        height: 404
-      alignment: 9
-      pivot: {x: 0.568118, y: 0.015717821}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b31e009f899174843bb43f9f159053ee
-      internalID: -1105235015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.hornRam_18
-      rect:
-        serializedVersion: 2
-        x: 1380
-        y: 28
-        width: 704
-        height: 420
-      alignment: 9
-      pivot: {x: 0.56178975, y: 0.015119048}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 11f608bd0b22ac2469065f3b296f4111
-      internalID: -1064018815
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.hornRam_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 660
-        height: 444
-      alignment: 9
-      pivot: {x: 0.53712124, y: 0.007545045}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2af8e0033c395964faa76d9cf55ad40f
-      internalID: -1691650467
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.hornRam_20
-      rect:
-        serializedVersion: 2
-        x: 3456
-        y: 532
-        width: 596
-        height: 484
+        x: 1422
+        y: 904
+        width: 298
+        height: 242
       alignment: 9
       pivot: {x: 0.50083894, y: 0.008987604}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f2834a0842eb2c46b5478cc813ed1bc
-      internalID: 1643413156
+      spriteID: f06c4a17686dce9419336d5e7b981cb2
+      internalID: -1437655449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_21
+      name: garan.hornRam_17
       rect:
         serializedVersion: 2
-        x: 2896
-        y: 488
-        width: 556
-        height: 528
-      alignment: 9
-      pivot: {x: 0.47931653, y: 0.012026515}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ea6770aaec140ef43b64a85247df8da8
-      internalID: -684099077
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.hornRam_22
-      rect:
-        serializedVersion: 2
-        x: 3760
-        y: 1024
-        width: 512
-        height: 564
+        x: 2
+        y: 904
+        width: 256
+        height: 282
       alignment: 9
       pivot: {x: 0.44628906, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c8feaa4df78072408f70b70cecd8b06
-      internalID: 1846816176
+      spriteID: 65a58494b36882545b281b34207bc14f
+      internalID: 2135812358
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_23
+      name: garan.hornRam_18
       rect:
         serializedVersion: 2
-        x: 2624
-        y: 2236
-        width: 456
-        height: 592
+        x: 982
+        y: 2
+        width: 228
+        height: 296
       alignment: 9
       pivot: {x: 0.40460527, y: 0.007347973}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf19e9b66334e3e4fa52fdf9d2a585ac
-      internalID: -1224817473
+      spriteID: b7692fad3af3ca14cab06dda4894b916
+      internalID: 306792260
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_24
+      name: garan.hornRam_19
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 2212
-        width: 424
-        height: 616
+        x: 578
+        y: 2
+        width: 212
+        height: 308
       alignment: 9
       pivot: {x: 0.38089624, y: 0.010308442}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae052b69c24c71b418b7e5def63ca9a0
-      internalID: 34686564
+      spriteID: c7544aea999bdcb4787751b597b44d28
+      internalID: 1889900455
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_25
+      name: garan.hornRam_20
       rect:
         serializedVersion: 2
-        x: 676
-        y: 2200
-        width: 404
-        height: 628
+        x: 2
+        y: 2
+        width: 202
+        height: 314
       alignment: 9
       pivot: {x: 0.3799505, y: 0.010111465}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c17ca3e4ae52604ca62f51431b2c661
-      internalID: 1221853440
+      spriteID: 33671be07216a2c4b996cff5e123e5f6
+      internalID: -1435746959
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_26
+      name: garan.hornRam_21
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 2200
-        width: 380
-        height: 628
-      alignment: 9
-      pivot: {x: 0.38289472, y: 0.005334395}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c517a85d990c5bf449202b799ea0168b
-      internalID: -1127969784
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.hornRam_27
-      rect:
-        serializedVersion: 2
-        x: 1468
-        y: 2208
-        width: 352
-        height: 620
+        x: 398
+        y: 2
+        width: 176
+        height: 310
       alignment: 9
       pivot: {x: 0.38210228, y: 0.007016129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d7f8a988f14f6694b971587c8ee141a1
-      internalID: 979654137
+      spriteID: 9ffdaafcc72c37f4294606e00a91fc8e
+      internalID: 1598693003
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_28
+      name: garan.hornRam_22
       rect:
         serializedVersion: 2
-        x: 2252
-        y: 2232
-        width: 368
-        height: 596
+        x: 794
+        y: 2
+        width: 184
+        height: 298
       alignment: 9
       pivot: {x: 0.33288044, y: 0.010654363}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c7ed7bdcceb4674cb419e33ca2e472d
-      internalID: 1504555847
+      spriteID: e22e6e7196309204eb8bc7d60dc0102a
+      internalID: 1209284601
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_29
+      name: garan.hornRam_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1020
-        width: 436
-        height: 568
+        x: 1108
+        y: 616
+        width: 218
+        height: 284
       alignment: 9
       pivot: {x: 0.25344038, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d31fd971225ea2d46ae5fbfd9b7239ce
-      internalID: -592271172
+      spriteID: 9c95f42fb2e20384c87afcbd080d6c00
+      internalID: -2052768126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_30
+      name: garan.hornRam_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 452
-        width: 488
-        height: 564
+        x: 262
+        y: 904
+        width: 244
+        height: 282
       alignment: 9
       pivot: {x: 0.20389344, y: 0.007712766}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7155d93c1377944cb01a469312d36f0
-      internalID: -98889556
+      spriteID: c80ba9d8e33febd49a3e4b3651fcca1f
+      internalID: 637555042
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_31
+      name: garan.hornRam_25
       rect:
         serializedVersion: 2
-        x: 444
-        y: 1020
-        width: 520
-        height: 568
+        x: 844
+        y: 616
+        width: 260
+        height: 284
       alignment: 9
       pivot: {x: 0.18173076, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b82d710ee350b94aae3b80f7a3b40f2
-      internalID: -171707006
+      spriteID: 924819a1ae5c500449b1a2e72f17e953
+      internalID: -213805751
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_32
+      name: garan.hornRam_26
       rect:
         serializedVersion: 2
-        x: 968
-        y: 1020
-        width: 532
-        height: 568
-      alignment: 9
-      pivot: {x: 0.17763157, y: 0.009419014}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1118a0eea626da04e80b8bf9495100ac
-      internalID: -185873899
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.hornRam_33
-      rect:
-        serializedVersion: 2
-        x: 1504
-        y: 1020
-        width: 540
-        height: 568
+        x: 570
+        y: 616
+        width: 270
+        height: 284
       alignment: 9
       pivot: {x: 0.19166666, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a72464c1ea2ec294cbdb27522dfa67fc
-      internalID: -73637694
+      spriteID: 7c389fbc91946774b87f5ad1c23ac423
+      internalID: -1570820751
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_34
+      name: garan.hornRam_27
       rect:
         serializedVersion: 2
-        x: 2048
-        y: 1020
-        width: 552
-        height: 568
+        x: 290
+        y: 616
+        width: 276
+        height: 284
       alignment: 9
       pivot: {x: 0.21286231, y: 0.007658451}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a7e98ba068a3b6e40bc8e1eb89b1c326
-      internalID: -888615396
+      spriteID: 2084c8f6987bde547b6f78ce45ce3360
+      internalID: 2095817748
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_35
+      name: garan.hornRam_28
       rect:
         serializedVersion: 2
-        x: 2604
-        y: 1020
-        width: 568
-        height: 568
+        x: 2
+        y: 616
+        width: 284
+        height: 284
       alignment: 9
       pivot: {x: 0.23503521, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 39a880623a5b3b94db0c14fdab510313
-      internalID: -1130055265
+      spriteID: 385e98f0c5d2b7e48a3fe27510868256
+      internalID: -1861102678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_36
+      name: garan.hornRam_29
       rect:
         serializedVersion: 2
-        x: 496
-        y: 452
-        width: 584
-        height: 564
-      alignment: 9
-      pivot: {x: 0.25599316, y: 0.0059397165}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 40b89825a99af8a4f8433cbea157e27a
-      internalID: 179971615
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.hornRam_37
-      rect:
-        serializedVersion: 2
-        x: 1084
-        y: 456
-        width: 596
-        height: 560
+        x: 818
+        y: 904
+        width: 298
+        height: 280
       alignment: 9
       pivot: {x: 0.27265102, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb5dd6525169038478afdfb6d4b10cae
-      internalID: 1300474781
+      spriteID: 8d997198b05076a418c9a02d74431aa9
+      internalID: 1397338905
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.hornRam_38
+      name: garan.hornRam_30
       rect:
         serializedVersion: 2
-        x: 1684
-        y: 456
-        width: 608
-        height: 560
+        x: 510
+        y: 904
+        width: 304
+        height: 280
       alignment: 9
       pivot: {x: 0.28207237, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,8 +800,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 280b23dbf050eb94f9253626d9a7ddd7
-      internalID: -750816341
+      spriteID: 1165657dcabf7aa46816fad2741c5b38
+      internalID: -1298238152
       vertices: []
       indices: 
       edges: []
@@ -999,29 +836,21 @@ TextureImporter:
       garan.hornRam_13: -235791172
       garan.hornRam_14: -1833911761
       garan.hornRam_15: 1702290079
-      garan.hornRam_16: -1757136019
-      garan.hornRam_17: -1105235015
-      garan.hornRam_18: -1064018815
-      garan.hornRam_19: -1691650467
-      garan.hornRam_20: 1643413156
-      garan.hornRam_21: -684099077
-      garan.hornRam_22: 1846816176
-      garan.hornRam_23: -1224817473
-      garan.hornRam_24: 34686564
-      garan.hornRam_25: 1221853440
-      garan.hornRam_26: -1127969784
-      garan.hornRam_27: 979654137
-      garan.hornRam_28: 1504555847
-      garan.hornRam_29: -592271172
-      garan.hornRam_30: -98889556
-      garan.hornRam_31: -171707006
-      garan.hornRam_32: -185873899
-      garan.hornRam_33: -73637694
-      garan.hornRam_34: -888615396
-      garan.hornRam_35: -1130055265
-      garan.hornRam_36: 179971615
-      garan.hornRam_37: 1300474781
-      garan.hornRam_38: -750816341
+      garan.hornRam_16: -1437655449
+      garan.hornRam_17: 2135812358
+      garan.hornRam_18: 306792260
+      garan.hornRam_19: 1889900455
+      garan.hornRam_20: -1435746959
+      garan.hornRam_21: 1598693003
+      garan.hornRam_22: 1209284601
+      garan.hornRam_23: -2052768126
+      garan.hornRam_24: 637555042
+      garan.hornRam_25: -213805751
+      garan.hornRam_26: -1570820751
+      garan.hornRam_27: 2095817748
+      garan.hornRam_28: -1861102678
+      garan.hornRam_29: 1397338905
+      garan.hornRam_30: -1298238152
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

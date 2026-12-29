@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: hisame.patter_00
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 2700
-        width: 496
-        height: 516
+        x: 832
+        y: 314
+        width: 248
+        height: 258
       alignment: 9
       pivot: {x: 0.48790324, y: 0.005232558}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: hisame.patter_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2192
-        width: 496
-        height: 496
+        x: 770
+        y: 838
+        width: 232
+        height: 240
       alignment: 9
-      pivot: {x: 0.48185483, y: 0.0054435483}
+      pivot: {x: 0.49353448, y: 0.011875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: hisame.patter_02
       rect:
         serializedVersion: 2
-        x: 3472
-        y: 2208
-        width: 464
-        height: 480
+        x: 1192
+        y: 580
+        width: 210
+        height: 248
       alignment: 9
-      pivot: {x: 0.49353448, y: 0.011875}
+      pivot: {x: 0.5095238, y: 0.0054435483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: hisame.patter_03
       rect:
         serializedVersion: 2
-        x: 504
-        y: 2192
-        width: 420
-        height: 496
+        x: 2
+        y: 580
+        width: 198
+        height: 254
       alignment: 9
-      pivot: {x: 0.5095238, y: 0.0054435483}
+      pivot: {x: 0.52020204, y: 0.0053149606}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: hisame.patter_04
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 2708
-        width: 396
-        height: 508
+        x: 2
+        y: 314
+        width: 192
+        height: 262
       alignment: 9
-      pivot: {x: 0.52020204, y: 0.0053149606}
+      pivot: {x: 0.5208333, y: 0.010877863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: hisame.patter_05
       rect:
         serializedVersion: 2
-        x: 3816
-        y: 3316
-        width: 384
-        height: 524
+        x: 198
+        y: 314
+        width: 190
+        height: 262
       alignment: 9
-      pivot: {x: 0.5208333, y: 0.010877863}
+      pivot: {x: 0.51578945, y: 0.0051526716}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: hisame.patter_06
       rect:
         serializedVersion: 2
-        x: 4204
-        y: 3316
-        width: 380
-        height: 524
+        x: 392
+        y: 314
+        width: 188
+        height: 262
       alignment: 9
-      pivot: {x: 0.51578945, y: 0.0051526716}
+      pivot: {x: 0.5053192, y: 0.008969465}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: hisame.patter_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2692
-        width: 380
-        height: 524
+        x: 446
+        y: 580
+        width: 214
+        height: 252
       alignment: 9
-      pivot: {x: 0.50789475, y: 0.0051526716}
+      pivot: {x: 0.47897196, y: 0.005357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: hisame.patter_08
       rect:
         serializedVersion: 2
-        x: 388
-        y: 2692
-        width: 376
-        height: 524
+        x: 492
+        y: 1086
+        width: 308
+        height: 226
       alignment: 9
-      pivot: {x: 0.5053192, y: 0.008969465}
+      pivot: {x: 0.4366883, y: 0.008185841}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: hisame.patter_09
       rect:
         serializedVersion: 2
-        x: 3124
-        y: 2712
-        width: 428
-        height: 504
+        x: 804
+        y: 1086
+        width: 302
+        height: 224
       alignment: 9
-      pivot: {x: 0.47897196, y: 0.005357143}
+      pivot: {x: 0.41887417, y: 0.012723214}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: hisame.patter_10
       rect:
         serializedVersion: 2
-        x: 1976
-        y: 2196
-        width: 532
-        height: 492
+        x: 2
+        y: 1322
+        width: 296
+        height: 220
       alignment: 9
-      pivot: {x: 0.45300752, y: 0.0054878048}
+      pivot: {x: 0.40202704, y: 0.008409091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: hisame.patter_11
       rect:
         serializedVersion: 2
-        x: 1924
-        y: 1736
-        width: 616
-        height: 452
+        x: 834
+        y: 1322
+        width: 288
+        height: 218
       alignment: 9
-      pivot: {x: 0.4366883, y: 0.008185841}
+      pivot: {x: 0.38194445, y: 0.013073394}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: hisame.patter_12
       rect:
         serializedVersion: 2
-        x: 4032
-        y: 1740
-        width: 604
-        height: 448
+        x: 862
+        y: 1546
+        width: 260
+        height: 214
       alignment: 9
-      pivot: {x: 0.41887417, y: 0.012723214}
+      pivot: {x: 0.3846154, y: 0.010981308}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -402,11 +415,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 556
-        y: 1272
-        width: 592
-        height: 440
+        y: 1980
+        width: 256
+        height: 206
       alignment: 9
-      pivot: {x: 0.40202704, y: 0.008409091}
+      pivot: {x: 0.39257812, y: 0.006553398}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: hisame.patter_14
       rect:
         serializedVersion: 2
-        x: 2208
-        y: 1276
-        width: 576
-        height: 436
+        x: 284
+        y: 1980
+        width: 268
+        height: 206
       alignment: 9
-      pivot: {x: 0.38194445, y: 0.013073394}
+      pivot: {x: 0.37313432, y: 0.006553398}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: hisame.patter_15
       rect:
         serializedVersion: 2
-        x: 3344
-        y: 1280
-        width: 548
-        height: 432
+        x: 2
+        y: 1980
+        width: 278
+        height: 206
       alignment: 9
-      pivot: {x: 0.37226278, y: 0.010879629}
+      pivot: {x: 0.35791367, y: 0.0089805825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: hisame.patter_16
       rect:
         serializedVersion: 2
-        x: 660
-        y: 836
-        width: 520
-        height: 428
+        x: 1124
+        y: 1766
+        width: 282
+        height: 206
       alignment: 9
-      pivot: {x: 0.3846154, y: 0.010981308}
+      pivot: {x: 0.34219858, y: 0.0089805825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: hisame.patter_17
       rect:
         serializedVersion: 2
-        x: 3312
-        y: 852
-        width: 512
-        height: 412
+        x: 254
+        y: 1766
+        width: 286
+        height: 206
       alignment: 9
-      pivot: {x: 0.39257812, y: 0.006553398}
+      pivot: {x: 0.33041957, y: 0.0089805825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: hisame.patter_18
       rect:
         serializedVersion: 2
-        x: 3828
-        y: 852
-        width: 536
-        height: 412
+        x: 544
+        y: 1766
+        width: 286
+        height: 206
       alignment: 9
-      pivot: {x: 0.37313432, y: 0.006553398}
+      pivot: {x: 0.33216783, y: 0.011407767}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: hisame.patter_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 416
-        width: 556
-        height: 412
+        x: 816
+        y: 1980
+        width: 286
+        height: 204
       alignment: 9
-      pivot: {x: 0.35791367, y: 0.0089805825}
+      pivot: {x: 0.33566433, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: hisame.patter_20
       rect:
         serializedVersion: 2
-        x: 564
-        y: 416
-        width: 564
-        height: 412
+        x: 1106
+        y: 1980
+        width: 286
+        height: 204
       alignment: 9
-      pivot: {x: 0.34219858, y: 0.0089805825}
+      pivot: {x: 0.33916083, y: 0.009068628}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: hisame.patter_21
       rect:
         serializedVersion: 2
-        x: 1132
-        y: 416
-        width: 572
-        height: 412
+        x: 302
+        y: 1322
+        width: 286
+        height: 220
       alignment: 9
-      pivot: {x: 0.33041957, y: 0.0089805825}
+      pivot: {x: 0.33566433, y: 0.008409091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: hisame.patter_22
       rect:
         serializedVersion: 2
-        x: 1708
-        y: 416
-        width: 572
-        height: 412
+        x: 486
+        y: 838
+        width: 280
+        height: 240
       alignment: 9
-      pivot: {x: 0.33041957, y: 0.0089805825}
+      pivot: {x: 0.3392857, y: 0.011875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: hisame.patter_23
       rect:
         serializedVersion: 2
-        x: 2284
-        y: 416
-        width: 572
-        height: 412
+        x: 664
+        y: 580
+        width: 268
+        height: 248
       alignment: 9
-      pivot: {x: 0.33216783, y: 0.011407767}
+      pivot: {x: 0.35074627, y: 0.0074596773}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: hisame.patter_24
       rect:
         serializedVersion: 2
-        x: 2860
-        y: 416
-        width: 572
-        height: 412
+        x: 936
+        y: 580
+        width: 252
+        height: 248
       alignment: 9
-      pivot: {x: 0.3339161, y: 0.013834951}
+      pivot: {x: 0.3690476, y: 0.011491936}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: hisame.patter_25
       rect:
         serializedVersion: 2
-        x: 4012
-        y: 420
-        width: 572
-        height: 408
+        x: 240
+        y: 838
+        width: 242
+        height: 242
       alignment: 9
-      pivot: {x: 0.33566433, y: 0.006617647}
+      pivot: {x: 0.38842976, y: 0.009710744}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: hisame.patter_26
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 572
-        height: 408
+        x: 1244
+        y: 838
+        width: 236
+        height: 234
       alignment: 9
-      pivot: {x: 0.33916083, y: 0.009068628}
+      pivot: {x: 0.42372882, y: 0.010042735}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: hisame.patter_27
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 1272
-        width: 572
-        height: 440
+        x: 592
+        y: 1322
+        width: 238
+        height: 220
       alignment: 9
-      pivot: {x: 0.33566433, y: 0.008409091}
+      pivot: {x: 0.46638656, y: 0.008409091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: hisame.patter_28
       rect:
         serializedVersion: 2
-        x: 3940
-        y: 2208
-        width: 560
-        height: 480
+        x: 332
+        y: 1546
+        width: 244
+        height: 216
       alignment: 9
-      pivot: {x: 0.3392857, y: 0.011875}
+      pivot: {x: 0.48360655, y: 0.010879629}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,186 +766,10 @@ TextureImporter:
       name: hisame.patter_29
       rect:
         serializedVersion: 2
-        x: 928
-        y: 2192
-        width: 536
-        height: 496
-      alignment: 9
-      pivot: {x: 0.35074627, y: 0.0074596773}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0dd1b1e50af16724a91092d4ecf4cc90
-      internalID: -1866780116
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_30
-      rect:
-        serializedVersion: 2
-        x: 4036
-        y: 2716
-        width: 520
-        height: 500
-      alignment: 9
-      pivot: {x: 0.3596154, y: 0.0094}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ed034d50dd17ee949b3ca32433b2adcf
-      internalID: -767841891
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_31
-      rect:
-        serializedVersion: 2
-        x: 1468
-        y: 2192
-        width: 504
-        height: 496
-      alignment: 9
-      pivot: {x: 0.3690476, y: 0.011491936}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f4cc0ac0fe88da04f8f3918d4067905d
-      internalID: 1305990355
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_32
-      rect:
-        serializedVersion: 2
-        x: 2984
-        y: 2204
-        width: 484
-        height: 484
-      alignment: 9
-      pivot: {x: 0.38842976, y: 0.009710744}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e7463254bb378a94ba5c9a6d0ef4caf6
-      internalID: -1957138166
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_33
-      rect:
-        serializedVersion: 2
-        x: 476
-        y: 1720
-        width: 472
-        height: 468
-      alignment: 9
-      pivot: {x: 0.42372882, y: 0.010042735}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e468496f7cf38624ea5fdd1ac9423d8b
-      internalID: -1299618517
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_34
-      rect:
-        serializedVersion: 2
-        x: 2544
-        y: 1736
-        width: 468
-        height: 452
-      alignment: 9
-      pivot: {x: 0.45299146, y: 0.0103982305}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 419c9b4949b36754da06ec60130b46d2
-      internalID: -2107919768
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_35
-      rect:
-        serializedVersion: 2
-        x: 1728
-        y: 1272
-        width: 476
-        height: 440
-      alignment: 9
-      pivot: {x: 0.46638656, y: 0.008409091}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4eb26a041177d1243adfcaa0df2df0c1
-      internalID: 890736775
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_36
-      rect:
-        serializedVersion: 2
-        x: 3896
-        y: 1280
-        width: 488
-        height: 432
-      alignment: 9
-      pivot: {x: 0.48360655, y: 0.010879629}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cc46267298a74b34fa98335867e3ef22
-      internalID: -1382443888
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_37
-      rect:
-        serializedVersion: 2
-        x: 1744
-        y: 840
-        width: 496
-        height: 424
+        x: 1126
+        y: 1546
+        width: 248
+        height: 212
       alignment: 9
       pivot: {x: 0.4919355, y: 0.0063679246}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14d90ffb374fe35478f60a16684b108e
-      internalID: -1316207701
+      spriteID: ff6a5e7d11c40b2419cc2a6d6de86474
+      internalID: -879634631
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_38
+      name: hisame.patter_30
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 844
-        width: 496
-        height: 420
+        x: 2
+        y: 1766
+        width: 248
+        height: 210
       alignment: 9
       pivot: {x: 0.49798387, y: 0.0064285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b164e4c0a513a7048ba570fde32b8161
-      internalID: 913252891
+      spriteID: bcddb24586a6efe4b8806cf330718f70
+      internalID: 1413687219
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_39
+      name: hisame.patter_31
       rect:
         serializedVersion: 2
-        x: 3016
-        y: 1736
-        width: 484
-        height: 452
-      alignment: 9
-      pivot: {x: 0.46900827, y: 0.0059734513}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d927fd8a86b3c954e800a3d828b7bdab
-      internalID: -1495698251
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_40
-      rect:
-        serializedVersion: 2
-        x: 2644
-        y: 2708
-        width: 476
-        height: 508
+        x: 1084
+        y: 314
+        width: 238
+        height: 254
       alignment: 9
       pivot: {x: 0.4432773, y: 0.011220473}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce10e11f2c6b24548a378134efc345fd
-      internalID: 198140872
+      spriteID: 42e83e58437f79e4a9300c00414aa514
+      internalID: 1259765158
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_41
+      name: hisame.patter_32
       rect:
         serializedVersion: 2
-        x: 3332
-        y: 3284
-        width: 480
-        height: 556
+        x: 1208
+        y: 2
+        width: 240
+        height: 278
       alignment: 9
       pivot: {x: 0.45416668, y: 0.004856115}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d703c5c4ecd2a94a927a643e73e6c5b
-      internalID: -1486929285
+      spriteID: ee30a728d00ae1d4197d575a95431fe9
+      internalID: -333782353
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_42
+      name: hisame.patter_33
       rect:
         serializedVersion: 2
-        x: 2852
-        y: 3256
-        width: 476
-        height: 584
+        x: 966
+        y: 2
+        width: 238
+        height: 292
       alignment: 9
       pivot: {x: 0.49369746, y: 0.004623288}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cca7f6b8cca36824bba2d83816d9e738
-      internalID: -1596392434
+      spriteID: 53459b7a4414af44db9fe62f57ce4634
+      internalID: -335401687
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_43
+      name: hisame.patter_34
       rect:
         serializedVersion: 2
-        x: 2380
-        y: 3236
-        width: 468
-        height: 604
-      alignment: 9
-      pivot: {x: 0.53418803, y: 0.007781457}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 89fa15a8b771bc949acd7058995a37c7
-      internalID: 2053785583
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_44
-      rect:
-        serializedVersion: 2
-        x: 1392
-        y: 3228
-        width: 460
-        height: 612
+        x: 468
+        y: 2
+        width: 230
+        height: 306
       alignment: 9
       pivot: {x: 0.5586957, y: 0.0076797386}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 616f7fc0e9dfbdb4eb60eb720f084fee
-      internalID: 1012073942
+      spriteID: 58ce39fc034f237459687a37ea0d59c6
+      internalID: -538416346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_45
+      name: hisame.patter_35
       rect:
         serializedVersion: 2
-        x: 468
-        y: 3224
-        width: 456
-        height: 616
+        x: 236
+        y: 2
+        width: 228
+        height: 308
       alignment: 9
       pivot: {x: 0.5701754, y: 0.00762987}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93be0347b9b456e42a92a717d9168f9e
-      internalID: 1654842601
+      spriteID: aa8168c4491f1104ebf06d4d40eb3ca9
+      internalID: 1823649796
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_46
+      name: hisame.patter_36
       rect:
         serializedVersion: 2
-        x: 928
-        y: 3224
-        width: 460
-        height: 616
+        x: 2
+        y: 2
+        width: 230
+        height: 308
       alignment: 9
       pivot: {x: 0.56956524, y: 0.004383117}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b0a224a3e94e70a48bfe0c7971d93e13
-      internalID: 2001956278
+      spriteID: e5ac13203e9880f499bb85e30a7ecc3c
+      internalID: 197711672
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_47
+      name: hisame.patter_37
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3220
-        width: 460
-        height: 620
-      alignment: 9
-      pivot: {x: 0.57391304, y: 0.0075806454}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0a90760070ba32a4d9740a56d6638bb3
-      internalID: -850773053
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_48
-      rect:
-        serializedVersion: 2
-        x: 1856
-        y: 3232
-        width: 520
-        height: 608
+        x: 702
+        y: 2
+        width: 260
+        height: 304
       alignment: 9
       pivot: {x: 0.5519231, y: 0.0044407896}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f6e4d857d098984fb73126ecc5040ac
-      internalID: -678370696
+      spriteID: 88cd0ec4e6ddfb2499bd6abcb4b8572d
+      internalID: -517675872
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_49
+      name: hisame.patter_38
       rect:
         serializedVersion: 2
-        x: 4
-        y: 832
-        width: 652
-        height: 432
+        x: 2
+        y: 1546
+        width: 326
+        height: 216
       alignment: 9
       pivot: {x: 0.44785276, y: 0.013194445}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25e5818baf2520c42883cdd424424240
-      internalID: 1119766696
+      spriteID: 31b7e81a6decc524db28fac769343dc6
+      internalID: 410437190
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_50
+      name: hisame.patter_39
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 16
-        width: 632
-        height: 396
+        x: 298
+        y: 2190
+        width: 316
+        height: 198
       alignment: 9
       pivot: {x: 0.38291138, y: 0.01439394}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 45e0916878141e340a74e8c2cefd93ad
-      internalID: -37787785
+      spriteID: 74cc122ac497ba24389aba66b1218e13
+      internalID: -522266797
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_51
+      name: hisame.patter_40
       rect:
         serializedVersion: 2
-        x: 1804
-        y: 24
-        width: 580
-        height: 388
+        x: 916
+        y: 2190
+        width: 290
+        height: 194
       alignment: 9
       pivot: {x: 0.32931036, y: 0.014690721}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,42 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c35e6646441f5b4ca0c1a8ff8779353
-      internalID: 195029885
+      spriteID: 196d5c5214fa92f4e9138f509f1846f2
+      internalID: 1087644211
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_52
+      name: hisame.patter_41
       rect:
         serializedVersion: 2
-        x: 2980
-        y: 28
-        width: 580
-        height: 384
-      alignment: 9
-      pivot: {x: 0.33103448, y: 0.012239584}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 02203ade0af485949804531399868d82
-      internalID: -2039623444
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_53
-      rect:
-        serializedVersion: 2
-        x: 3564
-        y: 32
-        width: 584
-        height: 380
+        x: 1210
+        y: 2190
+        width: 292
+        height: 190
       alignment: 9
       pivot: {x: 0.3321918, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 47a071d5352eae84dbcbcbb09839053e
-      internalID: 521485175
+      spriteID: bd547e5bd17e27c4f9343a69948c35f7
+      internalID: -2089187704
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_54
+      name: hisame.patter_42
       rect:
         serializedVersion: 2
-        x: 2388
-        y: 24
-        width: 588
-        height: 388
+        x: 618
+        y: 2190
+        width: 294
+        height: 194
       alignment: 9
       pivot: {x: 0.33163264, y: 0.012113402}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c47aa7d62f56184c81046f5466e738b
-      internalID: 1072321141
+      spriteID: 4ceae912fe2f96845b76d091b0873f4d
+      internalID: -1669586071
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_55
+      name: hisame.patter_43
       rect:
         serializedVersion: 2
-        x: 580
-        y: 12
-        width: 584
-        height: 400
+        x: 2
+        y: 2190
+        width: 292
+        height: 200
       alignment: 9
       pivot: {x: 0.33561644, y: 0.01425}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ccd97b259326a884a8da17b8d1a1eb5f
-      internalID: 1157889714
+      spriteID: f845af9a5f6c2c34d849f1784328fcdf
+      internalID: -965663965
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_56
+      name: hisame.patter_44
       rect:
         serializedVersion: 2
-        x: 3436
-        y: 416
-        width: 572
-        height: 412
+        x: 834
+        y: 1766
+        width: 286
+        height: 206
       alignment: 9
       pivot: {x: 0.34265736, y: 0.013834951}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06355400ea45d7546b8e08065d61cf21
-      internalID: 1360854165
+      spriteID: 0e224255c260ebe4cb39059e4b499388
+      internalID: 840635220
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_57
+      name: hisame.patter_45
       rect:
         serializedVersion: 2
-        x: 2744
-        y: 844
-        width: 564
-        height: 420
-      alignment: 9
-      pivot: {x: 0.34574467, y: 0.011190476}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e1ad552c742d2a5439bfd86eb9be30c9
-      internalID: 310838749
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_58
-      rect:
-        serializedVersion: 2
-        x: 1184
-        y: 836
-        width: 556
-        height: 428
+        x: 580
+        y: 1546
+        width: 278
+        height: 214
       alignment: 9
       pivot: {x: 0.3471223, y: 0.00864486}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a427c82f4966b724089a3f1223ca8951
-      internalID: -770420108
+      spriteID: 04fbe177f7df021458e83ab9f19c73f8
+      internalID: -914599775
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_59
+      name: hisame.patter_46
       rect:
         serializedVersion: 2
-        x: 2788
-        y: 1276
-        width: 552
-        height: 436
+        x: 1126
+        y: 1322
+        width: 276
+        height: 218
       alignment: 9
       pivot: {x: 0.36956522, y: 0.0061926604}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c13202aceca72d6428fc592e8d2348e8
-      internalID: 340519808
+      spriteID: b63071068428be44cb9cdbed11de63f9
+      internalID: 1975125514
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_60
+      name: hisame.patter_47
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1268
-        width: 548
-        height: 444
+        x: 1110
+        y: 1086
+        width: 274
+        height: 222
       alignment: 9
       pivot: {x: 0.38868612, y: 0.006081081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,42 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 02649a0d8e641114c997eb1a95f7b604
-      internalID: -897538307
+      spriteID: 717a975a98171e243bb4bbde0c8e1f17
+      internalID: -783511243
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_61
+      name: hisame.patter_48
       rect:
         serializedVersion: 2
-        x: 3504
-        y: 1736
-        width: 524
-        height: 452
-      alignment: 9
-      pivot: {x: 0.40267175, y: 0.008185841}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bd84a08be29058e4eab2589fa00bb6dc
-      internalID: -1007918531
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_62
-      rect:
-        serializedVersion: 2
-        x: 1428
-        y: 1728
-        width: 492
-        height: 460
+        x: 242
+        y: 1086
+        width: 246
+        height: 230
       alignment: 9
       pivot: {x: 0.41666666, y: 0.010217391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1491,20 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 665e1c84d0feba94eb3b515a32dc7789
-      internalID: 1342488070
+      spriteID: 17e61ffb335c4a347a36f34fc83941a4
+      internalID: -681440303
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_63
+      name: hisame.patter_49
       rect:
         serializedVersion: 2
-        x: 952
-        y: 1724
-        width: 472
-        height: 464
+        x: 2
+        y: 1086
+        width: 236
+        height: 232
       alignment: 9
       pivot: {x: 0.44915253, y: 0.01012931}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a27ba5f4a2405814cba14bfb6925d87b
-      internalID: -983331758
+      spriteID: 4e6b406b6fda0fe4892b807847fc3ad9
+      internalID: 1492795790
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_64
+      name: hisame.patter_50
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1716
-        width: 468
-        height: 472
+        x: 1006
+        y: 838
+        width: 234
+        height: 236
       alignment: 9
       pivot: {x: 0.4679487, y: 0.009957627}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1535,20 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1658fa664bad95a4eb9014a596f65045
-      internalID: -1424006122
+      spriteID: c6a540e758db122488ec86c9e4df8ef9
+      internalID: -1269802745
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_65
+      name: hisame.patter_51
       rect:
         serializedVersion: 2
-        x: 2512
-        y: 2200
-        width: 468
-        height: 488
+        x: 2
+        y: 838
+        width: 234
+        height: 244
       alignment: 9
       pivot: {x: 0.4679487, y: 0.009631148}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1557,20 +1262,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14b1684d41f8a6744ab4e276ac6e1674
-      internalID: -759527193
+      spriteID: f58c04f519abf1b4f926c7fd056d218e
+      internalID: 1871830097
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_66
+      name: hisame.patter_52
       rect:
         serializedVersion: 2
-        x: 3556
-        y: 2712
-        width: 476
-        height: 504
+        x: 204
+        y: 580
+        width: 238
+        height: 252
       alignment: 9
       pivot: {x: 0.47268906, y: 0.00734127}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1579,42 +1284,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 35defb8c68c51534690ec3d901b3f8c3
-      internalID: 2019445503
+      spriteID: 7b7f0559dd8b3fa408c4f0e63c25eaba
+      internalID: -1185063995
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.patter_67
+      name: hisame.patter_53
       rect:
         serializedVersion: 2
-        x: 1760
-        y: 2700
-        width: 480
-        height: 516
-      alignment: 9
-      pivot: {x: 0.48333332, y: 0.009108528}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9ed92c4fa8e5b104689d0b89d8ff78a0
-      internalID: 1801023580
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.patter_68
-      rect:
-        serializedVersion: 2
-        x: 768
-        y: 2696
-        width: 488
-        height: 520
+        x: 584
+        y: 314
+        width: 244
+        height: 260
       alignment: 9
       pivot: {x: 0.48565573, y: 0.0071153846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1623,8 +1306,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a22b94fc06e136d40b85649a13b24656
-      internalID: 694789843
+      spriteID: 1cc3032896424364083ef53deadefade
+      internalID: -1738012950
       vertices: []
       indices: 
       edges: []
@@ -1672,46 +1355,31 @@ TextureImporter:
       hisame.patter_26: -1034962102
       hisame.patter_27: 1307853310
       hisame.patter_28: -54143298
-      hisame.patter_29: -1866780116
-      hisame.patter_30: -767841891
-      hisame.patter_31: 1305990355
-      hisame.patter_32: -1957138166
-      hisame.patter_33: -1299618517
-      hisame.patter_34: -2107919768
-      hisame.patter_35: 890736775
-      hisame.patter_36: -1382443888
-      hisame.patter_37: -1316207701
-      hisame.patter_38: 913252891
-      hisame.patter_39: -1495698251
-      hisame.patter_40: 198140872
-      hisame.patter_41: -1486929285
-      hisame.patter_42: -1596392434
-      hisame.patter_43: 2053785583
-      hisame.patter_44: 1012073942
-      hisame.patter_45: 1654842601
-      hisame.patter_46: 2001956278
-      hisame.patter_47: -850773053
-      hisame.patter_48: -678370696
-      hisame.patter_49: 1119766696
-      hisame.patter_50: -37787785
-      hisame.patter_51: 195029885
-      hisame.patter_52: -2039623444
-      hisame.patter_53: 521485175
-      hisame.patter_54: 1072321141
-      hisame.patter_55: 1157889714
-      hisame.patter_56: 1360854165
-      hisame.patter_57: 310838749
-      hisame.patter_58: -770420108
-      hisame.patter_59: 340519808
-      hisame.patter_60: -897538307
-      hisame.patter_61: -1007918531
-      hisame.patter_62: 1342488070
-      hisame.patter_63: -983331758
-      hisame.patter_64: -1424006122
-      hisame.patter_65: -759527193
-      hisame.patter_66: 2019445503
-      hisame.patter_67: 1801023580
-      hisame.patter_68: 694789843
+      hisame.patter_29: -879634631
+      hisame.patter_30: 1413687219
+      hisame.patter_31: 1259765158
+      hisame.patter_32: -333782353
+      hisame.patter_33: -335401687
+      hisame.patter_34: -538416346
+      hisame.patter_35: 1823649796
+      hisame.patter_36: 197711672
+      hisame.patter_37: -517675872
+      hisame.patter_38: 410437190
+      hisame.patter_39: -522266797
+      hisame.patter_40: 1087644211
+      hisame.patter_41: -2089187704
+      hisame.patter_42: -1669586071
+      hisame.patter_43: -965663965
+      hisame.patter_44: 840635220
+      hisame.patter_45: -914599775
+      hisame.patter_46: 1975125514
+      hisame.patter_47: -783511243
+      hisame.patter_48: -681440303
+      hisame.patter_49: 1492795790
+      hisame.patter_50: -1269802745
+      hisame.patter_51: 1871830097
+      hisame.patter_52: -1185063995
+      hisame.patter_53: -1738012950
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

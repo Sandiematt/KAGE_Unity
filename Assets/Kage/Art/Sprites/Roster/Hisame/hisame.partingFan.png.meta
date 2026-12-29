@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: hisame.partingFan_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 480
-        width: 484
-        height: 480
+        x: 714
+        y: 596
+        width: 242
+        height: 240
       alignment: 9
       pivot: {x: 0.44421488, y: 0.009791667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: hisame.partingFan_01
       rect:
         serializedVersion: 2
-        x: 3984
-        y: 488
-        width: 492
-        height: 472
+        x: 752
+        y: 850
+        width: 246
+        height: 236
       alignment: 9
       pivot: {x: 0.43495935, y: 0.009957627}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: hisame.partingFan_02
       rect:
         serializedVersion: 2
-        x: 504
-        y: 16
-        width: 492
-        height: 460
+        x: 1252
+        y: 850
+        width: 244
+        height: 226
       alignment: 9
-      pivot: {x: 0.4288618, y: 0.005869565}
+      pivot: {x: 0.4262295, y: 0.0103982305}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: hisame.partingFan_03
       rect:
         serializedVersion: 2
-        x: 1000
-        y: 24
-        width: 488
-        height: 452
+        x: 296
+        y: 1092
+        width: 240
+        height: 224
       alignment: 9
-      pivot: {x: 0.4262295, y: 0.0103982305}
+      pivot: {x: 0.42291668, y: 0.012723214}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: hisame.partingFan_04
       rect:
         serializedVersion: 2
-        x: 1976
-        y: 28
-        width: 480
-        height: 448
+        x: 2
+        y: 324
+        width: 234
+        height: 268
       alignment: 9
-      pivot: {x: 0.42291668, y: 0.012723214}
+      pivot: {x: 0.42521366, y: 0.0050373133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: hisame.partingFan_05
       rect:
         serializedVersion: 2
-        x: 4268
-        y: 1592
-        width: 468
-        height: 536
+        x: 240
+        y: 324
+        width: 230
+        height: 262
       alignment: 9
-      pivot: {x: 0.42521366, y: 0.0050373133}
+      pivot: {x: 0.40869564, y: 0.010877863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: hisame.partingFan_06
       rect:
         serializedVersion: 2
-        x: 2380
-        y: 1548
-        width: 452
-        height: 580
+        x: 1500
+        y: 850
+        width: 240
+        height: 226
       alignment: 9
-      pivot: {x: 0.42920354, y: 0.008103448}
+      pivot: {x: 0.375, y: 0.0103982305}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: hisame.partingFan_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 964
-        width: 460
-        height: 524
+        x: 956
+        y: 1092
+        width: 232
+        height: 206
       alignment: 9
-      pivot: {x: 0.40869564, y: 0.010877863}
+      pivot: {x: 0.37284482, y: 0.011407767}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: hisame.partingFan_08
       rect:
         serializedVersion: 2
-        x: 1492
-        y: 24
-        width: 480
-        height: 452
+        x: 1192
+        y: 1092
+        width: 228
+        height: 206
       alignment: 9
-      pivot: {x: 0.375, y: 0.0103982305}
+      pivot: {x: 0.3640351, y: 0.006553398}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: hisame.partingFan_09
       rect:
         serializedVersion: 2
-        x: 4292
-        y: 64
-        width: 464
-        height: 412
+        x: 730
+        y: 1092
+        width: 222
+        height: 208
       alignment: 9
-      pivot: {x: 0.37284482, y: 0.011407767}
+      pivot: {x: 0.36036035, y: 0.011298077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: hisame.partingFan_10
       rect:
         serializedVersion: 2
-        x: 4760
-        y: 64
-        width: 456
-        height: 412
+        x: 540
+        y: 1092
+        width: 186
+        height: 220
       alignment: 9
-      pivot: {x: 0.3640351, y: 0.006553398}
+      pivot: {x: 0.4032258, y: 0.008409091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: hisame.partingFan_11
       rect:
         serializedVersion: 2
-        x: 3844
-        y: 60
-        width: 444
-        height: 416
+        x: 2
+        y: 596
+        width: 180
+        height: 250
       alignment: 9
-      pivot: {x: 0.36036035, y: 0.011298077}
+      pivot: {x: 0.43611112, y: 0.0054}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: hisame.partingFan_12
       rect:
         serializedVersion: 2
-        x: 3420
-        y: 52
-        width: 420
-        height: 424
+        x: 998
+        y: 2
+        width: 178
+        height: 284
       alignment: 9
-      pivot: {x: 0.3642857, y: 0.0063679246}
+      pivot: {x: 0.497191, y: 0.008274648}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: hisame.partingFan_13
       rect:
         serializedVersion: 2
-        x: 3044
-        y: 36
-        width: 372
-        height: 440
+        x: 802
+        y: 2
+        width: 192
+        height: 300
       alignment: 9
-      pivot: {x: 0.4032258, y: 0.008409091}
+      pivot: {x: 0.5338542, y: 0.0061666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: hisame.partingFan_14
       rect:
         serializedVersion: 2
-        x: 2964
-        y: 988
-        width: 360
-        height: 500
+        x: 370
+        y: 2
+        width: 198
+        height: 310
       alignment: 9
-      pivot: {x: 0.43611112, y: 0.0054}
+      pivot: {x: 0.6060606, y: 0.005967742}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: hisame.partingFan_15
       rect:
         serializedVersion: 2
-        x: 3368
-        y: 1560
-        width: 356
-        height: 568
+        x: 178
+        y: 2
+        width: 188
+        height: 316
       alignment: 9
-      pivot: {x: 0.497191, y: 0.008274648}
+      pivot: {x: 0.63297874, y: 0.009018987}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: hisame.partingFan_16
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 1528
-        width: 384
-        height: 600
+        x: 2
+        y: 2
+        width: 172
+        height: 318
       alignment: 9
-      pivot: {x: 0.5338542, y: 0.0061666667}
+      pivot: {x: 0.65988374, y: 0.007389937}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: hisame.partingFan_17
       rect:
         serializedVersion: 2
-        x: 1132
-        y: 1520
-        width: 400
-        height: 608
+        x: 572
+        y: 2
+        width: 226
+        height: 300
       alignment: 9
-      pivot: {x: 0.57, y: 0.0044407896}
+      pivot: {x: 0.47123894, y: 0.0045}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: hisame.partingFan_18
       rect:
         serializedVersion: 2
-        x: 732
-        y: 1508
-        width: 396
-        height: 620
+        x: 1180
+        y: 2
+        width: 268
+        height: 282
       alignment: 9
-      pivot: {x: 0.6060606, y: 0.005967742}
+      pivot: {x: 0.36940297, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: hisame.partingFan_19
       rect:
         serializedVersion: 2
-        x: 352
-        y: 1496
-        width: 376
-        height: 632
+        x: 1452
+        y: 2
+        width: 276
+        height: 268
       alignment: 9
-      pivot: {x: 0.63297874, y: 0.009018987}
+      pivot: {x: 0.35869566, y: 0.008768656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: hisame.partingFan_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1492
-        width: 344
-        height: 636
+        x: 186
+        y: 596
+        width: 278
+        height: 248
       alignment: 9
-      pivot: {x: 0.65988374, y: 0.007389937}
+      pivot: {x: 0.35431653, y: 0.0054435483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,142 +590,10 @@ TextureImporter:
       name: hisame.partingFan_21
       rect:
         serializedVersion: 2
-        x: 1924
-        y: 1528
-        width: 452
-        height: 600
-      alignment: 9
-      pivot: {x: 0.47123894, y: 0.0045}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7a895f27990e5494e85409ff030f688f
-      internalID: 569040852
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.partingFan_22
-      rect:
-        serializedVersion: 2
-        x: 2836
-        y: 1556
-        width: 528
-        height: 572
-      alignment: 9
-      pivot: {x: 0.3844697, y: 0.009965035}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0a777eb8e36b81b4585b5ff02b83e2cc
-      internalID: -834150891
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.partingFan_23
-      rect:
-        serializedVersion: 2
-        x: 3728
-        y: 1564
-        width: 536
-        height: 564
-      alignment: 9
-      pivot: {x: 0.36940297, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cbb3fd154d0e40c4592ca384d0e6e90a
-      internalID: 1804099972
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.partingFan_24
-      rect:
-        serializedVersion: 2
-        x: 4740
-        y: 1592
-        width: 552
-        height: 536
-      alignment: 9
-      pivot: {x: 0.35869566, y: 0.008768656}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f01eb6bd3850984cad4982f5bb557a9
-      internalID: 914136113
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.partingFan_25
-      rect:
-        serializedVersion: 2
-        x: 3820
-        y: 992
-        width: 556
-        height: 496
-      alignment: 9
-      pivot: {x: 0.35431653, y: 0.0054435483}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b85f47b5ce517f041897be764539f52b
-      internalID: -1186452710
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.partingFan_26
-      rect:
-        serializedVersion: 2
-        x: 492
-        y: 480
-        width: 568
-        height: 480
-      alignment: 9
-      pivot: {x: 0.3556338, y: 0.0077083334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d0ab683f9b1efac4bbc0355e8ab84391
-      internalID: 1193574855
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.partingFan_27
-      rect:
-        serializedVersion: 2
-        x: 2460
-        y: 28
-        width: 580
-        height: 448
+        x: 2
+        y: 1092
+        width: 290
+        height: 224
       alignment: 9
       pivot: {x: 0.36206895, y: 0.006026786}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d2eda5e7608f6a548bc050f5bbd19173
-      internalID: 1811003460
+      spriteID: 8f5d18c54bab9cb43a244b74910b06ad
+      internalID: 1335591818
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_28
+      name: hisame.partingFan_22
       rect:
         serializedVersion: 2
-        x: 4480
-        y: 488
-        width: 492
-        height: 472
+        x: 1002
+        y: 850
+        width: 246
+        height: 236
       alignment: 9
       pivot: {x: 0.4390244, y: 0.009957627}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1952112e5eb6d164f883e52bc9387c0f
-      internalID: 1201358199
+      spriteID: d44fea0c82eee1d49a8c71d88bbfbb8b
+      internalID: 559427500
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_29
+      name: hisame.partingFan_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 496
-        height: 472
+        x: 500
+        y: 850
+        width: 248
+        height: 236
       alignment: 9
       pivot: {x: 0.44354838, y: 0.005720339}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3292f8841991784b9f77b4fea4cc0dc
-      internalID: -527301729
+      spriteID: e263004efd5bd0345bf379c577ebd288
+      internalID: -474032457
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_30
+      name: hisame.partingFan_24
       rect:
         serializedVersion: 2
-        x: 2508
-        y: 484
-        width: 492
-        height: 476
+        x: 2
+        y: 850
+        width: 246
+        height: 238
       alignment: 9
       pivot: {x: 0.44308943, y: 0.00987395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8390035a74caf4a4297f4e5cf420228d
-      internalID: 1653673410
+      spriteID: 7868c56097ec96d49b705d62450ba6cb
+      internalID: -2088742157
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_31
+      name: hisame.partingFan_25
       rect:
         serializedVersion: 2
-        x: 3004
-        y: 484
-        width: 488
-        height: 476
+        x: 252
+        y: 850
+        width: 244
+        height: 238
       alignment: 9
       pivot: {x: 0.4364754, y: 0.0077731092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e248522b4689824aaa895b46c33472d
-      internalID: 117438008
+      spriteID: 09c3dc2c45df7bd4dada614b96ca3887
+      internalID: -100020692
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_32
+      name: hisame.partingFan_26
       rect:
         serializedVersion: 2
-        x: 3496
-        y: 484
-        width: 484
-        height: 476
-      alignment: 9
-      pivot: {x: 0.4338843, y: 0.005672269}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0711738bf4e3d7146bebf8928ef694f8
-      internalID: -440311447
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.partingFan_33
-      rect:
-        serializedVersion: 2
-        x: 1064
-        y: 480
-        width: 480
-        height: 480
+        x: 960
+        y: 596
+        width: 240
+        height: 240
       alignment: 9
       pivot: {x: 0.43333334, y: 0.011875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 401097cd26e09a143bedae89a64730b8
-      internalID: 1348238307
+      spriteID: 664e5f40ed7ab27459a1d3de396c3c29
+      internalID: -1319938958
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_34
+      name: hisame.partingFan_27
       rect:
         serializedVersion: 2
-        x: 1548
-        y: 480
-        width: 476
-        height: 480
+        x: 1204
+        y: 596
+        width: 238
+        height: 240
       alignment: 9
       pivot: {x: 0.43487394, y: 0.011875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ab48459d141d8f4b83ef141c276ef24
-      internalID: -1247119725
+      spriteID: 6f36b472276af3a46aa0e129dbf58489
+      internalID: -1109477297
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_35
+      name: hisame.partingFan_28
       rect:
         serializedVersion: 2
-        x: 2028
-        y: 480
-        width: 476
-        height: 480
+        x: 1446
+        y: 596
+        width: 238
+        height: 240
       alignment: 9
       pivot: {x: 0.43487394, y: 0.009791667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 882704b5650882d4fbd6e296541d456b
-      internalID: 1548372096
+      spriteID: 34726421e784dce47bd4c898370ae94c
+      internalID: 735047993
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_36
+      name: hisame.partingFan_29
       rect:
         serializedVersion: 2
-        x: 4868
-        y: 1004
-        width: 480
-        height: 484
-      alignment: 9
-      pivot: {x: 0.43333334, y: 0.01177686}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 10dc7bee2e85bfc49a9c2132ec47e18c
-      internalID: -839598644
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.partingFan_37
-      rect:
-        serializedVersion: 2
-        x: 4380
-        y: 1000
-        width: 484
-        height: 488
+        x: 468
+        y: 596
+        width: 242
+        height: 244
       alignment: 9
       pivot: {x: 0.4359504, y: 0.0055327867}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc593b1926035f5478a31cbf3af217a6
-      internalID: -1061712114
+      spriteID: f743cbec73cd0e2499c3298bf2ec47f9
+      internalID: 1535574566
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_38
+      name: hisame.partingFan_30
       rect:
         serializedVersion: 2
-        x: 3328
-        y: 988
-        width: 488
-        height: 500
+        x: 1480
+        y: 324
+        width: 244
+        height: 250
       alignment: 9
       pivot: {x: 0.44262296, y: 0.0114}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c966047fa7837754eb96df3071045e8d
-      internalID: -1643973705
+      spriteID: 7539c57682768fb44a8bf53ef67d2c0f
+      internalID: -1066610424
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_39
+      name: hisame.partingFan_31
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 980
-        width: 496
-        height: 508
+        x: 1228
+        y: 324
+        width: 248
+        height: 254
       alignment: 9
       pivot: {x: 0.44758064, y: 0.009251969}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73c9f0e09280a8044a8c9694a0e1d859
-      internalID: 2103630796
+      spriteID: 2922bd6347bc9324eba99f47cca0b972
+      internalID: 112949012
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_40
+      name: hisame.partingFan_32
       rect:
         serializedVersion: 2
-        x: 1964
-        y: 972
-        width: 496
-        height: 516
+        x: 976
+        y: 324
+        width: 248
+        height: 258
       alignment: 9
       pivot: {x: 0.45967743, y: 0.011046512}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 13603918185d2a0448abd0faf16548d7
-      internalID: -305040841
+      spriteID: 175e5f32ed4ed334087879547025ab67
+      internalID: 1711385180
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_41
+      name: hisame.partingFan_33
       rect:
         serializedVersion: 2
-        x: 468
-        y: 968
-        width: 496
-        height: 520
+        x: 474
+        y: 324
+        width: 248
+        height: 260
       alignment: 9
       pivot: {x: 0.46975806, y: 0.009038461}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18aa3241c2998824997c84371aebc953
-      internalID: 578272901
+      spriteID: 907dc0cf05532f94a8e84487a814bf27
+      internalID: 2082935397
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.partingFan_42
+      name: hisame.partingFan_34
       rect:
         serializedVersion: 2
-        x: 968
-        y: 968
-        width: 496
-        height: 520
-      alignment: 9
-      pivot: {x: 0.4798387, y: 0.0071153846}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b5806fce5caec314c9b6ba8339e8c265
-      internalID: 606477477
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.partingFan_43
-      rect:
-        serializedVersion: 2
-        x: 1468
-        y: 968
-        width: 492
-        height: 520
+        x: 726
+        y: 324
+        width: 246
+        height: 260
       alignment: 9
       pivot: {x: 0.49186993, y: 0.0051923078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,8 +888,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d43f2b495c284994088b8754cb1d02ff
-      internalID: 1653109424
+      spriteID: a43cfcc4b73783945b03296a7c35d38d
+      internalID: -659882025
       vertices: []
       indices: 
       edges: []
@@ -1114,29 +929,20 @@ TextureImporter:
       hisame.partingFan_18: -893297178
       hisame.partingFan_19: -1256555057
       hisame.partingFan_20: -1109874819
-      hisame.partingFan_21: 569040852
-      hisame.partingFan_22: -834150891
-      hisame.partingFan_23: 1804099972
-      hisame.partingFan_24: 914136113
-      hisame.partingFan_25: -1186452710
-      hisame.partingFan_26: 1193574855
-      hisame.partingFan_27: 1811003460
-      hisame.partingFan_28: 1201358199
-      hisame.partingFan_29: -527301729
-      hisame.partingFan_30: 1653673410
-      hisame.partingFan_31: 117438008
-      hisame.partingFan_32: -440311447
-      hisame.partingFan_33: 1348238307
-      hisame.partingFan_34: -1247119725
-      hisame.partingFan_35: 1548372096
-      hisame.partingFan_36: -839598644
-      hisame.partingFan_37: -1061712114
-      hisame.partingFan_38: -1643973705
-      hisame.partingFan_39: 2103630796
-      hisame.partingFan_40: -305040841
-      hisame.partingFan_41: 578272901
-      hisame.partingFan_42: 606477477
-      hisame.partingFan_43: 1653109424
+      hisame.partingFan_21: 1335591818
+      hisame.partingFan_22: 559427500
+      hisame.partingFan_23: -474032457
+      hisame.partingFan_24: -2088742157
+      hisame.partingFan_25: -100020692
+      hisame.partingFan_26: -1319938958
+      hisame.partingFan_27: -1109477297
+      hisame.partingFan_28: 735047993
+      hisame.partingFan_29: 1535574566
+      hisame.partingFan_30: -1066610424
+      hisame.partingFan_31: 112949012
+      hisame.partingFan_32: 1711385180
+      hisame.partingFan_33: 2082935397
+      hisame.partingFan_34: -659882025
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

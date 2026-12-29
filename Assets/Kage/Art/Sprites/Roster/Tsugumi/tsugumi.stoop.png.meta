@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tsugumi.stoop_00
       rect:
         serializedVersion: 2
-        x: 3260
-        y: 2608
-        width: 456
-        height: 524
+        x: 472
+        y: 1262
+        width: 228
+        height: 262
       alignment: 9
       pivot: {x: 0.4890351, y: 0.008778626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tsugumi.stoop_01
       rect:
         serializedVersion: 2
-        x: 1908
-        y: 2604
-        width: 468
-        height: 528
+        x: 2
+        y: 994
+        width: 234
+        height: 264
       alignment: 9
       pivot: {x: 0.4871795, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: tsugumi.stoop_02
       rect:
         serializedVersion: 2
-        x: 1476
-        y: 2600
-        width: 428
-        height: 532
+        x: 464
+        y: 994
+        width: 216
+        height: 264
       alignment: 9
-      pivot: {x: 0.51635516, y: 0.014285714}
+      pivot: {x: 0.5208333, y: 0.008712121}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: tsugumi.stoop_03
       rect:
         serializedVersion: 2
-        x: 2380
-        y: 2604
-        width: 432
-        height: 528
+        x: 240
+        y: 994
+        width: 220
+        height: 264
       alignment: 9
-      pivot: {x: 0.5208333, y: 0.008712121}
+      pivot: {x: 0.5318182, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tsugumi.stoop_04
       rect:
         serializedVersion: 2
-        x: 2816
-        y: 2604
-        width: 440
-        height: 528
+        x: 2
+        y: 1528
+        width: 222
+        height: 262
       alignment: 9
-      pivot: {x: 0.5318182, y: 0.0125}
+      pivot: {x: 0.5337838, y: 0.0106870225}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tsugumi.stoop_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1992
-        width: 444
-        height: 524
+        x: 936
+        y: 1262
+        width: 224
+        height: 262
       alignment: 9
-      pivot: {x: 0.5337838, y: 0.0106870225}
+      pivot: {x: 0.5379464, y: 0.01259542}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tsugumi.stoop_06
       rect:
         serializedVersion: 2
-        x: 452
-        y: 1992
-        width: 448
-        height: 524
+        x: 704
+        y: 1262
+        width: 228
+        height: 262
       alignment: 9
-      pivot: {x: 0.5379464, y: 0.01259542}
+      pivot: {x: 0.5482456, y: 0.014503817}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tsugumi.stoop_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1468
-        width: 452
-        height: 520
+        x: 238
+        y: 1262
+        width: 230
+        height: 262
       alignment: 9
-      pivot: {x: 0.5442478, y: 0.0088461535}
+      pivot: {x: 0.5478261, y: 0.014503817}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tsugumi.stoop_08
       rect:
         serializedVersion: 2
-        x: 904
-        y: 1992
-        width: 456
-        height: 524
+        x: 800
+        y: 678
+        width: 244
+        height: 276
       alignment: 9
-      pivot: {x: 0.5482456, y: 0.014503817}
+      pivot: {x: 0.5922131, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tsugumi.stoop_09
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 1992
-        width: 460
-        height: 524
+        x: 544
+        y: 678
+        width: 252
+        height: 288
       alignment: 9
-      pivot: {x: 0.5478261, y: 0.014503817}
+      pivot: {x: 0.61706346, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tsugumi.stoop_10
       rect:
         serializedVersion: 2
-        x: 984
-        y: 2580
-        width: 488
-        height: 552
+        x: 242
+        y: 2
+        width: 222
+        height: 342
       alignment: 9
-      pivot: {x: 0.5922131, y: 0.008333334}
+      pivot: {x: 0.6644144, y: 0.006725146}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tsugumi.stoop_11
       rect:
         serializedVersion: 2
-        x: 476
-        y: 2556
-        width: 504
-        height: 576
+        x: 2
+        y: 2
+        width: 236
+        height: 350
       alignment: 9
-      pivot: {x: 0.61706346, y: 0.007986112}
+      pivot: {x: 0.69067794, y: 0.008}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: tsugumi.stoop_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2520
-        width: 468
-        height: 612
+        x: 468
+        y: 2
+        width: 234
+        height: 340
       alignment: 9
-      pivot: {x: 0.6282051, y: 0.012418301}
+      pivot: {x: 0.6752137, y: 0.011176471}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: tsugumi.stoop_13
       rect:
         serializedVersion: 2
-        x: 480
-        y: 3788
-        width: 444
-        height: 684
+        x: 970
+        y: 2
+        width: 272
+        height: 320
       alignment: 9
-      pivot: {x: 0.6644144, y: 0.006725146}
+      pivot: {x: 0.5772059, y: 0.011875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: tsugumi.stoop_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3772
-        width: 472
-        height: 700
+        x: 2
+        y: 356
+        width: 282
+        height: 318
       alignment: 9
-      pivot: {x: 0.69067794, y: 0.008}
+      pivot: {x: 0.56028366, y: 0.010377359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: tsugumi.stoop_15
       rect:
         serializedVersion: 2
-        x: 928
-        y: 3792
-        width: 468
-        height: 680
+        x: 288
+        y: 356
+        width: 284
+        height: 316
       alignment: 9
-      pivot: {x: 0.6752137, y: 0.011176471}
+      pivot: {x: 0.55457747, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: tsugumi.stoop_16
       rect:
         serializedVersion: 2
-        x: 1400
-        y: 3812
-        width: 488
-        height: 660
+        x: 576
+        y: 356
+        width: 272
+        height: 314
       alignment: 9
-      pivot: {x: 0.64959013, y: 0.01}
+      pivot: {x: 0.5625, y: 0.007324841}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: tsugumi.stoop_17
       rect:
         serializedVersion: 2
-        x: 2416
-        y: 3832
-        width: 544
-        height: 640
+        x: 852
+        y: 356
+        width: 262
+        height: 314
       alignment: 9
-      pivot: {x: 0.5772059, y: 0.011875}
+      pivot: {x: 0.5687023, y: 0.010509554}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: tsugumi.stoop_18
       rect:
         serializedVersion: 2
-        x: 2964
-        y: 3836
-        width: 564
-        height: 636
+        x: 2
+        y: 678
+        width: 254
+        height: 312
       alignment: 9
-      pivot: {x: 0.56028366, y: 0.010377359}
+      pivot: {x: 0.57086617, y: 0.007371795}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: tsugumi.stoop_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3136
-        width: 568
-        height: 632
+        x: 706
+        y: 2
+        width: 260
+        height: 326
       alignment: 9
-      pivot: {x: 0.55457747, y: 0.007278481}
+      pivot: {x: 0.50384617, y: 0.0101227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: tsugumi.stoop_20
       rect:
         serializedVersion: 2
-        x: 576
-        y: 3136
-        width: 568
-        height: 632
+        x: 260
+        y: 678
+        width: 280
+        height: 308
       alignment: 9
-      pivot: {x: 0.5528169, y: 0.010443038}
+      pivot: {x: 0.39107144, y: 0.012337662}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: tsugumi.stoop_21
       rect:
         serializedVersion: 2
-        x: 1148
-        y: 3140
-        width: 544
-        height: 628
+        x: 232
+        y: 2538
+        width: 320
+        height: 230
       alignment: 9
-      pivot: {x: 0.5625, y: 0.007324841}
+      pivot: {x: 0.428125, y: -0.12695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: tsugumi.stoop_22
       rect:
         serializedVersion: 2
-        x: 1696
-        y: 3140
-        width: 524
-        height: 628
+        x: 882
+        y: 2538
+        width: 324
+        height: 208
       alignment: 9
-      pivot: {x: 0.5687023, y: 0.010509554}
+      pivot: {x: 0.49537036, y: -0.04423077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: tsugumi.stoop_23
       rect:
         serializedVersion: 2
-        x: 2224
-        y: 3144
-        width: 508
-        height: 624
+        x: 556
+        y: 2538
+        width: 322
+        height: 214
       alignment: 9
-      pivot: {x: 0.57086617, y: 0.007371795}
+      pivot: {x: 0.49223602, y: 0.0317757}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: tsugumi.stoop_24
       rect:
         serializedVersion: 2
-        x: 2736
-        y: 3144
-        width: 496
-        height: 624
+        x: 2
+        y: 1794
+        width: 280
+        height: 252
       alignment: 9
-      pivot: {x: 0.6108871, y: 0.012179487}
+      pivot: {x: 0.43214285, y: 0.056746032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,164 +678,10 @@ TextureImporter:
       name: tsugumi.stoop_25
       rect:
         serializedVersion: 2
-        x: 1892
-        y: 3820
-        width: 520
-        height: 652
-      alignment: 9
-      pivot: {x: 0.50384617, y: 0.0101227}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 86b8327f959a0e442bbf556a653ea8ab
-      internalID: 632956405
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_26
-      rect:
-        serializedVersion: 2
-        x: 3236
-        y: 3152
-        width: 560
-        height: 616
-      alignment: 9
-      pivot: {x: 0.39107144, y: 0.012337662}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 827f6aaa946151941b359cd994cbe7f4
-      internalID: -979179515
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_27
-      rect:
-        serializedVersion: 2
-        x: 1528
-        y: 16
-        width: 640
-        height: 460
-      alignment: 9
-      pivot: {x: 0.428125, y: -0.12695652}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4d8b0009c9aa7f543aea4aa305403b2f
-      internalID: -436231217
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_28
-      rect:
-        serializedVersion: 2
-        x: 2820
-        y: 60
-        width: 648
-        height: 416
-      alignment: 9
-      pivot: {x: 0.49537036, y: -0.04423077}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 215f54b61d116fe44a902882d0c01477
-      internalID: -671711086
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_29
-      rect:
-        serializedVersion: 2
-        x: 2172
-        y: 48
-        width: 644
-        height: 428
-      alignment: 9
-      pivot: {x: 0.49223602, y: 0.0317757}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 373ce43e40f282c429b4aba3b4ba4988
-      internalID: 1489240362
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_30
-      rect:
-        serializedVersion: 2
-        x: 916
-        y: 12
-        width: 608
-        height: 464
-      alignment: 9
-      pivot: {x: 0.47203946, y: 0.059482757}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 55e135eb3ce2dd74f8182e625974a7b5
-      internalID: -78446540
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_31
-      rect:
-        serializedVersion: 2
-        x: 2744
-        y: 1484
-        width: 560
-        height: 504
-      alignment: 9
-      pivot: {x: 0.43214285, y: 0.056746032}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f657c5921dfa23442808dc0c8b59874d
-      internalID: 884102800
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_32
-      rect:
-        serializedVersion: 2
-        x: 904
-        y: 972
-        width: 504
-        height: 492
+        x: 740
+        y: 1794
+        width: 252
+        height: 246
       alignment: 9
       pivot: {x: 0.4047619, y: 0.009349594}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0f652f2d12bdbd4a8621a38655e3a4f
-      internalID: 640560522
+      spriteID: 67906bec2781c24478e2c1a59b8b96a8
+      internalID: -1742926106
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_33
+      name: tsugumi.stoop_26
       rect:
         serializedVersion: 2
-        x: 1868
-        y: 976
-        width: 488
-        height: 488
+        x: 2
+        y: 2050
+        width: 244
+        height: 244
       alignment: 9
       pivot: {x: 0.40778688, y: 0.015573771}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af1003872bdc57a46ae9b3cd2fca5924
-      internalID: 776327324
+      spriteID: d7e4d86dbe424804b8484330fdc00a88
+      internalID: -67646126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_34
+      name: tsugumi.stoop_27
       rect:
         serializedVersion: 2
-        x: 4
-        y: 480
-        width: 472
-        height: 476
+        x: 716
+        y: 2050
+        width: 236
+        height: 238
       alignment: 9
       pivot: {x: 0.4131356, y: 0.009663866}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c26381f7929694445bf41859b4961ba2
-      internalID: 2053119647
+      spriteID: 7589b383276dc9e418a8dd32a2d9da83
+      internalID: -745177122
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_35
+      name: tsugumi.stoop_28
       rect:
         serializedVersion: 2
-        x: 480
-        y: 480
-        width: 460
-        height: 476
-      alignment: 9
-      pivot: {x: 0.4347826, y: 0.013865546}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1f9219dce94a67a49a24a3ab5bbbfc81
-      internalID: 1194974371
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_36
-      rect:
-        serializedVersion: 2
-        x: 944
-        y: 480
-        width: 456
-        height: 476
+        x: 956
+        y: 2050
+        width: 228
+        height: 238
       alignment: 9
       pivot: {x: 0.4385965, y: 0.011764706}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 831216119e8acca4eb0d69839405509f
-      internalID: -1689462354
+      spriteID: f779c7f6c49a5fb47b846b007462a89b
+      internalID: -821127949
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_37
+      name: tsugumi.stoop_29
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 976
-        width: 460
-        height: 488
+        x: 250
+        y: 2050
+        width: 230
+        height: 244
       alignment: 9
       pivot: {x: 0.4478261, y: 0.00942623}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b34c9e62ed44cd847b342ca3d581d9fd
-      internalID: -178753777
+      spriteID: fc68678059f501448800e56f02a07f43
+      internalID: -366301122
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_38
+      name: tsugumi.stoop_30
       rect:
         serializedVersion: 2
-        x: 3308
-        y: 1484
-        width: 460
-        height: 504
-      alignment: 9
-      pivot: {x: 0.45434782, y: 0.015079365}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 468d22565e02d504d817ca3003ddcc44
-      internalID: -1946026432
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_39
-      rect:
-        serializedVersion: 2
-        x: 1404
-        y: 484
-        width: 492
-        height: 472
+        x: 2
+        y: 2298
+        width: 246
+        height: 236
       alignment: 9
       pivot: {x: 0.49390244, y: 0.009745763}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5fbb3026f6ad2ed49a3f8467be3c65a6
-      internalID: 1338801800
+      spriteID: 96839584412252a499430e327cea145b
+      internalID: -31400701
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_40
+      name: tsugumi.stoop_31
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 484
-        width: 492
-        height: 472
+        x: 252
+        y: 2298
+        width: 246
+        height: 236
       alignment: 9
       pivot: {x: 0.49593496, y: 0.013983051}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8aa9c4e79ea90e246ab2717433e91b4e
-      internalID: -526081540
+      spriteID: 8cb1975353b6a3c49bbd2b61157a5558
+      internalID: 407453457
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_41
+      name: tsugumi.stoop_32
       rect:
         serializedVersion: 2
-        x: 2396
-        y: 484
-        width: 484
-        height: 472
+        x: 502
+        y: 2298
+        width: 242
+        height: 236
       alignment: 9
       pivot: {x: 0.4855372, y: 0.013983051}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b0b7f0c9cc63cd1409983e49991608c7
-      internalID: 224276882
+      spriteID: 1e288b1f38ba1504ab91917038e4de31
+      internalID: -1165707073
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_42
+      name: tsugumi.stoop_33
       rect:
         serializedVersion: 2
-        x: 2884
-        y: 484
-        width: 468
-        height: 472
+        x: 748
+        y: 2298
+        width: 234
+        height: 236
       alignment: 9
       pivot: {x: 0.4679487, y: 0.016101696}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d9c7862de6d4184ebee6a9425e0a749
-      internalID: -793234132
+      spriteID: 97e3e7af579e5e24e9c326accd860ec8
+      internalID: 793172842
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_43
+      name: tsugumi.stoop_34
       rect:
         serializedVersion: 2
-        x: 3356
-        y: 484
-        width: 456
-        height: 472
-      alignment: 9
-      pivot: {x: 0.44956142, y: 0.016101696}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d41b409b02a74d04284ed228d9013541
-      internalID: -1962208682
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_44
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 452
-        height: 472
+        x: 986
+        y: 2298
+        width: 226
+        height: 236
       alignment: 9
       pivot: {x: 0.42256638, y: 0.013983051}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ce32a58adc414c488c07bd14f626b15
-      internalID: -1320624088
+      spriteID: 6bc7e36699686884a8b7a8c7c9baac34
+      internalID: -1362829407
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_45
+      name: tsugumi.stoop_35
       rect:
         serializedVersion: 2
-        x: 460
-        y: 4
-        width: 452
-        height: 472
+        x: 2
+        y: 2538
+        width: 226
+        height: 236
       alignment: 9
       pivot: {x: 0.41371682, y: 0.009745763}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3050afc8bf3695488d84691d97c4512
-      internalID: -599561121
+      spriteID: a77a4c68a0c9f624a9821106f8548a49
+      internalID: -1822898731
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_46
+      name: tsugumi.stoop_36
       rect:
         serializedVersion: 2
-        x: 3284
-        y: 984
-        width: 456
-        height: 480
+        x: 484
+        y: 2050
+        width: 228
+        height: 240
       alignment: 9
       pivot: {x: 0.4122807, y: 0.015833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d1ae931ccc6e93c45ad0c82fd3947991
-      internalID: -340338247
+      spriteID: ce77fc591c4aa81459d20537f369d740
+      internalID: -2125980765
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_47
+      name: tsugumi.stoop_37
       rect:
         serializedVersion: 2
-        x: 2824
-        y: 980
-        width: 456
-        height: 484
-      alignment: 9
-      pivot: {x: 0.41885966, y: 0.013636364}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3178065cb7e7bfb4ea3aeeb3b09cd84b
-      internalID: 1040350593
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_48
-      rect:
-        serializedVersion: 2
-        x: 1412
-        y: 972
-        width: 452
-        height: 492
+        x: 996
+        y: 1794
+        width: 226
+        height: 246
       alignment: 9
       pivot: {x: 0.43362832, y: 0.015447155}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15d411af30c6e55419c7f15877e1422a
-      internalID: 156723036
+      spriteID: c0ad96fed382ccd43ad92c0571715a05
+      internalID: 1508469409
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_49
+      name: tsugumi.stoop_38
       rect:
         serializedVersion: 2
-        x: 452
-        y: 968
-        width: 448
-        height: 496
+        x: 512
+        y: 1794
+        width: 224
+        height: 248
       alignment: 9
       pivot: {x: 0.45089287, y: 0.009274193}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48659f636e46ae64cbf30ab4ffda815a
-      internalID: 1480132449
+      spriteID: 3b7e9446b8780194a87ba99d8f144364
+      internalID: -348139434
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_50
+      name: tsugumi.stoop_39
       rect:
         serializedVersion: 2
-        x: 4
-        y: 960
-        width: 444
-        height: 504
+        x: 286
+        y: 1794
+        width: 222
+        height: 252
       alignment: 9
       pivot: {x: 0.4707207, y: 0.015079365}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ffd150294b193f49ae9836e68ad8979
-      internalID: 781118746
+      spriteID: f0c66e21e642dfc4294befc79ae69ef2
+      internalID: 863604662
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_51
+      name: tsugumi.stoop_40
       rect:
         serializedVersion: 2
-        x: 1848
-        y: 1480
-        width: 444
-        height: 508
+        x: 928
+        y: 1528
+        width: 222
+        height: 254
       alignment: 9
       pivot: {x: 0.48873875, y: 0.01496063}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,42 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e769c26662dc844f83e2e651e3b654a
-      internalID: 1939866284
+      spriteID: 3b0af128209f09f4aacfecc45724779d
+      internalID: 252909194
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_52
+      name: tsugumi.stoop_41
       rect:
         serializedVersion: 2
-        x: 2296
-        y: 1480
-        width: 444
-        height: 508
-      alignment: 9
-      pivot: {x: 0.5067568, y: 0.011023622}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bcc7ff17b978d6a42bd5d102e304a998
-      internalID: -1941379264
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_53
-      rect:
-        serializedVersion: 2
-        x: 1392
-        y: 1476
-        width: 452
-        height: 512
+        x: 698
+        y: 1528
+        width: 226
+        height: 256
       alignment: 9
       pivot: {x: 0.5199115, y: 0.012890625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31aec879fb3a773468bb578928b6f35a
-      internalID: -506496684
+      spriteID: 5ee9a3842ce2f434f8162ff06914b258
+      internalID: 1003119998
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_54
+      name: tsugumi.stoop_42
       rect:
         serializedVersion: 2
-        x: 928
-        y: 1472
-        width: 460
-        height: 516
+        x: 464
+        y: 1528
+        width: 230
+        height: 258
       alignment: 9
       pivot: {x: 0.5282609, y: 0.010852713}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3833a0971005b3f44949cc6840456ab9
-      internalID: 210966838
+      spriteID: 28069bc87b7c4ec4b9b97a9e1e5f4ec0
+      internalID: -169194805
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_55
+      name: tsugumi.stoop_43
       rect:
         serializedVersion: 2
-        x: 460
-        y: 1468
-        width: 464
-        height: 520
+        x: 228
+        y: 1528
+        width: 232
+        height: 260
       alignment: 9
       pivot: {x: 0.5280172, y: 0.01076923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 616e4d00fa3768f4ea817433ac2b9dce
-      internalID: 1583949565
+      spriteID: 65208e99944eaab4194701ec38ab2336
+      internalID: -1420472975
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_56
+      name: tsugumi.stoop_44
       rect:
         serializedVersion: 2
-        x: 1828
-        y: 1992
-        width: 464
-        height: 524
+        x: 684
+        y: 994
+        width: 232
+        height: 262
       alignment: 9
       pivot: {x: 0.5237069, y: 0.014503817}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d474cf684aa679479d43217838f882a
-      internalID: -2123333282
+      spriteID: 2757a20044bb49e4d85dc9963a96866b
+      internalID: -1581086372
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_57
+      name: tsugumi.stoop_45
       rect:
         serializedVersion: 2
-        x: 2296
-        y: 1992
-        width: 464
-        height: 524
-      alignment: 9
-      pivot: {x: 0.51724136, y: 0.0106870225}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6a640ea195f21e64f8c33abd825db7d5
-      internalID: 1357296092
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.stoop_58
-      rect:
-        serializedVersion: 2
-        x: 2764
-        y: 1992
-        width: 464
-        height: 524
+        x: 920
+        y: 994
+        width: 232
+        height: 262
       alignment: 9
       pivot: {x: 0.5064655, y: 0.008778626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0e973575cea0564ebc3657694e24c77
-      internalID: -2113695204
+      spriteID: 120c01508f54a994ab44098bcbdeb914
+      internalID: -1571019309
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.stoop_59
+      name: tsugumi.stoop_46
       rect:
         serializedVersion: 2
-        x: 3232
-        y: 1992
-        width: 464
-        height: 524
+        x: 2
+        y: 1262
+        width: 232
+        height: 262
       alignment: 9
       pivot: {x: 0.49568966, y: 0.008778626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,8 +1152,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d372ca8295116da47b3d103f5656f39c
-      internalID: 970536942
+      spriteID: 4a37dd21e0bf0f847b88776fceb163a2
+      internalID: 321164685
       vertices: []
       indices: 
       edges: []
@@ -1470,41 +1197,28 @@ TextureImporter:
       tsugumi.stoop_22: 48158300
       tsugumi.stoop_23: -1065114730
       tsugumi.stoop_24: -1170251828
-      tsugumi.stoop_25: 632956405
-      tsugumi.stoop_26: -979179515
-      tsugumi.stoop_27: -436231217
-      tsugumi.stoop_28: -671711086
-      tsugumi.stoop_29: 1489240362
-      tsugumi.stoop_30: -78446540
-      tsugumi.stoop_31: 884102800
-      tsugumi.stoop_32: 640560522
-      tsugumi.stoop_33: 776327324
-      tsugumi.stoop_34: 2053119647
-      tsugumi.stoop_35: 1194974371
-      tsugumi.stoop_36: -1689462354
-      tsugumi.stoop_37: -178753777
-      tsugumi.stoop_38: -1946026432
-      tsugumi.stoop_39: 1338801800
-      tsugumi.stoop_40: -526081540
-      tsugumi.stoop_41: 224276882
-      tsugumi.stoop_42: -793234132
-      tsugumi.stoop_43: -1962208682
-      tsugumi.stoop_44: -1320624088
-      tsugumi.stoop_45: -599561121
-      tsugumi.stoop_46: -340338247
-      tsugumi.stoop_47: 1040350593
-      tsugumi.stoop_48: 156723036
-      tsugumi.stoop_49: 1480132449
-      tsugumi.stoop_50: 781118746
-      tsugumi.stoop_51: 1939866284
-      tsugumi.stoop_52: -1941379264
-      tsugumi.stoop_53: -506496684
-      tsugumi.stoop_54: 210966838
-      tsugumi.stoop_55: 1583949565
-      tsugumi.stoop_56: -2123333282
-      tsugumi.stoop_57: 1357296092
-      tsugumi.stoop_58: -2113695204
-      tsugumi.stoop_59: 970536942
+      tsugumi.stoop_25: -1742926106
+      tsugumi.stoop_26: -67646126
+      tsugumi.stoop_27: -745177122
+      tsugumi.stoop_28: -821127949
+      tsugumi.stoop_29: -366301122
+      tsugumi.stoop_30: -31400701
+      tsugumi.stoop_31: 407453457
+      tsugumi.stoop_32: -1165707073
+      tsugumi.stoop_33: 793172842
+      tsugumi.stoop_34: -1362829407
+      tsugumi.stoop_35: -1822898731
+      tsugumi.stoop_36: -2125980765
+      tsugumi.stoop_37: 1508469409
+      tsugumi.stoop_38: -348139434
+      tsugumi.stoop_39: 863604662
+      tsugumi.stoop_40: 252909194
+      tsugumi.stoop_41: 1003119998
+      tsugumi.stoop_42: -169194805
+      tsugumi.stoop_43: -1420472975
+      tsugumi.stoop_44: -1581086372
+      tsugumi.stoop_45: -1571019309
+      tsugumi.stoop_46: 321164685
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

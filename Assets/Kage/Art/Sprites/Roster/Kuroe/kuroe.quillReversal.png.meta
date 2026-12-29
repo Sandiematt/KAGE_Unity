@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kuroe.quillReversal_00
       rect:
         serializedVersion: 2
-        x: 584
-        y: 4396
-        width: 588
-        height: 556
+        x: 2
+        y: 718
+        width: 294
+        height: 278
       alignment: 9
       pivot: {x: 0.52210885, y: 0.00647482}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kuroe.quillReversal_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3316
-        width: 612
-        height: 528
+        x: 2
+        y: 1270
+        width: 306
+        height: 264
       alignment: 9
       pivot: {x: 0.5555556, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kuroe.quillReversal_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2304
-        width: 628
-        height: 484
+        x: 324
+        y: 1538
+        width: 316
+        height: 240
       alignment: 9
-      pivot: {x: 0.6019108, y: 0.009504132}
+      pivot: {x: 0.62025315, y: 0.011666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kuroe.quillReversal_03
       rect:
         serializedVersion: 2
-        x: 1276
-        y: 2308
-        width: 632
-        height: 480
+        x: 644
+        y: 1538
+        width: 314
+        height: 240
       alignment: 9
-      pivot: {x: 0.62025315, y: 0.011666667}
+      pivot: {x: 0.6289809, y: 0.01375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kuroe.quillReversal_04
       rect:
         serializedVersion: 2
-        x: 1912
-        y: 2308
-        width: 628
-        height: 480
+        x: 962
+        y: 1538
+        width: 316
+        height: 238
       alignment: 9
-      pivot: {x: 0.6289809, y: 0.01375}
+      pivot: {x: 0.62974685, y: 0.007563025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kuroe.quillReversal_05
       rect:
         serializedVersion: 2
-        x: 1604
-        y: 1824
-        width: 632
-        height: 476
+        x: 2
+        y: 1784
+        width: 316
+        height: 238
       alignment: 9
-      pivot: {x: 0.62974685, y: 0.007563025}
+      pivot: {x: 0.636076, y: 0.009663866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kuroe.quillReversal_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1340
-        width: 632
-        height: 476
+        x: 322
+        y: 1784
+        width: 314
+        height: 238
       alignment: 9
-      pivot: {x: 0.6329114, y: 0.007563025}
+      pivot: {x: 0.64171976, y: 0.011764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -270,11 +283,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 1340
-        width: 632
-        height: 476
+        y: 1784
+        width: 314
+        height: 238
       alignment: 9
-      pivot: {x: 0.636076, y: 0.009663866}
+      pivot: {x: 0.64490443, y: 0.011764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kuroe.quillReversal_08
       rect:
         serializedVersion: 2
-        x: 1276
-        y: 1340
-        width: 628
-        height: 476
+        x: 958
+        y: 1784
+        width: 316
+        height: 236
       alignment: 9
-      pivot: {x: 0.64171976, y: 0.011764706}
+      pivot: {x: 0.51898736, y: 0.009745763}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kuroe.quillReversal_09
       rect:
         serializedVersion: 2
-        x: 1908
-        y: 1340
-        width: 628
-        height: 476
+        x: 2
+        y: 2026
+        width: 440
+        height: 230
       alignment: 9
-      pivot: {x: 0.64490443, y: 0.011764706}
+      pivot: {x: 0.35227272, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kuroe.quillReversal_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 864
-        width: 632
-        height: 472
+        x: 868
+        y: 2026
+        width: 406
+        height: 220
       alignment: 9
-      pivot: {x: 0.51898736, y: 0.009745763}
+      pivot: {x: 0.28817734, y: 0.010454546}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kuroe.quillReversal_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1820
-        width: 736
-        height: 480
+        x: 736
+        y: 2
+        width: 338
+        height: 316
       alignment: 9
-      pivot: {x: 0.3980978, y: 0.011666667}
+      pivot: {x: 0.32692307, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kuroe.quillReversal_12
       rect:
         serializedVersion: 2
-        x: 640
-        y: 876
-        width: 880
-        height: 460
+        x: 2
+        y: 2
+        width: 212
+        height: 414
       alignment: 9
-      pivot: {x: 0.35227272, y: 0.01}
+      pivot: {x: 0.5990566, y: 0.007971015}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kuroe.quillReversal_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 420
-        width: 812
-        height: 440
+        x: 488
+        y: 2
+        width: 244
+        height: 338
       alignment: 9
-      pivot: {x: 0.28817734, y: 0.010454546}
+      pivot: {x: 0.63114756, y: 0.008284024}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kuroe.quillReversal_14
       rect:
         serializedVersion: 2
-        x: 1864
-        y: 5744
-        width: 676
-        height: 632
+        x: 694
+        y: 420
+        width: 290
+        height: 290
       alignment: 9
-      pivot: {x: 0.32692307, y: 0.007278481}
+      pivot: {x: 0.6431034, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kuroe.quillReversal_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5548
-        width: 424
-        height: 828
+        x: 312
+        y: 1270
+        width: 338
+        height: 262
       alignment: 9
-      pivot: {x: 0.5990566, y: 0.007971015}
+      pivot: {x: 0.5887574, y: 0.01259542}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kuroe.quillReversal_16
       rect:
         serializedVersion: 2
-        x: 432
-        y: 5608
-        width: 400
-        height: 768
+        x: 2
+        y: 420
+        width: 374
+        height: 294
       alignment: 9
-      pivot: {x: 0.6225, y: 0.0072916667}
+      pivot: {x: 0.4959893, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kuroe.quillReversal_17
       rect:
         serializedVersion: 2
-        x: 1372
-        y: 5700
-        width: 488
-        height: 676
+        x: 218
+        y: 2
+        width: 266
+        height: 366
       alignment: 9
-      pivot: {x: 0.63114756, y: 0.008284024}
+      pivot: {x: 0.40601504, y: 0.004918033}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kuroe.quillReversal_18
       rect:
         serializedVersion: 2
-        x: 1380
-        y: 4964
-        width: 580
-        height: 580
+        x: 380
+        y: 420
+        width: 310
+        height: 294
       alignment: 9
-      pivot: {x: 0.6431034, y: 0.007931034}
+      pivot: {x: 0.38387096, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kuroe.quillReversal_19
       rect:
         serializedVersion: 2
-        x: 1264
-        y: 3320
-        width: 676
-        height: 524
+        x: 446
+        y: 2026
+        width: 418
+        height: 226
       alignment: 9
-      pivot: {x: 0.5887574, y: 0.01259542}
+      pivot: {x: 0.28588516, y: 0.007964602}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,142 +568,10 @@ TextureImporter:
       name: kuroe.quillReversal_20
       rect:
         serializedVersion: 2
-        x: 1944
-        y: 3324
-        width: 748
-        height: 520
-      alignment: 9
-      pivot: {x: 0.53475934, y: 0.012692308}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 01217bfdb0d536145ac6abfad7eb94e0
-      internalID: 97133967
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.quillReversal_21
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4956
-        width: 748
-        height: 588
-      alignment: 9
-      pivot: {x: 0.4959893, y: 0.006122449}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a5b6a6493c1b92b48949753b104f209f
-      internalID: 620956608
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.quillReversal_22
-      rect:
-        serializedVersion: 2
-        x: 836
-        y: 5644
-        width: 532
-        height: 732
-      alignment: 9
-      pivot: {x: 0.40601504, y: 0.004918033}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ad2fa39585390fb4cb30b178a0805d3c
-      internalID: 162531692
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.quillReversal_23
-      rect:
-        serializedVersion: 2
-        x: 756
-        y: 4956
-        width: 620
-        height: 588
-      alignment: 9
-      pivot: {x: 0.38387096, y: 0.006122449}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ff99551d38c319742936ce8f5e7f8683
-      internalID: -841251361
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.quillReversal_24
-      rect:
-        serializedVersion: 2
-        x: 744
-        y: 1820
-        width: 856
-        height: 480
-      alignment: 9
-      pivot: {x: 0.27803737, y: 0.01375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d1e2b40dacf824746a7304d68fac0fc6
-      internalID: 717447045
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.quillReversal_25
-      rect:
-        serializedVersion: 2
-        x: 1524
-        y: 884
-        width: 836
-        height: 452
-      alignment: 9
-      pivot: {x: 0.28588516, y: 0.007964602}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5c7b8ee6405196a43bb5a8887434460d
-      internalID: 107269133
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.quillReversal_26
-      rect:
-        serializedVersion: 2
-        x: 1540
-        y: 448
-        width: 816
-        height: 412
+        x: 364
+        y: 2260
+        width: 408
+        height: 206
       alignment: 9
       pivot: {x: 0.33700982, y: 0.013592233}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 498a6d169c975fa4784a56fc957068ff
-      internalID: -1202371761
+      spriteID: c123fc2a6c83d164e93910b01a8f520e
+      internalID: 1561484461
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_27
+      name: kuroe.quillReversal_21
       rect:
         serializedVersion: 2
-        x: 1596
-        y: 20
-        width: 832
-        height: 396
+        x: 2
+        y: 2478
+        width: 416
+        height: 198
       alignment: 9
       pivot: {x: 0.390625, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 851a9e838102d534fb7bf122b6eebd0f
-      internalID: 1581060920
+      spriteID: 6df40fcfc27021b46a1d7e4cf1057ef1
+      internalID: -313944349
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_28
+      name: kuroe.quillReversal_22
       rect:
         serializedVersion: 2
-        x: 784
-        y: 12
-        width: 808
-        height: 404
-      alignment: 9
-      pivot: {x: 0.3960396, y: 0.016336633}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 75b0be616c918f94baea8100f304b4f0
-      internalID: -1730291003
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.quillReversal_29
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 776
-        height: 412
+        x: 776
+        y: 2260
+        width: 388
+        height: 206
       alignment: 9
       pivot: {x: 0.39819586, y: 0.013592233}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b4062b8ddb836ef4c8b442a82202b143
-      internalID: 216574764
+      spriteID: e89354dd652417444882954da6c5af15
+      internalID: -1134735746
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_30
+      name: kuroe.quillReversal_23
       rect:
         serializedVersion: 2
-        x: 820
-        y: 432
-        width: 716
-        height: 428
+        x: 2
+        y: 2260
+        width: 358
+        height: 214
       alignment: 9
       pivot: {x: 0.38268158, y: 0.008411215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 090971990c7f7784fb9b5086715729b4
-      internalID: -1549763148
+      spriteID: 6c74b5798a5a851439d0efc7198777fc
+      internalID: 203208
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_31
+      name: kuroe.quillReversal_24
       rect:
         serializedVersion: 2
-        x: 636
-        y: 2304
-        width: 636
-        height: 484
+        x: 2
+        y: 1538
+        width: 318
+        height: 242
       alignment: 9
       pivot: {x: 0.3600629, y: 0.009504132}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91e2769ad7017fd4da1c17de6065b44a
-      internalID: 689612279
+      spriteID: a2abb24318625744f83abca30d9303d1
+      internalID: -1764000648
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_32
+      name: kuroe.quillReversal_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3848
-        width: 632
-        height: 540
+        x: 892
+        y: 718
+        width: 316
+        height: 270
       alignment: 9
       pivot: {x: 0.3908228, y: 0.012222222}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 97999622a86a5d94a955e7ac884d8b40
-      internalID: 611653165
+      spriteID: 237788997664a68458a89459a4d4628f
+      internalID: 2079246550
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_33
+      name: kuroe.quillReversal_26
       rect:
         serializedVersion: 2
-        x: 620
-        y: 3316
-        width: 640
-        height: 528
+        x: 960
+        y: 1000
+        width: 320
+        height: 264
       alignment: 9
       pivot: {x: 0.421875, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b86a42c09dc51864d8f1854d1b30ac2f
-      internalID: 646781830
+      spriteID: 5edb5e83ed193b24484d4072786ee07a
+      internalID: -196683380
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_34
+      name: kuroe.quillReversal_27
       rect:
         serializedVersion: 2
-        x: 1880
-        y: 2804
-        width: 632
-        height: 508
-      alignment: 9
-      pivot: {x: 0.43037975, y: 0.007086614}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 16bc37baf6055f04984a40d98cbac86a
-      internalID: -1889953729
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.quillReversal_35
-      rect:
-        serializedVersion: 2
-        x: 1224
-        y: 2796
-        width: 652
-        height: 516
+        x: 958
+        y: 1270
+        width: 326
+        height: 258
       alignment: 9
       pivot: {x: 0.44018406, y: 0.010852713}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c92414c0993a83e46be19b1921a6dda4
-      internalID: 963563913
+      spriteID: 11de1caeb0e844e4b9747223bc4ad485
+      internalID: -1803976118
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_36
+      name: kuroe.quillReversal_28
       rect:
         serializedVersion: 2
-        x: 640
-        y: 3856
-        width: 660
-        height: 532
+        x: 2
+        y: 1000
+        width: 330
+        height: 266
       alignment: 9
       pivot: {x: 0.45, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 072fac9d807c4cb44aad77390e0a7380
-      internalID: 973656364
+      spriteID: c2b0270a609025f42a316fd54f45c69e
+      internalID: 1184055524
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_37
+      name: kuroe.quillReversal_29
       rect:
         serializedVersion: 2
-        x: 1304
-        y: 3856
-        width: 640
-        height: 532
+        x: 336
+        y: 1000
+        width: 320
+        height: 266
       alignment: 9
       pivot: {x: 0.4453125, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1485152e6fda8fd4196f20933cfab614
-      internalID: -479876907
+      spriteID: 66c2b2160cf60064188e17e092ca4292
+      internalID: -1365344254
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_38
+      name: kuroe.quillReversal_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2792
-        width: 612
-        height: 520
-      alignment: 9
-      pivot: {x: 0.43464053, y: 0.0088461535}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 03a9e669d94fcbd4ab72b4abd4283544
-      internalID: 1560911194
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.quillReversal_39
-      rect:
-        serializedVersion: 2
-        x: 620
-        y: 2792
-        width: 600
-        height: 520
+        x: 654
+        y: 1270
+        width: 300
+        height: 260
       alignment: 9
       pivot: {x: 0.435, y: 0.0088461535}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c8e5036f7cff684c932064619fad93c
-      internalID: -1332426247
+      spriteID: f0a3265d10be4334390c36d1ea740940
+      internalID: -168062949
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_40
+      name: kuroe.quillReversal_31
       rect:
         serializedVersion: 2
-        x: 1948
-        y: 3856
-        width: 592
-        height: 532
+        x: 660
+        y: 1000
+        width: 296
+        height: 266
       alignment: 9
       pivot: {x: 0.4375, y: 0.012406015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 49d28c0c1469fee458caf276eefc07b3
-      internalID: -1246680870
+      spriteID: 00d863435eb4b9c42855d1656d2c8d53
+      internalID: 1131030033
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_41
+      name: kuroe.quillReversal_32
       rect:
         serializedVersion: 2
-        x: 1760
-        y: 4408
-        width: 588
-        height: 544
+        x: 594
+        y: 718
+        width: 294
+        height: 272
       alignment: 9
       pivot: {x: 0.44217688, y: 0.012132353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08d69c06d55c9424a9c7b3d78de0f21c
-      internalID: 777094303
+      spriteID: e15e098fd17e77448b1b6a7dadcbff1c
+      internalID: -1032607775
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_42
+      name: kuroe.quillReversal_33
       rect:
         serializedVersion: 2
-        x: 1176
-        y: 4400
-        width: 580
-        height: 552
+        x: 300
+        y: 718
+        width: 290
+        height: 276
       alignment: 9
       pivot: {x: 0.44827586, y: 0.006521739}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0808328ded616ba42b366d8ce4bed53e
-      internalID: -518363478
+      spriteID: 53382d76249d7c14281446daf6b6515f
+      internalID: -1039783362
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.quillReversal_43
+      name: kuroe.quillReversal_34
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4392
-        width: 576
-        height: 560
-      alignment: 9
-      pivot: {x: 0.4548611, y: 0.008214286}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3d24af95d2cf88743a8a32cf38a7c5f0
-      internalID: -1502392258
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.quillReversal_44
-      rect:
-        serializedVersion: 2
-        x: 1964
-        y: 4980
-        width: 576
-        height: 564
+        x: 988
+        y: 420
+        width: 288
+        height: 282
       alignment: 9
       pivot: {x: 0.46180555, y: 0.008156029}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,8 +888,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e39207f1e26dcaa4c864a5889185e4a2
-      internalID: -1032672627
+      spriteID: b71eb0635c974424b9d1262a04460109
+      internalID: -1008051115
       vertices: []
       indices: 
       edges: []
@@ -1135,31 +928,21 @@ TextureImporter:
       kuroe.quillReversal_17: 1684877357
       kuroe.quillReversal_18: 1070803969
       kuroe.quillReversal_19: -1845181012
-      kuroe.quillReversal_20: 97133967
-      kuroe.quillReversal_21: 620956608
-      kuroe.quillReversal_22: 162531692
-      kuroe.quillReversal_23: -841251361
-      kuroe.quillReversal_24: 717447045
-      kuroe.quillReversal_25: 107269133
-      kuroe.quillReversal_26: -1202371761
-      kuroe.quillReversal_27: 1581060920
-      kuroe.quillReversal_28: -1730291003
-      kuroe.quillReversal_29: 216574764
-      kuroe.quillReversal_30: -1549763148
-      kuroe.quillReversal_31: 689612279
-      kuroe.quillReversal_32: 611653165
-      kuroe.quillReversal_33: 646781830
-      kuroe.quillReversal_34: -1889953729
-      kuroe.quillReversal_35: 963563913
-      kuroe.quillReversal_36: 973656364
-      kuroe.quillReversal_37: -479876907
-      kuroe.quillReversal_38: 1560911194
-      kuroe.quillReversal_39: -1332426247
-      kuroe.quillReversal_40: -1246680870
-      kuroe.quillReversal_41: 777094303
-      kuroe.quillReversal_42: -518363478
-      kuroe.quillReversal_43: -1502392258
-      kuroe.quillReversal_44: -1032672627
+      kuroe.quillReversal_20: 1561484461
+      kuroe.quillReversal_21: -313944349
+      kuroe.quillReversal_22: -1134735746
+      kuroe.quillReversal_23: 203208
+      kuroe.quillReversal_24: -1764000648
+      kuroe.quillReversal_25: 2079246550
+      kuroe.quillReversal_26: -196683380
+      kuroe.quillReversal_27: -1803976118
+      kuroe.quillReversal_28: 1184055524
+      kuroe.quillReversal_29: -1365344254
+      kuroe.quillReversal_30: -168062949
+      kuroe.quillReversal_31: 1131030033
+      kuroe.quillReversal_32: -1032607775
+      kuroe.quillReversal_33: -1039783362
+      kuroe.quillReversal_34: -1008051115
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

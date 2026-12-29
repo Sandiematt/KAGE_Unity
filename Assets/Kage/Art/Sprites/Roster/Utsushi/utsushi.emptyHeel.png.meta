@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: utsushi.emptyHeel_00
       rect:
         serializedVersion: 2
-        x: 5604
-        y: 592
-        width: 460
-        height: 568
+        x: 592
+        y: 1258
+        width: 230
+        height: 284
       alignment: 9
       pivot: {x: 0.4695652, y: 0.008098591}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: utsushi.emptyHeel_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 576
-        width: 404
-        height: 584
+        x: 2
+        y: 672
+        width: 202
+        height: 292
       alignment: 9
       pivot: {x: 0.53960395, y: 0.009589041}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: utsushi.emptyHeel_02
       rect:
         serializedVersion: 2
-        x: 6068
-        y: 592
-        width: 340
-        height: 568
+        x: 1048
+        y: 1258
+        width: 170
+        height: 284
       alignment: 9
       pivot: {x: 0.57058823, y: 0.008098591}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: utsushi.emptyHeel_03
       rect:
         serializedVersion: 2
-        x: 3180
-        y: 1256
-        width: 288
-        height: 616
+        x: 260
+        y: 360
+        width: 200
+        height: 300
       alignment: 9
-      pivot: {x: 0.6458333, y: 0.010714286}
+      pivot: {x: 0.6225, y: 0.0076666665}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: utsushi.emptyHeel_04
       rect:
         serializedVersion: 2
-        x: 3984
-        y: 1272
-        width: 400
-        height: 600
+        x: 2
+        y: 360
+        width: 254
+        height: 308
       alignment: 9
-      pivot: {x: 0.6225, y: 0.0076666665}
+      pivot: {x: 0.5728347, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: utsushi.emptyHeel_05
       rect:
         serializedVersion: 2
-        x: 3472
-        y: 1256
-        width: 508
-        height: 616
+        x: 224
+        y: 2
+        width: 278
+        height: 314
       alignment: 9
-      pivot: {x: 0.5728347, y: 0.010714286}
+      pivot: {x: 0.54856116, y: 0.010509554}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: utsushi.emptyHeel_06
       rect:
         serializedVersion: 2
-        x: 444
-        y: 1244
-        width: 556
-        height: 628
+        x: 506
+        y: 2
+        width: 278
+        height: 314
       alignment: 9
-      pivot: {x: 0.54856116, y: 0.010509554}
+      pivot: {x: 0.544964, y: 0.008917198}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: utsushi.emptyHeel_07
       rect:
         serializedVersion: 2
-        x: 1004
-        y: 1244
-        width: 556
-        height: 628
+        x: 788
+        y: 2
+        width: 272
+        height: 312
       alignment: 9
-      pivot: {x: 0.544964, y: 0.008917198}
+      pivot: {x: 0.5882353, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: utsushi.emptyHeel_08
       rect:
         serializedVersion: 2
-        x: 1564
-        y: 1244
-        width: 552
-        height: 628
+        x: 1064
+        y: 2
+        width: 254
+        height: 312
       alignment: 9
-      pivot: {x: 0.54347825, y: 0.008917198}
+      pivot: {x: 0.6712598, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: utsushi.emptyHeel_09
       rect:
         serializedVersion: 2
-        x: 2120
-        y: 1248
-        width: 544
-        height: 624
+        x: 2
+        y: 2
+        width: 218
+        height: 354
       alignment: 9
-      pivot: {x: 0.5882353, y: 0.010576923}
+      pivot: {x: 0.8325688, y: 0.0050847456}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: utsushi.emptyHeel_10
       rect:
         serializedVersion: 2
-        x: 2668
-        y: 1248
-        width: 508
-        height: 624
+        x: 492
+        y: 672
+        width: 320
+        height: 290
       alignment: 9
-      pivot: {x: 0.6712598, y: 0.010576923}
+      pivot: {x: 0.553125, y: 0.0062068966}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: utsushi.emptyHeel_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1164
-        width: 436
-        height: 708
+        x: 956
+        y: 672
+        width: 344
+        height: 288
       alignment: 9
-      pivot: {x: 0.8325688, y: 0.0050847456}
+      pivot: {x: 0.48982558, y: 0.011458334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: utsushi.emptyHeel_12
       rect:
         serializedVersion: 2
-        x: 972
-        y: 580
-        width: 640
-        height: 580
+        x: 442
+        y: 968
+        width: 348
+        height: 284
       alignment: 9
-      pivot: {x: 0.553125, y: 0.0062068966}
+      pivot: {x: 0.48850575, y: 0.0063380282}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: utsushi.emptyHeel_13
       rect:
         serializedVersion: 2
-        x: 2832
-        y: 584
-        width: 680
-        height: 576
+        x: 794
+        y: 968
+        width: 348
+        height: 284
       alignment: 9
-      pivot: {x: 0.5132353, y: 0.00625}
+      pivot: {x: 0.49137932, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: utsushi.emptyHeel_14
       rect:
         serializedVersion: 2
-        x: 3516
-        y: 584
-        width: 688
-        height: 576
+        x: 2
+        y: 1546
+        width: 350
+        height: 282
       alignment: 9
-      pivot: {x: 0.48982558, y: 0.011458334}
+      pivot: {x: 0.49142858, y: 0.008156029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,20 +458,20 @@ TextureImporter:
       name: utsushi.emptyHeel_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 696
-        height: 568
+        x: 356
+        y: 1546
+        width: 350
+        height: 282
       alignment: 9
-      pivot: {x: 0.48850575, y: 0.0063380282}
+      pivot: {x: 0.49285713, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a3380629acc4ab4db29771f8fed40e9
-      internalID: 782772844
+      spriteID: e8811a0d01dfcd740bc24acfa979d043
+      internalID: -479670436
       vertices: []
       indices: 
       edges: []
@@ -467,98 +480,10 @@ TextureImporter:
       name: utsushi.emptyHeel_16
       rect:
         serializedVersion: 2
-        x: 704
-        y: 4
-        width: 696
-        height: 568
-      alignment: 9
-      pivot: {x: 0.49137932, y: 0.011619719}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e5cb916dbc55c63429d32aae715ef041
-      internalID: 1320995816
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.emptyHeel_17
-      rect:
-        serializedVersion: 2
-        x: 3016
-        y: 8
-        width: 700
-        height: 564
-      alignment: 9
-      pivot: {x: 0.49142858, y: 0.008156029}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 78a7682387b692f4e82e7f2278461380
-      internalID: 1163216690
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.emptyHeel_18
-      rect:
-        serializedVersion: 2
-        x: 3720
-        y: 8
-        width: 700
-        height: 564
-      alignment: 9
-      pivot: {x: 0.49285713, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 286b30d4afd904345800e2dce71dec5b
-      internalID: 2086083551
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.emptyHeel_19
-      rect:
-        serializedVersion: 2
-        x: 4424
-        y: 8
-        width: 700
-        height: 564
-      alignment: 9
-      pivot: {x: 0.49285713, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dced227e2bd2ef9458992054f0368ed8
-      internalID: -1669479459
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.emptyHeel_20
-      rect:
-        serializedVersion: 2
-        x: 5616
-        y: 12
-        width: 700
-        height: 560
+        x: 956
+        y: 1546
+        width: 350
+        height: 280
       alignment: 9
       pivot: {x: 0.49285713, y: 0.0064285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 356336c39179195489dadfec4b2f8c35
-      internalID: 424331586
+      spriteID: 6ab3afafc6f44954da7e94834e6bf3f8
+      internalID: -254820817
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_21
+      name: utsushi.emptyHeel_17
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 4
-        width: 688
-        height: 568
+        x: 2
+        y: 1258
+        width: 344
+        height: 284
       alignment: 9
       pivot: {x: 0.4883721, y: 0.0063380282}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ea7ba8a1b072d74ab063366649760c3
-      internalID: -1879190189
+      spriteID: 2adec04ad11e74f469a3abe48dce0db2
+      internalID: 131352145
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_22
+      name: utsushi.emptyHeel_18
       rect:
         serializedVersion: 2
-        x: 1616
-        y: 580
-        width: 668
-        height: 580
-      alignment: 9
-      pivot: {x: 0.48053893, y: 0.009655172}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a01e126937cc9f145a853f7f87fb4ba9
-      internalID: 1580826944
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.emptyHeel_23
-      rect:
-        serializedVersion: 2
-        x: 4988
-        y: 1284
-        width: 652
-        height: 588
+        x: 766
+        y: 360
+        width: 326
+        height: 294
       alignment: 9
       pivot: {x: 0.50460124, y: 0.01122449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2826c13cf77f5e94895b739e0d85a5f4
-      internalID: -1809354699
+      spriteID: c00093d5061cbd14eac65876c1f636b7
+      internalID: 1280367590
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_24
+      name: utsushi.emptyHeel_19
       rect:
         serializedVersion: 2
-        x: 4388
-        y: 1280
-        width: 596
-        height: 592
+        x: 464
+        y: 360
+        width: 298
+        height: 296
       alignment: 9
       pivot: {x: 0.5352349, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a6c2f05e13515743973330f62b35c30
-      internalID: 521414456
+      spriteID: b8b48eea281f6224285da4920c451175
+      internalID: 841482223
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_25
+      name: utsushi.emptyHeel_20
       rect:
         serializedVersion: 2
-        x: 5644
-        y: 1284
-        width: 460
-        height: 588
+        x: 1096
+        y: 360
+        width: 230
+        height: 294
       alignment: 9
       pivot: {x: 0.6173913, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3425da92407957c41970aa2652bfb5c0
-      internalID: 1025509051
+      spriteID: 5a393159c965a3f468b5e2ec85338578
+      internalID: -584567285
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_26
+      name: utsushi.emptyHeel_21
       rect:
         serializedVersion: 2
-        x: 412
-        y: 576
-        width: 332
-        height: 584
+        x: 208
+        y: 672
+        width: 166
+        height: 292
       alignment: 9
       pivot: {x: 0.6987952, y: 0.0061643836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a0f74a5e5433c9943bdf9c87847dfb5e
-      internalID: -337097408
+      spriteID: 8b7a657eb465fa24a891e47f61aa5927
+      internalID: -589782961
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_27
+      name: utsushi.emptyHeel_22
       rect:
         serializedVersion: 2
-        x: 748
-        y: 576
-        width: 220
-        height: 584
+        x: 378
+        y: 672
+        width: 110
+        height: 292
       alignment: 9
       pivot: {x: 0.58181816, y: 0.009589041}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c69d8f2c270195e478cecafde5556496
-      internalID: 1584226723
+      spriteID: 53b3bc0616e4fb244936d112d49eb2df
+      internalID: -2146262535
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_28
+      name: utsushi.emptyHeel_23
       rect:
         serializedVersion: 2
-        x: 2288
-        y: 580
-        width: 264
-        height: 580
-      alignment: 9
-      pivot: {x: 0.530303, y: 0.01137931}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: faca7815fcc343a428eeb10fa28759cb
-      internalID: -845682932
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.emptyHeel_29
-      rect:
-        serializedVersion: 2
-        x: 2556
-        y: 580
-        width: 272
-        height: 580
+        x: 816
+        y: 672
+        width: 136
+        height: 290
       alignment: 9
       pivot: {x: 0.54044116, y: 0.009655172}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4aab6456e11fffb40bd66c75834273fe
-      internalID: -1080705294
+      spriteID: f86000a7c87a78946b35d399e02f313c
+      internalID: 326574399
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_30
+      name: utsushi.emptyHeel_24
       rect:
         serializedVersion: 2
-        x: 4208
-        y: 588
-        width: 352
-        height: 572
+        x: 262
+        y: 968
+        width: 176
+        height: 286
       alignment: 9
       pivot: {x: 0.4943182, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b10d5c721a2c0204a857e8081a2ed972
-      internalID: 1639291485
+      spriteID: ce5e6fdc076a87d4ab5cd64c3e65230a
+      internalID: -1289518195
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_31
+      name: utsushi.emptyHeel_25
       rect:
         serializedVersion: 2
-        x: 2096
-        y: 4
-        width: 436
-        height: 568
+        x: 826
+        y: 1258
+        width: 218
+        height: 284
       alignment: 9
       pivot: {x: 0.4977064, y: 0.008098591}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f380f1f014017d478a617b8b54ac9c2
-      internalID: 45659680
+      spriteID: 51ad0cbf89140db4c803c18c0c1034ea
+      internalID: -409862555
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_32
+      name: utsushi.emptyHeel_26
       rect:
         serializedVersion: 2
-        x: 5128
-        y: 8
-        width: 484
-        height: 564
+        x: 710
+        y: 1546
+        width: 242
+        height: 282
       alignment: 9
       pivot: {x: 0.5, y: 0.0063829785}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27344176ebbed9a4ebc174b33c6d49ac
-      internalID: 2126922833
+      spriteID: 3d16db1d336e2c6448a4422c88f48a63
+      internalID: 309267832
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_33
+      name: utsushi.emptyHeel_27
       rect:
         serializedVersion: 2
-        x: 4564
-        y: 588
-        width: 520
-        height: 572
-      alignment: 9
-      pivot: {x: 0.50961536, y: 0.011538462}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e2e7128369e7b6c4fb4931e4a20ff739
-      internalID: -505358119
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.emptyHeel_34
-      rect:
-        serializedVersion: 2
-        x: 5088
-        y: 588
-        width: 512
-        height: 572
+        x: 2
+        y: 968
+        width: 256
+        height: 286
       alignment: 9
       pivot: {x: 0.5097656, y: 0.006293706}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9bc0fb0c554793447a53cf25d6c5959f
-      internalID: 725631366
+      spriteID: b422160d7f0416546aa918fcb3728f5a
+      internalID: 750795229
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.emptyHeel_35
+      name: utsushi.emptyHeel_28
       rect:
         serializedVersion: 2
-        x: 2536
-        y: 4
-        width: 476
-        height: 568
+        x: 350
+        y: 1258
+        width: 238
+        height: 284
       alignment: 9
       pivot: {x: 0.49369746, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,8 +756,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 690193cbf75c6064992c38edd8e444be
-      internalID: 1085534313
+      spriteID: 535d8114269260c4c8b258c5446b45f8
+      internalID: 1260242491
       vertices: []
       indices: 
       edges: []
@@ -932,27 +791,20 @@ TextureImporter:
       utsushi.emptyHeel_12: -1180745721
       utsushi.emptyHeel_13: 184118512
       utsushi.emptyHeel_14: -1999313887
-      utsushi.emptyHeel_15: 782772844
-      utsushi.emptyHeel_16: 1320995816
-      utsushi.emptyHeel_17: 1163216690
-      utsushi.emptyHeel_18: 2086083551
-      utsushi.emptyHeel_19: -1669479459
-      utsushi.emptyHeel_20: 424331586
-      utsushi.emptyHeel_21: -1879190189
-      utsushi.emptyHeel_22: 1580826944
-      utsushi.emptyHeel_23: -1809354699
-      utsushi.emptyHeel_24: 521414456
-      utsushi.emptyHeel_25: 1025509051
-      utsushi.emptyHeel_26: -337097408
-      utsushi.emptyHeel_27: 1584226723
-      utsushi.emptyHeel_28: -845682932
-      utsushi.emptyHeel_29: -1080705294
-      utsushi.emptyHeel_30: 1639291485
-      utsushi.emptyHeel_31: 45659680
-      utsushi.emptyHeel_32: 2126922833
-      utsushi.emptyHeel_33: -505358119
-      utsushi.emptyHeel_34: 725631366
-      utsushi.emptyHeel_35: 1085534313
+      utsushi.emptyHeel_15: -479670436
+      utsushi.emptyHeel_16: -254820817
+      utsushi.emptyHeel_17: 131352145
+      utsushi.emptyHeel_18: 1280367590
+      utsushi.emptyHeel_19: 841482223
+      utsushi.emptyHeel_20: -584567285
+      utsushi.emptyHeel_21: -589782961
+      utsushi.emptyHeel_22: -2146262535
+      utsushi.emptyHeel_23: 326574399
+      utsushi.emptyHeel_24: -1289518195
+      utsushi.emptyHeel_25: -409862555
+      utsushi.emptyHeel_26: 309267832
+      utsushi.emptyHeel_27: 750795229
+      utsushi.emptyHeel_28: 1260242491
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

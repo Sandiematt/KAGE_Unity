@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: sayoSlowHand_00
       rect:
         serializedVersion: 2
-        x: 1176
-        y: 1728
-        width: 376
-        height: 612
+        x: 596
+        y: 2
+        width: 188
+        height: 306
       alignment: 9
       pivot: {x: 0.6369681, y: 0.0087418305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: sayoSlowHand_01
       rect:
         serializedVersion: 2
-        x: 1556
-        y: 1728
-        width: 384
-        height: 612
+        x: 788
+        y: 2
+        width: 196
+        height: 304
       alignment: 9
-      pivot: {x: 0.61328125, y: 0.0087418305}
+      pivot: {x: 0.59821427, y: 0.0071546054}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: sayoSlowHand_02
       rect:
         serializedVersion: 2
-        x: 2332
-        y: 1732
-        width: 392
-        height: 608
+        x: 1216
+        y: 2
+        width: 200
+        height: 302
       alignment: 9
-      pivot: {x: 0.59821427, y: 0.0071546054}
+      pivot: {x: 0.58625, y: 0.007201987}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: sayoSlowHand_03
       rect:
         serializedVersion: 2
-        x: 2728
-        y: 1736
-        width: 400
-        height: 604
+        x: 1836
+        y: 2
+        width: 202
+        height: 300
       alignment: 9
-      pivot: {x: 0.58625, y: 0.007201987}
+      pivot: {x: 0.5779703, y: 0.0055833333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: sayoSlowHand_04
       rect:
         serializedVersion: 2
-        x: 3584
-        y: 1740
-        width: 404
-        height: 600
+        x: 2042
+        y: 2
+        width: 202
+        height: 300
       alignment: 9
-      pivot: {x: 0.5779703, y: 0.0055833333}
+      pivot: {x: 0.5804455, y: 0.00725}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: sayoSlowHand_05
       rect:
         serializedVersion: 2
-        x: 3992
-        y: 1740
-        width: 404
-        height: 600
+        x: 1420
+        y: 2
+        width: 204
+        height: 300
       alignment: 9
-      pivot: {x: 0.5804455, y: 0.00725}
+      pivot: {x: 0.5772059, y: 0.010583334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: sayoSlowHand_06
       rect:
         serializedVersion: 2
-        x: 4400
-        y: 1740
-        width: 408
-        height: 600
+        x: 2
+        y: 324
+        width: 204
+        height: 298
       alignment: 9
-      pivot: {x: 0.5772059, y: 0.010583334}
+      pivot: {x: 0.57965684, y: 0.0056208055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: sayoSlowHand_07
       rect:
         serializedVersion: 2
-        x: 5632
-        y: 1744
-        width: 408
-        height: 596
+        x: 210
+        y: 324
+        width: 204
+        height: 298
       alignment: 9
-      pivot: {x: 0.5772059, y: 0.0056208055}
+      pivot: {x: 0.5772059, y: 0.0072986577}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: sayoSlowHand_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1104
-        width: 408
-        height: 596
+        x: 418
+        y: 324
+        width: 204
+        height: 298
       alignment: 9
-      pivot: {x: 0.57965684, y: 0.0056208055}
+      pivot: {x: 0.5772059, y: 0.0072986577}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: sayoSlowHand_09
       rect:
         serializedVersion: 2
-        x: 416
-        y: 1104
-        width: 408
-        height: 596
+        x: 626
+        y: 324
+        width: 202
+        height: 298
       alignment: 9
-      pivot: {x: 0.5772059, y: 0.0072986577}
+      pivot: {x: 0.5779703, y: 0.0056208055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: sayoSlowHand_10
       rect:
         serializedVersion: 2
-        x: 828
-        y: 1104
-        width: 408
-        height: 596
+        x: 2248
+        y: 2
+        width: 202
+        height: 300
       alignment: 9
-      pivot: {x: 0.5772059, y: 0.0072986577}
+      pivot: {x: 0.57549506, y: 0.010583334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: sayoSlowHand_11
       rect:
         serializedVersion: 2
-        x: 1240
-        y: 1104
-        width: 404
-        height: 596
+        x: 1628
+        y: 2
+        width: 204
+        height: 300
       alignment: 9
-      pivot: {x: 0.5804455, y: 0.0056208055}
+      pivot: {x: 0.57965684, y: 0.008916667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: sayoSlowHand_12
       rect:
         serializedVersion: 2
-        x: 1648
-        y: 1104
-        width: 404
-        height: 596
+        x: 1050
+        y: 324
+        width: 204
+        height: 292
       alignment: 9
-      pivot: {x: 0.5779703, y: 0.0056208055}
+      pivot: {x: 0.54289216, y: 0.00744863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: sayoSlowHand_13
       rect:
         serializedVersion: 2
-        x: 4812
-        y: 1740
-        width: 404
-        height: 600
+        x: 1900
+        y: 324
+        width: 206
+        height: 284
       alignment: 9
-      pivot: {x: 0.57549506, y: 0.010583334}
+      pivot: {x: 0.50849515, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: sayoSlowHand_14
       rect:
         serializedVersion: 2
-        x: 5220
-        y: 1740
-        width: 408
-        height: 600
+        x: 1472
+        y: 324
+        width: 208
+        height: 286
       alignment: 9
-      pivot: {x: 0.57965684, y: 0.008916667}
+      pivot: {x: 0.51322114, y: 0.007604895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: sayoSlowHand_15
       rect:
         serializedVersion: 2
-        x: 2488
-        y: 1116
-        width: 408
-        height: 584
+        x: 1258
+        y: 324
+        width: 210
+        height: 286
       alignment: 9
-      pivot: {x: 0.54289216, y: 0.00744863}
+      pivot: {x: 0.51309526, y: 0.007604895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: sayoSlowHand_16
       rect:
         serializedVersion: 2
-        x: 4612
-        y: 1132
-        width: 412
-        height: 568
+        x: 1684
+        y: 324
+        width: 212
+        height: 284
       alignment: 9
-      pivot: {x: 0.50849515, y: 0.009419014}
+      pivot: {x: 0.5106132, y: 0.007658451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: sayoSlowHand_17
       rect:
         serializedVersion: 2
-        x: 2900
-        y: 1128
-        width: 416
-        height: 572
+        x: 2
+        y: 626
+        width: 212
+        height: 278
       alignment: 9
-      pivot: {x: 0.5108173, y: 0.009353147}
+      pivot: {x: 0.5082547, y: 0.0060251798}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: sayoSlowHand_18
       rect:
         serializedVersion: 2
-        x: 3320
-        y: 1128
-        width: 416
-        height: 572
+        x: 454
+        y: 626
+        width: 210
+        height: 276
       alignment: 9
-      pivot: {x: 0.51322114, y: 0.007604895}
+      pivot: {x: 0.50595236, y: 0.0060688406}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: sayoSlowHand_19
       rect:
         serializedVersion: 2
-        x: 3740
-        y: 1128
-        width: 420
-        height: 572
+        x: 888
+        y: 626
+        width: 206
+        height: 274
       alignment: 9
-      pivot: {x: 0.51309526, y: 0.007604895}
+      pivot: {x: 0.5036408, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: sayoSlowHand_20
       rect:
         serializedVersion: 2
-        x: 5028
-        y: 1132
-        width: 424
-        height: 568
+        x: 1098
+        y: 626
+        width: 206
+        height: 274
       alignment: 9
-      pivot: {x: 0.5106132, y: 0.007658451}
+      pivot: {x: 0.49150485, y: 0.011587591}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: sayoSlowHand_21
       rect:
         serializedVersion: 2
-        x: 5456
-        y: 1136
-        width: 424
-        height: 564
+        x: 668
+        y: 626
+        width: 216
+        height: 274
       alignment: 9
-      pivot: {x: 0.5106132, y: 0.011258866}
+      pivot: {x: 0.4664352, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,142 +612,10 @@ TextureImporter:
       name: sayoSlowHand_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 544
-        width: 424
-        height: 556
-      alignment: 9
-      pivot: {x: 0.5082547, y: 0.0060251798}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f78433d61ba4a2e4db10d33e3fd4d518
-      internalID: 1429699272
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayoSlowHand_23
-      rect:
-        serializedVersion: 2
-        x: 432
-        y: 548
-        width: 420
-        height: 552
-      alignment: 9
-      pivot: {x: 0.50595236, y: 0.0060688406}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a02db68f630cc8a4ea28ff56c7af22fa
-      internalID: -504560002
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayoSlowHand_24
-      rect:
-        serializedVersion: 2
-        x: 1324
-        y: 552
-        width: 412
-        height: 548
-      alignment: 9
-      pivot: {x: 0.5036408, y: 0.0061131385}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2ba4d41795802ee4e8ea91964b645886
-      internalID: -1160124719
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayoSlowHand_25
-      rect:
-        serializedVersion: 2
-        x: 1740
-        y: 552
-        width: 412
-        height: 548
-      alignment: 9
-      pivot: {x: 0.49150485, y: 0.011587591}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 71c67b93c9a31b445a965dedd13be75d
-      internalID: 2145416971
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayoSlowHand_26
-      rect:
-        serializedVersion: 2
-        x: 2156
-        y: 552
-        width: 412
-        height: 548
-      alignment: 9
-      pivot: {x: 0.47936893, y: 0.011587591}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d3753084ee1cbb64ca514ccc79d57e2a
-      internalID: -1503678228
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayoSlowHand_27
-      rect:
-        serializedVersion: 2
-        x: 2572
-        y: 552
-        width: 432
-        height: 548
-      alignment: 9
-      pivot: {x: 0.4664352, y: 0.0061131385}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6ae5bc98a501ea942a9bb49ff4e73bce
-      internalID: -1018077951
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayoSlowHand_28
-      rect:
-        serializedVersion: 2
-        x: 3008
-        y: 556
-        width: 604
-        height: 544
+        x: 1618
+        y: 626
+        width: 302
+        height: 272
       alignment: 9
       pivot: {x: 0.34519866, y: 0.0061580883}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc5425dd33cc98f48b263b00d6b8c55c
-      internalID: 2051342729
+      spriteID: 1318090c9e0d6a04bbe2829879d10662
+      internalID: 364748964
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_29
+      name: sayoSlowHand_23
       rect:
         serializedVersion: 2
-        x: 3616
-        y: 556
-        width: 612
-        height: 544
+        x: 1308
+        y: 626
+        width: 306
+        height: 272
       alignment: 9
       pivot: {x: 0.35049018, y: 0.011672794}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb60cde0ae1f1a9448b71937bc17b2e2
-      internalID: -1012072269
+      spriteID: 7e93cddb738e0ed4d8f7d46305c91d06
+      internalID: 551326733
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_30
+      name: sayoSlowHand_24
       rect:
         serializedVersion: 2
-        x: 4772
-        y: 560
-        width: 620
-        height: 540
-      alignment: 9
-      pivot: {x: 0.35564515, y: 0.009907408}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3b98238f7d2a0d7449514e5cea2cae98
-      internalID: -804295574
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayoSlowHand_31
-      rect:
-        serializedVersion: 2
-        x: 5396
-        y: 564
-        width: 624
-        height: 536
+        x: 2
+        y: 908
+        width: 312
+        height: 268
       alignment: 9
       pivot: {x: 0.36298078, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eea51193f0f44ba46b256b8483f4cb09
-      internalID: -171799185
+      spriteID: 7ad92c81d7d3f3147a35011945ed285f
+      internalID: 210404993
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_32
+      name: sayoSlowHand_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 632
-        height: 536
+        x: 2196
+        y: 626
+        width: 316
+        height: 268
       alignment: 9
       pivot: {x: 0.36787975, y: 0.011847015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e7e5e4da85d6fde499cc8a1eb02aee79
-      internalID: -184376776
+      spriteID: f8110f3a2164b9b41829dc445be46286
+      internalID: -724155047
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_33
+      name: sayoSlowHand_26
       rect:
         serializedVersion: 2
-        x: 1872
-        y: 8
-        width: 636
-        height: 532
+        x: 938
+        y: 908
+        width: 318
+        height: 266
       alignment: 9
       pivot: {x: 0.37342766, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3472271f7ddb4849a4b0b918ff5eb78
-      internalID: -1610357751
+      spriteID: 452e7260c0094934db252da3dd5bb68a
+      internalID: 1469231180
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_34
+      name: sayoSlowHand_27
       rect:
         serializedVersion: 2
-        x: 2512
-        y: 8
-        width: 640
-        height: 532
-      alignment: 9
-      pivot: {x: 0.38046876, y: 0.01193609}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5e3e8a0a99cafa34c8f7e0ac7b1a9bd5
-      internalID: -2073678477
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayoSlowHand_35
-      rect:
-        serializedVersion: 2
-        x: 3780
-        y: 12
-        width: 636
-        height: 528
+        x: 1260
+        y: 908
+        width: 318
+        height: 264
       alignment: 9
       pivot: {x: 0.3970126, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c240eb14bfb767f41a4060b1bafc807f
-      internalID: 1807737689
+      spriteID: 8117de890c5cc6644a33f34ecdfa6d45
+      internalID: 1160620752
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_36
+      name: sayoSlowHand_28
       rect:
         serializedVersion: 2
-        x: 4420
-        y: 12
-        width: 624
-        height: 528
+        x: 1582
+        y: 908
+        width: 312
+        height: 264
       alignment: 9
       pivot: {x: 0.41746795, y: 0.010132575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf40f05e968b0974180c349543427b21
-      internalID: -427481113
+      spriteID: 9cfe4dc01519aac40a73d1d96b581c05
+      internalID: -1318506990
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_37
+      name: sayoSlowHand_29
       rect:
         serializedVersion: 2
-        x: 5048
-        y: 12
-        width: 624
-        height: 528
+        x: 1898
+        y: 908
+        width: 312
+        height: 264
       alignment: 9
       pivot: {x: 0.42227563, y: 0.012026515}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab7019d7e2419304690c4a633dc57671
-      internalID: -377664991
+      spriteID: a55ec75fe26b80945bfcbd1309581879
+      internalID: 1947357173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_38
+      name: sayoSlowHand_30
       rect:
         serializedVersion: 2
-        x: 5676
-        y: 12
-        width: 624
-        height: 528
+        x: 2214
+        y: 908
+        width: 312
+        height: 264
       alignment: 9
       pivot: {x: 0.4238782, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 330a531f10722ac488877787ffbbb6da
-      internalID: -1176352415
+      spriteID: fa5ff006e625dc64b80f84094aaca136
+      internalID: 498776990
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_39
+      name: sayoSlowHand_31
       rect:
         serializedVersion: 2
-        x: 3156
-        y: 8
-        width: 620
-        height: 532
-      alignment: 9
-      pivot: {x: 0.42822582, y: 0.010056391}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4610740aefc6c2943a2d03ad9fc31d9d
-      internalID: -969982924
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayoSlowHand_40
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 4
-        width: 616
-        height: 536
+        x: 318
+        y: 908
+        width: 308
+        height: 268
       alignment: 9
       pivot: {x: 0.42775974, y: 0.011847015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ceea1b42951b3574f9e826e02811db2d
-      internalID: 1668763620
+      spriteID: 9bbadec909bad6b449a7ed2b08e9b000
+      internalID: -1691175263
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_41
+      name: sayoSlowHand_32
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 4
-        width: 608
-        height: 536
+        x: 630
+        y: 908
+        width: 304
+        height: 268
       alignment: 9
       pivot: {x: 0.43009868, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a103fc83e44ffc6489db393f90480be1
-      internalID: 1164134509
+      spriteID: e7a0774582e42b54ab6b093bb4db2dc6
+      internalID: 332976023
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_42
+      name: sayoSlowHand_33
       rect:
         serializedVersion: 2
-        x: 4232
-        y: 556
-        width: 536
-        height: 544
+        x: 1924
+        y: 626
+        width: 268
+        height: 272
       alignment: 9
       pivot: {x: 0.48787314, y: 0.0061580883}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d52f17cbf4faf54587c9f7e8084244c
-      internalID: 1749844146
+      spriteID: 161e217911efd4c41987b6974449669a
+      internalID: 1244125181
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_43
+      name: sayoSlowHand_34
       rect:
         serializedVersion: 2
-        x: 856
-        y: 548
-        width: 464
-        height: 552
+        x: 218
+        y: 626
+        width: 232
+        height: 276
       alignment: 9
       pivot: {x: 0.5571121, y: 0.0060688406}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd7dbcd485fe5944e814cae35b8e228c
-      internalID: -402417628
+      spriteID: 6772acc7647c6aa4982d89670a979a3f
+      internalID: -998768451
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_44
+      name: sayoSlowHand_35
       rect:
         serializedVersion: 2
-        x: 5884
-        y: 1136
-        width: 456
-        height: 564
+        x: 2110
+        y: 324
+        width: 228
+        height: 282
       alignment: 9
       pivot: {x: 0.55372804, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ff5ae8b570b38b478e83522a3bc90e2
-      internalID: 948929182
+      spriteID: a921752d3ac9eee4a83422fc828c1815
+      internalID: -1165020189
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_45
+      name: sayoSlowHand_36
       rect:
         serializedVersion: 2
-        x: 4164
-        y: 1128
-        width: 444
-        height: 572
-      alignment: 9
-      pivot: {x: 0.5484234, y: 0.0058566434}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3123263d41723cf4595aa14fdbfd2fcf
-      internalID: -2141030313
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayoSlowHand_46
-      rect:
-        serializedVersion: 2
-        x: 2056
-        y: 1112
-        width: 428
-        height: 588
+        x: 832
+        y: 324
+        width: 214
+        height: 294
       alignment: 9
       pivot: {x: 0.55023366, y: 0.00909864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cdcd63b350b5d574faae8ea7f74425f5
-      internalID: 2065112205
+      spriteID: ccabbe067a64436458e255f32fac03a2
+      internalID: 1330802048
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_47
+      name: sayoSlowHand_37
       rect:
         serializedVersion: 2
-        x: 3132
-        y: 1736
-        width: 448
-        height: 604
+        x: 988
+        y: 2
+        width: 224
+        height: 302
       alignment: 9
       pivot: {x: 0.50558037, y: 0.010513245}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1892adf5bd969b94f9c896b2b90c8d2d
-      internalID: 1064708950
+      spriteID: b3ed9419f9091274bbc2905626eefb17
+      internalID: 1862982141
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_48
+      name: sayoSlowHand_38
       rect:
         serializedVersion: 2
-        x: 388
-        y: 1712
-        width: 400
-        height: 628
+        x: 196
+        y: 2
+        width: 200
+        height: 314
       alignment: 9
       pivot: {x: 0.56125, y: 0.008519108}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 975c47991de15474d864e3bbd9fec8e0
-      internalID: -245252536
+      spriteID: 81c369fba0735c941a669e6ae5f7c34d
+      internalID: -1532304143
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_49
+      name: sayoSlowHand_39
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1704
-        width: 380
-        height: 636
+        x: 2
+        y: 2
+        width: 190
+        height: 318
       alignment: 9
       pivot: {x: 0.6118421, y: 0.0084119495}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c2521aecf1a1b4a4aa87f71880ee730d
-      internalID: 1759912577
+      spriteID: da0b54731bc20b745b90505339989d70
+      internalID: -2076212390
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayoSlowHand_50
+      name: sayoSlowHand_40
       rect:
         serializedVersion: 2
-        x: 792
-        y: 1716
-        width: 380
-        height: 624
-      alignment: 9
-      pivot: {x: 0.625, y: 0.00536859}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 869f3722d11e0a441a76f4b0435539f9
-      internalID: -1303337084
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayoSlowHand_51
-      rect:
-        serializedVersion: 2
-        x: 1944
-        y: 1728
-        width: 384
-        height: 612
+        x: 400
+        y: 2
+        width: 192
+        height: 306
       alignment: 9
       pivot: {x: 0.62630206, y: 0.007107843}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,8 +1020,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 042e264184aef6a4495978942af3d4c0
-      internalID: -1092329618
+      spriteID: ce14fc7e02e1df44bb220809b375211e
+      internalID: -960975344
       vertices: []
       indices: 
       edges: []
@@ -1291,36 +1062,25 @@ TextureImporter:
       sayoSlowHand_19: 1913421960
       sayoSlowHand_20: 1046109628
       sayoSlowHand_21: 1548681394
-      sayoSlowHand_22: 1429699272
-      sayoSlowHand_23: -504560002
-      sayoSlowHand_24: -1160124719
-      sayoSlowHand_25: 2145416971
-      sayoSlowHand_26: -1503678228
-      sayoSlowHand_27: -1018077951
-      sayoSlowHand_28: 2051342729
-      sayoSlowHand_29: -1012072269
-      sayoSlowHand_30: -804295574
-      sayoSlowHand_31: -171799185
-      sayoSlowHand_32: -184376776
-      sayoSlowHand_33: -1610357751
-      sayoSlowHand_34: -2073678477
-      sayoSlowHand_35: 1807737689
-      sayoSlowHand_36: -427481113
-      sayoSlowHand_37: -377664991
-      sayoSlowHand_38: -1176352415
-      sayoSlowHand_39: -969982924
-      sayoSlowHand_40: 1668763620
-      sayoSlowHand_41: 1164134509
-      sayoSlowHand_42: 1749844146
-      sayoSlowHand_43: -402417628
-      sayoSlowHand_44: 948929182
-      sayoSlowHand_45: -2141030313
-      sayoSlowHand_46: 2065112205
-      sayoSlowHand_47: 1064708950
-      sayoSlowHand_48: -245252536
-      sayoSlowHand_49: 1759912577
-      sayoSlowHand_50: -1303337084
-      sayoSlowHand_51: -1092329618
+      sayoSlowHand_22: 364748964
+      sayoSlowHand_23: 551326733
+      sayoSlowHand_24: 210404993
+      sayoSlowHand_25: -724155047
+      sayoSlowHand_26: 1469231180
+      sayoSlowHand_27: 1160620752
+      sayoSlowHand_28: -1318506990
+      sayoSlowHand_29: 1947357173
+      sayoSlowHand_30: 498776990
+      sayoSlowHand_31: -1691175263
+      sayoSlowHand_32: 332976023
+      sayoSlowHand_33: 1244125181
+      sayoSlowHand_34: -998768451
+      sayoSlowHand_35: -1165020189
+      sayoSlowHand_36: 1330802048
+      sayoSlowHand_37: 1862982141
+      sayoSlowHand_38: -1532304143
+      sayoSlowHand_39: -2076212390
+      sayoSlowHand_40: -960975344
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

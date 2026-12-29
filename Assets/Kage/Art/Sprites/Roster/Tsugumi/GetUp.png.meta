@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: GetUp_00
       rect:
         serializedVersion: 2
-        x: 768
-        y: 8
-        width: 772
-        height: 160
+        x: 384
+        y: 1048
+        width: 386
+        height: 80
       alignment: 9
       pivot: {x: 0.5492228, y: 0.0725}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: GetUp_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 760
-        height: 164
+        x: 2
+        y: 1048
+        width: 378
+        height: 90
       alignment: 9
-      pivot: {x: 0.5618421, y: 0.052439023}
+      pivot: {x: 0.5714286, y: 0.04777778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: GetUp_02
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 256
-        width: 756
-        height: 180
+        x: 294
+        y: 910
+        width: 368
+        height: 132
       alignment: 9
-      pivot: {x: 0.5714286, y: 0.04777778}
+      pivot: {x: 0.5869565, y: 0.040151514}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: GetUp_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 172
-        width: 736
-        height: 264
+        x: 558
+        y: 568
+        width: 322
+        height: 174
       alignment: 9
-      pivot: {x: 0.5869565, y: 0.040151514}
+      pivot: {x: 0.6583851, y: 0.018965518}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: GetUp_04
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 764
-        width: 644
-        height: 348
+        x: 566
+        y: 756
+        width: 294
+        height: 142
       alignment: 9
-      pivot: {x: 0.6583851, y: 0.018965518}
+      pivot: {x: 0.6513606, y: 0.026760563}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: GetUp_05
       rect:
         serializedVersion: 2
-        x: 1756
-        y: 776
-        width: 568
-        height: 336
+        x: 288
+        y: 756
+        width: 274
+        height: 144
       alignment: 9
-      pivot: {x: 0.7183099, y: 0.016666668}
+      pivot: {x: 0.72445256, y: 0.029861111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,54 +260,10 @@ TextureImporter:
       name: GetUp_06
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 456
-        width: 588
-        height: 284
-      alignment: 9
-      pivot: {x: 0.6513606, y: 0.026760563}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f7590dd012999504fbaae14de019b852
-      internalID: 377831071
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GetUp_07
-      rect:
-        serializedVersion: 2
-        x: 572
-        y: 452
-        width: 548
-        height: 288
-      alignment: 9
-      pivot: {x: 0.72445256, y: 0.029861111}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a54acdad788b9fa40a50a2a544b950c5
-      internalID: -81720647
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GetUp_08
-      rect:
-        serializedVersion: 2
-        x: 1716
-        y: 472
-        width: 576
-        height: 268
+        x: 2
+        y: 910
+        width: 288
+        height: 134
       alignment: 9
       pivot: {x: 0.7065972, y: 0.024626866}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,42 +272,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ac5eeb72c635c94ba9dd3658aa2c9a1
-      internalID: -461427136
+      spriteID: 8791ed39512b0cd4e9c042a805811f28
+      internalID: -951992165
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetUp_09
+      name: GetUp_07
       rect:
         serializedVersion: 2
-        x: 744
-        y: 184
-        width: 560
-        height: 252
-      alignment: 9
-      pivot: {x: 0.66071427, y: 0.034126986}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 319e45d81e5ac3f4fa80c400764ca06c
-      internalID: -1287475558
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GetUp_10
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 440
-        width: 564
-        height: 300
+        x: 2
+        y: 756
+        width: 282
+        height: 150
       alignment: 9
       pivot: {x: 0.6152482, y: 0.018666666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,20 +294,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0cf9c74efc9bccf4ab7c1ce746fb94a8
-      internalID: 604580417
+      spriteID: e210495c07b08cb4eb5021c71305aeaa
+      internalID: 2009314337
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetUp_11
+      name: GetUp_08
       rect:
         serializedVersion: 2
-        x: 552
-        y: 760
-        width: 552
-        height: 352
+        x: 278
+        y: 568
+        width: 276
+        height: 176
       alignment: 9
       pivot: {x: 0.60507244, y: 0.013068181}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c14ca7b83fbbbf24f9e282351ac56c4a
-      internalID: 114391613
+      spriteID: 3bfbd157a5f83bc4e806562d4b87c19e
+      internalID: 1639223055
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetUp_12
+      name: GetUp_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 744
-        width: 544
-        height: 368
+        x: 2
+        y: 568
+        width: 272
+        height: 184
       alignment: 9
       pivot: {x: 0.5680147, y: 0.020652173}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,42 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a86c612351656b449c5431e16a2b8ce
-      internalID: 1716211372
+      spriteID: 1d535c791ed8dc84ea48faa10256653e
+      internalID: -975106854
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetUp_13
+      name: GetUp_10
       rect:
         serializedVersion: 2
-        x: 1860
-        y: 1248
-        width: 500
-        height: 404
-      alignment: 9
-      pivot: {x: 0.54, y: 0.013861386}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b9779960683c2314381744db0fbc1ecd
-      internalID: -677952066
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GetUp_14
-      rect:
-        serializedVersion: 2
-        x: 1404
-        y: 1208
-        width: 452
-        height: 444
+        x: 450
+        y: 310
+        width: 226
+        height: 222
       alignment: 9
       pivot: {x: 0.49336284, y: 0.01036036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2925f77b25d4b9549a0b3c287d686ea9
-      internalID: 1780228330
+      spriteID: 307496f92733d724cb93b5dc3a7ec06a
+      internalID: 1721058602
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetUp_15
+      name: GetUp_11
       rect:
         serializedVersion: 2
-        x: 968
-        y: 1172
-        width: 432
-        height: 480
+        x: 230
+        y: 310
+        width: 216
+        height: 240
       alignment: 9
       pivot: {x: 0.4652778, y: 0.0095833335}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb6502ccbef15a54b912547c2d365ebf
-      internalID: -682630760
+      spriteID: 2ff58eff497aad546ae351d1969bf755
+      internalID: 769791753
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetUp_16
+      name: GetUp_12
       rect:
         serializedVersion: 2
-        x: 516
-        y: 1144
-        width: 448
-        height: 508
+        x: 2
+        y: 310
+        width: 224
+        height: 254
       alignment: 9
       pivot: {x: 0.47098213, y: 0.009055118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e6117903f22b7f42aaaa83cad0cc415
-      internalID: 1192043654
+      spriteID: 91998b96aee26ea47a05521bab811586
+      internalID: -1300023602
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetUp_17
+      name: GetUp_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1116
-        width: 508
-        height: 536
-      alignment: 9
-      pivot: {x: 0.52362204, y: 0.012313433}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4ca9c7589440aee4884373f8b9bd7be0
-      internalID: -1009495738
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GetUp_18
-      rect:
-        serializedVersion: 2
-        x: 1712
-        y: 1704
-        width: 548
-        height: 560
+        x: 576
+        y: 2
+        width: 274
+        height: 280
       alignment: 9
       pivot: {x: 0.5620438, y: 0.013571428}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd3f3bc978c729d4188f261cb7e004d9
-      internalID: -579480674
+      spriteID: bf9e3ef0792dbca488634fdeaebeb367
+      internalID: 18971114
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetUp_19
+      name: GetUp_14
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 1676
-        width: 540
-        height: 588
+        x: 302
+        y: 2
+        width: 270
+        height: 294
       alignment: 9
       pivot: {x: 0.5555556, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e8732c5902e187745b2633a1ba612953
-      internalID: -1494664060
+      spriteID: 8167321cf785b4c4999d4485a33c6a50
+      internalID: -1011224928
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetUp_20
+      name: GetUp_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1656
-        width: 564
-        height: 608
-      alignment: 9
-      pivot: {x: 0.5248227, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a95c4786e78b5144c82908c05d8bafbc
-      internalID: -1355989595
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: GetUp_21
-      rect:
-        serializedVersion: 2
-        x: 572
-        y: 1656
-        width: 592
-        height: 608
+        x: 2
+        y: 2
+        width: 296
+        height: 304
       alignment: 9
       pivot: {x: 0.5135135, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,8 +470,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4ff003f8195da554f97d2f117e7bc4df
-      internalID: 1686706545
+      spriteID: 15ffbc8a5644ced45b1d21345285c8a9
+      internalID: 1000730348
       vertices: []
       indices: 
       edges: []
@@ -615,22 +496,16 @@ TextureImporter:
       GetUp_03: 672811535
       GetUp_04: 301535563
       GetUp_05: -713857016
-      GetUp_06: 377831071
-      GetUp_07: -81720647
-      GetUp_08: -461427136
-      GetUp_09: -1287475558
-      GetUp_10: 604580417
-      GetUp_11: 114391613
-      GetUp_12: 1716211372
-      GetUp_13: -677952066
-      GetUp_14: 1780228330
-      GetUp_15: -682630760
-      GetUp_16: 1192043654
-      GetUp_17: -1009495738
-      GetUp_18: -579480674
-      GetUp_19: -1494664060
-      GetUp_20: -1355989595
-      GetUp_21: 1686706545
+      GetUp_06: -951992165
+      GetUp_07: 2009314337
+      GetUp_08: 1639223055
+      GetUp_09: -975106854
+      GetUp_10: 1721058602
+      GetUp_11: 769791753
+      GetUp_12: -1300023602
+      GetUp_13: 18971114
+      GetUp_14: -1011224928
+      GetUp_15: 1000730348
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

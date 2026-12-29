@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: mimic.moons_00
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 2120
-        width: 400
-        height: 452
+        x: 194
+        y: 272
+        width: 200
+        height: 226
       alignment: 9
       pivot: {x: 0.5925, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: mimic.moons_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1620
-        width: 400
-        height: 444
+        x: 1444
+        y: 272
+        width: 204
+        height: 216
       alignment: 9
-      pivot: {x: 0.6025, y: 0.0072072074}
+      pivot: {x: 0.59313726, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: mimic.moons_02
       rect:
         serializedVersion: 2
-        x: 1700
-        y: 1632
-        width: 408
-        height: 432
+        x: 1232
+        y: 272
+        width: 208
+        height: 216
       alignment: 9
-      pivot: {x: 0.59313726, y: 0.009722223}
+      pivot: {x: 0.59134614, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: mimic.moons_03
       rect:
         serializedVersion: 2
-        x: 2112
-        y: 1632
-        width: 416
-        height: 432
+        x: 602
+        y: 272
+        width: 198
+        height: 224
       alignment: 9
-      pivot: {x: 0.59134614, y: 0.009722223}
+      pivot: {x: 0.5858586, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: mimic.moons_04
       rect:
         serializedVersion: 2
-        x: 3036
-        y: 2124
-        width: 396
-        height: 448
+        x: 2
+        y: 272
+        width: 188
+        height: 236
       alignment: 9
-      pivot: {x: 0.5858586, y: 0.009375}
+      pivot: {x: 0.61170214, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: mimic.moons_05
       rect:
         serializedVersion: 2
-        x: 1436
-        y: 2100
-        width: 376
-        height: 472
+        x: 1678
+        y: 2
+        width: 192
+        height: 250
       alignment: 9
-      pivot: {x: 0.61170214, y: 0.013135593}
+      pivot: {x: 0.6432292, y: 0.0104}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: mimic.moons_06
       rect:
         serializedVersion: 2
-        x: 344
-        y: 2072
-        width: 384
-        height: 500
+        x: 168
+        y: 2
+        width: 198
+        height: 260
       alignment: 9
-      pivot: {x: 0.6432292, y: 0.0104}
+      pivot: {x: 0.68434346, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: mimic.moons_07
       rect:
         serializedVersion: 2
-        x: 2232
-        y: 2596
-        width: 392
-        height: 512
+        x: 370
+        y: 2
+        width: 196
+        height: 260
       alignment: 9
-      pivot: {x: 0.6683673, y: 0.00625}
+      pivot: {x: 0.70153064, y: 0.008076923}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: mimic.moons_08
       rect:
         serializedVersion: 2
-        x: 332
-        y: 2588
-        width: 396
-        height: 520
+        x: 930
+        y: 2
+        width: 194
+        height: 258
       alignment: 9
-      pivot: {x: 0.68434346, y: 0.01}
+      pivot: {x: 0.7087629, y: 0.008139535}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: mimic.moons_09
       rect:
         serializedVersion: 2
-        x: 732
-        y: 2588
-        width: 392
-        height: 520
+        x: 1128
+        y: 2
+        width: 190
+        height: 256
       alignment: 9
-      pivot: {x: 0.70153064, y: 0.008076923}
+      pivot: {x: 0.71842104, y: 0.008203125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: mimic.moons_10
       rect:
         serializedVersion: 2
-        x: 1840
-        y: 2592
-        width: 388
-        height: 516
+        x: 1322
+        y: 2
+        width: 180
+        height: 252
       alignment: 9
-      pivot: {x: 0.7087629, y: 0.008139535}
+      pivot: {x: 0.73333335, y: 0.0063492064}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: mimic.moons_11
       rect:
         serializedVersion: 2
-        x: 2628
-        y: 2596
-        width: 380
-        height: 512
+        x: 1874
+        y: 2
+        width: 176
+        height: 250
       alignment: 9
-      pivot: {x: 0.71842104, y: 0.008203125}
+      pivot: {x: 0.73579544, y: 0.0064}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: mimic.moons_12
       rect:
         serializedVersion: 2
-        x: 3012
-        y: 2600
-        width: 368
-        height: 508
+        x: 1506
+        y: 2
+        width: 168
+        height: 252
       alignment: 9
-      pivot: {x: 0.73097825, y: 0.0082677165}
+      pivot: {x: 0.72619045, y: 0.0063492064}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: mimic.moons_13
       rect:
         serializedVersion: 2
-        x: 3384
-        y: 2604
-        width: 360
-        height: 504
+        x: 762
+        y: 2
+        width: 164
+        height: 260
       alignment: 9
-      pivot: {x: 0.73333335, y: 0.0063492064}
+      pivot: {x: 0.7134146, y: 0.011923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: mimic.moons_14
       rect:
         serializedVersion: 2
-        x: 732
-        y: 2072
-        width: 352
-        height: 500
+        x: 2
+        y: 2
+        width: 162
+        height: 266
       alignment: 9
-      pivot: {x: 0.73579544, y: 0.0064}
+      pivot: {x: 0.7006173, y: 0.011654136}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: mimic.moons_15
       rect:
         serializedVersion: 2
-        x: 1088
-        y: 2072
-        width: 344
-        height: 500
+        x: 570
+        y: 2
+        width: 188
+        height: 260
       alignment: 9
-      pivot: {x: 0.7354651, y: 0.0084}
+      pivot: {x: 0.59042555, y: 0.008076923}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: mimic.moons_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2068
-        width: 336
-        height: 504
+        x: 1672
+        y: 512
+        width: 236
+        height: 208
       alignment: 9
-      pivot: {x: 0.72619045, y: 0.0063492064}
+      pivot: {x: 0.44279662, y: 0.010096154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: mimic.moons_17
       rect:
         serializedVersion: 2
-        x: 1128
-        y: 2588
-        width: 328
-        height: 520
+        x: 448
+        y: 730
+        width: 236
+        height: 202
       alignment: 9
-      pivot: {x: 0.7134146, y: 0.011923077}
+      pivot: {x: 0.43432203, y: 0.01039604}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: mimic.moons_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2576
-        width: 324
-        height: 532
+        x: 916
+        y: 730
+        width: 236
+        height: 196
       alignment: 9
-      pivot: {x: 0.7006173, y: 0.011654136}
+      pivot: {x: 0.44491526, y: 0.013265306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: mimic.moons_19
       rect:
         serializedVersion: 2
-        x: 1460
-        y: 2588
-        width: 376
-        height: 520
+        x: 1826
+        y: 730
+        width: 240
+        height: 186
       alignment: 9
-      pivot: {x: 0.59042555, y: 0.008076923}
+      pivot: {x: 0.47291666, y: 0.008602151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: mimic.moons_20
       rect:
         serializedVersion: 2
-        x: 408
-        y: 1620
-        width: 440
-        height: 444
+        x: 2
+        y: 940
+        width: 226
+        height: 186
       alignment: 9
-      pivot: {x: 0.49318182, y: 0.011711712}
+      pivot: {x: 0.47123894, y: 0.013978494}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: mimic.moons_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 768
-        width: 472
-        height: 416
+        x: 462
+        y: 940
+        width: 222
+        height: 184
       alignment: 9
-      pivot: {x: 0.44279662, y: 0.010096154}
+      pivot: {x: 0.4774775, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: mimic.moons_22
       rect:
         serializedVersion: 2
-        x: 1788
-        y: 780
-        width: 472
-        height: 404
+        x: 232
+        y: 940
+        width: 226
+        height: 184
       alignment: 9
-      pivot: {x: 0.43432203, y: 0.01039604}
+      pivot: {x: 0.48672566, y: 0.014130435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: mimic.moons_23
       rect:
         serializedVersion: 2
-        x: 3172
-        y: 792
-        width: 472
-        height: 392
+        x: 902
+        y: 940
+        width: 230
+        height: 182
       alignment: 9
-      pivot: {x: 0.44491526, y: 0.013265306}
+      pivot: {x: 0.49130434, y: 0.008791209}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: mimic.moons_24
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 392
-        width: 480
-        height: 372
+        x: 1136
+        y: 940
+        width: 228
+        height: 182
       alignment: 9
-      pivot: {x: 0.47291666, y: 0.008602151}
+      pivot: {x: 0.49342105, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: mimic.moons_25
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 392
-        width: 456
-        height: 372
+        x: 1582
+        y: 940
+        width: 220
+        height: 180
       alignment: 9
-      pivot: {x: 0.45833334, y: 0.016666668}
+      pivot: {x: 0.475, y: 0.017222222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,164 +700,10 @@ TextureImporter:
       name: mimic.moons_26
       rect:
         serializedVersion: 2
-        x: 2276
-        y: 392
-        width: 452
-        height: 372
-      alignment: 9
-      pivot: {x: 0.47123894, y: 0.013978494}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 96615742d69a1ac42aff105e7dfc800a
-      internalID: -967220379
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_27
-      rect:
-        serializedVersion: 2
-        x: 2732
-        y: 396
-        width: 444
-        height: 368
-      alignment: 9
-      pivot: {x: 0.4774775, y: 0.008695652}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d2ecc4f85c936df46b98b99a5509b7dd
-      internalID: 1354052215
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_28
-      rect:
-        serializedVersion: 2
-        x: 3180
-        y: 396
-        width: 452
-        height: 368
-      alignment: 9
-      pivot: {x: 0.48672566, y: 0.014130435}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b07ae6467f71de74182f7b50f41dcae4
-      internalID: 499695242
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_29
-      rect:
-        serializedVersion: 2
-        x: 428
-        y: 8
-        width: 460
-        height: 364
-      alignment: 9
-      pivot: {x: 0.49130434, y: 0.008791209}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0ee521a2d708d0c44b959f841cbaa06e
-      internalID: 182213800
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_30
-      rect:
-        serializedVersion: 2
-        x: 892
-        y: 8
-        width: 456
-        height: 364
-      alignment: 9
-      pivot: {x: 0.49342105, y: 0.014285714}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e709bb12087e821448c110051aaf7dd8
-      internalID: -1921777789
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_31
-      rect:
-        serializedVersion: 2
-        x: 1776
-        y: 12
-        width: 448
-        height: 360
-      alignment: 9
-      pivot: {x: 0.48660713, y: 0.011666667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3f5af2b1b84db8c44bb11952e347808a
-      internalID: 1701778694
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_32
-      rect:
-        serializedVersion: 2
-        x: 2228
-        y: 12
-        width: 440
-        height: 360
-      alignment: 9
-      pivot: {x: 0.475, y: 0.017222222}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 974d42e6351c8d1469d0f533a005137b
-      internalID: 737668546
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_33
-      rect:
-        serializedVersion: 2
-        x: 2672
-        y: 12
-        width: 428
-        height: 360
+        x: 1806
+        y: 940
+        width: 214
+        height: 180
       alignment: 9
       pivot: {x: 0.4602804, y: 0.014444444}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 90d9b433cf0260940a2509526a1d6325
-      internalID: -1957181065
+      spriteID: 76e43324ebfe5f34bbcd7fd6e51e070d
+      internalID: 554188652
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_34
+      name: mimic.moons_27
       rect:
         serializedVersion: 2
-        x: 3104
-        y: 12
-        width: 424
-        height: 360
-      alignment: 9
-      pivot: {x: 0.4481132, y: 0.008888889}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5394904fd7293e443800cd2d3fda55ec
-      internalID: 586828960
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_35
-      rect:
-        serializedVersion: 2
-        x: 1352
-        y: 8
-        width: 420
-        height: 364
+        x: 1368
+        y: 940
+        width: 210
+        height: 182
       alignment: 9
       pivot: {x: 0.44047618, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07405ffbd70813b40a5247325a3accc0
-      internalID: -1019766896
+      spriteID: 9c857c8067315114aaa3350791c3a6b0
+      internalID: -1376026128
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_36
+      name: mimic.moons_28
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 420
-        height: 368
+        x: 688
+        y: 940
+        width: 210
+        height: 184
       alignment: 9
       pivot: {x: 0.44285715, y: 0.011413043}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 285d30dfb49340141a6ddc46bf6d36a8
-      internalID: -1798665609
+      spriteID: 99138ed255154cb4da29b2b251d30995
+      internalID: -310100020
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_37
+      name: mimic.moons_29
       rect:
         serializedVersion: 2
-        x: 900
-        y: 388
-        width: 428
-        height: 376
+        x: 1608
+        y: 730
+        width: 214
+        height: 188
       alignment: 9
       pivot: {x: 0.44626167, y: 0.016489362}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d3e77ea356886a4c9c3e879e84d4475
-      internalID: -2130301632
+      spriteID: 575981c734629b844b9a54b5a7e6266a
+      internalID: -1707017636
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_38
+      name: mimic.moons_30
       rect:
         serializedVersion: 2
-        x: 456
-        y: 384
-        width: 440
-        height: 380
+        x: 1384
+        y: 730
+        width: 220
+        height: 190
       alignment: 9
       pivot: {x: 0.44772726, y: 0.008421052}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1afc4ec468c86cf4a82ae5d12d52c853
-      internalID: 2116185267
+      spriteID: fb312264368f8074fb48cc422804ac30
+      internalID: -1540823327
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_39
+      name: mimic.moons_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 376
-        width: 448
-        height: 388
+        x: 1156
+        y: 730
+        width: 224
+        height: 194
       alignment: 9
       pivot: {x: 0.45089287, y: 0.008247423}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 12919d4ab2cd3c441af1cf6f17495519
-      internalID: 1174460626
+      spriteID: b7a7425472fed324e995ad9ea3924e88
+      internalID: 2082806996
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_40
+      name: mimic.moons_32
       rect:
         serializedVersion: 2
-        x: 2716
-        y: 788
-        width: 452
-        height: 396
-      alignment: 9
-      pivot: {x: 0.45353982, y: 0.010606061}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: da193d6c8eac49d489a3ac8cddc7e2ad
-      internalID: 1143797996
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_41
-      rect:
-        serializedVersion: 2
-        x: 2264
-        y: 784
-        width: 448
-        height: 400
+        x: 688
+        y: 730
+        width: 224
+        height: 200
       alignment: 9
       pivot: {x: 0.453125, y: 0.008}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab45277a04407c04bbe8044b1cc18f4d
-      internalID: -1466954180
+      spriteID: 39c94c3ff911e42468c22b51ad58db9e
+      internalID: 517704620
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_42
+      name: mimic.moons_33
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 776
-        width: 444
-        height: 408
+        x: 222
+        y: 730
+        width: 222
+        height: 204
       alignment: 9
       pivot: {x: 0.4436937, y: 0.015196078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2604767629210be408550bc7fbff83c0
-      internalID: 1177108119
+      spriteID: 969a7403675fba541b11526aa89dc5f9
+      internalID: -1290401676
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_43
+      name: mimic.moons_34
       rect:
         serializedVersion: 2
-        x: 904
-        y: 772
-        width: 432
-        height: 412
+        x: 2
+        y: 730
+        width: 216
+        height: 206
       alignment: 9
       pivot: {x: 0.44212964, y: 0.012621359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de5cdbbfc0db6b745914f586f0a25f22
-      internalID: -602182453
+      spriteID: f3b31425db7d9274ea5254c8496333b7
+      internalID: -1621815124
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_44
+      name: mimic.moons_35
       rect:
         serializedVersion: 2
-        x: 480
-        y: 768
-        width: 420
-        height: 416
-      alignment: 9
-      pivot: {x: 0.44761905, y: 0.010096154}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51c19a008f82a9f45955987a47850dcb
-      internalID: 1838314036
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_45
-      rect:
-        serializedVersion: 2
-        x: 2956
-        y: 1196
-        width: 408
-        height: 420
+        x: 1464
+        y: 512
+        width: 204
+        height: 210
       alignment: 9
       pivot: {x: 0.45833334, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f25b8d8b973b2b54ab2de111ce4da106
-      internalID: 1194676132
+      spriteID: 8dc3dfb939615354eba6cebc4f06c20f
+      internalID: 2064944233
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_46
+      name: mimic.moons_36
       rect:
         serializedVersion: 2
-        x: 860
-        y: 1192
-        width: 396
-        height: 424
+        x: 844
+        y: 512
+        width: 198
+        height: 212
       alignment: 9
       pivot: {x: 0.47727272, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2060ed3184b496440a108aa2f464d553
-      internalID: -1296818099
+      spriteID: 34b0a16f1e29d074aa6810ca74154d32
+      internalID: 41750995
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_47
+      name: mimic.moons_37
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 1192
-        width: 388
-        height: 424
+        x: 1046
+        y: 512
+        width: 194
+        height: 212
       alignment: 9
       pivot: {x: 0.5025773, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bfdf22a0dae9a854483f2be69ba95db6
-      internalID: 379655343
+      spriteID: af71b8f2eab850b4f99bd7baff9a6444
+      internalID: -2074312664
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_48
+      name: mimic.moons_38
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 1636
-        width: 384
-        height: 428
+        x: 210
+        y: 512
+        width: 192
+        height: 214
       alignment: 9
       pivot: {x: 0.5338542, y: 0.012149532}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0595ab16e89896743a26e6a4aa236cd2
-      internalID: 416579659
+      spriteID: 67e2441e12918f6408f5876480b1b38f
+      internalID: -1684460865
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_49
+      name: mimic.moons_39
       rect:
         serializedVersion: 2
-        x: 2920
-        y: 1636
-        width: 396
-        height: 428
-      alignment: 9
-      pivot: {x: 0.54545456, y: 0.012149532}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1b7175b420fcdd649a96bbae8ced1c92
-      internalID: -2130241446
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_50
-      rect:
-        serializedVersion: 2
-        x: 3320
-        y: 1636
-        width: 408
-        height: 428
+        x: 2
+        y: 512
+        width: 204
+        height: 214
       alignment: 9
       pivot: {x: 0.5588235, y: 0.012149532}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c96f6571e70cc240be77ead02896d27
-      internalID: 1856570438
+      spriteID: f2c2504f4906f3543a1d3b5d3667a551
+      internalID: -579550869
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_51
+      name: mimic.moons_40
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1188
-        width: 420
-        height: 428
+        x: 1870
+        y: 272
+        width: 210
+        height: 214
       alignment: 9
       pivot: {x: 0.5714286, y: 0.014485981}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8b11abad357fe4e43b53bdeb95ae93fa
-      internalID: -544666411
+      spriteID: 0b0dfb098d53f4244b69f181540990a1
+      internalID: 1476475081
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_52
+      name: mimic.moons_41
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 1192
-        width: 428
-        height: 424
+        x: 626
+        y: 512
+        width: 214
+        height: 212
       alignment: 9
       pivot: {x: 0.58411217, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0bd2e983c9419084995aaa8429a9bbbd
-      internalID: -740356429
+      spriteID: 846703b8ce836614f8d0d68a8b23926c
+      internalID: 525066887
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_53
+      name: mimic.moons_42
       rect:
         serializedVersion: 2
-        x: 2084
-        y: 1192
-        width: 432
-        height: 424
+        x: 406
+        y: 512
+        width: 216
+        height: 212
       alignment: 9
       pivot: {x: 0.5902778, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb4c9ca58281043408294959653103f7
-      internalID: 361577832
+      spriteID: 298f65ba1b91ab54a8b909d4ac6a272a
+      internalID: 736185179
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_54
+      name: mimic.moons_43
       rect:
         serializedVersion: 2
-        x: 2520
-        y: 1192
-        width: 432
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5925926, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5ae21bcc574898b44b056644104033c5
-      internalID: 111767665
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_55
-      rect:
-        serializedVersion: 2
-        x: 3368
-        y: 1196
-        width: 432
-        height: 420
+        x: 1244
+        y: 512
+        width: 216
+        height: 210
       alignment: 9
       pivot: {x: 0.5925926, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 859685969d286834a9e88ad06b6a039c
-      internalID: -703264259
+      spriteID: b11df68c57737f446b52e4cf9143a01a
+      internalID: -410601443
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_56
+      name: mimic.moons_44
       rect:
         serializedVersion: 2
-        x: 428
-        y: 1188
-        width: 428
-        height: 428
+        x: 1652
+        y: 272
+        width: 214
+        height: 214
       alignment: 9
       pivot: {x: 0.59345794, y: 0.014485981}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 769e5947e9545884b9095ba55b37c7f4
-      internalID: -741342713
+      spriteID: 45acf78143b386f44995f543d1f13108
+      internalID: 1075692489
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_57
+      name: mimic.moons_45
       rect:
         serializedVersion: 2
-        x: 1272
-        y: 1628
-        width: 424
-        height: 436
+        x: 1016
+        y: 272
+        width: 212
+        height: 218
       alignment: 9
       pivot: {x: 0.5896226, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a435c40f9ebcd3a4682ab42243cd0c6a
-      internalID: 56564129
+      spriteID: 63c581f5d693810469d35da7322ab027
+      internalID: 755950478
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_58
+      name: mimic.moons_46
       rect:
         serializedVersion: 2
-        x: 852
-        y: 1620
-        width: 416
-        height: 444
+        x: 804
+        y: 272
+        width: 208
+        height: 222
       alignment: 9
       pivot: {x: 0.5889423, y: 0.0072072074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,42 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f35de22769af79b418bc4b71a9e665ba
-      internalID: -710011910
+      spriteID: 847d3b133cc961449888bf364a6bf563
+      internalID: 899754890
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.moons_59
+      name: mimic.moons_47
       rect:
         serializedVersion: 2
-        x: 2220
-        y: 2120
-        width: 408
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5882353, y: 0.011504425}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d13c209f9f54b6a41a5d0977f0fbab70
-      internalID: -1080641630
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.moons_60
-      rect:
-        serializedVersion: 2
-        x: 2632
-        y: 2120
-        width: 400
-        height: 452
+        x: 398
+        y: 272
+        width: 200
+        height: 226
       alignment: 9
       pivot: {x: 0.5925, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,8 +1174,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0866770844169374295e359f78695a6c
-      internalID: -37033559
+      spriteID: a317d9ab56931f346a8819f629d210df
+      internalID: 1030190651
       vertices: []
       indices: 
       edges: []
@@ -1493,41 +1220,28 @@ TextureImporter:
       mimic.moons_23: 420942195
       mimic.moons_24: 292460736
       mimic.moons_25: 166985772
-      mimic.moons_26: -967220379
-      mimic.moons_27: 1354052215
-      mimic.moons_28: 499695242
-      mimic.moons_29: 182213800
-      mimic.moons_30: -1921777789
-      mimic.moons_31: 1701778694
-      mimic.moons_32: 737668546
-      mimic.moons_33: -1957181065
-      mimic.moons_34: 586828960
-      mimic.moons_35: -1019766896
-      mimic.moons_36: -1798665609
-      mimic.moons_37: -2130301632
-      mimic.moons_38: 2116185267
-      mimic.moons_39: 1174460626
-      mimic.moons_40: 1143797996
-      mimic.moons_41: -1466954180
-      mimic.moons_42: 1177108119
-      mimic.moons_43: -602182453
-      mimic.moons_44: 1838314036
-      mimic.moons_45: 1194676132
-      mimic.moons_46: -1296818099
-      mimic.moons_47: 379655343
-      mimic.moons_48: 416579659
-      mimic.moons_49: -2130241446
-      mimic.moons_50: 1856570438
-      mimic.moons_51: -544666411
-      mimic.moons_52: -740356429
-      mimic.moons_53: 361577832
-      mimic.moons_54: 111767665
-      mimic.moons_55: -703264259
-      mimic.moons_56: -741342713
-      mimic.moons_57: 56564129
-      mimic.moons_58: -710011910
-      mimic.moons_59: -1080641630
-      mimic.moons_60: -37033559
+      mimic.moons_26: 554188652
+      mimic.moons_27: -1376026128
+      mimic.moons_28: -310100020
+      mimic.moons_29: -1707017636
+      mimic.moons_30: -1540823327
+      mimic.moons_31: 2082806996
+      mimic.moons_32: 517704620
+      mimic.moons_33: -1290401676
+      mimic.moons_34: -1621815124
+      mimic.moons_35: 2064944233
+      mimic.moons_36: 41750995
+      mimic.moons_37: -2074312664
+      mimic.moons_38: -1684460865
+      mimic.moons_39: -579550869
+      mimic.moons_40: 1476475081
+      mimic.moons_41: 525066887
+      mimic.moons_42: 736185179
+      mimic.moons_43: -410601443
+      mimic.moons_44: 1075692489
+      mimic.moons_45: 755950478
+      mimic.moons_46: 899754890
+      mimic.moons_47: 1030190651
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

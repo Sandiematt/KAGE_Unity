@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: hisame.squall_00
       rect:
         serializedVersion: 2
-        x: 500
-        y: 3324
-        width: 500
-        height: 516
+        x: 2
+        y: 1104
+        width: 250
+        height: 258
       alignment: 9
       pivot: {x: 0.476, y: 0.0071705426}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: hisame.squall_01
       rect:
         serializedVersion: 2
-        x: 988
-        y: 2820
-        width: 540
-        height: 496
+        x: 246
+        y: 1366
+        width: 270
+        height: 248
       alignment: 9
       pivot: {x: 0.4462963, y: 0.009475807}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: hisame.squall_02
       rect:
         serializedVersion: 2
-        x: 1056
-        y: 2324
-        width: 508
-        height: 480
+        x: 2
+        y: 1366
+        width: 240
+        height: 252
       alignment: 9
-      pivot: {x: 0.5137795, y: 0.011875}
+      pivot: {x: 0.6145833, y: 0.00734127}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: hisame.squall_03
       rect:
         serializedVersion: 2
-        x: 504
-        y: 2812
-        width: 480
-        height: 504
+        x: 276
+        y: 562
+        width: 250
+        height: 272
       alignment: 9
-      pivot: {x: 0.6145833, y: 0.00734127}
+      pivot: {x: 0.618, y: 0.0068014706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: hisame.squall_04
       rect:
         serializedVersion: 2
-        x: 556
-        y: 3848
-        width: 500
-        height: 544
+        x: 2
+        y: 2
+        width: 262
+        height: 278
       alignment: 9
-      pivot: {x: 0.618, y: 0.0068014706}
+      pivot: {x: 0.6221374, y: 0.010251799}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: hisame.squall_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4948
-        width: 524
-        height: 556
+        x: 268
+        y: 2
+        width: 268
+        height: 276
       alignment: 9
-      pivot: {x: 0.6221374, y: 0.010251799}
+      pivot: {x: 0.6268657, y: 0.008514493}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: hisame.squall_06
       rect:
         serializedVersion: 2
-        x: 532
-        y: 4952
-        width: 536
-        height: 552
+        x: 2
+        y: 562
+        width: 270
+        height: 274
       alignment: 9
-      pivot: {x: 0.6268657, y: 0.008514493}
+      pivot: {x: 0.63148147, y: 0.0067518246}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: hisame.squall_07
       rect:
         serializedVersion: 2
-        x: 1072
-        y: 4956
-        width: 540
-        height: 548
+        x: 2
+        y: 284
+        width: 272
+        height: 274
       alignment: 9
-      pivot: {x: 0.62777776, y: 0.0049270075}
+      pivot: {x: 0.6305147, y: 0.0067518246}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: hisame.squall_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4396
-        width: 540
-        height: 548
+        x: 278
+        y: 284
+        width: 272
+        height: 274
       alignment: 9
-      pivot: {x: 0.63148147, y: 0.0067518246}
+      pivot: {x: 0.63235295, y: 0.008576643}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: hisame.squall_09
       rect:
         serializedVersion: 2
-        x: 548
-        y: 4396
-        width: 544
-        height: 548
+        x: 252
+        y: 840
+        width: 272
+        height: 258
       alignment: 9
-      pivot: {x: 0.6305147, y: 0.0067518246}
+      pivot: {x: 0.6139706, y: 0.005232558}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: hisame.squall_10
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 4396
-        width: 544
-        height: 548
+        x: 254
+        y: 1622
+        width: 274
+        height: 242
       alignment: 9
-      pivot: {x: 0.63235295, y: 0.008576643}
+      pivot: {x: 0.4452555, y: 0.009710744}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: hisame.squall_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3844
-        width: 548
-        height: 548
+        x: 2
+        y: 2118
+        width: 266
+        height: 232
       alignment: 9
-      pivot: {x: 0.6332117, y: 0.010401459}
+      pivot: {x: 0.2932331, y: 0.0058189654}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: hisame.squall_12
       rect:
         serializedVersion: 2
-        x: 1004
-        y: 3324
-        width: 544
-        height: 516
+        x: 272
+        y: 2118
+        width: 264
+        height: 232
       alignment: 9
-      pivot: {x: 0.6139706, y: 0.005232558}
+      pivot: {x: 0.27651516, y: 0.012284483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: hisame.squall_13
       rect:
         serializedVersion: 2
-        x: 504
-        y: 2320
-        width: 548
-        height: 484
+        x: 266
+        y: 2354
+        width: 266
+        height: 230
       alignment: 9
-      pivot: {x: 0.4452555, y: 0.009710744}
+      pivot: {x: 0.28383458, y: 0.010217391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: hisame.squall_14
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 1840
-        width: 532
-        height: 464
+        x: 2
+        y: 2590
+        width: 268
+        height: 228
       alignment: 9
-      pivot: {x: 0.2932331, y: 0.0058189654}
+      pivot: {x: 0.29104477, y: 0.008114035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,98 +458,10 @@ TextureImporter:
       name: hisame.squall_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1356
-        width: 528
-        height: 464
-      alignment: 9
-      pivot: {x: 0.27651516, y: 0.012284483}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 44dba08302eca994eb49735f9d58c761
-      internalID: 1802387563
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.squall_16
-      rect:
-        serializedVersion: 2
-        x: 1060
-        y: 1360
-        width: 528
-        height: 460
-      alignment: 9
-      pivot: {x: 0.28030303, y: 0.008043478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 65463a8858d3d4c4aa5f1b4fa31439b4
-      internalID: 1755659531
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.squall_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 892
-        width: 532
-        height: 460
-      alignment: 9
-      pivot: {x: 0.28383458, y: 0.010217391}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 09cf680fe387a2e4988aeac9367ebfcb
-      internalID: -1978760592
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.squall_18
-      rect:
-        serializedVersion: 2
-        x: 540
-        y: 896
-        width: 536
-        height: 456
-      alignment: 9
-      pivot: {x: 0.29104477, y: 0.008114035}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: db09ad4f31848384fa80045a604befd2
-      internalID: -475606577
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.squall_19
-      rect:
-        serializedVersion: 2
-        x: 1080
-        y: 904
-        width: 544
-        height: 448
+        x: 274
+        y: 2590
+        width: 272
+        height: 224
       alignment: 9
       pivot: {x: 0.29411766, y: 0.006026786}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c90ea9ee44b61b4b97a79d13a79afdb
-      internalID: 1080125717
+      spriteID: 1ad76cac765106b4781e2dbb3c9c715a
+      internalID: 55159618
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.squall_20
+      name: hisame.squall_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 440
-        width: 544
-        height: 448
-      alignment: 9
-      pivot: {x: 0.30147058, y: 0.012723214}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 72d25def26ad062488e764f40bd4b9bd
-      internalID: 756064217
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.squall_21
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 536
-        height: 432
+        x: 264
+        y: 2822
+        width: 268
+        height: 216
       alignment: 9
       pivot: {x: 0.33208954, y: 0.010879629}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 03a06da888f52bc4baf1ea4e9d6ad600
-      internalID: 1783771598
+      spriteID: f27ea12e7b138b341a9713904e382b6b
+      internalID: 879548357
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.squall_22
+      name: hisame.squall_17
       rect:
         serializedVersion: 2
-        x: 1080
-        y: 8
-        width: 532
-        height: 428
+        x: 272
+        y: 3046
+        width: 266
+        height: 214
       alignment: 9
       pivot: {x: 0.37406015, y: 0.013317757}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bdafe3380b3af8a488d06a0d0e131edc
-      internalID: 1083741455
+      spriteID: 3d7a62eb0f35a5b4684e4a349ab169d1
+      internalID: 822511184
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.squall_23
+      name: hisame.squall_18
       rect:
         serializedVersion: 2
-        x: 544
-        y: 4
-        width: 532
-        height: 432
+        x: 2
+        y: 3046
+        width: 266
+        height: 216
       alignment: 9
       pivot: {x: 0.39285713, y: 0.008564815}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84a5c51378e6b9447a839b534b37b99e
-      internalID: -531082304
+      spriteID: 922ece5cfaffa7a43a10f6059d405b67
+      internalID: -2007421116
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.squall_24
+      name: hisame.squall_19
       rect:
         serializedVersion: 2
-        x: 1056
-        y: 448
-        width: 516
-        height: 440
+        x: 2
+        y: 2822
+        width: 258
+        height: 220
       alignment: 9
       pivot: {x: 0.39534885, y: 0.012954545}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 295b433d6af1f4b44b02f10eda863fe3
-      internalID: 835262309
+      spriteID: e9d480e0937363b418c22ed47b14f173
+      internalID: -2102337987
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.squall_25
+      name: hisame.squall_20
       rect:
         serializedVersion: 2
-        x: 552
-        y: 440
-        width: 500
-        height: 448
-      alignment: 9
-      pivot: {x: 0.4, y: 0.006026786}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e2aae4553c62cec40928a73f063c1978
-      internalID: -1280846995
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.squall_26
-      rect:
-        serializedVersion: 2
-        x: 536
-        y: 1356
-        width: 520
-        height: 464
+        x: 2
+        y: 2354
+        width: 260
+        height: 232
       alignment: 9
       pivot: {x: 0.44615385, y: 0.007974138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8fe08e558bd4f9a43840852bd1f7fa6c
-      internalID: 1397220698
+      spriteID: 4c59c6b10cecefc43a7099b55584d027
+      internalID: 85876622
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.squall_27
+      name: hisame.squall_21
       rect:
         serializedVersion: 2
-        x: 500
-        y: 1836
-        width: 504
-        height: 468
+        x: 252
+        y: 1874
+        width: 252
+        height: 234
       alignment: 9
       pivot: {x: 0.44047618, y: 0.007905983}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 71bf582d6840bbd4aa5eeaa2b4d5d3d2
-      internalID: 5466828
+      spriteID: e12b27f36e3f80249b2c789c02d28c0c
+      internalID: -2134369755
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.squall_28
+      name: hisame.squall_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1824
-        width: 492
-        height: 480
+        x: 2
+        y: 1874
+        width: 246
+        height: 240
       alignment: 9
       pivot: {x: 0.43292683, y: 0.011875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b67e8d7e4c344714fa8289fb436a284b
-      internalID: -468939980
+      spriteID: dfd3b92ab2c3fb14cafe2f9182a5e380
+      internalID: -797018618
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.squall_29
+      name: hisame.squall_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2308
-        width: 496
-        height: 496
+        x: 2
+        y: 1622
+        width: 248
+        height: 248
       alignment: 9
       pivot: {x: 0.44153225, y: 0.011491936}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 79cd73a996abc604689759c9f37cfaec
-      internalID: 643085075
+      spriteID: db0542e27f6072f48bc787e534941e55
+      internalID: -1294452587
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.squall_30
+      name: hisame.squall_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2808
-        width: 496
-        height: 508
+        x: 256
+        y: 1104
+        width: 248
+        height: 254
       alignment: 9
       pivot: {x: 0.4576613, y: 0.0053149606}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3b8f6818098129469af636f8791d3cb
-      internalID: 609990573
+      spriteID: 3baebc4c6120d7a4d80cd11b19c6cdaa
+      internalID: 207750929
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.squall_31
+      name: hisame.squall_25
       rect:
         serializedVersion: 2
-        x: 1060
-        y: 3872
-        width: 496
-        height: 520
-      alignment: 9
-      pivot: {x: 0.4717742, y: 0.010961538}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 88c1e7a06d292d140ae38f6d7f17195b
-      internalID: -1101137863
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.squall_32
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3320
-        width: 492
-        height: 520
+        x: 2
+        y: 840
+        width: 246
+        height: 260
       alignment: 9
       pivot: {x: 0.4878049, y: 0.0051923078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,8 +690,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a9b4c0a1e297d0447bfa41c5364955ef
-      internalID: -1626661924
+      spriteID: 5000a93c621311c40a16f8614057c671
+      internalID: 1743684699
       vertices: []
       indices: 
       edges: []
@@ -866,24 +725,17 @@ TextureImporter:
       hisame.squall_12: -2020678966
       hisame.squall_13: 1000061315
       hisame.squall_14: 196405597
-      hisame.squall_15: 1802387563
-      hisame.squall_16: 1755659531
-      hisame.squall_17: -1978760592
-      hisame.squall_18: -475606577
-      hisame.squall_19: 1080125717
-      hisame.squall_20: 756064217
-      hisame.squall_21: 1783771598
-      hisame.squall_22: 1083741455
-      hisame.squall_23: -531082304
-      hisame.squall_24: 835262309
-      hisame.squall_25: -1280846995
-      hisame.squall_26: 1397220698
-      hisame.squall_27: 5466828
-      hisame.squall_28: -468939980
-      hisame.squall_29: 643085075
-      hisame.squall_30: 609990573
-      hisame.squall_31: -1101137863
-      hisame.squall_32: -1626661924
+      hisame.squall_15: 55159618
+      hisame.squall_16: 879548357
+      hisame.squall_17: 822511184
+      hisame.squall_18: -2007421116
+      hisame.squall_19: -2102337987
+      hisame.squall_20: 85876622
+      hisame.squall_21: -2134369755
+      hisame.squall_22: -797018618
+      hisame.squall_23: -1294452587
+      hisame.squall_24: 207750929
+      hisame.squall_25: 1743684699
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

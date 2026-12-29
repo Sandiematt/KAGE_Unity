@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shiden.stormFurrow_00
       rect:
         serializedVersion: 2
-        x: 3772
-        y: 2892
-        width: 504
-        height: 604
+        x: 638
+        y: 906
+        width: 252
+        height: 302
       alignment: 9
       pivot: {x: 0.5168651, y: 0.008195364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: shiden.stormFurrow_01
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 2080
-        width: 456
-        height: 560
+        x: 2
+        y: 1238
+        width: 228
+        height: 280
       alignment: 9
       pivot: {x: 0.5559211, y: 0.005267857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: shiden.stormFurrow_02
       rect:
         serializedVersion: 2
-        x: 2696
-        y: 1496
-        width: 428
-        height: 536
+        x: 2
+        y: 1796
+        width: 308
+        height: 268
       alignment: 9
-      pivot: {x: 0.55957943, y: 0.007369403}
+      pivot: {x: 0.4650974, y: 0.009235075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: shiden.stormFurrow_03
       rect:
         serializedVersion: 2
-        x: 3128
-        y: 1496
-        width: 616
-        height: 536
+        x: 1006
+        y: 1522
+        width: 320
+        height: 268
       alignment: 9
-      pivot: {x: 0.4650974, y: 0.009235075}
+      pivot: {x: 0.46015626, y: 0.007369403}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shiden.stormFurrow_04
       rect:
         serializedVersion: 2
-        x: 3748
-        y: 1496
-        width: 640
-        height: 536
+        x: 676
+        y: 1522
+        width: 326
+        height: 268
       alignment: 9
-      pivot: {x: 0.46015626, y: 0.007369403}
+      pivot: {x: 0.45782208, y: 0.0055037313}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shiden.stormFurrow_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 952
-        width: 652
-        height: 536
+        x: 342
+        y: 1522
+        width: 330
+        height: 270
       alignment: 9
-      pivot: {x: 0.45782208, y: 0.0055037313}
+      pivot: {x: 0.4568182, y: 0.011018518}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: shiden.stormFurrow_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1492
-        width: 660
-        height: 540
+        x: 2
+        y: 1522
+        width: 336
+        height: 270
       alignment: 9
-      pivot: {x: 0.4568182, y: 0.011018518}
+      pivot: {x: 0.4575893, y: 0.0073148147}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: shiden.stormFurrow_07
       rect:
         serializedVersion: 2
-        x: 668
-        y: 1492
-        width: 668
-        height: 540
+        x: 1046
+        y: 1238
+        width: 338
+        height: 270
       alignment: 9
-      pivot: {x: 0.45733532, y: 0.009166666}
+      pivot: {x: 0.45931953, y: 0.005462963}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shiden.stormFurrow_08
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 1492
-        width: 672
-        height: 540
+        x: 658
+        y: 1796
+        width: 252
+        height: 264
       alignment: 9
-      pivot: {x: 0.4575893, y: 0.0073148147}
+      pivot: {x: 0.41964287, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shiden.stormFurrow_09
       rect:
         serializedVersion: 2
-        x: 2016
-        y: 1492
-        width: 676
-        height: 540
+        x: 314
+        y: 1796
+        width: 340
+        height: 264
       alignment: 9
-      pivot: {x: 0.45931953, y: 0.005462963}
+      pivot: {x: 0.34338236, y: 0.0074810605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shiden.stormFurrow_10
       rect:
         serializedVersion: 2
-        x: 3612
-        y: 2096
-        width: 684
-        height: 544
+        x: 2
+        y: 2554
+        width: 466
+        height: 226
       alignment: 9
-      pivot: {x: 0.4612573, y: 0.0109375}
+      pivot: {x: 0.3084764, y: 0.006526549}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shiden.stormFurrow_11
       rect:
         serializedVersion: 2
-        x: 660
-        y: 960
-        width: 504
-        height: 528
+        x: 472
+        y: 2554
+        width: 460
+        height: 222
       alignment: 9
-      pivot: {x: 0.41964287, y: 0.009375}
+      pivot: {x: 0.33097827, y: 0.006644144}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: shiden.stormFurrow_12
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 960
-        width: 680
-        height: 528
+        x: 936
+        y: 2554
+        width: 440
+        height: 220
       alignment: 9
-      pivot: {x: 0.34338236, y: 0.0074810605}
+      pivot: {x: 0.3278409, y: 0.008977273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: shiden.stormFurrow_13
       rect:
         serializedVersion: 2
-        x: 876
-        y: 12
-        width: 932
-        height: 452
+        x: 872
+        y: 2316
+        width: 434
+        height: 230
       alignment: 9
-      pivot: {x: 0.3084764, y: 0.006526549}
+      pivot: {x: 0.3173963, y: 0.01076087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: shiden.stormFurrow_14
       rect:
         serializedVersion: 2
-        x: 2688
-        y: 20
-        width: 920
-        height: 444
+        x: 436
+        y: 2316
+        width: 432
+        height: 232
       alignment: 9
-      pivot: {x: 0.33097827, y: 0.006644144}
+      pivot: {x: 0.3142361, y: 0.008512931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: shiden.stormFurrow_15
       rect:
         serializedVersion: 2
-        x: 3612
-        y: 24
-        width: 880
-        height: 440
+        x: 2
+        y: 2316
+        width: 430
+        height: 234
       alignment: 9
-      pivot: {x: 0.3278409, y: 0.008977273}
+      pivot: {x: 0.3110465, y: 0.008440171}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: shiden.stormFurrow_16
       rect:
         serializedVersion: 2
-        x: 1812
-        y: 12
-        width: 872
-        height: 452
+        x: 854
+        y: 2068
+        width: 426
+        height: 238
       alignment: 9
-      pivot: {x: 0.32167432, y: 0.010951327}
+      pivot: {x: 0.30457747, y: 0.006197479}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: shiden.stormFurrow_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 868
-        height: 460
+        x: 426
+        y: 2068
+        width: 424
+        height: 240
       alignment: 9
-      pivot: {x: 0.3173963, y: 0.01076087}
+      pivot: {x: 0.3001179, y: 0.0061458335}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: shiden.stormFurrow_18
       rect:
         serializedVersion: 2
-        x: 3436
-        y: 484
-        width: 864
-        height: 464
+        x: 2
+        y: 2068
+        width: 420
+        height: 244
       alignment: 9
-      pivot: {x: 0.3142361, y: 0.008512931}
+      pivot: {x: 0.2970238, y: 0.012192623}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,142 +546,10 @@ TextureImporter:
       name: shiden.stormFurrow_19
       rect:
         serializedVersion: 2
-        x: 2572
-        y: 480
-        width: 860
-        height: 468
-      alignment: 9
-      pivot: {x: 0.3110465, y: 0.008440171}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 197566c4d12e23747bfa888af0cc2858
-      internalID: 1913706884
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.stormFurrow_20
-      rect:
-        serializedVersion: 2
-        x: 1712
-        y: 476
-        width: 856
-        height: 472
-      alignment: 9
-      pivot: {x: 0.30782712, y: 0.00625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 717b2ef38cd448245834c44965c75a87
-      internalID: 770782796
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.stormFurrow_21
-      rect:
-        serializedVersion: 2
-        x: 856
-        y: 472
-        width: 852
-        height: 476
-      alignment: 9
-      pivot: {x: 0.30457747, y: 0.006197479}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5cdbf71bf496d4e4ca49d4c253b32753
-      internalID: -1683421401
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.stormFurrow_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 468
-        width: 848
-        height: 480
-      alignment: 9
-      pivot: {x: 0.3001179, y: 0.0061458335}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 297d04a298aff6549afe7eebbaf2c1ed
-      internalID: -240767363
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.stormFurrow_23
-      rect:
-        serializedVersion: 2
-        x: 3524
-        y: 1000
-        width: 840
-        height: 488
-      alignment: 9
-      pivot: {x: 0.2970238, y: 0.012192623}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 279744886b72efb45a5ef3b5c28864e9
-      internalID: 1973617785
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.stormFurrow_24
-      rect:
-        serializedVersion: 2
-        x: 2684
-        y: 996
-        width: 836
-        height: 492
-      alignment: 9
-      pivot: {x: 0.29366028, y: 0.005995935}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 83eee7ca92e91b94e86a6a16aba1673c
-      internalID: -229568851
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.stormFurrow_25
-      rect:
-        serializedVersion: 2
-        x: 1852
-        y: 972
-        width: 828
-        height: 516
+        x: 914
+        y: 1796
+        width: 414
+        height: 258
       alignment: 9
       pivot: {x: 0.27475846, y: 0.0057170545}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d12645516c2554d43a983a310ccad0c7
-      internalID: -792471536
+      spriteID: 87dc5fcba9612e24a9b7296515ccdaad
+      internalID: 234635601
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_26
+      name: shiden.stormFurrow_20
       rect:
         serializedVersion: 2
-        x: 2788
-        y: 2092
-        width: 820
-        height: 548
+        x: 632
+        y: 1238
+        width: 410
+        height: 274
       alignment: 9
       pivot: {x: 0.275, y: 0.010857664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f02b176319c4df44ea86c6e92d7301a3
-      internalID: -1666399258
+      spriteID: c2e819c3897a5a2488b020797293248e
+      internalID: -1942759413
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_27
+      name: shiden.stormFurrow_21
       rect:
         serializedVersion: 2
-        x: 1996
-        y: 2084
-        width: 788
-        height: 556
+        x: 234
+        y: 1238
+        width: 394
+        height: 278
       alignment: 9
       pivot: {x: 0.3001269, y: 0.010701438}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50f99e3a81feacd41ba31f6f0b6bacc7
-      internalID: -1245365996
+      spriteID: 9393dce58ef1af84596a67c0c143506c
+      internalID: -474459376
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_28
+      name: shiden.stormFurrow_22
       rect:
         serializedVersion: 2
-        x: 2508
-        y: 2840
-        width: 740
-        height: 656
+        x: 2
+        y: 906
+        width: 370
+        height: 328
       alignment: 9
       pivot: {x: 0.33445945, y: 0.0060213413}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82f006ff55d7e50449440aa63b2dc327
-      internalID: 1997444858
+      spriteID: 81710cf1d35dc5d47b2251eab80342db
+      internalID: -1536513931
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_29
+      name: shiden.stormFurrow_23
       rect:
         serializedVersion: 2
-        x: 1188
-        y: 2724
-        width: 680
-        height: 772
-      alignment: 9
-      pivot: {x: 0.38897058, y: 0.0051165805}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 41b681f3d0126d24eacadbe8a1599e7a
-      internalID: -2091799547
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.stormFurrow_30
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2644
-        width: 604
-        height: 852
+        x: 290
+        y: 460
+        width: 302
+        height: 426
       alignment: 9
       pivot: {x: 0.44453642, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f697b374755b74b45b7eddfc8fe51c9a
-      internalID: 1687077733
+      spriteID: d98763a2d9703224c8693ee15a061627
+      internalID: 408253597
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_31
+      name: shiden.stormFurrow_24
       rect:
         serializedVersion: 2
-        x: 3920
-        y: 3524
-        width: 568
-        height: 884
+        x: 2
+        y: 460
+        width: 284
+        height: 442
       alignment: 9
       pivot: {x: 0.47447184, y: 0.0055995476}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5bd3169e81f9f504487457b9671e23d0
-      internalID: 1474191019
+      spriteID: 6775882fa1356a94fb2719f4c7c59046
+      internalID: -891970605
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_32
+      name: shiden.stormFurrow_25
       rect:
         serializedVersion: 2
-        x: 3352
-        y: 3520
-        width: 564
-        height: 888
+        x: 1124
+        y: 2
+        width: 282
+        height: 444
       alignment: 9
       pivot: {x: 0.47783688, y: 0.0044481982}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce0ebe23781f88c4bbb5a6e3e647b6ca
-      internalID: -513960102
+      spriteID: 9328398e174e65e46adbe61637a92827
+      internalID: -954212023
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_33
+      name: shiden.stormFurrow_26
       rect:
         serializedVersion: 2
-        x: 2788
-        y: 3516
-        width: 560
-        height: 892
+        x: 840
+        y: 2
+        width: 280
+        height: 446
       alignment: 9
       pivot: {x: 0.4794643, y: 0.0055493275}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 55964aaa107e4af4c93d849b7e8d055d
-      internalID: -1411819397
+      spriteID: 2f5d7e89466c5eb4ca40080ee2023d02
+      internalID: -449017700
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_34
+      name: shiden.stormFurrow_27
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 3512
-        width: 560
-        height: 896
-      alignment: 9
-      pivot: {x: 0.4794643, y: 0.006640625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d4914a542959b0946912962879ce9c9e
-      internalID: 111208834
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.stormFurrow_35
-      rect:
-        serializedVersion: 2
-        x: 2228
-        y: 3512
-        width: 556
-        height: 896
+        x: 558
+        y: 2
+        width: 278
+        height: 448
       alignment: 9
       pivot: {x: 0.48291367, y: 0.0032924106}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8fea39595fc372548b7bb6c0a56f933a
-      internalID: -1926207449
+      spriteID: d7826b01b5b18a64eb2b1a19a0ca337d
+      internalID: -496424738
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_36
+      name: shiden.stormFurrow_28
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 3508
-        width: 552
-        height: 900
+        x: 278
+        y: 2
+        width: 276
+        height: 450
       alignment: 9
       pivot: {x: 0.48460144, y: 0.004388889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4505eba3a8d2796409a594ada149386a
-      internalID: -2068449100
+      spriteID: 3278558381744bf49ac6f3b3a2981681
+      internalID: 681506200
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_37
+      name: shiden.stormFurrow_29
       rect:
         serializedVersion: 2
-        x: 552
-        y: 3504
-        width: 552
-        height: 904
-      alignment: 9
-      pivot: {x: 0.48460144, y: 0.0054756636}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bcdada15f32b54044a6791d641d6b81f
-      internalID: 827305360
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.stormFurrow_38
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3500
-        width: 544
-        height: 908
+        x: 2
+        y: 2
+        width: 272
+        height: 454
       alignment: 9
       pivot: {x: 0.4898897, y: 0.0032488988}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc053496e06b46145b50d9e6b719507b
-      internalID: 2075599511
+      spriteID: 31b71940541c5ef4ebbc2bbae7aff968
+      internalID: -1667759142
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_39
+      name: shiden.stormFurrow_30
       rect:
         serializedVersion: 2
-        x: 612
-        y: 2668
-        width: 572
-        height: 828
+        x: 596
+        y: 460
+        width: 286
+        height: 414
       alignment: 9
       pivot: {x: 0.38898602, y: 0.0047705313}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e10a24f48005e344a08c243caec52cf
-      internalID: 89999176
+      spriteID: 8c806821e65c0644a80113af5ec8f715
+      internalID: 1651960273
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_40
+      name: shiden.stormFurrow_31
       rect:
         serializedVersion: 2
-        x: 1872
-        y: 2772
-        width: 632
-        height: 724
+        x: 886
+        y: 460
+        width: 316
+        height: 362
       alignment: 9
       pivot: {x: 0.49287975, y: 0.008218232}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f3b0854c71573145bfff71a53cd6c8e
-      internalID: 986136595
+      spriteID: 1ed88673cee9bd7429f06fd9d0843b28
+      internalID: -66184418
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_41
+      name: shiden.stormFurrow_32
       rect:
         serializedVersion: 2
-        x: 1032
-        y: 2056
-        width: 500
-        height: 584
+        x: 1152
+        y: 906
+        width: 250
+        height: 292
       alignment: 9
       pivot: {x: 0.509, y: 0.010188356}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c54dcacdedb67cd4cb1b7d3292cdc505
-      internalID: 735041239
+      spriteID: 899dd6057cfdcd649b30c77f82cdb7d5
+      internalID: -1224107286
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_42
+      name: shiden.stormFurrow_33
       rect:
         serializedVersion: 2
-        x: 520
-        y: 2044
-        width: 508
-        height: 596
+        x: 894
+        y: 906
+        width: 254
+        height: 298
       alignment: 9
       pivot: {x: 0.50688976, y: 0.009983221}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c144b6058448aa4e9ae0f2c7cdeb970
-      internalID: 1902615653
+      spriteID: 9275091964f519947bff39f572a11758
+      internalID: 1604909991
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.stormFurrow_43
+      name: shiden.stormFurrow_34
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2036
-        width: 512
-        height: 604
-      alignment: 9
-      pivot: {x: 0.50683594, y: 0.008195364}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b4a6b3f00bfd1a74c989b7a2823653dd
-      internalID: 1776667019
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.stormFurrow_44
-      rect:
-        serializedVersion: 2
-        x: 3252
-        y: 2888
-        width: 516
-        height: 608
+        x: 376
+        y: 906
+        width: 258
+        height: 304
       alignment: 9
       pivot: {x: 0.50678295, y: 0.009786184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,8 +888,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b253bf86114bea54788cc745d063555d
-      internalID: -1094246880
+      spriteID: d1fba0d000bd09541811c6fcb2a6761a
+      internalID: 2124288895
       vertices: []
       indices: 
       edges: []
@@ -1134,32 +927,22 @@ TextureImporter:
       shiden.stormFurrow_16: 475374115
       shiden.stormFurrow_17: -648888275
       shiden.stormFurrow_18: -1090671620
-      shiden.stormFurrow_19: 1913706884
-      shiden.stormFurrow_20: 770782796
-      shiden.stormFurrow_21: -1683421401
-      shiden.stormFurrow_22: -240767363
-      shiden.stormFurrow_23: 1973617785
-      shiden.stormFurrow_24: -229568851
-      shiden.stormFurrow_25: -792471536
-      shiden.stormFurrow_26: -1666399258
-      shiden.stormFurrow_27: -1245365996
-      shiden.stormFurrow_28: 1997444858
-      shiden.stormFurrow_29: -2091799547
-      shiden.stormFurrow_30: 1687077733
-      shiden.stormFurrow_31: 1474191019
-      shiden.stormFurrow_32: -513960102
-      shiden.stormFurrow_33: -1411819397
-      shiden.stormFurrow_34: 111208834
-      shiden.stormFurrow_35: -1926207449
-      shiden.stormFurrow_36: -2068449100
-      shiden.stormFurrow_37: 827305360
-      shiden.stormFurrow_38: 2075599511
-      shiden.stormFurrow_39: 89999176
-      shiden.stormFurrow_40: 986136595
-      shiden.stormFurrow_41: 735041239
-      shiden.stormFurrow_42: 1902615653
-      shiden.stormFurrow_43: 1776667019
-      shiden.stormFurrow_44: -1094246880
+      shiden.stormFurrow_19: 234635601
+      shiden.stormFurrow_20: -1942759413
+      shiden.stormFurrow_21: -474459376
+      shiden.stormFurrow_22: -1536513931
+      shiden.stormFurrow_23: 408253597
+      shiden.stormFurrow_24: -891970605
+      shiden.stormFurrow_25: -954212023
+      shiden.stormFurrow_26: -449017700
+      shiden.stormFurrow_27: -496424738
+      shiden.stormFurrow_28: 681506200
+      shiden.stormFurrow_29: -1667759142
+      shiden.stormFurrow_30: 1651960273
+      shiden.stormFurrow_31: -66184418
+      shiden.stormFurrow_32: -1224107286
+      shiden.stormFurrow_33: 1604909991
+      shiden.stormFurrow_34: 2124288895
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

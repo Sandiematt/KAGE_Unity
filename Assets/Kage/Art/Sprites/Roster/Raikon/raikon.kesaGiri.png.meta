@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.kesaGiri_00
       rect:
         serializedVersion: 2
-        x: 1000
-        y: 1184
-        width: 424
-        height: 624
+        x: 256
+        y: 1826
+        width: 212
+        height: 312
       alignment: 9
       pivot: {x: 0.5070755, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.kesaGiri_01
       rect:
         serializedVersion: 2
-        x: 3828
-        y: 1824
-        width: 424
-        height: 636
+        x: 738
+        y: 1502
+        width: 212
+        height: 318
       alignment: 9
       pivot: {x: 0.5448113, y: 0.0056603774}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.kesaGiri_02
       rect:
         serializedVersion: 2
-        x: 1872
-        y: 1820
-        width: 452
-        height: 640
+        x: 1502
+        y: 1172
+        width: 228
+        height: 320
       alignment: 9
-      pivot: {x: 0.55088496, y: 0.00875}
+      pivot: {x: 0.54385966, y: 0.0071875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.kesaGiri_03
       rect:
         serializedVersion: 2
-        x: 2328
-        y: 1820
-        width: 456
-        height: 640
+        x: 2
+        y: 1172
+        width: 232
+        height: 326
       alignment: 9
-      pivot: {x: 0.54385966, y: 0.0071875}
+      pivot: {x: 0.54741377, y: 0.0055214725}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.kesaGiri_04
       rect:
         serializedVersion: 2
-        x: 5648
-        y: 2560
-        width: 464
-        height: 652
+        x: 732
+        y: 1172
+        width: 234
+        height: 322
       alignment: 9
-      pivot: {x: 0.54741377, y: 0.0055214725}
+      pivot: {x: 0.5555556, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.kesaGiri_05
       rect:
         serializedVersion: 2
-        x: 948
-        y: 1816
-        width: 468
-        height: 644
+        x: 496
+        y: 1502
+        width: 238
+        height: 318
       alignment: 9
-      pivot: {x: 0.5555556, y: 0.008695652}
+      pivot: {x: 0.5714286, y: 0.0056603774}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.kesaGiri_06
       rect:
         serializedVersion: 2
-        x: 4256
-        y: 1824
-        width: 476
-        height: 636
+        x: 222
+        y: 1502
+        width: 270
+        height: 318
       alignment: 9
-      pivot: {x: 0.5714286, y: 0.0056603774}
+      pivot: {x: 0.6296296, y: 0.010377359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.kesaGiri_07
       rect:
         serializedVersion: 2
-        x: 4736
-        y: 1824
-        width: 516
-        height: 636
+        x: 1242
+        y: 1502
+        width: 278
+        height: 316
       alignment: 9
-      pivot: {x: 0.60465115, y: 0.007232704}
+      pivot: {x: 0.6384892, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.kesaGiri_08
       rect:
         serializedVersion: 2
-        x: 5256
-        y: 1824
-        width: 540
-        height: 636
+        x: 954
+        y: 1502
+        width: 284
+        height: 316
       alignment: 9
-      pivot: {x: 0.6296296, y: 0.010377359}
+      pivot: {x: 0.64612675, y: 0.008860759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.kesaGiri_09
       rect:
         serializedVersion: 2
-        x: 5800
-        y: 1828
-        width: 556
-        height: 632
+        x: 1372
+        y: 422
+        width: 238
+        height: 358
       alignment: 9
-      pivot: {x: 0.6384892, y: 0.007278481}
+      pivot: {x: 0.5735294, y: 0.005027933}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.kesaGiri_10
       rect:
         serializedVersion: 2
-        x: 6360
-        y: 1828
-        width: 568
-        height: 632
+        x: 764
+        y: 1826
+        width: 278
+        height: 308
       alignment: 9
-      pivot: {x: 0.64612675, y: 0.008860759}
+      pivot: {x: 0.4352518, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.kesaGiri_11
       rect:
         serializedVersion: 2
-        x: 424
-        y: 1180
-        width: 572
-        height: 628
+        x: 2
+        y: 2450
+        width: 320
+        height: 300
       alignment: 9
-      pivot: {x: 0.6503497, y: 0.005732484}
+      pivot: {x: 0.3390625, y: 0.0076666665}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.kesaGiri_12
       rect:
         serializedVersion: 2
-        x: 448
-        y: 2496
-        width: 476
-        height: 716
+        x: 326
+        y: 2450
+        width: 316
+        height: 300
       alignment: 9
-      pivot: {x: 0.5735294, y: 0.005027933}
+      pivot: {x: 0.36867088, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.kesaGiri_13
       rect:
         serializedVersion: 2
-        x: 2956
-        y: 1192
-        width: 556
-        height: 616
+        x: 330
+        y: 2142
+        width: 294
+        height: 304
       alignment: 9
-      pivot: {x: 0.4352518, y: 0.010714286}
+      pivot: {x: 0.43367347, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.kesaGiri_14
       rect:
         serializedVersion: 2
-        x: 3572
-        y: 572
-        width: 640
-        height: 600
+        x: 628
+        y: 2142
+        width: 282
+        height: 304
       alignment: 9
-      pivot: {x: 0.3390625, y: 0.0076666665}
+      pivot: {x: 0.45921987, y: 0.005921053}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.kesaGiri_15
       rect:
         serializedVersion: 2
-        x: 4216
-        y: 572
-        width: 632
-        height: 600
+        x: 914
+        y: 2142
+        width: 270
+        height: 304
       alignment: 9
-      pivot: {x: 0.36867088, y: 0.009333333}
+      pivot: {x: 0.4888889, y: 0.005921053}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.kesaGiri_16
       rect:
         serializedVersion: 2
-        x: 2376
-        y: 568
-        width: 608
-        height: 604
+        x: 1046
+        y: 1826
+        width: 274
+        height: 308
       alignment: 9
-      pivot: {x: 0.39967105, y: 0.010927152}
+      pivot: {x: 0.47262773, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.kesaGiri_17
       rect:
         serializedVersion: 2
-        x: 6220
-        y: 1200
-        width: 588
-        height: 608
+        x: 472
+        y: 1826
+        width: 288
+        height: 308
       alignment: 9
-      pivot: {x: 0.43367347, y: 0.0075657894}
+      pivot: {x: 0.43229166, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.kesaGiri_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 564
-        width: 564
-        height: 608
+        x: 1542
+        y: 1826
+        width: 302
+        height: 306
       alignment: 9
-      pivot: {x: 0.45921987, y: 0.005921053}
+      pivot: {x: 0.39403972, y: 0.009150327}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.kesaGiri_19
       rect:
         serializedVersion: 2
-        x: 572
-        y: 564
-        width: 540
-        height: 608
+        x: 2
+        y: 2142
+        width: 324
+        height: 304
       alignment: 9
-      pivot: {x: 0.4888889, y: 0.005921053}
+      pivot: {x: 0.34567901, y: 0.005921053}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: raikon.kesaGiri_20
       rect:
         serializedVersion: 2
-        x: 5080
-        y: 1196
-        width: 528
-        height: 612
+        x: 2
+        y: 1826
+        width: 250
+        height: 312
       alignment: 9
-      pivot: {x: 0.50757575, y: 0.00751634}
+      pivot: {x: 0.398, y: 0.007371795}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: raikon.kesaGiri_21
       rect:
         serializedVersion: 2
-        x: 3516
-        y: 1192
-        width: 548
-        height: 616
+        x: 852
+        y: 830
+        width: 230
+        height: 330
       alignment: 9
-      pivot: {x: 0.47262773, y: 0.009090909}
+      pivot: {x: 0.4326087, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: raikon.kesaGiri_22
       rect:
         serializedVersion: 2
-        x: 4068
-        y: 1192
-        width: 576
-        height: 616
+        x: 1614
+        y: 422
+        width: 212
+        height: 352
       alignment: 9
-      pivot: {x: 0.43229166, y: 0.010714286}
+      pivot: {x: 0.5212264, y: 0.0065340907}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: raikon.kesaGiri_23
       rect:
         serializedVersion: 2
-        x: 5612
-        y: 1196
-        width: 604
-        height: 612
+        x: 1148
+        y: 422
+        width: 220
+        height: 374
       alignment: 9
-      pivot: {x: 0.39403972, y: 0.009150327}
+      pivot: {x: 0.55454546, y: 0.007486631}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: raikon.kesaGiri_24
       rect:
         serializedVersion: 2
-        x: 1116
-        y: 564
-        width: 648
-        height: 608
+        x: 912
+        y: 422
+        width: 232
+        height: 396
       alignment: 9
-      pivot: {x: 0.34567901, y: 0.005921053}
+      pivot: {x: 0.5840517, y: 0.007070707}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: raikon.kesaGiri_25
       rect:
         serializedVersion: 2
-        x: 1768
-        y: 564
-        width: 604
-        height: 608
+        x: 240
+        y: 2
+        width: 236
+        height: 408
       alignment: 9
-      pivot: {x: 0.34437087, y: 0.009210526}
+      pivot: {x: 0.6165254, y: 0.005637255}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: raikon.kesaGiri_26
       rect:
         serializedVersion: 2
-        x: 1428
-        y: 1184
-        width: 500
-        height: 624
+        x: 2
+        y: 2
+        width: 234
+        height: 416
       alignment: 9
-      pivot: {x: 0.398, y: 0.007371795}
+      pivot: {x: 0.64529914, y: 0.007932693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: raikon.kesaGiri_27
       rect:
         serializedVersion: 2
-        x: 4052
-        y: 2552
-        width: 460
-        height: 660
+        x: 964
+        y: 2
+        width: 236
+        height: 406
       alignment: 9
-      pivot: {x: 0.4326087, y: 0.01}
+      pivot: {x: 0.65677965, y: 0.0056650247}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: raikon.kesaGiri_28
       rect:
         serializedVersion: 2
-        x: 1356
-        y: 2532
-        width: 440
-        height: 680
+        x: 480
+        y: 2
+        width: 238
+        height: 406
       alignment: 9
-      pivot: {x: 0.475, y: 0.0067647058}
+      pivot: {x: 0.64915967, y: 0.0068965517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: raikon.kesaGiri_29
       rect:
         serializedVersion: 2
-        x: 928
-        y: 2508
-        width: 424
-        height: 704
+        x: 722
+        y: 2
+        width: 238
+        height: 406
       alignment: 9
-      pivot: {x: 0.5212264, y: 0.0065340907}
+      pivot: {x: 0.64495796, y: 0.008128079}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: raikon.kesaGiri_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2464
-        width: 440
-        height: 748
+        x: 1204
+        y: 2
+        width: 238
+        height: 404
       alignment: 9
-      pivot: {x: 0.55454546, y: 0.007486631}
+      pivot: {x: 0.6386555, y: 0.0044554453}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +810,12 @@ TextureImporter:
       name: raikon.kesaGiri_31
       rect:
         serializedVersion: 2
-        x: 6532
-        y: 3256
-        width: 464
-        height: 792
+        x: 1446
+        y: 2
+        width: 230
+        height: 404
       alignment: 9
-      pivot: {x: 0.5840517, y: 0.007070707}
+      pivot: {x: 0.6347826, y: 0.008168316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +832,12 @@ TextureImporter:
       name: raikon.kesaGiri_32
       rect:
         serializedVersion: 2
-        x: 476
-        y: 3232
-        width: 472
-        height: 816
+        x: 2
+        y: 422
+        width: 226
+        height: 404
       alignment: 9
-      pivot: {x: 0.6165254, y: 0.005637255}
+      pivot: {x: 0.63495576, y: 0.006930693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -841,208 +854,10 @@ TextureImporter:
       name: raikon.kesaGiri_33
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3216
-        width: 468
-        height: 832
-      alignment: 9
-      pivot: {x: 0.64529914, y: 0.007932693}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ca00f2702df355e43be543f0dee4cf51
-      internalID: -1611582324
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_34
-      rect:
-        serializedVersion: 2
-        x: 952
-        y: 3232
-        width: 468
-        height: 816
-      alignment: 9
-      pivot: {x: 0.66239315, y: 0.008088236}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b8fd334458483344abce53fef98d07fc
-      internalID: 338170695
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_35
-      rect:
-        serializedVersion: 2
-        x: 1424
-        y: 3236
-        width: 472
-        height: 812
-      alignment: 9
-      pivot: {x: 0.65677965, y: 0.0056650247}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 710d8206007b3b44e9ea995ccb6142ef
-      internalID: -743301183
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_36
-      rect:
-        serializedVersion: 2
-        x: 1900
-        y: 3236
-        width: 476
-        height: 812
-      alignment: 9
-      pivot: {x: 0.64915967, y: 0.0068965517}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 278a0e4055c37774a888e5a68a31737f
-      internalID: -76975251
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_37
-      rect:
-        serializedVersion: 2
-        x: 2380
-        y: 3236
-        width: 476
-        height: 812
-      alignment: 9
-      pivot: {x: 0.64495796, y: 0.008128079}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f3254db1dbeda140bc5193de2f436cc
-      internalID: -2015109142
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_38
-      rect:
-        serializedVersion: 2
-        x: 2860
-        y: 3240
-        width: 476
-        height: 808
-      alignment: 9
-      pivot: {x: 0.6386555, y: 0.0044554453}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7c40d6d6913bbbb4883c53d78762a602
-      internalID: 1697475730
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_39
-      rect:
-        serializedVersion: 2
-        x: 3340
-        y: 3240
-        width: 468
-        height: 808
-      alignment: 9
-      pivot: {x: 0.6367521, y: 0.006930693}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0f64a277c85fe544a7234e0f98df5ef
-      internalID: 849063386
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_40
-      rect:
-        serializedVersion: 2
-        x: 3812
-        y: 3240
-        width: 460
-        height: 808
-      alignment: 9
-      pivot: {x: 0.6347826, y: 0.008168316}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a254dfdbbd5897f469d48b00119f14af
-      internalID: 1909054598
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_41
-      rect:
-        serializedVersion: 2
-        x: 4276
-        y: 3240
-        width: 452
-        height: 808
-      alignment: 9
-      pivot: {x: 0.63495576, y: 0.006930693}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fddb199c7c69ae646bbc21df3232ae71
-      internalID: 652545833
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_42
-      rect:
-        serializedVersion: 2
-        x: 4732
-        y: 3240
-        width: 448
-        height: 808
+        x: 232
+        y: 422
+        width: 224
+        height: 404
       alignment: 9
       pivot: {x: 0.63839287, y: 0.006930693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 871abc5dab7baea4fba84a98cc85d394
-      internalID: -362478707
+      spriteID: 5e789cf6279c63d4781122894ec72608
+      internalID: -1269899116
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_43
+      name: raikon.kesaGiri_34
       rect:
         serializedVersion: 2
-        x: 5184
-        y: 3244
-        width: 448
-        height: 804
-      alignment: 9
-      pivot: {x: 0.63616073, y: 0.0044776117}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1f6e040a2fb83d0499c7185d8fce6579
-      internalID: -442998102
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_44
-      rect:
-        serializedVersion: 2
-        x: 5636
-        y: 3244
-        width: 448
-        height: 804
+        x: 460
+        y: 422
+        width: 224
+        height: 402
       alignment: 9
       pivot: {x: 0.63839287, y: 0.0044776117}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd622ee9265442c47856f7e3956e7042
-      internalID: -16762081
+      spriteID: 3cf0a08b485be304c8817a0b0e4babd9
+      internalID: -360052881
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_45
+      name: raikon.kesaGiri_35
       rect:
         serializedVersion: 2
-        x: 6088
-        y: 3244
-        width: 440
-        height: 804
+        x: 688
+        y: 422
+        width: 220
+        height: 402
       alignment: 9
       pivot: {x: 0.6454545, y: 0.008208956}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6749b690eacde5f4b9ed3d7535065a5a
-      internalID: -1454154788
+      spriteID: 1a276b11a5d4f55448af0dc651d42b13
+      internalID: 163982806
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_46
+      name: raikon.kesaGiri_36
       rect:
         serializedVersion: 2
-        x: 4852
-        y: 572
-        width: 664
-        height: 600
+        x: 1482
+        y: 2142
+        width: 332
+        height: 300
       alignment: 9
       pivot: {x: 0.3945783, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ac151ec30d263c40b7c53dcd1dfecb2
-      internalID: 590187000
+      spriteID: 93e266e8211e8564c9991de7e962486f
+      internalID: -1467450571
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_47
+      name: raikon.kesaGiri_37
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 612
-        height: 556
+        x: 1204
+        y: 2450
+        width: 306
+        height: 278
       alignment: 9
       pivot: {x: 0.41339868, y: 0.011870503}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 26ac0f9d6f553fe4c880ab6c1df9bf5e
-      internalID: -1906075391
+      spriteID: f89b2a7a4fb28b94388d8e2cba88b682
+      internalID: 489916547
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_48
+      name: raikon.kesaGiri_38
       rect:
         serializedVersion: 2
-        x: 4740
-        y: 20
-        width: 612
-        height: 540
-      alignment: 9
-      pivot: {x: 0.41339868, y: 0.008518519}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 71a14cccbafda2b499a4850e3723d723
-      internalID: 94144310
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_49
-      rect:
-        serializedVersion: 2
-        x: 5356
-        y: 20
-        width: 612
-        height: 540
+        x: 1206
+        y: 2754
+        width: 306
+        height: 270
       alignment: 9
       pivot: {x: 0.41503268, y: 0.012222222}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 94890f32edc5ddf499a6fa0dccb933de
-      internalID: -1343564878
+      spriteID: b491b274c942f8d49953da98e6f55286
+      internalID: 1150886328
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_50
+      name: raikon.kesaGiri_39
       rect:
         serializedVersion: 2
-        x: 5972
-        y: 20
-        width: 612
-        height: 540
+        x: 1516
+        y: 2754
+        width: 306
+        height: 270
       alignment: 9
       pivot: {x: 0.41503268, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c120097c62f0ddd4a9bdeb91bffb9448
-      internalID: -816343933
+      spriteID: bcc9783dafc56644b9bb7fce68741e6a
+      internalID: 973995300
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_51
+      name: raikon.kesaGiri_40
       rect:
         serializedVersion: 2
-        x: 3520
-        y: 12
-        width: 608
-        height: 548
-      alignment: 9
-      pivot: {x: 0.41776314, y: 0.010218978}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8127e73ab1195484f883814846a3fafa
-      internalID: -1151946676
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_52
-      rect:
-        serializedVersion: 2
-        x: 4132
-        y: 12
-        width: 604
-        height: 548
+        x: 900
+        y: 2754
+        width: 302
+        height: 274
       alignment: 9
       pivot: {x: 0.42218542, y: 0.006569343}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: abbed3b3c099a6b43ad2eb8d2d7b11e4
-      internalID: 1204566611
+      spriteID: 510e31f5c106b5541aad8da413406d8b
+      internalID: -1635358631
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_53
+      name: raikon.kesaGiri_41
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 8
-        width: 600
-        height: 552
+        x: 2
+        y: 2754
+        width: 300
+        height: 276
       alignment: 9
       pivot: {x: 0.425, y: 0.010144928}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c8adabb766c9fc4aac212308d654506
-      internalID: 1041758507
+      spriteID: 18f6ff54d74cc244f83a7924b46548e3
+      internalID: 870199032
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_54
+      name: raikon.kesaGiri_42
       rect:
         serializedVersion: 2
-        x: 1772
-        y: 8
-        width: 592
-        height: 552
+        x: 306
+        y: 2754
+        width: 296
+        height: 276
       alignment: 9
       pivot: {x: 0.43074325, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1fea394fe35d0da4c959391d04317189
-      internalID: -2051176769
+      spriteID: 3c33c343e4a0ed64ab9cc969bcf331ad
+      internalID: -202741720
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_55
+      name: raikon.kesaGiri_43
       rect:
         serializedVersion: 2
-        x: 2368
-        y: 8
-        width: 580
-        height: 552
+        x: 606
+        y: 2754
+        width: 290
+        height: 276
       alignment: 9
       pivot: {x: 0.43965518, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,42 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f609c8bb18984f8488226782bee8e3ee
-      internalID: -1895594783
+      spriteID: 8c4d006d70e94a84087f6c466edc1e45
+      internalID: -2040396447
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_56
+      name: raikon.kesaGiri_44
       rect:
         serializedVersion: 2
-        x: 2952
-        y: 8
-        width: 564
-        height: 552
-      alignment: 9
-      pivot: {x: 0.45212767, y: 0.006521739}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e1942e7a0a9568c4d8174ecb7c486769
-      internalID: 161306176
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_57
-      rect:
-        serializedVersion: 2
-        x: 620
-        y: 4
-        width: 544
-        height: 556
+        x: 1514
+        y: 2450
+        width: 272
+        height: 278
       alignment: 9
       pivot: {x: 0.46875, y: 0.011870503}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f2653234c6e45d545aef85f0e214e1ff
-      internalID: -404685824
+      spriteID: 388e3730966c6e24ba0da6601e40e2df
+      internalID: -1445277224
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_58
+      name: raikon.kesaGiri_45
       rect:
         serializedVersion: 2
-        x: 6080
-        y: 608
-        width: 544
-        height: 564
+        x: 928
+        y: 2450
+        width: 272
+        height: 282
       alignment: 9
       pivot: {x: 0.47058824, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1efd3c2e27fe33a48a2307f3111f0b88
-      internalID: -867631506
+      spriteID: cb63078855e0aa2409ea3b3088bde62c
+      internalID: -701726183
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_59
+      name: raikon.kesaGiri_46
       rect:
         serializedVersion: 2
-        x: 5520
-        y: 592
-        width: 556
-        height: 580
+        x: 646
+        y: 2450
+        width: 278
+        height: 290
       alignment: 9
       pivot: {x: 0.46402878, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4363d2ccb5c01e4dae9da63005a439d
-      internalID: 23435113
+      spriteID: f0ffadbd6c2af804c89cec54586795f2
+      internalID: -997841300
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_60
+      name: raikon.kesaGiri_47
       rect:
         serializedVersion: 2
-        x: 2988
-        y: 568
-        width: 580
-        height: 604
+        x: 1188
+        y: 2142
+        width: 290
+        height: 302
       alignment: 9
       pivot: {x: 0.44310346, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,42 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d4d592e655e962a4d893a37d09837d93
-      internalID: -45223267
+      spriteID: 37f83ca3fe38b69449c26cd4fa153da0
+      internalID: -590063885
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_61
+      name: raikon.kesaGiri_48
       rect:
         serializedVersion: 2
-        x: 2356
-        y: 1188
-        width: 596
-        height: 620
-      alignment: 9
-      pivot: {x: 0.4161074, y: 0.0058064517}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2a8d85b9ce459bc4ab3ffb0f22a991ae
-      internalID: -109849034
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_62
-      rect:
-        serializedVersion: 2
-        x: 2788
-        y: 1820
-        width: 600
-        height: 640
+        x: 1198
+        y: 1172
+        width: 300
+        height: 320
       alignment: 9
       pivot: {x: 0.38833332, y: 0.005625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1491,20 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e48678fa1cab3c844849e6d38bd43da1
-      internalID: 1064826299
+      spriteID: e1809f3ef2e37094ebb7888169bc9fe5
+      internalID: 1328689593
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_63
+      name: raikon.kesaGiri_49
       rect:
         serializedVersion: 2
-        x: 4516
-        y: 2556
-        width: 584
-        height: 656
+        x: 1086
+        y: 830
+        width: 292
+        height: 328
       alignment: 9
       pivot: {x: 0.375, y: 0.008536586}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 506592b823711d846abea67ebf5e830f
-      internalID: 1515004358
+      spriteID: f27d196a21cedd64d8549fc2dc63aef5
+      internalID: 1138935229
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_64
+      name: raikon.kesaGiri_50
       rect:
         serializedVersion: 2
-        x: 2920
-        y: 2544
-        width: 564
-        height: 668
+        x: 282
+        y: 830
+        width: 282
+        height: 334
       alignment: 9
       pivot: {x: 0.36524823, y: 0.008383233}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1535,20 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 042d58d16f5ddb041899510d20fe747c
-      internalID: -1182509007
+      spriteID: 91e3169b2b98c7b4e8b8662673d5026e
+      internalID: -1008120586
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_65
+      name: raikon.kesaGiri_51
       rect:
         serializedVersion: 2
-        x: 1800
-        y: 2536
-        width: 552
-        height: 676
+        x: 2
+        y: 830
+        width: 276
+        height: 338
       alignment: 9
       pivot: {x: 0.36050725, y: 0.009763313}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1557,42 +1262,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a0da78f65637c1146a38d02ae257aa13
-      internalID: -768220073
+      spriteID: b1c85a21c921d344995f9154be98e7e7
+      internalID: 2117875597
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_66
+      name: raikon.kesaGiri_52
       rect:
         serializedVersion: 2
-        x: 2356
-        y: 2536
-        width: 560
-        height: 676
-      alignment: 9
-      pivot: {x: 0.3892857, y: 0.008284024}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3db35260f1fce774ebe109c2e6f72a0d
-      internalID: -305816496
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_67
-      rect:
-        serializedVersion: 2
-        x: 3488
-        y: 2544
-        width: 560
-        height: 668
+        x: 568
+        y: 830
+        width: 280
+        height: 334
       alignment: 9
       pivot: {x: 0.40535715, y: 0.0053892215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1601,20 +1284,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 291dea1524a5ae946aaf95a24590c358
-      internalID: -1257953406
+      spriteID: e749ae36354132448b4b4b81a51e3692
+      internalID: 1576668207
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_68
+      name: raikon.kesaGiri_53
       rect:
         serializedVersion: 2
-        x: 5104
-        y: 2556
-        width: 540
-        height: 656
+        x: 1382
+        y: 830
+        width: 270
+        height: 328
       alignment: 9
       pivot: {x: 0.40925926, y: 0.007012195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1623,20 +1306,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c87c3a239effb840948c401ff597bb4
-      internalID: -157144868
+      spriteID: 0860daab0fb4f8945b542af47185315f
+      internalID: -831106858
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_69
+      name: raikon.kesaGiri_54
       rect:
         serializedVersion: 2
-        x: 6116
-        y: 2564
-        width: 516
-        height: 648
+        x: 238
+        y: 1172
+        width: 258
+        height: 324
       alignment: 9
       pivot: {x: 0.42829457, y: 0.0070987656}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1645,42 +1328,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7faf225093b489a459e6d49e70bddc33
-      internalID: 1590056468
+      spriteID: fb4f10d7e4c64974680e67942341404f
+      internalID: -1269435295
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_70
+      name: raikon.kesaGiri_55
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1812
-        width: 480
-        height: 648
-      alignment: 9
-      pivot: {x: 0.44166666, y: 0.008641975}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 75457f1b9b025ef4f9deb64f514d89c3
-      internalID: 72016036
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_71
-      rect:
-        serializedVersion: 2
-        x: 488
-        y: 1812
-        width: 456
-        height: 648
+        x: 500
+        y: 1172
+        width: 228
+        height: 324
       alignment: 9
       pivot: {x: 0.45614034, y: 0.010185185}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1689,20 +1350,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 324496eab77104b429a9019803d03f4f
-      internalID: 2017393718
+      spriteID: 05c36d530556e9449ac1419283922cbf
+      internalID: 371961965
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_72
+      name: raikon.kesaGiri_56
       rect:
         serializedVersion: 2
-        x: 1420
-        y: 1816
-        width: 448
-        height: 644
+        x: 970
+        y: 1172
+        width: 224
+        height: 322
       alignment: 9
       pivot: {x: 0.4642857, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1711,20 +1372,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9781357d18ce54449bbec55bf541117d
-      internalID: -1231142314
+      spriteID: 0d2d128efbd573c409292f7efbf601fe
+      internalID: 578548456
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_73
+      name: raikon.kesaGiri_57
       rect:
         serializedVersion: 2
-        x: 3392
-        y: 1820
-        width: 432
-        height: 640
+        x: 2
+        y: 1502
+        width: 216
+        height: 320
       alignment: 9
       pivot: {x: 0.47916666, y: 0.0071875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1733,20 +1394,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec0c265b412614143940f3784bd30c63
-      internalID: -2147378335
+      spriteID: 1341c674624278747a20ad091fb3e1b5
+      internalID: -905532119
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_74
+      name: raikon.kesaGiri_58
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1176
-        width: 416
-        height: 632
+        x: 1524
+        y: 1502
+        width: 208
+        height: 316
       alignment: 9
       pivot: {x: 0.5, y: 0.0056962026}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1755,42 +1416,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62c0e678f3e98354e9b99d1d98cbcdb7
-      internalID: -425530706
+      spriteID: fe5523362ac66394b9f729e817e55a07
+      internalID: -737747089
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kesaGiri_75
+      name: raikon.kesaGiri_59
       rect:
         serializedVersion: 2
-        x: 1932
-        y: 1184
-        width: 420
-        height: 624
-      alignment: 9
-      pivot: {x: 0.49761903, y: 0.008974359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 05ccc846007468345a82c10db5d8c2f0
-      internalID: -213429974
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kesaGiri_76
-      rect:
-        serializedVersion: 2
-        x: 4648
-        y: 1192
-        width: 428
-        height: 616
+        x: 1324
+        y: 1826
+        width: 214
+        height: 308
       alignment: 9
       pivot: {x: 0.4906542, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1799,8 +1438,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 32fedf2d9e31eee46b3d9892118bc10a
-      internalID: -1363134223
+      spriteID: 35a1e0eca852edf4594cbe3776cf9539
+      internalID: 667527163
       vertices: []
       indices: 
       edges: []
@@ -1852,50 +1491,33 @@ TextureImporter:
       raikon.kesaGiri_30: -166971526
       raikon.kesaGiri_31: 1902562523
       raikon.kesaGiri_32: -1227125223
-      raikon.kesaGiri_33: -1611582324
-      raikon.kesaGiri_34: 338170695
-      raikon.kesaGiri_35: -743301183
-      raikon.kesaGiri_36: -76975251
-      raikon.kesaGiri_37: -2015109142
-      raikon.kesaGiri_38: 1697475730
-      raikon.kesaGiri_39: 849063386
-      raikon.kesaGiri_40: 1909054598
-      raikon.kesaGiri_41: 652545833
-      raikon.kesaGiri_42: -362478707
-      raikon.kesaGiri_43: -442998102
-      raikon.kesaGiri_44: -16762081
-      raikon.kesaGiri_45: -1454154788
-      raikon.kesaGiri_46: 590187000
-      raikon.kesaGiri_47: -1906075391
-      raikon.kesaGiri_48: 94144310
-      raikon.kesaGiri_49: -1343564878
-      raikon.kesaGiri_50: -816343933
-      raikon.kesaGiri_51: -1151946676
-      raikon.kesaGiri_52: 1204566611
-      raikon.kesaGiri_53: 1041758507
-      raikon.kesaGiri_54: -2051176769
-      raikon.kesaGiri_55: -1895594783
-      raikon.kesaGiri_56: 161306176
-      raikon.kesaGiri_57: -404685824
-      raikon.kesaGiri_58: -867631506
-      raikon.kesaGiri_59: 23435113
-      raikon.kesaGiri_60: -45223267
-      raikon.kesaGiri_61: -109849034
-      raikon.kesaGiri_62: 1064826299
-      raikon.kesaGiri_63: 1515004358
-      raikon.kesaGiri_64: -1182509007
-      raikon.kesaGiri_65: -768220073
-      raikon.kesaGiri_66: -305816496
-      raikon.kesaGiri_67: -1257953406
-      raikon.kesaGiri_68: -157144868
-      raikon.kesaGiri_69: 1590056468
-      raikon.kesaGiri_70: 72016036
-      raikon.kesaGiri_71: 2017393718
-      raikon.kesaGiri_72: -1231142314
-      raikon.kesaGiri_73: -2147378335
-      raikon.kesaGiri_74: -425530706
-      raikon.kesaGiri_75: -213429974
-      raikon.kesaGiri_76: -1363134223
+      raikon.kesaGiri_33: -1269899116
+      raikon.kesaGiri_34: -360052881
+      raikon.kesaGiri_35: 163982806
+      raikon.kesaGiri_36: -1467450571
+      raikon.kesaGiri_37: 489916547
+      raikon.kesaGiri_38: 1150886328
+      raikon.kesaGiri_39: 973995300
+      raikon.kesaGiri_40: -1635358631
+      raikon.kesaGiri_41: 870199032
+      raikon.kesaGiri_42: -202741720
+      raikon.kesaGiri_43: -2040396447
+      raikon.kesaGiri_44: -1445277224
+      raikon.kesaGiri_45: -701726183
+      raikon.kesaGiri_46: -997841300
+      raikon.kesaGiri_47: -590063885
+      raikon.kesaGiri_48: 1328689593
+      raikon.kesaGiri_49: 1138935229
+      raikon.kesaGiri_50: -1008120586
+      raikon.kesaGiri_51: 2117875597
+      raikon.kesaGiri_52: 1576668207
+      raikon.kesaGiri_53: -831106858
+      raikon.kesaGiri_54: -1269435295
+      raikon.kesaGiri_55: 371961965
+      raikon.kesaGiri_56: 578548456
+      raikon.kesaGiri_57: -905532119
+      raikon.kesaGiri_58: -737747089
+      raikon.kesaGiri_59: 667527163
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

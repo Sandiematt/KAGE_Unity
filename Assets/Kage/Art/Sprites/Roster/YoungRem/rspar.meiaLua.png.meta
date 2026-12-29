@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: rspar.meiaLua_00
       rect:
         serializedVersion: 2
-        x: 204
-        y: 652
-        width: 248
-        height: 396
+        x: 104
+        y: 2
+        width: 124
+        height: 198
       alignment: 9
       pivot: {x: 0.41129032, y: 0.01010101}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: rspar.meiaLua_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 644
-        width: 196
-        height: 404
+        x: 2
+        y: 2
+        width: 98
+        height: 202
       alignment: 9
       pivot: {x: 0.20918368, y: 0.0074257427}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: rspar.meiaLua_02
       rect:
         serializedVersion: 2
-        x: 732
-        y: 660
-        width: 188
-        height: 388
+        x: 658
+        y: 2
+        width: 104
+        height: 190
       alignment: 9
-      pivot: {x: 0.31382978, y: 0.012886598}
+      pivot: {x: 0.5, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: rspar.meiaLua_03
       rect:
         serializedVersion: 2
-        x: 1488
-        y: 668
-        width: 208
-        height: 380
+        x: 144
+        y: 208
+        width: 128
+        height: 188
       alignment: 9
-      pivot: {x: 0.5, y: 0.010526316}
+      pivot: {x: 0.5390625, y: 0.013297873}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: rspar.meiaLua_04
       rect:
         serializedVersion: 2
-        x: 1984
-        y: 672
-        width: 256
-        height: 376
+        x: 276
+        y: 208
+        width: 154
+        height: 182
       alignment: 9
-      pivot: {x: 0.5390625, y: 0.013297873}
+      pivot: {x: 0.5422078, y: 0.008241759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: rspar.meiaLua_05
       rect:
         serializedVersion: 2
-        x: 2808
-        y: 684
-        width: 308
-        height: 364
+        x: 594
+        y: 208
+        width: 160
+        height: 162
       alignment: 9
-      pivot: {x: 0.5422078, y: 0.008241759}
+      pivot: {x: 0.6125, y: 0.018518519}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: rspar.meiaLua_06
       rect:
         serializedVersion: 2
-        x: 320
-        y: 316
-        width: 320
-        height: 324
+        x: 552
+        y: 556
+        width: 138
+        height: 130
       alignment: 9
-      pivot: {x: 0.6125, y: 0.018518519}
+      pivot: {x: 0.64855075, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: rspar.meiaLua_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 296
-        height: 284
+        x: 832
+        y: 556
+        width: 140
+        height: 122
       alignment: 9
-      pivot: {x: 0.6317568, y: 0.017605634}
+      pivot: {x: 0.6642857, y: 0.024590164}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: rspar.meiaLua_08
       rect:
         serializedVersion: 2
-        x: 1992
-        y: 28
-        width: 276
-        height: 260
+        x: 694
+        y: 556
+        width: 134
+        height: 130
       alignment: 9
-      pivot: {x: 0.64855075, y: 0.011538462}
+      pivot: {x: 0.66791046, y: 0.023076924}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: rspar.meiaLua_09
       rect:
         serializedVersion: 2
-        x: 2544
-        y: 44
-        width: 280
-        height: 244
+        x: 432
+        y: 556
+        width: 116
+        height: 132
       alignment: 9
-      pivot: {x: 0.6642857, y: 0.024590164}
+      pivot: {x: 0.57327586, y: 0.018939395}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: rspar.meiaLua_10
       rect:
         serializedVersion: 2
-        x: 2272
-        y: 28
-        width: 268
-        height: 260
+        x: 2
+        y: 556
+        width: 156
+        height: 136
       alignment: 9
-      pivot: {x: 0.66791046, y: 0.023076924}
+      pivot: {x: 0.33333334, y: 0.011029412}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: rspar.meiaLua_11
       rect:
         serializedVersion: 2
-        x: 932
-        y: 24
-        width: 232
-        height: 264
+        x: 598
+        y: 400
+        width: 156
+        height: 146
       alignment: 9
-      pivot: {x: 0.57327586, y: 0.018939395}
+      pivot: {x: 0.3301282, y: 0.01369863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: rspar.meiaLua_12
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 24
-        width: 288
-        height: 264
+        x: 306
+        y: 400
+        width: 154
+        height: 150
       alignment: 9
-      pivot: {x: 0.36458334, y: 0.018939395}
+      pivot: {x: 0.32792208, y: 0.02}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: rspar.meiaLua_13
       rect:
         serializedVersion: 2
-        x: 616
-        y: 16
-        width: 312
-        height: 272
+        x: 2
+        y: 400
+        width: 154
+        height: 152
       alignment: 9
-      pivot: {x: 0.33333334, y: 0.011029412}
+      pivot: {x: 0.32467532, y: 0.019736841}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,98 +436,10 @@ TextureImporter:
       name: rspar.meiaLua_14
       rect:
         serializedVersion: 2
-        x: 2784
-        y: 348
-        width: 312
-        height: 292
-      alignment: 9
-      pivot: {x: 0.3301282, y: 0.01369863}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ad063d7b838710a43ae9d986454a9c28
-      internalID: 785900889
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.meiaLua_15
-      rect:
-        serializedVersion: 2
-        x: 2208
-        y: 340
-        width: 308
-        height: 300
-      alignment: 9
-      pivot: {x: 0.32792208, y: 0.02}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b2a366a5d1d63454aa9e690f34cf008a
-      internalID: 1104270435
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.meiaLua_16
-      rect:
-        serializedVersion: 2
-        x: 976
-        y: 336
-        width: 308
-        height: 304
-      alignment: 9
-      pivot: {x: 0.32467532, y: 0.019736841}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9dc027ae60717a3469017f2712f0674e
-      internalID: 1809476444
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.meiaLua_17
-      rect:
-        serializedVersion: 2
-        x: 1288
-        y: 336
-        width: 296
-        height: 304
-      alignment: 9
-      pivot: {x: 0.3310811, y: 0.016447369}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0157983972d0e194d98ba623697fd8c2
-      internalID: 1788706824
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.meiaLua_18
-      rect:
-        serializedVersion: 2
-        x: 1588
-        y: 336
-        width: 284
-        height: 304
+        x: 160
+        y: 400
+        width: 142
+        height: 152
       alignment: 9
       pivot: {x: 0.33802816, y: 0.016447369}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f365bd0e47153ff4aa1ec8e80b487088
-      internalID: -1381892531
+      spriteID: 7f94cc5d00c2cf24780d0ef5f8fa44b6
+      internalID: -159631257
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.meiaLua_19
+      name: rspar.meiaLua_15
       rect:
         serializedVersion: 2
-        x: 2520
-        y: 344
-        width: 260
-        height: 296
+        x: 464
+        y: 400
+        width: 130
+        height: 148
       alignment: 9
       pivot: {x: 0.36153847, y: 0.013513514}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dcad0113b5b2dd34cabee4cfd789815b
-      internalID: 1922297875
+      spriteID: 6a7480a2eab556c4c8f3cf0a0483569c
+      internalID: 1818561692
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.meiaLua_20
+      name: rspar.meiaLua_16
       rect:
         serializedVersion: 2
-        x: 1460
-        y: 24
-        width: 252
-        height: 264
+        x: 302
+        y: 556
+        width: 126
+        height: 132
       alignment: 9
       pivot: {x: 0.3531746, y: 0.022727273}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b9cc8d02a90e9e4b9972252cf8c5fa1
-      internalID: 1231802413
+      spriteID: 2bdc9b0e81f9ff644892cb58c496a719
+      internalID: -116400166
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.meiaLua_21
+      name: rspar.meiaLua_17
       rect:
         serializedVersion: 2
-        x: 2828
-        y: 48
-        width: 240
-        height: 240
-      alignment: 9
-      pivot: {x: 0.33333334, y: 0.020833334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e35c29380aa92084dbaf4769388d68ca
-      internalID: 1491226324
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.meiaLua_22
-      rect:
-        serializedVersion: 2
-        x: 1716
-        y: 24
-        width: 272
-        height: 264
+        x: 162
+        y: 556
+        width: 136
+        height: 132
       alignment: 9
       pivot: {x: 0.4117647, y: 0.018939395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e7e185a7d19634d4a9c92e5ed12c33c0
-      internalID: -1573727876
+      spriteID: 7ed2052d61aa50544a10ace85072e6d7
+      internalID: 1261576972
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.meiaLua_23
+      name: rspar.meiaLua_18
       rect:
         serializedVersion: 2
-        x: 304
-        y: 4
-        width: 308
-        height: 284
+        x: 758
+        y: 400
+        width: 154
+        height: 142
       alignment: 9
       pivot: {x: 0.4448052, y: 0.02112676}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d30c97d105e980447863a3206465e7aa
-      internalID: 322833612
+      spriteID: d68372066cda8024c9fae2ffe42768b5
+      internalID: -1402088739
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.meiaLua_24
+      name: rspar.meiaLua_19
       rect:
         serializedVersion: 2
-        x: 1876
-        y: 336
-        width: 328
-        height: 304
+        x: 758
+        y: 208
+        width: 164
+        height: 152
       alignment: 9
       pivot: {x: 0.46341464, y: 0.019736841}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50fa31b4a74e12b4baca4f4f76232f8b
-      internalID: -1103891677
+      spriteID: 97c25fda802455942b424899b6a10281
+      internalID: -756559788
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.meiaLua_25
+      name: rspar.meiaLua_20
       rect:
         serializedVersion: 2
-        x: 644
-        y: 316
-        width: 328
-        height: 324
-      alignment: 9
-      pivot: {x: 0.47256097, y: 0.012345679}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b5ef4d45b0bb3bc45ab16d84c75b4b45
-      internalID: 1830818001
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.meiaLua_26
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 292
-        width: 312
-        height: 348
+        x: 434
+        y: 208
+        width: 156
+        height: 174
       alignment: 9
       pivot: {x: 0.4679487, y: 0.014367816}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3707b161fd077974298aef9b59370fc2
-      internalID: -1516260697
+      spriteID: 3c608ed4e2ecdc947abdb8606bfff465
+      internalID: -302318116
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.meiaLua_27
+      name: rspar.meiaLua_21
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 672
-        width: 280
-        height: 376
+        x: 766
+        y: 2
+        width: 140
+        height: 188
       alignment: 9
       pivot: {x: 0.475, y: 0.007978723}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e59a14607c0a36243ac7a90c4d1fba1c
-      internalID: 58568578
+      spriteID: 145555c8c8c025345b78f1dc60ba101d
+      internalID: -961275106
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.meiaLua_28
+      name: rspar.meiaLua_22
       rect:
         serializedVersion: 2
-        x: 456
-        y: 656
-        width: 272
-        height: 392
+        x: 232
+        y: 2
+        width: 136
+        height: 196
       alignment: 9
       pivot: {x: 0.46691176, y: 0.010204081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d78806b2e719be244a8279bd670d4e1f
-      internalID: 1124797733
+      spriteID: 7fbc7fa373e0d634d9221de4985f80bb
+      internalID: -2006587820
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.meiaLua_29
+      name: rspar.meiaLua_23
       rect:
         serializedVersion: 2
-        x: 924
-        y: 660
-        width: 276
-        height: 388
+        x: 372
+        y: 2
+        width: 138
+        height: 194
       alignment: 9
       pivot: {x: 0.4456522, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b64ed26b5a761640bdeeed2cd88db72
-      internalID: 1957892411
+      spriteID: bed59b2c5cac9554bae9180dfad066ce
+      internalID: 806501466
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.meiaLua_30
+      name: rspar.meiaLua_24
       rect:
         serializedVersion: 2
-        x: 1204
-        y: 664
-        width: 280
-        height: 384
+        x: 514
+        y: 2
+        width: 140
+        height: 192
       alignment: 9
       pivot: {x: 0.44285715, y: 0.010416667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7032dc77f83560c4fb14215f514b6c29
-      internalID: 799836714
+      spriteID: 5a20471ef9c4e81439162828c6e21b24
+      internalID: 39600797
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.meiaLua_31
+      name: rspar.meiaLua_25
       rect:
         serializedVersion: 2
-        x: 1700
-        y: 668
-        width: 280
-        height: 380
-      alignment: 9
-      pivot: {x: 0.42857143, y: 0.013157895}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d9ebfe885485a414583a2b7f41360216
-      internalID: 1576249953
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.meiaLua_32
-      rect:
-        serializedVersion: 2
-        x: 2528
-        y: 672
-        width: 276
-        height: 376
+        x: 2
+        y: 208
+        width: 138
+        height: 188
       alignment: 9
       pivot: {x: 0.40942028, y: 0.015957447}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,8 +690,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ff7782952f41cc44e8f836d5f60f18a2
-      internalID: -1321589688
+      spriteID: 6a3bcb6c6296d00478b96890572c120c
+      internalID: 189714838
       vertices: []
       indices: 
       edges: []
@@ -865,25 +724,18 @@ TextureImporter:
       rspar.meiaLua_11: 1288855624
       rspar.meiaLua_12: 583304963
       rspar.meiaLua_13: -2066613630
-      rspar.meiaLua_14: 785900889
-      rspar.meiaLua_15: 1104270435
-      rspar.meiaLua_16: 1809476444
-      rspar.meiaLua_17: 1788706824
-      rspar.meiaLua_18: -1381892531
-      rspar.meiaLua_19: 1922297875
-      rspar.meiaLua_20: 1231802413
-      rspar.meiaLua_21: 1491226324
-      rspar.meiaLua_22: -1573727876
-      rspar.meiaLua_23: 322833612
-      rspar.meiaLua_24: -1103891677
-      rspar.meiaLua_25: 1830818001
-      rspar.meiaLua_26: -1516260697
-      rspar.meiaLua_27: 58568578
-      rspar.meiaLua_28: 1124797733
-      rspar.meiaLua_29: 1957892411
-      rspar.meiaLua_30: 799836714
-      rspar.meiaLua_31: 1576249953
-      rspar.meiaLua_32: -1321589688
+      rspar.meiaLua_14: -159631257
+      rspar.meiaLua_15: 1818561692
+      rspar.meiaLua_16: -116400166
+      rspar.meiaLua_17: 1261576972
+      rspar.meiaLua_18: -1402088739
+      rspar.meiaLua_19: -756559788
+      rspar.meiaLua_20: -302318116
+      rspar.meiaLua_21: -961275106
+      rspar.meiaLua_22: -2006587820
+      rspar.meiaLua_23: 806501466
+      rspar.meiaLua_24: 39600797
+      rspar.meiaLua_25: 189714838
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

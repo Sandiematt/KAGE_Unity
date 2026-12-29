@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.arcAnchor.recall_00
       rect:
         serializedVersion: 2
-        x: 4156
-        y: 20
-        width: 484
-        height: 604
+        x: 2644
+        y: 354
+        width: 242
+        height: 302
       alignment: 9
       pivot: {x: 0.588843, y: 0.007615894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.arcAnchor.recall_01
       rect:
         serializedVersion: 2
-        x: 2740
-        y: 16
-        width: 476
-        height: 608
+        x: 2168
+        y: 354
+        width: 238
+        height: 304
       alignment: 9
       pivot: {x: 0.5882353, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.arcAnchor.recall_02
       rect:
         serializedVersion: 2
-        x: 3220
-        y: 16
-        width: 468
-        height: 608
+        x: 2410
+        y: 354
+        width: 230
+        height: 304
       alignment: 9
-      pivot: {x: 0.58760685, y: 0.010855263}
+      pivot: {x: 0.58913046, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.arcAnchor.recall_03
       rect:
         serializedVersion: 2
-        x: 3692
-        y: 16
-        width: 460
-        height: 608
+        x: 1712
+        y: 354
+        width: 224
+        height: 306
       alignment: 9
-      pivot: {x: 0.58913046, y: 0.0075657894}
+      pivot: {x: 0.59375, y: 0.010784314}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.arcAnchor.recall_04
       rect:
         serializedVersion: 2
-        x: 1836
-        y: 12
-        width: 448
-        height: 612
+        x: 1940
+        y: 354
+        width: 224
+        height: 306
       alignment: 9
-      pivot: {x: 0.59375, y: 0.010784314}
+      pivot: {x: 0.59375, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.arcAnchor.recall_05
       rect:
         serializedVersion: 2
-        x: 2288
-        y: 12
-        width: 448
-        height: 612
+        x: 1480
+        y: 354
+        width: 228
+        height: 308
       alignment: 9
-      pivot: {x: 0.59375, y: 0.00751634}
+      pivot: {x: 0.5964912, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.arcAnchor.recall_06
       rect:
         serializedVersion: 2
-        x: 440
-        y: 8
-        width: 456
-        height: 616
+        x: 1242
+        y: 354
+        width: 234
+        height: 308
       alignment: 9
-      pivot: {x: 0.5964912, y: 0.010714286}
+      pivot: {x: 0.5982906, y: 0.0074675325}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.arcAnchor.recall_07
       rect:
         serializedVersion: 2
-        x: 900
-        y: 8
-        width: 460
-        height: 616
+        x: 782
+        y: 354
+        width: 236
+        height: 310
       alignment: 9
-      pivot: {x: 0.6, y: 0.009090909}
+      pivot: {x: 0.59322035, y: 0.0074193547}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.arcAnchor.recall_08
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 8
-        width: 468
-        height: 616
+        x: 534
+        y: 354
+        width: 244
+        height: 314
       alignment: 9
-      pivot: {x: 0.5982906, y: 0.0074675325}
+      pivot: {x: 0.57377046, y: 0.005732484}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.arcAnchor.recall_09
       rect:
         serializedVersion: 2
-        x: 4396
-        y: 652
-        width: 472
-        height: 620
+        x: 2
+        y: 2
+        width: 238
+        height: 348
       alignment: 9
-      pivot: {x: 0.59322035, y: 0.0074193547}
+      pivot: {x: 0.59243697, y: 0.0066091954}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.arcAnchor.recall_10
       rect:
         serializedVersion: 2
-        x: 3904
-        y: 644
-        width: 488
-        height: 628
+        x: 244
+        y: 2
+        width: 248
+        height: 332
       alignment: 9
-      pivot: {x: 0.57377046, y: 0.005732484}
+      pivot: {x: 0.59879035, y: 0.009939759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.arcAnchor.recall_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1276
-        width: 476
-        height: 696
+        x: 776
+        y: 2
+        width: 272
+        height: 326
       alignment: 9
-      pivot: {x: 0.59243697, y: 0.0066091954}
+      pivot: {x: 0.6102941, y: 0.0101227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: raikon.arcAnchor.recall_12
       rect:
         serializedVersion: 2
-        x: 484
-        y: 1308
-        width: 496
-        height: 664
-      alignment: 9
-      pivot: {x: 0.59879035, y: 0.009939759}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a2fd18c57612f1b46b61bc94244441b8
-      internalID: -2070914679
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.arcAnchor.recall_13
-      rect:
-        serializedVersion: 2
-        x: 2088
-        y: 1324
-        width: 528
-        height: 648
-      alignment: 9
-      pivot: {x: 0.5984849, y: 0.008641975}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1705c4bcfa02d7a41862b559a375972f
-      internalID: 1062237269
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.arcAnchor.recall_14
-      rect:
-        serializedVersion: 2
-        x: 984
-        y: 1320
-        width: 544
-        height: 652
-      alignment: 9
-      pivot: {x: 0.6102941, y: 0.0101227}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d1c2f6bce44fdb44821a1abdf3f78da
-      internalID: 674323669
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.arcAnchor.recall_15
-      rect:
-        serializedVersion: 2
-        x: 1532
-        y: 1320
-        width: 552
-        height: 652
+        x: 496
+        y: 2
+        width: 276
+        height: 326
       alignment: 9
       pivot: {x: 0.6195652, y: 0.0101227}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5646b0840f8ec7d4b9ada8b4e0881121
-      internalID: -1084922816
+      spriteID: 3ef39c29e45b99b47a9626b6026cf652
+      internalID: 1022944842
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.arcAnchor.recall_16
+      name: raikon.arcAnchor.recall_13
       rect:
         serializedVersion: 2
-        x: 2620
-        y: 1324
-        width: 560
-        height: 648
+        x: 1338
+        y: 2
+        width: 280
+        height: 324
       alignment: 9
       pivot: {x: 0.61964285, y: 0.0055555557}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85ae5b893f8e6cd409ee703b5777f671
-      internalID: -1510296474
+      spriteID: 0864133451705d14da534456a54feab6
+      internalID: -879450410
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.arcAnchor.recall_17
+      name: raikon.arcAnchor.recall_14
       rect:
         serializedVersion: 2
-        x: 3184
-        y: 1324
-        width: 564
-        height: 648
+        x: 1052
+        y: 2
+        width: 282
+        height: 324
       alignment: 9
       pivot: {x: 0.6258865, y: 0.010185185}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0dfbe4811427320468f1dc8e84736d58
-      internalID: 1216857879
+      spriteID: 7dc088aecfe16ef4abb5a9a134e41ca6
+      internalID: -2142635874
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.arcAnchor.recall_18
+      name: raikon.arcAnchor.recall_15
       rect:
         serializedVersion: 2
-        x: 2288
-        y: 632
-        width: 556
-        height: 640
+        x: 2762
+        y: 2
+        width: 278
+        height: 320
       alignment: 9
       pivot: {x: 0.6384892, y: 0.005625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a03050070096ab34d8935284ee76c910
-      internalID: -1647025339
+      spriteID: 2f1db0637ca148d409e46f58eca33c35
+      internalID: 103949483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.arcAnchor.recall_19
+      name: raikon.arcAnchor.recall_16
       rect:
         serializedVersion: 2
-        x: 2848
-        y: 632
-        width: 556
-        height: 640
+        x: 2
+        y: 354
+        width: 278
+        height: 320
       alignment: 9
       pivot: {x: 0.63129497, y: 0.005625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f3734fc28111e54b84a4d6a31052605
-      internalID: -1715599115
+      spriteID: c5ff1e21a5c784f48978329608962448
+      internalID: -753997778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.arcAnchor.recall_20
+      name: raikon.arcAnchor.recall_17
       rect:
         serializedVersion: 2
-        x: 3752
-        y: 1328
-        width: 548
-        height: 644
-      alignment: 9
-      pivot: {x: 0.6259124, y: 0.008695652}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: afd82bad429a02f4991a02d884d86168
-      internalID: 1279098771
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.arcAnchor.recall_21
-      rect:
-        serializedVersion: 2
-        x: 4304
-        y: 1328
-        width: 552
-        height: 644
+        x: 2204
+        y: 2
+        width: 276
+        height: 322
       alignment: 9
       pivot: {x: 0.60144925, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e4f0384458a77e64d8e283bcc1e7ca57
-      internalID: 411111694
+      spriteID: f89a54771a6e509499e9b35d8dc59895
+      internalID: 380307039
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.arcAnchor.recall_22
+      name: raikon.arcAnchor.recall_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 628
-        width: 572
-        height: 644
+        x: 1914
+        y: 2
+        width: 286
+        height: 322
       alignment: 9
       pivot: {x: 0.55944055, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27428269901800041aac57e1cde7d9cb
-      internalID: 1196354258
+      spriteID: 4554c7d88a0b3ee4b94c8b1350dc527c
+      internalID: 1740247742
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.arcAnchor.recall_23
+      name: raikon.arcAnchor.recall_19
       rect:
         serializedVersion: 2
-        x: 580
-        y: 628
-        width: 576
-        height: 644
+        x: 1622
+        y: 2
+        width: 288
+        height: 322
       alignment: 9
       pivot: {x: 0.5243056, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93aeb83c8235d144dbdbc15e429d62fc
-      internalID: 561503456
+      spriteID: 967f01d8005b246449e043d7c0f9b4ad
+      internalID: 500355725
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.arcAnchor.recall_24
+      name: raikon.arcAnchor.recall_20
       rect:
         serializedVersion: 2
-        x: 1160
-        y: 628
-        width: 572
-        height: 644
-      alignment: 9
-      pivot: {x: 0.4965035, y: 0.008695652}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8db93f2eec882884a9e5cf69bc330b9f
-      internalID: -1091163617
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.arcAnchor.recall_25
-      rect:
-        serializedVersion: 2
-        x: 1736
-        y: 628
-        width: 548
-        height: 644
+        x: 2484
+        y: 2
+        width: 274
+        height: 322
       alignment: 9
       pivot: {x: 0.48540145, y: 0.010248447}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 58dfc36726c27a4498cac01f6d25aa5c
-      internalID: 171951776
+      spriteID: 962f06bf9fff59f4ca1055e07e0350dd
+      internalID: -245472841
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.arcAnchor.recall_26
+      name: raikon.arcAnchor.recall_21
       rect:
         serializedVersion: 2
-        x: 3408
-        y: 636
-        width: 492
-        height: 636
+        x: 284
+        y: 354
+        width: 246
+        height: 318
       alignment: 9
       pivot: {x: 0.49390244, y: 0.010377359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3bd3dbe901fd51340a19eae7e7cd1d86
-      internalID: -1888304063
+      spriteID: d30f8866073bf844ba911b1a38fe1951
+      internalID: 176719717
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.arcAnchor.recall_27
+      name: raikon.arcAnchor.recall_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 432
-        height: 620
+        x: 1022
+        y: 354
+        width: 216
+        height: 310
       alignment: 9
       pivot: {x: 0.5092593, y: 0.0074193547}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5783ab3bf3aeaf49b31d4e9d93f1588
-      internalID: 91514081
+      spriteID: 5081de3f3fb8e1b40b2a6b3d2be7cd4a
+      internalID: 2132340288
       vertices: []
       indices: 
       edges: []
@@ -753,22 +656,17 @@ TextureImporter:
       raikon.arcAnchor.recall_09: 1564666367
       raikon.arcAnchor.recall_10: -582448945
       raikon.arcAnchor.recall_11: -1572073985
-      raikon.arcAnchor.recall_12: -2070914679
-      raikon.arcAnchor.recall_13: 1062237269
-      raikon.arcAnchor.recall_14: 674323669
-      raikon.arcAnchor.recall_15: -1084922816
-      raikon.arcAnchor.recall_16: -1510296474
-      raikon.arcAnchor.recall_17: 1216857879
-      raikon.arcAnchor.recall_18: -1647025339
-      raikon.arcAnchor.recall_19: -1715599115
-      raikon.arcAnchor.recall_20: 1279098771
-      raikon.arcAnchor.recall_21: 411111694
-      raikon.arcAnchor.recall_22: 1196354258
-      raikon.arcAnchor.recall_23: 561503456
-      raikon.arcAnchor.recall_24: -1091163617
-      raikon.arcAnchor.recall_25: 171951776
-      raikon.arcAnchor.recall_26: -1888304063
-      raikon.arcAnchor.recall_27: 91514081
+      raikon.arcAnchor.recall_12: 1022944842
+      raikon.arcAnchor.recall_13: -879450410
+      raikon.arcAnchor.recall_14: -2142635874
+      raikon.arcAnchor.recall_15: 103949483
+      raikon.arcAnchor.recall_16: -753997778
+      raikon.arcAnchor.recall_17: 380307039
+      raikon.arcAnchor.recall_18: 1740247742
+      raikon.arcAnchor.recall_19: 500355725
+      raikon.arcAnchor.recall_20: -245472841
+      raikon.arcAnchor.recall_21: 176719717
+      raikon.arcAnchor.recall_22: 2132340288
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

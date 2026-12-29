@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: sayo.lowReturn_00
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 2032
-        width: 640
-        height: 564
+        x: 238
+        y: 312
+        width: 320
+        height: 282
       alignment: 9
       pivot: {x: 0.38046876, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: sayo.lowReturn_01
       rect:
         serializedVersion: 2
-        x: 1984
-        y: 2036
-        width: 628
-        height: 560
+        x: 562
+        y: 312
+        width: 314
+        height: 280
       alignment: 9
       pivot: {x: 0.37977707, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: sayo.lowReturn_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1448
-        width: 576
-        height: 544
+        x: 1124
+        y: 312
+        width: 288
+        height: 272
       alignment: 9
       pivot: {x: 0.3949653, y: 0.0061580883}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: sayo.lowReturn_03
       rect:
         serializedVersion: 2
-        x: 584
-        y: 1456
-        width: 516
-        height: 536
+        x: 2
+        y: 600
+        width: 224
+        height: 260
       alignment: 9
-      pivot: {x: 0.42732558, y: 0.011847015}
+      pivot: {x: 0.4765625, y: 0.010288461}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: sayo.lowReturn_04
       rect:
         serializedVersion: 2
-        x: 1104
-        y: 1472
-        width: 448
-        height: 520
+        x: 494
+        y: 600
+        width: 216
+        height: 252
       alignment: 9
-      pivot: {x: 0.4765625, y: 0.010288461}
+      pivot: {x: 0.47800925, y: 0.01061508}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: sayo.lowReturn_05
       rect:
         serializedVersion: 2
-        x: 2080
-        y: 1488
-        width: 432
-        height: 504
+        x: 714
+        y: 600
+        width: 214
+        height: 248
       alignment: 9
-      pivot: {x: 0.47800925, y: 0.01061508}
+      pivot: {x: 0.4754673, y: 0.016834678}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: sayo.lowReturn_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 948
-        width: 428
-        height: 496
+        x: 592
+        y: 864
+        width: 206
+        height: 238
       alignment: 9
-      pivot: {x: 0.4754673, y: 0.016834678}
+      pivot: {x: 0.4696602, y: 0.013340336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: sayo.lowReturn_07
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 964
-        width: 424
-        height: 480
+        x: 1192
+        y: 1106
+        width: 210
+        height: 230
       alignment: 9
-      pivot: {x: 0.47287735, y: 0.0069791665}
+      pivot: {x: 0.49880952, y: 0.009456522}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: sayo.lowReturn_08
       rect:
         serializedVersion: 2
-        x: 2012
-        y: 968
-        width: 412
-        height: 476
+        x: 902
+        y: 1106
+        width: 286
+        height: 230
       alignment: 9
-      pivot: {x: 0.4696602, y: 0.013340336}
+      pivot: {x: 0.39248252, y: 0.011630435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: sayo.lowReturn_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 420
-        height: 460
+        x: 608
+        y: 1106
+        width: 290
+        height: 230
       alignment: 9
-      pivot: {x: 0.49880952, y: 0.009456522}
+      pivot: {x: 0.39568967, y: 0.009456522}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: sayo.lowReturn_10
       rect:
         serializedVersion: 2
-        x: 428
-        y: 4
-        width: 572
-        height: 460
+        x: 304
+        y: 1106
+        width: 300
+        height: 230
       alignment: 9
-      pivot: {x: 0.39248252, y: 0.011630435}
+      pivot: {x: 0.39916667, y: 0.009456522}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: sayo.lowReturn_11
       rect:
         serializedVersion: 2
-        x: 1004
-        y: 4
-        width: 580
-        height: 460
+        x: 1094
+        y: 864
+        width: 298
+        height: 232
       alignment: 9
-      pivot: {x: 0.39568967, y: 0.009456522}
+      pivot: {x: 0.40184563, y: 0.013685345}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: sayo.lowReturn_12
       rect:
         serializedVersion: 2
-        x: 1588
-        y: 4
-        width: 588
-        height: 460
+        x: 2
+        y: 1106
+        width: 298
+        height: 232
       alignment: 9
-      pivot: {x: 0.39880952, y: 0.009456522}
+      pivot: {x: 0.40184563, y: 0.0072198277}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: sayo.lowReturn_13
       rect:
         serializedVersion: 2
-        x: 2180
-        y: 4
-        width: 600
-        height: 460
+        x: 802
+        y: 864
+        width: 288
+        height: 236
       alignment: 9
-      pivot: {x: 0.39916667, y: 0.009456522}
+      pivot: {x: 0.41927084, y: 0.011334746}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: sayo.lowReturn_14
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 480
-        width: 596
-        height: 464
+        x: 298
+        y: 864
+        width: 290
+        height: 238
       alignment: 9
-      pivot: {x: 0.40184563, y: 0.013685345}
+      pivot: {x: 0.41982758, y: 0.013340336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,98 +458,10 @@ TextureImporter:
       name: sayo.lowReturn_15
       rect:
         serializedVersion: 2
-        x: 2364
-        y: 480
-        width: 596
-        height: 464
-      alignment: 9
-      pivot: {x: 0.40184563, y: 0.0072198277}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1a18c7c38ef16cc44913a0e73baa8769
-      internalID: 842981026
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.lowReturn_16
-      rect:
-        serializedVersion: 2
-        x: 1172
-        y: 476
-        width: 588
-        height: 468
-      alignment: 9
-      pivot: {x: 0.40731293, y: 0.013568376}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ca36eeed53463924487f3ee5bc42cf00
-      internalID: 789764982
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.lowReturn_17
-      rect:
-        serializedVersion: 2
-        x: 592
-        y: 472
-        width: 576
-        height: 472
-      alignment: 9
-      pivot: {x: 0.41927084, y: 0.011334746}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1fe88ba19923a474f93113bccde32981
-      internalID: -77878893
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.lowReturn_18
-      rect:
-        serializedVersion: 2
-        x: 2428
-        y: 968
-        width: 580
-        height: 476
-      alignment: 9
-      pivot: {x: 0.41982758, y: 0.013340336}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 793b6c1b71b03fe41a09ad68934801a4
-      internalID: 1186040688
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.lowReturn_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 468
-        width: 584
-        height: 476
+        x: 2
+        y: 864
+        width: 292
+        height: 238
       alignment: 9
       pivot: {x: 0.42037672, y: 0.009138656}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 56f63b88d64fdb3458603338d4ecd11a
-      internalID: -482461752
+      spriteID: 15f4c033fd1e215449c22fcc58652e2e
+      internalID: 740320499
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_20
+      name: sayo.lowReturn_16
       rect:
         serializedVersion: 2
-        x: 1000
-        y: 960
-        width: 580
-        height: 484
+        x: 1216
+        y: 600
+        width: 290
+        height: 242
       alignment: 9
       pivot: {x: 0.4301724, y: 0.0131198345}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aacafe0915545af46ae77a14088c3fe5
-      internalID: -1266593859
+      spriteID: e7013d82da3c91a4c9fc3d9c287d8c5e
+      internalID: 871568949
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_21
+      name: sayo.lowReturn_17
       rect:
         serializedVersion: 2
-        x: 436
-        y: 956
-        width: 560
-        height: 488
+        x: 932
+        y: 600
+        width: 280
+        height: 244
       alignment: 9
       pivot: {x: 0.44375, y: 0.006864754}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0066dc29ccd6c9f4eb0d334e029c1169
-      internalID: 1529412698
+      spriteID: ba582aa05ce8ae642aa1dd20526b2799
+      internalID: 2079875429
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_22
+      name: sayo.lowReturn_18
       rect:
         serializedVersion: 2
-        x: 2516
-        y: 1492
-        width: 548
-        height: 500
-      alignment: 9
-      pivot: {x: 0.45346716, y: 0.0127}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e80ceb9ad1a4994389bd8023be4f75e
-      internalID: 827127707
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.lowReturn_23
-      rect:
-        serializedVersion: 2
-        x: 1556
-        y: 1480
-        width: 520
-        height: 512
+        x: 230
+        y: 600
+        width: 260
+        height: 256
       alignment: 9
       pivot: {x: 0.48365384, y: 0.0065429686}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b571b5b6059c1344b3724367c9ad91b
-      internalID: -1569095372
+      spriteID: 0a3a7fac9c2c0ed438bf956951fb3cfe
+      internalID: -1341550645
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_24
+      name: sayo.lowReturn_19
       rect:
         serializedVersion: 2
-        x: 2616
-        y: 2048
-        width: 480
-        height: 548
+        x: 880
+        y: 312
+        width: 240
+        height: 274
       alignment: 9
       pivot: {x: 0.49479166, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 79151d77d13464d45945881cf1e7305a
-      internalID: -1551251536
+      spriteID: 80e2bcb74c3b149469779b3da470a82b
+      internalID: -2105846168
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_25
+      name: sayo.lowReturn_20
       rect:
         serializedVersion: 2
-        x: 872
-        y: 2028
-        width: 464
-        height: 568
+        x: 2
+        y: 312
+        width: 232
+        height: 284
       alignment: 9
       pivot: {x: 0.5032328, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 540c0ecde2159d040b18286025902a57
-      internalID: -1751009563
+      spriteID: b965aa4c5aa8c3a408726021a713891f
+      internalID: -636785424
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_26
+      name: sayo.lowReturn_21
       rect:
         serializedVersion: 2
-        x: 420
-        y: 2012
-        width: 448
-        height: 584
+        x: 1250
+        y: 2
+        width: 224
+        height: 292
       alignment: 9
       pivot: {x: 0.51004463, y: 0.009160959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e01faa7003495a546a064e5bb5525784
-      internalID: -2145181933
+      spriteID: 2a009b591116faf43ab5f398cc65ff30
+      internalID: -313539760
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_27
+      name: sayo.lowReturn_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1996
-        width: 412
-        height: 600
-      alignment: 9
-      pivot: {x: 0.5473301, y: 0.00725}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d2ef53c88bfe7514fb55e139a8580165
-      internalID: -82263536
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.lowReturn_28
-      rect:
-        serializedVersion: 2
-        x: 416
-        y: 2604
-        width: 416
-        height: 608
+        x: 430
+        y: 2
+        width: 208
+        height: 304
       alignment: 9
       pivot: {x: 0.55649036, y: 0.010444079}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ef0d329b6f9f22f449b88360d8f5b1d5
-      internalID: -1808130055
+      spriteID: 9fd770fc25a7b5a4498826d3f553d4b3
+      internalID: 1070206028
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_29
+      name: sayo.lowReturn_23
       rect:
         serializedVersion: 2
-        x: 836
-        y: 2604
-        width: 432
-        height: 608
+        x: 210
+        y: 2
+        width: 216
+        height: 304
       alignment: 9
       pivot: {x: 0.5474537, y: 0.0055098683}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb861feeae5e77943ad7a5a9e97d6895
-      internalID: -622670572
+      spriteID: 81743a5ccb4a9a04191cd6b2d1e7b58f
+      internalID: 958109820
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_30
+      name: sayo.lowReturn_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2600
-        width: 408
-        height: 612
+        x: 2
+        y: 2
+        width: 204
+        height: 306
       alignment: 9
       pivot: {x: 0.6066176, y: 0.0087418305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 949684d3ed06ace4aa05e0054fe787f2
-      internalID: 710135157
+      spriteID: 8c4f71d0f6f881742ab82ace2cac22bf
+      internalID: -1133787097
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_31
+      name: sayo.lowReturn_25
       rect:
         serializedVersion: 2
-        x: 1272
-        y: 2604
-        width: 412
-        height: 608
+        x: 642
+        y: 2
+        width: 206
+        height: 304
       alignment: 9
       pivot: {x: 0.6128641, y: 0.010444079}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e566aa9a70e71454d9101b6c96258e00
-      internalID: -1714637319
+      spriteID: 761298967b517a0419473b5d12da9b2f
+      internalID: 2042213896
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_32
+      name: sayo.lowReturn_26
       rect:
         serializedVersion: 2
-        x: 2476
-        y: 2608
-        width: 412
-        height: 604
-      alignment: 9
-      pivot: {x: 0.61771846, y: 0.007201987}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f802cb9852f76554c886b3bdc0f332cd
-      internalID: 1645112758
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.lowReturn_33
-      rect:
-        serializedVersion: 2
-        x: 1688
-        y: 2604
-        width: 396
-        height: 608
+        x: 852
+        y: 2
+        width: 198
+        height: 304
       alignment: 9
       pivot: {x: 0.6376263, y: 0.008799342}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c95e9503467a96040be68369871b3fae
-      internalID: 946774016
+      spriteID: e7c87941d05020c43becb98e995cab37
+      internalID: -1300105675
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.lowReturn_34
+      name: sayo.lowReturn_27
       rect:
         serializedVersion: 2
-        x: 2088
-        y: 2604
-        width: 384
-        height: 608
+        x: 1054
+        y: 2
+        width: 192
+        height: 304
       alignment: 9
       pivot: {x: 0.63932294, y: 0.008799342}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,8 +734,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6d86f807569916438733d26ad6ff6e6
-      internalID: -957257556
+      spriteID: b8269b003d2a9184db3c4863361125c3
+      internalID: 1791433022
       vertices: []
       indices: 
       edges: []
@@ -910,26 +769,19 @@ TextureImporter:
       sayo.lowReturn_12: -766798730
       sayo.lowReturn_13: 1298189309
       sayo.lowReturn_14: 1108405014
-      sayo.lowReturn_15: 842981026
-      sayo.lowReturn_16: 789764982
-      sayo.lowReturn_17: -77878893
-      sayo.lowReturn_18: 1186040688
-      sayo.lowReturn_19: -482461752
-      sayo.lowReturn_20: -1266593859
-      sayo.lowReturn_21: 1529412698
-      sayo.lowReturn_22: 827127707
-      sayo.lowReturn_23: -1569095372
-      sayo.lowReturn_24: -1551251536
-      sayo.lowReturn_25: -1751009563
-      sayo.lowReturn_26: -2145181933
-      sayo.lowReturn_27: -82263536
-      sayo.lowReturn_28: -1808130055
-      sayo.lowReturn_29: -622670572
-      sayo.lowReturn_30: 710135157
-      sayo.lowReturn_31: -1714637319
-      sayo.lowReturn_32: 1645112758
-      sayo.lowReturn_33: 946774016
-      sayo.lowReturn_34: -957257556
+      sayo.lowReturn_15: 740320499
+      sayo.lowReturn_16: 871568949
+      sayo.lowReturn_17: 2079875429
+      sayo.lowReturn_18: -1341550645
+      sayo.lowReturn_19: -2105846168
+      sayo.lowReturn_20: -636785424
+      sayo.lowReturn_21: -313539760
+      sayo.lowReturn_22: 1070206028
+      sayo.lowReturn_23: 958109820
+      sayo.lowReturn_24: -1133787097
+      sayo.lowReturn_25: 2042213896
+      sayo.lowReturn_26: -1300105675
+      sayo.lowReturn_27: 1791433022
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

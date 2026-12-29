@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.draw_00
       rect:
         serializedVersion: 2
-        x: 3064
-        y: 3048
-        width: 376
-        height: 600
+        x: 1350
+        y: 2
+        width: 188
+        height: 300
       alignment: 9
       pivot: {x: 0.62101066, y: 0.008916667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: garan.draw_01
       rect:
         serializedVersion: 2
-        x: 3444
-        y: 3048
-        width: 368
-        height: 600
+        x: 1542
+        y: 2
+        width: 184
+        height: 300
       alignment: 9
       pivot: {x: 0.6182065, y: 0.00725}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.draw_02
       rect:
         serializedVersion: 2
-        x: 3816
-        y: 3048
-        width: 364
-        height: 600
+        x: 1916
+        y: 2
+        width: 180
+        height: 300
       alignment: 9
-      pivot: {x: 0.61126375, y: 0.00725}
+      pivot: {x: 0.6097222, y: 0.008916667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.draw_03
       rect:
         serializedVersion: 2
-        x: 4184
-        y: 3048
-        width: 360
-        height: 600
+        x: 1730
+        y: 2
+        width: 182
+        height: 300
       alignment: 9
-      pivot: {x: 0.6097222, y: 0.008916667}
+      pivot: {x: 0.60027474, y: 0.010583334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.draw_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2272
-        width: 364
-        height: 600
+        x: 510
+        y: 382
+        width: 184
+        height: 298
       alignment: 9
-      pivot: {x: 0.60027474, y: 0.010583334}
+      pivot: {x: 0.5910326, y: 0.0072986577}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.draw_05
       rect:
         serializedVersion: 2
-        x: 868
-        y: 2276
-        width: 368
-        height: 596
+        x: 698
+        y: 382
+        width: 190
+        height: 296
       alignment: 9
-      pivot: {x: 0.5910326, y: 0.0072986577}
+      pivot: {x: 0.56973684, y: 0.009037162}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.draw_06
       rect:
         serializedVersion: 2
-        x: 1240
-        y: 2276
-        width: 376
-        height: 596
+        x: 1106
+        y: 382
+        width: 190
+        height: 294
       alignment: 9
-      pivot: {x: 0.5784575, y: 0.010654363}
+      pivot: {x: 0.5618421, y: 0.007397959}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.draw_07
       rect:
         serializedVersion: 2
-        x: 2628
-        y: 2280
-        width: 380
-        height: 592
+        x: 1584
+        y: 382
+        width: 190
+        height: 292
       alignment: 9
-      pivot: {x: 0.56973684, y: 0.009037162}
+      pivot: {x: 0.5539474, y: 0.00744863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.draw_08
       rect:
         serializedVersion: 2
-        x: 3012
-        y: 2284
-        width: 380
-        height: 588
+        x: 1778
+        y: 382
+        width: 190
+        height: 290
       alignment: 9
-      pivot: {x: 0.5618421, y: 0.007397959}
+      pivot: {x: 0.54868424, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.draw_09
       rect:
         serializedVersion: 2
-        x: 3820
-        y: 2288
-        width: 380
-        height: 584
+        x: 648
+        y: 684
+        width: 192
+        height: 288
       alignment: 9
-      pivot: {x: 0.5539474, y: 0.00744863}
+      pivot: {x: 0.55078125, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.draw_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1688
-        width: 380
-        height: 580
+        x: 448
+        y: 684
+        width: 196
+        height: 288
       alignment: 9
-      pivot: {x: 0.54868424, y: 0.005775862}
+      pivot: {x: 0.54464287, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.draw_11
       rect:
         serializedVersion: 2
-        x: 388
-        y: 1688
-        width: 380
-        height: 580
+        x: 1252
+        y: 684
+        width: 196
+        height: 286
       alignment: 9
-      pivot: {x: 0.5513158, y: 0.010948276}
+      pivot: {x: 0.54464287, y: 0.007604895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.draw_12
       rect:
         serializedVersion: 2
-        x: 1196
-        y: 1692
-        width: 384
-        height: 576
+        x: 1754
+        y: 684
+        width: 198
+        height: 284
       alignment: 9
-      pivot: {x: 0.55078125, y: 0.007552083}
+      pivot: {x: 0.53409094, y: 0.007658451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.draw_13
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 1692
-        width: 392
-        height: 576
+        x: 1164
+        y: 976
+        width: 200
+        height: 282
       alignment: 9
-      pivot: {x: 0.54464287, y: 0.011024306}
+      pivot: {x: 0.52375, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.draw_14
       rect:
         serializedVersion: 2
-        x: 4384
-        y: 1696
-        width: 392
-        height: 572
+        x: 724
+        y: 976
+        width: 216
+        height: 282
       alignment: 9
-      pivot: {x: 0.54464287, y: 0.007604895}
+      pivot: {x: 0.5613426, y: 0.007712766}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.draw_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1112
-        width: 396
-        height: 572
+        x: 2
+        y: 976
+        width: 252
+        height: 282
       alignment: 9
-      pivot: {x: 0.5391414, y: 0.011101399}
+      pivot: {x: 0.6180556, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.draw_16
       rect:
         serializedVersion: 2
-        x: 836
-        y: 1116
-        width: 396
-        height: 568
+        x: 1956
+        y: 684
+        width: 282
+        height: 282
       alignment: 9
-      pivot: {x: 0.53409094, y: 0.007658451}
+      pivot: {x: 0.6533688, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.draw_17
       rect:
         serializedVersion: 2
-        x: 1836
-        y: 1120
-        width: 400
-        height: 564
+        x: 618
+        y: 2
+        width: 258
+        height: 316
       alignment: 9
-      pivot: {x: 0.52375, y: 0.0059397165}
+      pivot: {x: 0.61724806, y: 0.005300633}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.draw_18
       rect:
         serializedVersion: 2
-        x: 2240
-        y: 1120
-        width: 432
-        height: 564
+        x: 196
+        y: 2
+        width: 224
+        height: 366
       alignment: 9
-      pivot: {x: 0.5613426, y: 0.007712766}
+      pivot: {x: 0.55022323, y: 0.008674864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.draw_19
       rect:
         serializedVersion: 2
-        x: 2676
-        y: 1120
-        width: 504
-        height: 564
+        x: 2
+        y: 2
+        width: 190
+        height: 376
       alignment: 9
-      pivot: {x: 0.6180556, y: 0.009485816}
+      pivot: {x: 0.45921052, y: 0.0071143615}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: garan.draw_20
       rect:
         serializedVersion: 2
-        x: 3184
-        y: 1120
-        width: 556
-        height: 564
+        x: 424
+        y: 2
+        width: 190
+        height: 342
       alignment: 9
-      pivot: {x: 0.6483813, y: 0.009485816}
+      pivot: {x: 0.44342107, y: 0.006359649}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: garan.draw_21
       rect:
         serializedVersion: 2
-        x: 3744
-        y: 1120
-        width: 564
-        height: 564
+        x: 880
+        y: 2
+        width: 200
+        height: 308
       alignment: 9
-      pivot: {x: 0.6533688, y: 0.009485816}
+      pivot: {x: 0.40625, y: 0.0086850645}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: garan.draw_22
       rect:
         serializedVersion: 2
-        x: 1612
-        y: 3016
-        width: 516
-        height: 632
+        x: 944
+        y: 976
+        width: 216
+        height: 282
       alignment: 9
-      pivot: {x: 0.61724806, y: 0.005300633}
+      pivot: {x: 0.36458334, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: garan.draw_23
       rect:
         serializedVersion: 2
-        x: 776
-        y: 2916
-        width: 448
-        height: 732
+        x: 2010
+        y: 1262
+        width: 240
+        height: 266
       alignment: 9
-      pivot: {x: 0.55022323, y: 0.008674864}
+      pivot: {x: 0.31145832, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: garan.draw_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2876
-        width: 384
-        height: 772
+        x: 1756
+        y: 1262
+        width: 250
+        height: 266
       alignment: 9
-      pivot: {x: 0.4700521, y: 0.008225389}
+      pivot: {x: 0.307, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: garan.draw_25
       rect:
         serializedVersion: 2
-        x: 392
-        y: 2896
-        width: 380
-        height: 752
+        x: 1496
+        y: 1262
+        width: 256
+        height: 266
       alignment: 9
-      pivot: {x: 0.45921052, y: 0.0071143615}
+      pivot: {x: 0.3095703, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,186 +700,10 @@ TextureImporter:
       name: garan.draw_26
       rect:
         serializedVersion: 2
-        x: 1228
-        y: 2964
-        width: 380
-        height: 684
-      alignment: 9
-      pivot: {x: 0.44342107, y: 0.006359649}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 15f02eea2c3965347a838b1193a9cf09
-      internalID: -1929716131
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_27
-      rect:
-        serializedVersion: 2
-        x: 2132
-        y: 3032
-        width: 400
-        height: 616
-      alignment: 9
-      pivot: {x: 0.40625, y: 0.0086850645}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 88297ed2262b2134db8121c54dc30670
-      internalID: 1668223207
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_28
-      rect:
-        serializedVersion: 2
-        x: 4312
-        y: 1120
-        width: 432
-        height: 564
-      alignment: 9
-      pivot: {x: 0.36458334, y: 0.009485816}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 60eba3188fe61ba47afd577fb0fcf546
-      internalID: 1805486670
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_29
-      rect:
-        serializedVersion: 2
-        x: 2068
-        y: 8
-        width: 452
-        height: 532
-      alignment: 9
-      pivot: {x: 0.33738938, y: 0.0062969923}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5d334b7788582e448a7a12bf5b1dd6ca
-      internalID: 385416572
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_30
-      rect:
-        serializedVersion: 2
-        x: 2524
-        y: 8
-        width: 480
-        height: 532
-      alignment: 9
-      pivot: {x: 0.31145832, y: 0.010056391}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e58a17b6257a15e4eade9a1888fac6ec
-      internalID: 159760554
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_31
-      rect:
-        serializedVersion: 2
-        x: 3008
-        y: 8
-        width: 500
-        height: 532
-      alignment: 9
-      pivot: {x: 0.307, y: 0.010056391}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 295490a0430892244b1a02dba1905c21
-      internalID: -217604912
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_32
-      rect:
-        serializedVersion: 2
-        x: 3512
-        y: 8
-        width: 512
-        height: 532
-      alignment: 9
-      pivot: {x: 0.3095703, y: 0.010056391}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 058ab1c6e71f6344d8139e408a956eab
-      internalID: 2045547127
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_33
-      rect:
-        serializedVersion: 2
-        x: 4028
-        y: 8
-        width: 512
-        height: 532
-      alignment: 9
-      pivot: {x: 0.31347656, y: 0.0062969923}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4edb39e6f6ffe8749b352ad70432d41b
-      internalID: -172571762
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_34
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 512
-        height: 536
+        x: 716
+        y: 1262
+        width: 256
+        height: 268
       alignment: 9
       pivot: {x: 0.3154297, y: 0.011847015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a647fc7f546da04bbbb518550b06699
-      internalID: 1065622049
+      spriteID: f2cf71563c488274991d5f2f60684af3
+      internalID: 466939491
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_35
+      name: garan.draw_27
       rect:
         serializedVersion: 2
-        x: 520
-        y: 4
-        width: 512
-        height: 536
+        x: 976
+        y: 1262
+        width: 256
+        height: 268
       alignment: 9
       pivot: {x: 0.3173828, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5362e9d9e8764f4d87c06587491555b
-      internalID: 1983809424
+      spriteID: 4f5f369b05a43ec4d8dd16a71936bdae
+      internalID: -1696580604
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_36
+      name: garan.draw_28
       rect:
         serializedVersion: 2
-        x: 1036
-        y: 4
-        width: 512
-        height: 536
+        x: 1236
+        y: 1262
+        width: 256
+        height: 268
       alignment: 9
       pivot: {x: 0.31933594, y: 0.008115672}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4cb68190aa7de204394adf7e5d5c6fe6
-      internalID: -567265276
+      spriteID: 2a72e86cba8c85341963d86e6a5861c7
+      internalID: 1210507386
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_37
+      name: garan.draw_29
       rect:
         serializedVersion: 2
-        x: 1552
-        y: 4
-        width: 512
-        height: 536
-      alignment: 9
-      pivot: {x: 0.32128906, y: 0.00625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8322678053bd2f946bab0c3175631c2f
-      internalID: 1170416612
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_38
-      rect:
-        serializedVersion: 2
-        x: 4060
-        y: 568
-        width: 512
-        height: 540
+        x: 456
+        y: 1262
+        width: 256
+        height: 270
       alignment: 9
       pivot: {x: 0.3251953, y: 0.009907408}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cb96d99a64c32f146985f9f85e7fc58e
-      internalID: -1997386207
+      spriteID: 2f137adbfea48b44caa853f8490a12d1
+      internalID: -1690141955
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_39
+      name: garan.draw_30
       rect:
         serializedVersion: 2
-        x: 3552
-        y: 560
-        width: 504
-        height: 548
+        x: 200
+        y: 1262
+        width: 252
+        height: 274
       alignment: 9
       pivot: {x: 0.3402778, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 916167c2d29f27f4f83ed440cb1dff35
-      internalID: -965925721
+      spriteID: 5ac0d48b22ff3b648a148ededc9a5ad1
+      internalID: -902479410
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_40
+      name: garan.draw_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 544
-        width: 480
-        height: 564
+        x: 258
+        y: 976
+        width: 240
+        height: 282
       alignment: 9
       pivot: {x: 0.37604168, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6482f5da8f8f3d944b84890bd8e34f64
-      internalID: 1961523791
+      spriteID: 5397d3860558c9544b5282ca8b8b2727
+      internalID: -1873024707
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_41
+      name: garan.draw_32
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 1692
-        width: 452
-        height: 576
+        x: 2
+        y: 684
+        width: 226
+        height: 288
       alignment: 9
       pivot: {x: 0.42367256, y: 0.005815972}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 335381eed993af842b59775b56bb6395
-      internalID: 1419173269
+      spriteID: c8cc689a6fea4e34fa7de4a1a2fdd16c
+      internalID: -1906499005
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_42
+      name: garan.draw_33
       rect:
         serializedVersion: 2
-        x: 772
-        y: 1688
-        width: 420
-        height: 580
-      alignment: 9
-      pivot: {x: 0.48214287, y: 0.009224138}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c3c704c9b26493f479ed82b9b3c8f3a0
-      internalID: -1672841529
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_43
-      rect:
-        serializedVersion: 2
-        x: 2436
-        y: 1692
-        width: 424
-        height: 576
+        x: 232
+        y: 684
+        width: 212
+        height: 288
       alignment: 9
       pivot: {x: 0.5035377, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a9ba1e4b8f5a39e4ba4bdef5e986c0e3
-      internalID: 729740779
+      spriteID: df105e1f8cbca4d41a67861923040499
+      internalID: -1416130434
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_44
+      name: garan.draw_34
       rect:
         serializedVersion: 2
-        x: 404
-        y: 1112
-        width: 428
-        height: 572
+        x: 1034
+        y: 684
+        width: 214
+        height: 286
       alignment: 9
       pivot: {x: 0.5268692, y: 0.007604895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bdb22d2009a5f434bab1ae5af8cd33e8
-      internalID: 1334458183
+      spriteID: e156e4bd5cb524e408fade4b26581d86
+      internalID: 368285401
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_45
+      name: garan.draw_35
       rect:
         serializedVersion: 2
-        x: 488
-        y: 544
-        width: 436
-        height: 564
+        x: 502
+        y: 976
+        width: 218
+        height: 282
       alignment: 9
       pivot: {x: 0.5332569, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c24a26c6dcd7984da0dd4c7d0c2b040
-      internalID: 1817066653
+      spriteID: d188b46590ac7ea4283f09030f750918
+      internalID: 262414074
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_46
+      name: garan.draw_36
       rect:
         serializedVersion: 2
-        x: 928
-        y: 548
-        width: 420
-        height: 560
+        x: 1674
+        y: 976
+        width: 210
+        height: 280
       alignment: 9
       pivot: {x: 0.5202381, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 885046bce75d6f2439a9b1885ea83591
-      internalID: -605971764
+      spriteID: 40620fc1128338d4cb6feb44377003f6
+      internalID: 998850746
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_47
+      name: garan.draw_37
       rect:
         serializedVersion: 2
-        x: 2352
-        y: 552
-        width: 408
-        height: 556
-      alignment: 9
-      pivot: {x: 0.4987745, y: 0.007823741}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6aace1d0f17e4c84b8e17daad3def354
-      internalID: 2147352067
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_48
-      rect:
-        serializedVersion: 2
-        x: 2764
-        y: 552
-        width: 392
-        height: 556
+        x: 1888
+        y: 976
+        width: 196
+        height: 278
       alignment: 9
       pivot: {x: 0.48341838, y: 0.0060251798}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06b7dcb7dcead6e46989787da9e5858d
-      internalID: 224903113
+      spriteID: ec93cc571513f084d8ac30098edd495d
+      internalID: -470809194
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_49
+      name: garan.draw_38
       rect:
         serializedVersion: 2
-        x: 3160
-        y: 552
-        width: 388
-        height: 556
+        x: 2
+        y: 1262
+        width: 194
+        height: 278
       alignment: 9
       pivot: {x: 0.47551546, y: 0.0060251798}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6aa65ccee57ee24986b4b10d9e4f032
-      internalID: -239384425
+      spriteID: 831cd2c30673441438902f04aacc81c3
+      internalID: 1556158261
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_50
+      name: garan.draw_39
       rect:
         serializedVersion: 2
-        x: 1352
-        y: 548
-        width: 388
-        height: 560
-      alignment: 9
-      pivot: {x: 0.4780928, y: 0.011339285}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c0cfe1416fee2b7438faa82ddd0a0750
-      internalID: 663943984
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_51
-      rect:
-        serializedVersion: 2
-        x: 2864
-        y: 1692
-        width: 372
-        height: 576
+        x: 844
+        y: 684
+        width: 186
+        height: 288
       alignment: 9
       pivot: {x: 0.4610215, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b0dbac13afdd904a81e8752c4c5a1d7
-      internalID: 948695672
+      spriteID: 0b3f2b68f34e2704eb9c3bdce88fa3f6
+      internalID: 55290519
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_52
+      name: garan.draw_40
       rect:
         serializedVersion: 2
-        x: 3396
-        y: 2284
-        width: 420
-        height: 588
+        x: 892
+        y: 382
+        width: 210
+        height: 294
       alignment: 9
       pivot: {x: 0.3702381, y: 0.00909864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b44d820d1f8be049bcdbec0b252d956
-      internalID: 1848351956
+      spriteID: dad2dd554e64f5549988fd52a1144213
+      internalID: 30314634
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_53
+      name: garan.draw_41
       rect:
         serializedVersion: 2
-        x: 1620
-        y: 2276
-        width: 452
-        height: 596
+        x: 280
+        y: 382
+        width: 226
+        height: 298
       alignment: 9
       pivot: {x: 0.31526548, y: 0.010654363}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,42 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d2cbdc90aff80b74b9fc6e226315670b
-      internalID: 916240938
+      spriteID: cd946fc39d2d5794c9f051f23aa2b635
+      internalID: 1529962410
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_54
+      name: garan.draw_42
       rect:
         serializedVersion: 2
-        x: 372
-        y: 2272
-        width: 492
-        height: 600
-      alignment: 9
-      pivot: {x: 0.28150406, y: 0.00725}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5d0a83da99799f847a8b979fc9797dfb
-      internalID: -238436513
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_55
-      rect:
-        serializedVersion: 2
-        x: 2536
-        y: 3044
-        width: 524
-        height: 604
+        x: 1084
+        y: 2
+        width: 262
+        height: 302
       alignment: 9
       pivot: {x: 0.2509542, y: 0.010513245}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e81af2eb558d7d43bec0ce1c91c9dda
-      internalID: -1340356454
+      spriteID: 2edc4ed46e21feb4f87ddeebe221771b
+      internalID: -108185431
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_56
+      name: garan.draw_43
       rect:
         serializedVersion: 2
-        x: 2076
-        y: 2276
-        width: 548
-        height: 596
+        x: 2
+        y: 382
+        width: 274
+        height: 298
       alignment: 9
       pivot: {x: 0.2198905, y: 0.010654363}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2329b0856cd45fc48a018850bed53c30
-      internalID: -268000497
+      spriteID: cc0d8a6d556875140960815bd8e743dd
+      internalID: 1878142764
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_57
+      name: garan.draw_44
       rect:
         serializedVersion: 2
-        x: 4204
-        y: 2288
-        width: 560
-        height: 584
+        x: 1300
+        y: 382
+        width: 280
+        height: 292
       alignment: 9
       pivot: {x: 0.18482143, y: 0.010873288}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ac6237374bea3d4987e60fcb8976d2a
-      internalID: -1368176822
+      spriteID: 8984bdf2333afda4781abaa95af6237f
+      internalID: 1260836301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_58
+      name: garan.draw_45
       rect:
         serializedVersion: 2
-        x: 3240
-        y: 1692
-        width: 560
-        height: 576
+        x: 1972
+        y: 382
+        width: 280
+        height: 288
       alignment: 9
       pivot: {x: 0.17589286, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,42 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9fb66dade15d85c4ba3b90623464cf3f
-      internalID: 305066631
+      spriteID: 4259779759238ca49aa61a9283ecc47a
+      internalID: -554587860
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_59
+      name: garan.draw_46
       rect:
         serializedVersion: 2
-        x: 3804
-        y: 1692
-        width: 576
-        height: 576
-      alignment: 9
-      pivot: {x: 0.2092014, y: 0.011024306}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 957f6224ef60cd648a30ff4f9cffd513
-      internalID: -295492894
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.draw_60
-      rect:
-        serializedVersion: 2
-        x: 1236
-        y: 1116
-        width: 596
-        height: 568
+        x: 1452
+        y: 684
+        width: 298
+        height: 284
       alignment: 9
       pivot: {x: 0.24580537, y: 0.0058978875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e911e03f0899724990489debf5929d8
-      internalID: 1365953634
+      spriteID: 6a90ac0c2cde37140bbcc8aa8f66c92d
+      internalID: -1911444892
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.draw_61
+      name: garan.draw_47
       rect:
         serializedVersion: 2
-        x: 1744
-        y: 548
-        width: 604
-        height: 560
+        x: 1368
+        y: 976
+        width: 302
+        height: 280
       alignment: 9
       pivot: {x: 0.27566224, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,8 +1174,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0639413caa360754d9f52437005c3698
-      internalID: -1695223469
+      spriteID: 19394da93a18b2440b696718011160db
+      internalID: 1522141134
       vertices: []
       indices: 
       edges: []
@@ -1515,42 +1220,28 @@ TextureImporter:
       garan.draw_23: 342362240
       garan.draw_24: -2127742064
       garan.draw_25: -1938420918
-      garan.draw_26: -1929716131
-      garan.draw_27: 1668223207
-      garan.draw_28: 1805486670
-      garan.draw_29: 385416572
-      garan.draw_30: 159760554
-      garan.draw_31: -217604912
-      garan.draw_32: 2045547127
-      garan.draw_33: -172571762
-      garan.draw_34: 1065622049
-      garan.draw_35: 1983809424
-      garan.draw_36: -567265276
-      garan.draw_37: 1170416612
-      garan.draw_38: -1997386207
-      garan.draw_39: -965925721
-      garan.draw_40: 1961523791
-      garan.draw_41: 1419173269
-      garan.draw_42: -1672841529
-      garan.draw_43: 729740779
-      garan.draw_44: 1334458183
-      garan.draw_45: 1817066653
-      garan.draw_46: -605971764
-      garan.draw_47: 2147352067
-      garan.draw_48: 224903113
-      garan.draw_49: -239384425
-      garan.draw_50: 663943984
-      garan.draw_51: 948695672
-      garan.draw_52: 1848351956
-      garan.draw_53: 916240938
-      garan.draw_54: -238436513
-      garan.draw_55: -1340356454
-      garan.draw_56: -268000497
-      garan.draw_57: -1368176822
-      garan.draw_58: 305066631
-      garan.draw_59: -295492894
-      garan.draw_60: 1365953634
-      garan.draw_61: -1695223469
+      garan.draw_26: 466939491
+      garan.draw_27: -1696580604
+      garan.draw_28: 1210507386
+      garan.draw_29: -1690141955
+      garan.draw_30: -902479410
+      garan.draw_31: -1873024707
+      garan.draw_32: -1906499005
+      garan.draw_33: -1416130434
+      garan.draw_34: 368285401
+      garan.draw_35: 262414074
+      garan.draw_36: 998850746
+      garan.draw_37: -470809194
+      garan.draw_38: 1556158261
+      garan.draw_39: 55290519
+      garan.draw_40: 30314634
+      garan.draw_41: 1529962410
+      garan.draw_42: -108185431
+      garan.draw_43: 1878142764
+      garan.draw_44: 1260836301
+      garan.draw_45: -554587860
+      garan.draw_46: -1911444892
+      garan.draw_47: 1522141134
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

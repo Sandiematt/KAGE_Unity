@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.faultFist_00
       rect:
         serializedVersion: 2
-        x: 4272
-        y: 1396
-        width: 576
-        height: 568
+        x: 552
+        y: 630
+        width: 288
+        height: 284
       alignment: 9
       pivot: {x: 0.2855903, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: garan.faultFist_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2556
-        width: 352
-        height: 656
+        x: 2
+        y: 2
+        width: 176
+        height: 328
       alignment: 9
       pivot: {x: 0.4190341, y: 0.0066310978}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.faultFist_02
       rect:
         serializedVersion: 2
-        x: 360
-        y: 2560
-        width: 488
-        height: 652
+        x: 1128
+        y: 630
+        width: 318
+        height: 282
       alignment: 9
-      pivot: {x: 0.6178279, y: 0.008205522}
+      pivot: {x: 0.7004717, y: 0.007712766}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.faultFist_03
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 816
-        width: 636
-        height: 564
+        x: 204
+        y: 630
+        width: 344
+        height: 284
       alignment: 9
-      pivot: {x: 0.7004717, y: 0.007712766}
+      pivot: {x: 0.715843, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.faultFist_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 812
-        width: 688
-        height: 568
+        x: 1324
+        y: 334
+        width: 368
+        height: 288
       alignment: 9
-      pivot: {x: 0.715843, y: 0.009419014}
+      pivot: {x: 0.7289402, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.faultFist_05
       rect:
         serializedVersion: 2
-        x: 772
-        y: 1388
-        width: 736
-        height: 576
+        x: 940
+        y: 334
+        width: 380
+        height: 290
       alignment: 9
-      pivot: {x: 0.7289402, y: 0.011024306}
+      pivot: {x: 0.7348684, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.faultFist_06
       rect:
         serializedVersion: 2
-        x: 3432
-        y: 1972
-        width: 760
-        height: 580
+        x: 554
+        y: 334
+        width: 382
+        height: 290
       alignment: 9
-      pivot: {x: 0.7348684, y: 0.0075}
+      pivot: {x: 0.73363876, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.faultFist_07
       rect:
         serializedVersion: 2
-        x: 4196
-        y: 1972
-        width: 764
-        height: 580
+        x: 2
+        y: 334
+        width: 382
+        height: 292
       alignment: 9
-      pivot: {x: 0.73232985, y: 0.005775862}
+      pivot: {x: 0.7349476, y: 0.010873288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.faultFist_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1384
-        width: 764
-        height: 580
+        x: 1576
+        y: 2
+        width: 384
+        height: 292
       alignment: 9
-      pivot: {x: 0.73363876, y: 0.005775862}
+      pivot: {x: 0.7324219, y: 0.009160959}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.faultFist_09
       rect:
         serializedVersion: 2
-        x: 3268
-        y: 2628
-        width: 764
-        height: 584
+        x: 1964
+        y: 2
+        width: 384
+        height: 292
       alignment: 9
-      pivot: {x: 0.7349476, y: 0.010873288}
+      pivot: {x: 0.73372394, y: 0.00744863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.faultFist_10
       rect:
         serializedVersion: 2
-        x: 4036
-        y: 2628
-        width: 768
-        height: 584
+        x: 796
+        y: 2
+        width: 386
+        height: 292
       alignment: 9
-      pivot: {x: 0.7324219, y: 0.009160959}
+      pivot: {x: 0.73251295, y: 0.005736301}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.faultFist_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1968
-        width: 768
-        height: 584
+        x: 1186
+        y: 2
+        width: 386
+        height: 292
       alignment: 9
-      pivot: {x: 0.73372394, y: 0.00744863}
+      pivot: {x: 0.73251295, y: 0.005736301}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.faultFist_12
       rect:
         serializedVersion: 2
-        x: 776
-        y: 1968
-        width: 772
-        height: 584
+        x: 2020
+        y: 630
+        width: 352
+        height: 266
       alignment: 9
-      pivot: {x: 0.7312176, y: 0.00744863}
+      pivot: {x: 0.6853693, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.faultFist_13
       rect:
         serializedVersion: 2
-        x: 1552
-        y: 1968
-        width: 772
-        height: 584
+        x: 610
+        y: 920
+        width: 350
+        height: 200
       alignment: 9
-      pivot: {x: 0.73251295, y: 0.005736301}
+      pivot: {x: 0.625, y: 0.003375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.faultFist_14
       rect:
         serializedVersion: 2
-        x: 2328
-        y: 1968
-        width: 772
-        height: 584
+        x: 2002
+        y: 920
+        width: 350
+        height: 196
       alignment: 9
-      pivot: {x: 0.73251295, y: 0.005736301}
+      pivot: {x: 0.625, y: -0.006760204}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.faultFist_15
       rect:
         serializedVersion: 2
-        x: 2488
-        y: 2624
-        width: 776
-        height: 588
+        x: 1058
+        y: 1154
+        width: 350
+        height: 194
       alignment: 9
-      pivot: {x: 0.7313144, y: 0.0107993195}
+      pivot: {x: 0.62357146, y: -0.014561855}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.faultFist_16
       rect:
         serializedVersion: 2
-        x: 3032
-        y: 848
-        width: 704
-        height: 532
+        x: 1412
+        y: 1154
+        width: 350
+        height: 194
       alignment: 9
-      pivot: {x: 0.6853693, y: 0.010056391}
+      pivot: {x: 0.62357146, y: -0.017139176}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.faultFist_17
       rect:
         serializedVersion: 2
-        x: 652
-        y: 408
-        width: 700
-        height: 400
+        x: 1766
+        y: 1154
+        width: 350
+        height: 194
       alignment: 9
-      pivot: {x: 0.625, y: 0.003375}
+      pivot: {x: 0.62214285, y: -0.019716496}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.faultFist_18
       rect:
         serializedVersion: 2
-        x: 3420
-        y: 416
-        width: 700
-        height: 392
+        x: 2
+        y: 1154
+        width: 348
+        height: 196
       alignment: 9
-      pivot: {x: 0.625, y: -0.006760204}
+      pivot: {x: 0.6242816, y: -0.011862244}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.faultFist_19
       rect:
         serializedVersion: 2
-        x: 2804
-        y: 8
-        width: 700
-        height: 388
+        x: 354
+        y: 1154
+        width: 348
+        height: 196
       alignment: 9
-      pivot: {x: 0.62357146, y: -0.014561855}
+      pivot: {x: 0.6242816, y: -0.0144132655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,142 +568,10 @@ TextureImporter:
       name: garan.faultFist_20
       rect:
         serializedVersion: 2
-        x: 3508
-        y: 8
-        width: 700
-        height: 388
-      alignment: 9
-      pivot: {x: 0.62357146, y: -0.017139176}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 569bc5b11b396fb4da69fabde55a8917
-      internalID: 1285611655
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultFist_21
-      rect:
-        serializedVersion: 2
-        x: 4124
-        y: 416
-        width: 700
-        height: 392
-      alignment: 9
-      pivot: {x: 0.62214285, y: -0.009311224}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5dcd1856665eb2647b3dd72b03f131ed
-      internalID: 581306108
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultFist_22
-      rect:
-        serializedVersion: 2
-        x: 4212
-        y: 8
-        width: 700
-        height: 388
-      alignment: 9
-      pivot: {x: 0.62214285, y: -0.019716496}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b6a801ba199c02d45a307b77596c23a1
-      internalID: -198179086
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultFist_23
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 696
-        height: 392
-      alignment: 9
-      pivot: {x: 0.6242816, y: -0.011862244}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 008553d6e722a46479d2b78eba9d721e
-      internalID: 383013910
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultFist_24
-      rect:
-        serializedVersion: 2
-        x: 704
-        y: 4
-        width: 696
-        height: 392
-      alignment: 9
-      pivot: {x: 0.6242816, y: -0.0144132655}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8912f6d9b7ff11847932f4a82c675810
-      internalID: -312262414
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultFist_25
-      rect:
-        serializedVersion: 2
-        x: 1404
-        y: 4
-        width: 696
-        height: 392
-      alignment: 9
-      pivot: {x: 0.6228448, y: -0.0144132655}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7a2ec1290f7caa14b9495d05f820de88
-      internalID: 1051892491
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultFist_26
-      rect:
-        serializedVersion: 2
-        x: 2104
-        y: 4
-        width: 696
-        height: 392
+        x: 706
+        y: 1154
+        width: 348
+        height: 196
       alignment: 9
       pivot: {x: 0.6228448, y: -0.016964287}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 70d5fb18af54c274aa895b9d21c122f7
-      internalID: 953059913
+      spriteID: 9d4c7742b5af4e44da8d684f7dcafda9
+      internalID: -203491656
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_27
+      name: garan.faultFist_21
       rect:
         serializedVersion: 2
-        x: 2028
-        y: 412
-        width: 696
-        height: 396
+        x: 1302
+        y: 920
+        width: 348
+        height: 198
       alignment: 9
       pivot: {x: 0.6228448, y: -0.009217172}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce9214e133874a84fa795fbe4bd85639
-      internalID: 789975816
+      spriteID: 28b0315841a0c534e8b8398a8912d298
+      internalID: -713594944
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_28
+      name: garan.faultFist_22
       rect:
         serializedVersion: 2
-        x: 2728
-        y: 412
-        width: 688
-        height: 396
+        x: 1654
+        y: 920
+        width: 344
+        height: 198
       alignment: 9
       pivot: {x: 0.6184593, y: 0.0135101015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e5586f5403bcde47981534420ce1b26
-      internalID: 695231781
+      spriteID: 20a21726061d5494f9a29b7fe6e3b787
+      internalID: -830331609
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_29
+      name: garan.faultFist_23
       rect:
         serializedVersion: 2
-        x: 1356
-        y: 408
-        width: 668
-        height: 400
+        x: 964
+        y: 920
+        width: 334
+        height: 200
       alignment: 9
       pivot: {x: 0.61002994, y: 0.028375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f7dbf09b99a7e7d4192a10e0014e01b3
-      internalID: 269546951
+      spriteID: 34bf224fd2fa1454f9496c7530250134
+      internalID: 547920570
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_30
+      name: garan.faultFist_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 400
-        width: 644
-        height: 408
-      alignment: 9
-      pivot: {x: 0.5939441, y: 0.03762255}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1c73362e3869d5a4b9c5848012597e9c
-      internalID: 324289448
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultFist_31
-      rect:
-        serializedVersion: 2
-        x: 4324
-        y: 960
-        width: 620
-        height: 420
+        x: 296
+        y: 920
+        width: 310
+        height: 210
       alignment: 9
       pivot: {x: 0.5814516, y: 0.034166668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cde8b1f3efffe4545a8c0dfda76854ee
-      internalID: -1811578311
+      spriteID: 252dbe9c64e4e0d499a9e15a92954940
+      internalID: 756720136
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_32
+      name: garan.faultFist_25
       rect:
         serializedVersion: 2
-        x: 3740
+        x: 2
         y: 920
-        width: 580
-        height: 460
+        width: 290
+        height: 230
       alignment: 9
       pivot: {x: 0.56810343, y: 0.009456522}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e2a3e05d4d5c1948983f27b142bcda3
-      internalID: 2094075603
+      spriteID: e5d64c47c4c113340834c7c579068506
+      internalID: 2010080269
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_33
+      name: garan.faultFist_26
       rect:
         serializedVersion: 2
-        x: 2500
-        y: 844
-        width: 528
-        height: 536
+        x: 1752
+        y: 630
+        width: 264
+        height: 268
       alignment: 9
       pivot: {x: 0.5558712, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a0dbc9accad02f4a818a380f6f10fc2
-      internalID: -1364640539
+      spriteID: 723247f21231b5e4db235d2a75f62066
+      internalID: 51180212
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_34
+      name: garan.faultFist_27
       rect:
         serializedVersion: 2
-        x: 2016
-        y: 2608
-        width: 468
-        height: 604
+        x: 558
+        y: 2
+        width: 234
+        height: 302
       alignment: 9
       pivot: {x: 0.5395299, y: 0.010513245}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6db4732fda879f44b8393de21b9d697
-      internalID: -1618586337
+      spriteID: 674dd6f047458924ab7c5d8fbe6c8bc8
+      internalID: 611863219
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_35
+      name: garan.faultFist_28
       rect:
         serializedVersion: 2
-        x: 1252
-        y: 2584
-        width: 416
-        height: 628
-      alignment: 9
-      pivot: {x: 0.4435096, y: 0.0069267517}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b060481821fb4a44e965e77b020ad678
-      internalID: 913641883
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultFist_36
-      rect:
-        serializedVersion: 2
-        x: 852
-        y: 2576
-        width: 396
-        height: 636
+        x: 182
+        y: 2
+        width: 198
+        height: 318
       alignment: 9
       pivot: {x: 0.35732323, y: 0.0068396227}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc3bfbd5e5d84b64ab85c0dbdaf12a51
-      internalID: 1075894416
+      spriteID: 70df3f550aa7f724297581811a4dd940
+      internalID: -2055086744
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_37
+      name: garan.faultFist_29
       rect:
         serializedVersion: 2
-        x: 1672
-        y: 2588
-        width: 340
-        height: 624
+        x: 384
+        y: 2
+        width: 170
+        height: 312
       alignment: 9
       pivot: {x: 0.4014706, y: 0.010176282}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b2cbca90df3f9149ab2e482e712bcbf
-      internalID: -1192240954
+      spriteID: 48c6088dd9f70f64da73157a23187b6c
+      internalID: -1524175126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_38
+      name: garan.faultFist_30
       rect:
         serializedVersion: 2
-        x: 3104
-        y: 1968
-        width: 324
-        height: 584
+        x: 388
+        y: 334
+        width: 162
+        height: 292
       alignment: 9
       pivot: {x: 0.4027778, y: 0.005736301}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c3b5653910d7f5c4b9b35875ea2ec773
-      internalID: -1099758428
+      spriteID: a4103440f5bb0324e82fbc7f9844111a
+      internalID: -320023422
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_39
+      name: garan.faultFist_31
       rect:
         serializedVersion: 2
-        x: 3872
-        y: 1392
-        width: 396
-        height: 572
+        x: 2
+        y: 630
+        width: 198
+        height: 286
       alignment: 9
       pivot: {x: 0.3118687, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07642198702545640ac3a9cfd2fa9db0
-      internalID: 1410641602
+      spriteID: c99ca48309bfb354a8404f08375d8433
+      internalID: -1655285379
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_40
+      name: garan.faultFist_32
       rect:
         serializedVersion: 2
-        x: 1512
-        y: 1388
-        width: 436
-        height: 576
-      alignment: 9
-      pivot: {x: 0.27178898, y: 0.009288195}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d40be253b90a0bf4581173ee3aba8261
-      internalID: 1955283872
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultFist_41
-      rect:
-        serializedVersion: 2
-        x: 1952
-        y: 1388
-        width: 456
-        height: 576
+        x: 2174
+        y: 334
+        width: 228
+        height: 288
       alignment: 9
       pivot: {x: 0.26206142, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2dbe9931d31e3742a4acc929b6ae0db
-      internalID: 673123528
+      spriteID: 01b591fedf250ca45ae4e8ccff393a88
+      internalID: -1102136189
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_42
+      name: garan.faultFist_33
       rect:
         serializedVersion: 2
-        x: 2412
-        y: 1388
-        width: 468
-        height: 576
+        x: 1936
+        y: 334
+        width: 234
+        height: 288
       alignment: 9
       pivot: {x: 0.25320512, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d384d27a60b5fb649a159b2ec098cf15
-      internalID: -879937794
+      spriteID: 6bd43f0493ba92f47bfb32ba1303eb93
+      internalID: 2133966925
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_43
+      name: garan.faultFist_34
       rect:
         serializedVersion: 2
-        x: 2884
-        y: 1388
-        width: 472
-        height: 576
+        x: 1696
+        y: 334
+        width: 236
+        height: 288
       alignment: 9
       pivot: {x: 0.22775424, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee71468621682614d9cfbaf437842cb5
-      internalID: 124031590
+      spriteID: a2098354f5ac61b41b2ab5ed335bb9e3
+      internalID: -951562629
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_44
+      name: garan.faultFist_35
       rect:
         serializedVersion: 2
-        x: 3360
-        y: 1388
-        width: 508
-        height: 576
-      alignment: 9
-      pivot: {x: 0.23720473, y: 0.011024306}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bc0573155a61a1b41a2d3e7854390b3c
-      internalID: -848536798
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.faultFist_45
-      rect:
-        serializedVersion: 2
-        x: 696
-        y: 812
-        width: 560
-        height: 568
+        x: 844
+        y: 630
+        width: 280
+        height: 284
       alignment: 9
       pivot: {x: 0.26160714, y: 0.0058978875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1840719324f7a9846a4c11fcf7823e8f
-      internalID: -93785570
+      spriteID: 24bcb8f97544eb045bef19a105f0545e
+      internalID: 1282366396
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.faultFist_46
+      name: garan.faultFist_36
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 820
-        width: 596
-        height: 560
+        x: 1450
+        y: 630
+        width: 298
+        height: 280
       alignment: 9
       pivot: {x: 0.2793624, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,8 +932,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e238f982121628c47bc51ecf19802f40
-      internalID: -925937507
+      spriteID: 5800eefcf42d5114ba8a6af774d91386
+      internalID: 504519870
       vertices: []
       indices: 
       edges: []
@@ -1179,33 +972,23 @@ TextureImporter:
       garan.faultFist_17: -1717124558
       garan.faultFist_18: -581714491
       garan.faultFist_19: -1555736637
-      garan.faultFist_20: 1285611655
-      garan.faultFist_21: 581306108
-      garan.faultFist_22: -198179086
-      garan.faultFist_23: 383013910
-      garan.faultFist_24: -312262414
-      garan.faultFist_25: 1051892491
-      garan.faultFist_26: 953059913
-      garan.faultFist_27: 789975816
-      garan.faultFist_28: 695231781
-      garan.faultFist_29: 269546951
-      garan.faultFist_30: 324289448
-      garan.faultFist_31: -1811578311
-      garan.faultFist_32: 2094075603
-      garan.faultFist_33: -1364640539
-      garan.faultFist_34: -1618586337
-      garan.faultFist_35: 913641883
-      garan.faultFist_36: 1075894416
-      garan.faultFist_37: -1192240954
-      garan.faultFist_38: -1099758428
-      garan.faultFist_39: 1410641602
-      garan.faultFist_40: 1955283872
-      garan.faultFist_41: 673123528
-      garan.faultFist_42: -879937794
-      garan.faultFist_43: 124031590
-      garan.faultFist_44: -848536798
-      garan.faultFist_45: -93785570
-      garan.faultFist_46: -925937507
+      garan.faultFist_20: -203491656
+      garan.faultFist_21: -713594944
+      garan.faultFist_22: -830331609
+      garan.faultFist_23: 547920570
+      garan.faultFist_24: 756720136
+      garan.faultFist_25: 2010080269
+      garan.faultFist_26: 51180212
+      garan.faultFist_27: 611863219
+      garan.faultFist_28: -2055086744
+      garan.faultFist_29: -1524175126
+      garan.faultFist_30: -320023422
+      garan.faultFist_31: -1655285379
+      garan.faultFist_32: -1102136189
+      garan.faultFist_33: 2133966925
+      garan.faultFist_34: -951562629
+      garan.faultFist_35: 1282366396
+      garan.faultFist_36: 504519870
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

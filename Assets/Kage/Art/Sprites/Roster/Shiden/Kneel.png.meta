@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Kneel_00
       rect:
         serializedVersion: 2
-        x: 4140
-        y: 52
-        width: 576
-        height: 720
+        x: 1830
+        y: 2
+        width: 288
+        height: 360
       alignment: 9
       pivot: {x: 0.4609375, y: 0.008263889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Kneel_01
       rect:
         serializedVersion: 2
-        x: 3076
-        y: 36
-        width: 552
-        height: 736
+        x: 1294
+        y: 2
+        width: 276
+        height: 368
       alignment: 9
       pivot: {x: 0.48097825, y: 0.004008152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Kneel_02
       rect:
         serializedVersion: 2
-        x: 1528
-        y: 16
-        width: 528
-        height: 756
+        x: 770
+        y: 2
+        width: 264
+        height: 378
       alignment: 9
       pivot: {x: 0.5047349, y: 0.0052248677}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: Kneel_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 512
-        height: 768
+        x: 2
+        y: 2
+        width: 256
+        height: 384
       alignment: 9
       pivot: {x: 0.5283203, y: 0.0051432294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: Kneel_04
       rect:
         serializedVersion: 2
-        x: 520
-        y: 4
-        width: 500
-        height: 768
+        x: 262
+        y: 2
+        width: 250
+        height: 384
       alignment: 9
       pivot: {x: 0.547, y: 0.003841146}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,8 +228,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f8dfd5e2f89229b478fbe97794010b10
-      internalID: -634664874
+      spriteID: ce0bdd6e28dc7a743b7d1fb539e6267c
+      internalID: -719826750
       vertices: []
       indices: 
       edges: []
@@ -225,10 +238,10 @@ TextureImporter:
       name: Kneel_05
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 8
-        width: 500
-        height: 764
+        x: 516
+        y: 2
+        width: 250
+        height: 382
       alignment: 9
       pivot: {x: 0.549, y: 0.0038612566}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -237,8 +250,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8dec6678b550d7f498ccdff0c25063f3
-      internalID: 1839381722
+      spriteID: 25c0a504e9befe241bfe79197b426777
+      internalID: 1716734886
       vertices: []
       indices: 
       edges: []
@@ -247,32 +260,10 @@ TextureImporter:
       name: Kneel_06
       rect:
         serializedVersion: 2
-        x: 2060
-        y: 16
-        width: 504
-        height: 756
-      alignment: 9
-      pivot: {x: 0.54265875, y: 0.0052248677}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 016517e3a3ac99446891fc25f1665093
-      internalID: 109729803
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Kneel_07
-      rect:
-        serializedVersion: 2
-        x: 2568
-        y: 28
-        width: 504
-        height: 744
+        x: 1038
+        y: 2
+        width: 252
+        height: 372
       alignment: 9
       pivot: {x: 0.5367063, y: 0.006653226}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,20 +272,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: decbb91934434454a8e320003b6537c2
-      internalID: 1638139547
+      spriteID: 941df0b53eedd794daf61e5f8047c1f5
+      internalID: 232464991
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kneel_08
+      name: Kneel_07
       rect:
         serializedVersion: 2
-        x: 3632
-        y: 44
-        width: 504
-        height: 728
+        x: 1574
+        y: 2
+        width: 252
+        height: 364
       alignment: 9
       pivot: {x: 0.53075397, y: 0.004052198}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,42 +294,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 36441dcf8f4426941904587050903167
-      internalID: 836335103
+      spriteID: d9735ae187a320a48ab5189432214104
+      internalID: 368893250
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kneel_09
+      name: Kneel_08
       rect:
         serializedVersion: 2
-        x: 4720
-        y: 56
-        width: 500
-        height: 716
-      alignment: 9
-      pivot: {x: 0.529, y: 0.0055167596}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8f8b8113261ff2b4b9eeb118c30a4d3e
-      internalID: -1073603159
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Kneel_10
-      rect:
-        serializedVersion: 2
-        x: 5224
-        y: 68
-        width: 500
-        height: 704
+        x: 2122
+        y: 2
+        width: 250
+        height: 352
       alignment: 9
       pivot: {x: 0.525, y: 0.005610795}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,20 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d86f7a85770fca41a935ad7a2624468
-      internalID: 1996497143
+      spriteID: 940ab33d1e0aa59489fa56487ee78a68
+      internalID: 1500122699
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kneel_11
+      name: Kneel_09
       rect:
         serializedVersion: 2
-        x: 5728
-        y: 76
-        width: 500
-        height: 696
+        x: 2376
+        y: 2
+        width: 250
+        height: 348
       alignment: 9
       pivot: {x: 0.523, y: 0.00854885}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4637056f943b44f4f8a06d2e4c3abfe1
-      internalID: -195909894
+      spriteID: 9a88cabcdc88c5b4c9384a74f7d953ed
+      internalID: -412904597
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kneel_12
+      name: Kneel_10
       rect:
         serializedVersion: 2
-        x: 6232
-        y: 80
-        width: 496
-        height: 692
+        x: 2630
+        y: 2
+        width: 248
+        height: 346
       alignment: 9
       pivot: {x: 0.5252016, y: 0.008598266}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,8 +360,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 804faca98fa1c6f438683018a08eefc2
-      internalID: -1358099907
+      spriteID: c470afc10ef211043a82635a80e6bc65
+      internalID: -1119008405
       vertices: []
       indices: 
       edges: []
@@ -415,15 +384,13 @@ TextureImporter:
       Kneel_01: 500381814
       Kneel_02: 1838468068
       Kneel_03: 369383734
-      Kneel_04: -634664874
-      Kneel_05: 1839381722
-      Kneel_06: 109729803
-      Kneel_07: 1638139547
-      Kneel_08: 836335103
-      Kneel_09: -1073603159
-      Kneel_10: 1996497143
-      Kneel_11: -195909894
-      Kneel_12: -1358099907
+      Kneel_04: -719826750
+      Kneel_05: 1716734886
+      Kneel_06: 232464991
+      Kneel_07: 368893250
+      Kneel_08: 1500122699
+      Kneel_09: -412904597
+      Kneel_10: -1119008405
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

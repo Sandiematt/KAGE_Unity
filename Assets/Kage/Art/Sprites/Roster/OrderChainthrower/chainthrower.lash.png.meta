@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chainthrower.lash_00
       rect:
         serializedVersion: 2
-        x: 1908
-        y: 2116
-        width: 324
-        height: 372
+        x: 776
+        y: 300
+        width: 162
+        height: 186
       alignment: 9
       pivot: {x: 0.44753087, y: 0.017473118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: chainthrower.lash_01
       rect:
         serializedVersion: 2
-        x: 1132
-        y: 1720
-        width: 336
-        height: 356
+        x: 184
+        y: 868
+        width: 170
+        height: 168
       alignment: 9
-      pivot: {x: 0.43452382, y: 0.018258426}
+      pivot: {x: 0.42352942, y: 0.010416667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: chainthrower.lash_02
       rect:
         serializedVersion: 2
-        x: 1672
-        y: 1008
-        width: 340
-        height: 336
+        x: 368
+        y: 300
+        width: 170
+        height: 190
       alignment: 9
-      pivot: {x: 0.42352942, y: 0.010416667}
+      pivot: {x: 0.42058823, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: chainthrower.lash_03
       rect:
         serializedVersion: 2
-        x: 1184
-        y: 2108
-        width: 340
-        height: 380
+        x: 2
+        y: 300
+        width: 170
+        height: 196
       alignment: 9
-      pivot: {x: 0.42058823, y: 0.009210526}
+      pivot: {x: 0.42058823, y: 0.014030612}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: chainthrower.lash_04
       rect:
         serializedVersion: 2
-        x: 840
-        y: 2096
-        width: 340
-        height: 392
+        x: 186
+        y: 2
+        width: 250
+        height: 288
       alignment: 9
-      pivot: {x: 0.42058823, y: 0.014030612}
+      pivot: {x: 0.606, y: 0.013020833}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: chainthrower.lash_05
       rect:
         serializedVersion: 2
-        x: 368
-        y: 2504
-        width: 500
-        height: 576
+        x: 2
+        y: 2
+        width: 180
+        height: 294
       alignment: 9
-      pivot: {x: 0.606, y: 0.013020833}
+      pivot: {x: 0.45, y: 0.009353741}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: chainthrower.lash_06
       rect:
         serializedVersion: 2
-        x: 872
-        y: 2504
-        width: 500
-        height: 576
+        x: 440
+        y: 2
+        width: 174
+        height: 266
       alignment: 9
-      pivot: {x: 0.606, y: 0.013020833}
+      pivot: {x: 0.43103448, y: 0.008458647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: chainthrower.lash_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2492
-        width: 360
-        height: 588
+        x: 618
+        y: 2
+        width: 174
+        height: 228
       alignment: 9
-      pivot: {x: 0.45, y: 0.009353741}
+      pivot: {x: 0.43103448, y: 0.009868421}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: chainthrower.lash_08
       rect:
         serializedVersion: 2
-        x: 1376
-        y: 2548
-        width: 348
-        height: 532
+        x: 176
+        y: 300
+        width: 188
+        height: 190
       alignment: 9
-      pivot: {x: 0.43103448, y: 0.008458647}
+      pivot: {x: 0.47606382, y: 0.017105263}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: chainthrower.lash_09
       rect:
         serializedVersion: 2
-        x: 1728
-        y: 2624
-        width: 348
-        height: 456
+        x: 176
+        y: 1040
+        width: 214
+        height: 164
       alignment: 9
-      pivot: {x: 0.43103448, y: 0.009868421}
+      pivot: {x: 0.53971964, y: 0.016768293}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: chainthrower.lash_10
       rect:
         serializedVersion: 2
-        x: 1528
-        y: 2108
-        width: 376
-        height: 380
+        x: 796
+        y: 2
+        width: 170
+        height: 204
       alignment: 9
-      pivot: {x: 0.47606382, y: 0.017105263}
+      pivot: {x: 0.42352942, y: 0.013480392}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: chainthrower.lash_11
       rect:
         serializedVersion: 2
-        x: 348
-        y: 332
-        width: 428
-        height: 328
+        x: 542
+        y: 300
+        width: 230
+        height: 186
       alignment: 9
-      pivot: {x: 0.53971964, y: 0.016768293}
+      pivot: {x: 0.31086957, y: 0.014784946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: chainthrower.lash_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2080
-        width: 488
-        height: 408
+        x: 338
+        y: 500
+        width: 330
+        height: 176
       alignment: 9
-      pivot: {x: 0.59836066, y: 0.011029412}
+      pivot: {x: 0.21666667, y: 0.009943182}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: chainthrower.lash_13
       rect:
         serializedVersion: 2
-        x: 496
-        y: 2080
-        width: 340
-        height: 408
+        x: 672
+        y: 500
+        width: 328
+        height: 174
       alignment: 9
-      pivot: {x: 0.42352942, y: 0.013480392}
+      pivot: {x: 0.2179878, y: 0.010057472}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: chainthrower.lash_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1704
-        width: 460
-        height: 372
+        x: 2
+        y: 690
+        width: 328
+        height: 174
       alignment: 9
-      pivot: {x: 0.31086957, y: 0.014784946}
+      pivot: {x: 0.2179878, y: 0.010057472}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: chainthrower.lash_15
       rect:
         serializedVersion: 2
-        x: 1472
-        y: 1724
-        width: 660
-        height: 352
+        x: 334
+        y: 690
+        width: 314
+        height: 170
       alignment: 9
-      pivot: {x: 0.21666667, y: 0.009943182}
+      pivot: {x: 0.22770701, y: 0.019117648}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: chainthrower.lash_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1348
-        width: 656
-        height: 352
+        x: 742
+        y: 1040
+        width: 288
+        height: 160
       alignment: 9
-      pivot: {x: 0.2179878, y: 0.015625}
+      pivot: {x: 0.2482639, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: chainthrower.lash_17
       rect:
         serializedVersion: 2
-        x: 664
-        y: 1352
-        width: 656
-        height: 348
+        x: 2
+        y: 1210
+        width: 276
+        height: 160
       alignment: 9
-      pivot: {x: 0.2179878, y: 0.010057472}
+      pivot: {x: 0.25905797, y: 0.0140625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,120 +524,10 @@ TextureImporter:
       name: chainthrower.lash_18
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 1352
-        width: 656
-        height: 348
-      alignment: 9
-      pivot: {x: 0.2179878, y: 0.010057472}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 60f2fc579d3652e4ca6091daf75d3687
-      internalID: -999238364
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.lash_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1004
-        width: 628
-        height: 340
-      alignment: 9
-      pivot: {x: 0.22770701, y: 0.019117648}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3f1bfb65ad4ac644c87eacf0617531a2
-      internalID: 1430522615
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.lash_20
-      rect:
-        serializedVersion: 2
-        x: 1740
-        y: 668
-        width: 612
-        height: 332
-      alignment: 9
-      pivot: {x: 0.23366013, y: 0.013554217}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4b3b43ca607445f41ab4295cdc7ae4af
-      internalID: -1611095022
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.lash_21
-      rect:
-        serializedVersion: 2
-        x: 1468
-        y: 340
-        width: 576
-        height: 320
-      alignment: 9
-      pivot: {x: 0.2482639, y: 0.0109375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8b975288158458f4d831df5986b1662b
-      internalID: 551894384
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.lash_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 552
-        height: 320
-      alignment: 9
-      pivot: {x: 0.25905797, y: 0.0140625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 65528d8cca4f17e41b774601ae222d21
-      internalID: 1113227733
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.lash_23
-      rect:
-        serializedVersion: 2
-        x: 936
-        y: 8
-        width: 500
-        height: 316
+        x: 472
+        y: 1210
+        width: 250
+        height: 158
       alignment: 9
       pivot: {x: 0.286, y: 0.011075949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e521722685ff01b4b95161c346745fa8
-      internalID: 113195037
+      spriteID: c05bf9713444d7448903612b0142d06a
+      internalID: 204868703
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_24
+      name: chainthrower.lash_19
       rect:
         serializedVersion: 2
-        x: 1440
-        y: 8
-        width: 448
-        height: 316
+        x: 726
+        y: 1210
+        width: 224
+        height: 158
       alignment: 9
       pivot: {x: 0.31919643, y: 0.017405063}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eec26cb874bb33c4ea7b0250b684dd3c
-      internalID: 1763951484
+      spriteID: 332cae97ea5985241aaea4c95fecbb8a
+      internalID: -1696635007
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_25
+      name: chainthrower.lash_20
       rect:
         serializedVersion: 2
-        x: 1892
-        y: 8
-        width: 412
-        height: 316
-      alignment: 9
-      pivot: {x: 0.34708738, y: 0.017405063}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4b8b4c261e6f9f845a832a59469a2872
-      internalID: -546405200
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.lash_26
-      rect:
-        serializedVersion: 2
-        x: 560
-        y: 4
-        width: 372
-        height: 320
+        x: 282
+        y: 1210
+        width: 186
+        height: 160
       alignment: 9
       pivot: {x: 0.3844086, y: 0.0171875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68b873138ed61a848bf0c2a3a1de62ef
-      internalID: 1647683140
+      spriteID: 68899e21b9e96b94eb2c5f4f94092572
+      internalID: 1982021226
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_27
+      name: chainthrower.lash_21
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 336
-        width: 340
-        height: 324
+        x: 568
+        y: 1040
+        width: 170
+        height: 162
       alignment: 9
       pivot: {x: 0.42058823, y: 0.013888889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8abe208475a09374db75d3db3d6f8547
-      internalID: 922831173
+      spriteID: b39024835d7fcba4792fdc76c02e0d22
+      internalID: -370843587
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_28
+      name: chainthrower.lash_22
       rect:
         serializedVersion: 2
-        x: 780
-        y: 332
-        width: 340
-        height: 328
+        x: 394
+        y: 1040
+        width: 170
+        height: 164
       alignment: 9
       pivot: {x: 0.42058823, y: 0.013719512}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f01016448a307e45b8821017896f4d4
-      internalID: -685067329
+      spriteID: bd909375baa790741aeaceaa8b840e3b
+      internalID: 1444258681
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_29
+      name: chainthrower.lash_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 328
-        width: 340
-        height: 332
+        x: 2
+        y: 1040
+        width: 170
+        height: 166
       alignment: 9
       pivot: {x: 0.42058823, y: 0.013554217}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88d1a8b1e7032394a83d1a92c1207571
-      internalID: -2020114152
+      spriteID: 5bdf3ccc5425ec849ae48e1b1e5615f9
+      internalID: -2000591608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_30
+      name: chainthrower.lash_24
       rect:
         serializedVersion: 2
-        x: 2016
-        y: 1008
-        width: 340
-        height: 336
-      alignment: 9
-      pivot: {x: 0.42058823, y: 0.019345239}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eccbb020c8845a342b3ebd6180f63088
-      internalID: -319989240
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.lash_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 664
-        width: 340
-        height: 336
+        x: 358
+        y: 868
+        width: 170
+        height: 168
       alignment: 9
       pivot: {x: 0.42058823, y: 0.013392857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14da400b816cc584581650396a1badba
-      internalID: -713199262
+      spriteID: 43e40602bec73bb439d9c32072a51b1a
+      internalID: -1715171337
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_32
+      name: chainthrower.lash_25
       rect:
         serializedVersion: 2
-        x: 348
-        y: 664
-        width: 356
-        height: 336
+        x: 2
+        y: 868
+        width: 178
+        height: 168
       alignment: 9
       pivot: {x: 0.4016854, y: 0.010416667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8058b3f34c993dc4daf8083e09fd4993
-      internalID: 1592998093
+      spriteID: 96591c9ba05227941920517a45d253d7
+      internalID: -1908180466
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_33
+      name: chainthrower.lash_26
       rect:
         serializedVersion: 2
-        x: 636
-        y: 1004
-        width: 344
-        height: 340
+        x: 652
+        y: 690
+        width: 172
+        height: 170
       alignment: 9
       pivot: {x: 0.41569766, y: 0.019117648}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c17e86f898e6f04d95a88aad9fa258f
-      internalID: 1489893999
+      spriteID: 9f26a01793381a84a9a1c8c71a7c47ec
+      internalID: 2021652191
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_34
+      name: chainthrower.lash_27
       rect:
         serializedVersion: 2
-        x: 984
-        y: 1004
-        width: 340
-        height: 340
-      alignment: 9
-      pivot: {x: 0.42058823, y: 0.013235294}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bf2ff215f2c93b84792e471af2ccd2db
-      internalID: 41941812
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.lash_35
-      rect:
-        serializedVersion: 2
-        x: 1328
-        y: 1004
-        width: 340
-        height: 340
+        x: 828
+        y: 690
+        width: 170
+        height: 170
       alignment: 9
       pivot: {x: 0.42058823, y: 0.016176471}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c0cad7f79a59e8478608a84a80281b0
-      internalID: 1381695809
+      spriteID: 318a49d5dc9df6044b6496b1c0619ce9
+      internalID: -1080409342
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_36
+      name: chainthrower.lash_28
       rect:
         serializedVersion: 2
-        x: 708
-        y: 664
-        width: 340
-        height: 336
+        x: 532
+        y: 868
+        width: 170
+        height: 168
       alignment: 9
       pivot: {x: 0.42058823, y: 0.010416667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1297befdfb0c15746934ec53e3351a0a
-      internalID: 1604049138
+      spriteID: f43c1bdf94812d04a8bdf793a30d3d0b
+      internalID: -144070894
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_37
+      name: chainthrower.lash_29
       rect:
         serializedVersion: 2
-        x: 1052
-        y: 664
-        width: 340
-        height: 336
+        x: 706
+        y: 868
+        width: 170
+        height: 168
       alignment: 9
       pivot: {x: 0.42058823, y: 0.010416667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf79b50252d83ff43bf2725fd1bff223
-      internalID: 1676249584
+      spriteID: dc9391c146463a448a0c4c7c4d3d7f4a
+      internalID: -1781409191
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_38
+      name: chainthrower.lash_30
       rect:
         serializedVersion: 2
-        x: 1396
-        y: 664
-        width: 340
-        height: 336
+        x: 880
+        y: 868
+        width: 170
+        height: 168
       alignment: 9
       pivot: {x: 0.42058823, y: 0.010416667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 37e4e995ee651e7449f3abd2bb2bd19f
-      internalID: 68590726
+      spriteID: 7b4c35a5d8f1c434bbaf9b59931e5055
+      internalID: -34438904
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_39
+      name: chainthrower.lash_31
       rect:
         serializedVersion: 2
-        x: 1984
-        y: 1356
-        width: 340
-        height: 344
-      alignment: 9
-      pivot: {x: 0.42647058, y: 0.013081395}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6bf67bdb732f189409b1d468fb73d908
-      internalID: -144860130
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.lash_40
-      rect:
-        serializedVersion: 2
-        x: 796
-        y: 1716
-        width: 332
-        height: 360
+        x: 168
+        y: 500
+        width: 166
+        height: 180
       alignment: 9
       pivot: {x: 0.43975905, y: 0.018055556}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a4a311d46de18454ca2917d0cc7dc2f9
-      internalID: 265337924
+      spriteID: ee2d1a5343273ab44871c3de96a725c0
+      internalID: 443194447
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.lash_41
+      name: chainthrower.lash_32
       rect:
         serializedVersion: 2
-        x: 468
-        y: 1704
-        width: 324
-        height: 372
+        x: 2
+        y: 500
+        width: 162
+        height: 186
       alignment: 9
       pivot: {x: 0.44753087, y: 0.014784946}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,8 +844,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d2cce117066094499f3904a04430c9a
-      internalID: -1115978143
+      spriteID: b8416c371c9b8f54fb887a61869a342c
+      internalID: 1530497629
       vertices: []
       indices: 
       edges: []
@@ -1067,30 +882,21 @@ TextureImporter:
       chainthrower.lash_15: -643122451
       chainthrower.lash_16: -1727800106
       chainthrower.lash_17: -126883117
-      chainthrower.lash_18: -999238364
-      chainthrower.lash_19: 1430522615
-      chainthrower.lash_20: -1611095022
-      chainthrower.lash_21: 551894384
-      chainthrower.lash_22: 1113227733
-      chainthrower.lash_23: 113195037
-      chainthrower.lash_24: 1763951484
-      chainthrower.lash_25: -546405200
-      chainthrower.lash_26: 1647683140
-      chainthrower.lash_27: 922831173
-      chainthrower.lash_28: -685067329
-      chainthrower.lash_29: -2020114152
-      chainthrower.lash_30: -319989240
-      chainthrower.lash_31: -713199262
-      chainthrower.lash_32: 1592998093
-      chainthrower.lash_33: 1489893999
-      chainthrower.lash_34: 41941812
-      chainthrower.lash_35: 1381695809
-      chainthrower.lash_36: 1604049138
-      chainthrower.lash_37: 1676249584
-      chainthrower.lash_38: 68590726
-      chainthrower.lash_39: -144860130
-      chainthrower.lash_40: 265337924
-      chainthrower.lash_41: -1115978143
+      chainthrower.lash_18: 204868703
+      chainthrower.lash_19: -1696635007
+      chainthrower.lash_20: 1982021226
+      chainthrower.lash_21: -370843587
+      chainthrower.lash_22: 1444258681
+      chainthrower.lash_23: -2000591608
+      chainthrower.lash_24: -1715171337
+      chainthrower.lash_25: -1908180466
+      chainthrower.lash_26: 2021652191
+      chainthrower.lash_27: -1080409342
+      chainthrower.lash_28: -144070894
+      chainthrower.lash_29: -1781409191
+      chainthrower.lash_30: -34438904
+      chainthrower.lash_31: 443194447
+      chainthrower.lash_32: 1530497629
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

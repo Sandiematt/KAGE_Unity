@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: mimic.ankle_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1780
-        width: 400
-        height: 452
+        x: 2
+        y: 2
+        width: 200
+        height: 226
       alignment: 9
       pivot: {x: 0.5825, y: 0.011504425}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: mimic.ankle_01
       rect:
         serializedVersion: 2
-        x: 2024
-        y: 1800
-        width: 416
-        height: 432
+        x: 818
+        y: 2
+        width: 208
+        height: 216
       alignment: 9
       pivot: {x: 0.5360577, y: 0.012037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: mimic.ankle_02
       rect:
         serializedVersion: 2
-        x: 904
-        y: 980
-        width: 412
-        height: 368
+        x: 232
+        y: 448
+        width: 206
+        height: 184
       alignment: 9
       pivot: {x: 0.49271846, y: 0.011413043}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: mimic.ankle_03
       rect:
         serializedVersion: 2
-        x: 1612
-        y: 636
-        width: 420
-        height: 316
+        x: 2
+        y: 804
+        width: 228
+        height: 152
       alignment: 9
-      pivot: {x: 0.5119048, y: 0.013291139}
+      pivot: {x: 0.625, y: 0.0138157895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: mimic.ankle_04
       rect:
         serializedVersion: 2
-        x: 1300
-        y: 320
-        width: 456
-        height: 304
+        x: 772
+        y: 638
+        width: 160
+        height: 158
       alignment: 9
-      pivot: {x: 0.625, y: 0.0138157895}
+      pivot: {x: 0.49375, y: 0.016455697}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: mimic.ankle_05
       rect:
         serializedVersion: 2
-        x: 2036
-        y: 636
-        width: 320
-        height: 316
+        x: 460
+        y: 804
+        width: 194
+        height: 152
       alignment: 9
-      pivot: {x: 0.49375, y: 0.016455697}
+      pivot: {x: 0.5103093, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: mimic.ankle_06
       rect:
         serializedVersion: 2
-        x: 1760
-        y: 320
-        width: 388
-        height: 304
+        x: 208
+        y: 960
+        width: 194
+        height: 150
       alignment: 9
-      pivot: {x: 0.5103093, y: 0.010526316}
+      pivot: {x: 0.51804125, y: 0.017333332}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: mimic.ankle_07
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 320
-        width: 380
-        height: 304
+        x: 406
+        y: 960
+        width: 204
+        height: 148
       alignment: 9
-      pivot: {x: 0.5026316, y: 0.020394737}
+      pivot: {x: 0.5416667, y: 0.017567568}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: mimic.ankle_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 388
-        height: 300
+        x: 2
+        y: 960
+        width: 202
+        height: 150
       alignment: 9
-      pivot: {x: 0.51804125, y: 0.017333332}
+      pivot: {x: 0.59653467, y: 0.020666666}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: mimic.ankle_09
       rect:
         serializedVersion: 2
-        x: 1676
-        y: 8
-        width: 408
-        height: 296
+        x: 892
+        y: 448
+        width: 240
+        height: 164
       alignment: 9
-      pivot: {x: 0.5416667, y: 0.017567568}
+      pivot: {x: 0.6125, y: 0.015853658}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: mimic.ankle_10
       rect:
         serializedVersion: 2
-        x: 396
-        y: 4
-        width: 404
-        height: 300
+        x: 2
+        y: 638
+        width: 278
+        height: 162
       alignment: 9
-      pivot: {x: 0.59653467, y: 0.020666666}
+      pivot: {x: 0.5467626, y: 0.016049383}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: mimic.ankle_11
       rect:
         serializedVersion: 2
-        x: 2212
-        y: 1020
-        width: 480
-        height: 328
+        x: 284
+        y: 638
+        width: 254
+        height: 160
       alignment: 9
-      pivot: {x: 0.6125, y: 0.015853658}
+      pivot: {x: 0.5, y: 0.01625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: mimic.ankle_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 628
-        width: 556
-        height: 324
+        x: 542
+        y: 638
+        width: 226
+        height: 158
       alignment: 9
-      pivot: {x: 0.5467626, y: 0.016049383}
+      pivot: {x: 0.4380531, y: 0.013291139}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: mimic.ankle_13
       rect:
         serializedVersion: 2
-        x: 564
-        y: 632
-        width: 532
-        height: 320
+        x: 936
+        y: 638
+        width: 218
+        height: 156
       alignment: 9
-      pivot: {x: 0.5263158, y: 0.01}
+      pivot: {x: 0.41055045, y: 0.010256411}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: mimic.ankle_14
       rect:
         serializedVersion: 2
-        x: 1100
-        y: 632
-        width: 508
-        height: 320
+        x: 234
+        y: 804
+        width: 222
+        height: 152
       alignment: 9
-      pivot: {x: 0.5, y: 0.01625}
+      pivot: {x: 0.4099099, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: mimic.ankle_15
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 636
-        width: 452
-        height: 316
+        x: 658
+        y: 804
+        width: 218
+        height: 150
       alignment: 9
-      pivot: {x: 0.4380531, y: 0.013291139}
+      pivot: {x: 0.3853211, y: 0.017333332}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: mimic.ankle_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 308
-        width: 428
-        height: 316
+        x: 614
+        y: 960
+        width: 218
+        height: 146
       alignment: 9
-      pivot: {x: 0.40420562, y: 0.016455697}
+      pivot: {x: 0.39678898, y: 0.010958904}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,98 +502,10 @@ TextureImporter:
       name: mimic.ankle_17
       rect:
         serializedVersion: 2
-        x: 436
-        y: 312
-        width: 436
-        height: 312
-      alignment: 9
-      pivot: {x: 0.41055045, y: 0.010256411}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d5b93612ba90e424a9b7660eb8e9606b
-      internalID: -2010153541
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.ankle_18
-      rect:
-        serializedVersion: 2
-        x: 2536
-        y: 320
-        width: 444
-        height: 304
-      alignment: 9
-      pivot: {x: 0.4099099, y: 0.010526316}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8b38a94dd1eb8ab4b8d67fe515279732
-      internalID: -1826163629
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.ankle_19
-      rect:
-        serializedVersion: 2
-        x: 804
-        y: 4
-        width: 436
-        height: 300
-      alignment: 9
-      pivot: {x: 0.3853211, y: 0.017333332}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 03e9f608f728e2049b8a5ed8c14253aa
-      internalID: 912751790
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.ankle_20
-      rect:
-        serializedVersion: 2
-        x: 2088
-        y: 12
-        width: 436
-        height: 292
-      alignment: 9
-      pivot: {x: 0.39678898, y: 0.010958904}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cbf42ea3fbe004f4c9280fcfefc64a10
-      internalID: -98450319
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.ankle_21
-      rect:
-        serializedVersion: 2
-        x: 2528
-        y: 12
-        width: 432
-        height: 292
+        x: 836
+        y: 960
+        width: 216
+        height: 146
       alignment: 9
       pivot: {x: 0.41203704, y: 0.014383562}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a87df0ba53e6d68409ac3c1a969ce556
-      internalID: 1493718262
+      spriteID: 3df4fc230ec565d47a33324079f2fc15
+      internalID: -13296693
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_22
+      name: mimic.ankle_18
       rect:
         serializedVersion: 2
-        x: 1244
-        y: 4
-        width: 428
-        height: 300
+        x: 880
+        y: 804
+        width: 214
+        height: 150
       alignment: 9
       pivot: {x: 0.432243, y: 0.017333332}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e706ece5cadbb7643935548366048324
-      internalID: 58261627
+      spriteID: 5a596466a53a8ce4b8626991d1147fab
+      internalID: 367065337
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_23
+      name: mimic.ankle_19
       rect:
         serializedVersion: 2
-        x: 876
-        y: 312
-        width: 420
-        height: 312
-      alignment: 9
-      pivot: {x: 0.4642857, y: 0.016666668}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7e334166a536e9648a846da0413b505e
-      internalID: -1199847787
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.ankle_24
-      rect:
-        serializedVersion: 2
-        x: 1772
-        y: 1016
-        width: 436
-        height: 332
+        x: 670
+        y: 448
+        width: 218
+        height: 166
       alignment: 9
       pivot: {x: 0.49541286, y: 0.0186747}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e27ef79d44b979243afaabdb3f1966d1
-      internalID: -1391565370
+      spriteID: 66186fcd1d07ec840ac05326b87673b2
+      internalID: 1670599356
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_25
+      name: mimic.ankle_20
       rect:
         serializedVersion: 2
-        x: 1320
-        y: 996
-        width: 448
-        height: 352
+        x: 442
+        y: 448
+        width: 224
+        height: 176
       alignment: 9
       pivot: {x: 0.51339287, y: 0.011931818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e8fbd636397576a428529c6716299e37
-      internalID: 1721717222
+      spriteID: 775fddc6d2b0b3d47803a7e029119d59
+      internalID: -1830590009
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_26
+      name: mimic.ankle_21
       rect:
         serializedVersion: 2
-        x: 448
-        y: 976
-        width: 452
-        height: 372
+        x: 2
+        y: 448
+        width: 226
+        height: 186
       alignment: 9
       pivot: {x: 0.5243363, y: 0.008602151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 597b6e22dcd26d94da1983c2af501eb3
-      internalID: -1069913865
+      spriteID: d1e5a9a9d1a63b54eabac7e1cc063f77
+      internalID: 542245694
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_27
+      name: mimic.ankle_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 956
-        width: 440
-        height: 392
-      alignment: 9
-      pivot: {x: 0.53636366, y: 0.013265306}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e1aaea7c18435774d813dbaa8bf09568
-      internalID: -2046105626
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.ankle_28
-      rect:
-        serializedVersion: 2
-        x: 2448
-        y: 1368
-        width: 428
-        height: 408
+        x: 1032
+        y: 232
+        width: 214
+        height: 204
       alignment: 9
       pivot: {x: 0.5420561, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fca6896d4eb9d464ca83c83b815d28cb
-      internalID: 1893526835
+      spriteID: e07de247de6a2b34f831cb0e147cffa2
+      internalID: -611721199
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_29
+      name: mimic.ankle_23
       rect:
         serializedVersion: 2
-        x: 408
-        y: 1356
-        width: 412
-        height: 420
+        x: 206
+        y: 232
+        width: 206
+        height: 210
       alignment: 9
       pivot: {x: 0.55097085, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7747fa0b22e1a82408c731cef33c3183
-      internalID: -1888104402
+      spriteID: fc4e0962a6df06a49b32fde6ea6a46ac
+      internalID: 1262795474
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_30
+      name: mimic.ankle_24
       rect:
         serializedVersion: 2
-        x: 824
-        y: 1356
-        width: 408
-        height: 420
+        x: 416
+        y: 232
+        width: 204
+        height: 210
       alignment: 9
       pivot: {x: 0.54901963, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1c6b86780cf206e4091422005a69178d
-      internalID: -410223680
+      spriteID: adc1670d7f319fa44befbb6bbae4ef42
+      internalID: 34430906
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_31
+      name: mimic.ankle_25
       rect:
         serializedVersion: 2
-        x: 1236
-        y: 1356
-        width: 400
-        height: 420
+        x: 624
+        y: 232
+        width: 200
+        height: 210
       alignment: 9
       pivot: {x: 0.5525, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1421928f54f227d4ba711d190861792d
-      internalID: -189367961
+      spriteID: b6657f8cf38dcc34f95f44164abdf06d
+      internalID: 2111553767
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_32
+      name: mimic.ankle_26
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 1356
-        width: 400
-        height: 420
+        x: 828
+        y: 232
+        width: 200
+        height: 210
       alignment: 9
       pivot: {x: 0.5525, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6722ce389b4c7e84daa8d9c1d75760ad
-      internalID: -1134024893
+      spriteID: d7bd0cc8f8c78944999fd2b83951bb4f
+      internalID: 1205111048
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_33
+      name: mimic.ankle_27
       rect:
         serializedVersion: 2
-        x: 2044
-        y: 1356
-        width: 400
-        height: 420
-      alignment: 9
-      pivot: {x: 0.555, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9ce2d2add5f89f54da77daa9db5f1185
-      internalID: 301657884
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.ankle_34
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1352
-        width: 400
-        height: 424
+        x: 2
+        y: 232
+        width: 200
+        height: 212
       alignment: 9
       pivot: {x: 0.5575, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c833ffc66b0c0e4a834776177600033
-      internalID: 299817388
+      spriteID: 3ee70b1dcd2b94b4eb868dd7f2366139
+      internalID: -1536695038
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_35
+      name: mimic.ankle_28
       rect:
         serializedVersion: 2
-        x: 2444
-        y: 1800
-        width: 400
-        height: 432
+        x: 1030
+        y: 2
+        width: 200
+        height: 216
       alignment: 9
       pivot: {x: 0.56, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 60369fd8490578b478cc0e283c68ee6b
-      internalID: 417835986
+      spriteID: 89e48d0bbf1c176498027895961cf861
+      internalID: -228465409
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_36
+      name: mimic.ankle_29
       rect:
         serializedVersion: 2
-        x: 1620
-        y: 1788
-        width: 400
-        height: 444
+        x: 614
+        y: 2
+        width: 200
+        height: 222
       alignment: 9
       pivot: {x: 0.565, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0945cbf9b3422ce4eb6413b5ad617dd6
-      internalID: -94134969
+      spriteID: 6d805c1396d07364a9eb8449317824b6
+      internalID: 1568405390
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_37
+      name: mimic.ankle_30
       rect:
         serializedVersion: 2
-        x: 1216
-        y: 1784
-        width: 400
-        height: 448
-      alignment: 9
-      pivot: {x: 0.5725, y: 0.009375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4656928b7e73dde448b55a5b858a7b69
-      internalID: -1382939409
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.ankle_38
-      rect:
-        serializedVersion: 2
-        x: 408
-        y: 1780
-        width: 400
-        height: 452
+        x: 206
+        y: 2
+        width: 200
+        height: 226
       alignment: 9
       pivot: {x: 0.58, y: 0.011504425}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dfa40fb7023cd6d4da8611cd4692594a
-      internalID: -294474484
+      spriteID: 474b92bd2e163c245943d8db8edd82d4
+      internalID: 1032550263
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.ankle_39
+      name: mimic.ankle_31
       rect:
         serializedVersion: 2
-        x: 812
-        y: 1780
-        width: 400
-        height: 452
+        x: 410
+        y: 2
+        width: 200
+        height: 226
       alignment: 9
       pivot: {x: 0.585, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07f80ab674808b04abca2855edfd19b0
-      internalID: -541438301
+      spriteID: 0535d47a91a697c47a471e753c5f9723
+      internalID: -66627351
       vertices: []
       indices: 
       edges: []
@@ -1022,29 +859,21 @@ TextureImporter:
       mimic.ankle_14: -1667157593
       mimic.ankle_15: 1452319129
       mimic.ankle_16: 889749565
-      mimic.ankle_17: -2010153541
-      mimic.ankle_18: -1826163629
-      mimic.ankle_19: 912751790
-      mimic.ankle_20: -98450319
-      mimic.ankle_21: 1493718262
-      mimic.ankle_22: 58261627
-      mimic.ankle_23: -1199847787
-      mimic.ankle_24: -1391565370
-      mimic.ankle_25: 1721717222
-      mimic.ankle_26: -1069913865
-      mimic.ankle_27: -2046105626
-      mimic.ankle_28: 1893526835
-      mimic.ankle_29: -1888104402
-      mimic.ankle_30: -410223680
-      mimic.ankle_31: -189367961
-      mimic.ankle_32: -1134024893
-      mimic.ankle_33: 301657884
-      mimic.ankle_34: 299817388
-      mimic.ankle_35: 417835986
-      mimic.ankle_36: -94134969
-      mimic.ankle_37: -1382939409
-      mimic.ankle_38: -294474484
-      mimic.ankle_39: -541438301
+      mimic.ankle_17: -13296693
+      mimic.ankle_18: 367065337
+      mimic.ankle_19: 1670599356
+      mimic.ankle_20: -1830590009
+      mimic.ankle_21: 542245694
+      mimic.ankle_22: -611721199
+      mimic.ankle_23: 1262795474
+      mimic.ankle_24: 34430906
+      mimic.ankle_25: 2111553767
+      mimic.ankle_26: 1205111048
+      mimic.ankle_27: -1536695038
+      mimic.ankle_28: -228465409
+      mimic.ankle_29: 1568405390
+      mimic.ankle_30: 1032550263
+      mimic.ankle_31: -66627351
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

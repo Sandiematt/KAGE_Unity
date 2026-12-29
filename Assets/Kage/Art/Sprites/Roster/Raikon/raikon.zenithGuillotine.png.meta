@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.zenithGuillotine_00
       rect:
         serializedVersion: 2
-        x: 4100
-        y: 1904
-        width: 548
-        height: 640
+        x: 2
+        y: 1198
+        width: 274
+        height: 320
       alignment: 9
       pivot: {x: 0.580292, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.zenithGuillotine_01
       rect:
         serializedVersion: 2
-        x: 3256
-        y: 1240
-        width: 564
-        height: 624
+        x: 1288
+        y: 1522
+        width: 282
+        height: 312
       alignment: 9
       pivot: {x: 0.5531915, y: 0.007371795}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_02
       rect:
         serializedVersion: 2
-        x: 1192
-        y: 16
-        width: 560
-        height: 580
+        x: 604
+        y: 1838
+        width: 278
+        height: 296
       alignment: 9
-      pivot: {x: 0.52678573, y: 0.009655172}
+      pivot: {x: 0.54136693, y: 0.006081081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 556
-        height: 592
+        x: 546
+        y: 430
+        width: 266
+        height: 372
       alignment: 9
-      pivot: {x: 0.54136693, y: 0.006081081}
+      pivot: {x: 0.56578946, y: 0.006182796}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_04
       rect:
         serializedVersion: 2
-        x: 580
-        y: 2560
-        width: 532
-        height: 744
+        x: 2
+        y: 430
+        width: 250
+        height: 422
       alignment: 9
-      pivot: {x: 0.56578946, y: 0.006182796}
+      pivot: {x: 0.606, y: 0.0066350712}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_05
       rect:
         serializedVersion: 2
-        x: 4264
-        y: 3312
-        width: 500
-        height: 844
+        x: 2
+        y: 2
+        width: 236
+        height: 424
       alignment: 9
-      pivot: {x: 0.606, y: 0.0066350712}
+      pivot: {x: 0.62711865, y: 0.007783019}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3308
-        width: 472
-        height: 848
+        x: 722
+        y: 2
+        width: 234
+        height: 424
       alignment: 9
-      pivot: {x: 0.62711865, y: 0.007783019}
+      pivot: {x: 0.64529914, y: 0.0054245284}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_07
       rect:
         serializedVersion: 2
-        x: 480
-        y: 3308
-        width: 468
-        height: 848
+        x: 960
+        y: 2
+        width: 234
+        height: 424
       alignment: 9
-      pivot: {x: 0.6367521, y: 0.0066037737}
+      pivot: {x: 0.6474359, y: 0.0054245284}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_08
       rect:
         serializedVersion: 2
-        x: 952
-        y: 3308
-        width: 468
-        height: 848
+        x: 1198
+        y: 2
+        width: 234
+        height: 424
       alignment: 9
-      pivot: {x: 0.64529914, y: 0.0054245284}
+      pivot: {x: 0.6474359, y: 0.0054245284}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_09
       rect:
         serializedVersion: 2
-        x: 1424
-        y: 3308
-        width: 468
-        height: 848
+        x: 1436
+        y: 2
+        width: 234
+        height: 424
       alignment: 9
-      pivot: {x: 0.6474359, y: 0.0054245284}
+      pivot: {x: 0.6495727, y: 0.0054245284}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_10
       rect:
         serializedVersion: 2
-        x: 1896
-        y: 3308
-        width: 468
-        height: 848
+        x: 1674
+        y: 2
+        width: 234
+        height: 424
       alignment: 9
-      pivot: {x: 0.6474359, y: 0.0054245284}
+      pivot: {x: 0.6517094, y: 0.0054245284}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_11
       rect:
         serializedVersion: 2
-        x: 2368
-        y: 3308
-        width: 468
-        height: 848
+        x: 242
+        y: 2
+        width: 236
+        height: 424
       alignment: 9
-      pivot: {x: 0.6495727, y: 0.0054245284}
+      pivot: {x: 0.64830506, y: 0.0054245284}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_12
       rect:
         serializedVersion: 2
-        x: 2840
-        y: 3308
-        width: 468
-        height: 848
+        x: 482
+        y: 2
+        width: 236
+        height: 424
       alignment: 9
-      pivot: {x: 0.6517094, y: 0.0054245284}
+      pivot: {x: 0.64830506, y: 0.0054245284}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_13
       rect:
         serializedVersion: 2
-        x: 3312
-        y: 3308
-        width: 472
-        height: 848
+        x: 256
+        y: 430
+        width: 286
+        height: 378
       alignment: 9
-      pivot: {x: 0.64830506, y: 0.0054245284}
+      pivot: {x: 0.5402098, y: 0.047089946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_14
       rect:
         serializedVersion: 2
-        x: 3788
-        y: 3308
-        width: 472
-        height: 848
+        x: 1142
+        y: 430
+        width: 358
+        height: 358
       alignment: 9
-      pivot: {x: 0.64830506, y: 0.0054245284}
+      pivot: {x: 0.4622905, y: -0.029888269}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2548
-        width: 572
-        height: 756
+        x: 816
+        y: 430
+        width: 322
+        height: 364
       alignment: 9
-      pivot: {x: 0.5402098, y: 0.047089946}
+      pivot: {x: 0.5341615, y: 0.010439561}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_16
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 2588
-        width: 716
-        height: 716
+        x: 1504
+        y: 430
+        width: 370
+        height: 354
       alignment: 9
-      pivot: {x: 0.4622905, y: -0.029888269}
+      pivot: {x: 0.46351352, y: -0.00480226}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_17
       rect:
         serializedVersion: 2
-        x: 3032
-        y: 1896
-        width: 516
-        height: 648
+        x: 2
+        y: 856
+        width: 342
+        height: 338
       alignment: 9
-      pivot: {x: 0.67248064, y: -0.10246914}
+      pivot: {x: 0.47076023, y: -0.003550296}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_18
       rect:
         serializedVersion: 2
-        x: 1116
-        y: 2576
-        width: 644
-        height: 728
+        x: 1256
+        y: 856
+        width: 328
+        height: 326
       alignment: 9
-      pivot: {x: 0.5341615, y: 0.010439561}
+      pivot: {x: 0.47103658, y: 0.0055214725}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_19
       rect:
         serializedVersion: 2
-        x: 2484
-        y: 2596
-        width: 740
-        height: 708
+        x: 614
+        y: 1198
+        width: 320
+        height: 316
       alignment: 9
-      pivot: {x: 0.46351352, y: -0.00480226}
+      pivot: {x: 0.45625, y: 0.008860759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_20
       rect:
         serializedVersion: 2
-        x: 3228
-        y: 2612
-        width: 716
-        height: 692
+        x: 288
+        y: 1838
+        width: 312
+        height: 296
       alignment: 9
-      pivot: {x: 0.46368715, y: -0.0049132947}
+      pivot: {x: 0.44391027, y: 0.006081081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_21
       rect:
         serializedVersion: 2
-        x: 3948
-        y: 2628
-        width: 684
-        height: 676
+        x: 1174
+        y: 1838
+        width: 308
+        height: 272
       alignment: 9
-      pivot: {x: 0.47076023, y: -0.003550296}
+      pivot: {x: 0.4318182, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: raikon.zenithGuillotine_22
       rect:
         serializedVersion: 2
-        x: 1808
-        y: 1892
-        width: 656
-        height: 652
+        x: 1486
+        y: 1838
+        width: 302
+        height: 264
       alignment: 9
-      pivot: {x: 0.47103658, y: 0.0055214725}
+      pivot: {x: 0.42384106, y: 0.003030303}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,120 +634,10 @@ TextureImporter:
       name: raikon.zenithGuillotine_23
       rect:
         serializedVersion: 2
-        x: 668
-        y: 1232
-        width: 640
-        height: 632
-      alignment: 9
-      pivot: {x: 0.45625, y: 0.008860759}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2926fb96c609f9b479ecb6a47a728c38
-      internalID: -1004152798
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.zenithGuillotine_24
-      rect:
-        serializedVersion: 2
-        x: 564
-        y: 4
-        width: 624
-        height: 592
-      alignment: 9
-      pivot: {x: 0.44391027, y: 0.006081081}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1789eb7ee3976ec419caa093d1c4b9cf
-      internalID: -1058533981
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.zenithGuillotine_25
-      rect:
-        serializedVersion: 2
-        x: 2328
-        y: 52
-        width: 616
-        height: 544
-      alignment: 9
-      pivot: {x: 0.4318182, y: 0.006617647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 720cb19a810cb8c44bbf3be8c5775b7c
-      internalID: 1835557451
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.zenithGuillotine_26
-      rect:
-        serializedVersion: 2
-        x: 2948
-        y: 68
-        width: 608
-        height: 528
-      alignment: 9
-      pivot: {x: 0.42269737, y: 0.0049242424}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7249c49210f50ed41a62be33801d7ead
-      internalID: 610087167
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.zenithGuillotine_27
-      rect:
-        serializedVersion: 2
-        x: 3560
-        y: 68
-        width: 604
-        height: 528
-      alignment: 9
-      pivot: {x: 0.42384106, y: 0.003030303}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cbc4eedea3ee5d8479fe46e6b5e7c384
-      internalID: 1415364686
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.zenithGuillotine_28
-      rect:
-        serializedVersion: 2
-        x: 1756
-        y: 36
-        width: 568
-        height: 560
+        x: 886
+        y: 1838
+        width: 284
+        height: 280
       alignment: 9
       pivot: {x: 0.47007042, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da288fe627b44ed4b81c6537db9d091f
-      internalID: -2017918247
+      spriteID: d772c18d2d5f648419ff7446772518d8
+      internalID: -866973583
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_29
+      name: raikon.zenithGuillotine_24
       rect:
         serializedVersion: 2
-        x: 3888
-        y: 624
-        width: 564
-        height: 600
+        x: 2
+        y: 1838
+        width: 282
+        height: 300
       alignment: 9
       pivot: {x: 0.54432625, y: 0.0076666665}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fff82f4a9fd192549baa7d1c2e9d1dc8
-      internalID: 625624349
+      spriteID: cbc83365af3e9434fa4a581446dfe614
+      internalID: -300157191
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_30
+      name: raikon.zenithGuillotine_25
       rect:
         serializedVersion: 2
-        x: 3824
-        y: 1240
-        width: 620
-        height: 624
+        x: 974
+        y: 1522
+        width: 310
+        height: 312
       alignment: 9
       pivot: {x: 0.5532258, y: 0.007371795}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4adbd29feb95eb646b76ce1efc3c2a29
-      internalID: 1642634891
+      spriteID: 26eaf28ffce20034dbd5fcbc180c7835
+      internalID: 2046438813
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_31
+      name: raikon.zenithGuillotine_26
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 1236
-        width: 644
-        height: 628
+        x: 938
+        y: 1198
+        width: 322
+        height: 314
       alignment: 9
       pivot: {x: 0.52329195, y: 0.005732484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a18ae9150ab2c1499a58288eb08486d
-      internalID: -1580192679
+      spriteID: dcb7b7fb6fac6434085e8d37e45fdc80
+      internalID: 2066024377
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_32
+      name: raikon.zenithGuillotine_27
       rect:
         serializedVersion: 2
-        x: 1960
-        y: 1236
-        width: 644
-        height: 628
-      alignment: 9
-      pivot: {x: 0.52329195, y: 0.005732484}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 27693786401d4744eb97de317560c1a7
-      internalID: -1726717057
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.zenithGuillotine_33
-      rect:
-        serializedVersion: 2
-        x: 2608
-        y: 1236
-        width: 644
-        height: 628
+        x: 1264
+        y: 1198
+        width: 322
+        height: 314
       alignment: 9
       pivot: {x: 0.52018636, y: 0.008917198}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f4f1b61c86f98bc48929668d884104b6
-      internalID: -1311283325
+      spriteID: e0be258fa0475a44791f54a51d47fcc3
+      internalID: -1702947058
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_34
+      name: raikon.zenithGuillotine_28
       rect:
         serializedVersion: 2
-        x: 4
-        y: 600
-        width: 640
-        height: 624
+        x: 1590
+        y: 1198
+        width: 320
+        height: 312
       alignment: 9
       pivot: {x: 0.51875, y: 0.005769231}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9643625f23bdb134c98b9fe62e91fe2b
-      internalID: -814570471
+      spriteID: 76759f379df383845bfd5643c88a61c4
+      internalID: -1064039153
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_35
+      name: raikon.zenithGuillotine_29
       rect:
         serializedVersion: 2
-        x: 648
-        y: 600
-        width: 640
-        height: 624
+        x: 2
+        y: 1522
+        width: 320
+        height: 312
       alignment: 9
       pivot: {x: 0.5140625, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 506bd0cb2850cad47a74b02d1ca6434a
-      internalID: -1968133759
+      spriteID: 432b24fa87b2f3c41b509e24ab51e78b
+      internalID: 222366659
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_36
+      name: raikon.zenithGuillotine_30
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 600
-        width: 640
-        height: 624
+        x: 326
+        y: 1522
+        width: 320
+        height: 312
       alignment: 9
       pivot: {x: 0.5125, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ad1382a47aeeb84b86901ff1505a20c
-      internalID: 1824422905
+      spriteID: 75b1a20191feaf442b1c2fe1e33698b4
+      internalID: -86983770
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_37
+      name: raikon.zenithGuillotine_31
       rect:
         serializedVersion: 2
-        x: 1936
-        y: 600
-        width: 640
-        height: 624
+        x: 650
+        y: 1522
+        width: 320
+        height: 312
       alignment: 9
       pivot: {x: 0.5109375, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 272f57389997a6b4da15a57d0dd02c07
-      internalID: -420303998
+      spriteID: 9393de57d3e431142b6b4ac869d182cb
+      internalID: 168661972
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_38
+      name: raikon.zenithGuillotine_32
       rect:
         serializedVersion: 2
-        x: 2580
-        y: 612
-        width: 636
-        height: 612
+        x: 1574
+        y: 1522
+        width: 318
+        height: 306
       alignment: 9
       pivot: {x: 0.4764151, y: 0.009150327}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 74a00ec9a4fe00f4ea09aaedb7dc1e77
-      internalID: -1278967188
+      spriteID: 441a68297c5b752448fba1b9e92f17a8
+      internalID: -789948695
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_39
+      name: raikon.zenithGuillotine_33
       rect:
         serializedVersion: 2
-        x: 3220
-        y: 616
-        width: 664
-        height: 608
-      alignment: 9
-      pivot: {x: 0.45783132, y: 0.010855263}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3bb804728d52eed4da4b9cb887b76ee9
-      internalID: -67885778
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.zenithGuillotine_40
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1228
-        width: 660
-        height: 636
+        x: 280
+        y: 1198
+        width: 330
+        height: 318
       alignment: 9
       pivot: {x: 0.47575757, y: 0.007232704}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 89426a41b837fbb4b9f567e9f2486eb5
-      internalID: 1642117427
+      spriteID: d408c32be8867af4aad348d888f8d0d3
+      internalID: -1155441835
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_41
+      name: raikon.zenithGuillotine_34
       rect:
         serializedVersion: 2
-        x: 596
-        y: 1880
-        width: 624
-        height: 664
+        x: 646
+        y: 856
+        width: 312
+        height: 332
       alignment: 9
       pivot: {x: 0.5144231, y: 0.009939759}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07254f4002158dd4fa594c58220a21d0
-      internalID: -1997159599
+      spriteID: 11e6e240be55b7e4388a3c03785790a4
+      internalID: -1001625186
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_42
+      name: raikon.zenithGuillotine_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1868
-        width: 588
-        height: 676
+        x: 348
+        y: 856
+        width: 294
+        height: 338
       alignment: 9
       pivot: {x: 0.54591835, y: 0.0053254436}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 775640b714fde4e4c86aec66699363e9
-      internalID: -156576288
+      spriteID: cb1d95f288204924798efca1cff15c6c
+      internalID: 379583291
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_43
+      name: raikon.zenithGuillotine_36
       rect:
         serializedVersion: 2
-        x: 1224
-        y: 1884
-        width: 580
-        height: 660
+        x: 962
+        y: 856
+        width: 290
+        height: 330
       alignment: 9
       pivot: {x: 0.55, y: 0.008484849}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 74168d829195894499b15f320440cb8a
-      internalID: 637967719
+      spriteID: 94f49c645fb74a9468364484ec9cc3d8
+      internalID: -95427008
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.zenithGuillotine_44
+      name: raikon.zenithGuillotine_37
       rect:
         serializedVersion: 2
-        x: 2468
-        y: 1892
-        width: 560
-        height: 652
-      alignment: 9
-      pivot: {x: 0.56785715, y: 0.0055214725}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5858bb75873ff9b4da918bcb4fa3fcd2
-      internalID: 1116009948
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.zenithGuillotine_45
-      rect:
-        serializedVersion: 2
-        x: 3552
-        y: 1900
-        width: 544
-        height: 644
+        x: 1588
+        y: 856
+        width: 272
+        height: 322
       alignment: 9
       pivot: {x: 0.58455884, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,8 +954,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0dff38271b10ee343822d10f72c6d111
-      internalID: 1929515761
+      spriteID: 97e8ceaa9af8dcd439b6c2c2051ca00e
+      internalID: 1480544019
       vertices: []
       indices: 
       edges: []
@@ -1160,29 +997,21 @@ TextureImporter:
       raikon.zenithGuillotine_20: 410772093
       raikon.zenithGuillotine_21: -1472762962
       raikon.zenithGuillotine_22: -1929380223
-      raikon.zenithGuillotine_23: -1004152798
-      raikon.zenithGuillotine_24: -1058533981
-      raikon.zenithGuillotine_25: 1835557451
-      raikon.zenithGuillotine_26: 610087167
-      raikon.zenithGuillotine_27: 1415364686
-      raikon.zenithGuillotine_28: -2017918247
-      raikon.zenithGuillotine_29: 625624349
-      raikon.zenithGuillotine_30: 1642634891
-      raikon.zenithGuillotine_31: -1580192679
-      raikon.zenithGuillotine_32: -1726717057
-      raikon.zenithGuillotine_33: -1311283325
-      raikon.zenithGuillotine_34: -814570471
-      raikon.zenithGuillotine_35: -1968133759
-      raikon.zenithGuillotine_36: 1824422905
-      raikon.zenithGuillotine_37: -420303998
-      raikon.zenithGuillotine_38: -1278967188
-      raikon.zenithGuillotine_39: -67885778
-      raikon.zenithGuillotine_40: 1642117427
-      raikon.zenithGuillotine_41: -1997159599
-      raikon.zenithGuillotine_42: -156576288
-      raikon.zenithGuillotine_43: 637967719
-      raikon.zenithGuillotine_44: 1116009948
-      raikon.zenithGuillotine_45: 1929515761
+      raikon.zenithGuillotine_23: -866973583
+      raikon.zenithGuillotine_24: -300157191
+      raikon.zenithGuillotine_25: 2046438813
+      raikon.zenithGuillotine_26: 2066024377
+      raikon.zenithGuillotine_27: -1702947058
+      raikon.zenithGuillotine_28: -1064039153
+      raikon.zenithGuillotine_29: 222366659
+      raikon.zenithGuillotine_30: -86983770
+      raikon.zenithGuillotine_31: 168661972
+      raikon.zenithGuillotine_32: -789948695
+      raikon.zenithGuillotine_33: -1155441835
+      raikon.zenithGuillotine_34: -1001625186
+      raikon.zenithGuillotine_35: 379583291
+      raikon.zenithGuillotine_36: -95427008
+      raikon.zenithGuillotine_37: 1480544019
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

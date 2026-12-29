@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: iai_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 416
-        width: 460
-        height: 440
+        x: 2
+        y: 2
+        width: 230
+        height: 220
       alignment: 9
       pivot: {x: 0.5326087, y: 0.014090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: iai_01
       rect:
         serializedVersion: 2
-        x: 1432
-        y: 424
-        width: 392
-        height: 432
+        x: 722
+        y: 2
+        width: 196
+        height: 216
       alignment: 9
       pivot: {x: 0.6147959, y: 0.012037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: iai_02
       rect:
         serializedVersion: 2
-        x: 3288
-        y: 444
-        width: 432
-        height: 412
+        x: 1678
+        y: 2
+        width: 216
+        height: 206
       alignment: 9
       pivot: {x: 0.6597222, y: 0.012621359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: iai_03
       rect:
         serializedVersion: 2
-        x: 4216
-        y: 448
-        width: 472
-        height: 408
+        x: 1898
+        y: 2
+        width: 236
+        height: 204
       alignment: 9
-      pivot: {x: 0.6864407, y: 0.012745098}
+      pivot: {x: 0.68432206, y: 0.015196078}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: iai_04
       rect:
         serializedVersion: 2
-        x: 4692
-        y: 448
-        width: 472
-        height: 408
+        x: 2138
+        y: 2
+        width: 236
+        height: 204
       alignment: 9
-      pivot: {x: 0.68432206, y: 0.015196078}
+      pivot: {x: 0.6822034, y: 0.015196078}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: iai_05
       rect:
         serializedVersion: 2
-        x: 5168
-        y: 448
-        width: 472
-        height: 408
+        x: 2
+        y: 226
+        width: 234
+        height: 204
       alignment: 9
-      pivot: {x: 0.6822034, y: 0.015196078}
+      pivot: {x: 0.6837607, y: 0.015196078}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: iai_06
       rect:
         serializedVersion: 2
-        x: 5644
-        y: 448
-        width: 468
-        height: 408
+        x: 240
+        y: 226
+        width: 234
+        height: 204
       alignment: 9
-      pivot: {x: 0.6858974, y: 0.015196078}
+      pivot: {x: 0.67948717, y: 0.015196078}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: iai_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 468
-        height: 408
+        x: 478
+        y: 226
+        width: 202
+        height: 202
       alignment: 9
-      pivot: {x: 0.6837607, y: 0.015196078}
+      pivot: {x: 0.6460396, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: iai_08
       rect:
         serializedVersion: 2
-        x: 476
-        y: 4
-        width: 468
-        height: 408
+        x: 1430
+        y: 2
+        width: 244
+        height: 206
       alignment: 9
-      pivot: {x: 0.67948717, y: 0.015196078}
+      pivot: {x: 0.61885244, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: iai_09
       rect:
         serializedVersion: 2
-        x: 948
-        y: 8
-        width: 404
-        height: 404
+        x: 684
+        y: 226
+        width: 306
+        height: 200
       alignment: 9
-      pivot: {x: 0.6460396, y: 0.007920792}
+      pivot: {x: 0.44117647, y: 0.0105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: iai_10
       rect:
         serializedVersion: 2
-        x: 3724
-        y: 444
-        width: 488
-        height: 412
+        x: 994
+        y: 226
+        width: 276
+        height: 198
       alignment: 9
-      pivot: {x: 0.61885244, y: 0.0077669905}
+      pivot: {x: 0.46195653, y: 0.013131313}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: iai_11
       rect:
         serializedVersion: 2
-        x: 1356
-        y: 12
-        width: 612
-        height: 400
+        x: 1490
+        y: 226
+        width: 262
+        height: 196
       alignment: 9
-      pivot: {x: 0.44117647, y: 0.0105}
+      pivot: {x: 0.47709924, y: 0.008163265}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: iai_12
       rect:
         serializedVersion: 2
-        x: 1972
-        y: 16
-        width: 580
-        height: 396
-      alignment: 9
-      pivot: {x: 0.44827586, y: 0.008080808}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1dfb4e2298044794288424fc269feb3f
-      internalID: -1940793300
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iai_13
-      rect:
-        serializedVersion: 2
-        x: 2556
-        y: 16
-        width: 552
-        height: 396
-      alignment: 9
-      pivot: {x: 0.46195653, y: 0.013131313}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2dfebc19e83694d459ff6a1e96562e66
-      internalID: -512054108
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iai_14
-      rect:
-        serializedVersion: 2
-        x: 3540
-        y: 20
-        width: 524
-        height: 392
-      alignment: 9
-      pivot: {x: 0.47709924, y: 0.008163265}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 65560e0a619d33d42baf9ae1f91caeb9
-      internalID: 1783079373
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iai_15
-      rect:
-        serializedVersion: 2
-        x: 4068
-        y: 20
-        width: 500
-        height: 392
+        x: 1756
+        y: 226
+        width: 250
+        height: 196
       alignment: 9
       pivot: {x: 0.496, y: 0.013265306}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,42 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ba31b455c9719d499b7d1f4c7a678e1
-      internalID: 1652362484
+      spriteID: 2eeaa2ff3abfc284b86f4290fb5ca64c
+      internalID: -1552403703
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iai_16
+      name: iai_13
       rect:
         serializedVersion: 2
-        x: 4572
-        y: 20
-        width: 480
-        height: 392
-      alignment: 9
-      pivot: {x: 0.5125, y: 0.015816327}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c7b80ad34d72fd54a82279d18dfb5495
-      internalID: 458822994
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iai_17
-      rect:
-        serializedVersion: 2
-        x: 5056
-        y: 24
-        width: 456
-        height: 388
+        x: 2010
+        y: 226
+        width: 228
+        height: 194
       alignment: 9
       pivot: {x: 0.53070176, y: 0.008247423}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e907935ea2e526c479b204ebb49207da
-      internalID: -135284636
+      spriteID: 9109b1531c1854c439225477220ec2b3
+      internalID: 681834969
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iai_18
+      name: iai_14
       rect:
         serializedVersion: 2
-        x: 5516
-        y: 24
-        width: 368
-        height: 388
+        x: 2242
+        y: 226
+        width: 184
+        height: 194
       alignment: 9
       pivot: {x: 0.5842391, y: 0.010824743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bdc28218bcaaee64c8844a21bdfe56cf
-      internalID: 1597737715
+      spriteID: cabadecfd8f03f4489542af381a03828
+      internalID: -778603847
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iai_19
+      name: iai_15
       rect:
         serializedVersion: 2
-        x: 3112
-        y: 16
-        width: 424
-        height: 396
+        x: 1274
+        y: 226
+        width: 212
+        height: 198
       alignment: 9
       pivot: {x: 0.5896226, y: 0.013131313}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fb014e225627326428b3995d28af93f9
-      internalID: -804512850
+      spriteID: 156849936e06de14b9e0851d245c9729
+      internalID: -869237866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iai_20
+      name: iai_16
       rect:
         serializedVersion: 2
-        x: 2280
-        y: 440
-        width: 552
-        height: 416
+        x: 922
+        y: 2
+        width: 276
+        height: 208
       alignment: 9
       pivot: {x: 0.55615944, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b89a6bc9354715e4487f14f7acc15559
-      internalID: 1835182658
+      spriteID: 80529166b13f9d145b0fc44a6f7c77b3
+      internalID: -2079669876
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iai_21
+      name: iai_17
       rect:
         serializedVersion: 2
-        x: 2836
-        y: 440
-        width: 448
-        height: 416
+        x: 1202
+        y: 2
+        width: 224
+        height: 208
       alignment: 9
       pivot: {x: 0.6026786, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a9040ad03994ccd45bf84bb10cd2a50d
-      internalID: 1123428312
+      spriteID: cb1ade6b92e60464a86041387975b6e9
+      internalID: 1302608760
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iai_22
+      name: iai_18
       rect:
         serializedVersion: 2
-        x: 1828
-        y: 432
-        width: 448
-        height: 424
-      alignment: 9
-      pivot: {x: 0.58928573, y: 0.012264151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 132b6a04505ff45428d07c3217d70c9e
-      internalID: -978514909
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iai_23
-      rect:
-        serializedVersion: 2
-        x: 468
-        y: 420
-        width: 468
-        height: 436
+        x: 484
+        y: 2
+        width: 234
+        height: 218
       alignment: 9
       pivot: {x: 0.5491453, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 844ec273f7267f04faf9c36d67df2a72
-      internalID: -1159172734
+      spriteID: 076b8aac39c958240b867a6e90cb9017
+      internalID: 1870800898
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iai_24
+      name: iai_19
       rect:
         serializedVersion: 2
-        x: 940
-        y: 420
-        width: 488
-        height: 436
+        x: 236
+        y: 2
+        width: 244
+        height: 218
       alignment: 9
       pivot: {x: 0.51229507, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 81531812d486afb4393a7ebc3ef3cd92
-      internalID: 586500505
+      spriteID: 6bf1f5a99eb9f984aa2b5b503668843b
+      internalID: 1267996206
       vertices: []
       indices: 
       edges: []
@@ -687,19 +590,14 @@ TextureImporter:
       iai_09: -12940079
       iai_10: 1643523866
       iai_11: -440031056
-      iai_12: -1940793300
-      iai_13: -512054108
-      iai_14: 1783079373
-      iai_15: 1652362484
-      iai_16: 458822994
-      iai_17: -135284636
-      iai_18: 1597737715
-      iai_19: -804512850
-      iai_20: 1835182658
-      iai_21: 1123428312
-      iai_22: -978514909
-      iai_23: -1159172734
-      iai_24: 586500505
+      iai_12: -1552403703
+      iai_13: 681834969
+      iai_14: -778603847
+      iai_15: -869237866
+      iai_16: -2079669876
+      iai_17: 1302608760
+      iai_18: 1870800898
+      iai_19: 1267996206
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

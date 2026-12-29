@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: rspar.flurry_00
       rect:
         serializedVersion: 2
-        x: 300
-        y: 1056
-        width: 288
-        height: 372
+        x: 152
+        y: 2
+        width: 144
+        height: 186
       alignment: 9
       pivot: {x: 0.46875, y: 0.010752688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: rspar.flurry_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1052
-        width: 292
-        height: 376
+        x: 2
+        y: 2
+        width: 146
+        height: 188
       alignment: 9
       pivot: {x: 0.50342464, y: 0.015957447}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: rspar.flurry_02
       rect:
         serializedVersion: 2
-        x: 592
-        y: 1056
-        width: 296
-        height: 372
+        x: 732
+        y: 2
+        width: 144
+        height: 182
       alignment: 9
-      pivot: {x: 0.5135135, y: 0.01344086}
+      pivot: {x: 0.53125, y: 0.016483517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: rspar.flurry_03
       rect:
         serializedVersion: 2
-        x: 2024
-        y: 1064
-        width: 288
-        height: 364
+        x: 1574
+        y: 2
+        width: 144
+        height: 176
       alignment: 9
-      pivot: {x: 0.53125, y: 0.016483517}
+      pivot: {x: 0.5208333, y: 0.0085227275}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: rspar.flurry_04
       rect:
         serializedVersion: 2
-        x: 276
-        y: 696
-        width: 288
-        height: 352
+        x: 1722
+        y: 2
+        width: 144
+        height: 176
       alignment: 9
-      pivot: {x: 0.5208333, y: 0.0085227275}
+      pivot: {x: 0.5208333, y: 0.014204546}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: rspar.flurry_05
       rect:
         serializedVersion: 2
-        x: 568
-        y: 696
-        width: 288
-        height: 352
+        x: 426
+        y: 194
+        width: 142
+        height: 172
       alignment: 9
-      pivot: {x: 0.5208333, y: 0.014204546}
+      pivot: {x: 0.52112675, y: 0.008720931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: rspar.flurry_06
       rect:
         serializedVersion: 2
-        x: 1952
-        y: 700
-        width: 288
-        height: 348
+        x: 1870
+        y: 2
+        width: 136
+        height: 176
       alignment: 9
-      pivot: {x: 0.5173611, y: 0.011494253}
+      pivot: {x: 0.5330882, y: 0.017045455}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: rspar.flurry_07
       rect:
         serializedVersion: 2
-        x: 560
-        y: 344
-        width: 284
-        height: 344
+        x: 1296
+        y: 2
+        width: 136
+        height: 178
       alignment: 9
-      pivot: {x: 0.52112675, y: 0.008720931}
+      pivot: {x: 0.5036765, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: rspar.flurry_08
       rect:
         serializedVersion: 2
-        x: 860
-        y: 696
-        width: 272
-        height: 352
+        x: 880
+        y: 2
+        width: 136
+        height: 182
       alignment: 9
-      pivot: {x: 0.5330882, y: 0.017045455}
+      pivot: {x: 0.49632353, y: 0.016483517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: rspar.flurry_09
       rect:
         serializedVersion: 2
-        x: 3136
-        y: 1072
-        width: 272
-        height: 356
+        x: 1436
+        y: 2
+        width: 134
+        height: 178
       alignment: 9
-      pivot: {x: 0.5036765, y: 0.011235955}
+      pivot: {x: 0.51119405, y: 0.016853932}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: rspar.flurry_10
       rect:
         serializedVersion: 2
-        x: 2316
-        y: 1064
-        width: 272
-        height: 364
+        x: 2430
+        y: 2
+        width: 136
+        height: 174
       alignment: 9
-      pivot: {x: 0.49632353, y: 0.016483517}
+      pivot: {x: 0.54044116, y: 0.01724138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: rspar.flurry_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 692
-        width: 268
-        height: 356
+        x: 2570
+        y: 2
+        width: 136
+        height: 174
       alignment: 9
-      pivot: {x: 0.51119405, y: 0.016853932}
+      pivot: {x: 0.5441176, y: 0.01724138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: rspar.flurry_12
       rect:
         serializedVersion: 2
-        x: 1136
-        y: 696
-        width: 268
-        height: 352
+        x: 716
+        y: 194
+        width: 136
+        height: 172
       alignment: 9
-      pivot: {x: 0.5335821, y: 0.017045455}
+      pivot: {x: 0.55514705, y: 0.014534884}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: rspar.flurry_13
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 700
-        width: 272
-        height: 348
+        x: 2
+        y: 194
+        width: 134
+        height: 174
       alignment: 9
-      pivot: {x: 0.54044116, y: 0.01724138}
+      pivot: {x: 0.54850745, y: 0.014367816}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: rspar.flurry_14
       rect:
         serializedVersion: 2
-        x: 2520
-        y: 700
-        width: 272
-        height: 348
+        x: 2010
+        y: 2
+        width: 134
+        height: 176
       alignment: 9
-      pivot: {x: 0.5441176, y: 0.01724138}
+      pivot: {x: 0.5261194, y: 0.011363637}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: rspar.flurry_15
       rect:
         serializedVersion: 2
-        x: 848
-        y: 344
-        width: 272
-        height: 344
+        x: 1020
+        y: 2
+        width: 134
+        height: 180
       alignment: 9
-      pivot: {x: 0.5477941, y: 0.008720931}
+      pivot: {x: 0.50373137, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: rspar.flurry_16
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 344
-        width: 272
-        height: 344
+        x: 2148
+        y: 2
+        width: 134
+        height: 176
       alignment: 9
-      pivot: {x: 0.55514705, y: 0.014534884}
+      pivot: {x: 0.5261194, y: 0.0085227275}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: rspar.flurry_17
       rect:
         serializedVersion: 2
-        x: 2796
-        y: 700
-        width: 268
-        height: 348
+        x: 278
+        y: 194
+        width: 144
+        height: 172
       alignment: 9
-      pivot: {x: 0.54850745, y: 0.014367816}
+      pivot: {x: 0.5243056, y: 0.017441861}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: rspar.flurry_18
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 696
-        width: 268
-        height: 352
+        x: 996
+        y: 194
+        width: 144
+        height: 170
       alignment: 9
-      pivot: {x: 0.5261194, y: 0.011363637}
+      pivot: {x: 0.5277778, y: 0.014705882}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: rspar.flurry_19
       rect:
         serializedVersion: 2
-        x: 2592
-        y: 1068
-        width: 268
-        height: 360
+        x: 1144
+        y: 194
+        width: 144
+        height: 168
       alignment: 9
-      pivot: {x: 0.50373137, y: 0.016666668}
+      pivot: {x: 0.53125, y: 0.011904762}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,120 +568,10 @@ TextureImporter:
       name: rspar.flurry_20
       rect:
         serializedVersion: 2
-        x: 1680
-        y: 696
-        width: 268
-        height: 352
-      alignment: 9
-      pivot: {x: 0.5261194, y: 0.0085227275}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dff1ff671d4eebd4e8cbeb46fcef0190
-      internalID: -1564361247
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.flurry_21
-      rect:
-        serializedVersion: 2
-        x: 3068
-        y: 700
-        width: 280
-        height: 348
-      alignment: 9
-      pivot: {x: 0.525, y: 0.014367816}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bce5bdd100b8c1b4989731fe8b0ce8e9
-      internalID: -1710150726
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.flurry_22
-      rect:
-        serializedVersion: 2
-        x: 1400
-        y: 344
-        width: 288
-        height: 344
-      alignment: 9
-      pivot: {x: 0.5243056, y: 0.017441861}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a8c733188ffd4184888f6f4a087151d2
-      internalID: 330971762
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.flurry_23
-      rect:
-        serializedVersion: 2
-        x: 2252
-        y: 348
-        width: 288
-        height: 340
-      alignment: 9
-      pivot: {x: 0.5277778, y: 0.014705882}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5628f373b33e0f84ab9c296c3682e678
-      internalID: 381826859
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.flurry_24
-      rect:
-        serializedVersion: 2
-        x: 2544
-        y: 352
-        width: 288
-        height: 336
-      alignment: 9
-      pivot: {x: 0.53125, y: 0.011904762}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 836a1f75a3947d4478419e6d96a25382
-      internalID: 446944560
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.flurry_25
-      rect:
-        serializedVersion: 2
-        x: 3112
-        y: 356
-        width: 292
-        height: 332
+        x: 1432
+        y: 194
+        width: 146
+        height: 166
       alignment: 9
       pivot: {x: 0.5308219, y: 0.012048192}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfe7cde1f91b2224ba0aa80cefeff7e2
-      internalID: 1315507858
+      spriteID: dac5d64086eb37c4cb54311bccc1b074
+      internalID: 2014627857
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_26
+      name: rspar.flurry_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 280
-        height: 332
-      alignment: 9
-      pivot: {x: 0.525, y: 0.009036144}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 87f2cf3dd5a8ced47aa0daf4e3bc9dd7
-      internalID: 35235408
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.flurry_27
-      rect:
-        serializedVersion: 2
-        x: 2836
-        y: 352
-        width: 272
-        height: 336
+        x: 1292
+        y: 194
+        width: 136
+        height: 168
       alignment: 9
       pivot: {x: 0.5036765, y: 0.008928572}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 70feefa87b3aff340ab3e350f59548fc
-      internalID: 1510398579
+      spriteID: a2343ba5eee7ca64abab8294caf0f450
+      internalID: -1635054846
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_28
+      name: rspar.flurry_22
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 344
-        width: 272
-        height: 344
+        x: 856
+        y: 194
+        width: 136
+        height: 172
       alignment: 9
       pivot: {x: 0.48161766, y: 0.014534884}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7de4a57bf168df643856d2c3661b56dc
-      internalID: 490573277
+      spriteID: 0911088f970ca4641abf4c5e460ce031
+      internalID: 1566195904
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_29
+      name: rspar.flurry_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 340
-        width: 280
-        height: 348
+        x: 2286
+        y: 2
+        width: 140
+        height: 174
       alignment: 9
       pivot: {x: 0.46071428, y: 0.011494253}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41fb048108d928343a96daec36e4f71e
-      internalID: 2068373448
+      spriteID: a03ba77e00f6471478079365c6e46f4a
+      internalID: 971353237
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_30
+      name: rspar.flurry_24
       rect:
         serializedVersion: 2
-        x: 288
-        y: 4
-        width: 292
-        height: 332
-      alignment: 9
-      pivot: {x: 0.45547944, y: 0.009036144}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 61a15d9b4c394454c955931db685d2a7
-      internalID: -1432777635
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.flurry_31
-      rect:
-        serializedVersion: 2
-        x: 1968
-        y: 344
-        width: 280
-        height: 344
+        x: 572
+        y: 194
+        width: 140
+        height: 172
       alignment: 9
       pivot: {x: 0.51785713, y: 0.017441861}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e68e19ac6cdbc594f88f156bab26d867
-      internalID: -1808780503
+      spriteID: 9fde39aa807faa54b856d6c91f2bee61
+      internalID: -2118190933
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_32
+      name: rspar.flurry_25
       rect:
         serializedVersion: 2
-        x: 584
-        y: 8
-        width: 288
-        height: 328
+        x: 1582
+        y: 194
+        width: 144
+        height: 164
       alignment: 9
       pivot: {x: 0.5520833, y: 0.018292682}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 747ee58d4db0bff449aff8aac26fe090
-      internalID: 966656263
+      spriteID: f1029c7777fe90b4080bd8981e85fc7c
+      internalID: -2034396315
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_33
+      name: rspar.flurry_26
       rect:
         serializedVersion: 2
-        x: 1156
-        y: 12
-        width: 292
-        height: 324
+        x: 1872
+        y: 194
+        width: 146
+        height: 162
       alignment: 9
       pivot: {x: 0.55479455, y: 0.009259259}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dbd85791ad1f5b847be05dde18d214b8
-      internalID: -270743535
+      spriteID: 4f1847264c374fb4eba75012c1d64fa7
+      internalID: 227053082
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_34
+      name: rspar.flurry_27
       rect:
         serializedVersion: 2
-        x: 1452
-        y: 12
-        width: 292
-        height: 324
-      alignment: 9
-      pivot: {x: 0.56164384, y: 0.015432099}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b95b4c5d8a67ba346a5edab4f21a89e6
-      internalID: 552463974
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.flurry_35
-      rect:
-        serializedVersion: 2
-        x: 1748
-        y: 20
-        width: 296
-        height: 316
+        x: 2022
+        y: 194
+        width: 148
+        height: 158
       alignment: 9
       pivot: {x: 0.5641892, y: 0.015822785}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 49ffb787f6b9a224db108523ed4db9d9
-      internalID: -845071500
+      spriteID: a97cd8eed5aaef4418ded961e4f5872e
+      internalID: 897729556
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_36
+      name: rspar.flurry_28
       rect:
         serializedVersion: 2
-        x: 2048
-        y: 20
-        width: 296
-        height: 316
+        x: 2174
+        y: 194
+        width: 148
+        height: 158
       alignment: 9
       pivot: {x: 0.5641892, y: 0.01898734}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d2858e9ec56f8c24fb23088925c8ce73
-      internalID: -1866674812
+      spriteID: 0409289ec8d0e4e40aff039ed37f0603
+      internalID: -1998026511
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_37
+      name: rspar.flurry_29
       rect:
         serializedVersion: 2
-        x: 2640
-        y: 24
-        width: 296
-        height: 312
+        x: 2326
+        y: 194
+        width: 148
+        height: 156
       alignment: 9
       pivot: {x: 0.5641892, y: 0.009615385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd9eafff614a07d49bf7ff8942ab6ac4
-      internalID: 560907640
+      spriteID: 2191a48151a28c94cadd2fd61fc5585b
+      internalID: 933721378
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_38
+      name: rspar.flurry_30
       rect:
         serializedVersion: 2
-        x: 2940
-        y: 28
-        width: 296
-        height: 308
+        x: 2478
+        y: 194
+        width: 148
+        height: 154
       alignment: 9
       pivot: {x: 0.5641892, y: 0.0097402595}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 488946bc6933b724095311d3b19bad94
-      internalID: 1490172473
+      spriteID: 3b9e7e7ce9677d64bbc7eeadbaa68d18
+      internalID: -1908452515
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_39
+      name: rspar.flurry_31
       rect:
         serializedVersion: 2
-        x: 2348
-        y: 20
-        width: 288
-        height: 316
-      alignment: 9
-      pivot: {x: 0.5659722, y: 0.01898734}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8bd21e9e127f2774fb51347678bf1b85
-      internalID: -873289003
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.flurry_40
-      rect:
-        serializedVersion: 2
-        x: 876
-        y: 8
-        width: 276
-        height: 328
+        x: 1730
+        y: 194
+        width: 138
+        height: 164
       alignment: 9
       pivot: {x: 0.5615942, y: 0.0121951215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ca9afa631a3b3b459569b56058f08d1
-      internalID: -403303758
+      spriteID: 8d9a21da55e0e214eb3deed2a342a12b
+      internalID: 1043441969
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_41
+      name: rspar.flurry_32
       rect:
         serializedVersion: 2
-        x: 288
-        y: 340
-        width: 268
-        height: 348
+        x: 140
+        y: 194
+        width: 134
+        height: 174
       alignment: 9
       pivot: {x: 0.54850745, y: 0.01724138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a46ba2a963e71df4780aa312d2e3b9db
-      internalID: -221295062
+      spriteID: fd06cf33638914e49bfeb589d641ab2e
+      internalID: -1712633131
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_42
+      name: rspar.flurry_33
       rect:
         serializedVersion: 2
-        x: 2864
-        y: 1068
-        width: 268
-        height: 360
+        x: 1158
+        y: 2
+        width: 134
+        height: 180
       alignment: 9
       pivot: {x: 0.51865673, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf9410cbfbb14b0469535c2d659ed568
-      internalID: 1633455899
+      spriteID: bf2e9fee794cfcb4a8f40d972c07a58e
+      internalID: -1834930216
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_43
+      name: rspar.flurry_34
       rect:
         serializedVersion: 2
-        x: 1456
-        y: 1060
-        width: 272
-        height: 368
+        x: 592
+        y: 2
+        width: 136
+        height: 184
       alignment: 9
       pivot: {x: 0.4852941, y: 0.016304348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c523fe7aa898fb45ad4e71efaf6dc62
-      internalID: -1717465326
+      spriteID: 5ea6116fd18d39f42ab3dbb15ffcb59e
+      internalID: -1724983005
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_44
+      name: rspar.flurry_35
       rect:
         serializedVersion: 2
-        x: 892
-        y: 1056
-        width: 276
-        height: 372
-      alignment: 9
-      pivot: {x: 0.4746377, y: 0.010752688}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 19db3bf6b6713d84ba610829bb5222de
-      internalID: -705761110
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.flurry_45
-      rect:
-        serializedVersion: 2
-        x: 1172
-        y: 1056
-        width: 280
-        height: 372
+        x: 300
+        y: 2
+        width: 140
+        height: 186
       alignment: 9
       pivot: {x: 0.4642857, y: 0.008064516}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e86a8c63bec7dc45983eb4f4b132b6b
-      internalID: 1790112365
+      spriteID: 669df0f7544ab4b41a44842e57f65a1f
+      internalID: 1985446787
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.flurry_46
+      name: rspar.flurry_36
       rect:
         serializedVersion: 2
-        x: 1732
-        y: 1060
-        width: 288
-        height: 368
+        x: 444
+        y: 2
+        width: 144
+        height: 184
       alignment: 9
       pivot: {x: 0.4548611, y: 0.010869565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,8 +932,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5af248a6708c77d40a7df15902154a29
-      internalID: 658039702
+      spriteID: bdbd3bee9bca9c548bccdcf5f3fd6ea5
+      internalID: -1062257055
       vertices: []
       indices: 
       edges: []
@@ -1179,33 +972,23 @@ TextureImporter:
       rspar.flurry_17: 659049082
       rspar.flurry_18: -1753371584
       rspar.flurry_19: -1394918014
-      rspar.flurry_20: -1564361247
-      rspar.flurry_21: -1710150726
-      rspar.flurry_22: 330971762
-      rspar.flurry_23: 381826859
-      rspar.flurry_24: 446944560
-      rspar.flurry_25: 1315507858
-      rspar.flurry_26: 35235408
-      rspar.flurry_27: 1510398579
-      rspar.flurry_28: 490573277
-      rspar.flurry_29: 2068373448
-      rspar.flurry_30: -1432777635
-      rspar.flurry_31: -1808780503
-      rspar.flurry_32: 966656263
-      rspar.flurry_33: -270743535
-      rspar.flurry_34: 552463974
-      rspar.flurry_35: -845071500
-      rspar.flurry_36: -1866674812
-      rspar.flurry_37: 560907640
-      rspar.flurry_38: 1490172473
-      rspar.flurry_39: -873289003
-      rspar.flurry_40: -403303758
-      rspar.flurry_41: -221295062
-      rspar.flurry_42: 1633455899
-      rspar.flurry_43: -1717465326
-      rspar.flurry_44: -705761110
-      rspar.flurry_45: 1790112365
-      rspar.flurry_46: 658039702
+      rspar.flurry_20: 2014627857
+      rspar.flurry_21: -1635054846
+      rspar.flurry_22: 1566195904
+      rspar.flurry_23: 971353237
+      rspar.flurry_24: -2118190933
+      rspar.flurry_25: -2034396315
+      rspar.flurry_26: 227053082
+      rspar.flurry_27: 897729556
+      rspar.flurry_28: -1998026511
+      rspar.flurry_29: 933721378
+      rspar.flurry_30: -1908452515
+      rspar.flurry_31: 1043441969
+      rspar.flurry_32: -1712633131
+      rspar.flurry_33: -1834930216
+      rspar.flurry_34: -1724983005
+      rspar.flurry_35: 1985446787
+      rspar.flurry_36: -1062257055
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

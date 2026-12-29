@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: flicker.stab_00
       rect:
         serializedVersion: 2
-        x: 3884
-        y: 20
-        width: 420
-        height: 356
+        x: 1342
+        y: 204
+        width: 210
+        height: 178
       alignment: 9
       pivot: {x: 0.47857141, y: 0.01741573}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: flicker.stab_01
       rect:
         serializedVersion: 2
-        x: 1220
-        y: 8
-        width: 376
-        height: 368
+        x: 804
+        y: 204
+        width: 188
+        height: 184
       alignment: 9
       pivot: {x: 0.5319149, y: 0.016847827}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: flicker.stab_02
       rect:
         serializedVersion: 2
-        x: 2768
-        y: 12
-        width: 344
-        height: 364
+        x: 1770
+        y: 204
+        width: 170
+        height: 178
       alignment: 9
-      pivot: {x: 0.57848835, y: 0.011538462}
+      pivot: {x: 0.58235294, y: 0.011797753}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: flicker.stab_03
       rect:
         serializedVersion: 2
-        x: 4308
-        y: 20
-        width: 340
-        height: 356
+        x: 1168
+        y: 204
+        width: 170
+        height: 180
       alignment: 9
-      pivot: {x: 0.58235294, y: 0.011797753}
+      pivot: {x: 0.58235294, y: 0.014444444}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: flicker.stab_04
       rect:
         serializedVersion: 2
-        x: 3540
-        y: 16
-        width: 340
-        height: 360
+        x: 996
+        y: 204
+        width: 168
+        height: 184
       alignment: 9
-      pivot: {x: 0.58235294, y: 0.014444444}
+      pivot: {x: 0.5952381, y: 0.011413043}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: flicker.stab_05
       rect:
         serializedVersion: 2
-        x: 1600
-        y: 8
-        width: 336
-        height: 368
+        x: 868
+        y: 2
+        width: 166
+        height: 188
       alignment: 9
-      pivot: {x: 0.5952381, y: 0.011413043}
+      pivot: {x: 0.60542166, y: 0.008510638}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: flicker.stab_06
       rect:
         serializedVersion: 2
-        x: 2044
-        y: 400
-        width: 332
-        height: 376
+        x: 162
+        y: 2
+        width: 158
+        height: 194
       alignment: 9
-      pivot: {x: 0.60542166, y: 0.008510638}
+      pivot: {x: 0.62658226, y: 0.015979381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: flicker.stab_07
       rect:
         serializedVersion: 2
-        x: 640
-        y: 392
-        width: 324
-        height: 384
+        x: 678
+        y: 2
+        width: 186
+        height: 190
       alignment: 9
-      pivot: {x: 0.61728394, y: 0.008333334}
+      pivot: {x: 0.5672043, y: 0.01631579}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: flicker.stab_08
       rect:
         serializedVersion: 2
-        x: 320
-        y: 388
-        width: 316
-        height: 388
+        x: 1886
+        y: 2
+        width: 222
+        height: 186
       alignment: 9
-      pivot: {x: 0.62658226, y: 0.015979381}
+      pivot: {x: 0.5202703, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: flicker.stab_09
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 396
-        width: 372
-        height: 380
+        x: 1196
+        y: 2
+        width: 226
+        height: 186
       alignment: 9
-      pivot: {x: 0.5672043, y: 0.01631579}
+      pivot: {x: 0.5176991, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: flicker.stab_10
       rect:
         serializedVersion: 2
-        x: 3024
-        y: 404
-        width: 444
-        height: 372
+        x: 1426
+        y: 2
+        width: 226
+        height: 186
       alignment: 9
-      pivot: {x: 0.5202703, y: 0.016666668}
+      pivot: {x: 0.5132743, y: 0.013978494}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: flicker.stab_11
       rect:
         serializedVersion: 2
-        x: 3472
-        y: 404
-        width: 452
-        height: 372
-      alignment: 9
-      pivot: {x: 0.5176991, y: 0.016666668}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cdf06f33405da54489cc81ade3a368ab
-      internalID: -470551442
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flicker.stab_12
-      rect:
-        serializedVersion: 2
-        x: 3928
-        y: 404
-        width: 456
-        height: 372
-      alignment: 9
-      pivot: {x: 0.5131579, y: 0.016666668}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 89fe99e07714e2f4d991812d20daf368
-      internalID: 85361412
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flicker.stab_13
-      rect:
-        serializedVersion: 2
-        x: 4388
-        y: 404
-        width: 452
-        height: 372
-      alignment: 9
-      pivot: {x: 0.5132743, y: 0.013978494}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 872d509c82da3444a8e9121cacd7e909
-      internalID: 520588664
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flicker.stab_14
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 452
-        height: 372
+        x: 1656
+        y: 2
+        width: 226
+        height: 186
       alignment: 9
       pivot: {x: 0.50663716, y: 0.011290323}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f55d42548e828a144a9a93003eb2aa3a
-      internalID: -636912900
+      spriteID: 180c7dbcf5b3e4949a582e77143f4842
+      internalID: 239808870
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.stab_15
+      name: flicker.stab_12
       rect:
         serializedVersion: 2
-        x: 460
-        y: 4
-        width: 444
-        height: 372
+        x: 2
+        y: 204
+        width: 222
+        height: 186
       alignment: 9
       pivot: {x: 0.5067568, y: 0.011290323}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b8366ce60e6946f44a9673a98d454b5e
-      internalID: 1001569923
+      spriteID: 9843c64bb773ae24d84986666c3ee90a
+      internalID: -32172871
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.stab_16
+      name: flicker.stab_13
       rect:
         serializedVersion: 2
-        x: 1940
-        y: 8
-        width: 440
-        height: 368
+        x: 386
+        y: 204
+        width: 220
+        height: 184
       alignment: 9
       pivot: {x: 0.5, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ef74f2ecb5f8334aa89cedc9efe7411
-      internalID: 1209587354
+      spriteID: 0e2c42e64c2a47c41b3df3a3db560689
+      internalID: 2030268572
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.stab_17
+      name: flicker.stab_14
       rect:
         serializedVersion: 2
-        x: 3116
-        y: 12
-        width: 420
-        height: 364
-      alignment: 9
-      pivot: {x: 0.48333332, y: 0.011538462}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f3a72b0d9194e5b41a9bedd982557817
-      internalID: 2013360527
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flicker.stab_18
-      rect:
-        serializedVersion: 2
-        x: 1664
-        y: 396
-        width: 376
-        height: 380
+        x: 486
+        y: 2
+        width: 188
+        height: 190
       alignment: 9
       pivot: {x: 0.52393615, y: 0.011052632}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d1986137928feae48b0a40f0742ea315
-      internalID: -263742641
+      spriteID: 38ff79abc166d9c44afb7c41967ac83e
+      internalID: 1211984118
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.stab_19
+      name: flicker.stab_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 380
-        width: 312
-        height: 396
+        x: 2
+        y: 2
+        width: 156
+        height: 198
       alignment: 9
       pivot: {x: 0.64102566, y: 0.015656566}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 493484e3cf9bd584cb994c72dc601537
-      internalID: -354087271
+      spriteID: 09af789dff2421842a2cdb14735638f4
+      internalID: 527088250
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.stab_20
+      name: flicker.stab_16
       rect:
         serializedVersion: 2
-        x: 968
-        y: 392
-        width: 316
-        height: 384
+        x: 324
+        y: 2
+        width: 158
+        height: 192
       alignment: 9
       pivot: {x: 0.636076, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a66f28d8be5ddd745a8d7048915d0f23
-      internalID: -1307064183
+      spriteID: a1a856b64578135448f42494a38bf535
+      internalID: 1836681848
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.stab_21
+      name: flicker.stab_17
       rect:
         serializedVersion: 2
-        x: 908
-        y: 4
-        width: 308
-        height: 372
+        x: 228
+        y: 204
+        width: 154
+        height: 186
       alignment: 9
       pivot: {x: 0.6396104, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 404211450cc55f64fbeaf09b412abf43
-      internalID: 2140709771
+      spriteID: c724ab451d0d839488979bcc3dc5be4c
+      internalID: -1600778898
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.stab_22
+      name: flicker.stab_18
       rect:
         serializedVersion: 2
-        x: 2380
-        y: 400
-        width: 308
-        height: 376
+        x: 1038
+        y: 2
+        width: 154
+        height: 188
       alignment: 9
       pivot: {x: 0.6363636, y: 0.013829787}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1dea696b33ff23b468eb5f2c2ce0bfdc
-      internalID: 1326394962
+      spriteID: f815dbcf6c259a14bb649c7e724cf172
+      internalID: -257608171
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.stab_23
+      name: flicker.stab_19
       rect:
         serializedVersion: 2
-        x: 2692
-        y: 400
-        width: 328
-        height: 376
-      alignment: 9
-      pivot: {x: 0.6006098, y: 0.008510638}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1925481efaa829a408dd863679a72ccb
-      internalID: -1838513835
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flicker.stab_24
-      rect:
-        serializedVersion: 2
-        x: 2384
-        y: 8
-        width: 380
-        height: 368
+        x: 610
+        y: 204
+        width: 190
+        height: 184
       alignment: 9
       pivot: {x: 0.51842105, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 905053ff4b0840b40b5f60a90f383a46
-      internalID: -1516984535
+      spriteID: c74f6ef2f849d7849bc6eeac2e42f5b0
+      internalID: 995428004
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.stab_25
+      name: flicker.stab_20
       rect:
         serializedVersion: 2
-        x: 4652
-        y: 20
-        width: 420
-        height: 356
+        x: 1556
+        y: 204
+        width: 210
+        height: 178
       alignment: 9
       pivot: {x: 0.4690476, y: 0.01741573}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,8 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f2f50dfe20ad4f4488cf7c12eeff0d7b
-      internalID: 649597519
+      spriteID: f583b88e1588ffc49b72a4f5ca1239de
+      internalID: 1106961515
       vertices: []
       indices: 
       edges: []
@@ -708,21 +611,16 @@ TextureImporter:
       flicker.stab_08: 1480705074
       flicker.stab_09: -97735001
       flicker.stab_10: -1932880377
-      flicker.stab_11: -470551442
-      flicker.stab_12: 85361412
-      flicker.stab_13: 520588664
-      flicker.stab_14: -636912900
-      flicker.stab_15: 1001569923
-      flicker.stab_16: 1209587354
-      flicker.stab_17: 2013360527
-      flicker.stab_18: -263742641
-      flicker.stab_19: -354087271
-      flicker.stab_20: -1307064183
-      flicker.stab_21: 2140709771
-      flicker.stab_22: 1326394962
-      flicker.stab_23: -1838513835
-      flicker.stab_24: -1516984535
-      flicker.stab_25: 649597519
+      flicker.stab_11: 239808870
+      flicker.stab_12: -32172871
+      flicker.stab_13: 2030268572
+      flicker.stab_14: 1211984118
+      flicker.stab_15: 527088250
+      flicker.stab_16: 1836681848
+      flicker.stab_17: -1600778898
+      flicker.stab_18: -257608171
+      flicker.stab_19: 995428004
+      flicker.stab_20: 1106961515
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

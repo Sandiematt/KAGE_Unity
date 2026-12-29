@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: crownWheel_00
       rect:
         serializedVersion: 2
-        x: 332
-        y: 836
-        width: 452
-        height: 440
+        x: 168
+        y: 2
+        width: 226
+        height: 220
       alignment: 9
       pivot: {x: 0.49557522, y: 0.011818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: crownWheel_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 832
-        width: 324
-        height: 444
+        x: 2
+        y: 2
+        width: 162
+        height: 222
       alignment: 9
       pivot: {x: 0.52469134, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: crownWheel_02
       rect:
         serializedVersion: 2
-        x: 2292
-        y: 844
-        width: 248
-        height: 432
+        x: 280
+        y: 228
+        width: 124
+        height: 212
       alignment: 9
-      pivot: {x: 0.516129, y: 0.014351852}
+      pivot: {x: 0.51209676, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: crownWheel_03
       rect:
         serializedVersion: 2
-        x: 4136
-        y: 852
-        width: 248
-        height: 424
+        x: 408
+        y: 228
+        width: 150
+        height: 210
       alignment: 9
-      pivot: {x: 0.51209676, y: 0.0099056605}
+      pivot: {x: 0.58666664, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: crownWheel_04
       rect:
         serializedVersion: 2
-        x: 4940
-        y: 856
-        width: 300
-        height: 420
+        x: 1344
+        y: 228
+        width: 158
+        height: 208
       alignment: 9
-      pivot: {x: 0.58666664, y: 0.01}
+      pivot: {x: 0.59810126, y: 0.010096154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: crownWheel_05
       rect:
         serializedVersion: 2
-        x: 5804
-        y: 860
-        width: 316
-        height: 416
+        x: 2
+        y: 444
+        width: 166
+        height: 206
       alignment: 9
-      pivot: {x: 0.59810126, y: 0.010096154}
+      pivot: {x: 0.6084337, y: 0.010194175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: crownWheel_06
       rect:
         serializedVersion: 2
-        x: 564
-        y: 416
-        width: 332
-        height: 412
+        x: 1370
+        y: 444
+        width: 198
+        height: 204
       alignment: 9
-      pivot: {x: 0.6084337, y: 0.010194175}
+      pivot: {x: 0.64141417, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: crownWheel_07
       rect:
         serializedVersion: 2
-        x: 1436
-        y: 420
-        width: 360
-        height: 408
+        x: 728
+        y: 444
+        width: 214
+        height: 204
       alignment: 9
-      pivot: {x: 0.6166667, y: 0.012745098}
+      pivot: {x: 0.68457943, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: crownWheel_08
       rect:
         serializedVersion: 2
-        x: 1800
-        y: 420
-        width: 396
-        height: 408
+        x: 2
+        y: 860
+        width: 272
+        height: 200
       alignment: 9
-      pivot: {x: 0.64141417, y: 0.012745098}
+      pivot: {x: 0.5680147, y: 0.0155}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: crownWheel_09
       rect:
         serializedVersion: 2
-        x: 2200
-        y: 420
-        width: 428
-        height: 408
+        x: 1150
+        y: 860
+        width: 308
+        height: 192
       alignment: 9
-      pivot: {x: 0.68457943, y: 0.010294118}
+      pivot: {x: 0.49837664, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: crownWheel_10
       rect:
         serializedVersion: 2
-        x: 1704
-        y: 8
-        width: 544
-        height: 400
+        x: 1462
+        y: 860
+        width: 300
+        height: 182
       alignment: 9
-      pivot: {x: 0.5680147, y: 0.0155}
+      pivot: {x: 0.47666666, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: crownWheel_11
       rect:
         serializedVersion: 2
-        x: 5644
-        y: 24
-        width: 616
-        height: 384
+        x: 1164
+        y: 444
+        width: 202
+        height: 204
       alignment: 9
-      pivot: {x: 0.49837664, y: 0.008333334}
+      pivot: {x: 0.6089109, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: crownWheel_12
       rect:
         serializedVersion: 2
-        x: 6264
-        y: 32
-        width: 624
-        height: 376
+        x: 1572
+        y: 444
+        width: 212
+        height: 202
       alignment: 9
-      pivot: {x: 0.48076922, y: 0.013829787}
+      pivot: {x: 0.6485849, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: crownWheel_13
       rect:
         serializedVersion: 2
-        x: 6892
-        y: 44
-        width: 600
-        height: 364
+        x: 2
+        y: 654
+        width: 212
+        height: 202
       alignment: 9
-      pivot: {x: 0.47666666, y: 0.014285714}
+      pivot: {x: 0.6462264, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: crownWheel_14
       rect:
         serializedVersion: 2
-        x: 2632
-        y: 420
-        width: 404
-        height: 408
+        x: 218
+        y: 654
+        width: 210
+        height: 202
       alignment: 9
-      pivot: {x: 0.6089109, y: 0.012745098}
+      pivot: {x: 0.65238094, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: crownWheel_15
       rect:
         serializedVersion: 2
-        x: 4576
-        y: 424
-        width: 424
-        height: 404
+        x: 432
+        y: 654
+        width: 210
+        height: 202
       alignment: 9
-      pivot: {x: 0.6485849, y: 0.007920792}
+      pivot: {x: 0.65, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: crownWheel_16
       rect:
         serializedVersion: 2
-        x: 5004
-        y: 424
-        width: 424
-        height: 404
+        x: 646
+        y: 654
+        width: 210
+        height: 202
       alignment: 9
-      pivot: {x: 0.6462264, y: 0.007920792}
+      pivot: {x: 0.65, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: crownWheel_17
       rect:
         serializedVersion: 2
-        x: 5432
-        y: 424
-        width: 420
-        height: 404
+        x: 860
+        y: 654
+        width: 210
+        height: 202
       alignment: 9
-      pivot: {x: 0.65238094, y: 0.007920792}
+      pivot: {x: 0.65, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: crownWheel_18
       rect:
         serializedVersion: 2
-        x: 5856
-        y: 424
-        width: 420
-        height: 404
+        x: 1074
+        y: 654
+        width: 210
+        height: 202
       alignment: 9
-      pivot: {x: 0.65238094, y: 0.007920792}
+      pivot: {x: 0.64761907, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: crownWheel_19
       rect:
         serializedVersion: 2
-        x: 6280
-        y: 424
-        width: 420
-        height: 404
+        x: 1288
+        y: 654
+        width: 210
+        height: 202
       alignment: 9
-      pivot: {x: 0.65, y: 0.007920792}
+      pivot: {x: 0.6452381, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,142 +568,10 @@ TextureImporter:
       name: crownWheel_20
       rect:
         serializedVersion: 2
-        x: 6704
-        y: 424
-        width: 420
-        height: 404
-      alignment: 9
-      pivot: {x: 0.65, y: 0.007920792}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a8780fc17ea6fbc419d5ac933130432c
-      internalID: 1465376995
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: crownWheel_21
-      rect:
-        serializedVersion: 2
-        x: 7128
-        y: 424
-        width: 420
-        height: 404
-      alignment: 9
-      pivot: {x: 0.65, y: 0.007920792}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b7b24c5e8759fc3449451b58459d01a3
-      internalID: 1617106455
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: crownWheel_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 420
-        height: 404
-      alignment: 9
-      pivot: {x: 0.64761907, y: 0.007920792}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 26a2045340768a94eb6ce4382d1ef4ad
-      internalID: -262038358
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: crownWheel_23
-      rect:
-        serializedVersion: 2
-        x: 428
-        y: 4
-        width: 420
-        height: 404
-      alignment: 9
-      pivot: {x: 0.64761907, y: 0.007920792}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5b66abac38467014d8a7a7d03a670472
-      internalID: 2048300408
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: crownWheel_24
-      rect:
-        serializedVersion: 2
-        x: 852
-        y: 4
-        width: 420
-        height: 404
-      alignment: 9
-      pivot: {x: 0.6452381, y: 0.007920792}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 12c1903314503b542b3007bc10973914
-      internalID: 1842284663
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: crownWheel_25
-      rect:
-        serializedVersion: 2
-        x: 1276
-        y: 4
-        width: 424
-        height: 404
-      alignment: 9
-      pivot: {x: 0.6533019, y: 0.01039604}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bed6579344e569748bb4ef42a22994be
-      internalID: -1325922431
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: crownWheel_26
-      rect:
-        serializedVersion: 2
-        x: 3040
-        y: 420
-        width: 428
-        height: 408
+        x: 946
+        y: 444
+        width: 214
+        height: 204
       alignment: 9
       pivot: {x: 0.66588783, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3525dfae49f6564aae3e9263e44455c
-      internalID: -1173644787
+      spriteID: a4afa9c274da14244a6d52d217cfb906
+      internalID: 1263700048
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_27
+      name: crownWheel_21
       rect:
         serializedVersion: 2
-        x: 6124
-        y: 860
-        width: 432
-        height: 416
+        x: 1124
+        y: 228
+        width: 216
+        height: 208
       alignment: 9
       pivot: {x: 0.6990741, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b28f7925cee5564c9c7e9da810a7903
-      internalID: -474593755
+      spriteID: 2676712869aab5347963f96c36f52b9a
+      internalID: 1496792588
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_28
+      name: crownWheel_22
       rect:
         serializedVersion: 2
-        x: 3472
-        y: 420
-        width: 596
-        height: 408
+        x: 172
+        y: 444
+        width: 298
+        height: 204
       alignment: 9
       pivot: {x: 0.48322147, y: 0.015196078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b9b3928780485c946b4d142a5b0d2700
-      internalID: -1348309620
+      spriteID: 33b2ca8de39b2a84aabef7e48e3fe343
+      internalID: -2071122597
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_29
+      name: crownWheel_23
       rect:
         serializedVersion: 2
-        x: 2252
-        y: 8
-        width: 608
-        height: 400
+        x: 1502
+        y: 654
+        width: 304
+        height: 200
       alignment: 9
       pivot: {x: 0.44572368, y: 0.0105}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f1be51976a8828e4784acc57e05e40a3
-      internalID: 1983638448
+      spriteID: 37baa9d3ea9d96049b517caeb7512c94
+      internalID: -1751228009
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_30
+      name: crownWheel_24
       rect:
         serializedVersion: 2
-        x: 2864
-        y: 8
-        width: 588
-        height: 400
-      alignment: 9
-      pivot: {x: 0.44727892, y: 0.0155}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d0770c999c2fd1948a8a80ca756f8930
-      internalID: -407083905
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: crownWheel_31
-      rect:
-        serializedVersion: 2
-        x: 3916
-        y: 12
-        width: 556
-        height: 396
+        x: 278
+        y: 860
+        width: 278
+        height: 198
       alignment: 9
       pivot: {x: 0.45683452, y: 0.013131313}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f809729f7a65d4429a3d1466a1cde16
-      internalID: -859822760
+      spriteID: a3ac8237f487bfa48a1330c1176affd8
+      internalID: 1380035852
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_32
+      name: crownWheel_25
       rect:
         serializedVersion: 2
-        x: 5276
-        y: 20
-        width: 364
-        height: 388
+        x: 964
+        y: 860
+        width: 182
+        height: 194
       alignment: 9
       pivot: {x: 0.57417583, y: 0.010824743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28bbcb79497cdca48bf90ea31cc585aa
-      internalID: 247655543
+      spriteID: 9fbba86425507864b90557a9daf6da92
+      internalID: 529156989
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_33
+      name: crownWheel_26
       rect:
         serializedVersion: 2
-        x: 4888
-        y: 16
-        width: 384
-        height: 392
+        x: 768
+        y: 860
+        width: 192
+        height: 196
       alignment: 9
       pivot: {x: 0.5859375, y: 0.013265306}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 01d9e284bd7d786429a158a90d91c532
-      internalID: -120181335
+      spriteID: 2e6cdcbcd6bc0964097d218d0d83b54b
+      internalID: -226154321
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_34
+      name: crownWheel_27
       rect:
         serializedVersion: 2
-        x: 4476
-        y: 12
-        width: 408
-        height: 396
+        x: 560
+        y: 860
+        width: 204
+        height: 198
       alignment: 9
       pivot: {x: 0.5857843, y: 0.015656566}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bbe1d7a154c2b384a9c34a1eadd78732
-      internalID: -464772334
+      spriteID: 546da57a56effee4495194b50c71cf35
+      internalID: -767620544
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_35
+      name: crownWheel_28
       rect:
         serializedVersion: 2
-        x: 3456
-        y: 8
-        width: 456
-        height: 400
-      alignment: 9
-      pivot: {x: 0.6030702, y: 0.013}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 996ed452b13762d45866b8a3dd649a89
-      internalID: 365452346
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: crownWheel_36
-      rect:
-        serializedVersion: 2
-        x: 4072
-        y: 420
-        width: 500
-        height: 408
+        x: 474
+        y: 444
+        width: 250
+        height: 204
       alignment: 9
       pivot: {x: 0.602, y: 0.015196078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57fa3cfb064478a4ca8fff92e7db9cde
-      internalID: -605608253
+      spriteID: a5bc5499759117449aa59896670d0207
+      internalID: 1789216894
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_37
+      name: crownWheel_29
       rect:
         serializedVersion: 2
-        x: 900
-        y: 416
-        width: 532
-        height: 412
+        x: 1506
+        y: 228
+        width: 266
+        height: 206
       alignment: 9
       pivot: {x: 0.59398496, y: 0.010194175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ad5da14028143e8408098dfa236bda91
-      internalID: -107200094
+      spriteID: 5dfe7fd118456374b86f466988cfa8f5
+      internalID: 1401600599
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_38
+      name: crownWheel_30
       rect:
         serializedVersion: 2
-        x: 6560
-        y: 860
-        width: 552
-        height: 416
+        x: 844
+        y: 228
+        width: 276
+        height: 208
       alignment: 9
       pivot: {x: 0.58152175, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a61e2741921fc1e439f9497798aba40c
-      internalID: 787914405
+      spriteID: d09493cfea1dd0e4f937f5c8b66ff7cb
+      internalID: -2143873121
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_39
+      name: crownWheel_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 412
-        width: 556
-        height: 416
+        x: 562
+        y: 228
+        width: 278
+        height: 208
       alignment: 9
       pivot: {x: 0.573741, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3af77d51517bb0040b9baa019938811b
-      internalID: -547823669
+      spriteID: 0fb2badb1c09d004da47a37f3a806286
+      internalID: -873252749
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_40
+      name: crownWheel_32
       rect:
         serializedVersion: 2
-        x: 5244
-        y: 856
-        width: 556
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5683453, y: 0.012380952}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ae1754c47199b8d45b85ac5fa7b8d27c
-      internalID: 1156187406
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: crownWheel_41
-      rect:
-        serializedVersion: 2
-        x: 4388
-        y: 852
-        width: 548
-        height: 424
+        x: 2
+        y: 228
+        width: 274
+        height: 212
       alignment: 9
       pivot: {x: 0.56569344, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f246057912ddff940ae61e8af1c18fca
-      internalID: -948194259
+      spriteID: 1b5075b48d82e1f4a9200865639045ef
+      internalID: -1854618743
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_42
+      name: crownWheel_33
       rect:
         serializedVersion: 2
-        x: 3592
-        y: 848
-        width: 540
-        height: 428
+        x: 1428
+        y: 2
+        width: 270
+        height: 214
       alignment: 9
       pivot: {x: 0.55925924, y: 0.014485981}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1c81060ff6181234a95c9ae5d196ec08
-      internalID: -6796867
+      spriteID: 723a436f5a83b5e4d8fde86d70874e4a
+      internalID: 1164565192
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_43
+      name: crownWheel_34
       rect:
         serializedVersion: 2
-        x: 2544
-        y: 844
-        width: 524
-        height: 432
+        x: 900
+        y: 2
+        width: 262
+        height: 216
       alignment: 9
       pivot: {x: 0.5553435, y: 0.014351852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4af32f95d952e2442a67d7eebe8d4e35
-      internalID: 913560640
+      spriteID: 624bdb0077dee374e9e4d7ac3ea1f552
+      internalID: 1843957628
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_44
+      name: crownWheel_35
       rect:
         serializedVersion: 2
-        x: 3072
-        y: 844
-        width: 516
-        height: 432
+        x: 1166
+        y: 2
+        width: 258
+        height: 216
       alignment: 9
       pivot: {x: 0.5406977, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 23c6142deb7b71b43a1ff7904d34dad0
-      internalID: 540173839
+      spriteID: 1377d1ba280ef174aa6e099aa6b68b69
+      internalID: 62256495
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_45
+      name: crownWheel_36
       rect:
         serializedVersion: 2
-        x: 788
-        y: 840
-        width: 504
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5277778, y: 0.014220184}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9d6ed0fd3dc489c46a8169066555bfaf
-      internalID: 1355087566
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: crownWheel_46
-      rect:
-        serializedVersion: 2
-        x: 1296
-        y: 840
-        width: 496
-        height: 436
+        x: 398
+        y: 2
+        width: 248
+        height: 218
       alignment: 9
       pivot: {x: 0.516129, y: 0.011926605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be935e75b79039b479678b9bec165d71
-      internalID: -2116669127
+      spriteID: b947cd3844067604084068721e5b506c
+      internalID: 1506835890
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: crownWheel_47
+      name: crownWheel_37
       rect:
         serializedVersion: 2
-        x: 1796
-        y: 840
-        width: 492
-        height: 436
+        x: 650
+        y: 2
+        width: 246
+        height: 218
       alignment: 9
       pivot: {x: 0.50609756, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,8 +954,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8cb93e6b6edd3b64bb72346fbb4193c3
-      internalID: 1708124498
+      spriteID: af5ed45b7c801a148a82b131ebad7052
+      internalID: -596603077
       vertices: []
       indices: 
       edges: []
@@ -1201,34 +994,24 @@ TextureImporter:
       crownWheel_17: -1976789079
       crownWheel_18: -334076997
       crownWheel_19: 1449648872
-      crownWheel_20: 1465376995
-      crownWheel_21: 1617106455
-      crownWheel_22: -262038358
-      crownWheel_23: 2048300408
-      crownWheel_24: 1842284663
-      crownWheel_25: -1325922431
-      crownWheel_26: -1173644787
-      crownWheel_27: -474593755
-      crownWheel_28: -1348309620
-      crownWheel_29: 1983638448
-      crownWheel_30: -407083905
-      crownWheel_31: -859822760
-      crownWheel_32: 247655543
-      crownWheel_33: -120181335
-      crownWheel_34: -464772334
-      crownWheel_35: 365452346
-      crownWheel_36: -605608253
-      crownWheel_37: -107200094
-      crownWheel_38: 787914405
-      crownWheel_39: -547823669
-      crownWheel_40: 1156187406
-      crownWheel_41: -948194259
-      crownWheel_42: -6796867
-      crownWheel_43: 913560640
-      crownWheel_44: 540173839
-      crownWheel_45: 1355087566
-      crownWheel_46: -2116669127
-      crownWheel_47: 1708124498
+      crownWheel_20: 1263700048
+      crownWheel_21: 1496792588
+      crownWheel_22: -2071122597
+      crownWheel_23: -1751228009
+      crownWheel_24: 1380035852
+      crownWheel_25: 529156989
+      crownWheel_26: -226154321
+      crownWheel_27: -767620544
+      crownWheel_28: 1789216894
+      crownWheel_29: 1401600599
+      crownWheel_30: -2143873121
+      crownWheel_31: -873252749
+      crownWheel_32: -1854618743
+      crownWheel_33: 1164565192
+      crownWheel_34: 1843957628
+      crownWheel_35: 62256495
+      crownWheel_36: 1506835890
+      crownWheel_37: -596603077
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

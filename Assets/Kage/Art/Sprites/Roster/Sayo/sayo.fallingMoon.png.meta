@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: sayo.fallingMoon_00
       rect:
         serializedVersion: 2
-        x: 3680
-        y: 1680
-        width: 476
-        height: 652
+        x: 2268
+        y: 394
+        width: 238
+        height: 326
       alignment: 9
       pivot: {x: 0.44432774, y: 0.005138037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: sayo.fallingMoon_01
       rect:
         serializedVersion: 2
-        x: 3148
-        y: 1668
-        width: 528
-        height: 664
+        x: 2000
+        y: 394
+        width: 264
+        height: 332
       alignment: 9
       pivot: {x: 0.3910985, y: 0.008057229}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: sayo.fallingMoon_02
       rect:
         serializedVersion: 2
-        x: 2572
-        y: 1660
-        width: 572
-        height: 672
+        x: 1706
+        y: 394
+        width: 290
+        height: 346
       alignment: 9
-      pivot: {x: 0.35926574, y: 0.0079613095}
+      pivot: {x: 0.3577586, y: 0.006286127}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: sayo.fallingMoon_03
       rect:
         serializedVersion: 2
-        x: 1988
-        y: 1640
-        width: 580
-        height: 692
+        x: 1184
+        y: 394
+        width: 280
+        height: 354
       alignment: 9
-      pivot: {x: 0.3577586, y: 0.006286127}
+      pivot: {x: 0.37410715, y: 0.0047316384}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: sayo.fallingMoon_04
       rect:
         serializedVersion: 2
-        x: 476
-        y: 1624
-        width: 560
-        height: 708
+        x: 694
+        y: 394
+        width: 248
+        height: 366
       alignment: 9
-      pivot: {x: 0.37410715, y: 0.0047316384}
+      pivot: {x: 0.43044356, y: 0.007308743}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: sayo.fallingMoon_05
       rect:
         serializedVersion: 2
-        x: 4608
-        y: 2368
-        width: 496
-        height: 732
+        x: 242
+        y: 394
+        width: 210
+        height: 372
       alignment: 9
-      pivot: {x: 0.43044356, y: 0.007308743}
+      pivot: {x: 0.51785713, y: 0.004502688}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: sayo.fallingMoon_06
       rect:
         serializedVersion: 2
-        x: 3712
-        y: 2356
-        width: 420
-        height: 744
+        x: 2310
+        y: 2
+        width: 212
+        height: 380
       alignment: 9
-      pivot: {x: 0.51785713, y: 0.004502688}
+      pivot: {x: 0.5271226, y: 0.004407895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: sayo.fallingMoon_07
       rect:
         serializedVersion: 2
-        x: 2340
-        y: 2348
-        width: 416
-        height: 752
+        x: 1612
+        y: 2
+        width: 214
+        height: 386
       alignment: 9
-      pivot: {x: 0.5300481, y: 0.008444149}
+      pivot: {x: 0.5292056, y: 0.008225389}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: sayo.fallingMoon_08
       rect:
         serializedVersion: 2
-        x: 480
-        y: 2340
-        width: 424
-        height: 760
+        x: 686
+        y: 2
+        width: 218
+        height: 388
       alignment: 9
-      pivot: {x: 0.5271226, y: 0.004407895}
+      pivot: {x: 0.5286697, y: 0.0043170103}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: sayo.fallingMoon_09
       rect:
         serializedVersion: 2
-        x: 2704
-        y: 3108
-        width: 428
-        height: 772
+        x: 460
+        y: 2
+        width: 222
+        height: 388
       alignment: 9
-      pivot: {x: 0.5292056, y: 0.008225389}
+      pivot: {x: 0.5326577, y: 0.00560567}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: sayo.fallingMoon_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3104
-        width: 436
-        height: 776
+        x: 232
+        y: 2
+        width: 224
+        height: 388
       alignment: 9
-      pivot: {x: 0.5286697, y: 0.0043170103}
+      pivot: {x: 0.5323661, y: 0.00689433}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: sayo.fallingMoon_11
       rect:
         serializedVersion: 2
-        x: 444
-        y: 3104
-        width: 440
-        height: 776
+        x: 2
+        y: 2
+        width: 226
+        height: 388
       alignment: 9
-      pivot: {x: 0.5306818, y: 0.00560567}
+      pivot: {x: 0.53207964, y: 0.00689433}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: sayo.fallingMoon_12
       rect:
         serializedVersion: 2
-        x: 888
-        y: 3104
-        width: 444
-        height: 776
+        x: 1144
+        y: 2
+        width: 230
+        height: 386
       alignment: 9
-      pivot: {x: 0.5326577, y: 0.00560567}
+      pivot: {x: 0.53152174, y: 0.0043393783}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: sayo.fallingMoon_13
       rect:
         serializedVersion: 2
-        x: 1336
-        y: 3104
-        width: 448
-        height: 776
+        x: 1378
+        y: 2
+        width: 230
+        height: 386
       alignment: 9
-      pivot: {x: 0.5323661, y: 0.00689433}
+      pivot: {x: 0.53586954, y: 0.0043393783}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: sayo.fallingMoon_14
       rect:
         serializedVersion: 2
-        x: 1788
-        y: 3104
-        width: 452
-        height: 776
+        x: 908
+        y: 2
+        width: 232
+        height: 386
       alignment: 9
-      pivot: {x: 0.53207964, y: 0.00689433}
+      pivot: {x: 0.53556037, y: 0.005634715}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: sayo.fallingMoon_15
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 3104
-        width: 456
-        height: 776
+        x: 1830
+        y: 2
+        width: 236
+        height: 382
       alignment: 9
-      pivot: {x: 0.53179824, y: 0.008182989}
+      pivot: {x: 0.53495765, y: 0.0083115185}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: sayo.fallingMoon_16
       rect:
         serializedVersion: 2
-        x: 3136
-        y: 3108
-        width: 460
-        height: 772
+        x: 2070
+        y: 2
+        width: 236
+        height: 380
       alignment: 9
-      pivot: {x: 0.53152174, y: 0.0043393783}
+      pivot: {x: 0.5370763, y: 0.007039474}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: sayo.fallingMoon_17
       rect:
         serializedVersion: 2
-        x: 3600
-        y: 3108
-        width: 460
-        height: 772
+        x: 2526
+        y: 2
+        width: 238
+        height: 378
       alignment: 9
-      pivot: {x: 0.53586954, y: 0.0043393783}
+      pivot: {x: 0.53466386, y: 0.004431217}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: sayo.fallingMoon_18
       rect:
         serializedVersion: 2
-        x: 4064
-        y: 3108
-        width: 464
-        height: 772
+        x: 2768
+        y: 2
+        width: 236
+        height: 378
       alignment: 9
-      pivot: {x: 0.53556037, y: 0.005634715}
+      pivot: {x: 0.53919494, y: 0.00707672}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: sayo.fallingMoon_19
       rect:
         serializedVersion: 2
-        x: 4532
-        y: 3112
-        width: 468
-        height: 768
+        x: 2
+        y: 394
+        width: 236
+        height: 374
       alignment: 9
-      pivot: {x: 0.5352564, y: 0.0056640627}
+      pivot: {x: 0.532839, y: 0.0071524065}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: sayo.fallingMoon_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2336
-        width: 472
-        height: 764
+        x: 456
+        y: 394
+        width: 234
+        height: 370
       alignment: 9
-      pivot: {x: 0.53495765, y: 0.0083115185}
+      pivot: {x: 0.5331197, y: 0.005878378}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: sayo.fallingMoon_21
       rect:
         serializedVersion: 2
-        x: 908
-        y: 2340
-        width: 472
-        height: 760
+        x: 946
+        y: 394
+        width: 234
+        height: 362
       alignment: 9
-      pivot: {x: 0.5370763, y: 0.007039474}
+      pivot: {x: 0.5245727, y: 0.004627072}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: sayo.fallingMoon_22
       rect:
         serializedVersion: 2
-        x: 1384
-        y: 2344
-        width: 476
-        height: 756
+        x: 1468
+        y: 394
+        width: 234
+        height: 348
       alignment: 9
-      pivot: {x: 0.53466386, y: 0.004431217}
+      pivot: {x: 0.47970086, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: sayo.fallingMoon_23
       rect:
         serializedVersion: 2
-        x: 1864
-        y: 2344
-        width: 472
-        height: 756
+        x: 1224
+        y: 772
+        width: 294
+        height: 270
       alignment: 9
-      pivot: {x: 0.53919494, y: 0.00707672}
+      pivot: {x: 0.3494898, y: 0.011759259}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,164 +656,10 @@ TextureImporter:
       name: sayo.fallingMoon_24
       rect:
         serializedVersion: 2
-        x: 2760
-        y: 2348
-        width: 472
-        height: 752
-      alignment: 9
-      pivot: {x: 0.5370763, y: 0.0057845744}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3db3b33c72981f849b8678f809541b90
-      internalID: -1897317307
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_25
-      rect:
-        serializedVersion: 2
-        x: 3236
-        y: 2352
-        width: 472
-        height: 748
-      alignment: 9
-      pivot: {x: 0.532839, y: 0.0071524065}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cf4c69792f4d6ec418fbeb5abb0b093d
-      internalID: -178337984
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_26
-      rect:
-        serializedVersion: 2
-        x: 4136
-        y: 2360
-        width: 468
-        height: 740
-      alignment: 9
-      pivot: {x: 0.5331197, y: 0.005878378}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c083f3017019cfa46b2b288c3d556c7c
-      internalID: 1048459142
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_27
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1608
-        width: 468
-        height: 724
-      alignment: 9
-      pivot: {x: 0.5245727, y: 0.004627072}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5c2152d962df15340aefe6ae0ab854b0
-      internalID: -819853121
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_28
-      rect:
-        serializedVersion: 2
-        x: 1040
-        y: 1624
-        width: 472
-        height: 708
-      alignment: 9
-      pivot: {x: 0.5243644, y: 0.0061440677}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f7b16e8a7d6b7de46978ea7387f10895
-      internalID: 904132130
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_29
-      rect:
-        serializedVersion: 2
-        x: 1516
-        y: 1636
-        width: 468
-        height: 696
-      alignment: 9
-      pivot: {x: 0.47970086, y: 0.00625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5aa2d449c4b63d44c9bc7980e7a3d2d6
-      internalID: 559427887
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_30
-      rect:
-        serializedVersion: 2
-        x: 3388
-        y: 1064
-        width: 588
-        height: 540
-      alignment: 9
-      pivot: {x: 0.3494898, y: 0.011759259}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b8573444a7d079f4dbec25201c66ae68
-      internalID: -565569251
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_31
-      rect:
-        serializedVersion: 2
-        x: 3980
-        y: 1072
-        width: 632
-        height: 532
+        x: 1522
+        y: 772
+        width: 316
+        height: 266
       alignment: 9
       pivot: {x: 0.36629745, y: 0.01193609}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7a7b8140fa01aa4382a857e94cee53a
-      internalID: -118236599
+      spriteID: 8000eb2149be3e5489de2b7a387cc538
+      internalID: -1492485689
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_32
+      name: sayo.fallingMoon_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 492
-        width: 636
-        height: 516
-      alignment: 9
-      pivot: {x: 0.4033019, y: 0.0064922483}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 146e2875d04a2e948afbdd406565c38e
-      internalID: -147271906
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_33
-      rect:
-        serializedVersion: 2
-        x: 3060
-        y: 512
-        width: 636
-        height: 496
+        x: 2
+        y: 1070
+        width: 318
+        height: 248
       alignment: 9
       pivot: {x: 0.4394654, y: 0.0067540323}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59c904e793cb04840b758d2ed37643b8
-      internalID: -1474380699
+      spriteID: 5e6cbcb870c8b624b8630c158dc81e05
+      internalID: -147721863
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_34
+      name: sayo.fallingMoon_26
       rect:
         serializedVersion: 2
-        x: 644
-        y: 508
-        width: 628
-        height: 500
+        x: 2082
+        y: 772
+        width: 314
+        height: 250
       alignment: 9
       pivot: {x: 0.44984075, y: 0.0107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c2913d1131425f543aaea0c8eda8208b
-      internalID: 1081747614
+      spriteID: dd940092296fcbc438501a9b1599e987
+      internalID: 1106072429
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_35
+      name: sayo.fallingMoon_27
       rect:
         serializedVersion: 2
-        x: 1276
-        y: 508
-        width: 624
-        height: 500
+        x: 2400
+        y: 772
+        width: 312
+        height: 250
       alignment: 9
       pivot: {x: 0.45753205, y: 0.0107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c804a65a1be23bd4f9381c476363a24e
-      internalID: -72205848
+      spriteID: b1881423a5bb86446b15dcf1293463c8
+      internalID: -1581518951
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_36
+      name: sayo.fallingMoon_28
       rect:
         serializedVersion: 2
-        x: 3700
-        y: 512
-        width: 624
-        height: 496
+        x: 324
+        y: 1070
+        width: 312
+        height: 248
       alignment: 9
       pivot: {x: 0.46394232, y: 0.008770161}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc5453a41bb5a294a88dbb1c80386ff2
-      internalID: -1379807096
+      spriteID: 48aecfd7018d9a145a4479e16b5f0727
+      internalID: -1557121013
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_37
+      name: sayo.fallingMoon_29
       rect:
         serializedVersion: 2
-        x: 1904
-        y: 508
-        width: 624
-        height: 500
+        x: 2716
+        y: 772
+        width: 312
+        height: 250
       alignment: 9
       pivot: {x: 0.46394232, y: 0.0107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4c4fefab5977dce459d9138c91099753
-      internalID: 209312641
+      spriteID: be66d3b0fa5ba4d4b882b887105bce54
+      internalID: 858258766
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_38
+      name: sayo.fallingMoon_30
       rect:
         serializedVersion: 2
-        x: 4328
-        y: 512
-        width: 624
-        height: 496
-      alignment: 9
-      pivot: {x: 0.46394232, y: 0.008770161}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 67be09e297cd02246900cee29e8df66f
-      internalID: 1430676224
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_39
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 620
-        height: 484
+        x: 640
+        y: 1070
+        width: 310
+        height: 242
       alignment: 9
       pivot: {x: 0.4669355, y: 0.0069214874}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6fb68e18e3b5404998b6d6fdb875071
-      internalID: 1380076519
+      spriteID: 8de52fd1b0246e54eb22807470f7f326
+      internalID: 899381714
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_40
+      name: sayo.fallingMoon_31
       rect:
         serializedVersion: 2
-        x: 628
-        y: 20
-        width: 624
-        height: 468
+        x: 954
+        y: 1070
+        width: 312
+        height: 234
       alignment: 9
       pivot: {x: 0.46554488, y: 0.011431624}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c07dc2a29f22e95439b3f1c442442fad
-      internalID: 1149523374
+      spriteID: 0db129272151d0e449271098588f26ca
+      internalID: 66768947
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_41
+      name: sayo.fallingMoon_32
       rect:
         serializedVersion: 2
-        x: 1840
-        y: 44
-        width: 624
-        height: 444
+        x: 1564
+        y: 1070
+        width: 312
+        height: 222
       alignment: 9
       pivot: {x: 0.46554488, y: 0.009797297}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 87b50419bf2c22840889f9d5aa0fb676
-      internalID: -1093976847
+      spriteID: c23b949c47c117c43aa8cf5cbec13cee
+      internalID: 1219333604
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_42
+      name: sayo.fallingMoon_33
       rect:
         serializedVersion: 2
-        x: 3072
-        y: 64
-        width: 624
-        height: 424
-      alignment: 9
-      pivot: {x: 0.46554488, y: 0.007900943}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bd5e2aa37874f864c8a1f8db6a2be966
-      internalID: 790476674
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_43
-      rect:
-        serializedVersion: 2
-        x: 3700
-        y: 64
-        width: 620
-        height: 424
+        x: 2184
+        y: 1070
+        width: 310
+        height: 212
       alignment: 9
       pivot: {x: 0.46370968, y: 0.012617924}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d536a1ac6d713904dba052025b600618
-      internalID: -742965197
+      spriteID: 4855990bc3d532849a07507282cf25e6
+      internalID: -822009115
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_44
+      name: sayo.fallingMoon_34
       rect:
         serializedVersion: 2
-        x: 4324
-        y: 64
-        width: 620
-        height: 424
+        x: 2498
+        y: 1070
+        width: 310
+        height: 212
       alignment: 9
       pivot: {x: 0.46048388, y: 0.010259434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d13c5fb7a67af148901f2c6d209e795
-      internalID: -230323942
+      spriteID: 5e70bd07e948552459da5b70270188f6
+      internalID: 149445660
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_45
+      name: sayo.fallingMoon_35
       rect:
         serializedVersion: 2
-        x: 2468
-        y: 44
-        width: 600
-        height: 444
+        x: 1880
+        y: 1070
+        width: 300
+        height: 222
       alignment: 9
       pivot: {x: 0.44416666, y: 0.007545045}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c356babbf84241e4983d172c8a21378c
-      internalID: -114699906
+      spriteID: 0aebb95541510804dbf961547bcbabd6
+      internalID: 1371593330
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_46
+      name: sayo.fallingMoon_36
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 24
-        width: 580
-        height: 464
+        x: 1270
+        y: 1070
+        width: 290
+        height: 232
       alignment: 9
       pivot: {x: 0.42327586, y: 0.0072198277}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3d3ba3a105831eb478362f3b122deaa4
-      internalID: -733912787
+      spriteID: 0de6492f5afa1de43866d3f4775991a1
+      internalID: 720602749
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_47
+      name: sayo.fallingMoon_37
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 508
-        width: 524
-        height: 500
-      alignment: 9
-      pivot: {x: 0.38645038, y: 0.0127}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1773c6b6d87be8f489fa7f75ffbc0801
-      internalID: -237456201
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_48
-      rect:
-        serializedVersion: 2
-        x: 4616
-        y: 1076
-        width: 472
-        height: 528
+        x: 1842
+        y: 772
+        width: 236
+        height: 264
       alignment: 9
       pivot: {x: 0.3506356, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c8a761900e1d7141a961f7a8a3ed2f1
-      internalID: 1269394751
+      spriteID: 5abb0d8cf784ccd4d8362d7613145cfd
+      internalID: 234268350
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_49
+      name: sayo.fallingMoon_38
       rect:
         serializedVersion: 2
-        x: 2912
-        y: 1048
-        width: 472
-        height: 556
+        x: 984
+        y: 772
+        width: 236
+        height: 278
       alignment: 9
       pivot: {x: 0.36122882, y: 0.011420864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 462a69676ccb44f42a944c45c61620f3
-      internalID: 1137156612
+      spriteID: d60a0f41b09675545af69530b168c44a
+      internalID: 449675816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_50
+      name: sayo.fallingMoon_39
       rect:
         serializedVersion: 2
-        x: 2424
-        y: 1028
-        width: 484
-        height: 576
+        x: 738
+        y: 772
+        width: 242
+        height: 288
       alignment: 9
       pivot: {x: 0.3770661, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61870c360651f3a46be14669561a781f
-      internalID: -1510786059
+      spriteID: c2e7506cbbb97f34eb62a509e80a93ff
+      internalID: 95914927
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_51
+      name: sayo.fallingMoon_40
       rect:
         serializedVersion: 2
-        x: 1444
-        y: 1020
-        width: 480
-        height: 584
-      alignment: 9
-      pivot: {x: 0.37604168, y: 0.00744863}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 356ca19f89782e34ca4e074ae76da690
-      internalID: -1788925443
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_52
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 1016
-        width: 476
-        height: 588
+        x: 246
+        y: 772
+        width: 238
+        height: 294
       alignment: 9
       pivot: {x: 0.375, y: 0.007397959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e029ff358c2025e4a8e10ad2e299ee91
-      internalID: 1032494802
+      spriteID: 418a17dc4c8149e499cac022006a6de2
+      internalID: 312744965
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_53
+      name: sayo.fallingMoon_41
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1012
-        width: 472
-        height: 592
+        x: 2756
+        y: 394
+        width: 236
+        height: 296
       alignment: 9
       pivot: {x: 0.38241526, y: 0.010726351}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f7aec1f59508570489bf5a779339e54a
-      internalID: 1677237451
+      spriteID: bd0dad47cdf2b864cb87fb24d885c628
+      internalID: -1579690862
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_54
+      name: sayo.fallingMoon_42
       rect:
         serializedVersion: 2
-        x: 960
-        y: 1016
-        width: 480
-        height: 588
+        x: 2
+        y: 772
+        width: 240
+        height: 294
       alignment: 9
       pivot: {x: 0.40520832, y: 0.00909864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df31138575c5c2344be72f4d4443699e
-      internalID: 1396312414
+      spriteID: 8492a2397ebb303408b887d184f48d88
+      internalID: 907787759
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_55
+      name: sayo.fallingMoon_43
       rect:
         serializedVersion: 2
-        x: 1928
-        y: 1024
-        width: 492
-        height: 580
+        x: 488
+        y: 772
+        width: 246
+        height: 290
       alignment: 9
       pivot: {x: 0.43800813, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,42 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c9ad23060e1966d4b872b3eab03d030a
-      internalID: -1917873760
+      spriteID: df39a1d489c988448b1a2fa5180de7e3
+      internalID: -429022608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.fallingMoon_56
+      name: sayo.fallingMoon_44
       rect:
         serializedVersion: 2
-        x: 4648
-        y: 1704
-        width: 492
-        height: 628
-      alignment: 9
-      pivot: {x: 0.4542683, y: 0.005334395}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8d3718d3d744dcf47b26a44a6700139a
-      internalID: -375455224
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.fallingMoon_57
-      rect:
-        serializedVersion: 2
-        x: 4160
-        y: 1688
-        width: 484
-        height: 644
+        x: 2510
+        y: 394
+        width: 242
+        height: 322
       alignment: 9
       pivot: {x: 0.44938016, y: 0.005201863}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,8 +1108,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 01f64a2a352f76142826d2f9c297b54f
-      internalID: 553517261
+      spriteID: adc3f1d4a97835745b9f0aa21766863c
+      internalID: -1420492728
       vertices: []
       indices: 
       edges: []
@@ -1425,40 +1152,27 @@ TextureImporter:
       sayo.fallingMoon_21: 1790122589
       sayo.fallingMoon_22: 877973166
       sayo.fallingMoon_23: 1391003026
-      sayo.fallingMoon_24: -1897317307
-      sayo.fallingMoon_25: -178337984
-      sayo.fallingMoon_26: 1048459142
-      sayo.fallingMoon_27: -819853121
-      sayo.fallingMoon_28: 904132130
-      sayo.fallingMoon_29: 559427887
-      sayo.fallingMoon_30: -565569251
-      sayo.fallingMoon_31: -118236599
-      sayo.fallingMoon_32: -147271906
-      sayo.fallingMoon_33: -1474380699
-      sayo.fallingMoon_34: 1081747614
-      sayo.fallingMoon_35: -72205848
-      sayo.fallingMoon_36: -1379807096
-      sayo.fallingMoon_37: 209312641
-      sayo.fallingMoon_38: 1430676224
-      sayo.fallingMoon_39: 1380076519
-      sayo.fallingMoon_40: 1149523374
-      sayo.fallingMoon_41: -1093976847
-      sayo.fallingMoon_42: 790476674
-      sayo.fallingMoon_43: -742965197
-      sayo.fallingMoon_44: -230323942
-      sayo.fallingMoon_45: -114699906
-      sayo.fallingMoon_46: -733912787
-      sayo.fallingMoon_47: -237456201
-      sayo.fallingMoon_48: 1269394751
-      sayo.fallingMoon_49: 1137156612
-      sayo.fallingMoon_50: -1510786059
-      sayo.fallingMoon_51: -1788925443
-      sayo.fallingMoon_52: 1032494802
-      sayo.fallingMoon_53: 1677237451
-      sayo.fallingMoon_54: 1396312414
-      sayo.fallingMoon_55: -1917873760
-      sayo.fallingMoon_56: -375455224
-      sayo.fallingMoon_57: 553517261
+      sayo.fallingMoon_24: -1492485689
+      sayo.fallingMoon_25: -147721863
+      sayo.fallingMoon_26: 1106072429
+      sayo.fallingMoon_27: -1581518951
+      sayo.fallingMoon_28: -1557121013
+      sayo.fallingMoon_29: 858258766
+      sayo.fallingMoon_30: 899381714
+      sayo.fallingMoon_31: 66768947
+      sayo.fallingMoon_32: 1219333604
+      sayo.fallingMoon_33: -822009115
+      sayo.fallingMoon_34: 149445660
+      sayo.fallingMoon_35: 1371593330
+      sayo.fallingMoon_36: 720602749
+      sayo.fallingMoon_37: 234268350
+      sayo.fallingMoon_38: 449675816
+      sayo.fallingMoon_39: 95914927
+      sayo.fallingMoon_40: 312744965
+      sayo.fallingMoon_41: -1579690862
+      sayo.fallingMoon_42: 907787759
+      sayo.fallingMoon_43: -429022608
+      sayo.fallingMoon_44: -1420492728
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.threshingKnee_00
       rect:
         serializedVersion: 2
-        x: 5052
-        y: 1740
-        width: 348
-        height: 588
+        x: 2420
+        y: 2
+        width: 174
+        height: 294
       alignment: 9
       pivot: {x: 0.4698276, y: 0.005697279}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: garan.threshingKnee_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1728
-        width: 372
-        height: 600
+        x: 194
+        y: 2
+        width: 186
+        height: 300
       alignment: 9
       pivot: {x: 0.41532257, y: 0.00725}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.threshingKnee_02
       rect:
         serializedVersion: 2
-        x: 5404
-        y: 1740
-        width: 384
-        height: 588
+        x: 1340
+        y: 306
+        width: 192
+        height: 288
       alignment: 9
-      pivot: {x: 0.4049479, y: 0.0107993195}
+      pivot: {x: 0.4075521, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.threshingKnee_03
       rect:
         serializedVersion: 2
-        x: 3556
-        y: 1148
-        width: 384
-        height: 576
+        x: 2416
+        y: 306
+        width: 192
+        height: 284
       alignment: 9
-      pivot: {x: 0.4075521, y: 0.011024306}
+      pivot: {x: 0.41015625, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.threshingKnee_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 564
-        width: 384
-        height: 568
+        x: 2612
+        y: 306
+        width: 192
+        height: 282
       alignment: 9
-      pivot: {x: 0.41015625, y: 0.009419014}
+      pivot: {x: 0.4127604, y: 0.007712766}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.threshingKnee_05
       rect:
         serializedVersion: 2
-        x: 1752
-        y: 568
-        width: 384
-        height: 564
+        x: 2808
+        y: 306
+        width: 192
+        height: 282
       alignment: 9
-      pivot: {x: 0.4127604, y: 0.007712766}
+      pivot: {x: 0.4153646, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.threshingKnee_06
       rect:
         serializedVersion: 2
-        x: 2140
-        y: 568
-        width: 384
-        height: 564
+        x: 206
+        y: 600
+        width: 192
+        height: 280
       alignment: 9
-      pivot: {x: 0.4153646, y: 0.011258866}
+      pivot: {x: 0.4153646, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.threshingKnee_07
       rect:
         serializedVersion: 2
-        x: 2528
-        y: 572
-        width: 384
-        height: 560
+        x: 402
+        y: 600
+        width: 190
+        height: 280
       alignment: 9
-      pivot: {x: 0.4153646, y: 0.007767857}
+      pivot: {x: 0.41973683, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.threshingKnee_08
       rect:
         serializedVersion: 2
-        x: 2916
-        y: 572
-        width: 384
-        height: 560
+        x: 2212
+        y: 306
+        width: 200
+        height: 284
       alignment: 9
-      pivot: {x: 0.4153646, y: 0.009553571}
+      pivot: {x: 0.47125, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.threshingKnee_09
       rect:
         serializedVersion: 2
-        x: 3304
-        y: 572
-        width: 380
-        height: 560
+        x: 2
+        y: 306
+        width: 222
+        height: 290
       alignment: 9
-      pivot: {x: 0.41973683, y: 0.011339285}
+      pivot: {x: 0.5371622, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.threshingKnee_10
       rect:
         serializedVersion: 2
-        x: 4992
-        y: 576
-        width: 380
-        height: 556
+        x: 228
+        y: 306
+        width: 220
+        height: 290
       alignment: 9
-      pivot: {x: 0.4223684, y: 0.0060251798}
+      pivot: {x: 0.5306818, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.threshingKnee_11
       rect:
         serializedVersion: 2
-        x: 392
-        y: 564
-        width: 400
-        height: 568
+        x: 452
+        y: 306
+        width: 218
+        height: 290
       alignment: 9
-      pivot: {x: 0.47125, y: 0.011179578}
+      pivot: {x: 0.5263761, y: 0.010948276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.threshingKnee_12
       rect:
         serializedVersion: 2
-        x: 1344
-        y: 1144
-        width: 444
-        height: 580
+        x: 1120
+        y: 306
+        width: 216
+        height: 288
       alignment: 9
-      pivot: {x: 0.5371622, y: 0.009224138}
+      pivot: {x: 0.5196759, y: 0.005815972}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.threshingKnee_13
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 1144
-        width: 440
-        height: 580
+        x: 1994
+        y: 306
+        width: 214
+        height: 284
       alignment: 9
-      pivot: {x: 0.5306818, y: 0.009224138}
+      pivot: {x: 0.4521028, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.threshingKnee_14
       rect:
         serializedVersion: 2
-        x: 2236
-        y: 1144
-        width: 436
-        height: 580
+        x: 2
+        y: 600
+        width: 200
+        height: 280
       alignment: 9
-      pivot: {x: 0.5263761, y: 0.010948276}
+      pivot: {x: 0.43125, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.threshingKnee_15
       rect:
         serializedVersion: 2
-        x: 3944
-        y: 1148
-        width: 432
-        height: 576
+        x: 1962
+        y: 600
+        width: 178
+        height: 274
       alignment: 9
-      pivot: {x: 0.5196759, y: 0.005815972}
+      pivot: {x: 0.46769664, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.threshingKnee_16
       rect:
         serializedVersion: 2
-        x: 5276
-        y: 1152
-        width: 432
-        height: 572
+        x: 596
+        y: 600
+        width: 180
+        height: 280
       alignment: 9
-      pivot: {x: 0.48958334, y: 0.007604895}
+      pivot: {x: 0.47361112, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.threshingKnee_17
       rect:
         serializedVersion: 2
-        x: 796
-        y: 564
-        width: 428
-        height: 568
+        x: 1042
+        y: 600
+        width: 186
+        height: 278
       alignment: 9
-      pivot: {x: 0.4521028, y: 0.011179578}
+      pivot: {x: 0.48790324, y: 0.007823741}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.threshingKnee_18
       rect:
         serializedVersion: 2
-        x: 3688
-        y: 572
-        width: 400
-        height: 560
+        x: 1498
+        y: 600
+        width: 188
+        height: 276
       alignment: 9
-      pivot: {x: 0.43125, y: 0.009553571}
+      pivot: {x: 0.5013298, y: 0.0060688406}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.threshingKnee_19
       rect:
         serializedVersion: 2
-        x: 524
-        y: 8
-        width: 352
-        height: 552
+        x: 2414
+        y: 600
+        width: 194
+        height: 272
       alignment: 9
-      pivot: {x: 0.46448863, y: 0.009692029}
+      pivot: {x: 0.5167526, y: 0.011672794}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: garan.threshingKnee_20
       rect:
         serializedVersion: 2
-        x: 1788
-        y: 12
-        width: 356
-        height: 548
+        x: 2846
+        y: 600
+        width: 196
+        height: 268
       alignment: 9
-      pivot: {x: 0.46769664, y: 0.0061131385}
+      pivot: {x: 0.52678573, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: garan.threshingKnee_21
       rect:
         serializedVersion: 2
-        x: 4092
-        y: 572
-        width: 360
-        height: 560
+        x: 3046
+        y: 600
+        width: 202
+        height: 266
       alignment: 9
-      pivot: {x: 0.47361112, y: 0.009553571}
+      pivot: {x: 0.53341585, y: 0.01193609}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: garan.threshingKnee_22
       rect:
         serializedVersion: 2
-        x: 5376
-        y: 576
-        width: 372
-        height: 556
+        x: 2612
+        y: 600
+        width: 230
+        height: 270
       alignment: 9
-      pivot: {x: 0.48790324, y: 0.007823741}
+      pivot: {x: 0.58369565, y: 0.008055556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: garan.threshingKnee_23
       rect:
         serializedVersion: 2
-        x: 880
-        y: 8
-        width: 376
-        height: 552
+        x: 780
+        y: 600
+        width: 258
+        height: 278
       alignment: 9
-      pivot: {x: 0.5013298, y: 0.0060688406}
+      pivot: {x: 0.6017442, y: 0.009622302}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,164 +656,10 @@ TextureImporter:
       name: garan.threshingKnee_24
       rect:
         serializedVersion: 2
-        x: 2148
-        y: 12
-        width: 384
-        height: 548
-      alignment: 9
-      pivot: {x: 0.50651044, y: 0.007937957}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5e93146a81196b845a400dcb782e2e2f
-      internalID: 1492110407
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_25
-      rect:
-        serializedVersion: 2
-        x: 3608
-        y: 16
-        width: 388
-        height: 544
-      alignment: 9
-      pivot: {x: 0.5167526, y: 0.011672794}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 610b262f5e7e3ec4291779270074cda7
-      internalID: -1855348663
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_26
-      rect:
-        serializedVersion: 2
-        x: 5000
-        y: 24
-        width: 392
-        height: 536
-      alignment: 9
-      pivot: {x: 0.52678573, y: 0.0099813435}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f2f4fe64254677468fa0981ab7d696c
-      internalID: 224936373
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_27
-      rect:
-        serializedVersion: 2
-        x: 5396
-        y: 28
-        width: 404
-        height: 532
-      alignment: 9
-      pivot: {x: 0.53341585, y: 0.01193609}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 06e180a569c1d574f8b8e31450837fb3
-      internalID: 526338616
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_28
-      rect:
-        serializedVersion: 2
-        x: 4536
-        y: 20
-        width: 460
-        height: 540
-      alignment: 9
-      pivot: {x: 0.58369565, y: 0.008055556}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0cf24521429dad3468afad74c62ac22a
-      internalID: 325869958
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_29
-      rect:
-        serializedVersion: 2
-        x: 5752
-        y: 576
-        width: 520
-        height: 556
-      alignment: 9
-      pivot: {x: 0.60865384, y: 0.009622302}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 49983b17fb050aa4d9202f68423aea88
-      internalID: -1056009634
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_30
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 516
-        height: 556
-      alignment: 9
-      pivot: {x: 0.6017442, y: 0.009622302}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7971461f021a7b14e9f44cc8fb735c3e
-      internalID: -768957086
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_31
-      rect:
-        serializedVersion: 2
-        x: 1260
-        y: 8
-        width: 524
-        height: 552
+        x: 1232
+        y: 600
+        width: 262
+        height: 276
       alignment: 9
       pivot: {x: 0.5944657, y: 0.007880434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 393b96b68aa9f9f41b28d1ec9afbc753
-      internalID: 1612063955
+      spriteID: 1ccbbd817c5b9044c85df5696b9db19f
+      internalID: -896015232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_32
+      name: garan.threshingKnee_25
       rect:
         serializedVersion: 2
-        x: 2536
-        y: 12
-        width: 528
-        height: 548
-      alignment: 9
-      pivot: {x: 0.5899621, y: 0.007937957}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f802e736b2d862442ad378ee0d0518fd
-      internalID: -1116399950
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_33
-      rect:
-        serializedVersion: 2
-        x: 4000
-        y: 16
-        width: 532
-        height: 544
+        x: 2144
+        y: 600
+        width: 266
+        height: 272
       alignment: 9
       pivot: {x: 0.58740604, y: 0.009834559}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3373d879ee17b8b49a07d804e72a715e
-      internalID: -1737997214
+      spriteID: 365d33fcc9eca354c9179de7a548238f
+      internalID: -676460611
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_34
+      name: garan.threshingKnee_26
       rect:
         serializedVersion: 2
-        x: 3068
-        y: 12
-        width: 536
-        height: 548
+        x: 1690
+        y: 600
+        width: 268
+        height: 274
       alignment: 9
       pivot: {x: 0.5923507, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5891c63a12347fd479858c836cc3e948
-      internalID: 1104820301
+      spriteID: 27fa65fe62da9df4aafb6f4084404c74
+      internalID: -1190640362
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_35
+      name: garan.threshingKnee_27
       rect:
         serializedVersion: 2
-        x: 4456
-        y: 572
-        width: 532
-        height: 560
+        x: 3004
+        y: 306
+        width: 266
+        height: 280
       alignment: 9
       pivot: {x: 0.6043233, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a81c1d7791df9548bed0d7df73420fe
-      internalID: 1908872331
+      spriteID: 3d7e70b502d9c944c97314e20982c0c7
+      internalID: 1514195675
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_36
+      name: garan.threshingKnee_28
       rect:
         serializedVersion: 2
-        x: 1228
-        y: 564
-        width: 520
-        height: 568
+        x: 1730
+        y: 306
+        width: 260
+        height: 284
       alignment: 9
       pivot: {x: 0.6144231, y: 0.007658451}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 302146962d081264a8d42edb51f532d8
-      internalID: 756190250
+      spriteID: ab878e2c870a7ae49941249e379b044d
+      internalID: -153036372
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_37
+      name: garan.threshingKnee_29
       rect:
         serializedVersion: 2
-        x: 5712
-        y: 1152
-        width: 512
-        height: 572
-      alignment: 9
-      pivot: {x: 0.61816406, y: 0.007604895}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 922e150c675739b459700a74c1f47762
-      internalID: 1492430454
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_38
-      rect:
-        serializedVersion: 2
-        x: 4380
-        y: 1148
-        width: 508
-        height: 576
+        x: 862
+        y: 306
+        width: 254
+        height: 288
       alignment: 9
       pivot: {x: 0.6151575, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68a2efb565f8ee543adb839776b946fe
-      internalID: 543145656
+      spriteID: 99720e4d976c0284daa123742db76c4e
+      internalID: -1709705857
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_39
+      name: garan.threshingKnee_30
       rect:
         serializedVersion: 2
-        x: 2676
-        y: 1144
-        width: 504
-        height: 580
+        x: 2850
+        y: 2
+        width: 252
+        height: 290
       alignment: 9
       pivot: {x: 0.61011904, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a8b2a3f0a3a14194aabd7f60c14e0781
-      internalID: 929226454
+      spriteID: f41faa43ebd062045ae678e1e64b827b
+      internalID: -1592576158
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_40
+      name: garan.threshingKnee_31
       rect:
         serializedVersion: 2
-        x: 844
-        y: 1140
-        width: 496
-        height: 584
+        x: 2598
+        y: 2
+        width: 248
+        height: 292
       alignment: 9
       pivot: {x: 0.60584676, y: 0.009160959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 258c22f611e92ac47bf3428174f4bd18
-      internalID: -534649233
+      spriteID: 7fca621e95877a242bbb22d4524db512
+      internalID: -567971683
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_41
+      name: garan.threshingKnee_32
       rect:
         serializedVersion: 2
-        x: 5792
-        y: 1740
-        width: 488
-        height: 588
-      alignment: 9
-      pivot: {x: 0.59733605, y: 0.0107993195}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 08f2d200e29d9804d88ba6f7216417b9
-      internalID: 1152518157
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_42
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1136
-        width: 480
-        height: 588
+        x: 2176
+        y: 2
+        width: 240
+        height: 294
       alignment: 9
       pivot: {x: 0.5864583, y: 0.005697279}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d4ad57ae3511c744b11138676b9cfb4
-      internalID: -362637492
+      spriteID: b23f9689b7fcffc4995d94db924a2525
+      internalID: -1057832176
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_43
+      name: garan.threshingKnee_33
       rect:
         serializedVersion: 2
-        x: 4232
-        y: 1736
-        width: 468
-        height: 592
+        x: 1762
+        y: 2
+        width: 234
+        height: 296
       alignment: 9
       pivot: {x: 0.5758547, y: 0.007347973}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77831945046746142af32aa6336f5679
-      internalID: 450683450
+      spriteID: 5c8b718cedd2e394fb8880d165360032
+      internalID: -1925516374
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_44
+      name: garan.threshingKnee_34
       rect:
         serializedVersion: 2
-        x: 2556
-        y: 1732
-        width: 456
-        height: 596
+        x: 916
+        y: 2
+        width: 228
+        height: 298
       alignment: 9
       pivot: {x: 0.5625, y: 0.010654363}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5bfa946b851083340a96986f728712e1
-      internalID: 1289731542
+      spriteID: f2979293c7f65774bb4496c903553266
+      internalID: 159405880
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_45
+      name: garan.threshingKnee_35
       rect:
         serializedVersion: 2
-        x: 3016
-        y: 1732
-        width: 440
-        height: 596
+        x: 1148
+        y: 2
+        width: 220
+        height: 298
       alignment: 9
       pivot: {x: 0.5465909, y: 0.0072986577}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c761e80ec0c73e04eaf5955f9bf6b687
-      internalID: 614343855
+      spriteID: aa605b04ffd615d4a85857cd9264ecbb
+      internalID: -1400710978
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_46
+      name: garan.threshingKnee_36
       rect:
         serializedVersion: 2
-        x: 3460
-        y: 1732
-        width: 420
-        height: 596
+        x: 1372
+        y: 2
+        width: 210
+        height: 298
       alignment: 9
       pivot: {x: 0.52738094, y: 0.0056208055}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8fc3f7f7bfccb5444a83c08804c16d82
-      internalID: 157564679
+      spriteID: ce44f0ce77be8d4479bf8cdf24124f7a
+      internalID: 214204026
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_47
+      name: garan.threshingKnee_37
       rect:
         serializedVersion: 2
-        x: 380
-        y: 1728
-        width: 396
-        height: 600
-      alignment: 9
-      pivot: {x: 0.50883836, y: 0.010583334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7349cac5e660b32449e1ed56f4a3d8dd
-      internalID: -152412226
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_48
-      rect:
-        serializedVersion: 2
-        x: 780
-        y: 1728
-        width: 376
-        height: 600
+        x: 2
+        y: 2
+        width: 188
+        height: 300
       alignment: 9
       pivot: {x: 0.48271278, y: 0.010583334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08693d9fa0f5d574c8977d8fc0bbada1
-      internalID: -798645446
+      spriteID: d12d903c5ae68f644b6115f3d7091760
+      internalID: 982762821
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_49
+      name: garan.threshingKnee_38
       rect:
         serializedVersion: 2
-        x: 1160
-        y: 1728
-        width: 356
-        height: 600
+        x: 384
+        y: 2
+        width: 178
+        height: 300
       alignment: 9
       pivot: {x: 0.46207866, y: 0.010583334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07a5005615575a24e88ed70ef96526d2
-      internalID: -1660927720
+      spriteID: af50b36a06c5aaa43be42532c07b8192
+      internalID: 88181449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_50
+      name: garan.threshingKnee_39
       rect:
         serializedVersion: 2
-        x: 1520
-        y: 1728
-        width: 344
-        height: 600
+        x: 566
+        y: 2
+        width: 172
+        height: 300
       alignment: 9
       pivot: {x: 0.44622093, y: 0.010583334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76896a8d5099fe3428e220ed9c2dec01
-      internalID: 153457437
+      spriteID: a43f39a559cd39c489d295c8cefa6675
+      internalID: -2071295045
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_51
+      name: garan.threshingKnee_40
       rect:
         serializedVersion: 2
-        x: 1868
-        y: 1728
-        width: 340
-        height: 600
-      alignment: 9
-      pivot: {x: 0.44264707, y: 0.010583334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f867ce98938fc6744bd3c890f850d2ba
-      internalID: 1734349249
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_52
-      rect:
-        serializedVersion: 2
-        x: 2212
-        y: 1728
-        width: 340
-        height: 600
+        x: 742
+        y: 2
+        width: 170
+        height: 300
       alignment: 9
       pivot: {x: 0.44852942, y: 0.010583334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7805233847b7408468b21ba802e98671
-      internalID: -540276863
+      spriteID: fcaca83fff50008498a41cdc6723432c
+      internalID: -72432777
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_53
+      name: garan.threshingKnee_41
       rect:
         serializedVersion: 2
-        x: 3884
-        y: 1732
-        width: 344
-        height: 596
+        x: 1586
+        y: 2
+        width: 172
+        height: 298
       alignment: 9
       pivot: {x: 0.45494187, y: 0.0056208055}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ab1daaea95b7664aa24b4eaf8695959
-      internalID: -959818466
+      spriteID: c5a2d4e461cf20b4aa4efc25fae8c78a
+      internalID: -1000404905
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_54
+      name: garan.threshingKnee_42
       rect:
         serializedVersion: 2
-        x: 4704
-        y: 1736
-        width: 344
-        height: 592
+        x: 2000
+        y: 2
+        width: 172
+        height: 296
       alignment: 9
       pivot: {x: 0.46656978, y: 0.005658784}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f162d3e18491668469fa802316bb329d
-      internalID: 1896731668
+      spriteID: 69eff6cc6444e404bbfdb3d38dbc2efa
+      internalID: 1142808895
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_55
+      name: garan.threshingKnee_43
       rect:
         serializedVersion: 2
-        x: 488
-        y: 1136
-        width: 352
-        height: 588
-      alignment: 9
-      pivot: {x: 0.46732953, y: 0.007397959}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e15131a6e940ee84e8fbcad24405dfe7
-      internalID: -1239602822
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.threshingKnee_56
-      rect:
-        serializedVersion: 2
-        x: 3184
-        y: 1144
-        width: 368
-        height: 580
+        x: 674
+        y: 306
+        width: 184
+        height: 290
       alignment: 9
       pivot: {x: 0.45516303, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9fe745c22afeaf34fbfc5157b39311ed
-      internalID: -3419729
+      spriteID: 6bc8acd1e63852c4ab4275ce7ad01c07
+      internalID: 795013381
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.threshingKnee_57
+      name: garan.threshingKnee_44
       rect:
         serializedVersion: 2
-        x: 4892
-        y: 1148
-        width: 380
-        height: 576
+        x: 1536
+        y: 306
+        width: 190
+        height: 288
       alignment: 9
       pivot: {x: 0.44605264, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,8 +1108,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 658edd912a5a13a4bbb9bb9d2d8f421d
-      internalID: 667021657
+      spriteID: 744775924f00d6f42b8a5d4fa9416ee4
+      internalID: 210086599
       vertices: []
       indices: 
       edges: []
@@ -1425,40 +1152,27 @@ TextureImporter:
       garan.threshingKnee_21: -1650171056
       garan.threshingKnee_22: -1554641632
       garan.threshingKnee_23: 1485988211
-      garan.threshingKnee_24: 1492110407
-      garan.threshingKnee_25: -1855348663
-      garan.threshingKnee_26: 224936373
-      garan.threshingKnee_27: 526338616
-      garan.threshingKnee_28: 325869958
-      garan.threshingKnee_29: -1056009634
-      garan.threshingKnee_30: -768957086
-      garan.threshingKnee_31: 1612063955
-      garan.threshingKnee_32: -1116399950
-      garan.threshingKnee_33: -1737997214
-      garan.threshingKnee_34: 1104820301
-      garan.threshingKnee_35: 1908872331
-      garan.threshingKnee_36: 756190250
-      garan.threshingKnee_37: 1492430454
-      garan.threshingKnee_38: 543145656
-      garan.threshingKnee_39: 929226454
-      garan.threshingKnee_40: -534649233
-      garan.threshingKnee_41: 1152518157
-      garan.threshingKnee_42: -362637492
-      garan.threshingKnee_43: 450683450
-      garan.threshingKnee_44: 1289731542
-      garan.threshingKnee_45: 614343855
-      garan.threshingKnee_46: 157564679
-      garan.threshingKnee_47: -152412226
-      garan.threshingKnee_48: -798645446
-      garan.threshingKnee_49: -1660927720
-      garan.threshingKnee_50: 153457437
-      garan.threshingKnee_51: 1734349249
-      garan.threshingKnee_52: -540276863
-      garan.threshingKnee_53: -959818466
-      garan.threshingKnee_54: 1896731668
-      garan.threshingKnee_55: -1239602822
-      garan.threshingKnee_56: -3419729
-      garan.threshingKnee_57: 667021657
+      garan.threshingKnee_24: -896015232
+      garan.threshingKnee_25: -676460611
+      garan.threshingKnee_26: -1190640362
+      garan.threshingKnee_27: 1514195675
+      garan.threshingKnee_28: -153036372
+      garan.threshingKnee_29: -1709705857
+      garan.threshingKnee_30: -1592576158
+      garan.threshingKnee_31: -567971683
+      garan.threshingKnee_32: -1057832176
+      garan.threshingKnee_33: -1925516374
+      garan.threshingKnee_34: 159405880
+      garan.threshingKnee_35: -1400710978
+      garan.threshingKnee_36: 214204026
+      garan.threshingKnee_37: 982762821
+      garan.threshingKnee_38: 88181449
+      garan.threshingKnee_39: -2071295045
+      garan.threshingKnee_40: -72432777
+      garan.threshingKnee_41: -1000404905
+      garan.threshingKnee_42: 1142808895
+      garan.threshingKnee_43: 795013381
+      garan.threshingKnee_44: 210086599
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

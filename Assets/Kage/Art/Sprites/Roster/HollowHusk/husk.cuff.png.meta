@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: husk.cuff_00
       rect:
         serializedVersion: 2
-        x: 2004
-        y: 1448
-        width: 404
-        height: 480
+        x: 688
+        y: 250
+        width: 202
+        height: 240
       alignment: 9
       pivot: {x: 0.45049506, y: 0.0047916668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: husk.cuff_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1440
-        width: 400
-        height: 488
+        x: 2
+        y: 2
+        width: 200
+        height: 244
       alignment: 9
       pivot: {x: 0.4275, y: 0.008811476}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: husk.cuff_02
       rect:
         serializedVersion: 2
-        x: 408
-        y: 1440
-        width: 392
-        height: 488
+        x: 412
+        y: 2
+        width: 194
+        height: 242
       alignment: 9
-      pivot: {x: 0.42857143, y: 0.0026639344}
+      pivot: {x: 0.4458763, y: 0.008884298}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: husk.cuff_03
       rect:
         serializedVersion: 2
-        x: 804
-        y: 1444
-        width: 388
-        height: 484
+        x: 240
+        y: 250
+        width: 220
+        height: 240
       alignment: 9
-      pivot: {x: 0.4458763, y: 0.008884298}
+      pivot: {x: 0.52272725, y: 0.006875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: husk.cuff_04
       rect:
         serializedVersion: 2
-        x: 2412
-        y: 1448
-        width: 440
-        height: 480
+        x: 464
+        y: 250
+        width: 220
+        height: 240
       alignment: 9
-      pivot: {x: 0.52272725, y: 0.006875}
+      pivot: {x: 0.52272725, y: 0.008958333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: husk.cuff_05
       rect:
         serializedVersion: 2
-        x: 2856
-        y: 1448
-        width: 440
-        height: 480
+        x: 440
+        y: 494
+        width: 220
+        height: 238
       alignment: 9
-      pivot: {x: 0.52272725, y: 0.008958333}
+      pivot: {x: 0.5204545, y: 0.0027310925}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: husk.cuff_06
       rect:
         serializedVersion: 2
-        x: 1748
-        y: 960
-        width: 440
-        height: 476
+        x: 664
+        y: 494
+        width: 220
+        height: 238
       alignment: 9
-      pivot: {x: 0.52272725, y: 0.0027310925}
+      pivot: {x: 0.5204545, y: 0.004831933}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: husk.cuff_07
       rect:
         serializedVersion: 2
-        x: 2192
-        y: 960
-        width: 440
-        height: 476
+        x: 238
+        y: 738
+        width: 216
+        height: 236
       alignment: 9
-      pivot: {x: 0.5204545, y: 0.0027310925}
+      pivot: {x: 0.49305555, y: 0.0069915256}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: husk.cuff_08
       rect:
         serializedVersion: 2
-        x: 2636
-        y: 960
-        width: 440
-        height: 476
+        x: 610
+        y: 2
+        width: 246
+        height: 240
       alignment: 9
-      pivot: {x: 0.5204545, y: 0.004831933}
+      pivot: {x: 0.597561, y: 0.0047916668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: husk.cuff_09
       rect:
         serializedVersion: 2
-        x: 856
-        y: 480
-        width: 432
-        height: 472
+        x: 844
+        y: 738
+        width: 228
+        height: 234
       alignment: 9
-      pivot: {x: 0.49305555, y: 0.0069915256}
+      pivot: {x: 0.40789473, y: 0.009188035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: husk.cuff_10
       rect:
         serializedVersion: 2
-        x: 3300
-        y: 1448
-        width: 492
-        height: 480
+        x: 2
+        y: 1216
+        width: 218
+        height: 226
       alignment: 9
-      pivot: {x: 0.597561, y: 0.0047916668}
+      pivot: {x: 0.3440367, y: 0.0050884956}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: husk.cuff_11
       rect:
         serializedVersion: 2
-        x: 2524
-        y: 484
-        width: 456
-        height: 468
+        x: 224
+        y: 1216
+        width: 218
+        height: 226
       alignment: 9
-      pivot: {x: 0.40789473, y: 0.009188035}
+      pivot: {x: 0.3417431, y: 0.0028761062}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: husk.cuff_12
       rect:
         serializedVersion: 2
-        x: 1676
-        y: 20
-        width: 436
-        height: 452
+        x: 446
+        y: 1216
+        width: 218
+        height: 226
       alignment: 9
-      pivot: {x: 0.3440367, y: 0.0050884956}
+      pivot: {x: 0.3417431, y: 0.0028761062}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: husk.cuff_13
       rect:
         serializedVersion: 2
-        x: 2116
-        y: 20
-        width: 436
-        height: 452
+        x: 668
+        y: 1216
+        width: 218
+        height: 226
       alignment: 9
-      pivot: {x: 0.3417431, y: 0.0028761062}
+      pivot: {x: 0.3417431, y: 0.0050884956}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: husk.cuff_14
       rect:
         serializedVersion: 2
-        x: 2556
-        y: 20
-        width: 436
-        height: 452
+        x: 860
+        y: 978
+        width: 216
+        height: 228
       alignment: 9
-      pivot: {x: 0.3417431, y: 0.0028761062}
+      pivot: {x: 0.3402778, y: 0.007236842}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: husk.cuff_15
       rect:
         serializedVersion: 2
-        x: 2996
-        y: 20
-        width: 436
-        height: 452
+        x: 644
+        y: 978
+        width: 212
+        height: 232
       alignment: 9
-      pivot: {x: 0.3417431, y: 0.0050884956}
+      pivot: {x: 0.3443396, y: 0.0049568964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,76 +480,10 @@ TextureImporter:
       name: husk.cuff_16
       rect:
         serializedVersion: 2
-        x: 3436
-        y: 20
-        width: 436
-        height: 452
-      alignment: 9
-      pivot: {x: 0.33944955, y: 0.0028761062}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6f1c25e965c9ce54ba0cd5625fb7e97d
-      internalID: 1655690034
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.cuff_17
-      rect:
-        serializedVersion: 2
-        x: 1240
-        y: 16
-        width: 432
-        height: 456
-      alignment: 9
-      pivot: {x: 0.3402778, y: 0.007236842}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 32274fbcdacc6cd4ab6cd54525f995d9
-      internalID: 1472993066
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.cuff_18
-      rect:
-        serializedVersion: 2
-        x: 812
-        y: 8
-        width: 424
-        height: 464
-      alignment: 9
-      pivot: {x: 0.3443396, y: 0.0049568964}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 88c949d428d8e2b48bfdddba72667705
-      internalID: -2087124939
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.cuff_19
-      rect:
-        serializedVersion: 2
-        x: 1292
-        y: 480
-        width: 464
-        height: 472
+        x: 2
+        y: 738
+        width: 232
+        height: 236
       alignment: 9
       pivot: {x: 0.44181034, y: 0.0091101695}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 803f90c3e95126c43ba68313a56743fb
-      internalID: -1305252685
+      spriteID: 8c50a24f1a5b9434c97d4f437ceb9745
+      internalID: -726912878
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_20
+      name: husk.cuff_17
       rect:
         serializedVersion: 2
-        x: 3080
-        y: 960
-        width: 472
-        height: 476
+        x: 200
+        y: 494
+        width: 236
+        height: 238
       alignment: 9
       pivot: {x: 0.5084746, y: 0.006932773}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4656f7f352af1cc4f834e76e25094c16
-      internalID: 1614516888
+      spriteID: b5a0461172224c54697345afe15577b8
+      internalID: 654300648
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_21
+      name: husk.cuff_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 956
-        width: 468
-        height: 480
+        x: 860
+        y: 2
+        width: 234
+        height: 240
       alignment: 9
       pivot: {x: 0.5555556, y: 0.008958333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4c29c38c89df4a643897bb41067cd1c8
-      internalID: 232170003
+      spriteID: 7789b16fd749e67448095044539317d8
+      internalID: 1223141767
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_22
+      name: husk.cuff_19
       rect:
         serializedVersion: 2
-        x: 476
-        y: 956
-        width: 468
-        height: 480
+        x: 2
+        y: 250
+        width: 234
+        height: 240
       alignment: 9
       pivot: {x: 0.5576923, y: 0.0027083333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 42f543cd687666b48b3242fc60bea495
-      internalID: -795706772
+      spriteID: 71960059a845ac0498dd72dc98985f12
+      internalID: -565575203
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_23
+      name: husk.cuff_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 476
-        width: 464
-        height: 476
-      alignment: 9
-      pivot: {x: 0.51939654, y: 0.004831933}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d72491491ff31824c8b6a5ba8778d783
-      internalID: -1373178164
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.cuff_24
-      rect:
-        serializedVersion: 2
-        x: 2984
-        y: 484
-        width: 444
-        height: 468
+        x: 2
+        y: 978
+        width: 222
+        height: 234
       alignment: 9
       pivot: {x: 0.48423424, y: 0.0027777778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ef5bb61eb05cf543b07e383729c95e2
-      internalID: 1186677771
+      spriteID: 0879bda2678c73541876c281d853f81e
+      internalID: 1217001982
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_25
+      name: husk.cuff_21
       rect:
         serializedVersion: 2
-        x: 3432
-        y: 484
-        width: 424
-        height: 468
+        x: 228
+        y: 978
+        width: 212
+        height: 234
       alignment: 9
       pivot: {x: 0.4551887, y: 0.00491453}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 347d0011112cb3c47835bc1aaac929b0
-      internalID: 1291162767
+      spriteID: db09fec0fe6bda149a2c85e937db680e
+      internalID: -1770813928
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_26
+      name: husk.cuff_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 408
-        height: 468
-      alignment: 9
-      pivot: {x: 0.42892158, y: 0.0027777778}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 997d3ad1a9f50234ba58acabc234046c
-      internalID: 442397748
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.cuff_27
-      rect:
-        serializedVersion: 2
-        x: 416
-        y: 4
-        width: 392
-        height: 468
+        x: 444
+        y: 978
+        width: 196
+        height: 234
       alignment: 9
       pivot: {x: 0.4030612, y: 0.0027777778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d64340693b2b0148a340699acc0b811
-      internalID: -896280918
+      spriteID: 940adcc77e5446d48a5cce29faad334a
+      internalID: -1664842315
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_28
+      name: husk.cuff_23
       rect:
         serializedVersion: 2
-        x: 1760
-        y: 480
-        width: 380
-        height: 472
+        x: 458
+        y: 738
+        width: 190
+        height: 236
       alignment: 9
       pivot: {x: 0.3868421, y: 0.0091101695}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3039e10746e85c94b8880cf6a75854c3
-      internalID: 510303622
+      spriteID: bbaf0871978e1b544bd3e14a97076333
+      internalID: 1176265803
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_29
+      name: husk.cuff_24
       rect:
         serializedVersion: 2
-        x: 2144
-        y: 480
-        width: 376
-        height: 472
+        x: 652
+        y: 738
+        width: 188
+        height: 236
       alignment: 9
       pivot: {x: 0.38031915, y: 0.0091101695}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 49b492aaab911bc40ba3cc8e885fe7df
-      internalID: 1508747798
+      spriteID: 6617e4d5a9421bd45aa73e63012e53b2
+      internalID: -1073866211
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_30
+      name: husk.cuff_25
       rect:
         serializedVersion: 2
-        x: 472
-        y: 476
-        width: 380
-        height: 476
+        x: 888
+        y: 494
+        width: 190
+        height: 238
       alignment: 9
       pivot: {x: 0.38421053, y: 0.009033614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: adf601b158cf97a40bdf6f3be697a78c
-      internalID: 236278577
+      spriteID: 657ab1db8e955cd409d1079944feb682
+      internalID: -1371715438
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_31
+      name: husk.cuff_26
       rect:
         serializedVersion: 2
-        x: 948
-        y: 956
-        width: 388
-        height: 480
+        x: 2
+        y: 494
+        width: 194
+        height: 240
       alignment: 9
       pivot: {x: 0.39948454, y: 0.0047916668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61e090fd2af691b488c7982adff26f17
-      internalID: 1388470217
+      spriteID: 39d002b36db227a489cd3296c5006f3e
+      internalID: -572267795
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_32
+      name: husk.cuff_27
       rect:
         serializedVersion: 2
-        x: 1196
-        y: 1444
-        width: 396
-        height: 484
-      alignment: 9
-      pivot: {x: 0.41919193, y: 0.004752066}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9163bc10b48038e4cb7fe8cf18b95c8b
-      internalID: -1600183677
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.cuff_33
-      rect:
-        serializedVersion: 2
-        x: 1596
-        y: 1444
-        width: 404
-        height: 484
+        x: 206
+        y: 2
+        width: 202
+        height: 242
       alignment: 9
       pivot: {x: 0.43811882, y: 0.006818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59162a40f070bb44a8204db2814aba98
-      internalID: 613411204
+      spriteID: e4f46077ef83a2f4b951b0e949e95e20
+      internalID: -545048509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.cuff_34
+      name: husk.cuff_28
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 956
-        width: 404
-        height: 480
+        x: 894
+        y: 250
+        width: 202
+        height: 240
       alignment: 9
       pivot: {x: 0.4579208, y: 0.006875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,8 +756,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d21364f9225319d489ec1a010e1341f7
-      internalID: 1450890731
+      spriteID: ed9e8133314305c4994fa7aabe7bb9ff
+      internalID: 1969081411
       vertices: []
       indices: 
       edges: []
@@ -911,25 +792,19 @@ TextureImporter:
       husk.cuff_13: 1896588517
       husk.cuff_14: -691708958
       husk.cuff_15: 2081829222
-      husk.cuff_16: 1655690034
-      husk.cuff_17: 1472993066
-      husk.cuff_18: -2087124939
-      husk.cuff_19: -1305252685
-      husk.cuff_20: 1614516888
-      husk.cuff_21: 232170003
-      husk.cuff_22: -795706772
-      husk.cuff_23: -1373178164
-      husk.cuff_24: 1186677771
-      husk.cuff_25: 1291162767
-      husk.cuff_26: 442397748
-      husk.cuff_27: -896280918
-      husk.cuff_28: 510303622
-      husk.cuff_29: 1508747798
-      husk.cuff_30: 236278577
-      husk.cuff_31: 1388470217
-      husk.cuff_32: -1600183677
-      husk.cuff_33: 613411204
-      husk.cuff_34: 1450890731
+      husk.cuff_16: -726912878
+      husk.cuff_17: 654300648
+      husk.cuff_18: 1223141767
+      husk.cuff_19: -565575203
+      husk.cuff_20: 1217001982
+      husk.cuff_21: -1770813928
+      husk.cuff_22: -1664842315
+      husk.cuff_23: 1176265803
+      husk.cuff_24: -1073866211
+      husk.cuff_25: -1371715438
+      husk.cuff_26: -572267795
+      husk.cuff_27: -545048509
+      husk.cuff_28: 1969081411
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

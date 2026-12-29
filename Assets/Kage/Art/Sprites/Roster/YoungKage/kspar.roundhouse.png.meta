@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kspar.roundhouse_00
       rect:
         serializedVersion: 2
-        x: 1608
-        y: 416
-        width: 288
-        height: 404
+        x: 1528
+        y: 2
+        width: 144
+        height: 202
       alignment: 9
       pivot: {x: 0.48958334, y: 0.014851485}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: kspar.roundhouse_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 280
-        height: 404
+        x: 1976
+        y: 2
+        width: 146
+        height: 196
       alignment: 9
-      pivot: {x: 0.5214286, y: 0.00990099}
+      pivot: {x: 0.5479452, y: 0.010204081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: kspar.roundhouse_02
       rect:
         serializedVersion: 2
-        x: 872
-        y: 16
-        width: 292
-        height: 392
+        x: 1820
+        y: 2
+        width: 152
+        height: 196
       alignment: 9
-      pivot: {x: 0.5479452, y: 0.010204081}
+      pivot: {x: 0.6184211, y: 0.010204081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kspar.roundhouse_03
       rect:
         serializedVersion: 2
-        x: 1476
-        y: 20
-        width: 300
-        height: 388
+        x: 508
+        y: 2
+        width: 172
+        height: 206
       alignment: 9
-      pivot: {x: 0.57, y: 0.010309278}
+      pivot: {x: 0.5755814, y: 0.014563107}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kspar.roundhouse_04
       rect:
         serializedVersion: 2
-        x: 1780
-        y: 20
-        width: 304
-        height: 388
+        x: 292
+        y: 2
+        width: 212
+        height: 206
       alignment: 9
-      pivot: {x: 0.59539473, y: 0.010309278}
+      pivot: {x: 0.49056605, y: 0.014563107}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kspar.roundhouse_05
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 16
-        width: 304
-        height: 392
+        x: 684
+        y: 2
+        width: 212
+        height: 204
       alignment: 9
-      pivot: {x: 0.6184211, y: 0.010204081}
+      pivot: {x: 0.48820755, y: 0.007352941}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kspar.roundhouse_06
       rect:
         serializedVersion: 2
-        x: 288
-        y: 8
-        width: 296
-        height: 400
+        x: 1114
+        y: 2
+        width: 208
+        height: 204
       alignment: 9
-      pivot: {x: 0.6418919, y: 0.0075}
+      pivot: {x: 0.4903846, y: 0.012254902}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kspar.roundhouse_07
       rect:
         serializedVersion: 2
-        x: 1272
-        y: 1240
-        width: 320
-        height: 408
+        x: 900
+        y: 2
+        width: 210
+        height: 204
       alignment: 9
-      pivot: {x: 0.596875, y: 0.012254902}
+      pivot: {x: 0.4738095, y: 0.012254902}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kspar.roundhouse_08
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 1664
-        width: 344
-        height: 412
+        x: 1326
+        y: 2
+        width: 198
+        height: 204
       alignment: 9
-      pivot: {x: 0.5755814, y: 0.014563107}
+      pivot: {x: 0.49747476, y: 0.007352941}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kspar.roundhouse_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1236
-        width: 408
-        height: 412
+        x: 122
+        y: 2
+        width: 166
+        height: 208
       alignment: 9
-      pivot: {x: 0.502451, y: 0.012135922}
+      pivot: {x: 0.57831323, y: 0.012019231}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kspar.roundhouse_10
       rect:
         serializedVersion: 2
-        x: 416
-        y: 1236
-        width: 424
-        height: 412
+        x: 2
+        y: 2
+        width: 116
+        height: 210
       alignment: 9
-      pivot: {x: 0.49056605, y: 0.014563107}
+      pivot: {x: 0.5862069, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,384 +370,10 @@ TextureImporter:
       name: kspar.roundhouse_11
       rect:
         serializedVersion: 2
-        x: 844
-        y: 1236
-        width: 424
-        height: 412
-      alignment: 9
-      pivot: {x: 0.49056605, y: 0.014563107}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a8d4b410811051248bac7a85bea75cbf
-      internalID: -2049809399
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_12
-      rect:
-        serializedVersion: 2
-        x: 1596
-        y: 1240
-        width: 424
-        height: 408
-      alignment: 9
-      pivot: {x: 0.49056605, y: 0.007352941}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6527062157f5c2c4f8968c8ed5b38458
-      internalID: -851915779
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_13
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 824
-        width: 424
-        height: 408
-      alignment: 9
-      pivot: {x: 0.48820755, y: 0.007352941}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8a6815f70596e4246a43faac32048d61
-      internalID: -253397275
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_14
-      rect:
-        serializedVersion: 2
-        x: 432
-        y: 824
-        width: 420
-        height: 408
-      alignment: 9
-      pivot: {x: 0.4904762, y: 0.009803922}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f3d6fe4649dfe1848aea6ff7af7b3492
-      internalID: 49368013
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_15
-      rect:
-        serializedVersion: 2
-        x: 856
-        y: 824
-        width: 416
-        height: 408
-      alignment: 9
-      pivot: {x: 0.4903846, y: 0.012254902}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bbc881411dae7384f81d511825b8a1a1
-      internalID: -914137897
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_16
-      rect:
-        serializedVersion: 2
-        x: 1276
-        y: 824
-        width: 416
-        height: 408
-      alignment: 9
-      pivot: {x: 0.48557693, y: 0.012254902}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 23d39646d86da9c42932facfbdc4be95
-      internalID: 5323502
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_17
-      rect:
-        serializedVersion: 2
-        x: 1696
-        y: 824
-        width: 420
-        height: 408
-      alignment: 9
-      pivot: {x: 0.4738095, y: 0.012254902}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 417f773c588279049b238d37ed049386
-      internalID: 514779130
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_18
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 412
-        width: 428
-        height: 408
-      alignment: 9
-      pivot: {x: 0.4509346, y: 0.009803922}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ac240cb18bc4181478c49622da196ba3
-      internalID: -620874340
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_19
-      rect:
-        serializedVersion: 2
-        x: 436
-        y: 412
-        width: 420
-        height: 408
-      alignment: 9
-      pivot: {x: 0.4595238, y: 0.009803922}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c025c551b2f17ab448c9e2fecdf2bba6
-      internalID: 1423462239
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_20
-      rect:
-        serializedVersion: 2
-        x: 860
-        y: 412
-        width: 396
-        height: 408
-      alignment: 9
-      pivot: {x: 0.49747476, y: 0.007352941}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e2f1569ed4291db46afba5866c17d13e
-      internalID: 1693491299
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_21
-      rect:
-        serializedVersion: 2
-        x: 1260
-        y: 412
-        width: 344
-        height: 408
-      alignment: 9
-      pivot: {x: 0.5755814, y: 0.009803922}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4f0f0de4ed1582a4bb75e68cf14f0d5f
-      internalID: 334130090
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_22
-      rect:
-        serializedVersion: 2
-        x: 1044
-        y: 1660
-        width: 332
-        height: 416
-      alignment: 9
-      pivot: {x: 0.57831323, y: 0.012019231}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f41f9a7a2b8a52d489737063c0edb27e
-      internalID: -804048979
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_23
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1652
-        width: 292
-        height: 424
-      alignment: 9
-      pivot: {x: 0.6130137, y: 0.009433962}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8bca098b249581a4a96031b66f679f50
-      internalID: 692878046
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_24
-      rect:
-        serializedVersion: 2
-        x: 300
-        y: 1652
-        width: 244
-        height: 424
-      alignment: 9
-      pivot: {x: 0.65983605, y: 0.007075472}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8f389bb37726f3540a7ba5134ef50c24
-      internalID: -197974205
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_25
-      rect:
-        serializedVersion: 2
-        x: 808
-        y: 1656
-        width: 232
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5862069, y: 0.007142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b3df03737d2f46b4dba7eee74b9ed973
-      internalID: 1504637829
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_26
-      rect:
-        serializedVersion: 2
-        x: 548
-        y: 1652
-        width: 256
-        height: 424
-      alignment: 9
-      pivot: {x: 0.55859375, y: 0.014150944}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 67880a15b4979d040a50247602c3186c
-      internalID: 1507148925
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_27
-      rect:
-        serializedVersion: 2
-        x: 1380
-        y: 1660
-        width: 268
-        height: 416
-      alignment: 9
-      pivot: {x: 0.5261194, y: 0.014423077}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2241bff8f08cfd3429e87a5ff7829801
-      internalID: 320695352
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.roundhouse_28
-      rect:
-        serializedVersion: 2
-        x: 588
-        y: 8
-        width: 280
-        height: 400
+        x: 1676
+        y: 2
+        width: 140
+        height: 200
       alignment: 9
       pivot: {x: 0.49642858, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,8 +382,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d4c24bd71e16d241bc66bf1c59a04f8
-      internalID: -1641904821
+      spriteID: a8d4b410811051248bac7a85bea75cbf
+      internalID: -2049809399
       vertices: []
       indices: 
       edges: []
@@ -775,23 +414,6 @@ TextureImporter:
       kspar.roundhouse_09: -1115205705
       kspar.roundhouse_10: 1331485723
       kspar.roundhouse_11: -2049809399
-      kspar.roundhouse_12: -851915779
-      kspar.roundhouse_13: -253397275
-      kspar.roundhouse_14: 49368013
-      kspar.roundhouse_15: -914137897
-      kspar.roundhouse_16: 5323502
-      kspar.roundhouse_17: 514779130
-      kspar.roundhouse_18: -620874340
-      kspar.roundhouse_19: 1423462239
-      kspar.roundhouse_20: 1693491299
-      kspar.roundhouse_21: 334130090
-      kspar.roundhouse_22: -804048979
-      kspar.roundhouse_23: 692878046
-      kspar.roundhouse_24: -197974205
-      kspar.roundhouse_25: 1504637829
-      kspar.roundhouse_26: 1507148925
-      kspar.roundhouse_27: 320695352
-      kspar.roundhouse_28: -1641904821
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kick1_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1156
-        width: 272
-        height: 404
+        x: 956
+        y: 2
+        width: 136
+        height: 202
       alignment: 9
       pivot: {x: 0.52205884, y: 0.012376238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kick1_01
       rect:
         serializedVersion: 2
-        x: 1252
-        y: 1572
-        width: 304
-        height: 408
+        x: 314
+        y: 2
+        width: 152
+        height: 204
       alignment: 9
       pivot: {x: 0.5263158, y: 0.012254902}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: kick1_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1564
-        width: 344
-        height: 416
+        x: 2
+        y: 2
+        width: 172
+        height: 208
       alignment: 9
       pivot: {x: 0.5377907, y: 0.012019231}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: kick1_03
       rect:
         serializedVersion: 2
-        x: 352
-        y: 1568
-        width: 380
-        height: 412
+        x: 750
+        y: 2
+        width: 202
+        height: 202
       alignment: 9
-      pivot: {x: 0.54473686, y: 0.009708738}
+      pivot: {x: 0.54950494, y: 0.012376238}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kick1_04
       rect:
         serializedVersion: 2
-        x: 280
-        y: 1156
-        width: 404
-        height: 404
+        x: 142
+        y: 214
+        width: 212
+        height: 200
       alignment: 9
-      pivot: {x: 0.54950494, y: 0.012376238}
+      pivot: {x: 0.5448113, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kick1_05
       rect:
         serializedVersion: 2
-        x: 964
-        y: 1160
-        width: 424
-        height: 400
+        x: 650
+        y: 214
+        width: 220
+        height: 196
       alignment: 9
-      pivot: {x: 0.5448113, y: 0.015}
+      pivot: {x: 0.5318182, y: 0.010204081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kick1_06
       rect:
         serializedVersion: 2
-        x: 1728
-        y: 1164
-        width: 432
-        height: 396
+        x: 874
+        y: 214
+        width: 218
+        height: 194
       alignment: 9
-      pivot: {x: 0.537037, y: 0.012626262}
+      pivot: {x: 0.53669727, y: 0.0077319588}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kick1_07
       rect:
         serializedVersion: 2
-        x: 244
-        y: 760
-        width: 440
-        height: 392
+        x: 184
+        y: 420
+        width: 216
+        height: 192
       alignment: 9
-      pivot: {x: 0.5318182, y: 0.010204081}
+      pivot: {x: 0.5416667, y: 0.010416667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kick1_08
       rect:
         serializedVersion: 2
-        x: 688
-        y: 764
-        width: 436
-        height: 388
+        x: 404
+        y: 420
+        width: 216
+        height: 190
       alignment: 9
-      pivot: {x: 0.53669727, y: 0.0077319588}
+      pivot: {x: 0.5416667, y: 0.013157895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kick1_09
       rect:
         serializedVersion: 2
-        x: 1744
-        y: 768
-        width: 432
-        height: 384
+        x: 624
+        y: 420
+        width: 214
+        height: 188
       alignment: 9
-      pivot: {x: 0.5416667, y: 0.010416667}
+      pivot: {x: 0.5490654, y: 0.013297873}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kick1_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 372
-        width: 432
-        height: 380
+        x: 480
+        y: 618
+        width: 208
+        height: 180
       alignment: 9
-      pivot: {x: 0.5416667, y: 0.013157895}
+      pivot: {x: 0.55288464, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kick1_11
       rect:
         serializedVersion: 2
-        x: 440
-        y: 376
-        width: 428
-        height: 376
+        x: 692
+        y: 618
+        width: 204
+        height: 180
       alignment: 9
-      pivot: {x: 0.5490654, y: 0.013297873}
+      pivot: {x: 0.5612745, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kick1_12
       rect:
         serializedVersion: 2
-        x: 400
-        y: 8
-        width: 424
-        height: 360
+        x: 900
+        y: 618
+        width: 202
+        height: 180
       alignment: 9
-      pivot: {x: 0.5518868, y: 0.008333334}
+      pivot: {x: 0.56435645, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,98 +414,10 @@ TextureImporter:
       name: kick1_13
       rect:
         serializedVersion: 2
-        x: 828
-        y: 8
-        width: 416
-        height: 360
-      alignment: 9
-      pivot: {x: 0.55288464, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d352a44dd7440d14283905f6f05bf029
-      internalID: 788499473
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kick1_14
-      rect:
-        serializedVersion: 2
-        x: 1248
-        y: 8
-        width: 408
-        height: 360
-      alignment: 9
-      pivot: {x: 0.5612745, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0482b5474803df54db595a350d40f422
-      internalID: 925635813
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kick1_15
-      rect:
-        serializedVersion: 2
-        x: 1660
-        y: 8
-        width: 404
-        height: 360
-      alignment: 9
-      pivot: {x: 0.56435645, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8bc8b81dbcdd61d40bf22336f0c866fa
-      internalID: -702191084
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kick1_16
-      rect:
-        serializedVersion: 2
-        x: 1804
-        y: 388
-        width: 396
-        height: 364
-      alignment: 9
-      pivot: {x: 0.5707071, y: 0.016483517}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2feef391e0a4f454e99a043afd2ccbb4
-      internalID: 1019507005
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kick1_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 392
-        height: 364
+        x: 280
+        y: 618
+        width: 196
+        height: 182
       alignment: 9
       pivot: {x: 0.5714286, y: 0.008241759}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d41c6ff86af3aa742a62c5675fc2387b
-      internalID: -574862504
+      spriteID: 6f315c12250dc2d49a928153e2381d91
+      internalID: 728131391
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kick1_18
+      name: kick1_14
       rect:
         serializedVersion: 2
-        x: 872
-        y: 376
-        width: 380
-        height: 376
+        x: 842
+        y: 420
+        width: 190
+        height: 188
       alignment: 9
       pivot: {x: 0.56842107, y: 0.013297873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1397cd76eea44454d95b4bf1ff44e4c4
-      internalID: -765716451
+      spriteID: bde07e4fa6d19194cac28dca06bc35ae
+      internalID: -1927312295
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kick1_19
+      name: kick1_15
       rect:
         serializedVersion: 2
-        x: 1128
-        y: 764
-        width: 356
-        height: 388
+        x: 2
+        y: 420
+        width: 178
+        height: 194
       alignment: 9
       pivot: {x: 0.57865167, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93b7aafc31c0a2a48891c3e7281812c0
-      internalID: 318460796
+      spriteID: 3ae39b8495c5b634d82092fffecb9962
+      internalID: -1723375520
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kick1_20
+      name: kick1_16
       rect:
         serializedVersion: 2
-        x: 1392
-        y: 1160
-        width: 332
-        height: 400
+        x: 358
+        y: 214
+        width: 166
+        height: 200
       alignment: 9
       pivot: {x: 0.5572289, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a1f95e46b245474989651755ef81dce
-      internalID: 329907649
+      spriteID: 36745146ef19c8d46a6ef065dfb19523
+      internalID: -1311724198
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kick1_21
+      name: kick1_17
       rect:
         serializedVersion: 2
-        x: 1560
-        y: 1572
-        width: 296
-        height: 408
+        x: 470
+        y: 2
+        width: 148
+        height: 204
       alignment: 9
       pivot: {x: 0.5472973, y: 0.007352941}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b4e5ecbc073a8fd49a9963325edc4bb8
-      internalID: -1264314697
+      spriteID: 7da72139cb2e49e46a59d97d7fdf4243
+      internalID: 131991838
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kick1_22
+      name: kick1_18
       rect:
         serializedVersion: 2
-        x: 1860
-        y: 1572
-        width: 248
-        height: 408
+        x: 622
+        y: 2
+        width: 124
+        height: 204
       alignment: 9
       pivot: {x: 0.54435486, y: 0.007352941}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 13b0cf109b13d7b4fa2e74cfaf42e9af
-      internalID: 531685733
+      spriteID: 55d71611b59d27641aed96c331c6b47c
+      internalID: 1441717716
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kick1_23
+      name: kick1_19
       rect:
         serializedVersion: 2
-        x: 1488
-        y: 764
-        width: 252
-        height: 388
-      alignment: 9
-      pivot: {x: 0.4722222, y: 0.010309278}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 69ad6aa6c7d5cbe43afbbd2fd859d058
-      internalID: -1325831416
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kick1_24
-      rect:
-        serializedVersion: 2
-        x: 1528
-        y: 384
-        width: 272
-        height: 368
+        x: 140
+        y: 618
+        width: 136
+        height: 184
       alignment: 9
       pivot: {x: 0.4522059, y: 0.016304348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 36a11df20e5f97243be026f2a304eaac
-      internalID: 1844050770
+      spriteID: bf4e130c91f614540bf2f4514ee680c9
+      internalID: -480554462
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kick1_25
+      name: kick1_20
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 380
-        width: 268
-        height: 372
+        x: 2
+        y: 618
+        width: 134
+        height: 186
       alignment: 9
       pivot: {x: 0.4552239, y: 0.010752688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a832b2bc2135d74394190ad2e96f34f
-      internalID: -1748721106
+      spriteID: e6eecd3f69a246248a5e9d5e6617f029
+      internalID: -26824978
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kick1_26
+      name: kick1_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 756
-        width: 236
-        height: 396
+        x: 528
+        y: 214
+        width: 118
+        height: 198
       alignment: 9
       pivot: {x: 0.529661, y: 0.01010101}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3a73e73cf022104687ff8bcb4044433
-      internalID: 1108497615
+      spriteID: b551c01b43420f4428d607fcee83d6e0
+      internalID: -2058587609
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kick1_27
+      name: kick1_22
       rect:
         serializedVersion: 2
-        x: 736
-        y: 1568
-        width: 244
-        height: 412
-      alignment: 9
-      pivot: {x: 0.52459013, y: 0.0072815535}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8337aefda3deb3f4ab9d9f5cb9f6a03e
-      internalID: 916400987
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kick1_28
-      rect:
-        serializedVersion: 2
-        x: 984
-        y: 1568
-        width: 264
-        height: 412
+        x: 178
+        y: 2
+        width: 132
+        height: 206
       alignment: 9
       pivot: {x: 0.49621212, y: 0.014563107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f85ba80c9a5c6b047b484cbf41be56c6
-      internalID: -1271185851
+      spriteID: 302b9adff684e0d449fcce0ec9d556e2
+      internalID: 153317136
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kick1_29
+      name: kick1_23
       rect:
         serializedVersion: 2
-        x: 688
-        y: 1156
-        width: 272
-        height: 404
+        x: 2
+        y: 214
+        width: 136
+        height: 202
       alignment: 9
       pivot: {x: 0.49264705, y: 0.012376238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,8 +646,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67583e5bdc58cea489e1e11dbd9fbe8d
-      internalID: -107462376
+      spriteID: 72934cbdd3b7ea742a80dcced87aeb7c
+      internalID: -151329359
       vertices: []
       indices: 
       edges: []
@@ -798,23 +679,17 @@ TextureImporter:
       kick1_10: -876185059
       kick1_11: -450559681
       kick1_12: 401620306
-      kick1_13: 788499473
-      kick1_14: 925635813
-      kick1_15: -702191084
-      kick1_16: 1019507005
-      kick1_17: -574862504
-      kick1_18: -765716451
-      kick1_19: 318460796
-      kick1_20: 329907649
-      kick1_21: -1264314697
-      kick1_22: 531685733
-      kick1_23: -1325831416
-      kick1_24: 1844050770
-      kick1_25: -1748721106
-      kick1_26: 1108497615
-      kick1_27: 916400987
-      kick1_28: -1271185851
-      kick1_29: -107462376
+      kick1_13: 728131391
+      kick1_14: -1927312295
+      kick1_15: -1723375520
+      kick1_16: -1311724198
+      kick1_17: 131991838
+      kick1_18: 1441717716
+      kick1_19: -480554462
+      kick1_20: -26824978
+      kick1_21: -2058587609
+      kick1_22: 153317136
+      kick1_23: -151329359
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: flicker.kick_00
       rect:
         serializedVersion: 2
-        x: 2368
-        y: 20
-        width: 432
-        height: 356
+        x: 1572
+        y: 200
+        width: 216
+        height: 178
       alignment: 9
       pivot: {x: 0.4652778, y: 0.014606741}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: flicker.kick_01
       rect:
         serializedVersion: 2
-        x: 1188
-        y: 8
-        width: 424
-        height: 368
+        x: 976
+        y: 200
+        width: 212
+        height: 184
       alignment: 9
       pivot: {x: 0.4740566, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: flicker.kick_02
       rect:
         serializedVersion: 2
-        x: 2456
-        y: 392
-        width: 404
-        height: 372
+        x: 1192
+        y: 200
+        width: 188
+        height: 184
       alignment: 9
-      pivot: {x: 0.4950495, y: 0.013978494}
+      pivot: {x: 0.52393615, y: 0.011413043}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: flicker.kick_03
       rect:
         serializedVersion: 2
-        x: 1616
-        y: 8
-        width: 376
-        height: 368
+        x: 1384
+        y: 200
+        width: 184
+        height: 184
       alignment: 9
-      pivot: {x: 0.52393615, y: 0.011413043}
+      pivot: {x: 0.5326087, y: 0.011413043}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: flicker.kick_04
       rect:
         serializedVersion: 2
-        x: 1996
-        y: 8
-        width: 368
-        height: 368
+        x: 412
+        y: 200
+        width: 184
+        height: 186
       alignment: 9
-      pivot: {x: 0.5326087, y: 0.011413043}
+      pivot: {x: 0.5326087, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: flicker.kick_05
       rect:
         serializedVersion: 2
-        x: 2864
-        y: 392
-        width: 368
-        height: 372
+        x: 600
+        y: 200
+        width: 184
+        height: 186
       alignment: 9
-      pivot: {x: 0.5326087, y: 0.016666668}
+      pivot: {x: 0.5298913, y: 0.013978494}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: flicker.kick_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 368
-        height: 372
+        x: 788
+        y: 200
+        width: 184
+        height: 186
       alignment: 9
-      pivot: {x: 0.5298913, y: 0.013978494}
+      pivot: {x: 0.5298913, y: 0.008602151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: flicker.kick_07
       rect:
         serializedVersion: 2
-        x: 376
-        y: 4
-        width: 368
-        height: 372
+        x: 2
+        y: 200
+        width: 184
+        height: 190
       alignment: 9
-      pivot: {x: 0.5298913, y: 0.008602151}
+      pivot: {x: 0.52717394, y: 0.01368421}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: flicker.kick_08
       rect:
         serializedVersion: 2
-        x: 1228
-        y: 384
-        width: 368
-        height: 380
+        x: 1838
+        y: 2
+        width: 208
+        height: 190
       alignment: 9
-      pivot: {x: 0.52717394, y: 0.01368421}
+      pivot: {x: 0.46394232, y: 0.008421052}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: flicker.kick_09
       rect:
         serializedVersion: 2
-        x: 764
-        y: 772
-        width: 412
-        height: 384
+        x: 602
+        y: 2
+        width: 206
+        height: 192
       alignment: 9
-      pivot: {x: 0.47087377, y: 0.0109375}
+      pivot: {x: 0.4684466, y: 0.013541667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,20 +348,20 @@ TextureImporter:
       name: flicker.kick_10
       rect:
         serializedVersion: 2
-        x: 1600
-        y: 384
-        width: 416
-        height: 380
+        x: 812
+        y: 2
+        width: 206
+        height: 192
       alignment: 9
-      pivot: {x: 0.46394232, y: 0.008421052}
+      pivot: {x: 0.4684466, y: 0.013541667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b4063253e9919e4f90fca67105f87b0
-      internalID: 1029816899
+      spriteID: b26e7b0f351bd78439a1e1e951c897a1
+      internalID: 954090566
       vertices: []
       indices: 
       edges: []
@@ -357,54 +370,10 @@ TextureImporter:
       name: flicker.kick_11
       rect:
         serializedVersion: 2
-        x: 1180
-        y: 772
-        width: 412
-        height: 384
-      alignment: 9
-      pivot: {x: 0.4684466, y: 0.013541667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7eea0e6b80bd6804ca676297f5edfd69
-      internalID: 551498656
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flicker.kick_12
-      rect:
-        serializedVersion: 2
-        x: 1596
-        y: 772
-        width: 412
-        height: 384
-      alignment: 9
-      pivot: {x: 0.4684466, y: 0.013541667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 938701eb1ac2bec408bedfff9b7b63b8
-      internalID: -521235363
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flicker.kick_13
-      rect:
-        serializedVersion: 2
-        x: 2012
-        y: 772
-        width: 412
-        height: 384
+        x: 1022
+        y: 2
+        width: 206
+        height: 192
       alignment: 9
       pivot: {x: 0.4684466, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a5f3c79eebfeee42b11ce11d4f85f02
-      internalID: -788938829
+      spriteID: d5ac8245934396541ad878ad2cf6984c
+      internalID: 1395601263
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.kick_14
+      name: flicker.kick_12
       rect:
         serializedVersion: 2
-        x: 2428
-        y: 772
-        width: 408
-        height: 384
-      alignment: 9
-      pivot: {x: 0.4730392, y: 0.0109375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9b29e36cbfdebdc489db6306bba1818a
-      internalID: -1619467715
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flicker.kick_15
-      rect:
-        serializedVersion: 2
-        x: 2840
-        y: 772
-        width: 400
-        height: 384
+        x: 1438
+        y: 2
+        width: 200
+        height: 192
       alignment: 9
       pivot: {x: 0.4825, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62b2b51d072aae54ca97688bfa5b76aa
-      internalID: -1700915955
+      spriteID: f43486d7200b4e84085c2e0733bd99d6
+      internalID: 269328794
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.kick_16
+      name: flicker.kick_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 768
-        width: 380
-        height: 388
+        x: 2
+        y: 2
+        width: 190
+        height: 194
       alignment: 9
       pivot: {x: 0.5131579, y: 0.015979381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3c7c630a707cbf4a9fd10ba82704db8
-      internalID: 1025342434
+      spriteID: caac02c8768d2014c98b093829d05d4d
+      internalID: 41364021
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.kick_17
+      name: flicker.kick_14
       rect:
         serializedVersion: 2
-        x: 388
-        y: 768
-        width: 372
-        height: 388
+        x: 196
+        y: 2
+        width: 186
+        height: 194
       alignment: 9
       pivot: {x: 0.5268817, y: 0.015979381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cede09c8e324f4c4fac55694c39d40ea
-      internalID: 800950349
+      spriteID: 63d61cb845cd20248be1efec4ab22f9f
+      internalID: -46545866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.kick_18
+      name: flicker.kick_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 380
-        width: 384
-        height: 384
+        x: 1642
+        y: 2
+        width: 192
+        height: 192
       alignment: 9
       pivot: {x: 0.5130208, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 21600c250598b814eba7c62bb9884bb2
-      internalID: 1898079943
+      spriteID: 352edc5ff9ae304489b037d9a46c8020
+      internalID: 468084250
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.kick_19
+      name: flicker.kick_16
       rect:
         serializedVersion: 2
-        x: 392
-        y: 380
-        width: 404
-        height: 384
+        x: 1232
+        y: 2
+        width: 202
+        height: 192
       alignment: 9
       pivot: {x: 0.4950495, y: 0.013541667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68051fcd46561ff459b473f6b4f3ffa8
-      internalID: -1404248064
+      spriteID: 8f1a527c00310254fac92d5294fddb0b
+      internalID: 1181750242
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.kick_20
+      name: flicker.kick_17
       rect:
         serializedVersion: 2
-        x: 800
-        y: 380
-        width: 424
-        height: 384
+        x: 386
+        y: 2
+        width: 212
+        height: 192
       alignment: 9
       pivot: {x: 0.4764151, y: 0.016145833}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d63ee932ad235447bec5c863e70d615
-      internalID: 19571391
+      spriteID: 28c3f610e815bd84bafb1a421dced72c
+      internalID: 1259825074
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.kick_21
+      name: flicker.kick_18
       rect:
         serializedVersion: 2
-        x: 2020
-        y: 384
-        width: 432
-        height: 380
-      alignment: 9
-      pivot: {x: 0.4675926, y: 0.01368421}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 338825dd0e76c5e4ea3c7c9f7ac832e6
-      internalID: -1831053498
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flicker.kick_22
-      rect:
-        serializedVersion: 2
-        x: 748
-        y: 4
-        width: 436
-        height: 372
+        x: 190
+        y: 200
+        width: 218
+        height: 186
       alignment: 9
       pivot: {x: 0.46330276, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b2c0f62e261ed7439ccf60b49c61399
-      internalID: 1645772485
+      spriteID: 4b4fe8c50068e8e4fbb6a033271276a5
+      internalID: 1826997661
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flicker.kick_23
+      name: flicker.kick_19
       rect:
         serializedVersion: 2
-        x: 2804
-        y: 20
-        width: 432
-        height: 356
+        x: 1792
+        y: 200
+        width: 216
+        height: 178
       alignment: 9
       pivot: {x: 0.4652778, y: 0.01741573}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 572c2dcb704226647bae581e62d4e765
-      internalID: -72025837
+      spriteID: 09806676c6e7d4d4d8f8586a6afa97fc
+      internalID: -1881760085
       vertices: []
       indices: 
       edges: []
@@ -663,20 +588,16 @@ TextureImporter:
       flicker.kick_07: -1654867364
       flicker.kick_08: -681669420
       flicker.kick_09: 229884701
-      flicker.kick_10: 1029816899
-      flicker.kick_11: 551498656
-      flicker.kick_12: -521235363
-      flicker.kick_13: -788938829
-      flicker.kick_14: -1619467715
-      flicker.kick_15: -1700915955
-      flicker.kick_16: 1025342434
-      flicker.kick_17: 800950349
-      flicker.kick_18: 1898079943
-      flicker.kick_19: -1404248064
-      flicker.kick_20: 19571391
-      flicker.kick_21: -1831053498
-      flicker.kick_22: 1645772485
-      flicker.kick_23: -72025837
+      flicker.kick_10: 954090566
+      flicker.kick_11: 1395601263
+      flicker.kick_12: 269328794
+      flicker.kick_13: 41364021
+      flicker.kick_14: -46545866
+      flicker.kick_15: 468084250
+      flicker.kick_16: 1181750242
+      flicker.kick_17: 1259825074
+      flicker.kick_18: 1826997661
+      flicker.kick_19: -1881760085
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

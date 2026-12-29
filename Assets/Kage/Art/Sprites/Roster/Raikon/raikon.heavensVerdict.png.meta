@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.heavensVerdict_00
       rect:
         serializedVersion: 2
-        x: 544
-        y: 1212
-        width: 548
-        height: 636
+        x: 1232
+        y: 1622
+        width: 274
+        height: 318
       alignment: 9
       pivot: {x: 0.580292, y: 0.010377359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.heavensVerdict_01
       rect:
         serializedVersion: 2
-        x: 3340
-        y: 616
-        width: 632
-        height: 588
+        x: 1312
+        y: 1952
+        width: 316
+        height: 294
       alignment: 9
       pivot: {x: 0.49208862, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.heavensVerdict_02
       rect:
         serializedVersion: 2
-        x: 628
-        y: 8
-        width: 648
-        height: 580
+        x: 602
+        y: 1952
+        width: 354
+        height: 296
       alignment: 9
-      pivot: {x: 0.45987654, y: 0.0062068966}
+      pivot: {x: 0.41949153, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.heavensVerdict_03
       rect:
         serializedVersion: 2
-        x: 2628
-        y: 612
-        width: 708
-        height: 592
+        x: 2
+        y: 1270
+        width: 274
+        height: 348
       alignment: 9
-      pivot: {x: 0.41949153, y: 0.009459459}
+      pivot: {x: 0.5529197, y: 0.0066091954}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.heavensVerdict_04
       rect:
         serializedVersion: 2
-        x: 2492
-        y: 3240
-        width: 548
-        height: 696
+        x: 1738
+        y: 440
+        width: 254
+        height: 422
       alignment: 9
-      pivot: {x: 0.5529197, y: 0.0066091954}
+      pivot: {x: 0.62598425, y: 0.005450237}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.heavensVerdict_05
       rect:
         serializedVersion: 2
-        x: 2240
-        y: 4744
-        width: 508
-        height: 844
+        x: 2
+        y: 2
+        width: 276
+        height: 434
       alignment: 9
-      pivot: {x: 0.62598425, y: 0.005450237}
+      pivot: {x: 0.67391306, y: 0.0052995393}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.heavensVerdict_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 6456
-        width: 552
-        height: 868
+        x: 812
+        y: 2
+        width: 278
+        height: 430
       alignment: 9
-      pivot: {x: 0.67391306, y: 0.0052995393}
+      pivot: {x: 0.6816547, y: 0.0041860463}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.heavensVerdict_07
       rect:
         serializedVersion: 2
-        x: 1612
-        y: 6464
-        width: 556
-        height: 860
+        x: 1094
+        y: 2
+        width: 278
+        height: 430
       alignment: 9
-      pivot: {x: 0.6816547, y: 0.0041860463}
+      pivot: {x: 0.6798561, y: 0.0041860463}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.heavensVerdict_08
       rect:
         serializedVersion: 2
-        x: 2172
-        y: 6464
-        width: 556
-        height: 860
+        x: 1376
+        y: 2
+        width: 278
+        height: 430
       alignment: 9
-      pivot: {x: 0.6816547, y: 0.0041860463}
+      pivot: {x: 0.6798561, y: 0.0041860463}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,10 +326,10 @@ TextureImporter:
       name: raikon.heavensVerdict_09
       rect:
         serializedVersion: 2
-        x: 2732
-        y: 6464
-        width: 556
-        height: 860
+        x: 1658
+        y: 2
+        width: 278
+        height: 430
       alignment: 9
       pivot: {x: 0.6798561, y: 0.0041860463}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.heavensVerdict_10
       rect:
         serializedVersion: 2
-        x: 3292
-        y: 6464
-        width: 556
-        height: 860
+        x: 1940
+        y: 2
+        width: 276
+        height: 430
       alignment: 9
-      pivot: {x: 0.6798561, y: 0.0041860463}
+      pivot: {x: 0.682971, y: 0.0041860463}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.heavensVerdict_11
       rect:
         serializedVersion: 2
-        x: 3852
-        y: 6464
-        width: 556
-        height: 860
+        x: 2220
+        y: 2
+        width: 276
+        height: 430
       alignment: 9
-      pivot: {x: 0.6798561, y: 0.0041860463}
+      pivot: {x: 0.682971, y: 0.0041860463}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.heavensVerdict_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5592
-        width: 552
-        height: 860
+        x: 2500
+        y: 2
+        width: 290
+        height: 428
       alignment: 9
-      pivot: {x: 0.682971, y: 0.0041860463}
+      pivot: {x: 0.6431034, y: 0.0077102804}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.heavensVerdict_13
       rect:
         serializedVersion: 2
-        x: 560
-        y: 5592
-        width: 552
-        height: 860
+        x: 1652
+        y: 872
+        width: 298
+        height: 360
       alignment: 9
-      pivot: {x: 0.682971, y: 0.0041860463}
+      pivot: {x: 0.5889262, y: 0.0063888887}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.heavensVerdict_14
       rect:
         serializedVersion: 2
-        x: 1116
-        y: 5596
-        width: 580
-        height: 856
+        x: 2178
+        y: 1270
+        width: 310
+        height: 334
       alignment: 9
-      pivot: {x: 0.6431034, y: 0.0077102804}
+      pivot: {x: 0.5322581, y: 0.008383233}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.heavensVerdict_15
       rect:
         serializedVersion: 2
-        x: 3936
-        y: 4008
-        width: 596
-        height: 720
+        x: 2
+        y: 1622
+        width: 328
+        height: 326
       alignment: 9
-      pivot: {x: 0.5889262, y: 0.0063888887}
+      pivot: {x: 0.48018292, y: 0.0070552146}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.heavensVerdict_16
       rect:
         serializedVersion: 2
-        x: 2956
-        y: 2544
-        width: 620
-        height: 668
+        x: 560
+        y: 872
+        width: 260
+        height: 378
       alignment: 9
-      pivot: {x: 0.5322581, y: 0.008383233}
+      pivot: {x: 0.5692308, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.heavensVerdict_17
       rect:
         serializedVersion: 2
-        x: 2020
-        y: 1868
-        width: 656
-        height: 652
+        x: 282
+        y: 2
+        width: 242
+        height: 434
       alignment: 9
-      pivot: {x: 0.48018292, y: 0.0070552146}
+      pivot: {x: 0.6136364, y: 0.007603687}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.heavensVerdict_18
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 1212
-        width: 664
-        height: 636
+        x: 528
+        y: 2
+        width: 280
+        height: 432
       alignment: 9
-      pivot: {x: 0.4548193, y: 0.008805032}
+      pivot: {x: 0.68214285, y: 0.004166667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.heavensVerdict_19
       rect:
         serializedVersion: 2
-        x: 1760
-        y: 3972
-        width: 520
-        height: 756
+        x: 296
+        y: 440
+        width: 288
+        height: 428
       alignment: 9
-      pivot: {x: 0.5692308, y: 0.0074074073}
+      pivot: {x: 0.6961806, y: 0.005373832}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: raikon.heavensVerdict_20
       rect:
         serializedVersion: 2
-        x: 560
-        y: 6456
-        width: 484
-        height: 868
+        x: 588
+        y: 440
+        width: 288
+        height: 428
       alignment: 9
-      pivot: {x: 0.6136364, y: 0.007603687}
+      pivot: {x: 0.6979167, y: 0.006542056}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: raikon.heavensVerdict_21
       rect:
         serializedVersion: 2
-        x: 1048
-        y: 6460
-        width: 560
-        height: 864
+        x: 880
+        y: 440
+        width: 288
+        height: 428
       alignment: 9
-      pivot: {x: 0.68214285, y: 0.004166667}
+      pivot: {x: 0.6979167, y: 0.006542056}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: raikon.heavensVerdict_22
       rect:
         serializedVersion: 2
-        x: 1700
-        y: 5596
-        width: 576
-        height: 856
+        x: 2794
+        y: 2
+        width: 290
+        height: 428
       alignment: 9
-      pivot: {x: 0.6961806, y: 0.005373832}
+      pivot: {x: 0.69482756, y: 0.0077102804}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: raikon.heavensVerdict_23
       rect:
         serializedVersion: 2
-        x: 2280
-        y: 5596
-        width: 576
-        height: 856
+        x: 2
+        y: 440
+        width: 290
+        height: 428
       alignment: 9
-      pivot: {x: 0.6961806, y: 0.005373832}
+      pivot: {x: 0.69482756, y: 0.0077102804}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: raikon.heavensVerdict_24
       rect:
         serializedVersion: 2
-        x: 2860
-        y: 5596
-        width: 576
-        height: 856
+        x: 1444
+        y: 440
+        width: 290
+        height: 426
       alignment: 9
-      pivot: {x: 0.6979167, y: 0.006542056}
+      pivot: {x: 0.69482756, y: 0.0042253523}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: raikon.heavensVerdict_25
       rect:
         serializedVersion: 2
-        x: 3440
-        y: 5596
-        width: 576
-        height: 856
+        x: 2
+        y: 872
+        width: 288
+        height: 394
       alignment: 9
-      pivot: {x: 0.6979167, y: 0.006542056}
+      pivot: {x: 0.6614583, y: 0.008375634}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: raikon.heavensVerdict_26
       rect:
         serializedVersion: 2
-        x: 4020
-        y: 5596
-        width: 580
-        height: 856
+        x: 960
+        y: 1622
+        width: 268
+        height: 320
       alignment: 9
-      pivot: {x: 0.69482756, y: 0.0077102804}
+      pivot: {x: 0.5970149, y: 0.0071875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: raikon.heavensVerdict_27
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4732
-        width: 580
-        height: 856
+        x: 1934
+        y: 1622
+        width: 270
+        height: 310
       alignment: 9
-      pivot: {x: 0.69482756, y: 0.0077102804}
+      pivot: {x: 0.59814817, y: 0.009032258}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: raikon.heavensVerdict_28
       rect:
         serializedVersion: 2
-        x: 1128
-        y: 4736
-        width: 580
-        height: 852
+        x: 2
+        y: 1952
+        width: 316
+        height: 302
       alignment: 9
-      pivot: {x: 0.69482756, y: 0.0042253523}
+      pivot: {x: 0.6566456, y: 0.0059602647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: raikon.heavensVerdict_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3940
-        width: 576
-        height: 788
+        x: 2208
+        y: 1622
+        width: 328
+        height: 306
       alignment: 9
-      pivot: {x: 0.6614583, y: 0.008375634}
+      pivot: {x: 0.6509146, y: 0.010784314}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: raikon.heavensVerdict_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1208
-        width: 536
-        height: 640
+        x: 2774
+        y: 1270
+        width: 338
+        height: 326
       alignment: 9
-      pivot: {x: 0.5970149, y: 0.0071875}
+      pivot: {x: 0.64053255, y: 0.0055214725}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,120 +810,10 @@ TextureImporter:
       name: raikon.heavensVerdict_31
       rect:
         serializedVersion: 2
-        x: 3280
-        y: 1228
-        width: 540
-        height: 620
-      alignment: 9
-      pivot: {x: 0.59814817, y: 0.009032258}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cefd514a53b92684dbc183e4db0a8533
-      internalID: -568594731
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_32
-      rect:
-        serializedVersion: 2
-        x: 664
-        y: 600
-        width: 632
-        height: 604
-      alignment: 9
-      pivot: {x: 0.6566456, y: 0.0059602647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5ccaa6609dbe8aa42bcc2d7e7ddf5ecd
-      internalID: -1723566443
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_33
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 592
-        width: 656
-        height: 612
-      alignment: 9
-      pivot: {x: 0.6509146, y: 0.010784314}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a43b07a9d359abd40816c60257dc4756
-      internalID: -408003678
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_34
-      rect:
-        serializedVersion: 2
-        x: 2608
-        y: 1224
-        width: 668
-        height: 624
-      alignment: 9
-      pivot: {x: 0.63922155, y: 0.005769231}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1a3a4be01a1350d40ab9c405e44db13c
-      internalID: -1151830718
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_35
-      rect:
-        serializedVersion: 2
-        x: 2680
-        y: 1868
-        width: 676
-        height: 652
-      alignment: 9
-      pivot: {x: 0.64053255, y: 0.0055214725}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 86fe862e515930c4eba52369f6901fc5
-      internalID: 1000658228
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_36
-      rect:
-        serializedVersion: 2
-        x: 2200
-        y: 2532
-        width: 752
-        height: 680
+        x: 1094
+        y: 1270
+        width: 376
+        height: 340
       alignment: 9
       pivot: {x: 0.62898934, y: 0.0052941176}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 89eb7c7e1d8bae040a67838fbdabeddc
-      internalID: -1043646294
+      spriteID: 25f9e153655fde441a8d9321da7ffa79
+      internalID: -598392540
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_37
+      name: raikon.heavensVerdict_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2524
-        width: 800
-        height: 688
+        x: 280
+        y: 1270
+        width: 400
+        height: 344
       alignment: 9
       pivot: {x: 0.61375, y: 0.0066860467}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9f1c9c13597e8b409228cd340c54a85
-      internalID: 189825737
+      spriteID: aec8dc3438a1acb49a9a937878da9355
+      internalID: -894405773
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_38
+      name: raikon.heavensVerdict_33
       rect:
         serializedVersion: 2
-        x: 828
-        y: 3220
-        width: 828
-        height: 716
-      alignment: 9
-      pivot: {x: 0.60507244, y: 0.007821229}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 654c4e884b76ba8408bf30a88ae5d685
-      internalID: 29620306
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_39
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3216
-        width: 820
-        height: 720
+        x: 1238
+        y: 872
+        width: 410
+        height: 360
       alignment: 9
       pivot: {x: 0.62317073, y: 0.0063888887}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 001fd70bbb412ce43b5bfe3d7e3a071a
-      internalID: 1012350779
+      spriteID: c07f175798847e8488d5248d462c63e0
+      internalID: -1067704159
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_40
+      name: raikon.heavensVerdict_34
       rect:
         serializedVersion: 2
-        x: 2284
-        y: 4004
-        width: 820
-        height: 724
+        x: 824
+        y: 872
+        width: 410
+        height: 362
       alignment: 9
       pivot: {x: 0.6207317, y: 0.006353591}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dbe9ef3f57d72aa4aba437ea9f814376
-      internalID: 1144696567
+      spriteID: add81177eda5f614ca4705ce0bb66fce
+      internalID: -2091678080
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_41
+      name: raikon.heavensVerdict_35
       rect:
         serializedVersion: 2
-        x: 3108
-        y: 4004
-        width: 824
-        height: 724
-      alignment: 9
-      pivot: {x: 0.6201456, y: 0.0077348067}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f311dd4ffdf180d418c6902275078b47
-      internalID: -871362546
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_42
-      rect:
-        serializedVersion: 2
-        x: 1660
-        y: 3224
-        width: 828
-        height: 712
+        x: 1954
+        y: 872
+        width: 414
+        height: 356
       alignment: 9
       pivot: {x: 0.6231884, y: 0.006460674}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eadf5d73b3b8ddb4ba28f03662b40da5
-      internalID: -2099171940
+      spriteID: 81bf8cf21d530424ca308747d960ca02
+      internalID: -1189788232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_43
+      name: raikon.heavensVerdict_36
       rect:
         serializedVersion: 2
-        x: 3044
-        y: 3240
-        width: 836
-        height: 696
+        x: 2372
+        y: 872
+        width: 418
+        height: 348
       alignment: 9
       pivot: {x: 0.6232057, y: 0.008045977}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a62cb9a7951ed84993cecfdb6d2f67e
-      internalID: 1314587623
+      spriteID: de7546421d16a9541bf0092187d1d2b5
+      internalID: -439188787
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_44
+      name: raikon.heavensVerdict_37
       rect:
         serializedVersion: 2
-        x: 808
-        y: 2528
-        width: 812
-        height: 684
+        x: 684
+        y: 1270
+        width: 406
+        height: 342
       alignment: 9
       pivot: {x: 0.6182266, y: 0.009649123}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d11815522fe341d45a733cf583c7d325
-      internalID: 238410394
+      spriteID: 42a5a67469c04dd4a9cea91668427a7c
+      internalID: 722017350
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_45
+      name: raikon.heavensVerdict_38
       rect:
         serializedVersion: 2
-        x: 3580
-        y: 2544
-        width: 768
-        height: 668
+        x: 1474
+        y: 1270
+        width: 384
+        height: 334
       alignment: 9
       pivot: {x: 0.61328125, y: 0.0068862275}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 02a054b390b234d45b4bcf135dce5f7c
-      internalID: 999724789
+      spriteID: 8eec39835122b2747929201cde01a4bc
+      internalID: 1551201979
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_46
+      name: raikon.heavensVerdict_39
       rect:
         serializedVersion: 2
-        x: 3908
-        y: 1876
-        width: 692
-        height: 644
+        x: 610
+        y: 1622
+        width: 346
+        height: 322
       alignment: 9
       pivot: {x: 0.6026012, y: 0.010248447}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d231da53791e2ca43afd74f7315a0804
-      internalID: 979929266
+      spriteID: f4597f115d30c7c4186ec9d6961d3731
+      internalID: 882522554
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_47
+      name: raikon.heavensVerdict_40
       rect:
         serializedVersion: 2
-        x: 3824
-        y: 1228
-        width: 584
-        height: 620
-      alignment: 9
-      pivot: {x: 0.55308217, y: 0.0074193547}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c21dd6cb901f75246a858c12bb801fed
-      internalID: 1633195152
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_48
-      rect:
-        serializedVersion: 2
-        x: 1300
-        y: 600
-        width: 552
-        height: 604
+        x: 322
+        y: 1952
+        width: 276
+        height: 302
       alignment: 9
       pivot: {x: 0.5615942, y: 0.009271523}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e3874974a206834ca82a53a4f361226
-      internalID: 960498392
+      spriteID: 514245e782a29054e9b05d764e71e5e2
+      internalID: 1148515931
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_49
+      name: raikon.heavensVerdict_41
       rect:
         serializedVersion: 2
-        x: 1232
-        y: 3944
-        width: 524
-        height: 784
+        x: 294
+        y: 872
+        width: 262
+        height: 392
       alignment: 9
       pivot: {x: 0.57824427, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ed6817714e23a64a835e92ac9194c5a
-      internalID: 2141859070
+      spriteID: 0c33c70a65a71864ea374ff2c412bf3f
+      internalID: -604340676
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_50
+      name: raikon.heavensVerdict_42
       rect:
         serializedVersion: 2
-        x: 3340
-        y: 4764
-        width: 520
-        height: 824
+        x: 2292
+        y: 440
+        width: 260
+        height: 412
       alignment: 9
       pivot: {x: 0.6076923, y: 0.004368932}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aaeeb4c6bc423494ab39be173369c315
-      internalID: 1730323984
+      spriteID: 1f0c5fc94f723d349abd894d05ecbe76
+      internalID: -87441476
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_51
+      name: raikon.heavensVerdict_43
       rect:
         serializedVersion: 2
-        x: 1712
-        y: 4740
-        width: 524
-        height: 848
-      alignment: 9
-      pivot: {x: 0.639313, y: 0.0054245284}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c093c93a546f5c947a9ab01a0d80eaa2
-      internalID: 2006814826
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_52
-      rect:
-        serializedVersion: 2
-        x: 588
-        y: 4732
-        width: 536
-        height: 856
+        x: 1172
+        y: 440
+        width: 268
+        height: 428
       alignment: 9
       pivot: {x: 0.67164177, y: 0.0042056073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 494a73543687ae843a1e07d818301495
-      internalID: 361076281
+      spriteID: 31861ca5b5c46774b83471b7b1269fe6
+      internalID: 1689685968
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_53
+      name: raikon.heavensVerdict_44
       rect:
         serializedVersion: 2
-        x: 2752
-        y: 4752
-        width: 584
-        height: 836
+        x: 1996
+        y: 440
+        width: 292
+        height: 418
       alignment: 9
       pivot: {x: 0.6626712, y: 0.00430622}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0104e9b584dd51241b20f97d67c526ea
-      internalID: 1519992707
+      spriteID: f2239953c4e13494b91e91627dc189f0
+      internalID: -1993957809
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_54
+      name: raikon.heavensVerdict_45
       rect:
         serializedVersion: 2
-        x: 3864
-        y: 4776
-        width: 616
-        height: 812
+        x: 2556
+        y: 440
+        width: 308
+        height: 406
       alignment: 9
       pivot: {x: 0.64935064, y: 0.0056650247}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95d17d9bc4622904397b89e6e0917ea2
-      internalID: 1733376864
+      spriteID: c41b777eaad55df47bb935c282290f11
+      internalID: 1170839837
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_55
+      name: raikon.heavensVerdict_46
       rect:
         serializedVersion: 2
-        x: 584
-        y: 3940
-        width: 644
-        height: 788
+        x: 2868
+        y: 440
+        width: 322
+        height: 394
       alignment: 9
       pivot: {x: 0.6319876, y: 0.008375634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,42 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a8bef380ed30fd4c885a688e4c6f9e6
-      internalID: -1083809543
+      spriteID: c409eb35c3ad7c246815b074b7c00883
+      internalID: 1868766165
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_56
+      name: raikon.heavensVerdict_47
       rect:
         serializedVersion: 2
-        x: 1192
-        y: 1860
-        width: 824
-        height: 660
-      alignment: 9
-      pivot: {x: 0.48907766, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cdb1e716785616c4d9037bfbce210916
-      internalID: 2067701990
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_57
-      rect:
-        serializedVersion: 2
-        x: 1764
-        y: 1220
-        width: 840
-        height: 628
+        x: 1510
+        y: 1622
+        width: 420
+        height: 314
       alignment: 9
       pivot: {x: 0.47261906, y: 0.000955414}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4ea17a52ba4d82348a8c5335767825d4
-      internalID: -2056295752
+      spriteID: b0a0176ad35c3864e96305de7d8b8ad0
+      internalID: -180150061
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_58
+      name: raikon.heavensVerdict_48
       rect:
         serializedVersion: 2
-        x: 1856
-        y: 600
-        width: 768
-        height: 604
+        x: 2540
+        y: 1622
+        width: 384
+        height: 302
       alignment: 9
       pivot: {x: 0.44010416, y: -0.00397351}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 66f60da9891e7e14095e97b99a77d942
-      internalID: -2055137409
+      spriteID: 03b036aee91d2784c8fa62feb49af01a
+      internalID: 1220658585
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_59
+      name: raikon.heavensVerdict_49
       rect:
         serializedVersion: 2
-        x: 3976
-        y: 616
-        width: 696
-        height: 588
+        x: 960
+        y: 1952
+        width: 348
+        height: 294
       alignment: 9
       pivot: {x: 0.40086207, y: 0.0044217687}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,42 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40983e211987a714aa4c177ad010c2d8
-      internalID: 483618626
+      spriteID: bfc3d243de1524348a5ab4ca5b491e92
+      internalID: 1907537839
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_60
+      name: raikon.heavensVerdict_50
       rect:
         serializedVersion: 2
-        x: 2556
-        y: 36
-        width: 688
-        height: 552
-      alignment: 9
-      pivot: {x: 0.38517442, y: 0.0028985508}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 99c7a7c97763aae4881b7593dea8cc61
-      internalID: 1448000247
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_61
-      rect:
-        serializedVersion: 2
-        x: 3924
-        y: 40
-        width: 684
-        height: 548
+        x: 2612
+        y: 1952
+        width: 342
+        height: 274
       alignment: 9
       pivot: {x: 0.37719297, y: 0.0047445255}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,20 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3bfc7343ed5ae02469a51ea2c4b059cd
-      internalID: 521766795
+      spriteID: 9f5214a85d6a06b40b6e574d9f82c2ec
+      internalID: 639800697
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_62
+      name: raikon.heavensVerdict_51
       rect:
         serializedVersion: 2
-        x: 3248
-        y: 36
-        width: 672
-        height: 552
+        x: 2272
+        y: 1952
+        width: 336
+        height: 276
       alignment: 9
       pivot: {x: 0.36607143, y: 0.010144928}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1491,20 +1262,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30af9213cda78df4899de33cdb82b45a
-      internalID: 652118982
+      spriteID: fd60892a9f3b15040a59f539b95cf127
+      internalID: -496526335
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_63
+      name: raikon.heavensVerdict_52
       rect:
         serializedVersion: 2
-        x: 1908
-        y: 24
-        width: 644
-        height: 564
+        x: 1946
+        y: 1952
+        width: 322
+        height: 282
       alignment: 9
       pivot: {x: 0.34937888, y: 0.008156029}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,42 +1284,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f66a0a454824f049ab854eb3b3afc17
-      internalID: -903848882
+      spriteID: 4d80331e6ef2f06439311b2e97b5669d
+      internalID: -1842652948
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_64
+      name: raikon.heavensVerdict_53
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 16
-        width: 624
-        height: 572
-      alignment: 9
-      pivot: {x: 0.31730768, y: 0.008041958}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4ba94e7d596bc684eaf4dd2dcd348aa0
-      internalID: -1819530517
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_65
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 620
-        height: 584
+        x: 1632
+        y: 1952
+        width: 310
+        height: 292
       alignment: 9
       pivot: {x: 0.32903227, y: 0.011301369}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1557,20 +1306,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0959fbba620cfff47b759c76a955c690
-      internalID: -587400273
+      spriteID: 45a0b04f99d8b4343a7ea53760d0df95
+      internalID: -1412011692
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_66
+      name: raikon.heavensVerdict_54
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1852
-        width: 624
-        height: 668
+        x: 1862
+        y: 1270
+        width: 312
+        height: 334
       alignment: 9
       pivot: {x: 0.48878205, y: 0.0053892215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1579,20 +1328,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 016b95f8fd0670c41b29f9a024adbc19
-      internalID: -1044887544
+      spriteID: 027997ab382447745845c6755acdef8f
+      internalID: -754243457
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_67
+      name: raikon.heavensVerdict_55
       rect:
         serializedVersion: 2
-        x: 3884
-        y: 3240
-        width: 584
-        height: 696
+        x: 2794
+        y: 872
+        width: 292
+        height: 348
       alignment: 9
       pivot: {x: 0.5787671, y: 0.008045977}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1601,42 +1350,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d1501d28927c5aa4d93f16381588b1b6
-      internalID: 542881656
+      spriteID: 302b765ce2edc454a9826c4bb88a492a
+      internalID: -307763672
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_68
+      name: raikon.heavensVerdict_56
       rect:
         serializedVersion: 2
-        x: 1624
-        y: 2528
-        width: 572
-        height: 684
-      alignment: 9
-      pivot: {x: 0.5821678, y: 0.008187135}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51e8725932f6a9944991d7169994c6f0
-      internalID: 1965333663
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.heavensVerdict_69
-      rect:
-        serializedVersion: 2
-        x: 632
-        y: 1856
-        width: 556
-        height: 664
+        x: 2492
+        y: 1270
+        width: 278
+        height: 332
       alignment: 9
       pivot: {x: 0.58633095, y: 0.005421687}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1645,20 +1372,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4858088cf75360f40b981235ac9567df
-      internalID: 417036857
+      spriteID: cab5187ac50fdbe459f47f63d0c8e005
+      internalID: 1043747580
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.heavensVerdict_70
+      name: raikon.heavensVerdict_57
       rect:
         serializedVersion: 2
-        x: 3360
-        y: 1872
-        width: 544
-        height: 648
+        x: 334
+        y: 1622
+        width: 272
+        height: 324
       alignment: 9
       pivot: {x: 0.5882353, y: 0.008641975}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1667,8 +1394,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 603f3481ec669784883188aa758c5ee4
-      internalID: 141209407
+      spriteID: 55d8fe81df485d940b2a9650fc5ab749
+      internalID: 222743251
       vertices: []
       indices: 
       edges: []
@@ -1718,46 +1445,33 @@ TextureImporter:
       raikon.heavensVerdict_28: 230549584
       raikon.heavensVerdict_29: -962454313
       raikon.heavensVerdict_30: 1943433035
-      raikon.heavensVerdict_31: -568594731
-      raikon.heavensVerdict_32: -1723566443
-      raikon.heavensVerdict_33: -408003678
-      raikon.heavensVerdict_34: -1151830718
-      raikon.heavensVerdict_35: 1000658228
-      raikon.heavensVerdict_36: -1043646294
-      raikon.heavensVerdict_37: 189825737
-      raikon.heavensVerdict_38: 29620306
-      raikon.heavensVerdict_39: 1012350779
-      raikon.heavensVerdict_40: 1144696567
-      raikon.heavensVerdict_41: -871362546
-      raikon.heavensVerdict_42: -2099171940
-      raikon.heavensVerdict_43: 1314587623
-      raikon.heavensVerdict_44: 238410394
-      raikon.heavensVerdict_45: 999724789
-      raikon.heavensVerdict_46: 979929266
-      raikon.heavensVerdict_47: 1633195152
-      raikon.heavensVerdict_48: 960498392
-      raikon.heavensVerdict_49: 2141859070
-      raikon.heavensVerdict_50: 1730323984
-      raikon.heavensVerdict_51: 2006814826
-      raikon.heavensVerdict_52: 361076281
-      raikon.heavensVerdict_53: 1519992707
-      raikon.heavensVerdict_54: 1733376864
-      raikon.heavensVerdict_55: -1083809543
-      raikon.heavensVerdict_56: 2067701990
-      raikon.heavensVerdict_57: -2056295752
-      raikon.heavensVerdict_58: -2055137409
-      raikon.heavensVerdict_59: 483618626
-      raikon.heavensVerdict_60: 1448000247
-      raikon.heavensVerdict_61: 521766795
-      raikon.heavensVerdict_62: 652118982
-      raikon.heavensVerdict_63: -903848882
-      raikon.heavensVerdict_64: -1819530517
-      raikon.heavensVerdict_65: -587400273
-      raikon.heavensVerdict_66: -1044887544
-      raikon.heavensVerdict_67: 542881656
-      raikon.heavensVerdict_68: 1965333663
-      raikon.heavensVerdict_69: 417036857
-      raikon.heavensVerdict_70: 141209407
+      raikon.heavensVerdict_31: -598392540
+      raikon.heavensVerdict_32: -894405773
+      raikon.heavensVerdict_33: -1067704159
+      raikon.heavensVerdict_34: -2091678080
+      raikon.heavensVerdict_35: -1189788232
+      raikon.heavensVerdict_36: -439188787
+      raikon.heavensVerdict_37: 722017350
+      raikon.heavensVerdict_38: 1551201979
+      raikon.heavensVerdict_39: 882522554
+      raikon.heavensVerdict_40: 1148515931
+      raikon.heavensVerdict_41: -604340676
+      raikon.heavensVerdict_42: -87441476
+      raikon.heavensVerdict_43: 1689685968
+      raikon.heavensVerdict_44: -1993957809
+      raikon.heavensVerdict_45: 1170839837
+      raikon.heavensVerdict_46: 1868766165
+      raikon.heavensVerdict_47: -180150061
+      raikon.heavensVerdict_48: 1220658585
+      raikon.heavensVerdict_49: 1907537839
+      raikon.heavensVerdict_50: 639800697
+      raikon.heavensVerdict_51: -496526335
+      raikon.heavensVerdict_52: -1842652948
+      raikon.heavensVerdict_53: -1412011692
+      raikon.heavensVerdict_54: -754243457
+      raikon.heavensVerdict_55: -307763672
+      raikon.heavensVerdict_56: 1043747580
+      raikon.heavensVerdict_57: 222743251
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

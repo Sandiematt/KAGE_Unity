@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Block_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 828
-        width: 372
-        height: 408
+        x: 2
+        y: 2
+        width: 186
+        height: 204
       alignment: 9
       pivot: {x: 0.42204303, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Block_01
       rect:
         serializedVersion: 2
-        x: 380
-        y: 828
-        width: 368
-        height: 408
+        x: 192
+        y: 2
+        width: 184
+        height: 204
       alignment: 9
       pivot: {x: 0.42663044, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Block_02
       rect:
         serializedVersion: 2
-        x: 752
-        y: 828
-        width: 364
-        height: 408
+        x: 380
+        y: 2
+        width: 182
+        height: 204
       alignment: 9
       pivot: {x: 0.43131867, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: Block_03
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 828
-        width: 360
-        height: 408
+        x: 566
+        y: 2
+        width: 180
+        height: 204
       alignment: 9
       pivot: {x: 0.43611112, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: Block_04
       rect:
         serializedVersion: 2
-        x: 1484
-        y: 828
-        width: 356
-        height: 408
+        x: 750
+        y: 2
+        width: 178
+        height: 204
       alignment: 9
       pivot: {x: 0.44101125, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: Block_05
       rect:
         serializedVersion: 2
-        x: 1844
-        y: 828
-        width: 352
-        height: 408
+        x: 932
+        y: 2
+        width: 176
+        height: 204
       alignment: 9
       pivot: {x: 0.44602272, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: Block_06
       rect:
         serializedVersion: 2
-        x: 2200
-        y: 828
-        width: 344
-        height: 408
+        x: 1112
+        y: 2
+        width: 172
+        height: 204
       alignment: 9
       pivot: {x: 0.45639536, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: Block_07
       rect:
         serializedVersion: 2
-        x: 2548
-        y: 828
-        width: 340
-        height: 408
+        x: 1288
+        y: 2
+        width: 170
+        height: 204
       alignment: 9
       pivot: {x: 0.4617647, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,32 +304,10 @@ TextureImporter:
       name: Block_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 416
-        width: 336
-        height: 408
-      alignment: 9
-      pivot: {x: 0.4672619, y: 0.012745098}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 253ad690927f3414b85d381b8b98380f
-      internalID: 1985020292
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Block_09
-      rect:
-        serializedVersion: 2
-        x: 344
-        y: 416
-        width: 332
-        height: 408
+        x: 1462
+        y: 2
+        width: 166
+        height: 204
       alignment: 9
       pivot: {x: 0.47289157, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,20 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd917de17e550334d94dfb1128881890
-      internalID: 1890136039
+      spriteID: 9bea6491645862b4fa8496fe178a3669
+      internalID: -1617070535
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Block_10
+      name: Block_09
       rect:
         serializedVersion: 2
-        x: 680
-        y: 416
-        width: 328
-        height: 408
+        x: 1632
+        y: 2
+        width: 164
+        height: 204
       alignment: 9
       pivot: {x: 0.47865853, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d186a656eb735f744a0da7cce15e1a3e
-      internalID: -484799443
+      spriteID: f34d2b76b0e93994db0e5d6a0e12cd25
+      internalID: 1486491329
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Block_11
+      name: Block_10
       rect:
         serializedVersion: 2
-        x: 1012
-        y: 416
-        width: 324
-        height: 408
+        x: 1800
+        y: 2
+        width: 162
+        height: 204
       alignment: 9
       pivot: {x: 0.4845679, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,8 +360,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5210c1fa0fe1bfe478a3f6542acf4538
-      internalID: 1169029424
+      spriteID: 292e7e33c685070479385d594b8f0033
+      internalID: 331353649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block_11
+      rect:
+        serializedVersion: 2
+        x: 1966
+        y: 2
+        width: 160
+        height: 204
+      alignment: 9
+      pivot: {x: 0.490625, y: 0.012745098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d602fa2e0d7c5f4db4b78066369a01e
+      internalID: 338485841
       vertices: []
       indices: 
       edges: []
@@ -379,54 +392,10 @@ TextureImporter:
       name: Block_12
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 416
-        width: 320
-        height: 408
-      alignment: 9
-      pivot: {x: 0.490625, y: 0.012745098}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 530cf3338e6130b4b94255394a2ba13e
-      internalID: -2144666590
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Block_13
-      rect:
-        serializedVersion: 2
-        x: 1664
-        y: 416
-        width: 320
-        height: 408
-      alignment: 9
-      pivot: {x: 0.490625, y: 0.012745098}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 60e11a0765a3ef74db3ac7321cebb66b
-      internalID: -384007808
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Block_14
-      rect:
-        serializedVersion: 2
-        x: 1988
-        y: 416
-        width: 316
-        height: 408
+        x: 2130
+        y: 2
+        width: 158
+        height: 204
       alignment: 9
       pivot: {x: 0.49683544, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,8 +404,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3455a0c29874dc469479cf4dc32478f
-      internalID: -1631520206
+      spriteID: 310ad138f179f1145a6307d1af6679a1
+      internalID: 735807091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block_13
+      rect:
+        serializedVersion: 2
+        x: 2292
+        y: 2
+        width: 156
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5032051, y: 0.012745098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f17b0472fe2c93d4e905d3f7db2d2300
+      internalID: -2071286633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block_14
+      rect:
+        serializedVersion: 2
+        x: 2452
+        y: 2
+        width: 156
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5032051, y: 0.012745098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78606a5b562d43640b9b1ae9d9865105
+      internalID: 1952542723
       vertices: []
       indices: 
       edges: []
@@ -445,10 +458,10 @@ TextureImporter:
       name: Block_15
       rect:
         serializedVersion: 2
-        x: 2308
-        y: 416
-        width: 312
-        height: 408
+        x: 2612
+        y: 2
+        width: 156
+        height: 204
       alignment: 9
       pivot: {x: 0.5032051, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,8 +470,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1c1e12fb9be42e048ad949912f3f7ff2
-      internalID: 865652398
+      spriteID: 78337aa3248d87b4b9255d8b1d1aa831
+      internalID: 1110909975
       vertices: []
       indices: 
       edges: []
@@ -467,10 +480,10 @@ TextureImporter:
       name: Block_16
       rect:
         serializedVersion: 2
-        x: 2624
-        y: 416
-        width: 312
-        height: 408
+        x: 2772
+        y: 2
+        width: 156
+        height: 204
       alignment: 9
       pivot: {x: 0.5032051, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,8 +492,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 301e51f1a6c26064b8a946595f53ed95
-      internalID: 1815881231
+      spriteID: 0cf3d13eeb8784e40a315e6e91aaf985
+      internalID: 2036452631
       vertices: []
       indices: 
       edges: []
@@ -489,10 +502,10 @@ TextureImporter:
       name: Block_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 312
-        height: 408
+        x: 2932
+        y: 2
+        width: 156
+        height: 204
       alignment: 9
       pivot: {x: 0.5032051, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,8 +514,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ae0842dace139e428530e3ac996fe8a
-      internalID: 263551076
+      spriteID: 5f2445905efeb3744bf82f9bb7671289
+      internalID: -1622187893
       vertices: []
       indices: 
       edges: []
@@ -511,10 +524,10 @@ TextureImporter:
       name: Block_18
       rect:
         serializedVersion: 2
-        x: 320
-        y: 4
-        width: 312
-        height: 408
+        x: 3092
+        y: 2
+        width: 156
+        height: 204
       alignment: 9
       pivot: {x: 0.5032051, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,8 +536,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ed62f31ec04bc98468904d6f376cb259
-      internalID: -1589584889
+      spriteID: d40a84fe386942748bf66c169aa6ebaf
+      internalID: 287451451
       vertices: []
       indices: 
       edges: []
@@ -533,10 +546,10 @@ TextureImporter:
       name: Block_19
       rect:
         serializedVersion: 2
-        x: 636
-        y: 4
-        width: 312
-        height: 408
+        x: 3252
+        y: 2
+        width: 156
+        height: 204
       alignment: 9
       pivot: {x: 0.5032051, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c18791b7beb224948a211bf3a2a18730
-      internalID: 745315837
+      spriteID: b95f7beb5eefdcc40bea9584d1698989
+      internalID: 1523463111
       vertices: []
       indices: 
       edges: []
@@ -555,10 +568,10 @@ TextureImporter:
       name: Block_20
       rect:
         serializedVersion: 2
-        x: 952
-        y: 4
-        width: 312
-        height: 408
+        x: 3412
+        y: 2
+        width: 156
+        height: 204
       alignment: 9
       pivot: {x: 0.5032051, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,118 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fbfdf36bfb2f684419febbae52eecd1e
-      internalID: -989927028
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Block_21
-      rect:
-        serializedVersion: 2
-        x: 1268
-        y: 4
-        width: 312
-        height: 408
-      alignment: 9
-      pivot: {x: 0.5032051, y: 0.012745098}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aa3cafa9baf59b24f9e5b1838439486f
-      internalID: -1999537366
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Block_22
-      rect:
-        serializedVersion: 2
-        x: 1584
-        y: 4
-        width: 312
-        height: 408
-      alignment: 9
-      pivot: {x: 0.5032051, y: 0.012745098}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5d27620cde4987d48b34635258e74466
-      internalID: 999607841
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Block_23
-      rect:
-        serializedVersion: 2
-        x: 1900
-        y: 4
-        width: 312
-        height: 408
-      alignment: 9
-      pivot: {x: 0.5032051, y: 0.012745098}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 93b46a9e378d98b41b1beaa821f39c53
-      internalID: -1885840271
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Block_24
-      rect:
-        serializedVersion: 2
-        x: 2216
-        y: 4
-        width: 312
-        height: 408
-      alignment: 9
-      pivot: {x: 0.5032051, y: 0.012745098}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d9eb793b68352f84ea5212858d218c06
-      internalID: 668994657
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Block_25
-      rect:
-        serializedVersion: 2
-        x: 2532
-        y: 4
-        width: 312
-        height: 408
-      alignment: 9
-      pivot: {x: 0.5032051, y: 0.012745098}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6c571e696fd663b4097598bb549fe13d
-      internalID: 1726086957
+      spriteID: c0940b2c3abfece45827cccdb7f67d64
+      internalID: 2054130117
       vertices: []
       indices: 
       edges: []
@@ -705,24 +608,19 @@ TextureImporter:
       Block_05: -378775686
       Block_06: 1990608840
       Block_07: -1928375384
-      Block_08: 1985020292
-      Block_09: 1890136039
-      Block_10: -484799443
-      Block_11: 1169029424
-      Block_12: -2144666590
-      Block_13: -384007808
-      Block_14: -1631520206
-      Block_15: 865652398
-      Block_16: 1815881231
-      Block_17: 263551076
-      Block_18: -1589584889
-      Block_19: 745315837
-      Block_20: -989927028
-      Block_21: -1999537366
-      Block_22: 999607841
-      Block_23: -1885840271
-      Block_24: 668994657
-      Block_25: 1726086957
+      Block_08: -1617070535
+      Block_09: 1486491329
+      Block_10: 331353649
+      Block_11: 338485841
+      Block_12: 735807091
+      Block_13: -2071286633
+      Block_14: 1952542723
+      Block_15: 1110909975
+      Block_16: 2036452631
+      Block_17: -1622187893
+      Block_18: 287451451
+      Block_19: 1523463111
+      Block_20: 2054130117
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

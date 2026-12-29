@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shieldbearer.low_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1288
-        width: 496
-        height: 472
+        x: 2
+        y: 2
+        width: 248
+        height: 236
       alignment: 9
       pivot: {x: 0.30846775, y: 0.009533898}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: shieldbearer.low_01
       rect:
         serializedVersion: 2
-        x: 1504
-        y: 1296
-        width: 500
-        height: 464
+        x: 1010
+        y: 2
+        width: 252
+        height: 226
       alignment: 9
-      pivot: {x: 0.296, y: 0.0096982755}
+      pivot: {x: 0.28769842, y: 0.012168142}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: shieldbearer.low_02
       rect:
         serializedVersion: 2
-        x: 3008
-        y: 1308
-        width: 504
-        height: 452
+        x: 254
+        y: 242
+        width: 252
+        height: 224
       alignment: 9
-      pivot: {x: 0.28769842, y: 0.012168142}
+      pivot: {x: 0.28174603, y: 0.0078125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: shieldbearer.low_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 836
-        width: 504
-        height: 448
+        x: 498
+        y: 472
+        width: 250
+        height: 218
       alignment: 9
-      pivot: {x: 0.28174603, y: 0.0078125}
+      pivot: {x: 0.264, y: 0.014908257}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shieldbearer.low_04
       rect:
         serializedVersion: 2
-        x: 3488
-        y: 848
-        width: 500
-        height: 436
+        x: 752
+        y: 472
+        width: 246
+        height: 218
       alignment: 9
-      pivot: {x: 0.264, y: 0.014908257}
+      pivot: {x: 0.2804878, y: 0.014908257}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shieldbearer.low_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 396
-        width: 492
-        height: 436
+        x: 1018
+        y: 242
+        width: 244
+        height: 220
       alignment: 9
-      pivot: {x: 0.2804878, y: 0.014908257}
+      pivot: {x: 0.28893444, y: 0.014772727}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: shieldbearer.low_06
       rect:
         serializedVersion: 2
-        x: 1016
-        y: 844
-        width: 488
-        height: 440
+        x: 2
+        y: 472
+        width: 244
+        height: 220
       alignment: 9
-      pivot: {x: 0.28893444, y: 0.014772727}
+      pivot: {x: 0.29098362, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: shieldbearer.low_07
       rect:
         serializedVersion: 2
-        x: 1508
-        y: 844
-        width: 488
-        height: 440
+        x: 250
+        y: 472
+        width: 244
+        height: 220
       alignment: 9
-      pivot: {x: 0.29098362, y: 0.0125}
+      pivot: {x: 0.2930328, y: 0.010227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shieldbearer.low_08
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 844
-        width: 488
-        height: 440
+        x: 1002
+        y: 472
+        width: 244
+        height: 218
       alignment: 9
-      pivot: {x: 0.29098362, y: 0.0125}
+      pivot: {x: 0.2602459, y: 0.010321101}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shieldbearer.low_09
       rect:
         serializedVersion: 2
-        x: 2492
-        y: 844
-        width: 488
-        height: 440
+        x: 294
+        y: 696
+        width: 304
+        height: 198
       alignment: 9
-      pivot: {x: 0.2930328, y: 0.010227272}
+      pivot: {x: 0.27302632, y: 0.016414141}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shieldbearer.low_10
       rect:
         serializedVersion: 2
-        x: 500
-        y: 396
-        width: 488
-        height: 436
+        x: 904
+        y: 696
+        width: 308
+        height: 194
       alignment: 9
-      pivot: {x: 0.2602459, y: 0.010321101}
+      pivot: {x: 0.2775974, y: 0.011597938}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shieldbearer.low_11
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 420
-        width: 564
-        height: 412
+        x: 312
+        y: 902
+        width: 310
+        height: 192
       alignment: 9
-      pivot: {x: 0.27304965, y: 0.013349514}
+      pivot: {x: 0.28064516, y: 0.009114583}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: shieldbearer.low_12
       rect:
         serializedVersion: 2
-        x: 2684
-        y: 436
-        width: 608
-        height: 396
-      alignment: 9
-      pivot: {x: 0.27302632, y: 0.016414141}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cf73c92e9a37b8546ad15ea2523cc5ba
-      internalID: 1800870654
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.low_13
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 616
-        height: 388
-      alignment: 9
-      pivot: {x: 0.2775974, y: 0.011597938}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fd8724ede84cd2d48bd47cf5d9db6dd4
-      internalID: 1443355024
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.low_14
-      rect:
-        serializedVersion: 2
-        x: 1240
-        y: 8
-        width: 620
-        height: 384
-      alignment: 9
-      pivot: {x: 0.28064516, y: 0.009114583}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e8e7193f2f9cf7e4ea3dbcbc72f782f3
-      internalID: -1982665803
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.low_15
-      rect:
-        serializedVersion: 2
-        x: 1864
-        y: 8
-        width: 620
-        height: 384
+        x: 626
+        y: 902
+        width: 310
+        height: 192
       alignment: 9
       pivot: {x: 0.28225806, y: 0.009114583}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,42 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e611704de7bca6847ba7c7f072c906a4
-      internalID: -1332726316
+      spriteID: 2ab86caba5a906740952909aeeac9f10
+      internalID: -796741538
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.low_16
+      name: shieldbearer.low_13
       rect:
         serializedVersion: 2
-        x: 2488
-        y: 8
-        width: 620
-        height: 384
-      alignment: 9
-      pivot: {x: 0.28387097, y: 0.009114583}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 590fc191efe2bbc4897a04f40bc871f1
-      internalID: 1741326287
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.low_17
-      rect:
-        serializedVersion: 2
-        x: 3112
-        y: 8
-        width: 616
-        height: 384
+        x: 940
+        y: 902
+        width: 308
+        height: 192
       alignment: 9
       pivot: {x: 0.28733766, y: 0.009114583}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b0fce23219f47a4c9c42b1b70af518f
-      internalID: 551563859
+      spriteID: 169d6b6906ffcad4ea0468b641242913
+      internalID: 1227676495
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.low_18
+      name: shieldbearer.low_14
       rect:
         serializedVersion: 2
-        x: 624
-        y: 4
-        width: 612
-        height: 388
+        x: 2
+        y: 902
+        width: 306
+        height: 194
       alignment: 9
       pivot: {x: 0.28921568, y: 0.014175258}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05ecb289eeda32f499cf3e238afd4bfe
-      internalID: -359875749
+      spriteID: 23526cab552d09048b41a9a0edcfad51
+      internalID: -1450451407
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.low_19
+      name: shieldbearer.low_15
       rect:
         serializedVersion: 2
-        x: 3296
-        y: 440
-        width: 596
-        height: 392
+        x: 602
+        y: 696
+        width: 298
+        height: 196
       alignment: 9
       pivot: {x: 0.29194632, y: 0.008928572}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b23eb0b63592bfd4996321762214f4d8
-      internalID: 1621873395
+      spriteID: 864b5e047223cf741b5674a4144ce38c
+      internalID: -741062613
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.low_20
+      name: shieldbearer.low_16
       rect:
         serializedVersion: 2
-        x: 2104
-        y: 428
-        width: 576
-        height: 404
+        x: 2
+        y: 696
+        width: 288
+        height: 202
       alignment: 9
       pivot: {x: 0.28993055, y: 0.013613861}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9554f362985f94949aacb91f2e7d9b2f
-      internalID: -1718034861
+      spriteID: 706b9de43bbe0424a8a36de0a3093612
+      internalID: -1146239264
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.low_21
+      name: shieldbearer.low_17
       rect:
         serializedVersion: 2
-        x: 992
-        y: 412
-        width: 540
-        height: 420
-      alignment: 9
-      pivot: {x: 0.27592593, y: 0.013095238}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1349e83f2de9d644bbd8fc87094ef337
-      internalID: -637913880
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.low_22
-      rect:
-        serializedVersion: 2
-        x: 2984
-        y: 844
-        width: 500
-        height: 440
+        x: 764
+        y: 242
+        width: 250
+        height: 220
       alignment: 9
       pivot: {x: 0.266, y: 0.010227272}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fdc271bcecc0fa747a3d179cb8fd3570
-      internalID: 1873482829
+      spriteID: 5702b46101103624c802f86c6ed50651
+      internalID: -1363389685
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.low_23
+      name: shieldbearer.low_18
       rect:
         serializedVersion: 2
-        x: 512
-        y: 836
-        width: 500
-        height: 448
+        x: 510
+        y: 242
+        width: 250
+        height: 224
       alignment: 9
       pivot: {x: 0.27, y: 0.010044643}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 75bed3c0738359444a6a41bb00b10bf4
-      internalID: 1476104680
+      spriteID: 4fffe5c072348cd408789e679e24ad5c
+      internalID: 1741443922
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.low_24
+      name: shieldbearer.low_19
       rect:
         serializedVersion: 2
-        x: 3516
-        y: 1308
-        width: 496
-        height: 452
+        x: 2
+        y: 242
+        width: 248
+        height: 226
       alignment: 9
       pivot: {x: 0.27620968, y: 0.012168142}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7bc3d6c318798894b860d8c775090a2b
-      internalID: -224389790
+      spriteID: 71ec4217a94e84547a5bd99806200306
+      internalID: -367170830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.low_25
+      name: shieldbearer.low_20
       rect:
         serializedVersion: 2
-        x: 2508
-        y: 1304
-        width: 496
-        height: 456
+        x: 758
+        y: 2
+        width: 248
+        height: 228
       alignment: 9
       pivot: {x: 0.28225806, y: 0.012061403}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67861ee8f4559644bb23b21727f91adb
-      internalID: -806873732
+      spriteID: ae57a411a075f7d4bb228380c6095b04
+      internalID: -1223241925
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.low_26
+      name: shieldbearer.low_21
       rect:
         serializedVersion: 2
-        x: 2008
-        y: 1296
-        width: 496
-        height: 464
+        x: 506
+        y: 2
+        width: 248
+        height: 232
       alignment: 9
       pivot: {x: 0.29435483, y: 0.0096982755}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a617d8229a70694e87bbd69eac2131f
-      internalID: 1259809922
+      spriteID: 70454ea7cd66cfa4598e272fb2dec2f4
+      internalID: 679659485
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.low_27
+      name: shieldbearer.low_22
       rect:
         serializedVersion: 2
-        x: 504
-        y: 1288
-        width: 496
-        height: 472
-      alignment: 9
-      pivot: {x: 0.30645162, y: 0.011652542}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9550eea74dc6a1d4cbbe4f3fe23813bd
-      internalID: -1426735485
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.low_28
-      rect:
-        serializedVersion: 2
-        x: 1004
-        y: 1288
-        width: 496
-        height: 472
+        x: 254
+        y: 2
+        width: 248
+        height: 236
       alignment: 9
       pivot: {x: 0.3125, y: 0.009533898}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ab7869bdc653574998ac438ea28a216
-      internalID: 1404763774
+      spriteID: 68b30c940e7b6874baf0f655219e7c09
+      internalID: -1512184245
       vertices: []
       indices: 
       edges: []
@@ -775,23 +656,17 @@ TextureImporter:
       shieldbearer.low_09: -1504252946
       shieldbearer.low_10: 1305782012
       shieldbearer.low_11: 535973331
-      shieldbearer.low_12: 1800870654
-      shieldbearer.low_13: 1443355024
-      shieldbearer.low_14: -1982665803
-      shieldbearer.low_15: -1332726316
-      shieldbearer.low_16: 1741326287
-      shieldbearer.low_17: 551563859
-      shieldbearer.low_18: -359875749
-      shieldbearer.low_19: 1621873395
-      shieldbearer.low_20: -1718034861
-      shieldbearer.low_21: -637913880
-      shieldbearer.low_22: 1873482829
-      shieldbearer.low_23: 1476104680
-      shieldbearer.low_24: -224389790
-      shieldbearer.low_25: -806873732
-      shieldbearer.low_26: 1259809922
-      shieldbearer.low_27: -1426735485
-      shieldbearer.low_28: 1404763774
+      shieldbearer.low_12: -796741538
+      shieldbearer.low_13: 1227676495
+      shieldbearer.low_14: -1450451407
+      shieldbearer.low_15: -741062613
+      shieldbearer.low_16: -1146239264
+      shieldbearer.low_17: -1363389685
+      shieldbearer.low_18: 1741443922
+      shieldbearer.low_19: -367170830
+      shieldbearer.low_20: -1223241925
+      shieldbearer.low_21: 679659485
+      shieldbearer.low_22: -1512184245
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tameCut_00
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 1304
-        width: 480
-        height: 436
+        x: 690
+        y: 272
+        width: 240
+        height: 218
       alignment: 9
       pivot: {x: 0.51875, y: 0.011926605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: tameCut_01
       rect:
         serializedVersion: 2
-        x: 1808
-        y: 1304
-        width: 440
-        height: 436
+        x: 1412
+        y: 272
+        width: 208
+        height: 214
       alignment: 9
-      pivot: {x: 0.57954544, y: 0.009633028}
+      pivot: {x: 0.63221157, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: tameCut_02
       rect:
         serializedVersion: 2
-        x: 1476
-        y: 864
-        width: 416
-        height: 428
+        x: 228
+        y: 272
+        width: 208
+        height: 220
       alignment: 9
-      pivot: {x: 0.63221157, y: 0.0074766357}
+      pivot: {x: 0.6442308, y: 0.011818182}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: tameCut_03
       rect:
         serializedVersion: 2
-        x: 464
-        y: 432
-        width: 420
-        height: 420
+        x: 450
+        y: 2
+        width: 208
+        height: 248
       alignment: 9
-      pivot: {x: 0.64285713, y: 0.0076190475}
+      pivot: {x: 0.6514423, y: 0.006451613}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tameCut_04
       rect:
         serializedVersion: 2
-        x: 888
-        y: 432
-        width: 412
-        height: 420
+        x: 230
+        y: 2
+        width: 216
+        height: 250
       alignment: 9
-      pivot: {x: 0.6407767, y: 0.01}
+      pivot: {x: 0.6712963, y: 0.0084}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tameCut_05
       rect:
         serializedVersion: 2
-        x: 1304
-        y: 432
-        width: 416
-        height: 420
+        x: 662
+        y: 2
+        width: 220
+        height: 230
       alignment: 9
-      pivot: {x: 0.6394231, y: 0.0076190475}
+      pivot: {x: 0.67727274, y: 0.009130435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tameCut_06
       rect:
         serializedVersion: 2
-        x: 904
-        y: 1300
-        width: 416
-        height: 440
+        x: 1114
+        y: 2
+        width: 222
+        height: 222
       alignment: 9
-      pivot: {x: 0.6442308, y: 0.011818182}
+      pivot: {x: 0.6801802, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tameCut_07
       rect:
         serializedVersion: 2
-        x: 2252
-        y: 2232
-        width: 416
-        height: 496
+        x: 1340
+        y: 2
+        width: 222
+        height: 222
       alignment: 9
-      pivot: {x: 0.6514423, y: 0.006451613}
+      pivot: {x: 0.6824324, y: 0.0072072074}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tameCut_08
       rect:
         serializedVersion: 2
-        x: 1392
-        y: 2220
-        width: 420
-        height: 508
+        x: 2
+        y: 272
+        width: 222
+        height: 222
       alignment: 9
-      pivot: {x: 0.6547619, y: 0.0062992126}
+      pivot: {x: 0.6824324, y: 0.0072072074}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tameCut_09
       rect:
         serializedVersion: 2
-        x: 456
-        y: 2216
-        width: 424
-        height: 512
+        x: 886
+        y: 2
+        width: 224
+        height: 224
       alignment: 9
-      pivot: {x: 0.6650943, y: 0.012109375}
+      pivot: {x: 0.6785714, y: 0.013839286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tameCut_10
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 2228
-        width: 432
-        height: 500
+        x: 2
+        y: 2
+        width: 224
+        height: 266
       alignment: 9
-      pivot: {x: 0.6712963, y: 0.0084}
+      pivot: {x: 0.671875, y: 0.011654136}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tameCut_11
       rect:
         serializedVersion: 2
-        x: 2672
-        y: 2244
-        width: 436
-        height: 484
+        x: 2
+        y: 498
+        width: 314
+        height: 212
       alignment: 9
-      pivot: {x: 0.6766055, y: 0.012809917}
+      pivot: {x: 0.45382166, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: tameCut_12
       rect:
         serializedVersion: 2
-        x: 3112
-        y: 2268
-        width: 440
-        height: 460
+        x: 1052
+        y: 498
+        width: 312
+        height: 208
       alignment: 9
-      pivot: {x: 0.67727274, y: 0.009130435}
+      pivot: {x: 0.4551282, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: tameCut_13
       rect:
         serializedVersion: 2
-        x: 908
-        y: 1748
-        width: 444
-        height: 444
+        x: 1368
+        y: 498
+        width: 232
+        height: 196
       alignment: 9
-      pivot: {x: 0.6779279, y: 0.013963964}
+      pivot: {x: 0.51724136, y: 0.008163265}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: tameCut_14
       rect:
         serializedVersion: 2
-        x: 1356
-        y: 1748
-        width: 444
-        height: 444
+        x: 320
+        y: 498
+        width: 258
+        height: 210
       alignment: 9
-      pivot: {x: 0.6801802, y: 0.009459459}
+      pivot: {x: 0.53100777, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: tameCut_15
       rect:
         serializedVersion: 2
-        x: 1804
-        y: 1748
-        width: 444
-        height: 444
+        x: 582
+        y: 498
+        width: 236
+        height: 210
       alignment: 9
-      pivot: {x: 0.6824324, y: 0.009459459}
+      pivot: {x: 0.5529661, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: tameCut_16
       rect:
         serializedVersion: 2
-        x: 2252
-        y: 1748
-        width: 444
-        height: 444
+        x: 822
+        y: 498
+        width: 226
+        height: 210
       alignment: 9
-      pivot: {x: 0.6824324, y: 0.0072072074}
+      pivot: {x: 0.5619469, y: 0.014761905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: tameCut_17
       rect:
         serializedVersion: 2
-        x: 2700
-        y: 1748
-        width: 444
-        height: 444
+        x: 1176
+        y: 272
+        width: 232
+        height: 214
       alignment: 9
-      pivot: {x: 0.6824324, y: 0.0072072074}
+      pivot: {x: 0.54310346, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: tameCut_18
       rect:
         serializedVersion: 2
-        x: 3148
-        y: 1748
-        width: 444
-        height: 444
+        x: 934
+        y: 272
+        width: 238
+        height: 218
       alignment: 9
-      pivot: {x: 0.6824324, y: 0.0072072074}
+      pivot: {x: 0.5252101, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,538 +546,10 @@ TextureImporter:
       name: tameCut_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1296
-        width: 444
-        height: 444
-      alignment: 9
-      pivot: {x: 0.6824324, y: 0.0072072074}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1093bbe4c4a44c4498478d1597f2b58d
-      internalID: 1995016589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_20
-      rect:
-        serializedVersion: 2
-        x: 452
-        y: 1296
-        width: 448
-        height: 444
-      alignment: 9
-      pivot: {x: 0.6785714, y: 0.0072072074}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f1041e5fbff15c4ba442d07cc9e56ae
-      internalID: -1686330263
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_21
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1744
-        width: 448
-        height: 448
-      alignment: 9
-      pivot: {x: 0.6785714, y: 0.013839286}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 94e042436544b1648838cbd3f73937b3
-      internalID: 739790140
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_22
-      rect:
-        serializedVersion: 2
-        x: 456
-        y: 1744
-        width: 448
-        height: 448
-      alignment: 9
-      pivot: {x: 0.6785714, y: 0.013839286}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d56476a141de91946b858ea40bc388fc
-      internalID: -1929903037
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_23
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2196
-        width: 448
-        height: 532
-      alignment: 9
-      pivot: {x: 0.671875, y: 0.011654136}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b114a7af2c342534d9c41b5843da5be3
-      internalID: -749742816
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_24
-      rect:
-        serializedVersion: 2
-        x: 884
-        y: 2216
-        width: 504
-        height: 512
-      alignment: 9
-      pivot: {x: 0.5674603, y: 0.012109375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4f2293403b4fc0148bda5f5b74e97880
-      internalID: 1648884080
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_25
-      rect:
-        serializedVersion: 2
-        x: 2364
-        y: 868
-        width: 628
-        height: 424
-      alignment: 9
-      pivot: {x: 0.45382166, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5b1343c9089c7804da120e9fbae276fb
-      internalID: -797182789
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_26
-      rect:
-        serializedVersion: 2
-        x: 1724
-        y: 432
-        width: 632
-        height: 420
-      alignment: 9
-      pivot: {x: 0.45094937, y: 0.012380952}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ea546bcba674ed1448f2d9b6bac273fd
-      internalID: 816888771
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_27
-      rect:
-        serializedVersion: 2
-        x: 2376
-        y: 8
-        width: 624
-        height: 416
-      alignment: 9
-      pivot: {x: 0.4551282, y: 0.0076923077}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a110d4d7f0a92ef49b990b2f78d0906d
-      internalID: 460432647
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_28
-      rect:
-        serializedVersion: 2
-        x: 3004
-        y: 32
-        width: 464
-        height: 392
-      alignment: 9
-      pivot: {x: 0.51724136, y: 0.008163265}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9b270c49c7f30794bad5dc5889f93803
-      internalID: 1252306318
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_29
-      rect:
-        serializedVersion: 2
-        x: 2360
-        y: 432
-        width: 540
-        height: 420
-      alignment: 9
-      pivot: {x: 0.54814816, y: 0.014761905}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d4deb737629084a4593f391ef3383551
-      internalID: -455635679
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_30
-      rect:
-        serializedVersion: 2
-        x: 2904
-        y: 432
-        width: 536
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5298507, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f5bd4fde30c0a6249b51977723f4d881
-      internalID: 1660853799
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 516
-        height: 420
-      alignment: 9
-      pivot: {x: 0.53100777, y: 0.0076190475}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 65076da8e6e0ee9418bef27ad7eb3c8e
-      internalID: 1772851648
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_32
-      rect:
-        serializedVersion: 2
-        x: 2996
-        y: 868
-        width: 492
-        height: 424
-      alignment: 9
-      pivot: {x: 0.54471546, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c8ea9f7f91d2c2947943d40d4cf0a540
-      internalID: -996238950
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_33
-      rect:
-        serializedVersion: 2
-        x: 524
-        y: 4
-        width: 472
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5529661, y: 0.0076190475}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bc4c69bcb3dd94b4a90a43caf7c60f6e
-      internalID: 322120345
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_34
-      rect:
-        serializedVersion: 2
-        x: 1000
-        y: 4
-        width: 460
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5565217, y: 0.012380952}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ba5dce2c018afdd45b82ef5cd7f29f18
-      internalID: 1494294323
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_35
-      rect:
-        serializedVersion: 2
-        x: 1464
-        y: 4
-        width: 452
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5619469, y: 0.014761905}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0c104e5f5fb4a5a48999dfc7ce8168ee
-      internalID: -225081095
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_36
-      rect:
-        serializedVersion: 2
-        x: 1920
-        y: 4
-        width: 452
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5619469, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e369748892d480744a7641d8de10cd15
-      internalID: 1064639190
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_37
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 428
-        width: 456
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5548246, y: 0.0099056605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 58e1e26cb31484246aa5725415ff1851
-      internalID: 342431445
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_38
-      rect:
-        serializedVersion: 2
-        x: 1896
-        y: 864
-        width: 464
-        height: 428
-      alignment: 9
-      pivot: {x: 0.54310346, y: 0.0074766357}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 183fe2977f6ea624eb13f0713a001e3b
-      internalID: 1994577727
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_39
-      rect:
-        serializedVersion: 2
-        x: 2252
-        y: 1304
-        width: 468
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5363248, y: 0.014220184}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cfe552b0da80c1b4f83b2614efa021a3
-      internalID: 1226983812
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_40
-      rect:
-        serializedVersion: 2
-        x: 2724
-        y: 1304
-        width: 476
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5252101, y: 0.009633028}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe62998f9a1b6904da6bdf2a2ca235e8
-      internalID: 2039099425
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_41
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 856
-        width: 480
-        height: 436
-      alignment: 9
-      pivot: {x: 0.51666665, y: 0.0073394496}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1336fc27e55015941b52404cebe4b70d
-      internalID: 1476746816
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_42
-      rect:
-        serializedVersion: 2
-        x: 488
-        y: 856
-        width: 488
-        height: 436
-      alignment: 9
-      pivot: {x: 0.50614756, y: 0.009633028}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ca3ebe31e6658d34ab8ae452cc31294f
-      internalID: 1558795036
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tameCut_43
-      rect:
-        serializedVersion: 2
-        x: 980
-        y: 856
-        width: 492
-        height: 436
+        x: 440
+        y: 272
+        width: 246
+        height: 218
       alignment: 9
       pivot: {x: 0.5020325, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 16232ed9e5703154bbe4c064eac0c46c
-      internalID: 1265938962
+      spriteID: 1093bbe4c4a44c4498478d1597f2b58d
+      internalID: 1995016589
       vertices: []
       indices: 
       edges: []
@@ -1113,30 +598,6 @@ TextureImporter:
       tameCut_17: -269275197
       tameCut_18: 1531708444
       tameCut_19: 1995016589
-      tameCut_20: -1686330263
-      tameCut_21: 739790140
-      tameCut_22: -1929903037
-      tameCut_23: -749742816
-      tameCut_24: 1648884080
-      tameCut_25: -797182789
-      tameCut_26: 816888771
-      tameCut_27: 460432647
-      tameCut_28: 1252306318
-      tameCut_29: -455635679
-      tameCut_30: 1660853799
-      tameCut_31: 1772851648
-      tameCut_32: -996238950
-      tameCut_33: 322120345
-      tameCut_34: 1494294323
-      tameCut_35: -225081095
-      tameCut_36: 1064639190
-      tameCut_37: 342431445
-      tameCut_38: 1994577727
-      tameCut_39: 1226983812
-      tameCut_40: 2039099425
-      tameCut_41: 1476746816
-      tameCut_42: 1558795036
-      tameCut_43: 1265938962
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

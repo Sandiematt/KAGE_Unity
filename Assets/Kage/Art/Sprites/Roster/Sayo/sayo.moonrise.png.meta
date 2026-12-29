@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: sayo.moonrise_00
       rect:
         serializedVersion: 2
-        x: 3556
-        y: 1192
-        width: 476
-        height: 652
+        x: 496
+        y: 1166
+        width: 238
+        height: 326
       alignment: 9
       pivot: {x: 0.44432774, y: 0.005138037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: sayo.moonrise_01
       rect:
         serializedVersion: 2
-        x: 456
-        y: 508
-        width: 548
-        height: 632
+        x: 966
+        y: 1166
+        width: 274
+        height: 316
       alignment: 9
       pivot: {x: 0.36770073, y: 0.005300633}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: sayo.moonrise_02
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 536
-        width: 424
-        height: 604
+        x: 272
+        y: 1504
+        width: 212
+        height: 302
       alignment: 9
       pivot: {x: 0.4823113, y: 0.007201987}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: sayo.moonrise_03
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 520
-        width: 432
-        height: 620
+        x: 738
+        y: 1166
+        width: 224
+        height: 322
       alignment: 9
-      pivot: {x: 0.4849537, y: 0.007016129}
+      pivot: {x: 0.4810268, y: 0.009860248}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: sayo.moonrise_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 496
-        width: 448
-        height: 644
+        x: 488
+        y: 1504
+        width: 274
+        height: 284
       alignment: 9
-      pivot: {x: 0.4810268, y: 0.009860248}
+      pivot: {x: 0.39142334, y: 0.007658451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: sayo.moonrise_05
       rect:
         serializedVersion: 2
-        x: 2408
-        y: 572
-        width: 548
-        height: 568
+        x: 2
+        y: 1818
+        width: 274
+        height: 244
       alignment: 9
-      pivot: {x: 0.39142334, y: 0.007658451}
+      pivot: {x: 0.5830292, y: 0.010963115}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: sayo.moonrise_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 548
-        height: 488
+        x: 280
+        y: 1818
+        width: 246
+        height: 224
       alignment: 9
-      pivot: {x: 0.5830292, y: 0.010963115}
+      pivot: {x: 0.5315041, y: 0.009709821}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: sayo.moonrise_07
       rect:
         serializedVersion: 2
-        x: 556
-        y: 24
-        width: 512
-        height: 468
+        x: 530
+        y: 1818
+        width: 246
+        height: 220
       alignment: 9
-      pivot: {x: 0.5576172, y: 0.0071581197}
+      pivot: {x: 0.5315041, y: 0.014431818}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: sayo.moonrise_08
       rect:
         serializedVersion: 2
-        x: 1072
-        y: 44
-        width: 492
-        height: 448
+        x: 780
+        y: 1818
+        width: 246
+        height: 216
       alignment: 9
-      pivot: {x: 0.5315041, y: 0.009709821}
+      pivot: {x: 0.5315041, y: 0.014699074}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: sayo.moonrise_09
       rect:
         serializedVersion: 2
-        x: 1568
-        y: 52
-        width: 492
-        height: 440
+        x: 1030
+        y: 1818
+        width: 244
+        height: 216
       alignment: 9
-      pivot: {x: 0.5315041, y: 0.014431818}
+      pivot: {x: 0.5297131, y: 0.012384259}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: sayo.moonrise_10
       rect:
         serializedVersion: 2
-        x: 2064
-        y: 60
-        width: 492
-        height: 432
+        x: 1050
+        y: 1504
+        width: 250
+        height: 250
       alignment: 9
-      pivot: {x: 0.5315041, y: 0.014699074}
+      pivot: {x: 0.433, y: 0.0067}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: sayo.moonrise_11
       rect:
         serializedVersion: 2
-        x: 2560
-        y: 60
-        width: 488
-        height: 432
+        x: 766
+        y: 1504
+        width: 280
+        height: 276
       alignment: 9
-      pivot: {x: 0.5297131, y: 0.012384259}
+      pivot: {x: 0.38660714, y: 0.007880434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: sayo.moonrise_12
       rect:
         serializedVersion: 2
-        x: 3052
-        y: 60
-        width: 488
-        height: 432
+        x: 2
+        y: 1504
+        width: 266
+        height: 310
       alignment: 9
-      pivot: {x: 0.52561474, y: 0.0077546295}
+      pivot: {x: 0.42199248, y: 0.005403226}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: sayo.moonrise_13
       rect:
         serializedVersion: 2
-        x: 3524
-        y: 640
-        width: 500
-        height: 500
+        x: 1102
+        y: 402
+        width: 234
+        height: 368
       alignment: 9
-      pivot: {x: 0.433, y: 0.0067}
+      pivot: {x: 0.5523504, y: 0.0045516305}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: sayo.moonrise_14
       rect:
         serializedVersion: 2
-        x: 2960
-        y: 588
-        width: 560
-        height: 552
+        x: 652
+        y: 402
+        width: 218
+        height: 376
       alignment: 9
-      pivot: {x: 0.38660714, y: 0.007880434}
+      pivot: {x: 0.6043578, y: 0.0057845744}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: sayo.moonrise_15
       rect:
         serializedVersion: 2
-        x: 1444
-        y: 520
-        width: 532
-        height: 620
+        x: 226
+        y: 402
+        width: 204
+        height: 388
       alignment: 9
-      pivot: {x: 0.42199248, y: 0.005403226}
+      pivot: {x: 0.67769605, y: 0.00689433}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: sayo.moonrise_16
       rect:
         serializedVersion: 2
-        x: 1040
-        y: 1156
-        width: 496
-        height: 688
+        x: 888
+        y: 2
+        width: 206
+        height: 394
       alignment: 9
-      pivot: {x: 0.47278225, y: 0.0063226745}
+      pivot: {x: 0.690534, y: 0.00678934}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,98 +502,10 @@ TextureImporter:
       name: sayo.moonrise_17
       rect:
         serializedVersion: 2
-        x: 1740
-        y: 1888
-        width: 468
-        height: 736
-      alignment: 9
-      pivot: {x: 0.5523504, y: 0.0045516305}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b4b4d8c5f46f3934a86b31c03f647d36
-      internalID: 2129033201
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.moonrise_18
-      rect:
-        serializedVersion: 2
-        x: 848
-        y: 1872
-        width: 436
-        height: 752
-      alignment: 9
-      pivot: {x: 0.6043578, y: 0.0057845744}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 75609e217295b744196e35cf97ec0717
-      internalID: 5778064
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.moonrise_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1848
-        width: 408
-        height: 776
-      alignment: 9
-      pivot: {x: 0.67769605, y: 0.00689433}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5d2463dafa08e31468acb82e7dd99c81
-      internalID: 271065655
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.moonrise_20
-      rect:
-        serializedVersion: 2
-        x: 2656
-        y: 2632
-        width: 412
-        height: 788
-      alignment: 9
-      pivot: {x: 0.690534, y: 0.00678934}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dc18936583076d74196f62f2d8bfab49
-      internalID: 1254187665
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.moonrise_21
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2628
-        width: 420
-        height: 792
+        x: 674
+        y: 2
+        width: 210
+        height: 396
       alignment: 9
       pivot: {x: 0.7059524, y: 0.005492424}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ebcfe0f4f1f05b04481c503e568a9c7f
-      internalID: -2110292984
+      spriteID: 13e3641ce2a7f9349aa5f843a998a57b
+      internalID: 1300830364
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_22
+      name: sayo.moonrise_18
       rect:
         serializedVersion: 2
-        x: 428
-        y: 2628
-        width: 428
-        height: 792
+        x: 456
+        y: 2
+        width: 214
+        height: 396
       alignment: 9
       pivot: {x: 0.7161215, y: 0.004229798}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a2e3a4c478ada3479ca846c45e6f36c
-      internalID: 916481364
+      spriteID: 8bb3ab84270107641ae0a441cb15b269
+      internalID: 295293851
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_23
+      name: sayo.moonrise_19
       rect:
         serializedVersion: 2
-        x: 860
-        y: 2628
-        width: 436
-        height: 792
-      alignment: 9
-      pivot: {x: 0.7236239, y: 0.004229798}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 688d86d8b9e84ad4ba841bd68a06cd2f
-      internalID: 2063961498
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.moonrise_24
-      rect:
-        serializedVersion: 2
-        x: 1300
-        y: 2628
-        width: 444
-        height: 792
+        x: 230
+        y: 2
+        width: 222
+        height: 396
       alignment: 9
       pivot: {x: 0.7286036, y: 0.005492424}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: afc168a8c5fed5847b5f282615bfde44
-      internalID: 1641961212
+      spriteID: b2fb048848cdccf4f8e39053fed0110e
+      internalID: -1739912369
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_25
+      name: sayo.moonrise_20
       rect:
         serializedVersion: 2
-        x: 1748
-        y: 2628
-        width: 448
-        height: 792
+        x: 2
+        y: 2
+        width: 224
+        height: 396
       alignment: 9
       pivot: {x: 0.72879463, y: 0.005492424}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 783acf33a1cb84a46be4c9b70b1e5754
-      internalID: 424238351
+      spriteID: e97237ead994ae247bde2809679735c4
+      internalID: 1021626046
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_26
+      name: sayo.moonrise_21
       rect:
         serializedVersion: 2
-        x: 2200
-        y: 2628
-        width: 452
-        height: 792
-      alignment: 9
-      pivot: {x: 0.7267699, y: 0.005492424}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1ae7123c776b2ef44ae11dbb2ac4c138
-      internalID: -1936477284
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.moonrise_27
-      rect:
-        serializedVersion: 2
-        x: 3072
-        y: 2636
-        width: 448
-        height: 784
+        x: 1098
+        y: 2
+        width: 224
+        height: 392
       alignment: 9
       pivot: {x: 0.7176339, y: 0.004272959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3b19791aeba7f047bc5b49b06818d18
-      internalID: 1151069546
+      spriteID: 71c73dc678a0f954fafdac80ce9cf5d1
+      internalID: 535763995
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_28
+      name: sayo.moonrise_22
       rect:
         serializedVersion: 2
-        x: 3524
-        y: 2640
-        width: 440
-        height: 780
+        x: 2
+        y: 402
+        width: 220
+        height: 390
       alignment: 9
       pivot: {x: 0.7034091, y: 0.005576923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f21c65181bdd2f24a9d229b1a7da92a5
-      internalID: -1711259766
+      spriteID: 0c5840f1597d3b840a07e97fa3e9f6b2
+      internalID: -1936575225
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_29
+      name: sayo.moonrise_23
       rect:
         serializedVersion: 2
-        x: 416
-        y: 1856
-        width: 428
-        height: 768
+        x: 434
+        y: 402
+        width: 214
+        height: 384
       alignment: 9
       pivot: {x: 0.6670561, y: 0.0056640627}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64f6684e86ff7aa468bc0bccf441c0de
-      internalID: 1348339015
+      spriteID: 0f97416bd05927f45b019567310cfc5e
+      internalID: -604608977
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_30
+      name: sayo.moonrise_24
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 1876
-        width: 448
-        height: 748
+        x: 874
+        y: 402
+        width: 224
+        height: 374
       alignment: 9
       pivot: {x: 0.57477677, y: 0.0044786097}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3bb5c9265797ea940877ee2ed34d7477
-      internalID: 435922831
+      spriteID: 3593c7e01fb54384e9847638eb326b52
+      internalID: 2146273646
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_31
+      name: sayo.moonrise_25
       rect:
         serializedVersion: 2
-        x: 2212
-        y: 1892
-        width: 492
-        height: 732
+        x: 2
+        y: 796
+        width: 246
+        height: 366
       alignment: 9
       pivot: {x: 0.47052845, y: 0.007308743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a71303a0c2b161b4ca54b3aaeb2e9587
-      internalID: -699619940
+      spriteID: 47116a43a9158e84ab29d8f717db13be
+      internalID: -1738091939
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_32
+      name: sayo.moonrise_26
       rect:
         serializedVersion: 2
-        x: 2708
-        y: 1912
-        width: 516
-        height: 712
+        x: 252
+        y: 796
+        width: 258
+        height: 356
       alignment: 9
       pivot: {x: 0.39825583, y: 0.004705056}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f14b2acaf8b804944b85fe7ac83ef332
-      internalID: 1599444980
+      spriteID: 54c613835546e3e45852cae0558bec34
+      internalID: -602276072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_33
+      name: sayo.moonrise_27
       rect:
         serializedVersion: 2
-        x: 3228
-        y: 1916
-        width: 512
-        height: 708
-      alignment: 9
-      pivot: {x: 0.36035156, y: 0.008968927}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6c0264c963dfa774faaf717b169486d4
-      internalID: -1892392982
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.moonrise_34
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1144
-        width: 512
-        height: 700
+        x: 514
+        y: 796
+        width: 256
+        height: 350
       alignment: 9
       pivot: {x: 0.32910156, y: 0.0076428573}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d556cf72e62cd98499ff2a990d046bf9
-      internalID: -2041009638
+      spriteID: d79ba1e1f89ac3b46ac1759ccc4bb5d5
+      internalID: 1978593364
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_35
+      name: sayo.moonrise_28
       rect:
         serializedVersion: 2
-        x: 520
-        y: 1148
-        width: 516
-        height: 696
+        x: 774
+        y: 796
+        width: 258
+        height: 348
       alignment: 9
       pivot: {x: 0.30910853, y: 0.0076867817}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 950d61f0230496b46b02b3129b2081c5
-      internalID: -951705120
+      spriteID: da28b604899e38d4baa109f128a608f1
+      internalID: 942717372
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_36
+      name: sayo.moonrise_29
       rect:
         serializedVersion: 2
-        x: 1540
-        y: 1156
-        width: 520
-        height: 688
-      alignment: 9
-      pivot: {x: 0.29903847, y: 0.004869186}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ea51dc382bbcfb1438cd729b6dc21958
-      internalID: -445974787
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.moonrise_37
-      rect:
-        serializedVersion: 2
-        x: 2064
-        y: 1164
-        width: 508
-        height: 680
+        x: 1036
+        y: 796
+        width: 254
+        height: 340
       alignment: 9
       pivot: {x: 0.31200787, y: 0.0093382355}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 78164b90586437a4ab9ecfdb4cc57c40
-      internalID: -758737144
+      spriteID: 0471547515e9ed94c8a533312f997e66
+      internalID: 787688943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_38
+      name: sayo.moonrise_30
       rect:
         serializedVersion: 2
-        x: 2576
-        y: 1176
-        width: 488
-        height: 668
+        x: 2
+        y: 1166
+        width: 244
+        height: 334
       alignment: 9
       pivot: {x: 0.36987704, y: 0.008008982}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a868bb3faf3322548bb9716692cb3f0e
-      internalID: -1960698487
+      spriteID: 415ac471f20184a42b83450b4f266daf
+      internalID: -1323291635
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.moonrise_39
+      name: sayo.moonrise_31
       rect:
         serializedVersion: 2
-        x: 3068
-        y: 1188
-        width: 484
-        height: 656
+        x: 250
+        y: 1166
+        width: 242
+        height: 328
       alignment: 9
       pivot: {x: 0.42252067, y: 0.005106707}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5f6bd03db79e01d46a7e34b36802a9fa
-      internalID: -1061966894
+      spriteID: e7f494b4cb03b7040b7674d97fa0028a
+      internalID: -1338618675
       vertices: []
       indices: 
       edges: []
@@ -1022,29 +859,21 @@ TextureImporter:
       sayo.moonrise_14: -1424339406
       sayo.moonrise_15: -1229963904
       sayo.moonrise_16: -1302547035
-      sayo.moonrise_17: 2129033201
-      sayo.moonrise_18: 5778064
-      sayo.moonrise_19: 271065655
-      sayo.moonrise_20: 1254187665
-      sayo.moonrise_21: -2110292984
-      sayo.moonrise_22: 916481364
-      sayo.moonrise_23: 2063961498
-      sayo.moonrise_24: 1641961212
-      sayo.moonrise_25: 424238351
-      sayo.moonrise_26: -1936477284
-      sayo.moonrise_27: 1151069546
-      sayo.moonrise_28: -1711259766
-      sayo.moonrise_29: 1348339015
-      sayo.moonrise_30: 435922831
-      sayo.moonrise_31: -699619940
-      sayo.moonrise_32: 1599444980
-      sayo.moonrise_33: -1892392982
-      sayo.moonrise_34: -2041009638
-      sayo.moonrise_35: -951705120
-      sayo.moonrise_36: -445974787
-      sayo.moonrise_37: -758737144
-      sayo.moonrise_38: -1960698487
-      sayo.moonrise_39: -1061966894
+      sayo.moonrise_17: 1300830364
+      sayo.moonrise_18: 295293851
+      sayo.moonrise_19: -1739912369
+      sayo.moonrise_20: 1021626046
+      sayo.moonrise_21: 535763995
+      sayo.moonrise_22: -1936575225
+      sayo.moonrise_23: -604608977
+      sayo.moonrise_24: 2146273646
+      sayo.moonrise_25: -1738091939
+      sayo.moonrise_26: -602276072
+      sayo.moonrise_27: 1978593364
+      sayo.moonrise_28: 942717372
+      sayo.moonrise_29: 787688943
+      sayo.moonrise_30: -1323291635
+      sayo.moonrise_31: -1338618675
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

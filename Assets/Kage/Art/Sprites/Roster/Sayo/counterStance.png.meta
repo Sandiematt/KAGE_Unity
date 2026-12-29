@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: counterStance_00
       rect:
         serializedVersion: 2
-        x: 1132
-        y: 1808
-        width: 476
-        height: 652
+        x: 294
+        y: 2
+        width: 238
+        height: 326
       alignment: 9
       pivot: {x: 0.44432774, y: 0.005138037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: counterStance_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1744
-        width: 576
-        height: 716
+        x: 2
+        y: 2
+        width: 288
+        height: 358
       alignment: 9
       pivot: {x: 0.37239584, y: 0.004678771}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: counterStance_02
       rect:
         serializedVersion: 2
-        x: 584
-        y: 1800
-        width: 544
-        height: 660
+        x: 1482
+        y: 2
+        width: 268
+        height: 300
       alignment: 9
-      pivot: {x: 0.4053309, y: 0.006590909}
+      pivot: {x: 0.5307836, y: 0.0055833333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: counterStance_03
       rect:
         serializedVersion: 2
-        x: 3976
-        y: 1860
-        width: 536
-        height: 600
+        x: 1754
+        y: 2
+        width: 260
+        height: 298
       alignment: 9
-      pivot: {x: 0.5307836, y: 0.0055833333}
+      pivot: {x: 0.5932692, y: 0.0072986577}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: counterStance_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1144
-        width: 520
-        height: 596
+        x: 474
+        y: 364
+        width: 258
+        height: 296
       alignment: 9
-      pivot: {x: 0.5932692, y: 0.0072986577}
+      pivot: {x: 0.5998062, y: 0.009037162}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: counterStance_05
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 1148
-        width: 516
-        height: 592
+        x: 1200
+        y: 364
+        width: 258
+        height: 288
       alignment: 9
-      pivot: {x: 0.5998062, y: 0.009037162}
+      pivot: {x: 0.60368216, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: counterStance_06
       rect:
         serializedVersion: 2
-        x: 2440
-        y: 1156
-        width: 516
-        height: 584
+        x: 308
+        y: 666
+        width: 258
+        height: 284
       alignment: 9
-      pivot: {x: 0.6017442, y: 0.00744863}
+      pivot: {x: 0.60368216, y: 0.007658451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: counterStance_07
       rect:
         serializedVersion: 2
-        x: 3424
-        y: 1164
-        width: 516
-        height: 576
+        x: 894
+        y: 666
+        width: 258
+        height: 282
       alignment: 9
-      pivot: {x: 0.60368216, y: 0.007552083}
+      pivot: {x: 0.60368216, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: counterStance_08
       rect:
         serializedVersion: 2
-        x: 484
-        y: 572
-        width: 516
-        height: 568
+        x: 1712
+        y: 666
+        width: 258
+        height: 280
       alignment: 9
-      pivot: {x: 0.60368216, y: 0.007658451}
+      pivot: {x: 0.60368216, y: 0.007767857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: counterStance_09
       rect:
         serializedVersion: 2
-        x: 1612
-        y: 576
-        width: 516
-        height: 564
+        x: 2
+        y: 954
+        width: 258
+        height: 280
       alignment: 9
-      pivot: {x: 0.60368216, y: 0.009485816}
+      pivot: {x: 0.60368216, y: 0.007767857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: counterStance_10
       rect:
         serializedVersion: 2
-        x: 3296
-        y: 580
-        width: 516
-        height: 560
+        x: 264
+        y: 954
+        width: 258
+        height: 280
       alignment: 9
-      pivot: {x: 0.60368216, y: 0.007767857}
+      pivot: {x: 0.60368216, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: counterStance_11
       rect:
         serializedVersion: 2
-        x: 3816
-        y: 580
-        width: 516
-        height: 560
+        x: 526
+        y: 954
+        width: 258
+        height: 280
       alignment: 9
-      pivot: {x: 0.60368216, y: 0.007767857}
+      pivot: {x: 0.60368216, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,10 +392,10 @@ TextureImporter:
       name: counterStance_12
       rect:
         serializedVersion: 2
-        x: 4336
-        y: 580
-        width: 516
-        height: 560
+        x: 788
+        y: 954
+        width: 258
+        height: 280
       alignment: 9
       pivot: {x: 0.60368216, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -401,10 +414,10 @@ TextureImporter:
       name: counterStance_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 516
-        height: 560
+        x: 1050
+        y: 954
+        width: 258
+        height: 280
       alignment: 9
       pivot: {x: 0.60368216, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -423,10 +436,10 @@ TextureImporter:
       name: counterStance_14
       rect:
         serializedVersion: 2
-        x: 524
-        y: 4
-        width: 516
-        height: 560
+        x: 1312
+        y: 954
+        width: 258
+        height: 280
       alignment: 9
       pivot: {x: 0.60368216, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -445,10 +458,10 @@ TextureImporter:
       name: counterStance_15
       rect:
         serializedVersion: 2
-        x: 1044
-        y: 4
-        width: 516
-        height: 560
+        x: 1574
+        y: 954
+        width: 258
+        height: 280
       alignment: 9
       pivot: {x: 0.60368216, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -467,10 +480,10 @@ TextureImporter:
       name: counterStance_16
       rect:
         serializedVersion: 2
-        x: 1564
-        y: 4
-        width: 516
-        height: 560
+        x: 1836
+        y: 954
+        width: 258
+        height: 280
       alignment: 9
       pivot: {x: 0.60368216, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -489,98 +502,10 @@ TextureImporter:
       name: counterStance_17
       rect:
         serializedVersion: 2
-        x: 2084
-        y: 4
-        width: 516
-        height: 560
-      alignment: 9
-      pivot: {x: 0.60368216, y: 0.009553571}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a530b541910221948a9ccb99511c4f5d
-      internalID: -1647418002
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: counterStance_18
-      rect:
-        serializedVersion: 2
-        x: 2604
-        y: 4
-        width: 516
-        height: 560
-      alignment: 9
-      pivot: {x: 0.60368216, y: 0.009553571}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e32a1923e387c9e468e844929291b66e
-      internalID: -2066572657
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: counterStance_19
-      rect:
-        serializedVersion: 2
-        x: 3124
-        y: 4
-        width: 516
-        height: 560
-      alignment: 9
-      pivot: {x: 0.60368216, y: 0.009553571}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c34c188a6ecb3c44e8ce865a78ebe794
-      internalID: 203949307
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: counterStance_20
-      rect:
-        serializedVersion: 2
-        x: 3944
-        y: 1168
-        width: 520
-        height: 572
-      alignment: 9
-      pivot: {x: 0.6048077, y: 0.007604895}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eea3e5dc5afa84946a0e9af5b0072e7e
-      internalID: -1207805706
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: counterStance_21
-      rect:
-        serializedVersion: 2
-        x: 4468
-        y: 1168
-        width: 528
-        height: 572
+        x: 1462
+        y: 364
+        width: 264
+        height: 286
       alignment: 9
       pivot: {x: 0.6032197, y: 0.011101399}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d713bcfa57c550544abde1dbbcb2bda3
-      internalID: -435596301
+      spriteID: 0dde362a408231a46b40c5c05642b46a
+      internalID: -1078251025
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_22
+      name: counterStance_18
       rect:
         serializedVersion: 2
-        x: 1004
-        y: 572
-        width: 604
-        height: 568
+        x: 2
+        y: 666
+        width: 302
+        height: 284
       alignment: 9
       pivot: {x: 0.6034768, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca9ae1e57ba33f54c80a57e581ea97f3
-      internalID: -900605121
+      spriteID: aae30923812adc946b0e81bb6b817a2f
+      internalID: -1389834686
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_23
+      name: counterStance_19
       rect:
         serializedVersion: 2
-        x: 2132
-        y: 576
-        width: 640
-        height: 564
+        x: 570
+        y: 666
+        width: 320
+        height: 282
       alignment: 9
       pivot: {x: 0.53828126, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98cd7434ef716b6468f8890fb3479271
-      internalID: -1213840690
+      spriteID: 97d97c1a228885c488f44d20d5b38762
+      internalID: 1564740202
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_24
+      name: counterStance_20
       rect:
         serializedVersion: 2
-        x: 3644
-        y: 4
-        width: 552
-        height: 560
+        x: 1156
+        y: 666
+        width: 276
+        height: 280
       alignment: 9
       pivot: {x: 0.40126812, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f93fafec784a3d04494de7a51078ae75
-      internalID: 743241809
+      spriteID: 25894d8e2bab9d44eb01e8dcb98ecfe2
+      internalID: 1796101589
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_25
+      name: counterStance_21
       rect:
         serializedVersion: 2
-        x: 4200
-        y: 4
-        width: 544
-        height: 560
+        x: 1436
+        y: 666
+        width: 272
+        height: 280
       alignment: 9
       pivot: {x: 0.3851103, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 778f73a2a8ed7b64595b06dd40ce6630
-      internalID: 1567511356
+      spriteID: ae7fa99c89343534cb7a86dfa960523c
+      internalID: 1022234284
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_26
+      name: counterStance_22
       rect:
         serializedVersion: 2
-        x: 2776
-        y: 576
-        width: 516
-        height: 564
-      alignment: 9
-      pivot: {x: 0.39631784, y: 0.0059397165}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8c276a1c0ac76414aa4fe2cb2452ac7c
-      internalID: 863137048
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: counterStance_27
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 568
-        width: 476
-        height: 572
+        x: 1730
+        y: 364
+        width: 238
+        height: 286
       alignment: 9
       pivot: {x: 0.41491598, y: 0.007604895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9da19404a2066fa47865db25d2a5f003
-      internalID: 463392441
+      spriteID: 71c419bf61252f34ba7e4b155c3fd0ea
+      internalID: -1525187889
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_28
+      name: counterStance_23
       rect:
         serializedVersion: 2
-        x: 2960
-        y: 1160
-        width: 460
-        height: 580
+        x: 966
+        y: 364
+        width: 230
+        height: 290
       alignment: 9
       pivot: {x: 0.41847825, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: affb0b9ee5b9c2141bdbd61b07968b74
-      internalID: -1714327783
+      spriteID: d84c6f1fa177b6447baf9fd4310f0ed5
+      internalID: -1880768077
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_29
+      name: counterStance_24
       rect:
         serializedVersion: 2
-        x: 1984
-        y: 1148
-        width: 452
-        height: 592
+        x: 736
+        y: 364
+        width: 226
+        height: 296
       alignment: 9
       pivot: {x: 0.414823, y: 0.010726351}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30399f8dc8d8251429356b306f881031
-      internalID: 2006015343
+      spriteID: 146e77a07f463014abcc9b5a22bef759
+      internalID: -1723587190
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_30
+      name: counterStance_25
       rect:
         serializedVersion: 2
-        x: 528
-        y: 1144
-        width: 452
-        height: 596
+        x: 244
+        y: 364
+        width: 226
+        height: 298
       alignment: 9
       pivot: {x: 0.41039824, y: 0.0056208055}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b75186bfcfc21344cac6aac25bf27ba7
-      internalID: -1518460422
+      spriteID: 333817e84694bbf49acab0e31963031f
+      internalID: -1917646729
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_31
+      name: counterStance_26
       rect:
         serializedVersion: 2
-        x: 4516
-        y: 1860
-        width: 452
-        height: 600
-      alignment: 9
-      pivot: {x: 0.41039824, y: 0.00725}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 33cd7b22ededb0b43b3dbd0dc257004f
-      internalID: -299258526
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: counterStance_32
-      rect:
-        serializedVersion: 2
-        x: 2584
-        y: 1856
-        width: 456
-        height: 604
+        x: 1250
+        y: 2
+        width: 228
+        height: 302
       alignment: 9
       pivot: {x: 0.4133772, y: 0.010513245}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3cc51951760f3cd47b7bd62ce2bd0491
-      internalID: 568195045
+      spriteID: 70ae609a237890d4d8b039f094d94a4a
+      internalID: 48863409
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_33
+      name: counterStance_27
       rect:
         serializedVersion: 2
-        x: 3044
-        y: 1856
-        width: 460
-        height: 604
+        x: 1016
+        y: 2
+        width: 230
+        height: 302
       alignment: 9
       pivot: {x: 0.41630435, y: 0.008857616}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b61019f7400c47d40a97ba207b261b2c
-      internalID: 1064249012
+      spriteID: f317529974dfc1849abeb7473842f4c5
+      internalID: -989381782
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_34
+      name: counterStance_28
       rect:
         serializedVersion: 2
-        x: 3508
-        y: 1856
-        width: 464
-        height: 604
+        x: 780
+        y: 2
+        width: 232
+        height: 302
       alignment: 9
       pivot: {x: 0.4234914, y: 0.008857616}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1413c09acdc1464408ba25fbe255b9a6
-      internalID: -606626921
+      spriteID: 545a252d072404540bac482c5da5d8f9
+      internalID: -682530948
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_35
+      name: counterStance_29
       rect:
         serializedVersion: 2
-        x: 984
-        y: 1144
-        width: 476
-        height: 596
+        x: 2
+        y: 364
+        width: 238
+        height: 298
       alignment: 9
       pivot: {x: 0.4380252, y: 0.0056208055}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57442b74874f5ba48804c10410df4984
-      internalID: -1701350696
+      spriteID: 532cdb0ce1aab5044bfda113a3c0528b
+      internalID: 1380595665
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: counterStance_36
+      name: counterStance_30
       rect:
         serializedVersion: 2
-        x: 2096
-        y: 1848
-        width: 484
-        height: 612
-      alignment: 9
-      pivot: {x: 0.44731405, y: 0.0054738563}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0f789261323c51c4d89b9fe7d4c844d6
-      internalID: -1608118273
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: counterStance_37
-      rect:
-        serializedVersion: 2
-        x: 1612
-        y: 1820
-        width: 480
-        height: 640
+        x: 536
+        y: 2
+        width: 240
+        height: 320
       alignment: 9
       pivot: {x: 0.446875, y: 0.006796875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,8 +800,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07f90d6323b2a31458db8a3a16c993b4
-      internalID: 2055957874
+      spriteID: d701bed9886280842aab6955d0d11b06
+      internalID: 1900590782
       vertices: []
       indices: 
       edges: []
@@ -978,27 +837,20 @@ TextureImporter:
       counterStance_14: 1559351938
       counterStance_15: -1552255226
       counterStance_16: -353182372
-      counterStance_17: -1647418002
-      counterStance_18: -2066572657
-      counterStance_19: 203949307
-      counterStance_20: -1207805706
-      counterStance_21: -435596301
-      counterStance_22: -900605121
-      counterStance_23: -1213840690
-      counterStance_24: 743241809
-      counterStance_25: 1567511356
-      counterStance_26: 863137048
-      counterStance_27: 463392441
-      counterStance_28: -1714327783
-      counterStance_29: 2006015343
-      counterStance_30: -1518460422
-      counterStance_31: -299258526
-      counterStance_32: 568195045
-      counterStance_33: 1064249012
-      counterStance_34: -606626921
-      counterStance_35: -1701350696
-      counterStance_36: -1608118273
-      counterStance_37: 2055957874
+      counterStance_17: -1078251025
+      counterStance_18: -1389834686
+      counterStance_19: 1564740202
+      counterStance_20: 1796101589
+      counterStance_21: 1022234284
+      counterStance_22: -1525187889
+      counterStance_23: -1880768077
+      counterStance_24: -1723587190
+      counterStance_25: -1917646729
+      counterStance_26: 48863409
+      counterStance_27: -989381782
+      counterStance_28: -682530948
+      counterStance_29: 1380595665
+      counterStance_30: 1900590782
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

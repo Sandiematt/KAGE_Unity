@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kuroe.inkUndertow_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5596
-        width: 548
-        height: 564
+        x: 2
+        y: 408
+        width: 274
+        height: 282
       alignment: 9
       pivot: {x: 0.48540145, y: 0.008156029}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kuroe.inkUndertow_01
       rect:
         serializedVersion: 2
-        x: 2648
-        y: 6332
-        width: 560
-        height: 636
+        x: 1108
+        y: 2
+        width: 280
+        height: 318
       alignment: 9
       pivot: {x: 0.49464285, y: 0.0056603774}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kuroe.inkUndertow_02
       rect:
         serializedVersion: 2
-        x: 1496
-        y: 6268
-        width: 444
-        height: 700
+        x: 514
+        y: 2
+        width: 236
+        height: 374
       alignment: 9
-      pivot: {x: 0.6509009, y: 0.008}
+      pivot: {x: 0.63135594, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kuroe.inkUndertow_03
       rect:
         serializedVersion: 2
-        x: 1020
-        y: 6220
-        width: 472
-        height: 748
+        x: 266
+        y: 2
+        width: 244
+        height: 396
       alignment: 9
-      pivot: {x: 0.63135594, y: 0.00882353}
+      pivot: {x: 0.6229508, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kuroe.inkUndertow_04
       rect:
         serializedVersion: 2
-        x: 528
-        y: 6176
-        width: 488
-        height: 792
+        x: 2
+        y: 2
+        width: 260
+        height: 402
       alignment: 9
-      pivot: {x: 0.6229508, y: 0.008333334}
+      pivot: {x: 0.5903846, y: 0.008208956}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kuroe.inkUndertow_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 6164
-        width: 520
-        height: 804
+        x: 754
+        y: 2
+        width: 350
+        height: 322
       alignment: 9
-      pivot: {x: 0.5903846, y: 0.008208956}
+      pivot: {x: 0.42857143, y: 0.002484472}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kuroe.inkUndertow_06
       rect:
         serializedVersion: 2
-        x: 1944
-        y: 6324
-        width: 700
-        height: 644
+        x: 2
+        y: 1758
+        width: 426
+        height: 194
       alignment: 9
-      pivot: {x: 0.42857143, y: 0.002484472}
+      pivot: {x: 0.29460093, y: 0.006701031}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kuroe.inkUndertow_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1472
-        width: 868
-        height: 416
+        x: 1680
+        y: 1956
+        width: 422
+        height: 180
       alignment: 9
-      pivot: {x: 0.31912443, y: 0.027884616}
+      pivot: {x: 0.2879147, y: -0.0011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kuroe.inkUndertow_08
       rect:
         serializedVersion: 2
-        x: 1668
-        y: 1500
-        width: 852
-        height: 388
+        x: 2
+        y: 2142
+        width: 422
+        height: 180
       alignment: 9
-      pivot: {x: 0.29460093, y: 0.006701031}
+      pivot: {x: 0.28672987, y: 0.0016666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kuroe.inkUndertow_09
       rect:
         serializedVersion: 2
-        x: 836
-        y: 372
-        width: 844
-        height: 360
+        x: 428
+        y: 2142
+        width: 420
+        height: 180
       alignment: 9
-      pivot: {x: 0.2879147, y: -0.0011111111}
+      pivot: {x: 0.28809524, y: 0.0016666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kuroe.inkUndertow_10
       rect:
         serializedVersion: 2
-        x: 1684
-        y: 372
-        width: 844
-        height: 360
+        x: 852
+        y: 2142
+        width: 420
+        height: 180
       alignment: 9
-      pivot: {x: 0.28672987, y: 0.0016666667}
+      pivot: {x: 0.28690475, y: 0.0016666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kuroe.inkUndertow_11
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 372
-        width: 840
-        height: 360
+        x: 1276
+        y: 2142
+        width: 420
+        height: 180
       alignment: 9
-      pivot: {x: 0.28809524, y: 0.0016666667}
+      pivot: {x: 0.28690475, y: 0.0016666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kuroe.inkUndertow_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 840
-        height: 360
+        x: 846
+        y: 1758
+        width: 418
+        height: 182
       alignment: 9
-      pivot: {x: 0.28690475, y: 0.0016666667}
+      pivot: {x: 0.28708133, y: 0.012637363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kuroe.inkUndertow_13
       rect:
         serializedVersion: 2
-        x: 848
-        y: 4
-        width: 840
-        height: 360
+        x: 1268
+        y: 1758
+        width: 418
+        height: 182
       alignment: 9
-      pivot: {x: 0.28690475, y: 0.0016666667}
+      pivot: {x: 0.28588516, y: 0.012637363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kuroe.inkUndertow_14
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 4
-        width: 840
-        height: 360
+        x: 1690
+        y: 1758
+        width: 416
+        height: 182
       alignment: 9
-      pivot: {x: 0.28690475, y: 0.0016666667}
+      pivot: {x: 0.28605768, y: 0.012637363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kuroe.inkUndertow_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1104
-        width: 836
-        height: 364
+        x: 2
+        y: 1956
+        width: 416
+        height: 182
       alignment: 9
-      pivot: {x: 0.28708133, y: 0.012637363}
+      pivot: {x: 0.28605768, y: 0.012637363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kuroe.inkUndertow_16
       rect:
         serializedVersion: 2
-        x: 844
-        y: 1104
-        width: 836
-        height: 364
+        x: 422
+        y: 1956
+        width: 416
+        height: 182
       alignment: 9
-      pivot: {x: 0.28588516, y: 0.012637363}
+      pivot: {x: 0.28485578, y: 0.012637363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kuroe.inkUndertow_17
       rect:
         serializedVersion: 2
-        x: 1684
-        y: 1104
-        width: 836
-        height: 364
+        x: 842
+        y: 1956
+        width: 416
+        height: 182
       alignment: 9
-      pivot: {x: 0.28588516, y: 0.012637363}
+      pivot: {x: 0.28485578, y: 0.012637363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kuroe.inkUndertow_18
       rect:
         serializedVersion: 2
-        x: 2524
-        y: 1104
-        width: 832
-        height: 364
+        x: 1262
+        y: 1956
+        width: 414
+        height: 182
       alignment: 9
-      pivot: {x: 0.28605768, y: 0.012637363}
+      pivot: {x: 0.28502417, y: 0.012637363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kuroe.inkUndertow_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 736
-        width: 832
-        height: 364
+        x: 432
+        y: 1758
+        width: 410
+        height: 186
       alignment: 9
-      pivot: {x: 0.28605768, y: 0.012637363}
+      pivot: {x: 0.297561, y: 0.006989247}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: kuroe.inkUndertow_20
       rect:
         serializedVersion: 2
-        x: 840
-        y: 736
-        width: 832
-        height: 364
+        x: 1752
+        y: 1496
+        width: 372
+        height: 226
       alignment: 9
-      pivot: {x: 0.28605768, y: 0.012637363}
+      pivot: {x: 0.37903225, y: 0.010176991}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: kuroe.inkUndertow_21
       rect:
         serializedVersion: 2
-        x: 1676
-        y: 736
-        width: 832
-        height: 364
+        x: 1394
+        y: 1496
+        width: 354
+        height: 242
       alignment: 9
-      pivot: {x: 0.28485578, y: 0.012637363}
+      pivot: {x: 0.42090395, y: 0.011570248}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: kuroe.inkUndertow_22
       rect:
         serializedVersion: 2
-        x: 2512
-        y: 736
-        width: 832
-        height: 364
+        x: 1044
+        y: 1496
+        width: 346
+        height: 246
       alignment: 9
-      pivot: {x: 0.28485578, y: 0.012637363}
+      pivot: {x: 0.43930635, y: 0.009349594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: kuroe.inkUndertow_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 368
-        width: 828
-        height: 364
+        x: 696
+        y: 1496
+        width: 344
+        height: 252
       alignment: 9
-      pivot: {x: 0.28502417, y: 0.012637363}
+      pivot: {x: 0.44767442, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: kuroe.inkUndertow_24
       rect:
         serializedVersion: 2
-        x: 2524
-        y: 1516
-        width: 820
-        height: 372
+        x: 348
+        y: 1496
+        width: 344
+        height: 256
       alignment: 9
-      pivot: {x: 0.297561, y: 0.006989247}
+      pivot: {x: 0.4520349, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: kuroe.inkUndertow_25
       rect:
         serializedVersion: 2
-        x: 876
-        y: 1484
-        width: 788
-        height: 404
+        x: 2
+        y: 1496
+        width: 342
+        height: 258
       alignment: 9
-      pivot: {x: 0.33248731, y: 0.013861386}
+      pivot: {x: 0.45614034, y: 0.010852713}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: kuroe.inkUndertow_26
       rect:
         serializedVersion: 2
-        x: 2796
-        y: 1948
-        width: 744
-        height: 452
+        x: 1436
+        y: 1232
+        width: 344
+        height: 258
       alignment: 9
-      pivot: {x: 0.37903225, y: 0.010176991}
+      pivot: {x: 0.45348838, y: 0.006976744}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,164 +722,10 @@ TextureImporter:
       name: kuroe.inkUndertow_27
       rect:
         serializedVersion: 2
-        x: 2084
-        y: 1916
-        width: 708
-        height: 484
-      alignment: 9
-      pivot: {x: 0.42090395, y: 0.011570248}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dff0126e8f0643c498ef2c738de85197
-      internalID: 1016634124
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_28
-      rect:
-        serializedVersion: 2
-        x: 1388
-        y: 1908
-        width: 692
-        height: 492
-      alignment: 9
-      pivot: {x: 0.43930635, y: 0.009349594}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7952895466285ea40895c46e9821e9b8
-      internalID: 2139605212
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_29
-      rect:
-        serializedVersion: 2
-        x: 696
-        y: 1896
-        width: 688
-        height: 504
-      alignment: 9
-      pivot: {x: 0.44767442, y: 0.011111111}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 94c55d4e2fb6bf34e890171c2622ca6a
-      internalID: -106578445
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_30
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1892
-        width: 688
-        height: 508
-      alignment: 9
-      pivot: {x: 0.4505814, y: 0.009055118}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c68cd070e68b25147bcbed0c2082ebde
-      internalID: 325438011
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_31
-      rect:
-        serializedVersion: 2
-        x: 2856
-        y: 2408
-        width: 688
-        height: 512
-      alignment: 9
-      pivot: {x: 0.4520349, y: 0.008984375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 648925a1fd98b2c4c97d494fba55522e
-      internalID: -885912794
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_32
-      rect:
-        serializedVersion: 2
-        x: 2856
-        y: 2928
-        width: 684
-        height: 516
-      alignment: 9
-      pivot: {x: 0.45614034, y: 0.010852713}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1a44fb67eb72d3346ac2b76435257986
-      internalID: 1431849294
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_33
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2404
-        width: 688
-        height: 516
-      alignment: 9
-      pivot: {x: 0.45348838, y: 0.006976744}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0c45bd2651539d5498994fee1a359a3b
-      internalID: 1009991257
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_34
-      rect:
-        serializedVersion: 2
-        x: 696
-        y: 2404
-        width: 688
-        height: 516
+        x: 1784
+        y: 1232
+        width: 344
+        height: 258
       alignment: 9
       pivot: {x: 0.45348838, y: 0.0050387597}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e31d94487ffaa2d489ad049ff1062b47
-      internalID: -287829410
+      spriteID: 7fc2787ce3787524fa2cc5a9c4c80dd1
+      internalID: -918131382
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_35
+      name: kuroe.inkUndertow_28
       rect:
         serializedVersion: 2
-        x: 2248
-        y: 3456
-        width: 688
-        height: 520
-      alignment: 9
-      pivot: {x: 0.4520349, y: 0.01076923}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 11ec269f75f33c74c9f89b317b989282
-      internalID: 92868145
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_36
-      rect:
-        serializedVersion: 2
-        x: 2940
-        y: 3456
-        width: 688
-        height: 520
+        x: 2
+        y: 1232
+        width: 344
+        height: 260
       alignment: 9
       pivot: {x: 0.4520349, y: 0.0088461535}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0249a384f1995a64d97a3ec808c13983
-      internalID: -1128765354
+      spriteID: d4d3b2abb96a14846bfa8a8d91fa6f75
+      internalID: -1206814763
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_37
+      name: kuroe.inkUndertow_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2924
-        width: 688
-        height: 520
+        x: 350
+        y: 1232
+        width: 344
+        height: 260
       alignment: 9
       pivot: {x: 0.4520349, y: 0.0069230767}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 34466958a7eb0204abce28bb554c5a86
-      internalID: 687350322
+      spriteID: c0137ea3e835aec4e82a781b65d27180
+      internalID: -1921380030
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_38
+      name: kuroe.inkUndertow_30
       rect:
         serializedVersion: 2
-        x: 696
-        y: 2924
-        width: 700
-        height: 520
-      alignment: 9
-      pivot: {x: 0.43857142, y: 0.0069230767}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 306425b7e04064e43a1a97ad97c84953
-      internalID: -1600366777
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_39
-      rect:
-        serializedVersion: 2
-        x: 1400
-        y: 2924
-        width: 724
-        height: 520
+        x: 1490
+        y: 964
+        width: 362
+        height: 260
       alignment: 9
       pivot: {x: 0.41298342, y: 0.01076923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7bc2b5daa9a75804f9b439e2864d7672
-      internalID: 1850996850
+      spriteID: 693c0057432664843a3e27da15f38679
+      internalID: -330553380
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_40
+      name: kuroe.inkUndertow_31
       rect:
         serializedVersion: 2
-        x: 1388
-        y: 2404
-        width: 732
-        height: 516
+        x: 698
+        y: 1232
+        width: 366
+        height: 258
       alignment: 9
       pivot: {x: 0.39480874, y: 0.010852713}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4aecbc4851167ef41939528095da9f40
-      internalID: -1401024011
+      spriteID: 2c75bafacc6bd334c9873a6a54ea8df9
+      internalID: 55327455
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_41
+      name: kuroe.inkUndertow_32
       rect:
         serializedVersion: 2
-        x: 2124
-        y: 2404
-        width: 728
-        height: 516
+        x: 1068
+        y: 1232
+        width: 364
+        height: 258
       alignment: 9
       pivot: {x: 0.3846154, y: 0.008914729}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f651a75ff44d8434c9e1b2916c295f31
-      internalID: -267171930
+      spriteID: bc3a87febb905b64ea42621e67d5f7a3
+      internalID: -221022028
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_42
+      name: kuroe.inkUndertow_33
       rect:
         serializedVersion: 2
-        x: 2128
-        y: 2924
-        width: 724
-        height: 520
+        x: 1856
+        y: 964
+        width: 362
+        height: 260
       alignment: 9
       pivot: {x: 0.37845305, y: 0.0088461535}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3606a2c8e3ba99141b12835640a779e0
-      internalID: 304786752
+      spriteID: 9248c0605545dc046833bc0b25da709e
+      internalID: 696105692
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_43
+      name: kuroe.inkUndertow_34
       rect:
         serializedVersion: 2
-        x: 1508
-        y: 3984
-        width: 720
-        height: 528
+        x: 1126
+        y: 964
+        width: 360
+        height: 264
       alignment: 9
       pivot: {x: 0.375, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b91aa233837831a4682f264223ab10ed
-      internalID: 1912324011
+      spriteID: 7f92a562a33e1b245a7b384421443af5
+      internalID: 1856778602
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_44
+      name: kuroe.inkUndertow_35
       rect:
         serializedVersion: 2
-        x: 1488
-        y: 5060
-        width: 724
-        height: 532
-      alignment: 9
-      pivot: {x: 0.3756906, y: 0.012406015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9961678ec6c7b484ba8d715735719780
-      internalID: 1564237173
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_45
-      rect:
-        serializedVersion: 2
-        x: 2216
-        y: 5060
-        width: 728
-        height: 532
+        x: 1486
+        y: 694
+        width: 364
+        height: 266
       alignment: 9
       pivot: {x: 0.3791209, y: 0.012406015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3faba46ebf03f1443a8e7fe30eb8d625
-      internalID: 1192302451
+      spriteID: 0e8d2623fae39664d96d3ad1c020f958
+      internalID: 1199825674
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_46
+      name: kuroe.inkUndertow_36
       rect:
         serializedVersion: 2
-        x: 2948
-        y: 5060
-        width: 732
-        height: 532
+        x: 746
+        y: 694
+        width: 366
+        height: 266
       alignment: 9
       pivot: {x: 0.38114753, y: 0.012406015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f718d1ddfad50847ae84b74ef58e9e8
-      internalID: -1463336763
+      spriteID: 7875d845f00145047bdce6a432920388
+      internalID: 428304116
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_47
+      name: kuroe.inkUndertow_37
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4516
-        width: 732
-        height: 532
+        x: 1116
+        y: 694
+        width: 366
+        height: 266
       alignment: 9
       pivot: {x: 0.38251367, y: 0.012406015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 13cd6ef2765f14a449ce9b1bfe757c31
-      internalID: 886298465
+      spriteID: 09fba2342f703274f8c0728468fe6c1d
+      internalID: -1115982025
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_48
+      name: kuroe.inkUndertow_38
       rect:
         serializedVersion: 2
-        x: 740
-        y: 4516
-        width: 736
-        height: 532
+        x: 1766
+        y: 408
+        width: 368
+        height: 266
       alignment: 9
       pivot: {x: 0.38179347, y: 0.012406015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b3cd9b98ea98724ba97e3d490317b13
-      internalID: 1232437112
+      spriteID: cf4fa6873f924974996b8e07144d6b32
+      internalID: 1071936355
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_49
+      name: kuroe.inkUndertow_39
       rect:
         serializedVersion: 2
-        x: 1480
-        y: 4516
-        width: 736
-        height: 532
-      alignment: 9
-      pivot: {x: 0.38179347, y: 0.012406015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 59f71a21b34231c418f47fd4204f8e6d
-      internalID: -62213947
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_50
-      rect:
-        serializedVersion: 2
-        x: 2220
-        y: 4516
-        width: 736
-        height: 532
+        x: 2
+        y: 694
+        width: 368
+        height: 266
       alignment: 9
       pivot: {x: 0.3831522, y: 0.012406015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b052001306ae0448a956fbc91fabafe
-      internalID: -1014376160
+      spriteID: 8216b8cf77e7bca4d97f2491705ce1c1
+      internalID: 146334097
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_51
+      name: kuroe.inkUndertow_40
       rect:
         serializedVersion: 2
-        x: 2960
-        y: 4516
-        width: 736
-        height: 532
+        x: 374
+        y: 694
+        width: 368
+        height: 266
       alignment: 9
       pivot: {x: 0.3831522, y: 0.012406015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 97d614d53679c864b905ea784b6c89bc
-      internalID: -134045787
+      spriteID: 6d47dbbb6f8af1e40bcad81ff1150219
+      internalID: 368713543
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_52
+      name: kuroe.inkUndertow_41
       rect:
         serializedVersion: 2
-        x: 2232
-        y: 3984
-        width: 740
-        height: 528
+        x: 378
+        y: 964
+        width: 370
+        height: 264
       alignment: 9
       pivot: {x: 0.38243243, y: 0.006818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e3f144b927af3349a14f0323fbbc8b6
-      internalID: -1413089095
+      spriteID: 2ca98542f7609444785a226e18db471f
+      internalID: 441161135
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_53
+      name: kuroe.inkUndertow_42
       rect:
         serializedVersion: 2
-        x: 2976
-        y: 3984
-        width: 740
-        height: 528
+        x: 752
+        y: 964
+        width: 370
+        height: 264
       alignment: 9
       pivot: {x: 0.3837838, y: 0.006818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b6d4ecacf131944b91f27c6266e58c1
-      internalID: -1422464839
+      spriteID: e0a9f8c7d96739e419b188d1abe4bf09
+      internalID: -242820452
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_54
+      name: kuroe.inkUndertow_43
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3448
-        width: 740
-        height: 528
-      alignment: 9
-      pivot: {x: 0.3837838, y: 0.006818182}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c230b015ea41ebe4eb52eff582a11ed3
-      internalID: -256056596
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_55
-      rect:
-        serializedVersion: 2
-        x: 748
-        y: 3448
-        width: 744
-        height: 528
+        x: 2
+        y: 964
+        width: 372
+        height: 264
       alignment: 9
       pivot: {x: 0.3830645, y: 0.006818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b8cb22083b541f348b9c05672af64538
-      internalID: 1972690566
+      spriteID: 8e67fe17426db9f488d2d7388fd061c9
+      internalID: 301221148
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_56
+      name: kuroe.inkUndertow_44
       rect:
         serializedVersion: 2
-        x: 1496
-        y: 3448
-        width: 748
-        height: 528
+        x: 1854
+        y: 694
+        width: 374
+        height: 264
       alignment: 9
       pivot: {x: 0.38770053, y: 0.006818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cdacb21829970e34688daf3e65b98985
-      internalID: -851288330
+      spriteID: 760e1f663cba792429c7c6c853c82dd4
+      internalID: 479067191
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_57
+      name: kuroe.inkUndertow_45
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3980
-        width: 748
-        height: 532
-      alignment: 9
-      pivot: {x: 0.3957219, y: 0.012406015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5d9da68638be06343bcf707eef94f7a8
-      internalID: -510587333
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_58
-      rect:
-        serializedVersion: 2
-        x: 756
-        y: 3980
-        width: 748
-        height: 532
+        x: 1388
+        y: 408
+        width: 374
+        height: 266
       alignment: 9
       pivot: {x: 0.39839572, y: 0.008646617}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27e730a2ab503b54a9e8baad68d75adc
-      internalID: -796549468
+      spriteID: 961cc42a25b8b634187217234766f75c
+      internalID: -1708963226
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_59
+      name: kuroe.inkUndertow_46
       rect:
         serializedVersion: 2
-        x: 744
-        y: 5056
-        width: 740
-        height: 536
+        x: 1014
+        y: 408
+        width: 370
+        height: 268
       alignment: 9
       pivot: {x: 0.40135136, y: 0.012313433}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1cd4ab7bcc8de46468a118c9dce55f53
-      internalID: 562242370
+      spriteID: b281eb3b230a5944f9496c1ab7e3835b
+      internalID: -1433567275
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_60
+      name: kuroe.inkUndertow_47
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5052
-        width: 736
-        height: 540
+        x: 642
+        y: 408
+        width: 368
+        height: 270
       alignment: 9
       pivot: {x: 0.39945653, y: 0.012222222}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3133a9d1859bbb49b7da07f8c4aef70
-      internalID: -1600061243
+      spriteID: 69f75e687343c6945bdc45f1a30466a6
+      internalID: 162483226
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_61
+      name: kuroe.inkUndertow_48
       rect:
         serializedVersion: 2
-        x: 2460
-        y: 5612
-        width: 716
-        height: 548
+        x: 280
+        y: 408
+        width: 358
+        height: 274
       alignment: 9
       pivot: {x: 0.4036313, y: 0.010218978}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,42 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 00979eb82a003084d9badecd7966c1d9
-      internalID: -1751651476
+      spriteID: a057228ba1b09cc4a957a449e0ec3fe3
+      internalID: -1891583564
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_62
+      name: kuroe.inkUndertow_49
       rect:
         serializedVersion: 2
-        x: 1780
-        y: 5604
-        width: 676
-        height: 556
-      alignment: 9
-      pivot: {x: 0.41568047, y: 0.008273382}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c16e931644c5e744cbb91490a2b8081d
-      internalID: 1390026766
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.inkUndertow_63
-      rect:
-        serializedVersion: 2
-        x: 556
-        y: 5596
-        width: 628
-        height: 564
+        x: 1392
+        y: 2
+        width: 314
+        height: 282
       alignment: 9
       pivot: {x: 0.43312103, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b3f71dd0d3e472d41999afd6b2dd0118
-      internalID: -849645340
+      spriteID: c3e7f738ff4a5d248ae969d46af8ec05
+      internalID: -1870822827
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.inkUndertow_64
+      name: kuroe.inkUndertow_50
       rect:
         serializedVersion: 2
-        x: 1188
-        y: 5596
-        width: 588
-        height: 564
+        x: 1710
+        y: 2
+        width: 294
+        height: 282
       alignment: 9
       pivot: {x: 0.4489796, y: 0.0063829785}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1535,8 +1240,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 940c9a7b2cf25a34aad003db7ac0b13c
-      internalID: 1233939722
+      spriteID: 451e4e1f5d3f4ef40ad0ad6e8074f292
+      internalID: -551663151
       vertices: []
       indices: 
       edges: []
@@ -1582,44 +1287,30 @@ TextureImporter:
       kuroe.inkUndertow_24: 1870181740
       kuroe.inkUndertow_25: -1590722415
       kuroe.inkUndertow_26: -904602861
-      kuroe.inkUndertow_27: 1016634124
-      kuroe.inkUndertow_28: 2139605212
-      kuroe.inkUndertow_29: -106578445
-      kuroe.inkUndertow_30: 325438011
-      kuroe.inkUndertow_31: -885912794
-      kuroe.inkUndertow_32: 1431849294
-      kuroe.inkUndertow_33: 1009991257
-      kuroe.inkUndertow_34: -287829410
-      kuroe.inkUndertow_35: 92868145
-      kuroe.inkUndertow_36: -1128765354
-      kuroe.inkUndertow_37: 687350322
-      kuroe.inkUndertow_38: -1600366777
-      kuroe.inkUndertow_39: 1850996850
-      kuroe.inkUndertow_40: -1401024011
-      kuroe.inkUndertow_41: -267171930
-      kuroe.inkUndertow_42: 304786752
-      kuroe.inkUndertow_43: 1912324011
-      kuroe.inkUndertow_44: 1564237173
-      kuroe.inkUndertow_45: 1192302451
-      kuroe.inkUndertow_46: -1463336763
-      kuroe.inkUndertow_47: 886298465
-      kuroe.inkUndertow_48: 1232437112
-      kuroe.inkUndertow_49: -62213947
-      kuroe.inkUndertow_50: -1014376160
-      kuroe.inkUndertow_51: -134045787
-      kuroe.inkUndertow_52: -1413089095
-      kuroe.inkUndertow_53: -1422464839
-      kuroe.inkUndertow_54: -256056596
-      kuroe.inkUndertow_55: 1972690566
-      kuroe.inkUndertow_56: -851288330
-      kuroe.inkUndertow_57: -510587333
-      kuroe.inkUndertow_58: -796549468
-      kuroe.inkUndertow_59: 562242370
-      kuroe.inkUndertow_60: -1600061243
-      kuroe.inkUndertow_61: -1751651476
-      kuroe.inkUndertow_62: 1390026766
-      kuroe.inkUndertow_63: -849645340
-      kuroe.inkUndertow_64: 1233939722
+      kuroe.inkUndertow_27: -918131382
+      kuroe.inkUndertow_28: -1206814763
+      kuroe.inkUndertow_29: -1921380030
+      kuroe.inkUndertow_30: -330553380
+      kuroe.inkUndertow_31: 55327455
+      kuroe.inkUndertow_32: -221022028
+      kuroe.inkUndertow_33: 696105692
+      kuroe.inkUndertow_34: 1856778602
+      kuroe.inkUndertow_35: 1199825674
+      kuroe.inkUndertow_36: 428304116
+      kuroe.inkUndertow_37: -1115982025
+      kuroe.inkUndertow_38: 1071936355
+      kuroe.inkUndertow_39: 146334097
+      kuroe.inkUndertow_40: 368713543
+      kuroe.inkUndertow_41: 441161135
+      kuroe.inkUndertow_42: -242820452
+      kuroe.inkUndertow_43: 301221148
+      kuroe.inkUndertow_44: 479067191
+      kuroe.inkUndertow_45: -1708963226
+      kuroe.inkUndertow_46: -1433567275
+      kuroe.inkUndertow_47: 162483226
+      kuroe.inkUndertow_48: -1891583564
+      kuroe.inkUndertow_49: -1870822827
+      kuroe.inkUndertow_50: -551663151
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

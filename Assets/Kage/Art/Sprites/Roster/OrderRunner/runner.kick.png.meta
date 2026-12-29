@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: runner.kick_00
       rect:
         serializedVersion: 2
-        x: 2048
-        y: 20
-        width: 404
-        height: 360
+        x: 3244
+        y: 2
+        width: 202
+        height: 180
       alignment: 9
       pivot: {x: 0.43564355, y: 0.011666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: runner.kick_01
       rect:
         serializedVersion: 2
-        x: 2600
-        y: 396
-        width: 372
-        height: 376
+        x: 2196
+        y: 2
+        width: 186
+        height: 188
       alignment: 9
       pivot: {x: 0.43010753, y: 0.016489362}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: runner.kick_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 344
-        height: 376
+        x: 3078
+        y: 2
+        width: 162
+        height: 186
       alignment: 9
-      pivot: {x: 0.44767442, y: 0.013829787}
+      pivot: {x: 0.4691358, y: 0.008602151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: runner.kick_03
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 8
-        width: 324
-        height: 372
+        x: 2912
+        y: 2
+        width: 162
+        height: 188
       alignment: 9
-      pivot: {x: 0.4691358, y: 0.008602151}
+      pivot: {x: 0.4722222, y: 0.016489362}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: runner.kick_04
       rect:
         serializedVersion: 2
-        x: 352
-        y: 4
-        width: 324
-        height: 376
+        x: 2576
+        y: 2
+        width: 164
+        height: 188
       alignment: 9
-      pivot: {x: 0.4722222, y: 0.016489362}
+      pivot: {x: 0.46646342, y: 0.011170213}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: runner.kick_05
       rect:
         serializedVersion: 2
-        x: 680
-        y: 4
-        width: 328
-        height: 376
+        x: 2744
+        y: 2
+        width: 164
+        height: 188
       alignment: 9
-      pivot: {x: 0.46646342, y: 0.011170213}
+      pivot: {x: 0.46341464, y: 0.008510638}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: runner.kick_06
       rect:
         serializedVersion: 2
-        x: 1012
-        y: 4
-        width: 328
-        height: 376
+        x: 2028
+        y: 2
+        width: 164
+        height: 190
       alignment: 9
-      pivot: {x: 0.46341464, y: 0.008510638}
+      pivot: {x: 0.46036586, y: 0.01368421}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: runner.kick_07
       rect:
         serializedVersion: 2
-        x: 2268
-        y: 392
-        width: 328
-        height: 380
+        x: 1858
+        y: 2
+        width: 166
+        height: 192
       alignment: 9
-      pivot: {x: 0.46036586, y: 0.01368421}
+      pivot: {x: 0.4548193, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: runner.kick_08
       rect:
         serializedVersion: 2
-        x: 1568
-        y: 388
-        width: 332
-        height: 384
+        x: 1068
+        y: 2
+        width: 204
+        height: 194
       alignment: 9
-      pivot: {x: 0.4548193, y: 0.008333334}
+      pivot: {x: 0.44117647, y: 0.013402062}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: runner.kick_09
       rect:
         serializedVersion: 2
-        x: 2500
-        y: 780
-        width: 408
-        height: 388
+        x: 1276
+        y: 2
+        width: 198
+        height: 194
       alignment: 9
-      pivot: {x: 0.44852942, y: 0.008247423}
+      pivot: {x: 0.42424244, y: 0.008247423}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,54 +348,10 @@ TextureImporter:
       name: runner.kick_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 384
-        width: 408
-        height: 388
-      alignment: 9
-      pivot: {x: 0.44117647, y: 0.013402062}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5dc4c37eacac1f049a1786e4965aef35
-      internalID: 1123701527
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: runner.kick_11
-      rect:
-        serializedVersion: 2
-        x: 416
-        y: 384
-        width: 396
-        height: 388
-      alignment: 9
-      pivot: {x: 0.42424244, y: 0.008247423}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 01949d2c2255e6b4c90f390c1e6c6d5d
-      internalID: -97822657
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: runner.kick_12
-      rect:
-        serializedVersion: 2
-        x: 816
-        y: 384
-        width: 392
-        height: 388
+        x: 1478
+        y: 2
+        width: 196
+        height: 194
       alignment: 9
       pivot: {x: 0.4234694, y: 0.008247423}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c6e7e0697aa45524b82a6dbb90c2d2a7
-      internalID: 1675450125
+      spriteID: c9e9c2443b5533e4f9e9bb6b54b92358
+      internalID: 1986357273
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.kick_13
+      name: runner.kick_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 776
-        width: 392
-        height: 392
+        x: 2
+        y: 2
+        width: 196
+        height: 196
       alignment: 9
       pivot: {x: 0.41836736, y: 0.015816327}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 97fdd7f62c9b3914d8205307f8ef234c
-      internalID: 1335551281
+      spriteID: b951d8c4c60d5204aa04f9ceaa26876c
+      internalID: -465140813
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.kick_14
+      name: runner.kick_12
       rect:
         serializedVersion: 2
-        x: 400
-        y: 776
-        width: 384
-        height: 392
-      alignment: 9
-      pivot: {x: 0.421875, y: 0.015816327}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6a3415cf803337248a88c19d591c7fa6
-      internalID: -168279717
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: runner.kick_15
-      rect:
-        serializedVersion: 2
-        x: 788
-        y: 776
-        width: 372
-        height: 392
+        x: 202
+        y: 2
+        width: 186
+        height: 196
       alignment: 9
       pivot: {x: 0.43010753, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc646a3b91d5be845b34d66adf8751bc
-      internalID: -438561860
+      spriteID: 1e28dba7bfe61ef4492d29f2e916a676
+      internalID: 106061724
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.kick_16
+      name: runner.kick_13
       rect:
         serializedVersion: 2
-        x: 1164
-        y: 776
-        width: 344
-        height: 392
+        x: 392
+        y: 2
+        width: 172
+        height: 196
       alignment: 9
       pivot: {x: 0.4505814, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b467cc89eb83fd7458e10d387a705875
-      internalID: -692392833
+      spriteID: ed25abf89e0d2f04587d790b38236490
+      internalID: -1185200083
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.kick_17
+      name: runner.kick_14
       rect:
         serializedVersion: 2
-        x: 1512
-        y: 776
-        width: 308
-        height: 392
+        x: 910
+        y: 2
+        width: 154
+        height: 196
       alignment: 9
       pivot: {x: 0.48701298, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf506e1ffe41aeb418140a22b48db71e
-      internalID: 1454061381
+      spriteID: 243a981f207708d4d9af088506c47fde
+      internalID: -1655861439
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.kick_18
+      name: runner.kick_15
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 776
-        width: 324
-        height: 392
+        x: 744
+        y: 2
+        width: 162
+        height: 196
       alignment: 9
       pivot: {x: 0.4722222, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a00dcddd5419b4048bbb3e4a6e4231d2
-      internalID: 856881057
+      spriteID: a17b10c1c396b2d4780147b1085ed706
+      internalID: 1625060317
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.kick_19
+      name: runner.kick_16
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 776
-        width: 344
-        height: 392
+        x: 568
+        y: 2
+        width: 172
+        height: 196
       alignment: 9
       pivot: {x: 0.44767442, y: 0.015816327}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20a73242b11ff794380958eb7e481988
-      internalID: 689582673
+      spriteID: bb18a5410b384564e8671a7bd1be698c
+      internalID: -138924492
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.kick_20
+      name: runner.kick_17
       rect:
         serializedVersion: 2
-        x: 1212
-        y: 384
-        width: 352
-        height: 388
+        x: 1678
+        y: 2
+        width: 176
+        height: 194
       alignment: 9
       pivot: {x: 0.4346591, y: 0.010824743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a21ade3d5532e214fb0b26413521e556
-      internalID: 1368178679
+      spriteID: 87bc5a3c4fa13d842b41021b012deae7
+      internalID: 947452646
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.kick_21
+      name: runner.kick_18
       rect:
         serializedVersion: 2
-        x: 1904
-        y: 388
-        width: 360
-        height: 384
-      alignment: 9
-      pivot: {x: 0.42222223, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 47342fc0c09a6d649be0e515633e6523
-      internalID: -1040794613
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: runner.kick_22
-      rect:
-        serializedVersion: 2
-        x: 1344
-        y: 4
-        width: 372
-        height: 376
+        x: 2386
+        y: 2
+        width: 186
+        height: 188
       alignment: 9
       pivot: {x: 0.40860215, y: 0.013829787}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aec92ca018a739048b58ea3f02800e71
-      internalID: 456161683
+      spriteID: 37f1833868cf4214997ef02cbf47b628
+      internalID: -1574914481
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: runner.kick_23
+      name: runner.kick_19
       rect:
         serializedVersion: 2
-        x: 2456
-        y: 20
-        width: 404
-        height: 360
+        x: 3450
+        y: 2
+        width: 202
+        height: 180
       alignment: 9
       pivot: {x: 0.43069306, y: 0.014444444}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 502554c14f5e0054eab955f9258b8000
-      internalID: -925947967
+      spriteID: 8753e0a27b3a70e419da89ea0d70ba02
+      internalID: 1634979482
       vertices: []
       indices: 
       edges: []
@@ -663,20 +588,16 @@ TextureImporter:
       runner.kick_07: -26573589
       runner.kick_08: -2065660621
       runner.kick_09: 1394327245
-      runner.kick_10: 1123701527
-      runner.kick_11: -97822657
-      runner.kick_12: 1675450125
-      runner.kick_13: 1335551281
-      runner.kick_14: -168279717
-      runner.kick_15: -438561860
-      runner.kick_16: -692392833
-      runner.kick_17: 1454061381
-      runner.kick_18: 856881057
-      runner.kick_19: 689582673
-      runner.kick_20: 1368178679
-      runner.kick_21: -1040794613
-      runner.kick_22: 456161683
-      runner.kick_23: -925947967
+      runner.kick_10: 1986357273
+      runner.kick_11: -465140813
+      runner.kick_12: 106061724
+      runner.kick_13: -1185200083
+      runner.kick_14: -1655861439
+      runner.kick_15: 1625060317
+      runner.kick_16: -138924492
+      runner.kick_17: 947452646
+      runner.kick_18: -1574914481
+      runner.kick_19: 1634979482
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

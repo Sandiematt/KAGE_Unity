@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shiden.raijinLance_00
       rect:
         serializedVersion: 2
-        x: 504
-        y: 1684
-        width: 508
-        height: 672
+        x: 796
+        y: 926
+        width: 254
+        height: 336
       alignment: 9
       pivot: {x: 0.51279527, y: 0.004389881}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: shiden.raijinLance_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1540
-        width: 496
-        height: 816
+        x: 544
+        y: 926
+        width: 248
+        height: 408
       alignment: 9
       pivot: {x: 0.5231855, y: 0.003615196}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: shiden.raijinLance_02
       rect:
         serializedVersion: 2
-        x: 3280
-        y: 2396
-        width: 516
-        height: 872
+        x: 282
+        y: 926
+        width: 258
+        height: 436
       alignment: 9
       pivot: {x: 0.499031, y: 0.0056766053}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: shiden.raijinLance_03
       rect:
         serializedVersion: 2
-        x: 3800
-        y: 2396
-        width: 520
-        height: 872
+        x: 1102
+        y: 466
+        width: 266
+        height: 448
       alignment: 9
-      pivot: {x: 0.49326923, y: 0.0033830276}
+      pivot: {x: 0.47274438, y: 0.006640625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shiden.raijinLance_04
       rect:
         serializedVersion: 2
-        x: 2188
-        y: 2372
-        width: 532
-        height: 896
+        x: 554
+        y: 466
+        width: 270
+        height: 454
       alignment: 9
-      pivot: {x: 0.47274438, y: 0.006640625}
+      pivot: {x: 0.47314814, y: 0.005451542}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shiden.raijinLance_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2360
-        width: 540
-        height: 908
+        x: 828
+        y: 466
+        width: 270
+        height: 454
       alignment: 9
-      pivot: {x: 0.47314814, y: 0.005451542}
+      pivot: {x: 0.47314814, y: 0.0043502203}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: shiden.raijinLance_06
       rect:
         serializedVersion: 2
-        x: 548
-        y: 2360
-        width: 540
-        height: 908
+        x: 278
+        y: 466
+        width: 272
+        height: 454
       alignment: 9
-      pivot: {x: 0.47314814, y: 0.0043502203}
+      pivot: {x: 0.47150734, y: 0.0032488988}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: shiden.raijinLance_07
       rect:
         serializedVersion: 2
-        x: 1092
-        y: 2360
-        width: 544
-        height: 908
+        x: 1112
+        y: 2
+        width: 272
+        height: 456
       alignment: 9
-      pivot: {x: 0.47150734, y: 0.0043502203}
+      pivot: {x: 0.47334558, y: 0.0054276315}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shiden.raijinLance_08
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 2360
-        width: 544
-        height: 908
+        x: 2
+        y: 466
+        width: 272
+        height: 456
       alignment: 9
-      pivot: {x: 0.47150734, y: 0.0032488988}
+      pivot: {x: 0.4751838, y: 0.0043311403}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shiden.raijinLance_09
       rect:
         serializedVersion: 2
-        x: 3312
-        y: 3280
-        width: 544
-        height: 912
+        x: 836
+        y: 2
+        width: 272
+        height: 458
       alignment: 9
-      pivot: {x: 0.47334558, y: 0.0054276315}
+      pivot: {x: 0.4751838, y: 0.006495633}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shiden.raijinLance_10
       rect:
         serializedVersion: 2
-        x: 3860
-        y: 3280
-        width: 544
-        height: 912
+        x: 280
+        y: 2
+        width: 274
+        height: 458
       alignment: 9
-      pivot: {x: 0.4751838, y: 0.0043311403}
+      pivot: {x: 0.47354016, y: 0.0054039303}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shiden.raijinLance_11
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 3276
-        width: 544
-        height: 916
+        x: 558
+        y: 2
+        width: 274
+        height: 458
       alignment: 9
-      pivot: {x: 0.4751838, y: 0.006495633}
+      pivot: {x: 0.47536495, y: 0.003220524}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: shiden.raijinLance_12
       rect:
         serializedVersion: 2
-        x: 1656
-        y: 3276
-        width: 548
-        height: 916
+        x: 2
+        y: 2
+        width: 274
+        height: 460
       alignment: 9
-      pivot: {x: 0.47354016, y: 0.0054039303}
+      pivot: {x: 0.47536495, y: 0.0064673913}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: shiden.raijinLance_13
       rect:
         serializedVersion: 2
-        x: 2208
-        y: 3276
-        width: 548
-        height: 916
+        x: 2
+        y: 926
+        width: 276
+        height: 442
       alignment: 9
-      pivot: {x: 0.47354016, y: 0.004312227}
+      pivot: {x: 0.47916666, y: 0.003337104}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: shiden.raijinLance_14
       rect:
         serializedVersion: 2
-        x: 2760
-        y: 3276
-        width: 548
-        height: 916
+        x: 786
+        y: 1372
+        width: 418
+        height: 270
       alignment: 9
-      pivot: {x: 0.47536495, y: 0.003220524}
+      pivot: {x: 0.31877992, y: 0.011018518}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: shiden.raijinLance_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3272
-        width: 548
-        height: 920
+        x: 422
+        y: 1942
+        width: 422
+        height: 252
       alignment: 9
-      pivot: {x: 0.47536495, y: 0.0064673913}
+      pivot: {x: 0.30983412, y: 0.0058531747}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: shiden.raijinLance_16
       rect:
         serializedVersion: 2
-        x: 556
-        y: 3272
-        width: 548
-        height: 920
+        x: 444
+        y: 2452
+        width: 432
+        height: 246
       alignment: 9
-      pivot: {x: 0.47718978, y: 0.004293478}
+      pivot: {x: 0.28993055, y: 0.005995935}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,98 +502,10 @@ TextureImporter:
       name: shiden.raijinLance_17
       rect:
         serializedVersion: 2
-        x: 2724
-        y: 2384
-        width: 552
-        height: 884
-      alignment: 9
-      pivot: {x: 0.47916666, y: 0.003337104}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 95248136108ccc74abc4ad118feea225
-      internalID: -670008114
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.raijinLance_18
-      rect:
-        serializedVersion: 2
-        x: 3612
-        y: 1816
-        width: 836
-        height: 540
-      alignment: 9
-      pivot: {x: 0.31877992, y: 0.011018518}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 35bb86a9367f9a645ae48e98f23c9ab2
-      internalID: -1672265918
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.raijinLance_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 500
-        width: 844
-        height: 504
-      alignment: 9
-      pivot: {x: 0.30983412, y: 0.0058531747}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2f82e65766246d2418afc00f5d3c724e
-      internalID: 605381580
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.raijinLance_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 864
-        height: 492
-      alignment: 9
-      pivot: {x: 0.28993055, y: 0.005995935}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7c1ae90d40db975419d7679c296b66cf
-      internalID: -1244307320
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.raijinLance_21
-      rect:
-        serializedVersion: 2
-        x: 3520
-        y: 8
-        width: 884
-        height: 488
+        x: 880
+        y: 2452
+        width: 442
+        height: 244
       alignment: 9
       pivot: {x: 0.29015836, y: 0.006045082}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f78044acb521c842934518f9a1711ff
-      internalID: 1616202955
+      spriteID: 033ccfdae180d774f8141d34ce9d0cb5
+      internalID: -340900567
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_22
+      name: shiden.raijinLance_18
       rect:
         serializedVersion: 2
-        x: 872
-        y: 4
-        width: 884
-        height: 492
+        x: 880
+        y: 2200
+        width: 442
+        height: 246
       alignment: 9
       pivot: {x: 0.28902715, y: 0.010060975}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 064c8af0dc072584ea4f878eafab0bfd
-      internalID: 52596289
+      spriteID: ec69fd889974dcf4f97bd06cbf128ea3
+      internalID: 2096174583
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_23
+      name: shiden.raijinLance_19
       rect:
         serializedVersion: 2
-        x: 1760
-        y: 4
-        width: 876
-        height: 492
-      alignment: 9
-      pivot: {x: 0.28938356, y: 0.008028455}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eb52233d2c609484eb805e19d62b0d8f
-      internalID: -1397910065
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.raijinLance_24
-      rect:
-        serializedVersion: 2
-        x: 2640
-        y: 4
-        width: 876
-        height: 492
+        x: 2
+        y: 2452
+        width: 438
+        height: 246
       alignment: 9
       pivot: {x: 0.288242, y: 0.005995935}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ec3c17bb2b7e784ba6c4ee6ea6b791b
-      internalID: -2054108795
+      spriteID: 25db31b28852b7541a5ccae583d1a65e
+      internalID: 2034503783
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_25
+      name: shiden.raijinLance_20
       rect:
         serializedVersion: 2
-        x: 1712
-        y: 508
-        width: 872
-        height: 496
+        x: 2
+        y: 2200
+        width: 436
+        height: 248
       alignment: 9
       pivot: {x: 0.28841743, y: 0.0119959675}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2afd7a5ad2055184793bb5d15075de26
-      internalID: -110594039
+      spriteID: af59dfbb3b824074498d27fdbab49ada
+      internalID: -666321810
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_26
+      name: shiden.raijinLance_21
       rect:
         serializedVersion: 2
-        x: 2588
-        y: 508
-        width: 872
-        height: 496
-      alignment: 9
-      pivot: {x: 0.28727064, y: 0.0119959675}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b873d60137e060c43a022855a13d1116
-      internalID: 748090681
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.raijinLance_27
-      rect:
-        serializedVersion: 2
-        x: 3464
-        y: 508
-        width: 868
-        height: 496
+        x: 442
+        y: 2200
+        width: 434
+        height: 248
       alignment: 9
       pivot: {x: 0.2874424, y: 0.0099798385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dd4b8279ac1b57e4d9135f0ebc3afe53
-      internalID: 1574472329
+      spriteID: 4eb799b0b1717ea478a31b2a5c36087d
+      internalID: -234278735
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_28
+      name: shiden.raijinLance_22
       rect:
         serializedVersion: 2
-        x: 852
-        y: 504
-        width: 856
-        height: 500
+        x: 848
+        y: 1942
+        width: 428
+        height: 250
       alignment: 9
       pivot: {x: 0.28329438, y: 0.0079}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc0a0986c2792c9428e273ee6e117396
-      internalID: -554736020
+      spriteID: 863329d5d1a778d4a979a8dc85125cd3
+      internalID: 645633815
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_29
+      name: shiden.raijinLance_23
       rect:
         serializedVersion: 2
-        x: 3380
-        y: 1028
-        width: 832
-        height: 508
+        x: 2
+        y: 1942
+        width: 416
+        height: 254
       alignment: 9
       pivot: {x: 0.28545672, y: 0.009744095}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41bc9fe19ccbcd445b15a664980e66ed
-      internalID: -698635227
+      spriteID: c2b37dab9d2c31b4aa34d4aa377005c4
+      internalID: 801925628
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_30
+      name: shiden.raijinLance_24
       rect:
         serializedVersion: 2
-        x: 2588
-        y: 1020
-        width: 788
-        height: 516
+        x: 992
+        y: 1674
+        width: 394
+        height: 258
       alignment: 9
       pivot: {x: 0.3077411, y: 0.0115310075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b7ee07aec92f594897f9212d7147e9a
-      internalID: -340175050
+      spriteID: 27a80835e93c2344da92cbfeb31eaacd
+      internalID: 1668802158
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_31
+      name: shiden.raijinLance_25
       rect:
         serializedVersion: 2
-        x: 1852
-        y: 1016
-        width: 732
-        height: 520
+        x: 622
+        y: 1674
+        width: 366
+        height: 260
       alignment: 9
       pivot: {x: 0.34904373, y: 0.009519231}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0592eea1835431747b7c01c0105f1972
-      internalID: 2096290866
+      spriteID: a96b060fd373c8341a7e9db788c1861d
+      internalID: -682271342
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_32
+      name: shiden.raijinLance_26
       rect:
         serializedVersion: 2
-        x: 548
-        y: 1012
-        width: 684
-        height: 524
+        x: 276
+        y: 1674
+        width: 342
+        height: 262
       alignment: 9
       pivot: {x: 0.3881579, y: 0.011354961}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fbc9992891ca16e4799c9d875d465496
-      internalID: 469322852
+      spriteID: 7c575fb24edf3304cbef0f74f610cea0
+      internalID: -110471700
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_33
+      name: shiden.raijinLance_27
       rect:
         serializedVersion: 2
-        x: 1236
-        y: 1012
-        width: 612
-        height: 524
-      alignment: 9
-      pivot: {x: 0.4370915, y: 0.009446565}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a3485281eae3b2f4e9b8c236a78e6338
-      internalID: -1268429840
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.raijinLance_34
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1008
-        width: 540
-        height: 528
+        x: 2
+        y: 1674
+        width: 270
+        height: 264
       alignment: 9
       pivot: {x: 0.48981482, y: 0.01126894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 846d6fe501bc49c4f898dc759317d339
-      internalID: 1166358098
+      spriteID: 6d6e60ddaaa3deb428c1462532370b09
+      internalID: 2018942733
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_35
+      name: shiden.raijinLance_28
       rect:
         serializedVersion: 2
-        x: 3096
-        y: 1812
-        width: 512
-        height: 544
+        x: 526
+        y: 1372
+        width: 256
+        height: 272
       alignment: 9
       pivot: {x: 0.51464844, y: 0.0072610294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7089bdf2720a2934897842ceabc3124d
-      internalID: 1222468094
+      spriteID: 789dec5a36de12a459bf5ed83f919f8b
+      internalID: 1623610522
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_36
+      name: shiden.raijinLance_29
       rect:
         serializedVersion: 2
-        x: 2580
-        y: 1792
-        width: 512
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5126953, y: 0.008776596}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b8db495911de2c349b3d8a225c80d72d
-      internalID: 234801654
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.raijinLance_37
-      rect:
-        serializedVersion: 2
-        x: 2060
-        y: 1772
-        width: 516
-        height: 584
+        x: 264
+        y: 1372
+        width: 258
+        height: 292
       alignment: 9
       pivot: {x: 0.50872093, y: 0.008476027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f1e96b5219e7b44f880e908fccefeca
-      internalID: 418871565
+      spriteID: 3b6ae560852099342b822ecd426a9d3f
+      internalID: -510990759
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_38
+      name: shiden.raijinLance_30
       rect:
         serializedVersion: 2
-        x: 1540
-        y: 1760
-        width: 516
-        height: 596
+        x: 2
+        y: 1372
+        width: 258
+        height: 298
       alignment: 9
       pivot: {x: 0.50678295, y: 0.004949664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 58191c5068e8fe54fa9900153c94c043
-      internalID: 2137105767
+      spriteID: 42fba0658e1095646a8c472109ca76a7
+      internalID: 2141525810
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.raijinLance_39
+      name: shiden.raijinLance_31
       rect:
         serializedVersion: 2
-        x: 1016
-        y: 1752
-        width: 520
-        height: 604
+        x: 1054
+        y: 926
+        width: 260
+        height: 302
       alignment: 9
       pivot: {x: 0.5028846, y: 0.006539735}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 037000863fc4f384f87a567450b3557a
-      internalID: -175053683
+      spriteID: 3f8b6b97b87ce434f97e3f33f5677055
+      internalID: 1823925064
       vertices: []
       indices: 
       edges: []
@@ -1022,29 +859,21 @@ TextureImporter:
       shiden.raijinLance_14: 500595521
       shiden.raijinLance_15: -1426931227
       shiden.raijinLance_16: -1787813542
-      shiden.raijinLance_17: -670008114
-      shiden.raijinLance_18: -1672265918
-      shiden.raijinLance_19: 605381580
-      shiden.raijinLance_20: -1244307320
-      shiden.raijinLance_21: 1616202955
-      shiden.raijinLance_22: 52596289
-      shiden.raijinLance_23: -1397910065
-      shiden.raijinLance_24: -2054108795
-      shiden.raijinLance_25: -110594039
-      shiden.raijinLance_26: 748090681
-      shiden.raijinLance_27: 1574472329
-      shiden.raijinLance_28: -554736020
-      shiden.raijinLance_29: -698635227
-      shiden.raijinLance_30: -340175050
-      shiden.raijinLance_31: 2096290866
-      shiden.raijinLance_32: 469322852
-      shiden.raijinLance_33: -1268429840
-      shiden.raijinLance_34: 1166358098
-      shiden.raijinLance_35: 1222468094
-      shiden.raijinLance_36: 234801654
-      shiden.raijinLance_37: 418871565
-      shiden.raijinLance_38: 2137105767
-      shiden.raijinLance_39: -175053683
+      shiden.raijinLance_17: -340900567
+      shiden.raijinLance_18: 2096174583
+      shiden.raijinLance_19: 2034503783
+      shiden.raijinLance_20: -666321810
+      shiden.raijinLance_21: -234278735
+      shiden.raijinLance_22: 645633815
+      shiden.raijinLance_23: 801925628
+      shiden.raijinLance_24: 1668802158
+      shiden.raijinLance_25: -682271342
+      shiden.raijinLance_26: -110471700
+      shiden.raijinLance_27: 2018942733
+      shiden.raijinLance_28: 1623610522
+      shiden.raijinLance_29: -510990759
+      shiden.raijinLance_30: 2141525810
+      shiden.raijinLance_31: 1823925064
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

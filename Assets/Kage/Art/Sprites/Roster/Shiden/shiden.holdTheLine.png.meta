@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shiden.holdTheLine_00
       rect:
         serializedVersion: 2
-        x: 1508
-        y: 24
-        width: 516
-        height: 624
+        x: 760
+        y: 1898
+        width: 258
+        height: 312
       alignment: 9
       pivot: {x: 0.50872093, y: 0.009535257}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: shiden.holdTheLine_01
       rect:
         serializedVersion: 2
-        x: 2880
-        y: 736
-        width: 496
-        height: 660
+        x: 956
+        y: 1522
+        width: 238
+        height: 350
       alignment: 9
-      pivot: {x: 0.53125, y: 0.009015151}
+      pivot: {x: 0.5556723, y: 0.0085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: shiden.holdTheLine_02
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 696
-        width: 476
-        height: 700
+        x: 474
+        y: 1522
+        width: 224
+        height: 364
       alignment: 9
-      pivot: {x: 0.5556723, y: 0.0085}
+      pivot: {x: 0.5948661, y: 0.0054258243}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: shiden.holdTheLine_03
       rect:
         serializedVersion: 2
-        x: 944
-        y: 668
-        width: 448
-        height: 728
+        x: 2
+        y: 1522
+        width: 214
+        height: 372
       alignment: 9
-      pivot: {x: 0.5948661, y: 0.0054258243}
+      pivot: {x: 0.625, y: 0.007997312}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shiden.holdTheLine_04
       rect:
         serializedVersion: 2
-        x: 2236
-        y: 1404
-        width: 428
-        height: 744
+        x: 1102
+        y: 1144
+        width: 216
+        height: 372
       alignment: 9
-      pivot: {x: 0.625, y: 0.007997312}
+      pivot: {x: 0.619213, y: 0.00530914}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shiden.holdTheLine_05
       rect:
         serializedVersion: 2
-        x: 2668
-        y: 1404
-        width: 432
-        height: 744
+        x: 1322
+        y: 1144
+        width: 216
+        height: 372
       alignment: 9
-      pivot: {x: 0.619213, y: 0.00530914}
+      pivot: {x: 0.6168981, y: 0.0039650537}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: shiden.holdTheLine_06
       rect:
         serializedVersion: 2
-        x: 3104
-        y: 1404
-        width: 432
-        height: 744
+        x: 2
+        y: 766
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.619213, y: 0.0039650537}
+      pivot: {x: 0.6168981, y: 0.007954545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: shiden.holdTheLine_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 652
-        width: 432
-        height: 744
+        x: 222
+        y: 766
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.6168981, y: 0.0039650537}
+      pivot: {x: 0.6145833, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shiden.holdTheLine_08
       rect:
         serializedVersion: 2
-        x: 2192
-        y: 2908
-        width: 432
-        height: 748
+        x: 900
+        y: 386
+        width: 218
+        height: 374
       alignment: 9
-      pivot: {x: 0.6168981, y: 0.007954545}
+      pivot: {x: 0.60894495, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shiden.holdTheLine_09
       rect:
         serializedVersion: 2
-        x: 2628
-        y: 2908
-        width: 432
-        height: 748
+        x: 1122
+        y: 386
+        width: 218
+        height: 374
       alignment: 9
-      pivot: {x: 0.6145833, y: 0.006617647}
+      pivot: {x: 0.60665137, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shiden.holdTheLine_10
       rect:
         serializedVersion: 2
-        x: 3064
-        y: 2908
-        width: 436
-        height: 748
+        x: 442
+        y: 766
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.60894495, y: 0.006617647}
+      pivot: {x: 0.6122685, y: 0.0052807485}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shiden.holdTheLine_11
       rect:
         serializedVersion: 2
-        x: 3504
-        y: 2908
-        width: 436
-        height: 748
+        x: 662
+        y: 766
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.60894495, y: 0.006617647}
+      pivot: {x: 0.6122685, y: 0.0052807485}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: shiden.holdTheLine_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2152
-        width: 436
-        height: 748
+        x: 882
+        y: 766
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.60665137, y: 0.006617647}
+      pivot: {x: 0.6122685, y: 0.0052807485}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: shiden.holdTheLine_13
       rect:
         serializedVersion: 2
-        x: 444
-        y: 2152
-        width: 432
-        height: 748
+        x: 1102
+        y: 766
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.6122685, y: 0.0052807485}
+      pivot: {x: 0.6099537, y: 0.0052807485}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: shiden.holdTheLine_14
       rect:
         serializedVersion: 2
-        x: 880
-        y: 2152
-        width: 432
-        height: 748
+        x: 1322
+        y: 766
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.6122685, y: 0.0052807485}
+      pivot: {x: 0.6099537, y: 0.0052807485}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: shiden.holdTheLine_15
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 2152
-        width: 432
-        height: 748
+        x: 2
+        y: 1144
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.6122685, y: 0.0052807485}
+      pivot: {x: 0.6099537, y: 0.0039438503}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: shiden.holdTheLine_16
       rect:
         serializedVersion: 2
-        x: 1752
-        y: 2152
-        width: 432
-        height: 748
+        x: 222
+        y: 1144
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.6122685, y: 0.0052807485}
+      pivot: {x: 0.6099537, y: 0.0039438503}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: shiden.holdTheLine_17
       rect:
         serializedVersion: 2
-        x: 2188
-        y: 2152
-        width: 432
-        height: 748
+        x: 442
+        y: 1144
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.6099537, y: 0.0052807485}
+      pivot: {x: 0.6076389, y: 0.0039438503}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: shiden.holdTheLine_18
       rect:
         serializedVersion: 2
-        x: 2624
-        y: 2152
-        width: 432
-        height: 748
+        x: 662
+        y: 1144
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.6099537, y: 0.0052807485}
+      pivot: {x: 0.6076389, y: 0.0039438503}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: shiden.holdTheLine_19
       rect:
         serializedVersion: 2
-        x: 3060
-        y: 2152
-        width: 432
-        height: 748
+        x: 882
+        y: 1144
+        width: 216
+        height: 374
       alignment: 9
-      pivot: {x: 0.6099537, y: 0.0039438503}
+      pivot: {x: 0.6076389, y: 0.0039438503}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: shiden.holdTheLine_20
       rect:
         serializedVersion: 2
-        x: 3496
-        y: 2152
-        width: 432
-        height: 748
+        x: 660
+        y: 2
+        width: 216
+        height: 376
       alignment: 9
-      pivot: {x: 0.6099537, y: 0.0039438503}
+      pivot: {x: 0.6076389, y: 0.007912234}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,20 +590,20 @@ TextureImporter:
       name: shiden.holdTheLine_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1400
-        width: 432
-        height: 748
+        x: 880
+        y: 2
+        width: 214
+        height: 376
       alignment: 9
-      pivot: {x: 0.6099537, y: 0.0039438503}
+      pivot: {x: 0.6109813, y: 0.007912234}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 097fd343c07dc2043bdae7ac3a997b17
-      internalID: 1947773872
+      spriteID: 54ef7868a3c62c84d9c20d448275b973
+      internalID: 2027815250
       vertices: []
       indices: 
       edges: []
@@ -599,20 +612,20 @@ TextureImporter:
       name: shiden.holdTheLine_22
       rect:
         serializedVersion: 2
-        x: 440
-        y: 1400
-        width: 432
-        height: 748
+        x: 1098
+        y: 2
+        width: 214
+        height: 376
       alignment: 9
-      pivot: {x: 0.6076389, y: 0.0039438503}
+      pivot: {x: 0.6109813, y: 0.007912234}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5f644a40fbfc9147b4065322bbd954d
-      internalID: -510082814
+      spriteID: 67dfdd6dfd7434346b367889a5f842fd
+      internalID: 2130298629
       vertices: []
       indices: 
       edges: []
@@ -621,20 +634,20 @@ TextureImporter:
       name: shiden.holdTheLine_23
       rect:
         serializedVersion: 2
-        x: 876
-        y: 1400
-        width: 432
-        height: 748
+        x: 1316
+        y: 2
+        width: 214
+        height: 376
       alignment: 9
-      pivot: {x: 0.6076389, y: 0.0039438503}
+      pivot: {x: 0.6109813, y: 0.007912234}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fa76bb782a0a07d4a99134dc5891035e
-      internalID: -2100967186
+      spriteID: 62af6caa62e50f54f9358255e9c2f4f9
+      internalID: 965721685
       vertices: []
       indices: 
       edges: []
@@ -643,20 +656,20 @@ TextureImporter:
       name: shiden.holdTheLine_24
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 1400
-        width: 432
-        height: 748
+        x: 2
+        y: 386
+        width: 214
+        height: 376
       alignment: 9
-      pivot: {x: 0.6076389, y: 0.0039438503}
+      pivot: {x: 0.6109813, y: 0.007912234}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ba71991cfe50f67468222d8a7cb1b9d2
-      internalID: 1224686409
+      spriteID: 298dd1ac8fed1644eaa80aac75ea3c6f
+      internalID: 71087523
       vertices: []
       indices: 
       edges: []
@@ -665,164 +678,10 @@ TextureImporter:
       name: shiden.holdTheLine_25
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 3668
-        width: 432
-        height: 752
-      alignment: 9
-      pivot: {x: 0.6076389, y: 0.007912234}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: caf69361fa34ba045ae165d1ba862983
-      internalID: -469703167
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.holdTheLine_26
-      rect:
-        serializedVersion: 2
-        x: 1744
-        y: 3668
-        width: 432
-        height: 752
-      alignment: 9
-      pivot: {x: 0.6076389, y: 0.007912234}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dac79916f2e790548bfa37a4c7dbbedb
-      internalID: -1031040286
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.holdTheLine_27
-      rect:
-        serializedVersion: 2
-        x: 2180
-        y: 3668
-        width: 428
-        height: 752
-      alignment: 9
-      pivot: {x: 0.6109813, y: 0.007912234}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 273c64ab3d3fb704c94cbf470cd44144
-      internalID: 961789381
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.holdTheLine_28
-      rect:
-        serializedVersion: 2
-        x: 2612
-        y: 3668
-        width: 428
-        height: 752
-      alignment: 9
-      pivot: {x: 0.6109813, y: 0.007912234}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d60194b20bb739d4aa57f57e3b2c4385
-      internalID: -289070800
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.holdTheLine_29
-      rect:
-        serializedVersion: 2
-        x: 3044
-        y: 3668
-        width: 428
-        height: 752
-      alignment: 9
-      pivot: {x: 0.6109813, y: 0.007912234}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cd7223fd81f806c47bf57af20cf2d00a
-      internalID: -250165577
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.holdTheLine_30
-      rect:
-        serializedVersion: 2
-        x: 3476
-        y: 3668
-        width: 428
-        height: 752
-      alignment: 9
-      pivot: {x: 0.6109813, y: 0.007912234}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 77605bd4e1727b540997e42cdfcfcea4
-      internalID: -1555878416
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.holdTheLine_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2904
-        width: 428
-        height: 752
-      alignment: 9
-      pivot: {x: 0.6109813, y: 0.007912234}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cc8d3cf4a52f2b444865f4f5e90aba00
-      internalID: -1479629092
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.holdTheLine_32
-      rect:
-        serializedVersion: 2
-        x: 436
-        y: 2904
-        width: 428
-        height: 752
+        x: 220
+        y: 386
+        width: 214
+        height: 376
       alignment: 9
       pivot: {x: 0.6109813, y: 0.006582447}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7125423aa0c95e14593df2ff96c97775
-      internalID: 1721387953
+      spriteID: 28adf4e574d77194fb17644a0bfc8c98
+      internalID: 1696757246
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_33
+      name: shiden.holdTheLine_26
       rect:
         serializedVersion: 2
-        x: 868
-        y: 2904
-        width: 428
-        height: 752
-      alignment: 9
-      pivot: {x: 0.60864484, y: 0.006582447}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c6541bc2e9910cd4bb81bd6ea286b87d
-      internalID: -43713945
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.holdTheLine_34
-      rect:
-        serializedVersion: 2
-        x: 1300
-        y: 2904
-        width: 424
-        height: 752
+        x: 438
+        y: 386
+        width: 212
+        height: 376
       alignment: 9
       pivot: {x: 0.6120283, y: 0.0039228722}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: daf6c86f69f3516499f4bedd3642d0b4
-      internalID: 1693090977
+      spriteID: 9b1e72e3f7112344fb4b27f3fb366896
+      internalID: 232484534
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_35
+      name: shiden.holdTheLine_27
       rect:
         serializedVersion: 2
-        x: 436
-        y: 3664
-        width: 420
-        height: 756
+        x: 446
+        y: 2
+        width: 210
+        height: 378
       alignment: 9
       pivot: {x: 0.61071426, y: 0.0052248677}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 389e2f0b25e13b14188e46169fbb9857
-      internalID: -1792397111
+      spriteID: bf3614222fdc6604c9c0b6cf3fc02e57
+      internalID: -1817735294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_36
+      name: shiden.holdTheLine_28
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3660
-        width: 428
-        height: 760
+        x: 2
+        y: 2
+        width: 214
+        height: 380
       alignment: 9
       pivot: {x: 0.5992991, y: 0.007828947}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 819eb438ee66269488d456b1884927f3
-      internalID: -640572458
+      spriteID: d79a0e7da6bff894c9da6439af85261b
+      internalID: 1107898613
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_37
+      name: shiden.holdTheLine_29
       rect:
         serializedVersion: 2
-        x: 860
-        y: 3664
-        width: 444
-        height: 756
+        x: 220
+        y: 2
+        width: 222
+        height: 378
       alignment: 9
       pivot: {x: 0.579955, y: 0.0052248677}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 895056f34954bf0489b20b73705c6226
-      internalID: -109392557
+      spriteID: 3671f061f71398c4ab7027d7ffeb5f73
+      internalID: 550898757
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_38
+      name: shiden.holdTheLine_30
       rect:
         serializedVersion: 2
-        x: 1728
-        y: 2904
-        width: 460
-        height: 752
-      alignment: 9
-      pivot: {x: 0.5619565, y: 0.006582447}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 474c1bafeb217ef44b7b737a48fc83f8
-      internalID: -1746205078
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.holdTheLine_39
-      rect:
-        serializedVersion: 2
-        x: 1748
-        y: 1400
-        width: 484
-        height: 748
+        x: 654
+        y: 386
+        width: 242
+        height: 374
       alignment: 9
       pivot: {x: 0.5320248, y: 0.0052807485}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c74f620a6f175e841b093ecba912f2a7
-      internalID: -1353598211
+      spriteID: 3b4c0bfcc26e23447929018041c93cc6
+      internalID: 2012504924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_40
+      name: shiden.holdTheLine_31
       rect:
         serializedVersion: 2
-        x: 440
-        y: 660
-        width: 500
-        height: 736
+        x: 220
+        y: 1522
+        width: 250
+        height: 368
       alignment: 9
       pivot: {x: 0.513, y: 0.008084239}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de046e9d06873a04780563ed17fb0313
-      internalID: 1226196699
+      spriteID: 53de1357b22003b4ba1370c45e6ff5fe
+      internalID: 225286336
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_41
+      name: shiden.holdTheLine_32
       rect:
         serializedVersion: 2
-        x: 1396
-        y: 688
-        width: 500
-        height: 708
+        x: 702
+        y: 1522
+        width: 250
+        height: 354
       alignment: 9
       pivot: {x: 0.509, y: 0.0069915256}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ff0c1985c3f0c7343ae80ec0af149531
-      internalID: 1854361690
+      spriteID: 14d456f406722e24080d7be9df81d6af
+      internalID: 258884936
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_42
+      name: shiden.holdTheLine_33
       rect:
         serializedVersion: 2
-        x: 2380
-        y: 720
-        width: 496
-        height: 676
+        x: 1198
+        y: 1522
+        width: 248
+        height: 338
       alignment: 9
       pivot: {x: 0.51310486, y: 0.007322485}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4abf36b1dcea5e249a56d82d096e8dee
-      internalID: 1932434540
+      spriteID: 757bd5908fc6b3843a0e4c3ce4d46d3a
+      internalID: -232723574
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_43
+      name: shiden.holdTheLine_34
       rect:
         serializedVersion: 2
-        x: 3380
-        y: 744
-        width: 492
-        height: 652
-      alignment: 9
-      pivot: {x: 0.5193089, y: 0.0045245397}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6c157e89ba0c733498cd2f37f2cc6f45
-      internalID: 130143335
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.holdTheLine_44
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 492
-        height: 644
+        x: 2
+        y: 1898
+        width: 246
+        height: 322
       alignment: 9
       pivot: {x: 0.5193089, y: 0.0061335405}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b06915fa4672554787f57ce089362de
-      internalID: 534595591
+      spriteID: ba20a074d812747458688fc3787ae96c
+      internalID: -1469794124
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_45
+      name: shiden.holdTheLine_35
       rect:
         serializedVersion: 2
-        x: 500
-        y: 8
-        width: 496
-        height: 640
+        x: 252
+        y: 1898
+        width: 248
+        height: 320
       alignment: 9
       pivot: {x: 0.5171371, y: 0.009296875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 83ca36370e7f08447b340639c37a0d83
-      internalID: 1204483871
+      spriteID: a593472df044db5418f5f032a16b8c36
+      internalID: -1285841278
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_46
+      name: shiden.holdTheLine_36
       rect:
         serializedVersion: 2
-        x: 1000
-        y: 16
-        width: 504
-        height: 632
+        x: 504
+        y: 1898
+        width: 252
+        height: 316
       alignment: 9
       pivot: {x: 0.51289684, y: 0.0078322785}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df99b168a95b17d478a331aeca42daae
-      internalID: -592935988
+      spriteID: d7612a3cdafb87e46a970d01a7f7bf49
+      internalID: -1599391968
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_47
+      name: shiden.holdTheLine_37
       rect:
         serializedVersion: 2
-        x: 2028
-        y: 24
-        width: 508
-        height: 624
+        x: 1022
+        y: 1898
+        width: 254
+        height: 312
       alignment: 9
       pivot: {x: 0.51082677, y: 0.009535257}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0603945b06f812d49b1a8d00aa1b4e43
-      internalID: -1101591089
+      spriteID: 0cb762e598f0363458f77840a1a56b3d
+      internalID: 1204887018
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.holdTheLine_48
+      name: shiden.holdTheLine_38
       rect:
         serializedVersion: 2
-        x: 2540
-        y: 32
-        width: 516
-        height: 616
-      alignment: 9
-      pivot: {x: 0.50484496, y: 0.009659091}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a30c6390d8fc8b046aefad4a3255eaa8
-      internalID: 619936498
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.holdTheLine_49
-      rect:
-        serializedVersion: 2
-        x: 3060
-        y: 40
-        width: 520
-        height: 608
+        x: 1280
+        y: 1898
+        width: 260
+        height: 304
       alignment: 9
       pivot: {x: 0.5028846, y: 0.0064967107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,8 +976,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f7fe57f689e4fb41adbdd831906faee
-      internalID: 191589902
+      spriteID: 63a69e25ca3028544862e174cf1f749f
+      internalID: -1104712598
       vertices: []
       indices: 
       edges: []
@@ -1246,35 +1017,24 @@ TextureImporter:
       shiden.holdTheLine_18: 558080224
       shiden.holdTheLine_19: -1904264004
       shiden.holdTheLine_20: -430554620
-      shiden.holdTheLine_21: 1947773872
-      shiden.holdTheLine_22: -510082814
-      shiden.holdTheLine_23: -2100967186
-      shiden.holdTheLine_24: 1224686409
-      shiden.holdTheLine_25: -469703167
-      shiden.holdTheLine_26: -1031040286
-      shiden.holdTheLine_27: 961789381
-      shiden.holdTheLine_28: -289070800
-      shiden.holdTheLine_29: -250165577
-      shiden.holdTheLine_30: -1555878416
-      shiden.holdTheLine_31: -1479629092
-      shiden.holdTheLine_32: 1721387953
-      shiden.holdTheLine_33: -43713945
-      shiden.holdTheLine_34: 1693090977
-      shiden.holdTheLine_35: -1792397111
-      shiden.holdTheLine_36: -640572458
-      shiden.holdTheLine_37: -109392557
-      shiden.holdTheLine_38: -1746205078
-      shiden.holdTheLine_39: -1353598211
-      shiden.holdTheLine_40: 1226196699
-      shiden.holdTheLine_41: 1854361690
-      shiden.holdTheLine_42: 1932434540
-      shiden.holdTheLine_43: 130143335
-      shiden.holdTheLine_44: 534595591
-      shiden.holdTheLine_45: 1204483871
-      shiden.holdTheLine_46: -592935988
-      shiden.holdTheLine_47: -1101591089
-      shiden.holdTheLine_48: 619936498
-      shiden.holdTheLine_49: 191589902
+      shiden.holdTheLine_21: 2027815250
+      shiden.holdTheLine_22: 2130298629
+      shiden.holdTheLine_23: 965721685
+      shiden.holdTheLine_24: 71087523
+      shiden.holdTheLine_25: 1696757246
+      shiden.holdTheLine_26: 232484534
+      shiden.holdTheLine_27: -1817735294
+      shiden.holdTheLine_28: 1107898613
+      shiden.holdTheLine_29: 550898757
+      shiden.holdTheLine_30: 2012504924
+      shiden.holdTheLine_31: 225286336
+      shiden.holdTheLine_32: 258884936
+      shiden.holdTheLine_33: -232723574
+      shiden.holdTheLine_34: -1469794124
+      shiden.holdTheLine_35: -1285841278
+      shiden.holdTheLine_36: -1599391968
+      shiden.holdTheLine_37: 1204887018
+      shiden.holdTheLine_38: -1104712598
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

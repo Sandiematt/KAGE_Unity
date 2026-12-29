@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chainthrower.chop_00
       rect:
         serializedVersion: 2
-        x: 628
-        y: 784
-        width: 316
-        height: 380
+        x: 318
+        y: 248
+        width: 158
+        height: 190
       alignment: 9
       pivot: {x: 0.45886075, y: 0.011842106}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chainthrower.chop_01
       rect:
         serializedVersion: 2
-        x: 948
-        y: 784
-        width: 300
-        height: 380
+        x: 642
+        y: 248
+        width: 150
+        height: 190
       alignment: 9
       pivot: {x: 0.46666667, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chainthrower.chop_02
       rect:
         serializedVersion: 2
-        x: 1572
-        y: 788
-        width: 296
-        height: 376
+        x: 796
+        y: 248
+        width: 148
+        height: 188
       alignment: 9
       pivot: {x: 0.5033784, y: 0.00930851}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: chainthrower.chop_03
       rect:
         serializedVersion: 2
-        x: 1848
-        y: 1236
-        width: 296
-        height: 416
+        x: 772
+        y: 2
+        width: 160
+        height: 222
       alignment: 9
-      pivot: {x: 0.5101351, y: 0.008413462}
+      pivot: {x: 0.5375, y: 0.012387387}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: chainthrower.chop_04
       rect:
         serializedVersion: 2
-        x: 1524
-        y: 1208
-        width: 320
-        height: 444
+        x: 612
+        y: 2
+        width: 156
+        height: 234
       alignment: 9
-      pivot: {x: 0.5375, y: 0.012387387}
+      pivot: {x: 0.5576923, y: 0.009615385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: chainthrower.chop_05
       rect:
         serializedVersion: 2
-        x: 1208
-        y: 1184
-        width: 312
-        height: 468
+        x: 138
+        y: 2
+        width: 154
+        height: 238
       alignment: 9
-      pivot: {x: 0.5576923, y: 0.009615385}
+      pivot: {x: 0.5422078, y: 0.009453782}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,10 +260,10 @@ TextureImporter:
       name: chainthrower.chop_06
       rect:
         serializedVersion: 2
-        x: 272
-        y: 1176
-        width: 308
-        height: 476
+        x: 296
+        y: 2
+        width: 154
+        height: 238
       alignment: 9
       pivot: {x: 0.5422078, y: 0.009453782}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: chainthrower.chop_07
       rect:
         serializedVersion: 2
-        x: 584
-        y: 1176
-        width: 308
-        height: 476
+        x: 454
+        y: 2
+        width: 154
+        height: 238
       alignment: 9
       pivot: {x: 0.5422078, y: 0.009453782}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,12 +304,12 @@ TextureImporter:
       name: chainthrower.chop_08
       rect:
         serializedVersion: 2
-        x: 896
-        y: 1176
-        width: 308
-        height: 476
+        x: 2
+        y: 2
+        width: 132
+        height: 242
       alignment: 9
-      pivot: {x: 0.5422078, y: 0.009453782}
+      pivot: {x: 0.46212122, y: 0.009297521}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: chainthrower.chop_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1168
-        width: 264
-        height: 484
+        x: 2
+        y: 248
+        width: 156
+        height: 208
       alignment: 9
-      pivot: {x: 0.46212122, y: 0.009297521}
+      pivot: {x: 0.35897437, y: 0.010817308}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: chainthrower.chop_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 748
-        width: 312
-        height: 416
+        x: 2
+        y: 460
+        width: 184
+        height: 186
       alignment: 9
-      pivot: {x: 0.35897437, y: 0.010817308}
+      pivot: {x: 0.29619566, y: 0.014784946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: chainthrower.chop_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 372
-        width: 368
-        height: 372
+        x: 764
+        y: 460
+        width: 170
+        height: 182
       alignment: 9
-      pivot: {x: 0.29619566, y: 0.014784946}
+      pivot: {x: 0.35, y: 0.009615385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: chainthrower.chop_12
       rect:
         serializedVersion: 2
-        x: 1216
-        y: 376
-        width: 356
-        height: 368
+        x: 2
+        y: 650
+        width: 166
+        height: 182
       alignment: 9
-      pivot: {x: 0.31179774, y: 0.014945652}
+      pivot: {x: 0.36746988, y: 0.012362638}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,20 +414,20 @@ TextureImporter:
       name: chainthrower.chop_13
       rect:
         serializedVersion: 2
-        x: 1868
-        y: 380
-        width: 340
-        height: 364
+        x: 172
+        y: 650
+        width: 166
+        height: 182
       alignment: 9
-      pivot: {x: 0.35, y: 0.009615385}
+      pivot: {x: 0.36746988, y: 0.012362638}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e100db69414fd744aec8ba5015a9010
-      internalID: -1957447443
+      spriteID: 51acd3da82c4e544681ab29603de9559
+      internalID: -1835792457
       vertices: []
       indices: 
       edges: []
@@ -423,10 +436,10 @@ TextureImporter:
       name: chainthrower.chop_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 332
-        height: 364
+        x: 342
+        y: 650
+        width: 166
+        height: 182
       alignment: 9
       pivot: {x: 0.36746988, y: 0.012362638}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,8 +448,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f84f9756ef42cb4f84e2866b96497a9
-      internalID: 936899665
+      spriteID: 1970db6133ee78f4297fa97424ff7c4b
+      internalID: 640713462
       vertices: []
       indices: 
       edges: []
@@ -445,54 +458,10 @@ TextureImporter:
       name: chainthrower.chop_15
       rect:
         serializedVersion: 2
-        x: 340
-        y: 4
-        width: 332
-        height: 364
-      alignment: 9
-      pivot: {x: 0.36746988, y: 0.012362638}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 59885e2980adb6f4bbbbf154599c374b
-      internalID: -272853261
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.chop_16
-      rect:
-        serializedVersion: 2
-        x: 676
-        y: 4
-        width: 332
-        height: 364
-      alignment: 9
-      pivot: {x: 0.36746988, y: 0.012362638}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b6b6db59206157e47ac681f797e01cab
-      internalID: 1357702703
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.chop_17
-      rect:
-        serializedVersion: 2
-        x: 1288
-        y: 12
-        width: 288
-        height: 356
+        x: 512
+        y: 650
+        width: 144
+        height: 178
       alignment: 9
       pivot: {x: 0.4513889, y: 0.018258426}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 33b12295504fd244a8762623721c2404
-      internalID: 2102826951
+      spriteID: 9fb0720cc0187bf429019fbde7814a60
+      internalID: -1612839515
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.chop_18
+      name: chainthrower.chop_16
       rect:
         serializedVersion: 2
-        x: 1856
-        y: 24
-        width: 288
-        height: 344
+        x: 800
+        y: 650
+        width: 144
+        height: 172
       alignment: 9
       pivot: {x: 0.4409722, y: 0.015988372}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88bb943f15d54794ab52a06edeeeb645
-      internalID: 196364478
+      spriteID: bb26a274380381a4b84e01f73621a6c3
+      internalID: 21025272
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.chop_19
+      name: chainthrower.chop_17
       rect:
         serializedVersion: 2
-        x: 1580
-        y: 12
-        width: 272
-        height: 356
+        x: 660
+        y: 650
+        width: 136
+        height: 178
       alignment: 9
       pivot: {x: 0.44117647, y: 0.012640449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44084130487326b48bbb875d5e2f4661
-      internalID: -1172067059
+      spriteID: d66b7d3d474b4c8478c6dfc9f6914b2c
+      internalID: 2097319081
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.chop_20
+      name: chainthrower.chop_18
       rect:
         serializedVersion: 2
-        x: 1012
-        y: 4
-        width: 272
-        height: 364
-      alignment: 9
-      pivot: {x: 0.43382353, y: 0.012362638}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d5dcce0299c880242b11908bb30feefc
-      internalID: -685077935
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.chop_21
-      rect:
-        serializedVersion: 2
-        x: 1576
-        y: 376
-        width: 288
-        height: 368
+        x: 616
+        y: 460
+        width: 144
+        height: 184
       alignment: 9
       pivot: {x: 0.3923611, y: 0.014945652}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a87a2d43811842645b973ec84c34aa24
-      internalID: -889556737
+      spriteID: 3c97f76f5392b19438411f3db8923f5d
+      internalID: 1791774366
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.chop_22
+      name: chainthrower.chop_19
       rect:
         serializedVersion: 2
-        x: 376
-        y: 372
-        width: 292
-        height: 372
+        x: 190
+        y: 460
+        width: 146
+        height: 186
       alignment: 9
       pivot: {x: 0.35958904, y: 0.014784946}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5415c8df45341df4db65b36bf7c00a11
-      internalID: -775596285
+      spriteID: 47fa4bd73daaf8a4ebdeedb3f26c70b4
+      internalID: 15192542
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.chop_23
+      name: chainthrower.chop_20
       rect:
         serializedVersion: 2
-        x: 672
-        y: 372
-        width: 268
-        height: 372
+        x: 340
+        y: 460
+        width: 134
+        height: 186
       alignment: 9
       pivot: {x: 0.35820895, y: 0.0094086025}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 682f1851d88755c4b96eb9dc8d3ee285
-      internalID: -1186354796
+      spriteID: d0fb63f185a2c404698be59a914090dd
+      internalID: -1617228490
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.chop_24
+      name: chainthrower.chop_21
       rect:
         serializedVersion: 2
-        x: 944
-        y: 372
-        width: 268
-        height: 372
+        x: 478
+        y: 460
+        width: 134
+        height: 186
       alignment: 9
       pivot: {x: 0.35074627, y: 0.012096774}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2009af4b9b1250e4baed35e8ac5796ec
-      internalID: 1044032182
+      spriteID: c30d2a9e7028eef4d9ba4a2e57d9720e
+      internalID: 1143400479
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.chop_25
+      name: chainthrower.chop_22
       rect:
         serializedVersion: 2
-        x: 1872
-        y: 788
-        width: 280
-        height: 376
-      alignment: 9
-      pivot: {x: 0.38214287, y: 0.011968086}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7a6023aadb273e548a650f4ec1da44ef
-      internalID: 257509362
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chainthrower.chop_26
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 780
-        width: 304
-        height: 384
+        x: 162
+        y: 248
+        width: 152
+        height: 192
       alignment: 9
       pivot: {x: 0.42105263, y: 0.014322917}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d1dd2b5196324b0418c0ab880aec2350
-      internalID: 1861615549
+      spriteID: 1158b1bae9bf3c24798d55144b8c8e87
+      internalID: 1494538884
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chainthrower.chop_27
+      name: chainthrower.chop_23
       rect:
         serializedVersion: 2
-        x: 1252
-        y: 784
-        width: 316
-        height: 380
+        x: 480
+        y: 248
+        width: 158
+        height: 190
       alignment: 9
       pivot: {x: 0.44620255, y: 0.011842106}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,8 +646,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a88e4ab2eacd10648bfa4a64f26c0e70
-      internalID: 1877873435
+      spriteID: b94732eee4fdcd34e912c9dc50078241
+      internalID: 922084962
       vertices: []
       indices: 
       edges: []
@@ -754,21 +679,17 @@ TextureImporter:
       chainthrower.chop_10: -573385071
       chainthrower.chop_11: 1489381556
       chainthrower.chop_12: 1246346627
-      chainthrower.chop_13: -1957447443
-      chainthrower.chop_14: 936899665
-      chainthrower.chop_15: -272853261
-      chainthrower.chop_16: 1357702703
-      chainthrower.chop_17: 2102826951
-      chainthrower.chop_18: 196364478
-      chainthrower.chop_19: -1172067059
-      chainthrower.chop_20: -685077935
-      chainthrower.chop_21: -889556737
-      chainthrower.chop_22: -775596285
-      chainthrower.chop_23: -1186354796
-      chainthrower.chop_24: 1044032182
-      chainthrower.chop_25: 257509362
-      chainthrower.chop_26: 1861615549
-      chainthrower.chop_27: 1877873435
+      chainthrower.chop_13: -1835792457
+      chainthrower.chop_14: 640713462
+      chainthrower.chop_15: -1612839515
+      chainthrower.chop_16: 21025272
+      chainthrower.chop_17: 2097319081
+      chainthrower.chop_18: 1791774366
+      chainthrower.chop_19: 15192542
+      chainthrower.chop_20: -1617228490
+      chainthrower.chop_21: 1143400479
+      chainthrower.chop_22: 1494538884
+      chainthrower.chop_23: 922084962
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kasane.debit_00
       rect:
         serializedVersion: 2
-        x: 2692
-        y: 1752
-        width: 480
-        height: 676
+        x: 1040
+        y: 2
+        width: 240
+        height: 338
       alignment: 9
       pivot: {x: 0.5229167, y: 0.0063609467}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kasane.debit_01
       rect:
         serializedVersion: 2
-        x: 556
-        y: 1744
-        width: 516
-        height: 684
+        x: 2
+        y: 2
+        width: 258
+        height: 342
       alignment: 9
       pivot: {x: 0.49418604, y: 0.010672514}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: kasane.debit_02
       rect:
         serializedVersion: 2
-        x: 3668
-        y: 1760
-        width: 584
-        height: 668
+        x: 1284
+        y: 2
+        width: 292
+        height: 334
       alignment: 9
       pivot: {x: 0.54280823, y: 0.009431138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: kasane.debit_03
       rect:
         serializedVersion: 2
-        x: 4256
-        y: 1796
-        width: 684
-        height: 632
+        x: 1580
+        y: 2
+        width: 372
+        height: 314
       alignment: 9
-      pivot: {x: 0.57163745, y: 0.011550633}
+      pivot: {x: 0.57930106, y: 0.011624204}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kasane.debit_04
       rect:
         serializedVersion: 2
-        x: 4944
-        y: 1800
-        width: 744
-        height: 628
+        x: 298
+        y: 348
+        width: 362
+        height: 312
       alignment: 9
-      pivot: {x: 0.57930106, y: 0.011624204}
+      pivot: {x: 0.5953039, y: 0.0068910257}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kasane.debit_05
       rect:
         serializedVersion: 2
-        x: 592
-        y: 1100
-        width: 724
-        height: 624
+        x: 664
+        y: 348
+        width: 340
+        height: 312
       alignment: 9
-      pivot: {x: 0.5953039, y: 0.0068910257}
+      pivot: {x: 0.60882354, y: 0.00849359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kasane.debit_06
       rect:
         serializedVersion: 2
-        x: 1320
-        y: 1100
-        width: 680
-        height: 624
+        x: 1008
+        y: 348
+        width: 320
+        height: 312
       alignment: 9
-      pivot: {x: 0.60882354, y: 0.00849359}
+      pivot: {x: 0.61875, y: 0.010096154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kasane.debit_07
       rect:
         serializedVersion: 2
-        x: 2004
-        y: 1100
-        width: 648
-        height: 624
+        x: 1332
+        y: 348
+        width: 316
+        height: 310
       alignment: 9
-      pivot: {x: 0.6265432, y: 0.00849359}
+      pivot: {x: 0.61234176, y: 0.01016129}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kasane.debit_08
       rect:
         serializedVersion: 2
-        x: 2656
-        y: 1100
-        width: 640
-        height: 624
+        x: 2
+        y: 666
+        width: 312
+        height: 308
       alignment: 9
-      pivot: {x: 0.61875, y: 0.010096154}
+      pivot: {x: 0.60096157, y: 0.0118506495}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kasane.debit_09
       rect:
         serializedVersion: 2
-        x: 3300
-        y: 1104
-        width: 632
-        height: 620
+        x: 318
+        y: 666
+        width: 308
+        height: 304
       alignment: 9
-      pivot: {x: 0.61234176, y: 0.01016129}
+      pivot: {x: 0.58766234, y: 0.008717106}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kasane.debit_10
       rect:
         serializedVersion: 2
-        x: 3936
-        y: 1108
-        width: 624
-        height: 616
+        x: 310
+        y: 978
+        width: 378
+        height: 258
       alignment: 9
-      pivot: {x: 0.60096157, y: 0.0118506495}
+      pivot: {x: 0.40079364, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kasane.debit_11
       rect:
         serializedVersion: 2
-        x: 5200
-        y: 1116
-        width: 616
-        height: 608
+        x: 692
+        y: 978
+        width: 394
+        height: 250
       alignment: 9
-      pivot: {x: 0.58766234, y: 0.008717106}
+      pivot: {x: 0.40101522, y: 0.0106}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kasane.debit_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1728
-        width: 548
-        height: 700
+        x: 1410
+        y: 978
+        width: 400
+        height: 242
       alignment: 9
-      pivot: {x: 0.5328467, y: 0.006142857}
+      pivot: {x: 0.40125, y: 0.0109504135}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kasane.debit_13
       rect:
         serializedVersion: 2
-        x: 3348
-        y: 576
-        width: 756
-        height: 516
+        x: 2
+        y: 1242
+        width: 398
+        height: 234
       alignment: 9
-      pivot: {x: 0.40079364, y: 0.008333334}
+      pivot: {x: 0.39949748, y: 0.009188035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kasane.debit_14
       rect:
         serializedVersion: 2
-        x: 4108
-        y: 592
-        width: 788
-        height: 500
+        x: 404
+        y: 1242
+        width: 382
+        height: 230
       alignment: 9
-      pivot: {x: 0.40101522, y: 0.0106}
+      pivot: {x: 0.39005235, y: 0.013695653}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,98 +458,10 @@ TextureImporter:
       name: kasane.debit_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 800
-        height: 484
-      alignment: 9
-      pivot: {x: 0.40125, y: 0.0109504135}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 546130056eaa20e458e1030fc1337173
-      internalID: -624718150
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.debit_16
-      rect:
-        serializedVersion: 2
-        x: 1460
-        y: 20
-        width: 796
-        height: 468
-      alignment: 9
-      pivot: {x: 0.39949748, y: 0.009188035}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d934687e4ac38c42925c46c5473bf6c
-      internalID: 1435986049
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.debit_17
-      rect:
-        serializedVersion: 2
-        x: 2260
-        y: 28
-        width: 764
-        height: 460
-      alignment: 9
-      pivot: {x: 0.39005235, y: 0.013695653}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 610e5feec43e8874bb5eefaf2a26dd4d
-      internalID: -1120946305
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.debit_18
-      rect:
-        serializedVersion: 2
-        x: 3692
-        y: 40
-        width: 716
-        height: 448
-      alignment: 9
-      pivot: {x: 0.37988827, y: 0.011830357}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ab675b2e3c6be944d90a3838d9da779c
-      internalID: -450502403
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.debit_19
-      rect:
-        serializedVersion: 2
-        x: 5084
-        y: 48
-        width: 676
-        height: 440
+        x: 1462
+        y: 1242
+        width: 338
+        height: 220
       alignment: 9
       pivot: {x: 0.37573963, y: 0.016590908}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f557878bf7bf2341b3053d9bec91383
-      internalID: -2123196745
+      spriteID: 9a027d53ff82bbe4f9e56707253df969
+      internalID: 1396470923
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_20
+      name: kasane.debit_16
       rect:
         serializedVersion: 2
-        x: 4412
-        y: 40
-        width: 668
-        height: 448
+        x: 1124
+        y: 1242
+        width: 334
+        height: 224
       alignment: 9
       pivot: {x: 0.38023952, y: 0.016294643}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af1277c070b94ae47b542222f8ddd9d7
-      internalID: -1152090431
+      spriteID: d23b6f2583e70954b823aeac75355e88
+      internalID: 1858969577
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_21
+      name: kasane.debit_17
       rect:
         serializedVersion: 2
-        x: 3028
-        y: 32
-        width: 660
-        height: 456
+        x: 790
+        y: 1242
+        width: 330
+        height: 228
       alignment: 9
       pivot: {x: 0.38484848, y: 0.0138157895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f344cb00d29a5c140a8cfebb38d7d765
-      internalID: 1768295405
+      spriteID: c6bdec631005570498430a37754fb4bb
+      internalID: 756424519
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_22
+      name: kasane.debit_18
       rect:
         serializedVersion: 2
-        x: 808
-        y: 12
-        width: 648
-        height: 476
-      alignment: 9
-      pivot: {x: 0.3904321, y: 0.011134454}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a8bd1f22d30c86d438209fdce2b5cb72
-      internalID: -930594466
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.debit_23
-      rect:
-        serializedVersion: 2
-        x: 4900
-        y: 596
-        width: 632
-        height: 496
+        x: 1090
+        y: 978
+        width: 316
+        height: 248
       alignment: 9
       pivot: {x: 0.3971519, y: 0.010685484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d8089d23970b84844b84a1ec3a9303bd
-      internalID: 1244236407
+      spriteID: 5b9a02c45eb23cc4c99591d08f7b660e
+      internalID: 2138010624
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_24
+      name: kasane.debit_19
       rect:
         serializedVersion: 2
-        x: 2736
-        y: 572
-        width: 608
-        height: 520
+        x: 2
+        y: 978
+        width: 304
+        height: 260
       alignment: 9
       pivot: {x: 0.40953946, y: 0.014038461}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc3411d3ec454fa4289166d01cb630bc
-      internalID: 773396708
+      spriteID: b991e014b7e124144a9e66611a43cc41
+      internalID: 408699921
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_25
+      name: kasane.debit_20
       rect:
         serializedVersion: 2
-        x: 2184
-        y: 556
-        width: 548
-        height: 536
+        x: 1442
+        y: 666
+        width: 274
+        height: 268
       alignment: 9
       pivot: {x: 0.4361314, y: 0.009888059}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 19f689fa0d8696e4a8d3c08633b476a2
-      internalID: -1959761420
+      spriteID: ffd60c794e44d394b9a10fe27aa9d2e4
+      internalID: 620128855
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_26
+      name: kasane.debit_21
       rect:
         serializedVersion: 2
-        x: 1688
-        y: 536
-        width: 492
-        height: 556
+        x: 1192
+        y: 666
+        width: 246
+        height: 278
       alignment: 9
       pivot: {x: 0.46341464, y: 0.013129496}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6da59ab929ee269459f30dd3f35d6676
-      internalID: -316482294
+      spriteID: dfa7b48fc6340b947b57e24e2de05f82
+      internalID: 1447159580
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_27
+      name: kasane.debit_22
       rect:
         serializedVersion: 2
-        x: 1200
-        y: 520
-        width: 484
-        height: 572
+        x: 946
+        y: 666
+        width: 242
+        height: 286
       alignment: 9
       pivot: {x: 0.45867768, y: 0.011013986}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8239d67039f454c4da0e3a45fc8de1d6
-      internalID: 1683065221
+      spriteID: 4720a1280b9ec1c43a7b0fec2327aacb
+      internalID: 1971134729
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_28
+      name: kasane.debit_23
       rect:
         serializedVersion: 2
-        x: 632
-        y: 508
-        width: 564
-        height: 584
-      alignment: 9
-      pivot: {x: 0.5514184, y: 0.007363014}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aac657ae8c777d149a34a18767b22737
-      internalID: -157900103
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.debit_29
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 492
-        width: 624
-        height: 600
+        x: 630
+        y: 666
+        width: 312
+        height: 300
       alignment: 9
       pivot: {x: 0.5977564, y: 0.0071666664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3f436b41165379469c6539efd3c3709
-      internalID: -738845597
+      spriteID: e7a0cc61deca2ee4a89aa41121eaeed0
+      internalID: -1772165421
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_30
+      name: kasane.debit_24
       rect:
         serializedVersion: 2
-        x: 4564
-        y: 1108
-        width: 632
-        height: 616
+        x: 1652
+        y: 348
+        width: 316
+        height: 308
       alignment: 9
       pivot: {x: 0.6044304, y: 0.0069805193}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3e44e8cfbab2064b882f96461e876be
-      internalID: 1466110060
+      spriteID: e66f7e390c45f04449949464849dbe18
+      internalID: -1084479478
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_31
+      name: kasane.debit_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1096
-        width: 584
-        height: 628
+        x: 2
+        y: 348
+        width: 292
+        height: 314
       alignment: 9
       pivot: {x: 0.5787671, y: 0.010031847}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a4ee212e057546145b7abb951f6d57fb
-      internalID: -315714270
+      spriteID: 8ea37328b64f6ae4a8f1827f0e65ce35
+      internalID: 1828806537
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_32
+      name: kasane.debit_26
       rect:
         serializedVersion: 2
-        x: 1644
-        y: 1748
-        width: 536
-        height: 680
+        x: 264
+        y: 2
+        width: 268
+        height: 340
       alignment: 9
       pivot: {x: 0.54477614, y: 0.0077941176}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f239d6893f9998a4cb51b8af9e80a931
-      internalID: 1634768533
+      spriteID: b02d217e64dea35448f3b4ad8e649def
+      internalID: -1351154539
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_33
+      name: kasane.debit_27
       rect:
         serializedVersion: 2
-        x: 1076
-        y: 1744
-        width: 564
-        height: 684
-      alignment: 9
-      pivot: {x: 0.5248227, y: 0.007748538}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bfb446b106359a3439b2ffec8a26b9cd
-      internalID: 1056163944
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.debit_34
-      rect:
-        serializedVersion: 2
-        x: 2184
-        y: 1748
-        width: 504
-        height: 680
+        x: 536
+        y: 2
+        width: 252
+        height: 340
       alignment: 9
       pivot: {x: 0.54960316, y: 0.0063235294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b550571eaf47c746ad9857ffb6136ad
-      internalID: 1218334815
+      spriteID: dd7d318910694604f9ea1de0a5f0fd4a
+      internalID: -1538675263
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.debit_35
+      name: kasane.debit_28
       rect:
         serializedVersion: 2
-        x: 3176
-        y: 1752
-        width: 488
-        height: 676
+        x: 792
+        y: 2
+        width: 244
+        height: 338
       alignment: 9
       pivot: {x: 0.52868855, y: 0.010798817}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,8 +756,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c918a41e10f7c6945a56689a24be2bbc
-      internalID: -413736322
+      spriteID: 635a114081006bd48abae46c0617c246
+      internalID: 2019596398
       vertices: []
       indices: 
       edges: []
@@ -932,27 +791,20 @@ TextureImporter:
       kasane.debit_12: -1810560126
       kasane.debit_13: 497182865
       kasane.debit_14: -511309962
-      kasane.debit_15: -624718150
-      kasane.debit_16: 1435986049
-      kasane.debit_17: -1120946305
-      kasane.debit_18: -450502403
-      kasane.debit_19: -2123196745
-      kasane.debit_20: -1152090431
-      kasane.debit_21: 1768295405
-      kasane.debit_22: -930594466
-      kasane.debit_23: 1244236407
-      kasane.debit_24: 773396708
-      kasane.debit_25: -1959761420
-      kasane.debit_26: -316482294
-      kasane.debit_27: 1683065221
-      kasane.debit_28: -157900103
-      kasane.debit_29: -738845597
-      kasane.debit_30: 1466110060
-      kasane.debit_31: -315714270
-      kasane.debit_32: 1634768533
-      kasane.debit_33: 1056163944
-      kasane.debit_34: 1218334815
-      kasane.debit_35: -413736322
+      kasane.debit_15: 1396470923
+      kasane.debit_16: 1858969577
+      kasane.debit_17: 756424519
+      kasane.debit_18: 2138010624
+      kasane.debit_19: 408699921
+      kasane.debit_20: 620128855
+      kasane.debit_21: 1447159580
+      kasane.debit_22: 1971134729
+      kasane.debit_23: -1772165421
+      kasane.debit_24: -1084479478
+      kasane.debit_25: 1828806537
+      kasane.debit_26: -1351154539
+      kasane.debit_27: -1538675263
+      kasane.debit_28: 2019596398
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

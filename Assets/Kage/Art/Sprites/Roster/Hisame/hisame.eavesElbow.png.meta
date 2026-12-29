@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: hisame.eavesElbow_00
       rect:
         serializedVersion: 2
-        x: 3140
-        y: 1500
-        width: 480
-        height: 512
+        x: 1108
+        y: 280
+        width: 240
+        height: 256
       alignment: 9
       pivot: {x: 0.49375, y: 0.009179687}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: hisame.eavesElbow_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 476
-        width: 344
-        height: 488
+        x: 500
+        y: 808
+        width: 172
+        height: 244
       alignment: 9
       pivot: {x: 0.6540698, y: 0.011680328}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: hisame.eavesElbow_02
       rect:
         serializedVersion: 2
-        x: 3292
-        y: 496
-        width: 340
-        height: 468
+        x: 252
+        y: 1056
+        width: 166
+        height: 234
       alignment: 9
-      pivot: {x: 0.64705884, y: 0.010042735}
+      pivot: {x: 0.6927711, y: 0.012179487}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: hisame.eavesElbow_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 332
-        height: 468
+        x: 2
+        y: 2
+        width: 172
+        height: 274
       alignment: 9
-      pivot: {x: 0.6927711, y: 0.012179487}
+      pivot: {x: 0.68895346, y: 0.010401459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: hisame.eavesElbow_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2016
-        width: 344
-        height: 548
+        x: 178
+        y: 2
+        width: 172
+        height: 272
       alignment: 9
-      pivot: {x: 0.68895346, y: 0.010401459}
+      pivot: {x: 0.6947674, y: 0.008639706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: hisame.eavesElbow_05
       rect:
         serializedVersion: 2
-        x: 352
-        y: 2020
-        width: 344
-        height: 544
+        x: 952
+        y: 2
+        width: 174
+        height: 268
       alignment: 9
-      pivot: {x: 0.6947674, y: 0.008639706}
+      pivot: {x: 0.6954023, y: 0.0050373133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: hisame.eavesElbow_06
       rect:
         serializedVersion: 2
-        x: 700
-        y: 2024
-        width: 348
-        height: 540
+        x: 218
+        y: 280
+        width: 174
+        height: 264
       alignment: 9
-      pivot: {x: 0.6925287, y: 0.005}
+      pivot: {x: 0.6925287, y: 0.0070075756}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: hisame.eavesElbow_07
       rect:
         serializedVersion: 2
-        x: 2220
-        y: 2028
-        width: 348
-        height: 536
+        x: 2
+        y: 548
+        width: 184
+        height: 256
       alignment: 9
-      pivot: {x: 0.6954023, y: 0.0050373133}
+      pivot: {x: 0.63858694, y: 0.009179687}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: hisame.eavesElbow_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1484
-        width: 348
-        height: 528
+        x: 2
+        y: 280
+        width: 212
+        height: 264
       alignment: 9
-      pivot: {x: 0.6925287, y: 0.0070075756}
+      pivot: {x: 0.5448113, y: 0.008901515}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: hisame.eavesElbow_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 968
-        width: 368
-        height: 512
+        x: 676
+        y: 808
+        width: 230
+        height: 242
       alignment: 9
-      pivot: {x: 0.63858694, y: 0.009179687}
+      pivot: {x: 0.5521739, y: 0.007644628}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: hisame.eavesElbow_10
       rect:
         serializedVersion: 2
-        x: 356
-        y: 1484
-        width: 424
-        height: 528
+        x: 422
+        y: 1056
+        width: 240
+        height: 224
       alignment: 9
-      pivot: {x: 0.5448113, y: 0.008901515}
+      pivot: {x: 0.5541667, y: 0.012723214}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: hisame.eavesElbow_11
       rect:
         serializedVersion: 2
-        x: 784
-        y: 1484
-        width: 444
-        height: 528
+        x: 666
+        y: 1056
+        width: 246
+        height: 218
       alignment: 9
-      pivot: {x: 0.5923423, y: 0.0107954545}
+      pivot: {x: 0.5691057, y: 0.010779817}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: hisame.eavesElbow_12
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 480
-        width: 460
-        height: 484
+        x: 1174
+        y: 1056
+        width: 250
+        height: 216
       alignment: 9
-      pivot: {x: 0.5521739, y: 0.007644628}
+      pivot: {x: 0.578, y: 0.010879629}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: hisame.eavesElbow_13
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 24
-        width: 480
-        height: 448
+        x: 916
+        y: 1056
+        width: 254
+        height: 216
       alignment: 9
-      pivot: {x: 0.5541667, y: 0.012723214}
+      pivot: {x: 0.5866142, y: 0.010879629}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: hisame.eavesElbow_14
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 36
-        width: 492
-        height: 436
+        x: 396
+        y: 280
+        width: 222
+        height: 262
       alignment: 9
-      pivot: {x: 0.5691057, y: 0.010779817}
+      pivot: {x: 0.5833333, y: 0.007061069}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: hisame.eavesElbow_15
       rect:
         serializedVersion: 2
-        x: 2320
-        y: 40
-        width: 500
-        height: 432
+        x: 752
+        y: 2
+        width: 196
+        height: 268
       alignment: 9
-      pivot: {x: 0.578, y: 0.010879629}
+      pivot: {x: 0.5688776, y: 0.008768656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,98 +480,10 @@ TextureImporter:
       name: hisame.eavesElbow_16
       rect:
         serializedVersion: 2
-        x: 2824
-        y: 40
-        width: 508
-        height: 432
-      alignment: 9
-      pivot: {x: 0.5866142, y: 0.010879629}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8598f5bbfe901da4ab68b01dd1651bb2
-      internalID: 154164928
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.eavesElbow_17
-      rect:
-        serializedVersion: 2
-        x: 2304
-        y: 492
-        width: 492
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5914634, y: 0.007838983}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6d4e95c22d785bf4fbecf25087f7d634
-      internalID: -1626352321
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.eavesElbow_18
-      rect:
-        serializedVersion: 2
-        x: 1232
-        y: 1488
-        width: 444
-        height: 524
-      alignment: 9
-      pivot: {x: 0.5833333, y: 0.007061069}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 60b5cd23fa7edb144900b0dc994c78b7
-      internalID: -102053316
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.eavesElbow_19
-      rect:
-        serializedVersion: 2
-        x: 2572
-        y: 2028
-        width: 392
-        height: 536
-      alignment: 9
-      pivot: {x: 0.5688776, y: 0.008768656}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: abff961ef525b004f9bb490f329b80dc
-      internalID: 2081268605
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.eavesElbow_20
-      rect:
-        serializedVersion: 2
-        x: 1052
-        y: 2024
-        width: 376
-        height: 540
+        x: 560
+        y: 2
+        width: 188
+        height: 270
       alignment: 9
       pivot: {x: 0.57978725, y: 0.008703704}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 602d1a8a4c415784296059f6d43cd30c
-      internalID: 991987997
+      spriteID: 5ec53c6b6da346c4cbeae6466868deba
+      internalID: 871245645
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_21
+      name: hisame.eavesElbow_17
       rect:
         serializedVersion: 2
-        x: 1432
-        y: 2024
-        width: 376
-        height: 540
-      alignment: 9
-      pivot: {x: 0.6090425, y: 0.006851852}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ab422a3a41d2ee441a696c19aa49d4aa
-      internalID: 1008015977
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.eavesElbow_22
-      rect:
-        serializedVersion: 2
-        x: 1812
-        y: 2024
-        width: 404
-        height: 540
+        x: 354
+        y: 2
+        width: 202
+        height: 270
       alignment: 9
       pivot: {x: 0.61633664, y: 0.010555555}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c5fbf125d89063949933824cb791ad88
-      internalID: -1325971873
+      spriteID: baaa3ae3570dbab4cb87e72ab6d18b6c
+      internalID: 523160637
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_23
+      name: hisame.eavesElbow_18
       rect:
         serializedVersion: 2
-        x: 2968
-        y: 2032
-        width: 440
-        height: 532
+        x: 1130
+        y: 2
+        width: 220
+        height: 266
       alignment: 9
       pivot: {x: 0.6068182, y: 0.0088345865}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b9aeb4864351fb43921ce32b0788658
-      internalID: 506637448
+      spriteID: 98e6180df611ed546b7e6bd84f1c07fc
+      internalID: 316907616
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_24
+      name: hisame.eavesElbow_19
       rect:
         serializedVersion: 2
-        x: 1680
-        y: 1492
-        width: 464
-        height: 520
+        x: 872
+        y: 280
+        width: 232
+        height: 260
       alignment: 9
       pivot: {x: 0.5926724, y: 0.0071153846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4dd7c8916f14f3b4b9f34a39c275ba70
-      internalID: 923947889
+      spriteID: cc793fa12043ab848aab28974a6117d2
+      internalID: -836246990
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_25
+      name: hisame.eavesElbow_20
       rect:
         serializedVersion: 2
-        x: 376
-        y: 976
-        width: 480
-        height: 504
+        x: 440
+        y: 548
+        width: 240
+        height: 252
       alignment: 9
       pivot: {x: 0.5729167, y: 0.011309524}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ddc99aa40a2da524093d6fd269acd98d
-      internalID: -1628524985
+      spriteID: 28794c9b18ef5c64e981a63044a30639
+      internalID: 1202307465
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_26
+      name: hisame.eavesElbow_21
       rect:
         serializedVersion: 2
-        x: 1356
-        y: 984
-        width: 488
-        height: 496
-      alignment: 9
-      pivot: {x: 0.55737704, y: 0.011491936}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2a3da57f427ef7c48ab51216aa22c046
-      internalID: 951466492
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.eavesElbow_27
-      rect:
-        serializedVersion: 2
-        x: 1848
-        y: 984
-        width: 492
-        height: 496
+        x: 684
+        y: 548
+        width: 246
+        height: 248
       alignment: 9
       pivot: {x: 0.546748, y: 0.011491936}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a4efbf3cf62ad574a9e95ea403f4ae2a
-      internalID: 1951508487
+      spriteID: 94148ca645019844598c5632287fd8a0
+      internalID: -2127387878
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_28
+      name: hisame.eavesElbow_22
       rect:
         serializedVersion: 2
-        x: 2344
-        y: 988
-        width: 488
-        height: 492
+        x: 934
+        y: 548
+        width: 244
+        height: 246
       alignment: 9
       pivot: {x: 0.545082, y: 0.0054878048}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30237032cfa828c44b5842e4e503d758
-      internalID: -973386383
+      spriteID: 7a71e19e660c64444aff739098b2ee88
+      internalID: 1786893872
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_29
+      name: hisame.eavesElbow_23
       rect:
         serializedVersion: 2
-        x: 2836
-        y: 988
-        width: 480
-        height: 492
+        x: 1182
+        y: 548
+        width: 240
+        height: 246
       alignment: 9
       pivot: {x: 0.54791665, y: 0.009552846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f826faf60f8c47941b1bbee1d3ef320f
-      internalID: 816039507
+      spriteID: 4eb97157d87c02b4fa9909947e4af499
+      internalID: 847837317
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_30
+      name: hisame.eavesElbow_24
       rect:
         serializedVersion: 2
-        x: 352
-        y: 476
-        width: 488
-        height: 488
+        x: 252
+        y: 808
+        width: 244
+        height: 244
       alignment: 9
       pivot: {x: 0.52868855, y: 0.009631148}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d988f5f6e3049604c8e9f788f199d707
-      internalID: -1184876492
+      spriteID: ddc80c65241442a4a89acfa34b1ac392
+      internalID: 686417925
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_31
+      name: hisame.eavesElbow_25
       rect:
         serializedVersion: 2
-        x: 1804
-        y: 484
-        width: 496
-        height: 480
+        x: 910
+        y: 808
+        width: 248
+        height: 240
       alignment: 9
       pivot: {x: 0.5080645, y: 0.009791667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0b85c320d4f8be4385c856a0cbc3d76
-      internalID: 1132753299
+      spriteID: 59842d0c5fa0b174cb68170080189f18
+      internalID: -923233536
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_32
+      name: hisame.eavesElbow_26
       rect:
         serializedVersion: 2
-        x: 340
-        y: 4
-        width: 500
-        height: 468
-      alignment: 9
-      pivot: {x: 0.496, y: 0.005769231}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c1fcb453a1a8097408ecde6100ceb6cc
-      internalID: -1871619226
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.eavesElbow_33
-      rect:
-        serializedVersion: 2
-        x: 844
-        y: 4
-        width: 492
-        height: 468
+        x: 2
+        y: 1056
+        width: 246
+        height: 234
       alignment: 9
       pivot: {x: 0.49796748, y: 0.012179487}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 94d1100dbac53b24eaa412ac31c1a1cf
-      internalID: -1714342501
+      spriteID: 9acfa5d1d32e8524e8b3bfed1c31a013
+      internalID: -118885617
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_34
+      name: hisame.eavesElbow_27
       rect:
         serializedVersion: 2
-        x: 2800
-        y: 492
-        width: 488
-        height: 472
+        x: 1162
+        y: 808
+        width: 244
+        height: 236
       alignment: 9
       pivot: {x: 0.49795082, y: 0.009957627}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c588ece65c7122d428534269f6c22319
-      internalID: 1671844996
+      spriteID: cf566622055d66a43a2f2b8bf4f14755
+      internalID: 28586188
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_35
+      name: hisame.eavesElbow_28
       rect:
         serializedVersion: 2
-        x: 844
-        y: 476
-        width: 492
-        height: 488
+        x: 2
+        y: 808
+        width: 246
+        height: 244
       alignment: 9
       pivot: {x: 0.49390244, y: 0.009631148}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ba699cd1ca99bc4693443f870d3e6b3
-      internalID: 1658349397
+      spriteID: d715694570ecc6540bb851d38b288f40
+      internalID: -1719646522
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_36
+      name: hisame.eavesElbow_29
       rect:
         serializedVersion: 2
-        x: 860
-        y: 976
-        width: 492
-        height: 504
+        x: 190
+        y: 548
+        width: 246
+        height: 252
       alignment: 9
       pivot: {x: 0.49390244, y: 0.00734127}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cb306bb4666b9594aac868fa32efa378
-      internalID: -1840144501
+      spriteID: 59c0923b612399c4cb2636aa11d60277
+      internalID: 788508074
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.eavesElbow_37
+      name: hisame.eavesElbow_30
       rect:
         serializedVersion: 2
-        x: 2644
-        y: 1496
-        width: 492
-        height: 516
-      alignment: 9
-      pivot: {x: 0.49390244, y: 0.009108528}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e5ea484e4228a354b938bb420f548444
-      internalID: -387224291
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.eavesElbow_38
-      rect:
-        serializedVersion: 2
-        x: 2148
-        y: 1492
-        width: 492
-        height: 520
+        x: 622
+        y: 280
+        width: 246
+        height: 260
       alignment: 9
       pivot: {x: 0.49390244, y: 0.0071153846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,8 +800,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f43b7234f69bd5b499364449fb7a916d
-      internalID: 1213439262
+      spriteID: 98761c81e49978d4db7e7aba8be20918
+      internalID: 1437408354
       vertices: []
       indices: 
       edges: []
@@ -999,29 +836,21 @@ TextureImporter:
       hisame.eavesElbow_13: -121913445
       hisame.eavesElbow_14: -1828474074
       hisame.eavesElbow_15: -1411909517
-      hisame.eavesElbow_16: 154164928
-      hisame.eavesElbow_17: -1626352321
-      hisame.eavesElbow_18: -102053316
-      hisame.eavesElbow_19: 2081268605
-      hisame.eavesElbow_20: 991987997
-      hisame.eavesElbow_21: 1008015977
-      hisame.eavesElbow_22: -1325971873
-      hisame.eavesElbow_23: 506637448
-      hisame.eavesElbow_24: 923947889
-      hisame.eavesElbow_25: -1628524985
-      hisame.eavesElbow_26: 951466492
-      hisame.eavesElbow_27: 1951508487
-      hisame.eavesElbow_28: -973386383
-      hisame.eavesElbow_29: 816039507
-      hisame.eavesElbow_30: -1184876492
-      hisame.eavesElbow_31: 1132753299
-      hisame.eavesElbow_32: -1871619226
-      hisame.eavesElbow_33: -1714342501
-      hisame.eavesElbow_34: 1671844996
-      hisame.eavesElbow_35: 1658349397
-      hisame.eavesElbow_36: -1840144501
-      hisame.eavesElbow_37: -387224291
-      hisame.eavesElbow_38: 1213439262
+      hisame.eavesElbow_16: 871245645
+      hisame.eavesElbow_17: 523160637
+      hisame.eavesElbow_18: 316907616
+      hisame.eavesElbow_19: -836246990
+      hisame.eavesElbow_20: 1202307465
+      hisame.eavesElbow_21: -2127387878
+      hisame.eavesElbow_22: 1786893872
+      hisame.eavesElbow_23: 847837317
+      hisame.eavesElbow_24: 686417925
+      hisame.eavesElbow_25: -923233536
+      hisame.eavesElbow_26: -118885617
+      hisame.eavesElbow_27: 28586188
+      hisame.eavesElbow_28: -1719646522
+      hisame.eavesElbow_29: 788508074
+      hisame.eavesElbow_30: 1437408354
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shiden.vaultingPoint_00
       rect:
         serializedVersion: 2
-        x: 1112
-        y: 2512
-        width: 500
-        height: 604
+        x: 3138
+        y: 2
+        width: 250
+        height: 302
       alignment: 9
       pivot: {x: 0.509, y: 0.004884106}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: shiden.vaultingPoint_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2488
-        width: 500
-        height: 628
+        x: 2610
+        y: 2
+        width: 250
+        height: 314
       alignment: 9
       pivot: {x: 0.525, y: 0.006289809}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: shiden.vaultingPoint_02
       rect:
         serializedVersion: 2
-        x: 5564
-        y: 3152
-        width: 504
-        height: 644
+        x: 1764
+        y: 2
+        width: 252
+        height: 330
       alignment: 9
-      pivot: {x: 0.5367063, y: 0.0061335405}
+      pivot: {x: 0.53869045, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: shiden.vaultingPoint_03
       rect:
         serializedVersion: 2
-        x: 4488
-        y: 3136
-        width: 504
-        height: 660
+        x: 1512
+        y: 2
+        width: 248
+        height: 334
       alignment: 9
-      pivot: {x: 0.53869045, y: 0.0075}
+      pivot: {x: 0.54334676, y: 0.00741018}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shiden.vaultingPoint_04
       rect:
         serializedVersion: 2
-        x: 3452
-        y: 3128
-        width: 496
-        height: 668
+        x: 994
+        y: 2
+        width: 244
+        height: 336
       alignment: 9
-      pivot: {x: 0.54334676, y: 0.00741018}
+      pivot: {x: 0.55020493, y: 0.0058779763}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shiden.vaultingPoint_05
       rect:
         serializedVersion: 2
-        x: 2960
-        y: 3124
-        width: 488
-        height: 672
+        x: 2
+        y: 2
+        width: 244
+        height: 338
       alignment: 9
-      pivot: {x: 0.55020493, y: 0.0058779763}
+      pivot: {x: 0.5481557, y: 0.008801775}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,10 +260,10 @@ TextureImporter:
       name: shiden.vaultingPoint_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3120
-        width: 488
-        height: 676
+        x: 250
+        y: 2
+        width: 244
+        height: 338
       alignment: 9
       pivot: {x: 0.5481557, y: 0.008801775}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,12 +282,12 @@ TextureImporter:
       name: shiden.vaultingPoint_07
       rect:
         serializedVersion: 2
-        x: 496
-        y: 3120
-        width: 488
-        height: 676
+        x: 498
+        y: 2
+        width: 244
+        height: 338
       alignment: 9
-      pivot: {x: 0.5481557, y: 0.008801775}
+      pivot: {x: 0.5461066, y: 0.008801775}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shiden.vaultingPoint_08
       rect:
         serializedVersion: 2
-        x: 988
-        y: 3120
-        width: 488
-        height: 676
+        x: 746
+        y: 2
+        width: 244
+        height: 338
       alignment: 9
-      pivot: {x: 0.5481557, y: 0.008801775}
+      pivot: {x: 0.5461066, y: 0.008801775}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shiden.vaultingPoint_09
       rect:
         serializedVersion: 2
-        x: 1480
-        y: 3120
-        width: 488
-        height: 676
+        x: 1242
+        y: 2
+        width: 266
+        height: 334
       alignment: 9
-      pivot: {x: 0.5461066, y: 0.008801775}
+      pivot: {x: 0.55921054, y: 0.0044161677}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shiden.vaultingPoint_10
       rect:
         serializedVersion: 2
-        x: 1972
-        y: 3120
-        width: 488
-        height: 676
+        x: 2020
+        y: 2
+        width: 282
+        height: 326
       alignment: 9
-      pivot: {x: 0.5461066, y: 0.008801775}
+      pivot: {x: 0.5469858, y: 0.006058282}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shiden.vaultingPoint_11
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 3120
-        width: 492
-        height: 676
+        x: 2306
+        y: 2
+        width: 300
+        height: 314
       alignment: 9
-      pivot: {x: 0.5416667, y: 0.008801775}
+      pivot: {x: 0.4875, y: 0.009474522}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: shiden.vaultingPoint_12
       rect:
         serializedVersion: 2
-        x: 3952
-        y: 3128
-        width: 532
-        height: 668
+        x: 3392
+        y: 2
+        width: 326
+        height: 298
       alignment: 9
-      pivot: {x: 0.55921054, y: 0.0044161677}
+      pivot: {x: 0.45015338, y: 0.008305369}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: shiden.vaultingPoint_13
       rect:
         serializedVersion: 2
-        x: 4996
-        y: 3144
-        width: 564
-        height: 652
+        x: 1028
+        y: 620
+        width: 358
+        height: 248
       alignment: 9
-      pivot: {x: 0.5469858, y: 0.006058282}
+      pivot: {x: 0.375, y: 0.0079637095}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: shiden.vaultingPoint_14
       rect:
         serializedVersion: 2
-        x: 508
-        y: 2488
-        width: 600
-        height: 628
+        x: 3352
+        y: 880
+        width: 352
+        height: 210
       alignment: 9
-      pivot: {x: 0.4875, y: 0.009474522}
+      pivot: {x: 0.3828125, y: 0.0070238095}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: shiden.vaultingPoint_15
       rect:
         serializedVersion: 2
-        x: 2160
-        y: 2520
-        width: 652
-        height: 596
+        x: 3708
+        y: 880
+        width: 336
+        height: 196
       alignment: 9
-      pivot: {x: 0.45015338, y: 0.008305369}
+      pivot: {x: 0.41145834, y: 0.015178571}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: shiden.vaultingPoint_16
       rect:
         serializedVersion: 2
-        x: 4028
-        y: 2564
-        width: 708
-        height: 552
+        x: 3742
+        y: 620
+        width: 330
+        height: 232
       alignment: 9
-      pivot: {x: 0.40324858, y: 0.007155797}
+      pivot: {x: 0.4280303, y: 0.008512931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: shiden.vaultingPoint_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 936
-        width: 716
-        height: 496
+        x: 2138
+        y: 620
+        width: 336
+        height: 242
       alignment: 9
-      pivot: {x: 0.375, y: 0.0079637095}
+      pivot: {x: 0.49181548, y: 0.0060950415}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: shiden.vaultingPoint_18
       rect:
         serializedVersion: 2
-        x: 4452
-        y: 44
-        width: 704
-        height: 420
+        x: 686
+        y: 620
+        width: 338
+        height: 250
       alignment: 9
-      pivot: {x: 0.3828125, y: 0.0070238095}
+      pivot: {x: 0.5480769, y: 0.0119}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: shiden.vaultingPoint_19
       rect:
         serializedVersion: 2
-        x: 5160
-        y: 72
-        width: 672
-        height: 392
+        x: 344
+        y: 620
+        width: 338
+        height: 252
       alignment: 9
-      pivot: {x: 0.41145834, y: 0.015178571}
+      pivot: {x: 0.59097636, y: 0.0058531747}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: shiden.vaultingPoint_20
       rect:
         serializedVersion: 2
-        x: 3768
-        y: 28
-        width: 680
-        height: 436
+        x: 2
+        y: 620
+        width: 338
+        height: 256
       alignment: 9
-      pivot: {x: 0.39779413, y: 0.009059633}
+      pivot: {x: 0.6723373, y: 0.009667968}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: shiden.vaultingPoint_21
       rect:
         serializedVersion: 2
-        x: 5404
-        y: 968
-        width: 660
-        height: 464
+        x: 3370
+        y: 344
+        width: 340
+        height: 258
       alignment: 9
-      pivot: {x: 0.4280303, y: 0.008512931}
+      pivot: {x: 0.4389706, y: 0.009593023}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: shiden.vaultingPoint_22
       rect:
         serializedVersion: 2
-        x: 2212
-        y: 948
-        width: 672
-        height: 484
+        x: 2478
+        y: 620
+        width: 448
+        height: 240
       alignment: 9
-      pivot: {x: 0.49181548, y: 0.0060950415}
+      pivot: {x: 0.33203125, y: 0.0061458335}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: shiden.vaultingPoint_23
       rect:
         serializedVersion: 2
-        x: 4868
-        y: 1452
-        width: 676
-        height: 500
+        x: 2
+        y: 880
+        width: 486
+        height: 230
       alignment: 9
-      pivot: {x: 0.5480769, y: 0.0119}
+      pivot: {x: 0.2803498, y: 0.0064130435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: shiden.vaultingPoint_24
       rect:
         serializedVersion: 2
-        x: 3468
-        y: 1448
-        width: 676
-        height: 504
+        x: 492
+        y: 880
+        width: 482
+        height: 230
       alignment: 9
-      pivot: {x: 0.59097636, y: 0.0058531747}
+      pivot: {x: 0.2557054, y: 0.012934783}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,164 +678,10 @@ TextureImporter:
       name: shiden.vaultingPoint_25
       rect:
         serializedVersion: 2
-        x: 2788
-        y: 1444
-        width: 676
-        height: 508
-      alignment: 9
-      pivot: {x: 0.6279586, y: 0.0077755908}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 805b67e9ca5fc5d4f9fd15d891f5e99e
-      internalID: -586525962
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_26
-      rect:
-        serializedVersion: 2
-        x: 1396
-        y: 1440
-        width: 676
-        height: 512
-      alignment: 9
-      pivot: {x: 0.6723373, y: 0.009667968}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d9cca7f59b02c7b44bdb691431372bfc
-      internalID: 489817079
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_27
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1436
-        width: 680
-        height: 516
-      alignment: 9
-      pivot: {x: 0.4389706, y: 0.009593023}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c917bc67fda72c44196b849b56b876ec
-      internalID: -1407796309
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_28
-      rect:
-        serializedVersion: 2
-        x: 2888
-        y: 952
-        width: 896
-        height: 480
-      alignment: 9
-      pivot: {x: 0.33203125, y: 0.0061458335}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d05aee3fa71ab5341abcde0a01225252
-      internalID: 588072718
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_29
-      rect:
-        serializedVersion: 2
-        x: 904
-        y: 472
-        width: 972
-        height: 460
-      alignment: 9
-      pivot: {x: 0.2803498, y: 0.0064130435}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 75d93b82e1215fd408deb28d6ae95c39
-      internalID: -819422565
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_30
-      rect:
-        serializedVersion: 2
-        x: 1880
-        y: 472
-        width: 964
-        height: 460
-      alignment: 9
-      pivot: {x: 0.2629668, y: 0.01076087}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aebd7a4e638eba044896bf196d70bdfb
-      internalID: -26867562
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_31
-      rect:
-        serializedVersion: 2
-        x: 2848
-        y: 472
-        width: 964
-        height: 460
-      alignment: 9
-      pivot: {x: 0.2557054, y: 0.012934783}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4c3a3fdfa363ff4409e028c44df088ad
-      internalID: 220081786
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_32
-      rect:
-        serializedVersion: 2
-        x: 3816
-        y: 472
-        width: 956
-        height: 460
+        x: 978
+        y: 880
+        width: 478
+        height: 230
       alignment: 9
       pivot: {x: 0.25679916, y: 0.012934783}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da37a2671ec814c44929d4b02d551cbf
-      internalID: 621087166
+      spriteID: e40aa13069aaaf740954354a7bebd136
+      internalID: 42693127
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_33
+      name: shiden.vaultingPoint_26
       rect:
         serializedVersion: 2
-        x: 4776
-        y: 472
-        width: 952
-        height: 460
+        x: 1460
+        y: 880
+        width: 476
+        height: 230
       alignment: 9
       pivot: {x: 0.25682774, y: 0.012934783}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f588fc794ef03254da5d2069ed9520f5
-      internalID: 20879856
+      spriteID: 35b9258cda6beb74080a17a7b5f807fe
+      internalID: -1617104399
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_34
+      name: shiden.vaultingPoint_27
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 948
-        height: 460
-      alignment: 9
-      pivot: {x: 0.25685653, y: 0.012934783}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 64d74228079f4034185f749b28c5f6bc
-      internalID: 401384249
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_35
-      rect:
-        serializedVersion: 2
-        x: 956
-        y: 4
-        width: 944
-        height: 460
+        x: 1940
+        y: 880
+        width: 472
+        height: 230
       alignment: 9
       pivot: {x: 0.2579449, y: 0.012934783}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c6e410b5e38132c4587e1970aa1bfe17
-      internalID: -354080647
+      spriteID: 51df303b768526c4abee1096363ccf60
+      internalID: 1303011479
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_36
+      name: shiden.vaultingPoint_28
       rect:
         serializedVersion: 2
-        x: 1904
-        y: 4
-        width: 936
-        height: 460
+        x: 2416
+        y: 880
+        width: 468
+        height: 230
       alignment: 9
       pivot: {x: 0.25908118, y: 0.012934783}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec00c53bccb887044960f44999e660df
-      internalID: -1370238921
+      spriteID: f321aec061da0414182d4cc794e6e087
+      internalID: -1933121111
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_37
+      name: shiden.vaultingPoint_29
       rect:
         serializedVersion: 2
-        x: 2844
-        y: 4
-        width: 920
-        height: 460
+        x: 2888
+        y: 880
+        width: 460
+        height: 230
       alignment: 9
       pivot: {x: 0.26358697, y: 0.01076087}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69622bc3b35e888428b230303ac4578f
-      internalID: 1663335972
+      spriteID: 563e49721093e714d84d01e3469b61ed
+      internalID: 526002989
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_38
+      name: shiden.vaultingPoint_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 468
-        width: 896
-        height: 464
-      alignment: 9
-      pivot: {x: 0.27064732, y: 0.012823276}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe8f5945e1ea9a84286eb5c8b0ea1724
-      internalID: -1058525868
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_39
-      rect:
-        serializedVersion: 2
-        x: 4560
-        y: 960
-        width: 840
-        height: 472
+        x: 3318
+        y: 620
+        width: 420
+        height: 236
       alignment: 9
       pivot: {x: 0.30059522, y: 0.012605933}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 543e815c8bc87794b8906729a94e00b2
-      internalID: -343132404
+      spriteID: fb7103751bbfaf24691f938e15964e61
+      internalID: 1046404045
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_40
+      name: shiden.vaultingPoint_31
       rect:
         serializedVersion: 2
-        x: 3788
-        y: 952
-        width: 768
-        height: 480
+        x: 2930
+        y: 620
+        width: 384
+        height: 240
       alignment: 9
       pivot: {x: 0.34049478, y: 0.008229166}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f98f735147bdefc448f52034d7893477
-      internalID: 1300817998
+      spriteID: 6da156634a058d54b89e7b2b24b2836d
+      internalID: 1194756775
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_41
+      name: shiden.vaultingPoint_32
       rect:
         serializedVersion: 2
-        x: 1460
-        y: 944
-        width: 748
-        height: 488
+        x: 1760
+        y: 620
+        width: 374
+        height: 244
       alignment: 9
       pivot: {x: 0.35093582, y: 0.012192623}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9f15f7ef07888849becebfb240c8a2a
-      internalID: -2111956845
+      spriteID: e70ac9e300a06644abf7c7d2b98a893d
+      internalID: -2074760929
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_42
+      name: shiden.vaultingPoint_33
       rect:
         serializedVersion: 2
-        x: 724
-        y: 940
-        width: 732
-        height: 492
+        x: 1390
+        y: 620
+        width: 366
+        height: 246
       alignment: 9
       pivot: {x: 0.35724044, y: 0.005995935}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4dd2a74db93e95245951e6ffcd604e52
-      internalID: 2016959954
+      spriteID: a4587b9a0d19d3142aae65474600afad
+      internalID: -1336794420
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_43
+      name: shiden.vaultingPoint_34
       rect:
         serializedVersion: 2
-        x: 4148
-        y: 1448
-        width: 716
-        height: 504
-      alignment: 9
-      pivot: {x: 0.36243016, y: 0.009821429}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e440ecf181e95724792ddbac16271841
-      internalID: -1700319380
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_44
-      rect:
-        serializedVersion: 2
-        x: 2076
-        y: 1440
-        width: 708
-        height: 512
+        x: 3714
+        y: 344
+        width: 354
+        height: 256
       alignment: 9
       pivot: {x: 0.37217513, y: 0.007714844}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e6979cb13788d1468063fe50dbd850c
-      internalID: -1885369585
+      spriteID: 2fe506c541718534c9f3b554cd6601f4
+      internalID: -2145861298
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_45
+      name: shiden.vaultingPoint_35
       rect:
         serializedVersion: 2
-        x: 688
-        y: 1436
-        width: 704
-        height: 516
+        x: 3014
+        y: 344
+        width: 352
+        height: 258
       alignment: 9
       pivot: {x: 0.3884943, y: 0.007655039}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4db9a0880748aff4f8c380f034c362a9
-      internalID: -724877460
+      spriteID: 0e41923f1dc732748b68a1678d5fae18
+      internalID: -1732972199
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_46
+      name: shiden.vaultingPoint_36
       rect:
         serializedVersion: 2
-        x: 3312
-        y: 1964
-        width: 700
-        height: 520
+        x: 1968
+        y: 344
+        width: 350
+        height: 260
       alignment: 9
       pivot: {x: 0.3992857, y: 0.009519231}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b176f158b8ba7914c917a7cfd3f8ac8e
-      internalID: 1005174213
+      spriteID: 6a5e177e29063a64384cb1d916d3bc44
+      internalID: 1220637666
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_47
+      name: shiden.vaultingPoint_37
       rect:
         serializedVersion: 2
-        x: 4016
-        y: 1964
-        width: 696
-        height: 520
-      alignment: 9
-      pivot: {x: 0.41020116, y: 0.0075961538}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eb000c1e96b4a8848a44493a8f82d72f
-      internalID: 476223447
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_48
-      rect:
-        serializedVersion: 2
-        x: 4716
-        y: 1964
-        width: 688
-        height: 520
+        x: 2322
+        y: 344
+        width: 344
+        height: 260
       alignment: 9
       pivot: {x: 0.4178779, y: 0.0075961538}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 347a8b7fc7b706b40a5bbe690bddcd02
-      internalID: -21604669
+      spriteID: d5ad5a5b524b0a147b48c27024795e1b
+      internalID: 1855302621
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_49
+      name: shiden.vaultingPoint_38
       rect:
         serializedVersion: 2
-        x: 5408
-        y: 1964
-        width: 680
-        height: 520
+        x: 2670
+        y: 344
+        width: 340
+        height: 260
       alignment: 9
       pivot: {x: 0.42132354, y: 0.005673077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d604965ca73a9044384cddc595e19ccf
-      internalID: 1100097181
+      spriteID: b7e5672843cc70c4cb31e941f3f3d5c8
+      internalID: -1623854040
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_50
+      name: shiden.vaultingPoint_39
       rect:
         serializedVersion: 2
-        x: 1300
-        y: 1960
-        width: 672
-        height: 524
+        x: 1290
+        y: 344
+        width: 336
+        height: 262
       alignment: 9
       pivot: {x: 0.421875, y: 0.009446565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73f04151bdab7304c93e3e5ec926e467
-      internalID: -1234826048
+      spriteID: 0a994cd3d27125f43a839c4a1e999d98
+      internalID: -1233709597
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_51
+      name: shiden.vaultingPoint_40
       rect:
         serializedVersion: 2
-        x: 1976
-        y: 1960
-        width: 668
-        height: 524
+        x: 1630
+        y: 344
+        width: 334
+        height: 262
       alignment: 9
       pivot: {x: 0.4214072, y: 0.0075381678}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,42 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 877de31da5b72b7448f0cd56a1c5b802
-      internalID: 956875612
+      spriteID: f3e1161c131450b43a64c3d647eda8d9
+      internalID: 1440303889
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_52
+      name: shiden.vaultingPoint_41
       rect:
         serializedVersion: 2
-        x: 2648
-        y: 1960
-        width: 660
-        height: 524
-      alignment: 9
-      pivot: {x: 0.4219697, y: 0.005629771}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1532215a83478f94981ff527f544b323
-      internalID: -508140777
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_53
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1956
-        width: 648
-        height: 528
+        x: 638
+        y: 344
+        width: 324
+        height: 264
       alignment: 9
       pivot: {x: 0.4236111, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 479758d5483abdc4bb697e66c5b8cc04
-      internalID: 774047043
+      spriteID: 730528f5023c940419a17f1a6ddea222
+      internalID: 1432507824
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_54
+      name: shiden.vaultingPoint_42
       rect:
         serializedVersion: 2
-        x: 656
-        y: 1956
-        width: 640
-        height: 528
+        x: 966
+        y: 344
+        width: 320
+        height: 264
       alignment: 9
       pivot: {x: 0.42421874, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ebf03e1c2e12c04ea013c3646117474
-      internalID: 1795520363
+      spriteID: 94d19ab6625b4a04eb17e6e4ffaf7e02
+      internalID: -2005287350
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_55
+      name: shiden.vaultingPoint_43
       rect:
         serializedVersion: 2
-        x: 5368
-        y: 2580
-        width: 632
-        height: 536
+        x: 318
+        y: 344
+        width: 316
+        height: 268
       alignment: 9
       pivot: {x: 0.42642406, y: 0.011100747}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fbf37f6c63ba3fe4f90ed2ca80d62aba
-      internalID: -1909517874
+      spriteID: 667139b66fbff27499410c74daa99b1a
+      internalID: -2019366720
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_56
+      name: shiden.vaultingPoint_44
       rect:
         serializedVersion: 2
-        x: 4740
-        y: 2572
-        width: 624
-        height: 544
+        x: 2
+        y: 344
+        width: 312
+        height: 272
       alignment: 9
       pivot: {x: 0.43028846, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20485cf0242539948be217fc47a58c6b
-      internalID: 1191370420
+      spriteID: 9349d5d277c9b2a46ad654a0e03affe6
+      internalID: 579768530
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_57
+      name: shiden.vaultingPoint_45
       rect:
         serializedVersion: 2
-        x: 3408
-        y: 2552
-        width: 616
-        height: 564
-      alignment: 9
-      pivot: {x: 0.4375, y: 0.008776596}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 594942d681bc6984b9089ee775e26b08
-      internalID: 1265884609
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.vaultingPoint_58
-      rect:
-        serializedVersion: 2
-        x: 2816
-        y: 2524
-        width: 588
-        height: 592
+        x: 3722
+        y: 2
+        width: 294
+        height: 296
       alignment: 9
       pivot: {x: 0.45833334, y: 0.008361487}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 919b1b158c508f54e957d6289f86d9e3
-      internalID: 503326258
+      spriteID: 7dbc2c7bb0ae3a943b5966a6ea9843e9
+      internalID: -869117415
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.vaultingPoint_59
+      name: shiden.vaultingPoint_46
       rect:
         serializedVersion: 2
-        x: 1616
-        y: 2512
-        width: 540
-        height: 604
+        x: 2864
+        y: 2
+        width: 270
+        height: 302
       alignment: 9
       pivot: {x: 0.48981482, y: 0.006539735}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,8 +1152,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c724be3a60c6a864c92745f0796e3b63
-      internalID: -1359131311
+      spriteID: 262dc6c4ce53310409b9e0840a87d808
+      internalID: -1974850154
       vertices: []
       indices: 
       edges: []
@@ -1470,41 +1197,28 @@ TextureImporter:
       shiden.vaultingPoint_22: -1298891251
       shiden.vaultingPoint_23: -974555987
       shiden.vaultingPoint_24: 1387482349
-      shiden.vaultingPoint_25: -586525962
-      shiden.vaultingPoint_26: 489817079
-      shiden.vaultingPoint_27: -1407796309
-      shiden.vaultingPoint_28: 588072718
-      shiden.vaultingPoint_29: -819422565
-      shiden.vaultingPoint_30: -26867562
-      shiden.vaultingPoint_31: 220081786
-      shiden.vaultingPoint_32: 621087166
-      shiden.vaultingPoint_33: 20879856
-      shiden.vaultingPoint_34: 401384249
-      shiden.vaultingPoint_35: -354080647
-      shiden.vaultingPoint_36: -1370238921
-      shiden.vaultingPoint_37: 1663335972
-      shiden.vaultingPoint_38: -1058525868
-      shiden.vaultingPoint_39: -343132404
-      shiden.vaultingPoint_40: 1300817998
-      shiden.vaultingPoint_41: -2111956845
-      shiden.vaultingPoint_42: 2016959954
-      shiden.vaultingPoint_43: -1700319380
-      shiden.vaultingPoint_44: -1885369585
-      shiden.vaultingPoint_45: -724877460
-      shiden.vaultingPoint_46: 1005174213
-      shiden.vaultingPoint_47: 476223447
-      shiden.vaultingPoint_48: -21604669
-      shiden.vaultingPoint_49: 1100097181
-      shiden.vaultingPoint_50: -1234826048
-      shiden.vaultingPoint_51: 956875612
-      shiden.vaultingPoint_52: -508140777
-      shiden.vaultingPoint_53: 774047043
-      shiden.vaultingPoint_54: 1795520363
-      shiden.vaultingPoint_55: -1909517874
-      shiden.vaultingPoint_56: 1191370420
-      shiden.vaultingPoint_57: 1265884609
-      shiden.vaultingPoint_58: 503326258
-      shiden.vaultingPoint_59: -1359131311
+      shiden.vaultingPoint_25: 42693127
+      shiden.vaultingPoint_26: -1617104399
+      shiden.vaultingPoint_27: 1303011479
+      shiden.vaultingPoint_28: -1933121111
+      shiden.vaultingPoint_29: 526002989
+      shiden.vaultingPoint_30: 1046404045
+      shiden.vaultingPoint_31: 1194756775
+      shiden.vaultingPoint_32: -2074760929
+      shiden.vaultingPoint_33: -1336794420
+      shiden.vaultingPoint_34: -2145861298
+      shiden.vaultingPoint_35: -1732972199
+      shiden.vaultingPoint_36: 1220637666
+      shiden.vaultingPoint_37: 1855302621
+      shiden.vaultingPoint_38: -1623854040
+      shiden.vaultingPoint_39: -1233709597
+      shiden.vaultingPoint_40: 1440303889
+      shiden.vaultingPoint_41: 1432507824
+      shiden.vaultingPoint_42: -2005287350
+      shiden.vaultingPoint_43: -2019366720
+      shiden.vaultingPoint_44: 579768530
+      shiden.vaultingPoint_45: -869117415
+      shiden.vaultingPoint_46: -1974850154
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kuroe.marginStroke_00
       rect:
         serializedVersion: 2
-        x: 584
-        y: 1428
-        width: 580
-        height: 560
+        x: 294
+        y: 2
+        width: 290
+        height: 280
       alignment: 9
       pivot: {x: 0.5224138, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kuroe.marginStroke_01
       rect:
         serializedVersion: 2
-        x: 2432
-        y: 1456
-        width: 604
-        height: 532
+        x: 916
+        y: 2
+        width: 302
+        height: 266
       alignment: 9
       pivot: {x: 0.5745033, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kuroe.marginStroke_02
       rect:
         serializedVersion: 2
-        x: 4416
-        y: 1496
-        width: 620
-        height: 492
+        x: 362
+        y: 536
+        width: 310
+        height: 242
       alignment: 9
-      pivot: {x: 0.63548386, y: 0.013414634}
+      pivot: {x: 0.66290325, y: 0.013636364}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kuroe.marginStroke_03
       rect:
         serializedVersion: 2
-        x: 1416
-        y: 936
-        width: 620
-        height: 484
+        x: 676
+        y: 536
+        width: 310
+        height: 242
       alignment: 9
-      pivot: {x: 0.66290325, y: 0.013636364}
+      pivot: {x: 0.66612905, y: 0.013636364}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kuroe.marginStroke_04
       rect:
         serializedVersion: 2
-        x: 2040
-        y: 936
-        width: 620
-        height: 484
+        x: 2
+        y: 782
+        width: 310
+        height: 240
       alignment: 9
-      pivot: {x: 0.66612905, y: 0.013636364}
+      pivot: {x: 0.66774195, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kuroe.marginStroke_05
       rect:
         serializedVersion: 2
-        x: 4100
-        y: 940
-        width: 620
-        height: 480
+        x: 316
+        y: 782
+        width: 310
+        height: 240
       alignment: 9
-      pivot: {x: 0.66774195, y: 0.0075}
+      pivot: {x: 0.67258066, y: 0.0095833335}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kuroe.marginStroke_06
       rect:
         serializedVersion: 2
-        x: 4724
-        y: 940
-        width: 620
-        height: 480
+        x: 630
+        y: 782
+        width: 310
+        height: 240
       alignment: 9
-      pivot: {x: 0.66935486, y: 0.0075}
+      pivot: {x: 0.67580646, y: 0.0095833335}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kuroe.marginStroke_07
       rect:
         serializedVersion: 2
-        x: 5348
-        y: 940
-        width: 620
-        height: 480
+        x: 944
+        y: 782
+        width: 310
+        height: 240
       alignment: 9
-      pivot: {x: 0.67258066, y: 0.0095833335}
+      pivot: {x: 0.67741936, y: 0.011666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kuroe.marginStroke_08
       rect:
         serializedVersion: 2
-        x: 5972
-        y: 940
-        width: 620
-        height: 480
+        x: 1344
+        y: 536
+        width: 312
+        height: 240
       alignment: 9
-      pivot: {x: 0.67580646, y: 0.0095833335}
+      pivot: {x: 0.67628205, y: 0.011666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kuroe.marginStroke_09
       rect:
         serializedVersion: 2
-        x: 6596
-        y: 940
-        width: 620
-        height: 480
+        x: 1258
+        y: 782
+        width: 310
+        height: 240
       alignment: 9
-      pivot: {x: 0.67741936, y: 0.011666667}
+      pivot: {x: 0.68225807, y: 0.011666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kuroe.marginStroke_10
       rect:
         serializedVersion: 2
-        x: 7220
-        y: 940
-        width: 624
-        height: 480
+        x: 1572
+        y: 782
+        width: 310
+        height: 240
       alignment: 9
-      pivot: {x: 0.67628205, y: 0.011666667}
+      pivot: {x: 0.6854839, y: 0.01375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kuroe.marginStroke_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 448
-        width: 620
-        height: 480
+        x: 2
+        y: 1026
+        width: 312
+        height: 238
       alignment: 9
-      pivot: {x: 0.68225807, y: 0.011666667}
+      pivot: {x: 0.6842949, y: 0.007563025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kuroe.marginStroke_12
       rect:
         serializedVersion: 2
-        x: 628
-        y: 448
-        width: 620
-        height: 480
+        x: 1074
+        y: 288
+        width: 338
+        height: 244
       alignment: 9
-      pivot: {x: 0.683871, y: 0.01375}
+      pivot: {x: 0.39201182, y: 0.011475409}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kuroe.marginStroke_13
       rect:
         serializedVersion: 2
-        x: 1252
-        y: 448
-        width: 620
-        height: 480
+        x: 1344
+        y: 1492
+        width: 434
+        height: 214
       alignment: 9
-      pivot: {x: 0.6854839, y: 0.01375}
+      pivot: {x: 0.28341013, y: 0.008411215}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kuroe.marginStroke_14
       rect:
         serializedVersion: 2
-        x: 2580
-        y: 452
-        width: 624
-        height: 476
+        x: 894
+        y: 1492
+        width: 446
+        height: 216
       alignment: 9
-      pivot: {x: 0.6842949, y: 0.007563025}
+      pivot: {x: 0.28363228, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kuroe.marginStroke_15
       rect:
         serializedVersion: 2
-        x: 5040
-        y: 1500
-        width: 676
-        height: 488
+        x: 2
+        y: 1492
+        width: 444
+        height: 218
       alignment: 9
-      pivot: {x: 0.39201182, y: 0.011475409}
+      pivot: {x: 0.28716215, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kuroe.marginStroke_16
       rect:
         serializedVersion: 2
-        x: 7012
-        y: 16
-        width: 868
-        height: 428
+        x: 450
+        y: 1492
+        width: 440
+        height: 218
       alignment: 9
-      pivot: {x: 0.28341013, y: 0.008411215}
+      pivot: {x: 0.29090908, y: 0.008256881}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kuroe.marginStroke_17
       rect:
         serializedVersion: 2
-        x: 5228
-        y: 12
-        width: 884
-        height: 432
+        x: 2
+        y: 1268
+        width: 436
+        height: 220
       alignment: 9
-      pivot: {x: 0.28393665, y: 0.0129629625}
+      pivot: {x: 0.29472476, y: 0.012727273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kuroe.marginStroke_18
       rect:
         serializedVersion: 2
-        x: 6116
-        y: 12
-        width: 892
-        height: 432
+        x: 442
+        y: 1268
+        width: 432
+        height: 220
       alignment: 9
-      pivot: {x: 0.28363228, y: 0.008333334}
+      pivot: {x: 0.2962963, y: 0.012727273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kuroe.marginStroke_19
       rect:
         serializedVersion: 2
-        x: 3452
-        y: 8
-        width: 888
-        height: 436
+        x: 878
+        y: 1268
+        width: 428
+        height: 220
       alignment: 9
-      pivot: {x: 0.28716215, y: 0.012844036}
+      pivot: {x: 0.2978972, y: 0.010454546}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,120 +568,10 @@ TextureImporter:
       name: kuroe.marginStroke_20
       rect:
         serializedVersion: 2
-        x: 4344
-        y: 8
-        width: 880
-        height: 436
-      alignment: 9
-      pivot: {x: 0.29090908, y: 0.008256881}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ff87dde05c375634880a7e157bd2f7ad
-      internalID: 1951707529
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.marginStroke_21
-      rect:
-        serializedVersion: 2
-        x: 6980
-        y: 488
-        width: 876
-        height: 440
-      alignment: 9
-      pivot: {x: 0.29223743, y: 0.015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c760d387483c95a4785dfdfe71603b7b
-      internalID: -1943840908
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.marginStroke_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 872
-        height: 440
-      alignment: 9
-      pivot: {x: 0.29472476, y: 0.012727273}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 64ec078a849cab84792a723c6fbf80a6
-      internalID: -1905011021
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.marginStroke_23
-      rect:
-        serializedVersion: 2
-        x: 880
-        y: 4
-        width: 864
-        height: 440
-      alignment: 9
-      pivot: {x: 0.2962963, y: 0.012727273}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 670d98330a6732e4799cb94d84aeb7af
-      internalID: -918007851
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.marginStroke_24
-      rect:
-        serializedVersion: 2
-        x: 1748
-        y: 4
-        width: 856
-        height: 440
-      alignment: 9
-      pivot: {x: 0.2978972, y: 0.010454546}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dfc6fe977ab718d46ac311fdc9784b7a
-      internalID: 280831196
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.marginStroke_25
-      rect:
-        serializedVersion: 2
-        x: 2608
-        y: 4
-        width: 840
-        height: 440
+        x: 1310
+        y: 1268
+        width: 420
+        height: 220
       alignment: 9
       pivot: {x: 0.30119047, y: 0.008181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1c9eb19cc3301994198d3d10a30ec8a5
-      internalID: -479584122
+      spriteID: f09b0b43d5aa89845a0d8cce73e6f367
+      internalID: -977105808
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_26
+      name: kuroe.marginStroke_21
       rect:
         serializedVersion: 2
-        x: 6156
-        y: 484
-        width: 820
-        height: 444
-      alignment: 9
-      pivot: {x: 0.30487806, y: 0.012612613}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5fff80876ffae1b4b9da1a78f3877a45
-      internalID: 1616899455
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.marginStroke_27
-      rect:
-        serializedVersion: 2
-        x: 5364
-        y: 480
-        width: 788
-        height: 448
+        x: 1402
+        y: 1026
+        width: 394
+        height: 224
       alignment: 9
       pivot: {x: 0.31218275, y: 0.014732143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 49e646b3f7b014348af1518e0c9b37f8
-      internalID: 246527467
+      spriteID: aab6632ee8fe03e4c862edf4c160b164
+      internalID: -941492756
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_28
+      name: kuroe.marginStroke_22
       rect:
         serializedVersion: 2
-        x: 4616
-        y: 476
-        width: 744
-        height: 452
+        x: 1026
+        y: 1026
+        width: 372
+        height: 226
       alignment: 9
       pivot: {x: 0.3266129, y: 0.01460177}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05161d813594819479c213bae7812b8b
-      internalID: -879377202
+      spriteID: bd3abae4dabf23941a16feb87e7b5a4d
+      internalID: 1418057288
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_29
+      name: kuroe.marginStroke_23
       rect:
         serializedVersion: 2
-        x: 3904
-        y: 472
-        width: 708
-        height: 456
+        x: 668
+        y: 1026
+        width: 354
+        height: 228
       alignment: 9
       pivot: {x: 0.33898306, y: 0.010087719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6bb890abdde18e42bd6e87a01461a01
-      internalID: 1959153659
+      spriteID: 5f6beb466beeedc4d80800597f8ea19e
+      internalID: -1355184791
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_30
+      name: kuroe.marginStroke_24
       rect:
         serializedVersion: 2
-        x: 3208
-        y: 460
-        width: 692
-        height: 468
+        x: 318
+        y: 1026
+        width: 346
+        height: 234
       alignment: 9
       pivot: {x: 0.35260117, y: 0.014102564}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d8c9bef059ba5347846777e7f9dbe44
-      internalID: -840092848
+      spriteID: 115be8c466adfac42ab5ac7316806e1c
+      internalID: 632051160
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_31
+      name: kuroe.marginStroke_25
       rect:
         serializedVersion: 2
-        x: 1876
-        y: 448
-        width: 700
-        height: 480
+        x: 990
+        y: 536
+        width: 350
+        height: 240
       alignment: 9
       pivot: {x: 0.38428572, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d7eab1717e77da44196f1c04fbf5e96b
-      internalID: -1367832972
+      spriteID: 8f333e19e8f38104698ae85c8b92aada
+      internalID: 1196606800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_32
+      name: kuroe.marginStroke_26
       rect:
         serializedVersion: 2
-        x: 5720
-        y: 1500
-        width: 708
-        height: 488
-      alignment: 9
-      pivot: {x: 0.40536723, y: 0.01352459}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a3f7ffe69e6306c4a8aabd342814087c
-      internalID: -653524653
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.marginStroke_33
-      rect:
-        serializedVersion: 2
-        x: 2664
-        y: 936
-        width: 716
-        height: 484
+        x: 1416
+        y: 288
+        width: 358
+        height: 242
       alignment: 9
       pivot: {x: 0.4273743, y: 0.0074380166}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 770b8209d7ce7d949bd89d1a2028f51c
-      internalID: -1804008807
+      spriteID: c1a9d5f5610ec6c4fbdcbe67a513825b
+      internalID: 1505929459
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_34
+      name: kuroe.marginStroke_27
       rect:
         serializedVersion: 2
-        x: 3384
-        y: 936
-        width: 712
-        height: 484
+        x: 2
+        y: 536
+        width: 356
+        height: 242
       alignment: 9
       pivot: {x: 0.43679774, y: 0.0074380166}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3240e80bd487a4f4c9aea4dbea8f1faa
-      internalID: -1390060248
+      spriteID: c6b63c5657cc8044e89c939e832af8aa
+      internalID: -59195769
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_35
+      name: kuroe.marginStroke_28
       rect:
         serializedVersion: 2
-        x: 6432
-        y: 1500
-        width: 712
-        height: 488
+        x: 2
+        y: 288
+        width: 356
+        height: 244
       alignment: 9
       pivot: {x: 0.43679774, y: 0.01352459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 192427a5ccc636a47933e7bb0c359184
-      internalID: 260823938
+      spriteID: ceb32662ae53214429ec9ffc0a44c2ea
+      internalID: 1074850492
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_36
+      name: kuroe.marginStroke_29
       rect:
         serializedVersion: 2
-        x: 7148
-        y: 1500
-        width: 708
-        height: 488
+        x: 362
+        y: 288
+        width: 354
+        height: 244
       alignment: 9
       pivot: {x: 0.43644068, y: 0.011475409}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 959e4819fbe308b4caf49f666ac7c889
-      internalID: 1228000992
+      spriteID: 91c013be76107fc478919234cbb3c09e
+      internalID: -1646665819
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_37
+      name: kuroe.marginStroke_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 932
-        width: 704
-        height: 488
-      alignment: 9
-      pivot: {x: 0.4346591, y: 0.011475409}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 58e5b8ce3b0effb4291cbcbbdd0a9676
-      internalID: 1007255589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.marginStroke_38
-      rect:
-        serializedVersion: 2
-        x: 712
-        y: 932
-        width: 700
-        height: 488
+        x: 720
+        y: 288
+        width: 350
+        height: 244
       alignment: 9
       pivot: {x: 0.43285716, y: 0.011475409}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8109c9c4e3fdcb243a8bdb50f62a2eba
-      internalID: 1927496934
+      spriteID: 8bf75b0b4b21d97439108b080209ab85
+      internalID: -1439897085
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_39
+      name: kuroe.marginStroke_31
       rect:
         serializedVersion: 2
-        x: 3720
-        y: 1492
-        width: 692
-        height: 496
+        x: 1564
+        y: 2
+        width: 346
+        height: 248
       alignment: 9
       pivot: {x: 0.43208092, y: 0.009274193}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee3111e5cb7e4dc47a1825cfbb0ae0ac
-      internalID: 1103197818
+      spriteID: 2ec29a23a91f3e3488099dc9d48b25b8
+      internalID: 1282851205
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_40
+      name: kuroe.marginStroke_32
       rect:
         serializedVersion: 2
-        x: 3040
-        y: 1472
-        width: 676
-        height: 516
+        x: 1222
+        y: 2
+        width: 338
+        height: 258
       alignment: 9
       pivot: {x: 0.43343195, y: 0.008914729}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cdbf2a2777dfc4e48b826376c5d91851
-      internalID: 1466522023
+      spriteID: f7872dae40b321d498817cef914aab38
+      internalID: 1955374979
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_41
+      name: kuroe.marginStroke_33
       rect:
         serializedVersion: 2
-        x: 1780
-        y: 1452
-        width: 648
-        height: 536
+        x: 588
+        y: 2
+        width: 324
+        height: 268
       alignment: 9
       pivot: {x: 0.4382716, y: 0.006716418}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab59782f30e68304dbb5047d0b1ffc9a
-      internalID: 63846960
+      spriteID: d2b7852d525fc8c45999db5a206b953a
+      internalID: 1908182999
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.marginStroke_42
+      name: kuroe.marginStroke_34
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 1432
-        width: 608
-        height: 556
-      alignment: 9
-      pivot: {x: 0.44901314, y: 0.011870503}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0e8e5e841630de245860dc236e157c2c
-      internalID: -302557554
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.marginStroke_43
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1424
-        width: 576
-        height: 564
+        x: 2
+        y: 2
+        width: 288
+        height: 282
       alignment: 9
       pivot: {x: 0.46006945, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,8 +888,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 90266611be57ed94ea58264d0c08e62a
-      internalID: -1213556792
+      spriteID: 7563f29f9e298944bbbe93f5800abbb6
+      internalID: -1736385627
       vertices: []
       indices: 
       edges: []
@@ -1113,30 +928,21 @@ TextureImporter:
       kuroe.marginStroke_17: -1674431330
       kuroe.marginStroke_18: 1811912369
       kuroe.marginStroke_19: -955656170
-      kuroe.marginStroke_20: 1951707529
-      kuroe.marginStroke_21: -1943840908
-      kuroe.marginStroke_22: -1905011021
-      kuroe.marginStroke_23: -918007851
-      kuroe.marginStroke_24: 280831196
-      kuroe.marginStroke_25: -479584122
-      kuroe.marginStroke_26: 1616899455
-      kuroe.marginStroke_27: 246527467
-      kuroe.marginStroke_28: -879377202
-      kuroe.marginStroke_29: 1959153659
-      kuroe.marginStroke_30: -840092848
-      kuroe.marginStroke_31: -1367832972
-      kuroe.marginStroke_32: -653524653
-      kuroe.marginStroke_33: -1804008807
-      kuroe.marginStroke_34: -1390060248
-      kuroe.marginStroke_35: 260823938
-      kuroe.marginStroke_36: 1228000992
-      kuroe.marginStroke_37: 1007255589
-      kuroe.marginStroke_38: 1927496934
-      kuroe.marginStroke_39: 1103197818
-      kuroe.marginStroke_40: 1466522023
-      kuroe.marginStroke_41: 63846960
-      kuroe.marginStroke_42: -302557554
-      kuroe.marginStroke_43: -1213556792
+      kuroe.marginStroke_20: -977105808
+      kuroe.marginStroke_21: -941492756
+      kuroe.marginStroke_22: 1418057288
+      kuroe.marginStroke_23: -1355184791
+      kuroe.marginStroke_24: 632051160
+      kuroe.marginStroke_25: 1196606800
+      kuroe.marginStroke_26: 1505929459
+      kuroe.marginStroke_27: -59195769
+      kuroe.marginStroke_28: 1074850492
+      kuroe.marginStroke_29: -1646665819
+      kuroe.marginStroke_30: -1439897085
+      kuroe.marginStroke_31: 1282851205
+      kuroe.marginStroke_32: 1955374979
+      kuroe.marginStroke_33: 1908182999
+      kuroe.marginStroke_34: -1736385627
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

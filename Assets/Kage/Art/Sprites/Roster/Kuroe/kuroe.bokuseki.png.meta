@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kuroe.bokuseki_00
       rect:
         serializedVersion: 2
-        x: 2616
-        y: 2524
-        width: 528
-        height: 556
+        x: 1102
+        y: 2
+        width: 264
+        height: 278
       alignment: 9
       pivot: {x: 0.46401516, y: 0.008273382}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kuroe.bokuseki_01
       rect:
         serializedVersion: 2
-        x: 1044
-        y: 1952
-        width: 460
-        height: 524
+        x: 2
+        y: 306
+        width: 230
+        height: 262
       alignment: 9
       pivot: {x: 0.523913, y: 0.006870229}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kuroe.bokuseki_02
       rect:
         serializedVersion: 2
-        x: 964
-        y: 932
-        width: 332
-        height: 492
+        x: 784
+        y: 572
+        width: 346
+        height: 250
       alignment: 9
-      pivot: {x: 0.7590361, y: 0.009349594}
+      pivot: {x: 0.6213873, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kuroe.bokuseki_03
       rect:
         serializedVersion: 2
-        x: 2376
-        y: 1432
-        width: 692
-        height: 500
+        x: 2
+        y: 572
+        width: 378
+        height: 252
       alignment: 9
-      pivot: {x: 0.6213873, y: 0.0092}
+      pivot: {x: 0.5978836, y: 0.013095238}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kuroe.bokuseki_04
       rect:
         serializedVersion: 2
-        x: 4100
-        y: 1972
-        width: 756
-        height: 504
+        x: 1940
+        y: 306
+        width: 390
+        height: 252
       alignment: 9
-      pivot: {x: 0.5978836, y: 0.013095238}
+      pivot: {x: 0.5935897, y: 0.013095238}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kuroe.bokuseki_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1428
-        width: 780
-        height: 504
+        x: 1542
+        y: 306
+        width: 394
+        height: 252
       alignment: 9
-      pivot: {x: 0.5935897, y: 0.013095238}
+      pivot: {x: 0.59517765, y: 0.013095238}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kuroe.bokuseki_06
       rect:
         serializedVersion: 2
-        x: 788
-        y: 1428
-        width: 788
-        height: 504
+        x: 384
+        y: 572
+        width: 396
+        height: 250
       alignment: 9
-      pivot: {x: 0.59517765, y: 0.013095238}
+      pivot: {x: 0.5959596, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kuroe.bokuseki_07
       rect:
         serializedVersion: 2
-        x: 1580
-        y: 1428
-        width: 792
-        height: 504
+        x: 1134
+        y: 572
+        width: 394
+        height: 248
       alignment: 9
-      pivot: {x: 0.594697, y: 0.013095238}
+      pivot: {x: 0.5989848, y: 0.0072580646}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kuroe.bokuseki_08
       rect:
         serializedVersion: 2
-        x: 3072
-        y: 1432
-        width: 792
-        height: 500
+        x: 2016
+        y: 572
+        width: 390
+        height: 246
       alignment: 9
-      pivot: {x: 0.5959596, y: 0.0092}
+      pivot: {x: 0.6, y: 0.007317073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kuroe.bokuseki_09
       rect:
         serializedVersion: 2
-        x: 3868
-        y: 1436
-        width: 788
-        height: 496
+        x: 674
+        y: 828
+        width: 368
+        height: 242
       alignment: 9
-      pivot: {x: 0.5989848, y: 0.0072580646}
+      pivot: {x: 0.5774456, y: 0.011570248}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kuroe.bokuseki_10
       rect:
         serializedVersion: 2
-        x: 1300
-        y: 932
-        width: 780
-        height: 492
+        x: 2
+        y: 828
+        width: 346
+        height: 244
       alignment: 9
-      pivot: {x: 0.6, y: 0.007317073}
+      pivot: {x: 0.54913294, y: 0.01352459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kuroe.bokuseki_11
       rect:
         serializedVersion: 2
-        x: 2084
-        y: 936
-        width: 764
-        height: 488
+        x: 1532
+        y: 572
+        width: 290
+        height: 248
       alignment: 9
-      pivot: {x: 0.59424084, y: 0.011475409}
+      pivot: {x: 0.52068967, y: 0.0072580646}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kuroe.bokuseki_12
       rect:
         serializedVersion: 2
-        x: 4188
-        y: 940
-        width: 736
-        height: 484
+        x: 1336
+        y: 306
+        width: 202
+        height: 254
       alignment: 9
-      pivot: {x: 0.5774456, y: 0.011570248}
+      pivot: {x: 0.48762375, y: 0.011023622}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kuroe.bokuseki_13
       rect:
         serializedVersion: 2
-        x: 2852
-        y: 936
-        width: 692
-        height: 488
+        x: 1826
+        y: 572
+        width: 186
+        height: 248
       alignment: 9
-      pivot: {x: 0.54913294, y: 0.01352459}
+      pivot: {x: 0.41129032, y: 0.009274193}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kuroe.bokuseki_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 928
-        width: 580
-        height: 496
+        x: 1046
+        y: 828
+        width: 410
+        height: 228
       alignment: 9
-      pivot: {x: 0.52068967, y: 0.0072580646}
+      pivot: {x: 0.4292683, y: 0.012280702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kuroe.bokuseki_15
       rect:
         serializedVersion: 2
-        x: 3076
-        y: 1968
-        width: 404
-        height: 508
+        x: 252
+        y: 1076
+        width: 452
+        height: 222
       alignment: 9
-      pivot: {x: 0.48762375, y: 0.011023622}
+      pivot: {x: 0.42588496, y: 0.01036036}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kuroe.bokuseki_16
       rect:
         serializedVersion: 2
-        x: 588
-        y: 928
-        width: 372
-        height: 496
+        x: 708
+        y: 1076
+        width: 448
+        height: 222
       alignment: 9
-      pivot: {x: 0.41129032, y: 0.009274193}
+      pivot: {x: 0.40848213, y: 0.014864865}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kuroe.bokuseki_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 452
-        width: 600
-        height: 472
+        x: 2002
+        y: 828
+        width: 344
+        height: 224
       alignment: 9
-      pivot: {x: 0.43, y: 0.007627119}
+      pivot: {x: 0.44767442, y: 0.014732143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kuroe.bokuseki_18
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 468
-        width: 820
-        height: 456
+        x: 1788
+        y: 828
+        width: 210
+        height: 226
       alignment: 9
-      pivot: {x: 0.4292683, y: 0.012280702}
+      pivot: {x: 0.5309524, y: 0.01460177}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kuroe.bokuseki_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 904
-        height: 444
+        x: 2
+        y: 1076
+        width: 246
+        height: 224
       alignment: 9
-      pivot: {x: 0.42588496, y: 0.01036036}
+      pivot: {x: 0.6097561, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,120 +568,10 @@ TextureImporter:
       name: kuroe.bokuseki_20
       rect:
         serializedVersion: 2
-        x: 912
-        y: 4
-        width: 896
-        height: 444
-      alignment: 9
-      pivot: {x: 0.40848213, y: 0.014864865}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: af4d3e0246bbecc4b9ca74b09825a79c
-      internalID: 951335048
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.bokuseki_21
-      rect:
-        serializedVersion: 2
-        x: 3156
-        y: 476
-        width: 688
-        height: 448
-      alignment: 9
-      pivot: {x: 0.44767442, y: 0.014732143}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4edcf71d355460344964441a1b5d1d96
-      internalID: -197803534
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.bokuseki_22
-      rect:
-        serializedVersion: 2
-        x: 3848
-        y: 476
-        width: 440
-        height: 448
-      alignment: 9
-      pivot: {x: 0.54318184, y: 0.0058035715}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dce12d8f0aa878a429ca0f591cc1a76d
-      internalID: -355362758
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.bokuseki_23
-      rect:
-        serializedVersion: 2
-        x: 2080
-        y: 472
-        width: 420
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5309524, y: 0.01460177}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 20c241e04eae9ae43827717cd29552a3
-      internalID: 1103986060
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.bokuseki_24
-      rect:
-        serializedVersion: 2
-        x: 4292
-        y: 476
-        width: 492
-        height: 448
-      alignment: 9
-      pivot: {x: 0.6097561, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 35593f3ba811cce40b412326dad41899
-      internalID: 351456312
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.bokuseki_25
-      rect:
-        serializedVersion: 2
-        x: 1812
-        y: 8
-        width: 608
-        height: 440
+        x: 1492
+        y: 1076
+        width: 304
+        height: 220
       alignment: 9
       pivot: {x: 0.6924342, y: 0.012727273}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e12371adc77005045af5c5575d6be67f
-      internalID: -526594434
+      spriteID: 49039764a5fcfb546955ffa8b688b143
+      internalID: 1727643131
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_26
+      name: kuroe.bokuseki_21
       rect:
         serializedVersion: 2
-        x: 3084
-        y: 16
-        width: 664
-        height: 432
-      alignment: 9
-      pivot: {x: 0.72289157, y: 0.010648148}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a48f213d266218a41b840cd1420a5586
-      internalID: 178883833
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.bokuseki_27
-      rect:
-        serializedVersion: 2
-        x: 3752
-        y: 16
-        width: 664
-        height: 432
+        x: 1800
+        y: 1076
+        width: 332
+        height: 216
       alignment: 9
       pivot: {x: 0.72138554, y: 0.015277778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b8f0c37c32b83c4798290fb5c4a6baa
-      internalID: 982672797
+      spriteID: 3432d22d725c8974fb77648dc385ae7e
+      internalID: -1888829489
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_28
+      name: kuroe.bokuseki_22
       rect:
         serializedVersion: 2
-        x: 2424
-        y: 8
-        width: 656
-        height: 440
+        x: 1160
+        y: 1076
+        width: 328
+        height: 220
       alignment: 9
       pivot: {x: 0.70884144, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28d4293c3b75a0a40b2042c496f41587
-      internalID: 869268488
+      spriteID: c550cfcd858ea6f41ba6369e2c6f3b49
+      internalID: -1739215981
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_29
+      name: kuroe.bokuseki_23
       rect:
         serializedVersion: 2
-        x: 2504
-        y: 472
-        width: 648
-        height: 452
+        x: 1460
+        y: 828
+        width: 324
+        height: 226
       alignment: 9
       pivot: {x: 0.69753087, y: 0.010176991}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c420a3ae32d43ff48a1932ed062bb816
-      internalID: 1699022335
+      spriteID: 4cce1c6b4d6bd4643b5b6ddc4d02cfb1
+      internalID: -1969090397
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_30
+      name: kuroe.bokuseki_24
       rect:
         serializedVersion: 2
-        x: 608
-        y: 452
-        width: 644
-        height: 472
-      alignment: 9
-      pivot: {x: 0.6878882, y: 0.013983051}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: faa4d2886204f2a418072ad934af61ad
-      internalID: 1025467587
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.bokuseki_31
-      rect:
-        serializedVersion: 2
-        x: 3548
-        y: 936
-        width: 636
-        height: 488
+        x: 352
+        y: 828
+        width: 318
+        height: 244
       alignment: 9
       pivot: {x: 0.6839623, y: 0.0053278687}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82fc962b84ee0e94abed7c9f31c40f57
-      internalID: -954665055
+      spriteID: 817ec5201e98d80488f4804565f2a6b2
+      internalID: 221370751
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_32
+      name: kuroe.bokuseki_25
       rect:
         serializedVersion: 2
-        x: 3484
-        y: 1968
-        width: 612
-        height: 508
+        x: 1026
+        y: 306
+        width: 306
+        height: 254
       alignment: 9
       pivot: {x: 0.6928105, y: 0.011023622}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77d8fba46c7828844811d24e42781222
-      internalID: 774870189
+      spriteID: f9ee458f81304d44bb711d44b4b05ffd
+      internalID: 1317958383
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_33
+      name: kuroe.bokuseki_26
       rect:
         serializedVersion: 2
-        x: 1508
-        y: 1960
-        width: 576
-        height: 516
+        x: 236
+        y: 306
+        width: 288
+        height: 258
       alignment: 9
       pivot: {x: 0.7100694, y: 0.010852713}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d21af2f652fd1a4080125a06cd4bd6c
-      internalID: 959985956
+      spriteID: 4752cc17aea4eeb44ba13c0b9408a3d1
+      internalID: 347590739
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_34
+      name: kuroe.bokuseki_27
       rect:
         serializedVersion: 2
-        x: 2088
-        y: 1964
-        width: 532
-        height: 512
+        x: 528
+        y: 306
+        width: 266
+        height: 256
       alignment: 9
       pivot: {x: 0.6879699, y: 0.00703125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27cf1ac0267359f43891652c75985e17
-      internalID: 1437817432
+      spriteID: 53f777f20952fe74a926637520ba6a6a
+      internalID: 2108620617
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_35
+      name: kuroe.bokuseki_28
       rect:
         serializedVersion: 2
-        x: 2624
-        y: 1964
-        width: 448
-        height: 512
+        x: 798
+        y: 306
+        width: 224
+        height: 256
       alignment: 9
       pivot: {x: 0.6316964, y: 0.012890625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44d611098c45d1f40a8fb8e750cff984
-      internalID: 673604921
+      spriteID: 28f9dc8b0eda4bd47ad8e0f7c09a7b19
+      internalID: -1072407779
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_36
+      name: kuroe.bokuseki_29
       rect:
         serializedVersion: 2
-        x: 1104
-        y: 2512
-        width: 428
-        height: 568
-      alignment: 9
-      pivot: {x: 0.62616825, y: 0.009859155}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 11f646a5365dc6242adcbbe6b7e0fa36
-      internalID: -1487281201
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.bokuseki_37
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2480
-        width: 404
-        height: 600
+        x: 2
+        y: 2
+        width: 202
+        height: 300
       alignment: 9
       pivot: {x: 0.6188119, y: 0.0076666665}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 008a3f1e48b028d459cc4f7870ee9c17
-      internalID: -1342437334
+      spriteID: b33f9ebac900e2d4abdb4c7338c82a0e
+      internalID: 1279827098
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_38
+      name: kuroe.bokuseki_30
       rect:
         serializedVersion: 2
-        x: 412
-        y: 2488
-        width: 340
-        height: 592
+        x: 208
+        y: 2
+        width: 170
+        height: 296
       alignment: 9
       pivot: {x: 0.6970588, y: 0.00777027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b48f310d9c1ff66429b953def0f3f2ce
-      internalID: 1661737635
+      spriteID: 35bfd95e5568aaf4a896415a0ffbe432
+      internalID: 1899014592
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_39
+      name: kuroe.bokuseki_31
       rect:
         serializedVersion: 2
-        x: 756
-        y: 2500
-        width: 344
-        height: 580
+        x: 382
+        y: 2
+        width: 172
+        height: 290
       alignment: 9
       pivot: {x: 0.68604654, y: 0.009655172}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9268ef21b68eeb4792d96bfe44b7cf6
-      internalID: -60586115
+      spriteID: fc1675785a64b58419175e4ed847c301
+      internalID: -1464166402
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_40
+      name: kuroe.bokuseki_32
       rect:
         serializedVersion: 2
-        x: 3688
-        y: 2532
-        width: 356
-        height: 548
+        x: 1370
+        y: 2
+        width: 178
+        height: 274
       alignment: 9
       pivot: {x: 0.6797753, y: 0.010218978}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 63aec9aa6ac69674280ef5d86043a11b
-      internalID: 2143770228
+      spriteID: a03f04ea5c6115c47a1cbe0955afd9d8
+      internalID: 1087605977
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_41
+      name: kuroe.bokuseki_33
       rect:
         serializedVersion: 2
-        x: 4588
-        y: 2540
-        width: 392
-        height: 540
-      alignment: 9
-      pivot: {x: 0.622449, y: 0.012222222}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7d9205bb5f20b6a48a72149065b04485
-      internalID: -1480074112
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.bokuseki_42
-      rect:
-        serializedVersion: 2
-        x: 544
-        y: 1940
-        width: 496
-        height: 536
+        x: 2096
+        y: 2
+        width: 248
+        height: 268
       alignment: 9
       pivot: {x: 0.5544355, y: 0.006716418}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 845cd16a2758c2943acbd4cbabf50d09
-      internalID: 1009474247
+      spriteID: 79341fa6669cfe940afda6ba2cc6a151
+      internalID: 952994679
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_43
+      name: kuroe.bokuseki_34
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1936
-        width: 536
-        height: 540
+        x: 1824
+        y: 2
+        width: 268
+        height: 270
       alignment: 9
       pivot: {x: 0.5354478, y: 0.01037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 24269534874e2db46b0199d0f857aea2
-      internalID: 129294099
+      spriteID: b99c243ebe230ce48846d32264fb4558
+      internalID: -585676806
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_44
+      name: kuroe.bokuseki_35
       rect:
         serializedVersion: 2
-        x: 4048
-        y: 2536
-        width: 536
-        height: 544
+        x: 1552
+        y: 2
+        width: 268
+        height: 272
       alignment: 9
       pivot: {x: 0.5242537, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25c00cf9a9f52be489d20895cb0e1b0e
-      internalID: -1941940492
+      spriteID: 171ea29ab47c6ca488d2f5857abbf331
+      internalID: -1804208807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_45
+      name: kuroe.bokuseki_36
       rect:
         serializedVersion: 2
-        x: 3148
-        y: 2524
-        width: 536
-        height: 556
+        x: 830
+        y: 2
+        width: 268
+        height: 278
       alignment: 9
       pivot: {x: 0.50932837, y: 0.011870503}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de8b777d02793474896bd40ea697bd90
-      internalID: 255427523
+      spriteID: 5a714b124d183fb449504e78e49654e0
+      internalID: 1966103215
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kuroe.bokuseki_46
+      name: kuroe.bokuseki_37
       rect:
         serializedVersion: 2
-        x: 2076
-        y: 2520
-        width: 536
-        height: 560
-      alignment: 9
-      pivot: {x: 0.49067163, y: 0.0064285714}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dd701cf985ecc66439877ff488e94bcf
-      internalID: 996806894
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kuroe.bokuseki_47
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 2516
-        width: 536
-        height: 564
+        x: 558
+        y: 2
+        width: 268
+        height: 282
       alignment: 9
       pivot: {x: 0.4794776, y: 0.008156029}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,8 +954,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6a0687b37f6dd04081e565890e316e3
-      internalID: 558275075
+      spriteID: 9679b701704390a4da9147b2c005a9a8
+      internalID: 1636250071
       vertices: []
       indices: 
       edges: []
@@ -1201,34 +994,24 @@ TextureImporter:
       kuroe.bokuseki_17: -2131840229
       kuroe.bokuseki_18: 1208636920
       kuroe.bokuseki_19: 6842899
-      kuroe.bokuseki_20: 951335048
-      kuroe.bokuseki_21: -197803534
-      kuroe.bokuseki_22: -355362758
-      kuroe.bokuseki_23: 1103986060
-      kuroe.bokuseki_24: 351456312
-      kuroe.bokuseki_25: -526594434
-      kuroe.bokuseki_26: 178883833
-      kuroe.bokuseki_27: 982672797
-      kuroe.bokuseki_28: 869268488
-      kuroe.bokuseki_29: 1699022335
-      kuroe.bokuseki_30: 1025467587
-      kuroe.bokuseki_31: -954665055
-      kuroe.bokuseki_32: 774870189
-      kuroe.bokuseki_33: 959985956
-      kuroe.bokuseki_34: 1437817432
-      kuroe.bokuseki_35: 673604921
-      kuroe.bokuseki_36: -1487281201
-      kuroe.bokuseki_37: -1342437334
-      kuroe.bokuseki_38: 1661737635
-      kuroe.bokuseki_39: -60586115
-      kuroe.bokuseki_40: 2143770228
-      kuroe.bokuseki_41: -1480074112
-      kuroe.bokuseki_42: 1009474247
-      kuroe.bokuseki_43: 129294099
-      kuroe.bokuseki_44: -1941940492
-      kuroe.bokuseki_45: 255427523
-      kuroe.bokuseki_46: 996806894
-      kuroe.bokuseki_47: 558275075
+      kuroe.bokuseki_20: 1727643131
+      kuroe.bokuseki_21: -1888829489
+      kuroe.bokuseki_22: -1739215981
+      kuroe.bokuseki_23: -1969090397
+      kuroe.bokuseki_24: 221370751
+      kuroe.bokuseki_25: 1317958383
+      kuroe.bokuseki_26: 347590739
+      kuroe.bokuseki_27: 2108620617
+      kuroe.bokuseki_28: -1072407779
+      kuroe.bokuseki_29: 1279827098
+      kuroe.bokuseki_30: 1899014592
+      kuroe.bokuseki_31: -1464166402
+      kuroe.bokuseki_32: 1087605977
+      kuroe.bokuseki_33: 952994679
+      kuroe.bokuseki_34: -585676806
+      kuroe.bokuseki_35: -1804208807
+      kuroe.bokuseki_36: 1966103215
+      kuroe.bokuseki_37: 1636250071
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

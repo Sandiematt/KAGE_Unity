@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: rspar.jab_00
       rect:
         serializedVersion: 2
-        x: 584
-        y: 744
-        width: 288
-        height: 372
+        x: 602
+        y: 2
+        width: 144
+        height: 186
       alignment: 9
       pivot: {x: 0.46875, y: 0.010752688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: rspar.jab_01
       rect:
         serializedVersion: 2
-        x: 876
-        y: 744
-        width: 296
-        height: 372
+        x: 450
+        y: 2
+        width: 148
+        height: 186
       alignment: 9
       pivot: {x: 0.5, y: 0.008064516}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: rspar.jab_02
       rect:
         serializedVersion: 2
-        x: 1176
-        y: 744
-        width: 300
-        height: 372
+        x: 296
+        y: 2
+        width: 150
+        height: 186
       alignment: 9
       pivot: {x: 0.50333333, y: 0.016129032}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: rspar.jab_03
       rect:
         serializedVersion: 2
-        x: 1116
-        y: 380
-        width: 288
-        height: 352
+        x: 1176
+        y: 2
+        width: 144
+        height: 176
       alignment: 9
       pivot: {x: 0.5277778, y: 0.0085227275}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,12 +216,12 @@ TextureImporter:
       name: rspar.jab_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 288
-        height: 352
+        x: 1324
+        y: 2
+        width: 142
+        height: 176
       alignment: 9
-      pivot: {x: 0.5243056, y: 0.014204546}
+      pivot: {x: 0.5316901, y: 0.017045455}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: rspar.jab_05
       rect:
         serializedVersion: 2
-        x: 296
-        y: 4
-        width: 284
-        height: 352
+        x: 1752
+        y: 2
+        width: 142
+        height: 174
       alignment: 9
-      pivot: {x: 0.5316901, y: 0.017045455}
+      pivot: {x: 0.52816904, y: 0.011494253}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,32 +260,10 @@ TextureImporter:
       name: rspar.jab_06
       rect:
         serializedVersion: 2
-        x: 1140
-        y: 8
-        width: 284
-        height: 348
-      alignment: 9
-      pivot: {x: 0.52816904, y: 0.011494253}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 538b21b7245203041b524a144cafe5ae
-      internalID: 1752731242
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.jab_07
-      rect:
-        serializedVersion: 2
-        x: 584
-        y: 4
-        width: 276
-        height: 352
+        x: 1470
+        y: 2
+        width: 138
+        height: 176
       alignment: 9
       pivot: {x: 0.5362319, y: 0.017045455}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,20 +272,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5bf7e26de96e9d744a00a405c045788d
-      internalID: -63840489
+      spriteID: b4f2e094b9e9586469c7d6f97beb7058
+      internalID: 161755805
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.jab_08
+      name: rspar.jab_07
       rect:
         serializedVersion: 2
-        x: 864
-        y: 4
-        width: 272
-        height: 352
+        x: 1612
+        y: 2
+        width: 136
+        height: 176
       alignment: 9
       pivot: {x: 0.5367647, y: 0.011363637}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,20 +294,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f722bccc9c52bb41b77e62d4d3d3b1f
-      internalID: -1781080688
+      spriteID: bf583b49a0d8c3840acf4f81fc4c7c12
+      internalID: -333652718
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.jab_09
+      name: rspar.jab_08
       rect:
         serializedVersion: 2
-        x: 844
-        y: 376
-        width: 268
-        height: 356
+        x: 1038
+        y: 2
+        width: 134
+        height: 178
       alignment: 9
       pivot: {x: 0.5335821, y: 0.016853932}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,42 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5a08293e589b88428befef57cbab191
-      internalID: -26645119
+      spriteID: 9e62d2c843473f84997c4d485ce9d400
+      internalID: 1950634657
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.jab_10
+      name: rspar.jab_09
       rect:
         serializedVersion: 2
-        x: 572
-        y: 372
-        width: 268
-        height: 360
-      alignment: 9
-      pivot: {x: 0.51492536, y: 0.013888889}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9ff5e4eb8c024ab4bb405cbc6878ac7c
-      internalID: -93067764
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.jab_11
-      rect:
-        serializedVersion: 2
-        x: 296
-        y: 364
-        width: 272
-        height: 368
+        x: 898
+        y: 2
+        width: 136
+        height: 184
       alignment: 9
       pivot: {x: 0.49632353, y: 0.010869565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5837e450c821eb149be1325c7f24277d
-      internalID: -187606809
+      spriteID: 634916c550b5dc64b8f3eb89c529eba8
+      internalID: 1837391800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.jab_12
+      name: rspar.jab_10
       rect:
         serializedVersion: 2
-        x: 296
-        y: 740
-        width: 284
-        height: 376
+        x: 150
+        y: 2
+        width: 142
+        height: 188
       alignment: 9
       pivot: {x: 0.50352114, y: 0.013297873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b354ebc4cbf2d5d4b921883eeda5034f
-      internalID: 989260562
+      spriteID: 21034f0f147fe0044877de0d4f539a58
+      internalID: 293140187
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.jab_13
+      name: rspar.jab_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 736
-        width: 288
-        height: 380
+        x: 2
+        y: 2
+        width: 144
+        height: 190
       alignment: 9
       pivot: {x: 0.48958334, y: 0.013157895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf35e12dd0ae48942af0a83fdb14960c
-      internalID: 556267038
+      spriteID: 91fcfec0d97620640af22746152cc536
+      internalID: 152250793
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.jab_14
+      name: rspar.jab_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 360
-        width: 288
-        height: 372
+        x: 750
+        y: 2
+        width: 144
+        height: 186
       alignment: 9
       pivot: {x: 0.4652778, y: 0.008064516}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,8 +404,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1043bb978b7150743a87255b9108a51a
-      internalID: -71944589
+      spriteID: adeee8e80d17cda4eb952d90005c7e4c
+      internalID: -2056395244
       vertices: []
       indices: 
       edges: []
@@ -461,15 +430,13 @@ TextureImporter:
       rspar.jab_03: -1848856985
       rspar.jab_04: 1556106622
       rspar.jab_05: -769709643
-      rspar.jab_06: 1752731242
-      rspar.jab_07: -63840489
-      rspar.jab_08: -1781080688
-      rspar.jab_09: -26645119
-      rspar.jab_10: -93067764
-      rspar.jab_11: -187606809
-      rspar.jab_12: 989260562
-      rspar.jab_13: 556267038
-      rspar.jab_14: -71944589
+      rspar.jab_06: 161755805
+      rspar.jab_07: -333652718
+      rspar.jab_08: 1950634657
+      rspar.jab_09: 1837391800
+      rspar.jab_10: 293140187
+      rspar.jab_11: 152250793
+      rspar.jab_12: -2056395244
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: crossFist_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 788
-        width: 460
-        height: 416
+        x: 428
+        y: 2
+        width: 230
+        height: 208
       alignment: 9
       pivot: {x: 0.723913, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: crossFist_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 396
-        width: 452
-        height: 388
+        x: 662
+        y: 2
+        width: 226
+        height: 194
       alignment: 9
       pivot: {x: 0.6393805, y: 0.010824743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: crossFist_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 428
-        height: 388
+        x: 892
+        y: 2
+        width: 214
+        height: 194
       alignment: 9
       pivot: {x: 0.635514, y: 0.013402062}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: crossFist_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1208
-        width: 448
-        height: 436
+        x: 200
+        y: 2
+        width: 224
+        height: 218
       alignment: 9
       pivot: {x: 0.6964286, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: crossFist_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1648
-        width: 388
-        height: 440
+        x: 2
+        y: 2
+        width: 194
+        height: 220
       alignment: 9
       pivot: {x: 0.61340207, y: 0.011818182}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Impaled_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5456
-        width: 632
-        height: 528
+        x: 2
+        y: 2
+        width: 316
+        height: 264
       alignment: 9
       pivot: {x: 0.40981013, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Impaled_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4932
-        width: 616
-        height: 520
+        x: 2
+        y: 270
+        width: 308
+        height: 260
       alignment: 9
       pivot: {x: 0.3961039, y: 0.0069230767}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Impaled_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4428
-        width: 616
-        height: 500
+        x: 2
+        y: 534
+        width: 308
+        height: 250
       alignment: 9
       pivot: {x: 0.40746754, y: 0.0132}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: Impaled_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3936
-        width: 632
-        height: 488
+        x: 2
+        y: 788
+        width: 316
+        height: 244
       alignment: 9
       pivot: {x: 0.43987343, y: 0.01352459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: Impaled_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3456
-        width: 632
-        height: 476
+        x: 2
+        y: 1036
+        width: 316
+        height: 238
       alignment: 9
       pivot: {x: 0.45094937, y: 0.009663866}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,8 +228,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e16fe761eb0f34543b2440517baaf528
-      internalID: 902647640
+      spriteID: 270e813b7b718b84baf65ac76fa3f080
+      internalID: -1661158084
       vertices: []
       indices: 
       edges: []
@@ -225,10 +238,10 @@ TextureImporter:
       name: Impaled_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2992
-        width: 616
-        height: 460
+        x: 2
+        y: 1278
+        width: 308
+        height: 230
       alignment: 9
       pivot: {x: 0.45454547, y: 0.014347826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -237,8 +250,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77c5c2c993c30b541987c8ce37426576
-      internalID: 976842796
+      spriteID: 7e37cc5147316fa4e8d0521623fc2a9f
+      internalID: 2030862875
       vertices: []
       indices: 
       edges: []
@@ -247,32 +260,10 @@ TextureImporter:
       name: Impaled_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 816
-        width: 616
-        height: 424
-      alignment: 9
-      pivot: {x: 0.4724026, y: 0.008490566}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8ac4206a7b448d24dadb085d79195d1e
-      internalID: -2060515567
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Impaled_07
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 616
-        height: 392
+        x: 2
+        y: 2382
+        width: 308
+        height: 196
       alignment: 9
       pivot: {x: 0.4935065, y: -0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,20 +272,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 58897679e7c85e144bcc142ad55d7385
-      internalID: -664323962
+      spriteID: bb1ab17273cdb4e40971366a837c5470
+      internalID: 1806675808
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Impaled_08
+      name: Impaled_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 400
-        width: 612
-        height: 412
+        x: 2
+        y: 2172
+        width: 306
+        height: 206
       alignment: 9
       pivot: {x: 0.49346405, y: -0.017961165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,8 +294,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be9a4a41922502f4696224715a4f58b3
-      internalID: -1027108195
+      spriteID: da290ca7dda21cc4c9bb27b71b51c208
+      internalID: 2091668105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impaled_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1512
+        width: 306
+        height: 218
+      alignment: 9
+      pivot: {x: 0.49019608, y: -0.007798165}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc3fc59a8e979b64fb61ec1dbd48fcd4
+      internalID: 135905611
       vertices: []
       indices: 
       edges: []
@@ -313,54 +326,10 @@ TextureImporter:
       name: Impaled_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2552
-        width: 612
-        height: 436
-      alignment: 9
-      pivot: {x: 0.49019608, y: -0.007798165}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 29f07b6279e19b143b59556d70b7089b
-      internalID: -69881883
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Impaled_10
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2112
-        width: 612
-        height: 436
-      alignment: 9
-      pivot: {x: 0.49019608, y: -0.007798165}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1305b38231fe3464fa202c15501ad303
-      internalID: 1523116256
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Impaled_11
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1676
-        width: 612
-        height: 432
+        x: 2
+        y: 1734
+        width: 306
+        height: 216
       alignment: 9
       pivot: {x: 0.48856208, y: -0.0055555557}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6357b15e7bd2d33489370d93116f2a9b
-      internalID: -766250984
+      spriteID: f5b4e3d2cf62f4b4097d9276758535d1
+      internalID: -651533184
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Impaled_12
+      name: Impaled_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1244
-        width: 612
-        height: 428
+        x: 2
+        y: 1954
+        width: 306
+        height: 214
       alignment: 9
       pivot: {x: 0.48856208, y: -0.0102803735}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,8 +360,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a50c8e586214a614f8fca979f03d097d
-      internalID: -2078231520
+      spriteID: fbc151121ea269a4ab9d06de420656e1
+      internalID: -269565196
       vertices: []
       indices: 
       edges: []
@@ -415,15 +384,13 @@ TextureImporter:
       Impaled_01: 573935030
       Impaled_02: -755435226
       Impaled_03: 1647503005
-      Impaled_04: 902647640
-      Impaled_05: 976842796
-      Impaled_06: -2060515567
-      Impaled_07: -664323962
-      Impaled_08: -1027108195
-      Impaled_09: -69881883
-      Impaled_10: 1523116256
-      Impaled_11: -766250984
-      Impaled_12: -2078231520
+      Impaled_04: -1661158084
+      Impaled_05: 2030862875
+      Impaled_06: 1806675808
+      Impaled_07: 2091668105
+      Impaled_08: 135905611
+      Impaled_09: -651533184
+      Impaled_10: -269565196
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

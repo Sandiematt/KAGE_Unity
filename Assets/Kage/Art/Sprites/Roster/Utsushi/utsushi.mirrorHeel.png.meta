@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: utsushi.mirrorHeel_00
       rect:
         serializedVersion: 2
-        x: 484
-        y: 1164
-        width: 444
-        height: 588
+        x: 236
+        y: 314
+        width: 222
+        height: 294
       alignment: 9
       pivot: {x: 0.481982, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: utsushi.mirrorHeel_01
       rect:
         serializedVersion: 2
-        x: 932
-        y: 1164
-        width: 460
-        height: 588
+        x: 2746
+        y: 2
+        width: 230
+        height: 294
       alignment: 9
       pivot: {x: 0.49565217, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_02
       rect:
         serializedVersion: 2
-        x: 2132
-        y: 584
-        width: 464
-        height: 572
+        x: 756
+        y: 314
+        width: 238
+        height: 292
       alignment: 9
-      pivot: {x: 0.5, y: 0.006293706}
+      pivot: {x: 0.5042017, y: 0.0061643836}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_03
       rect:
         serializedVersion: 2
-        x: 3388
-        y: 1168
-        width: 476
-        height: 584
+        x: 1986
+        y: 2
+        width: 240
+        height: 296
       alignment: 9
-      pivot: {x: 0.5042017, y: 0.0061643836}
+      pivot: {x: 0.5125, y: 0.00777027}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_04
       rect:
         serializedVersion: 2
-        x: 4240
-        y: 1780
-        width: 480
-        height: 592
+        x: 1210
+        y: 2
+        width: 262
+        height: 302
       alignment: 9
-      pivot: {x: 0.5125, y: 0.00777027}
+      pivot: {x: 0.5038168, y: 0.009271523}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_05
       rect:
         serializedVersion: 2
-        x: 2972
-        y: 1768
-        width: 524
-        height: 604
+        x: 338
+        y: 2
+        width: 272
+        height: 306
       alignment: 9
-      pivot: {x: 0.5038168, y: 0.009271523}
+      pivot: {x: 0.58639705, y: 0.010784314}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_06
       rect:
         serializedVersion: 2
-        x: 672
-        y: 1760
-        width: 544
-        height: 612
+        x: 924
+        y: 2
+        width: 282
+        height: 304
       alignment: 9
-      pivot: {x: 0.58639705, y: 0.010784314}
+      pivot: {x: 0.6400709, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_07
       rect:
         serializedVersion: 2
-        x: 1220
-        y: 1764
-        width: 564
-        height: 608
+        x: 614
+        y: 2
+        width: 306
+        height: 304
       alignment: 9
-      pivot: {x: 0.61170214, y: 0.0075657894}
+      pivot: {x: 0.60457516, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_08
       rect:
         serializedVersion: 2
-        x: 1788
-        y: 1764
-        width: 564
-        height: 608
+        x: 2
+        y: 2
+        width: 332
+        height: 308
       alignment: 9
-      pivot: {x: 0.6400709, y: 0.010855263}
+      pivot: {x: 0.57530123, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_09
       rect:
         serializedVersion: 2
-        x: 2356
-        y: 1764
-        width: 612
-        height: 608
+        x: 2014
+        y: 314
+        width: 378
+        height: 286
       alignment: 9
-      pivot: {x: 0.60457516, y: 0.0075657894}
+      pivot: {x: 0.5251323, y: 0.008041958}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1756
-        width: 664
-        height: 616
+        x: 868
+        y: 612
+        width: 374
+        height: 280
       alignment: 9
-      pivot: {x: 0.57530123, y: 0.010714286}
+      pivot: {x: 0.5173797, y: 0.0064285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_11
       rect:
         serializedVersion: 2
-        x: 3500
-        y: 1768
-        width: 736
-        height: 604
+        x: 1612
+        y: 612
+        width: 370
+        height: 278
       alignment: 9
-      pivot: {x: 0.5461956, y: 0.010927152}
+      pivot: {x: 0.5135135, y: 0.011870503}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_12
       rect:
         serializedVersion: 2
-        x: 2600
-        y: 584
-        width: 756
-        height: 572
+        x: 2252
+        y: 612
+        width: 368
+        height: 276
       alignment: 9
-      pivot: {x: 0.5251323, y: 0.008041958}
+      pivot: {x: 0.51086956, y: 0.010144928}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_13
       rect:
         serializedVersion: 2
-        x: 520
-        y: 12
-        width: 748
-        height: 560
+        x: 2624
+        y: 612
+        width: 366
+        height: 276
       alignment: 9
-      pivot: {x: 0.5173797, y: 0.0064285714}
+      pivot: {x: 0.50956285, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_14
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 16
-        width: 740
-        height: 556
+        x: 1246
+        y: 612
+        width: 362
+        height: 280
       alignment: 9
-      pivot: {x: 0.5135135, y: 0.011870503}
+      pivot: {x: 0.5096685, y: 0.011785714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: utsushi.mirrorHeel_15
       rect:
         serializedVersion: 2
-        x: 4004
-        y: 20
-        width: 736
-        height: 552
+        x: 248
+        y: 612
+        width: 356
+        height: 284
       alignment: 9
-      pivot: {x: 0.51086956, y: 0.010144928}
+      pivot: {x: 0.5014045, y: 0.0063380282}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,98 +480,10 @@ TextureImporter:
       name: utsushi.mirrorHeel_16
       rect:
         serializedVersion: 2
-        x: 4744
-        y: 20
-        width: 732
-        height: 552
-      alignment: 9
-      pivot: {x: 0.50956285, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 058f8cbbefc062a43a49d4cc0f9cf770
-      internalID: 416053313
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.mirrorHeel_17
-      rect:
-        serializedVersion: 2
-        x: 2744
-        y: 16
-        width: 728
-        height: 556
-      alignment: 9
-      pivot: {x: 0.50961536, y: 0.010071943}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 103c33e1294365b4e9d16eeab0e1d6bd
-      internalID: 492714402
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.mirrorHeel_18
-      rect:
-        serializedVersion: 2
-        x: 1272
-        y: 12
-        width: 724
-        height: 560
-      alignment: 9
-      pivot: {x: 0.5096685, y: 0.011785714}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e3a8497259169474ea340416d645912c
-      internalID: 42901256
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.mirrorHeel_19
-      rect:
-        serializedVersion: 2
-        x: 4888
-        y: 588
-        width: 712
-        height: 568
-      alignment: 9
-      pivot: {x: 0.5014045, y: 0.0063380282}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 71b2a42f76f73f343814dc1943fb502c
-      internalID: -1803029785
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.mirrorHeel_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 576
-        width: 644
-        height: 580
+        x: 1454
+        y: 314
+        width: 322
+        height: 290
       alignment: 9
       pivot: {x: 0.5248447, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08ac4d608acdb454c9ee70c2f07a898c
-      internalID: -463518069
+      spriteID: 4a5b387f05750d44abf73ad1b125c879
+      internalID: 1647876909
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_21
+      name: utsushi.mirrorHeel_17
       rect:
         serializedVersion: 2
-        x: 3868
-        y: 1168
-        width: 580
-        height: 584
+        x: 462
+        y: 314
+        width: 290
+        height: 292
       alignment: 9
       pivot: {x: 0.5258621, y: 0.007876712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8e1befcda8889094d8cdfb888c9554d8
-      internalID: 1240214179
+      spriteID: 1739ab7e464e86d49ab0002d2faed358
+      internalID: 2024949582
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_22
+      name: utsushi.mirrorHeel_18
       rect:
         serializedVersion: 2
-        x: 1396
-        y: 1164
-        width: 500
-        height: 588
-      alignment: 9
-      pivot: {x: 0.516, y: 0.007823129}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6cfb4f9c331e4004d997037c2ae3cde2
-      internalID: 1023146134
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.mirrorHeel_23
-      rect:
-        serializedVersion: 2
-        x: 1900
-        y: 1164
-        width: 476
-        height: 588
+        x: 2504
+        y: 2
+        width: 238
+        height: 294
       alignment: 9
       pivot: {x: 0.4579832, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3b4ce299526df54fb94d14574cae380
-      internalID: -1926584933
+      spriteID: 8237c76e8fbaedd4ea8224c76a03125d
+      internalID: -52768864
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_24
+      name: utsushi.mirrorHeel_19
       rect:
         serializedVersion: 2
-        x: 4452
-        y: 1168
-        width: 452
-        height: 584
+        x: 998
+        y: 314
+        width: 226
+        height: 292
       alignment: 9
       pivot: {x: 0.4800885, y: 0.0061643836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 885e403680ddc314093fb93ad386513a
-      internalID: 1920378381
+      spriteID: 3bc2a55e64c13244fb074c62e7009366
+      internalID: 1555477572
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_25
+      name: utsushi.mirrorHeel_20
       rect:
         serializedVersion: 2
-        x: 652
-        y: 576
-        width: 460
-        height: 580
+        x: 1780
+        y: 314
+        width: 230
+        height: 290
       alignment: 9
       pivot: {x: 0.5, y: 0.0062068966}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e485c14c2e0f6f444b51a099eff0b07a
-      internalID: -1326736114
+      spriteID: 560ec215b23f1f347ac4a7c9589ca8bd
+      internalID: 320477540
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_26
+      name: utsushi.mirrorHeel_21
       rect:
         serializedVersion: 2
-        x: 1116
-        y: 576
-        width: 472
-        height: 580
-      alignment: 9
-      pivot: {x: 0.5169492, y: 0.01137931}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f3525b489cc08c0439176baf88b11507
-      internalID: -720222171
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.mirrorHeel_27
-      rect:
-        serializedVersion: 2
-        x: 3360
-        y: 584
-        width: 484
-        height: 572
+        x: 2
+        y: 612
+        width: 242
+        height: 286
       alignment: 9
       pivot: {x: 0.53512394, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d309109cbcc82c34d991c0d2255ec5a4
-      internalID: 340876953
+      spriteID: 6ff83fba17a6e2c4bb24b9f89b1609dd
+      internalID: 355098145
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_28
+      name: utsushi.mirrorHeel_22
       rect:
         serializedVersion: 2
-        x: 3848
-        y: 584
-        width: 500
-        height: 572
+        x: 2666
+        y: 314
+        width: 250
+        height: 286
       alignment: 9
       pivot: {x: 0.544, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 031b85dc8873c87449ab5d5e7635fb7e
-      internalID: -1886205957
+      spriteID: d05c03e366751104a9f876a8c60b3490
+      internalID: -154765911
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_29
+      name: utsushi.mirrorHeel_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 512
-        height: 568
+        x: 608
+        y: 612
+        width: 256
+        height: 284
       alignment: 9
       pivot: {x: 0.5527344, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 24238265d2314d3489397b43d8fa005e
-      internalID: 1062663930
+      spriteID: c04ab34e95edc8946bf7f8b4e994a9f2
+      internalID: 2086378197
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_30
+      name: utsushi.mirrorHeel_24
       rect:
         serializedVersion: 2
-        x: 3476
-        y: 16
-        width: 524
-        height: 556
+        x: 1986
+        y: 612
+        width: 262
+        height: 278
       alignment: 9
       pivot: {x: 0.5610687, y: 0.008273382}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50d1852070ca0884ebe907dfe27037be
-      internalID: -227587362
+      spriteID: be8c544629cb67b42a1905284f94bc4d
+      internalID: 175070155
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_31
+      name: utsushi.mirrorHeel_25
       rect:
         serializedVersion: 2
-        x: 4352
-        y: 584
-        width: 532
-        height: 572
+        x: 2396
+        y: 314
+        width: 266
+        height: 286
       alignment: 9
       pivot: {x: 0.56578946, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ff77dfa73e0c80f49b528536d09c0953
-      internalID: -1697322920
+      spriteID: 326b04db2a50bf640b9ad7e5ce1f8149
+      internalID: 951460913
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_32
+      name: utsushi.mirrorHeel_26
       rect:
         serializedVersion: 2
-        x: 1592
-        y: 576
-        width: 536
-        height: 580
-      alignment: 9
-      pivot: {x: 0.56902987, y: 0.0062068966}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b82ff85d492c68649be26663763393c5
-      internalID: 1182472009
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.mirrorHeel_33
-      rect:
-        serializedVersion: 2
-        x: 2380
-        y: 1164
-        width: 540
-        height: 588
+        x: 2230
+        y: 2
+        width: 270
+        height: 294
       alignment: 9
       pivot: {x: 0.5648148, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de783929bccc16e40a4c55963e821f2a
-      internalID: -1689117871
+      spriteID: 0807279199d01dd4cb8af0413e5c0faf
+      internalID: -933961402
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_34
+      name: utsushi.mirrorHeel_27
       rect:
         serializedVersion: 2
-        x: 4724
-        y: 1780
-        width: 516
-        height: 592
+        x: 1476
+        y: 2
+        width: 258
+        height: 296
       alignment: 9
       pivot: {x: 0.5523256, y: 0.00777027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6cc208f3977c3e42b72d0ee16332850
-      internalID: -1228794751
+      spriteID: 54388e3d7453ad246b5369b295f3a126
+      internalID: 1817165697
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_35
+      name: utsushi.mirrorHeel_28
       rect:
         serializedVersion: 2
-        x: 5244
-        y: 1780
-        width: 488
-        height: 592
+        x: 1738
+        y: 2
+        width: 244
+        height: 296
       alignment: 9
       pivot: {x: 0.5327869, y: 0.006081081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a364d7db2d2ed4f49aced238ae17ae11
-      internalID: -865934817
+      spriteID: e4a0c92f6b796e44eaf8088406df03ea
+      internalID: -802454154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_36
+      name: utsushi.mirrorHeel_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1160
-        width: 476
-        height: 592
-      alignment: 9
-      pivot: {x: 0.5147059, y: 0.00777027}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8c0bae99ce168c94e938ee798900a6fb
-      internalID: -970761734
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.mirrorHeel_37
-      rect:
-        serializedVersion: 2
-        x: 2924
-        y: 1164
-        width: 460
-        height: 588
+        x: 2
+        y: 314
+        width: 230
+        height: 294
       alignment: 9
       pivot: {x: 0.49565217, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 748218376fb1b364986726289964110b
-      internalID: -469962599
+      spriteID: c2f90b980db6c8347a86f3ed908c0d4e
+      internalID: 1393992214
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.mirrorHeel_38
+      name: utsushi.mirrorHeel_30
       rect:
         serializedVersion: 2
-        x: 4908
-        y: 1168
-        width: 444
-        height: 584
+        x: 1228
+        y: 314
+        width: 222
+        height: 292
       alignment: 9
       pivot: {x: 0.481982, y: 0.009589041}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,8 +800,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6901ffe59031dc419e07a83e3e80bb0
-      internalID: 1348816620
+      spriteID: 1455df8727006334ca6a1cf359960cc3
+      internalID: -554500090
       vertices: []
       indices: 
       edges: []
@@ -999,29 +836,21 @@ TextureImporter:
       utsushi.mirrorHeel_13: -155958917
       utsushi.mirrorHeel_14: -1989024415
       utsushi.mirrorHeel_15: 1242648989
-      utsushi.mirrorHeel_16: 416053313
-      utsushi.mirrorHeel_17: 492714402
-      utsushi.mirrorHeel_18: 42901256
-      utsushi.mirrorHeel_19: -1803029785
-      utsushi.mirrorHeel_20: -463518069
-      utsushi.mirrorHeel_21: 1240214179
-      utsushi.mirrorHeel_22: 1023146134
-      utsushi.mirrorHeel_23: -1926584933
-      utsushi.mirrorHeel_24: 1920378381
-      utsushi.mirrorHeel_25: -1326736114
-      utsushi.mirrorHeel_26: -720222171
-      utsushi.mirrorHeel_27: 340876953
-      utsushi.mirrorHeel_28: -1886205957
-      utsushi.mirrorHeel_29: 1062663930
-      utsushi.mirrorHeel_30: -227587362
-      utsushi.mirrorHeel_31: -1697322920
-      utsushi.mirrorHeel_32: 1182472009
-      utsushi.mirrorHeel_33: -1689117871
-      utsushi.mirrorHeel_34: -1228794751
-      utsushi.mirrorHeel_35: -865934817
-      utsushi.mirrorHeel_36: -970761734
-      utsushi.mirrorHeel_37: -469962599
-      utsushi.mirrorHeel_38: 1348816620
+      utsushi.mirrorHeel_16: 1647876909
+      utsushi.mirrorHeel_17: 2024949582
+      utsushi.mirrorHeel_18: -52768864
+      utsushi.mirrorHeel_19: 1555477572
+      utsushi.mirrorHeel_20: 320477540
+      utsushi.mirrorHeel_21: 355098145
+      utsushi.mirrorHeel_22: -154765911
+      utsushi.mirrorHeel_23: 2086378197
+      utsushi.mirrorHeel_24: 175070155
+      utsushi.mirrorHeel_25: 951460913
+      utsushi.mirrorHeel_26: -933961402
+      utsushi.mirrorHeel_27: 1817165697
+      utsushi.mirrorHeel_28: -802454154
+      utsushi.mirrorHeel_29: 1393992214
+      utsushi.mirrorHeel_30: -554500090
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

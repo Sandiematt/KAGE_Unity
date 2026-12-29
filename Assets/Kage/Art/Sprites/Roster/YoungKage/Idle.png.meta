@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Idle_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 788
-        width: 312
-        height: 388
+        x: 326
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41666666, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Idle_01
       rect:
         serializedVersion: 2
-        x: 320
-        y: 788
-        width: 312
-        height: 388
+        x: 486
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41666666, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Idle_02
       rect:
         serializedVersion: 2
-        x: 636
-        y: 788
-        width: 312
-        height: 388
+        x: 646
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41666666, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: Idle_03
       rect:
         serializedVersion: 2
-        x: 952
-        y: 788
-        width: 312
-        height: 388
+        x: 806
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41666666, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: Idle_04
       rect:
         serializedVersion: 2
-        x: 1268
-        y: 788
-        width: 312
-        height: 388
+        x: 966
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41666666, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: Idle_05
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 788
-        width: 312
-        height: 388
+        x: 1126
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41666666, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: Idle_06
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 788
-        width: 312
-        height: 388
+        x: 1286
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41666666, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: Idle_07
       rect:
         serializedVersion: 2
-        x: 2216
-        y: 788
-        width: 312
-        height: 388
+        x: 1446
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41666666, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +304,10 @@ TextureImporter:
       name: Idle_08
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 788
-        width: 312
-        height: 388
+        x: 1606
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41666666, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,12 +326,12 @@ TextureImporter:
       name: Idle_09
       rect:
         serializedVersion: 2
-        x: 2848
-        y: 788
-        width: 312
-        height: 388
+        x: 1766
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.41666666, y: 0.012886598}
+      pivot: {x: 0.41346154, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,10 +348,10 @@ TextureImporter:
       name: Idle_10
       rect:
         serializedVersion: 2
-        x: 3164
-        y: 788
-        width: 312
-        height: 388
+        x: 1926
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41346154, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -357,10 +370,10 @@ TextureImporter:
       name: Idle_11
       rect:
         serializedVersion: 2
-        x: 3480
-        y: 788
-        width: 312
-        height: 388
+        x: 2086
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41346154, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -379,10 +392,10 @@ TextureImporter:
       name: Idle_12
       rect:
         serializedVersion: 2
-        x: 3796
-        y: 788
-        width: 312
-        height: 388
+        x: 2246
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41346154, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -401,10 +414,10 @@ TextureImporter:
       name: Idle_13
       rect:
         serializedVersion: 2
-        x: 4112
-        y: 788
-        width: 312
-        height: 388
+        x: 2406
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41346154, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -423,12 +436,12 @@ TextureImporter:
       name: Idle_14
       rect:
         serializedVersion: 2
-        x: 4428
-        y: 788
-        width: 312
-        height: 388
+        x: 2566
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.41346154, y: 0.012886598}
+      pivot: {x: 0.41346154, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: Idle_15
       rect:
         serializedVersion: 2
-        x: 4744
-        y: 788
-        width: 312
-        height: 388
+        x: 2726
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.41346154, y: 0.0154639175}
+      pivot: {x: 0.41346154, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: Idle_16
       rect:
         serializedVersion: 2
-        x: 5060
-        y: 788
-        width: 312
-        height: 388
+        x: 2886
+        y: 2
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.41346154, y: 0.012886598}
+      pivot: {x: 0.41346154, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,10 +502,10 @@ TextureImporter:
       name: Idle_17
       rect:
         serializedVersion: 2
-        x: 5376
-        y: 788
-        width: 312
-        height: 388
+        x: 2
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41346154, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -511,12 +524,12 @@ TextureImporter:
       name: Idle_18
       rect:
         serializedVersion: 2
-        x: 5692
-        y: 788
-        width: 312
-        height: 388
+        x: 162
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.41346154, y: 0.0154639175}
+      pivot: {x: 0.41666666, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: Idle_19
       rect:
         serializedVersion: 2
-        x: 6008
-        y: 788
-        width: 312
-        height: 388
+        x: 322
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.41346154, y: 0.0154639175}
+      pivot: {x: 0.41666666, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: Idle_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 396
-        width: 312
-        height: 388
+        x: 482
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.41666666, y: 0.0154639175}
+      pivot: {x: 0.4198718, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: Idle_21
       rect:
         serializedVersion: 2
-        x: 320
-        y: 396
-        width: 312
-        height: 388
+        x: 642
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.41666666, y: 0.0154639175}
+      pivot: {x: 0.42307693, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: Idle_22
       rect:
         serializedVersion: 2
-        x: 636
-        y: 396
-        width: 312
-        height: 388
+        x: 802
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.4198718, y: 0.012886598}
+      pivot: {x: 0.42307693, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: Idle_23
       rect:
         serializedVersion: 2
-        x: 952
-        y: 396
-        width: 312
-        height: 388
+        x: 962
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42307693, y: 0.012886598}
+      pivot: {x: 0.42628205, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: Idle_24
       rect:
         serializedVersion: 2
-        x: 1268
-        y: 396
-        width: 312
-        height: 388
+        x: 1122
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42307693, y: 0.012886598}
+      pivot: {x: 0.42628205, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: Idle_25
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 396
-        width: 312
-        height: 388
+        x: 2
+        y: 2
+        width: 158
+        height: 194
       alignment: 9
-      pivot: {x: 0.42628205, y: 0.012886598}
+      pivot: {x: 0.42405063, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: Idle_26
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 396
-        width: 312
-        height: 388
+        x: 164
+        y: 2
+        width: 158
+        height: 194
       alignment: 9
-      pivot: {x: 0.42628205, y: 0.012886598}
+      pivot: {x: 0.42405063, y: 0.010309278}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,20 +722,20 @@ TextureImporter:
       name: Idle_27
       rect:
         serializedVersion: 2
-        x: 2216
-        y: 396
-        width: 316
-        height: 388
+        x: 1282
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42405063, y: 0.012886598}
+      pivot: {x: 0.42628205, y: 0.010309278}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4618c8a38f60b6c48b98589e8c14421a
-      internalID: -1191122244
+      spriteID: d4c0330a078ef7648b26685d95dd1bd6
+      internalID: 673857920
       vertices: []
       indices: 
       edges: []
@@ -731,20 +744,20 @@ TextureImporter:
       name: Idle_28
       rect:
         serializedVersion: 2
-        x: 2536
-        y: 396
-        width: 316
-        height: 388
+        x: 1442
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42405063, y: 0.010309278}
+      pivot: {x: 0.42628205, y: 0.010309278}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f0d2cbea584db04db3cfd016756cfa5
-      internalID: -2087504426
+      spriteID: b39285d696ea6b449a967a57579a2242
+      internalID: 697074110
       vertices: []
       indices: 
       edges: []
@@ -753,76 +766,10 @@ TextureImporter:
       name: Idle_29
       rect:
         serializedVersion: 2
-        x: 2856
-        y: 396
-        width: 312
-        height: 388
-      alignment: 9
-      pivot: {x: 0.42628205, y: 0.010309278}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: baec1d1291fd6934898b4d5b810710f0
-      internalID: -927761930
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Idle_30
-      rect:
-        serializedVersion: 2
-        x: 3172
-        y: 396
-        width: 312
-        height: 388
-      alignment: 9
-      pivot: {x: 0.42628205, y: 0.010309278}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a4cbd783e0d305d4294c7716e59396f2
-      internalID: -1293565144
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Idle_31
-      rect:
-        serializedVersion: 2
-        x: 3488
-        y: 396
-        width: 312
-        height: 388
-      alignment: 9
-      pivot: {x: 0.42628205, y: 0.010309278}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9d5368c21fcfe5c408ec73eca840ead9
-      internalID: 78573982
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Idle_32
-      rect:
-        serializedVersion: 2
-        x: 3804
-        y: 396
-        width: 312
-        height: 388
+        x: 1602
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.42628205, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c1b3f8c6d0b68be4b9a0fcbfa85a2416
-      internalID: -1098221580
+      spriteID: 849899f4fe5fe06429eafbea1c721bf8
+      internalID: -226602316
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_33
+      name: Idle_30
       rect:
         serializedVersion: 2
-        x: 4120
-        y: 396
-        width: 312
-        height: 388
+        x: 1762
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.42307693, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4958c3859849d4e4289a2af5dafc411d
-      internalID: 368581506
+      spriteID: eed5b2119641c7d428f916d73a519345
+      internalID: 111130014
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_34
+      name: Idle_31
       rect:
         serializedVersion: 2
-        x: 4436
-        y: 396
-        width: 312
-        height: 388
+        x: 1922
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.4198718, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c688216df930ac4ca15d4bbbdd15d93
-      internalID: 1076319844
+      spriteID: b1b826aa9a44ef74c863af5485225a54
+      internalID: 1271068306
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_35
+      name: Idle_32
       rect:
         serializedVersion: 2
-        x: 4752
-        y: 396
-        width: 312
-        height: 388
+        x: 2082
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.41666666, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b71923719ff1bd543807204132874356
-      internalID: -124036086
+      spriteID: e86f23f207c9acc40a79279518989255
+      internalID: -95725097
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_36
+      name: Idle_33
       rect:
         serializedVersion: 2
-        x: 5068
-        y: 396
-        width: 308
-        height: 388
+        x: 2082
+        y: 398
+        width: 154
+        height: 194
       alignment: 9
       pivot: {x: 0.41883117, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 762411859dd65854899d2069a27ff44a
-      internalID: 174360272
+      spriteID: cf711f797a9b1e541a9bb926784ec947
+      internalID: -1516046223
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_37
+      name: Idle_34
       rect:
         serializedVersion: 2
-        x: 5380
-        y: 396
-        width: 308
-        height: 388
-      alignment: 9
-      pivot: {x: 0.41558442, y: 0.0154639175}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51674a74849fcde4a89e535a07e60c52
-      internalID: -1810661581
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Idle_38
-      rect:
-        serializedVersion: 2
-        x: 5692
-        y: 396
-        width: 308
-        height: 388
+        x: 2240
+        y: 398
+        width: 154
+        height: 194
       alignment: 9
       pivot: {x: 0.41233766, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4c6decd8309d05f4db22cb5a3feb3ee4
-      internalID: 1209219533
+      spriteID: 5c9ec2a758bf4b345b896cd2ae728519
+      internalID: -1557150489
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_39
+      name: Idle_35
       rect:
         serializedVersion: 2
-        x: 5376
-        y: 8
-        width: 308
-        height: 384
+        x: 2398
+        y: 398
+        width: 154
+        height: 192
       alignment: 9
       pivot: {x: 0.41233766, y: 0.0078125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e4959083050232b4eb8201ac480378df
-      internalID: -765387756
+      spriteID: 5f7a810423946504abc0b68dfdaa1a88
+      internalID: 1517450598
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_40
+      name: Idle_36
       rect:
         serializedVersion: 2
-        x: 5688
-        y: 8
-        width: 308
-        height: 384
+        x: 2556
+        y: 398
+        width: 154
+        height: 192
       alignment: 9
       pivot: {x: 0.41558442, y: 0.0078125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 938a6cd775e51ba4db8451b4c80857ae
-      internalID: -758131513
+      spriteID: f8618601a9a2ff54bb4aa2c2ac925b37
+      internalID: -1756502932
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_41
+      name: Idle_37
       rect:
         serializedVersion: 2
-        x: 6000
-        y: 8
-        width: 308
-        height: 384
+        x: 2714
+        y: 398
+        width: 154
+        height: 192
       alignment: 9
       pivot: {x: 0.41883117, y: 0.0078125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bff80a6fa1d099e4599f5eda7838737d
-      internalID: -1219730717
+      spriteID: 2d1cef5ebd9b24845890e3637aaa3554
+      internalID: -758996225
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_42
+      name: Idle_38
       rect:
         serializedVersion: 2
-        x: 6312
-        y: 8
-        width: 308
-        height: 384
+        x: 2872
+        y: 398
+        width: 154
+        height: 192
       alignment: 9
       pivot: {x: 0.42207792, y: 0.0078125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,8 +976,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77c093f5221edbf43a00dc7d089e01f0
-      internalID: -367588162
+      spriteID: d66a7c279d6002340b082114a671919d
+      internalID: -1308142646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_39
+      rect:
+        serializedVersion: 2
+        x: 2242
+        y: 200
+        width: 156
+        height: 194
+      alignment: 9
+      pivot: {x: 0.4198718, y: 0.0154639175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e8bc317ef00e5f44878676d0d9f6ecb
+      internalID: -1416377475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_40
+      rect:
+        serializedVersion: 2
+        x: 2402
+        y: 200
+        width: 156
+        height: 194
+      alignment: 9
+      pivot: {x: 0.42307693, y: 0.0154639175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bf7d2dcd77fbf341b31e11cf724df5a
+      internalID: 1203897691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_41
+      rect:
+        serializedVersion: 2
+        x: 2562
+        y: 200
+        width: 156
+        height: 194
+      alignment: 9
+      pivot: {x: 0.42307693, y: 0.0154639175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cae6f2ebe01a2424abfe29554777c171
+      internalID: -607489660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_42
+      rect:
+        serializedVersion: 2
+        x: 2722
+        y: 200
+        width: 156
+        height: 194
+      alignment: 9
+      pivot: {x: 0.42628205, y: 0.0154639175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f43d8407e202e14d95c569a82adcdae
+      internalID: 35445409
       vertices: []
       indices: 
       edges: []
@@ -1061,20 +1074,20 @@ TextureImporter:
       name: Idle_43
       rect:
         serializedVersion: 2
-        x: 6004
-        y: 396
-        width: 312
-        height: 388
+        x: 2882
+        y: 200
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.4198718, y: 0.0154639175}
+      pivot: {x: 0.42628205, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 705ff0c115804bf488f1e1aab38a6464
-      internalID: -1821161415
+      spriteID: 3977aa92adc7ce7499141fb60bb88f12
+      internalID: -1859020384
       vertices: []
       indices: 
       edges: []
@@ -1083,20 +1096,20 @@ TextureImporter:
       name: Idle_44
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 312
-        height: 388
+        x: 2
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42307693, y: 0.0154639175}
+      pivot: {x: 0.42628205, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b7218d0dbf6350439aa3b3da09928a9
-      internalID: -994836105
+      spriteID: 26bd4941f7e61884eb2c9073653194bb
+      internalID: 308292645
       vertices: []
       indices: 
       edges: []
@@ -1105,20 +1118,20 @@ TextureImporter:
       name: Idle_45
       rect:
         serializedVersion: 2
-        x: 320
-        y: 4
-        width: 312
-        height: 388
+        x: 162
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42307693, y: 0.0154639175}
+      pivot: {x: 0.42628205, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05e999dd54ae3844493d1a8275a8bfb1
-      internalID: -379901610
+      spriteID: 01e6ad9bb45dee841a47f7e606b679dd
+      internalID: -2006695034
       vertices: []
       indices: 
       edges: []
@@ -1127,10 +1140,10 @@ TextureImporter:
       name: Idle_46
       rect:
         serializedVersion: 2
-        x: 636
-        y: 4
-        width: 312
-        height: 388
+        x: 322
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.42628205, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,8 +1152,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e5c5d69fa013e2b46a2fa34212760373
-      internalID: -1375616365
+      spriteID: e1e2c513f00323e4d9564cad536b10fa
+      internalID: 722818813
       vertices: []
       indices: 
       edges: []
@@ -1149,20 +1162,20 @@ TextureImporter:
       name: Idle_47
       rect:
         serializedVersion: 2
-        x: 952
-        y: 4
-        width: 312
-        height: 388
+        x: 482
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42628205, y: 0.0154639175}
+      pivot: {x: 0.42307693, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f32b213f632b82f408a363270b180143
-      internalID: 1652130301
+      spriteID: 4b58abc335fe59841b4b453cfd9e4a8c
+      internalID: 1692224813
       vertices: []
       indices: 
       edges: []
@@ -1171,20 +1184,20 @@ TextureImporter:
       name: Idle_48
       rect:
         serializedVersion: 2
-        x: 1268
-        y: 4
-        width: 312
-        height: 388
+        x: 642
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42628205, y: 0.0154639175}
+      pivot: {x: 0.42307693, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d6504c41178e6b4e86bc030f33ea948
-      internalID: 749428504
+      spriteID: 0c72da54a7c2dce4bb2f47b4fc653150
+      internalID: 914145146
       vertices: []
       indices: 
       edges: []
@@ -1193,20 +1206,20 @@ TextureImporter:
       name: Idle_49
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 4
-        width: 312
-        height: 388
+        x: 802
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42628205, y: 0.0154639175}
+      pivot: {x: 0.42307693, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 940b042c5298e0d41ad11411423be52a
-      internalID: -1701397735
+      spriteID: 6d58df69449298a4babf99c8aabb169c
+      internalID: -627776497
       vertices: []
       indices: 
       edges: []
@@ -1215,20 +1228,20 @@ TextureImporter:
       name: Idle_50
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 4
-        width: 312
-        height: 388
+        x: 962
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42628205, y: 0.0154639175}
+      pivot: {x: 0.42307693, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b110a76de9bcf3048bfc080c97916fe8
-      internalID: -1387534840
+      spriteID: 142e3981cbf304c46af452372553173c
+      internalID: -429518323
       vertices: []
       indices: 
       edges: []
@@ -1237,10 +1250,10 @@ TextureImporter:
       name: Idle_51
       rect:
         serializedVersion: 2
-        x: 2216
-        y: 4
-        width: 312
-        height: 388
+        x: 1122
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.42307693, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,8 +1262,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc1088905210a0d468bfe90bbb8bb7cd
-      internalID: -97092945
+      spriteID: ca601e961db5b7b4a99533807f6a820d
+      internalID: 315653632
       vertices: []
       indices: 
       edges: []
@@ -1259,20 +1272,20 @@ TextureImporter:
       name: Idle_52
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 4
-        width: 312
-        height: 388
+        x: 1282
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42307693, y: 0.012886598}
+      pivot: {x: 0.42307693, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 023c152b4d8f3684cbe81968891479a4
-      internalID: -1965113120
+      spriteID: 156821047685b4d448a77ffb0b0b3818
+      internalID: -813604082
       vertices: []
       indices: 
       edges: []
@@ -1281,20 +1294,20 @@ TextureImporter:
       name: Idle_53
       rect:
         serializedVersion: 2
-        x: 2848
-        y: 4
-        width: 312
-        height: 388
+        x: 1442
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42307693, y: 0.012886598}
+      pivot: {x: 0.4198718, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e4e84a6da69b47459fde703e2b3d1b4
-      internalID: -561103097
+      spriteID: f416bfabc6ec5604eaf823b93f60ff21
+      internalID: 847706842
       vertices: []
       indices: 
       edges: []
@@ -1303,20 +1316,20 @@ TextureImporter:
       name: Idle_54
       rect:
         serializedVersion: 2
-        x: 3164
-        y: 4
-        width: 312
-        height: 388
+        x: 1602
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42307693, y: 0.0154639175}
+      pivot: {x: 0.4198718, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6548107665de5424a8ea3d13ea03c01a
-      internalID: 1168176340
+      spriteID: e0321e437499e944abaf8445a8e05db2
+      internalID: 1886169169
       vertices: []
       indices: 
       edges: []
@@ -1325,20 +1338,20 @@ TextureImporter:
       name: Idle_55
       rect:
         serializedVersion: 2
-        x: 3480
-        y: 4
-        width: 312
-        height: 388
+        x: 1762
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.42307693, y: 0.0154639175}
+      pivot: {x: 0.4198718, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 58f375a0f8df18f47b1aa3c02317c456
-      internalID: -1292813185
+      spriteID: 0e97d1840f606c7429499ef4a2ebf8a6
+      internalID: -1822904336
       vertices: []
       indices: 
       edges: []
@@ -1347,32 +1360,10 @@ TextureImporter:
       name: Idle_56
       rect:
         serializedVersion: 2
-        x: 3796
-        y: 4
-        width: 312
-        height: 388
-      alignment: 9
-      pivot: {x: 0.42307693, y: 0.0154639175}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c44ffc5fcf12d744c84b7eca4595e3ee
-      internalID: -1371323288
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Idle_57
-      rect:
-        serializedVersion: 2
-        x: 4112
-        y: 4
-        width: 312
-        height: 388
+        x: 1922
+        y: 398
+        width: 156
+        height: 194
       alignment: 9
       pivot: {x: 0.4198718, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,74 +1372,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a1933a495b0de024d84a055ac3312cd9
-      internalID: 1723894274
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Idle_58
-      rect:
-        serializedVersion: 2
-        x: 4428
-        y: 4
-        width: 312
-        height: 388
-      alignment: 9
-      pivot: {x: 0.4198718, y: 0.0154639175}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e8782383c637c7143be82dd090454264
-      internalID: -227924956
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Idle_59
-      rect:
-        serializedVersion: 2
-        x: 4744
-        y: 4
-        width: 312
-        height: 388
-      alignment: 9
-      pivot: {x: 0.4198718, y: 0.0154639175}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 99847d8108ba9824cb5e00940755e9aa
-      internalID: 624770537
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Idle_60
-      rect:
-        serializedVersion: 2
-        x: 5060
-        y: 4
-        width: 312
-        height: 388
-      alignment: 9
-      pivot: {x: 0.4198718, y: 0.0154639175}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dbe2e383b6dd94f44b17f9ff470ec3a3
-      internalID: -1877342702
+      spriteID: 699099017b80f8147b5f6d3569adbb9d
+      internalID: -335081684
       vertices: []
       indices: 
       edges: []
@@ -1494,40 +1419,36 @@ TextureImporter:
       Idle_24: -57056292
       Idle_25: 462528170
       Idle_26: -657080413
-      Idle_27: -1191122244
-      Idle_28: -2087504426
-      Idle_29: -927761930
-      Idle_30: -1293565144
-      Idle_31: 78573982
-      Idle_32: -1098221580
-      Idle_33: 368581506
-      Idle_34: 1076319844
-      Idle_35: -124036086
-      Idle_36: 174360272
-      Idle_37: -1810661581
-      Idle_38: 1209219533
-      Idle_39: -765387756
-      Idle_40: -758131513
-      Idle_41: -1219730717
-      Idle_42: -367588162
-      Idle_43: -1821161415
-      Idle_44: -994836105
-      Idle_45: -379901610
-      Idle_46: -1375616365
-      Idle_47: 1652130301
-      Idle_48: 749428504
-      Idle_49: -1701397735
-      Idle_50: -1387534840
-      Idle_51: -97092945
-      Idle_52: -1965113120
-      Idle_53: -561103097
-      Idle_54: 1168176340
-      Idle_55: -1292813185
-      Idle_56: -1371323288
-      Idle_57: 1723894274
-      Idle_58: -227924956
-      Idle_59: 624770537
-      Idle_60: -1877342702
+      Idle_27: 673857920
+      Idle_28: 697074110
+      Idle_29: -226602316
+      Idle_30: 111130014
+      Idle_31: 1271068306
+      Idle_32: -95725097
+      Idle_33: -1516046223
+      Idle_34: -1557150489
+      Idle_35: 1517450598
+      Idle_36: -1756502932
+      Idle_37: -758996225
+      Idle_38: -1308142646
+      Idle_39: -1416377475
+      Idle_40: 1203897691
+      Idle_41: -607489660
+      Idle_42: 35445409
+      Idle_43: -1859020384
+      Idle_44: 308292645
+      Idle_45: -2006695034
+      Idle_46: 722818813
+      Idle_47: 1692224813
+      Idle_48: 914145146
+      Idle_49: -627776497
+      Idle_50: -429518323
+      Idle_51: 315653632
+      Idle_52: -813604082
+      Idle_53: 847706842
+      Idle_54: 1886169169
+      Idle_55: -1822904336
+      Idle_56: -335081684
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

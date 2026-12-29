@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kspar.sideKick_00
       rect:
         serializedVersion: 2
-        x: 4344
-        y: 16
-        width: 276
-        height: 408
+        x: 1804
+        y: 226
+        width: 138
+        height: 204
       alignment: 9
       pivot: {x: 0.5072464, y: 0.012254902}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kspar.sideKick_01
       rect:
         serializedVersion: 2
-        x: 592
-        y: 8
-        width: 256
-        height: 416
+        x: 1034
+        y: 226
+        width: 128
+        height: 208
       alignment: 9
       pivot: {x: 0.53515625, y: 0.0072115385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kspar.sideKick_02
       rect:
         serializedVersion: 2
-        x: 2328
-        y: 440
-        width: 240
-        height: 428
+        x: 2
+        y: 2
+        width: 120
+        height: 220
       alignment: 9
-      pivot: {x: 0.6125, y: 0.011682243}
+      pivot: {x: 0.67083335, y: 0.013636364}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kspar.sideKick_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 428
-        width: 240
-        height: 440
+        x: 858
+        y: 2
+        width: 140
+        height: 216
       alignment: 9
-      pivot: {x: 0.67083335, y: 0.013636364}
+      pivot: {x: 0.61785716, y: 0.009259259}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kspar.sideKick_04
       rect:
         serializedVersion: 2
-        x: 944
-        y: 436
-        width: 280
-        height: 432
+        x: 506
+        y: 2
+        width: 176
+        height: 216
       alignment: 9
-      pivot: {x: 0.61785716, y: 0.009259259}
+      pivot: {x: 0.50852275, y: 0.0069444445}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kspar.sideKick_05
       rect:
         serializedVersion: 2
-        x: 1228
-        y: 436
-        width: 352
-        height: 432
+        x: 126
+        y: 2
+        width: 172
+        height: 218
       alignment: 9
-      pivot: {x: 0.50852275, y: 0.0069444445}
+      pivot: {x: 0.53197676, y: 0.013761468}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kspar.sideKick_06
       rect:
         serializedVersion: 2
-        x: 248
-        y: 432
-        width: 344
-        height: 436
+        x: 686
+        y: 2
+        width: 168
+        height: 216
       alignment: 9
-      pivot: {x: 0.53197676, y: 0.013761468}
+      pivot: {x: 0.54761904, y: 0.0069444445}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kspar.sideKick_07
       rect:
         serializedVersion: 2
-        x: 596
-        y: 432
-        width: 344
-        height: 436
+        x: 302
+        y: 2
+        width: 200
+        height: 216
       alignment: 9
-      pivot: {x: 0.53197676, y: 0.013761468}
+      pivot: {x: 0.4575, y: 0.009259259}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kspar.sideKick_08
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 436
-        width: 336
-        height: 432
+        x: 1002
+        y: 2
+        width: 214
+        height: 214
       alignment: 9
-      pivot: {x: 0.54761904, y: 0.0069444445}
+      pivot: {x: 0.43925235, y: 0.011682243}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kspar.sideKick_09
       rect:
         serializedVersion: 2
-        x: 1924
-        y: 436
-        width: 400
-        height: 432
+        x: 1220
+        y: 2
+        width: 216
+        height: 212
       alignment: 9
-      pivot: {x: 0.4575, y: 0.009259259}
+      pivot: {x: 0.44212964, y: 0.009433962}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kspar.sideKick_10
       rect:
         serializedVersion: 2
-        x: 2572
-        y: 440
-        width: 428
-        height: 428
+        x: 1808
+        y: 2
+        width: 216
+        height: 210
       alignment: 9
-      pivot: {x: 0.43925235, y: 0.011682243}
+      pivot: {x: 0.44907406, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kspar.sideKick_11
       rect:
         serializedVersion: 2
-        x: 3004
-        y: 444
-        width: 432
-        height: 424
+        x: 1586
+        y: 2
+        width: 218
+        height: 210
       alignment: 9
-      pivot: {x: 0.44212964, y: 0.009433962}
+      pivot: {x: 0.44954127, y: 0.011904762}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: kspar.sideKick_12
       rect:
         serializedVersion: 2
-        x: 3440
-        y: 444
-        width: 432
-        height: 424
-      alignment: 9
-      pivot: {x: 0.44444445, y: 0.014150944}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 983129d0d4a8cd448a4f7c6442515042
-      internalID: 1628081556
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.sideKick_13
-      rect:
-        serializedVersion: 2
-        x: 4448
-        y: 448
-        width: 432
-        height: 420
-      alignment: 9
-      pivot: {x: 0.44907406, y: 0.007142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cbf326343741e454dbc56d2794580c86
-      internalID: 1880039743
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.sideKick_14
-      rect:
-        serializedVersion: 2
-        x: 4884
-        y: 448
-        width: 436
-        height: 420
-      alignment: 9
-      pivot: {x: 0.44954127, y: 0.011904762}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a1c648745ab22804581feed4f8637581
-      internalID: 1129268665
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.sideKick_15
-      rect:
-        serializedVersion: 2
-        x: 852
-        y: 8
-        width: 436
-        height: 416
+        x: 300
+        y: 226
+        width: 218
+        height: 208
       alignment: 9
       pivot: {x: 0.45183486, y: 0.0072115385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,42 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d8ac1302fe4a42c45939dbb649c49639
-      internalID: -210413493
+      spriteID: 504b2343fbdaec4429403c5ed8ef8ae6
+      internalID: -521112087
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.sideKick_16
+      name: kspar.sideKick_13
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 8
-        width: 436
-        height: 416
-      alignment: 9
-      pivot: {x: 0.45642203, y: 0.012019231}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d6f0d3dd5fd6d2d40956bbcf490ce0a5
-      internalID: -273822664
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.sideKick_17
-      rect:
-        serializedVersion: 2
-        x: 3080
-        y: 12
-        width: 436
-        height: 412
+        x: 1166
+        y: 226
+        width: 218
+        height: 206
       alignment: 9
       pivot: {x: 0.46330276, y: 0.012135922}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e948f5ca1e720d545bc59099226bf245
-      internalID: -831444460
+      spriteID: 599806ef04c0a334a8c9964343aa6832
+      internalID: 1023290015
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.sideKick_18
+      name: kspar.sideKick_14
       rect:
         serializedVersion: 2
-        x: 3520
-        y: 12
-        width: 428
-        height: 412
+        x: 1388
+        y: 226
+        width: 214
+        height: 206
       alignment: 9
       pivot: {x: 0.46728972, y: 0.012135922}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9cd137e1ebb63094b9467fae88e44ca2
-      internalID: 1828415244
+      spriteID: f543127d8337d3240988307674a1dcec
+      internalID: -1715029068
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.sideKick_19
+      name: kspar.sideKick_15
       rect:
         serializedVersion: 2
-        x: 3952
-        y: 12
-        width: 388
-        height: 412
+        x: 1606
+        y: 226
+        width: 194
+        height: 206
       alignment: 9
       pivot: {x: 0.507732, y: 0.009708738}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f562aed3a303fe4d979db7d43710f1f
-      internalID: 1272778627
+      spriteID: aedf6173d63d04a49b468a8e9f9b29de
+      internalID: -543765557
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.sideKick_20
+      name: kspar.sideKick_16
       rect:
         serializedVersion: 2
-        x: 1732
-        y: 8
-        width: 364
-        height: 416
+        x: 522
+        y: 226
+        width: 182
+        height: 208
       alignment: 9
       pivot: {x: 0.5412088, y: 0.014423077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5bcdd8d31e9253409dda264bbe53602
-      internalID: 694112551
+      spriteID: 4cbce63b7eeafa340a22a7218663315b
+      internalID: -255613437
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.sideKick_21
+      name: kspar.sideKick_17
       rect:
         serializedVersion: 2
-        x: 2100
-        y: 8
-        width: 352
-        height: 416
+        x: 708
+        y: 226
+        width: 176
+        height: 208
       alignment: 9
       pivot: {x: 0.5625, y: 0.0072115385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64dfb3e87664d2a4795d36852b516f5c
-      internalID: 618870888
+      spriteID: 07a49590fa2d7db4892172c8ca7333bf
+      internalID: 482591011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.sideKick_22
+      name: kspar.sideKick_18
       rect:
         serializedVersion: 2
-        x: 2456
-        y: 8
-        width: 332
-        height: 416
-      alignment: 9
-      pivot: {x: 0.57530123, y: 0.012019231}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a98be7e68654fca48b82669f5899772b
-      internalID: -712358457
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.sideKick_23
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 300
-        height: 420
+        x: 2
+        y: 226
+        width: 150
+        height: 210
       alignment: 9
       pivot: {x: 0.57666665, y: 0.011904762}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dfb3ae9a74d9e0a459d49ae57bd09b09
-      internalID: 1807846336
+      spriteID: 203467975f4650348984c8fb43453bb4
+      internalID: -1276383413
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.sideKick_24
+      name: kspar.sideKick_19
       rect:
         serializedVersion: 2
-        x: 308
-        y: 4
-        width: 280
-        height: 420
+        x: 156
+        y: 226
+        width: 140
+        height: 210
       alignment: 9
       pivot: {x: 0.5607143, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f74d07de85ee0dd44969cf1ce81ee9a7
-      internalID: -1262735503
+      spriteID: b7416e70c59639642821cb9d29b30f93
+      internalID: -2021622573
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.sideKick_25
+      name: kspar.sideKick_20
       rect:
         serializedVersion: 2
-        x: 3876
-        y: 444
-        width: 284
-        height: 424
+        x: 1440
+        y: 2
+        width: 142
+        height: 212
       alignment: 9
       pivot: {x: 0.54577464, y: 0.009433962}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2510483651504e2438960b24204e7532
-      internalID: -98690702
+      spriteID: 0a61075288c0ea1428d8a3d01a27e061
+      internalID: 371579939
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.sideKick_26
+      name: kspar.sideKick_21
       rect:
         serializedVersion: 2
-        x: 4164
-        y: 444
-        width: 280
-        height: 424
-      alignment: 9
-      pivot: {x: 0.54642856, y: 0.011792453}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eadf61e1f4bfb2c4bbe64b2d69bd82ee
-      internalID: 2101946992
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.sideKick_27
-      rect:
-        serializedVersion: 2
-        x: 2792
-        y: 8
-        width: 284
-        height: 416
+        x: 888
+        y: 226
+        width: 142
+        height: 208
       alignment: 9
       pivot: {x: 0.51760566, y: 0.009615385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06a2b6d1dd9e4984096bebdcaeddc3ad
-      internalID: 70464799
+      spriteID: b364fa7f1a69039449731e5710cf7eed
+      internalID: -748786261
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.sideKick_28
+      name: kspar.sideKick_22
       rect:
         serializedVersion: 2
-        x: 4624
-        y: 24
-        width: 284
-        height: 400
+        x: 1946
+        y: 226
+        width: 142
+        height: 200
       alignment: 9
       pivot: {x: 0.4964789, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59e6c24d3eb720c4581ef31bbefd5d60
-      internalID: 1273547496
+      spriteID: 99c61d1720b188b419f941b08b7c8287
+      internalID: -342812998
       vertices: []
       indices: 
       edges: []
@@ -775,23 +656,17 @@ TextureImporter:
       kspar.sideKick_09: -1033356646
       kspar.sideKick_10: 938822385
       kspar.sideKick_11: -481368312
-      kspar.sideKick_12: 1628081556
-      kspar.sideKick_13: 1880039743
-      kspar.sideKick_14: 1129268665
-      kspar.sideKick_15: -210413493
-      kspar.sideKick_16: -273822664
-      kspar.sideKick_17: -831444460
-      kspar.sideKick_18: 1828415244
-      kspar.sideKick_19: 1272778627
-      kspar.sideKick_20: 694112551
-      kspar.sideKick_21: 618870888
-      kspar.sideKick_22: -712358457
-      kspar.sideKick_23: 1807846336
-      kspar.sideKick_24: -1262735503
-      kspar.sideKick_25: -98690702
-      kspar.sideKick_26: 2101946992
-      kspar.sideKick_27: 70464799
-      kspar.sideKick_28: 1273547496
+      kspar.sideKick_12: -521112087
+      kspar.sideKick_13: 1023290015
+      kspar.sideKick_14: -1715029068
+      kspar.sideKick_15: -543765557
+      kspar.sideKick_16: -255613437
+      kspar.sideKick_17: 482591011
+      kspar.sideKick_18: -1276383413
+      kspar.sideKick_19: -2021622573
+      kspar.sideKick_20: 371579939
+      kspar.sideKick_21: -748786261
+      kspar.sideKick_22: -342812998
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

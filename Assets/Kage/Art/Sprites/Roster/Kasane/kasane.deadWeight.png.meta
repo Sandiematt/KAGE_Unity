@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kasane.deadWeight_00
       rect:
         serializedVersion: 2
-        x: 3284
-        y: 3016
-        width: 480
-        height: 676
+        x: 830
+        y: 384
+        width: 240
+        height: 338
       alignment: 9
       pivot: {x: 0.5229167, y: 0.0063609467}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: kasane.deadWeight_01
       rect:
         serializedVersion: 2
-        x: 4404
-        y: 3020
-        width: 472
-        height: 672
+        x: 1636
+        y: 384
+        width: 254
+        height: 330
       alignment: 9
-      pivot: {x: 0.5084746, y: 0.0108630955}
+      pivot: {x: 0.5137795, y: 0.011060606}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: kasane.deadWeight_02
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 2336
-        width: 508
-        height: 660
+        x: 1894
+        y: 384
+        width: 256
+        height: 326
       alignment: 9
-      pivot: {x: 0.5137795, y: 0.011060606}
+      pivot: {x: 0.5078125, y: 0.006595092}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kasane.deadWeight_03
       rect:
         serializedVersion: 2
-        x: 1632
-        y: 2344
-        width: 512
-        height: 652
+        x: 2154
+        y: 384
+        width: 256
+        height: 324
       alignment: 9
-      pivot: {x: 0.5078125, y: 0.006595092}
+      pivot: {x: 0.5, y: 0.008179013}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kasane.deadWeight_04
       rect:
         serializedVersion: 2
-        x: 2148
-        y: 2348
-        width: 512
-        height: 648
+        x: 2414
+        y: 384
+        width: 256
+        height: 322
       alignment: 9
-      pivot: {x: 0.5, y: 0.008179013}
+      pivot: {x: 0.4921875, y: 0.011335404}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kasane.deadWeight_05
       rect:
         serializedVersion: 2
-        x: 3284
-        y: 2352
-        width: 512
-        height: 644
+        x: 2
+        y: 728
+        width: 254
+        height: 318
       alignment: 9
-      pivot: {x: 0.4921875, y: 0.011335404}
+      pivot: {x: 0.48425198, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kasane.deadWeight_06
       rect:
         serializedVersion: 2
-        x: 3800
-        y: 2360
-        width: 508
-        height: 636
+        x: 864
+        y: 728
+        width: 266
+        height: 310
       alignment: 9
-      pivot: {x: 0.48425198, y: 0.0099056605}
+      pivot: {x: 0.5, y: 0.006935484}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kasane.deadWeight_07
       rect:
         serializedVersion: 2
-        x: 596
-        y: 1692
-        width: 516
-        height: 628
+        x: 1432
+        y: 728
+        width: 272
+        height: 308
       alignment: 9
-      pivot: {x: 0.49224806, y: 0.011624204}
+      pivot: {x: 0.50919116, y: 0.0118506495}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kasane.deadWeight_08
       rect:
         serializedVersion: 2
-        x: 1788
-        y: 1700
-        width: 532
-        height: 620
+        x: 294
+        y: 1050
+        width: 278
+        height: 304
       alignment: 9
-      pivot: {x: 0.5, y: 0.006935484}
+      pivot: {x: 0.51978415, y: 0.012006579}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kasane.deadWeight_09
       rect:
         serializedVersion: 2
-        x: 2324
-        y: 1704
-        width: 544
-        height: 616
+        x: 2
+        y: 1050
+        width: 288
+        height: 304
       alignment: 9
-      pivot: {x: 0.50919116, y: 0.0118506495}
+      pivot: {x: 0.5329861, y: 0.012006579}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kasane.deadWeight_10
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 1076
-        width: 556
-        height: 608
+        x: 2328
+        y: 728
+        width: 290
+        height: 304
       alignment: 9
-      pivot: {x: 0.51978415, y: 0.012006579}
+      pivot: {x: 0.537931, y: 0.008717106}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kasane.deadWeight_11
       rect:
         serializedVersion: 2
-        x: 3464
-        y: 1708
-        width: 560
-        height: 612
+        x: 2032
+        y: 728
+        width: 292
+        height: 306
       alignment: 9
-      pivot: {x: 0.52678573, y: 0.011928105}
+      pivot: {x: 0.5410959, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kasane.deadWeight_12
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 1076
-        width: 576
-        height: 608
+        x: 1134
+        y: 728
+        width: 294
+        height: 308
       alignment: 9
-      pivot: {x: 0.5329861, y: 0.012006579}
+      pivot: {x: 0.5442177, y: 0.010227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kasane.deadWeight_13
       rect:
         serializedVersion: 2
-        x: 2396
-        y: 1076
-        width: 580
-        height: 608
+        x: 260
+        y: 728
+        width: 302
+        height: 316
       alignment: 9
-      pivot: {x: 0.537931, y: 0.008717106}
+      pivot: {x: 0.5529801, y: 0.011550633}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kasane.deadWeight_14
       rect:
         serializedVersion: 2
-        x: 4028
-        y: 1708
-        width: 584
-        height: 612
+        x: 1318
+        y: 384
+        width: 314
+        height: 334
       alignment: 9
-      pivot: {x: 0.5410959, y: 0.010294118}
+      pivot: {x: 0.5748408, y: 0.009431138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kasane.deadWeight_15
       rect:
         serializedVersion: 2
-        x: 2872
-        y: 1704
-        width: 588
-        height: 616
+        x: 510
+        y: 384
+        width: 316
+        height: 338
       alignment: 9
-      pivot: {x: 0.5442177, y: 0.010227272}
+      pivot: {x: 0.57753164, y: 0.010798817}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kasane.deadWeight_16
       rect:
         serializedVersion: 2
-        x: 4312
-        y: 2364
-        width: 604
-        height: 632
+        x: 1496
+        y: 2
+        width: 318
+        height: 346
       alignment: 9
-      pivot: {x: 0.5529801, y: 0.011550633}
+      pivot: {x: 0.5786164, y: 0.009104046}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kasane.deadWeight_17
       rect:
         serializedVersion: 2
-        x: 2664
-        y: 2348
-        width: 616
-        height: 648
+        x: 862
+        y: 2
+        width: 316
+        height: 348
       alignment: 9
-      pivot: {x: 0.5633117, y: 0.011265432}
+      pivot: {x: 0.5759494, y: 0.006178161}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kasane.deadWeight_18
       rect:
         serializedVersion: 2
-        x: 488
-        y: 2328
-        width: 628
-        height: 668
+        x: 546
+        y: 2
+        width: 312
+        height: 350
       alignment: 9
-      pivot: {x: 0.5748408, y: 0.009431138}
+      pivot: {x: 0.57211536, y: 0.010428571}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kasane.deadWeight_19
       rect:
         serializedVersion: 2
-        x: 3768
-        y: 3016
-        width: 632
-        height: 676
+        x: 1182
+        y: 2
+        width: 310
+        height: 348
       alignment: 9
-      pivot: {x: 0.57753164, y: 0.010798817}
+      pivot: {x: 0.58064514, y: 0.0076149427}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: kasane.deadWeight_20
       rect:
         serializedVersion: 2
-        x: 612
-        y: 3008
-        width: 636
-        height: 684
+        x: 1818
+        y: 2
+        width: 310
+        height: 346
       alignment: 9
-      pivot: {x: 0.5786164, y: 0.009210526}
+      pivot: {x: 0.58225805, y: 0.0062138727}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: kasane.deadWeight_21
       rect:
         serializedVersion: 2
-        x: 2972
-        y: 3760
-        width: 636
-        height: 692
+        x: 2132
+        y: 2
+        width: 302
+        height: 346
       alignment: 9
-      pivot: {x: 0.5786164, y: 0.009104046}
+      pivot: {x: 0.5910596, y: 0.0076589594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: kasane.deadWeight_22
       rect:
         serializedVersion: 2
-        x: 1712
-        y: 3756
-        width: 632
-        height: 696
+        x: 264
+        y: 2
+        width: 278
+        height: 374
       alignment: 9
-      pivot: {x: 0.5759494, y: 0.006178161}
+      pivot: {x: 0.5701439, y: 0.0084224595}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: kasane.deadWeight_23
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 3752
-        width: 624
-        height: 700
+        x: 2
+        y: 2
+        width: 258
+        height: 378
       alignment: 9
-      pivot: {x: 0.57211536, y: 0.010428571}
+      pivot: {x: 0.56201553, y: 0.0056878305}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,164 +656,10 @@ TextureImporter:
       name: kasane.deadWeight_24
       rect:
         serializedVersion: 2
-        x: 2348
-        y: 3756
-        width: 620
-        height: 696
-      alignment: 9
-      pivot: {x: 0.58064514, y: 0.0076149427}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b964e5dad6fdefe42a7a6f48662cbccf
-      internalID: 308262254
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_25
-      rect:
-        serializedVersion: 2
-        x: 3612
-        y: 3760
-        width: 620
-        height: 692
-      alignment: 9
-      pivot: {x: 0.58225805, y: 0.0062138727}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 336e90328ea578a44ac85349371bbe0c
-      internalID: -1561821672
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_26
-      rect:
-        serializedVersion: 2
-        x: 4236
-        y: 3760
-        width: 612
-        height: 692
-      alignment: 9
-      pivot: {x: 0.5882353, y: 0.009104046}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 12946f1188d495047a7ffe4acdfa5411
-      internalID: -2108671918
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_27
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3000
-        width: 604
-        height: 692
-      alignment: 9
-      pivot: {x: 0.5910596, y: 0.0076589594}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3e32603a9449b4146bf739006806f796
-      internalID: -1683098682
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_28
-      rect:
-        serializedVersion: 2
-        x: 524
-        y: 3704
-        width: 556
-        height: 748
-      alignment: 9
-      pivot: {x: 0.5701439, y: 0.0084224595}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9cc7a3639b6cb6341b650a2fc676e58b
-      internalID: -1567874651
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_29
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3696
-        width: 516
-        height: 756
-      alignment: 9
-      pivot: {x: 0.56201553, y: 0.0056878305}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c4a284a2cc87aa446ab267c515b8016b
-      internalID: 1104383407
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_30
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1072
-        width: 604
-        height: 612
-      alignment: 9
-      pivot: {x: 0.45033112, y: 0.008660131}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b8ac9c77c089cc541b0b35340f3c6eff
-      internalID: -492244114
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_31
-      rect:
-        serializedVersion: 2
-        x: 2140
-        y: 544
-        width: 660
-        height: 524
+        x: 2184
+        y: 1050
+        width: 330
+        height: 262
       alignment: 9
       pivot: {x: 0.38484848, y: 0.008206107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3395380188eb8dd4eaf4884fad2b5537
-      internalID: 1179073347
+      spriteID: 28b7dedb3f4783c42abbd50d90e759ec
+      internalID: -885491838
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_32
+      name: kasane.deadWeight_25
       rect:
         serializedVersion: 2
-        x: 3412
-        y: 556
-        width: 656
-        height: 512
+        x: 308
+        y: 1358
+        width: 328
+        height: 256
       alignment: 9
       pivot: {x: 0.375, y: 0.012304688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 02645bef615464c42ae7a4de14ad0550
-      internalID: -1757863507
+      spriteID: c9c2d6bbc67d96f4bbff39fa1ff2dc14
+      internalID: 1384159630
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_33
+      name: kasane.deadWeight_26
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 652
-        height: 500
+        x: 958
+        y: 1358
+        width: 326
+        height: 250
       alignment: 9
       pivot: {x: 0.36963192, y: 0.0146}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 54999b53d2a5ce849b37d9566f8f6dbf
-      internalID: 620128183
+      spriteID: 3de03f431ff955544a11c144342271bd
+      internalID: 1190146529
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_34
+      name: kasane.deadWeight_27
       rect:
         serializedVersion: 2
-        x: 1960
-        y: 16
-        width: 656
-        height: 488
+        x: 1616
+        y: 1358
+        width: 328
+        height: 244
       alignment: 9
       pivot: {x: 0.36890244, y: 0.014959017}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14e0351472df4aa4fab51a7fc6ef1076
-      internalID: -1174232315
+      spriteID: e11d20eed0361be4c95d2a64a286d85f
+      internalID: 1652291421
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_35
+      name: kasane.deadWeight_28
       rect:
         serializedVersion: 2
-        x: 2620
-        y: 16
-        width: 652
-        height: 488
+        x: 1948
+        y: 1358
+        width: 326
+        height: 244
       alignment: 9
       pivot: {x: 0.37116563, y: 0.014959017}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8edc805f71dd7a14d80966b9ee00fac7
-      internalID: -704906456
+      spriteID: bd2a6c2dd3729ac4e99c3d9a97fae57a
+      internalID: 112323885
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_36
+      name: kasane.deadWeight_29
       rect:
         serializedVersion: 2
-        x: 3276
-        y: 16
-        width: 652
-        height: 488
+        x: 2278
+        y: 1358
+        width: 326
+        height: 244
       alignment: 9
       pivot: {x: 0.37116563, y: 0.014959017}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 47655d50d292a51448431471fa24abb4
-      internalID: 773949522
+      spriteID: 5d6eb14f797a61d4d823bf6d1f6cffc1
+      internalID: 870787542
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_37
+      name: kasane.deadWeight_30
       rect:
         serializedVersion: 2
-        x: 3932
-        y: 16
-        width: 652
-        height: 488
-      alignment: 9
-      pivot: {x: 0.37116563, y: 0.014959017}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3131aa24a9f00a34195411306b982084
-      internalID: -1586872946
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_38
-      rect:
-        serializedVersion: 2
-        x: 1308
-        y: 12
-        width: 648
-        height: 492
+        x: 1288
+        y: 1358
+        width: 324
+        height: 246
       alignment: 9
       pivot: {x: 0.37654322, y: 0.010772358}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 666ebd7d60fbca44b97fe637727bb260
-      internalID: 1688857296
+      spriteID: 0d5cd37fe9a86f54e899f6c8df87b5ca
+      internalID: -1078725339
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_39
+      name: kasane.deadWeight_31
       rect:
         serializedVersion: 2
-        x: 660
-        y: 4
-        width: 644
-        height: 500
-      alignment: 9
-      pivot: {x: 0.38354036, y: 0.0146}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bab43f97f7ac1b04dbedb8716710abf5
-      internalID: -688003777
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_40
-      rect:
-        serializedVersion: 2
-        x: 4072
-        y: 564
-        width: 628
-        height: 504
+        x: 640
+        y: 1358
+        width: 314
+        height: 252
       alignment: 9
       pivot: {x: 0.3964968, y: 0.008531746}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 658ae483aac1e4547b5c70acfe8507fd
-      internalID: -946050600
+      spriteID: e7cd2f2c32967a944a6a379c0cf981cf
+      internalID: 999165217
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_41
+      name: kasane.deadWeight_32
       rect:
         serializedVersion: 2
-        x: 2804
-        y: 552
-        width: 604
-        height: 516
+        x: 2
+        y: 1358
+        width: 302
+        height: 258
       alignment: 9
       pivot: {x: 0.41225165, y: 0.010271318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f222677e7af67244595d3ac8f7e6c5be
-      internalID: -656000622
+      spriteID: e5da2e1c593cfea4ba93451a411b899a
+      internalID: 1808844408
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_42
+      name: kasane.deadWeight_33
       rect:
         serializedVersion: 2
-        x: 1564
-        y: 540
-        width: 572
-        height: 528
+        x: 1894
+        y: 1050
+        width: 286
+        height: 264
       alignment: 9
       pivot: {x: 0.43356642, y: 0.011931818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 688a2afdcd77b814b814c00e5d96bd49
-      internalID: 1079124408
+      spriteID: bd19e7e1bc0adf84cbbedd61a37a4e0d
+      internalID: 136725154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_43
+      name: kasane.deadWeight_34
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 528
-        width: 536
-        height: 540
+        x: 1622
+        y: 1050
+        width: 268
+        height: 270
       alignment: 9
       pivot: {x: 0.45895523, y: 0.013518519}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b99777c0923991e43be212be39b9c23a
-      internalID: 2010252026
+      spriteID: a62610f8d87d7284c9bb2c3f255f1e3a
+      internalID: 1874868449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_44
+      name: kasane.deadWeight_35
       rect:
         serializedVersion: 2
-        x: 504
-        y: 520
-        width: 516
-        height: 548
-      alignment: 9
-      pivot: {x: 0.4748062, y: 0.009671533}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d6ca7d444ebdb8c4eaa52680474759af
-      internalID: -787166449
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_45
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 508
-        width: 496
-        height: 560
+        x: 1370
+        y: 1050
+        width: 248
+        height: 280
       alignment: 9
       pivot: {x: 0.48185483, y: 0.009464285}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e65f41c6ab7320e4ea9cc9485266be22
-      internalID: -1418268337
+      spriteID: c97888e4c6ccc994aa3b2100f2f5d42c
+      internalID: -1053135603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_46
+      name: kasane.deadWeight_36
       rect:
         serializedVersion: 2
-        x: 4068
-        y: 1112
-        width: 484
-        height: 572
+        x: 1124
+        y: 1050
+        width: 242
+        height: 286
       alignment: 9
       pivot: {x: 0.48140496, y: 0.011013986}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e53a2cb67ae1fd488dbe5d218d19d90
-      internalID: 784880176
+      spriteID: 44e8a005647a4f64d9ab6253ec6a11a4
+      internalID: 282595429
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_47
+      name: kasane.deadWeight_37
       rect:
         serializedVersion: 2
-        x: 3572
-        y: 1104
-        width: 492
-        height: 580
+        x: 874
+        y: 1050
+        width: 246
+        height: 290
       alignment: 9
       pivot: {x: 0.4898374, y: 0.007413793}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48da29a5d1a981d4a94385b3f82b0446
-      internalID: 1439597644
+      spriteID: 3c7bfd8c327792b4a8504f3d25520c35
+      internalID: -38371660
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_48
+      name: kasane.deadWeight_38
       rect:
         serializedVersion: 2
-        x: 2980
-        y: 1088
-        width: 588
-        height: 596
+        x: 576
+        y: 1050
+        width: 294
+        height: 298
       alignment: 9
       pivot: {x: 0.57482994, y: 0.008892617}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 47fa8d39b1707734bab79bc9554a44ce
-      internalID: 1375003053
+      spriteID: f24db554a90f72f47af5c060a583bfd1
+      internalID: -513293504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_49
+      name: kasane.deadWeight_39
       rect:
         serializedVersion: 2
-        x: 612
-        y: 1072
-        width: 640
-        height: 612
+        x: 1708
+        y: 728
+        width: 320
+        height: 306
       alignment: 9
       pivot: {x: 0.6171875, y: 0.008660131}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b51a330beefa818459746366c76343af
-      internalID: -944849548
+      spriteID: ec250f28065b3624bab81e1398c9c918
+      internalID: -1163459272
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_50
+      name: kasane.deadWeight_40
       rect:
         serializedVersion: 2
-        x: 1116
-        y: 1692
-        width: 668
-        height: 628
-      alignment: 9
-      pivot: {x: 0.5958084, y: 0.011624204}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1bb546e47a5e3dc42a3fa06708a804cf
-      internalID: 323861360
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_51
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1688
-        width: 588
-        height: 632
+        x: 566
+        y: 728
+        width: 294
+        height: 316
       alignment: 9
       pivot: {x: 0.59013605, y: 0.0083860755}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7576a4e39936732438850a843961cbab
-      internalID: 1242033574
+      spriteID: 08f0682b5d4f0224fbb10e54db62ada9
+      internalID: 216621867
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_52
+      name: kasane.deadWeight_41
       rect:
         serializedVersion: 2
-        x: 2276
-        y: 3012
-        width: 512
-        height: 680
+        x: 2
+        y: 384
+        width: 256
+        height: 340
       alignment: 9
       pivot: {x: 0.5449219, y: 0.0063235294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9792b468f1134b4f8317e1c7afc6cb3
-      internalID: -916074947
+      spriteID: 222d84a33fce4844ab802b2e6fd8dc9f
+      internalID: -838584011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_53
+      name: kasane.deadWeight_42
       rect:
         serializedVersion: 2
-        x: 1252
-        y: 3008
-        width: 516
-        height: 684
+        x: 2438
+        y: 2
+        width: 258
+        height: 342
       alignment: 9
       pivot: {x: 0.54457366, y: 0.00628655}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6fd6104b754a10741a7d9b7fca567b4d
-      internalID: 1797374728
+      spriteID: 17729076cca2db941ba34e3e893ffdb6
+      internalID: -1278908924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_54
+      name: kasane.deadWeight_43
       rect:
         serializedVersion: 2
-        x: 1772
-        y: 3008
-        width: 500
-        height: 684
-      alignment: 9
-      pivot: {x: 0.544, y: 0.009210526}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c07fb5b38d1494b47adaa44b15225077
-      internalID: 1108065638
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.deadWeight_55
-      rect:
-        serializedVersion: 2
-        x: 2792
-        y: 3012
-        width: 488
-        height: 680
+        x: 262
+        y: 384
+        width: 244
+        height: 340
       alignment: 9
       pivot: {x: 0.53483605, y: 0.010735294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 81e9b1c1afece744a968680b70ab8b73
-      internalID: 1493403719
+      spriteID: 7a42cdfaf5e2e6348b1ce9902b11f966
+      internalID: -1617016498
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.deadWeight_56
+      name: kasane.deadWeight_44
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2324
-        width: 480
-        height: 672
+        x: 1074
+        y: 384
+        width: 240
+        height: 336
       alignment: 9
       pivot: {x: 0.525, y: 0.007886905}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,8 +1108,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 94a1ed8d5c0a7974ebd86c170b544c23
-      internalID: 1519951750
+      spriteID: c052037429f5d744ca9d919e107b263f
+      internalID: 1565697875
       vertices: []
       indices: 
       edges: []
@@ -1403,39 +1152,27 @@ TextureImporter:
       kasane.deadWeight_21: -613448772
       kasane.deadWeight_22: -1633315973
       kasane.deadWeight_23: -417229861
-      kasane.deadWeight_24: 308262254
-      kasane.deadWeight_25: -1561821672
-      kasane.deadWeight_26: -2108671918
-      kasane.deadWeight_27: -1683098682
-      kasane.deadWeight_28: -1567874651
-      kasane.deadWeight_29: 1104383407
-      kasane.deadWeight_30: -492244114
-      kasane.deadWeight_31: 1179073347
-      kasane.deadWeight_32: -1757863507
-      kasane.deadWeight_33: 620128183
-      kasane.deadWeight_34: -1174232315
-      kasane.deadWeight_35: -704906456
-      kasane.deadWeight_36: 773949522
-      kasane.deadWeight_37: -1586872946
-      kasane.deadWeight_38: 1688857296
-      kasane.deadWeight_39: -688003777
-      kasane.deadWeight_40: -946050600
-      kasane.deadWeight_41: -656000622
-      kasane.deadWeight_42: 1079124408
-      kasane.deadWeight_43: 2010252026
-      kasane.deadWeight_44: -787166449
-      kasane.deadWeight_45: -1418268337
-      kasane.deadWeight_46: 784880176
-      kasane.deadWeight_47: 1439597644
-      kasane.deadWeight_48: 1375003053
-      kasane.deadWeight_49: -944849548
-      kasane.deadWeight_50: 323861360
-      kasane.deadWeight_51: 1242033574
-      kasane.deadWeight_52: -916074947
-      kasane.deadWeight_53: 1797374728
-      kasane.deadWeight_54: 1108065638
-      kasane.deadWeight_55: 1493403719
-      kasane.deadWeight_56: 1519951750
+      kasane.deadWeight_24: -885491838
+      kasane.deadWeight_25: 1384159630
+      kasane.deadWeight_26: 1190146529
+      kasane.deadWeight_27: 1652291421
+      kasane.deadWeight_28: 112323885
+      kasane.deadWeight_29: 870787542
+      kasane.deadWeight_30: -1078725339
+      kasane.deadWeight_31: 999165217
+      kasane.deadWeight_32: 1808844408
+      kasane.deadWeight_33: 136725154
+      kasane.deadWeight_34: 1874868449
+      kasane.deadWeight_35: -1053135603
+      kasane.deadWeight_36: 282595429
+      kasane.deadWeight_37: -38371660
+      kasane.deadWeight_38: -513293504
+      kasane.deadWeight_39: -1163459272
+      kasane.deadWeight_40: 216621867
+      kasane.deadWeight_41: -838584011
+      kasane.deadWeight_42: -1278908924
+      kasane.deadWeight_43: -1617016498
+      kasane.deadWeight_44: 1565697875
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

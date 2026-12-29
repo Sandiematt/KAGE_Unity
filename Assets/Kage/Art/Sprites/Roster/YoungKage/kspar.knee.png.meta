@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kspar.knee_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 284
-        height: 412
+        x: 2
+        y: 228
+        width: 142
+        height: 206
       alignment: 9
       pivot: {x: 0.48767605, y: 0.013470874}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kspar.knee_01
       rect:
         serializedVersion: 2
-        x: 3588
-        y: 440
-        width: 276
-        height: 424
+        x: 1404
+        y: 2
+        width: 138
+        height: 212
       alignment: 9
       pivot: {x: 0.5163044, y: 0.010731132}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: kspar.knee_02
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 12
-        width: 276
-        height: 404
+        x: 782
+        y: 228
+        width: 138
+        height: 202
       alignment: 9
       pivot: {x: 0.5344203, y: 0.011262376}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: kspar.knee_03
       rect:
         serializedVersion: 2
-        x: 3580
-        y: 32
-        width: 292
-        height: 384
+        x: 1570
+        y: 228
+        width: 144
+        height: 190
       alignment: 9
-      pivot: {x: 0.55308217, y: 0.009244791}
+      pivot: {x: 0.5607639, y: 0.014605263}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kspar.knee_04
       rect:
         serializedVersion: 2
-        x: 3876
-        y: 36
-        width: 288
-        height: 380
+        x: 1430
+        y: 228
+        width: 136
+        height: 194
       alignment: 9
-      pivot: {x: 0.5607639, y: 0.014605263}
+      pivot: {x: 0.5974265, y: 0.011726804}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kspar.knee_05
       rect:
         serializedVersion: 2
-        x: 3304
-        y: 28
-        width: 272
-        height: 388
+        x: 148
+        y: 228
+        width: 132
+        height: 206
       alignment: 9
-      pivot: {x: 0.5974265, y: 0.011726804}
+      pivot: {x: 0.6155303, y: 0.015898058}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kspar.knee_06
       rect:
         serializedVersion: 2
-        x: 292
-        y: 4
-        width: 264
-        height: 412
+        x: 2
+        y: 2
+        width: 126
+        height: 222
       alignment: 9
-      pivot: {x: 0.6155303, y: 0.015898058}
+      pivot: {x: 0.64484125, y: -0.010022523}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kspar.knee_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 420
-        width: 252
-        height: 444
+        x: 132
+        y: 2
+        width: 150
+        height: 218
       alignment: 9
-      pivot: {x: 0.64484125, y: -0.010022523}
+      pivot: {x: 0.51166666, y: -0.0652523}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kspar.knee_08
       rect:
         serializedVersion: 2
-        x: 260
-        y: 424
-        width: 256
-        height: 440
+        x: 286
+        y: 2
+        width: 146
+        height: 218
       alignment: 9
-      pivot: {x: 0.6464844, y: -0.037386365}
+      pivot: {x: 0.47773972, y: -0.085894495}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kspar.knee_09
       rect:
         serializedVersion: 2
-        x: 520
-        y: 428
-        width: 300
-        height: 436
+        x: 436
+        y: 2
+        width: 140
+        height: 216
       alignment: 9
-      pivot: {x: 0.51166666, y: -0.0652523}
+      pivot: {x: 0.48392856, y: -0.11215278}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kspar.knee_10
       rect:
         serializedVersion: 2
-        x: 824
-        y: 428
-        width: 292
-        height: 436
+        x: 580
+        y: 2
+        width: 140
+        height: 216
       alignment: 9
-      pivot: {x: 0.47773972, y: -0.085894495}
+      pivot: {x: 0.48035714, y: -0.11215278}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kspar.knee_11
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 432
-        width: 280
-        height: 432
+        x: 1010
+        y: 2
+        width: 140
+        height: 214
       alignment: 9
-      pivot: {x: 0.48392856, y: -0.11215278}
+      pivot: {x: 0.48035714, y: -0.12721963}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kspar.knee_12
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 432
-        width: 280
-        height: 432
+        x: 1154
+        y: 2
+        width: 138
+        height: 214
       alignment: 9
-      pivot: {x: 0.48035714, y: -0.11215278}
+      pivot: {x: 0.48369566, y: -0.12021028}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,76 +414,10 @@ TextureImporter:
       name: kspar.knee_13
       rect:
         serializedVersion: 2
-        x: 2528
-        y: 436
-        width: 280
-        height: 428
-      alignment: 9
-      pivot: {x: 0.48035714, y: -0.124883175}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2a062a17ca736fb44962c112fb34e27e
-      internalID: -134108611
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.knee_14
-      rect:
-        serializedVersion: 2
-        x: 2812
-        y: 436
-        width: 280
-        height: 428
-      alignment: 9
-      pivot: {x: 0.48035714, y: -0.12721963}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 92cef1cd3b3b4ca44a83397992f3c937
-      internalID: 148896747
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.knee_15
-      rect:
-        serializedVersion: 2
-        x: 3096
-        y: 436
-        width: 276
-        height: 428
-      alignment: 9
-      pivot: {x: 0.48369566, y: -0.12021028}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6d05935ee47569d4e83b6f83c5d75b00
-      internalID: 628227354
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.knee_16
-      rect:
-        serializedVersion: 2
-        x: 1688
-        y: 432
-        width: 280
-        height: 432
+        x: 724
+        y: 2
+        width: 140
+        height: 216
       alignment: 9
       pivot: {x: 0.47678572, y: -0.10520833}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6d301ccbfa0321498379452cd98b247
-      internalID: 1834943104
+      spriteID: 5868e2ddd9aada14eb830ee0a9027380
+      internalID: -1019170320
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.knee_17
+      name: kspar.knee_14
       rect:
         serializedVersion: 2
-        x: 1972
-        y: 432
-        width: 276
-        height: 432
+        x: 868
+        y: 2
+        width: 138
+        height: 216
       alignment: 9
       pivot: {x: 0.48007247, y: -0.10752315}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c043d9e56d9597849a9a36a3086e90fc
-      internalID: 1026414447
+      spriteID: 00550b8867d14a94dabfccb6f9a5e5eb
+      internalID: -752644312
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.knee_18
+      name: kspar.knee_15
       rect:
         serializedVersion: 2
-        x: 2252
-        y: 432
-        width: 272
-        height: 432
-      alignment: 9
-      pivot: {x: 0.43566176, y: -0.063541666}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a7f97db79c98b0f4e9e7cd5ecf8171ca
-      internalID: -924531375
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.knee_19
-      rect:
-        serializedVersion: 2
-        x: 1036
-        y: 8
-        width: 268
-        height: 408
+        x: 526
+        y: 228
+        width: 134
+        height: 204
       alignment: 9
       pivot: {x: 0.37873134, y: -0.025612745}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2fa881a119325b24c93e7470eec965fb
-      internalID: 280546889
+      spriteID: b23ef804439d295449c2cd84f764e282
+      internalID: 2040262832
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.knee_20
+      name: kspar.knee_16
       rect:
         serializedVersion: 2
-        x: 3376
-        y: 436
-        width: 208
-        height: 428
+        x: 1296
+        y: 2
+        width: 104
+        height: 214
       alignment: 9
       pivot: {x: 0.44951922, y: 0.008294392}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4aa945d1387f80d428ea3c9d5ff8aba5
-      internalID: -2010638176
+      spriteID: 21078c6534bbcad42a4410147b4c383a
+      internalID: 589406588
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.knee_21
+      name: kspar.knee_17
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 8
-        width: 228
-        height: 408
+        x: 664
+        y: 228
+        width: 114
+        height: 204
       alignment: 9
       pivot: {x: 0.46710527, y: 0.016053922}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76f1e1ca9a3275a49b85995b46275ff7
-      internalID: -724970797
+      spriteID: 74efee48f663d3c4c873c77dbcc76a8b
+      internalID: 241045379
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.knee_22
+      name: kspar.knee_18
       rect:
         serializedVersion: 2
-        x: 2584
-        y: 16
-        width: 216
-        height: 400
+        x: 1172
+        y: 228
+        width: 108
+        height: 200
       alignment: 9
       pivot: {x: 0.41435185, y: 0.011375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6283eedda8e9ee84f8541c06ea7b7914
-      internalID: -615346703
+      spriteID: d4a5506c8bebcfd4db7f57d39cd41aed
+      internalID: 1770380777
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.knee_23
+      name: kspar.knee_19
       rect:
         serializedVersion: 2
-        x: 2804
-        y: 16
-        width: 208
-        height: 400
-      alignment: 9
-      pivot: {x: 0.37740386, y: 0.016375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9aee2ffdc3679fd45b0a8126efdcab9e
-      internalID: 765490014
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.knee_24
-      rect:
-        serializedVersion: 2
-        x: 2096
-        y: 12
-        width: 204
-        height: 404
+        x: 1066
+        y: 228
+        width: 102
+        height: 202
       alignment: 9
       pivot: {x: 0.38480392, y: 0.008787129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ecb298d956db94b45b48aa6db3fc1e3c
-      internalID: 390722529
+      spriteID: 309134e2528eb4f4890e6552dc13ce6c
+      internalID: 1084297431
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.knee_25
+      name: kspar.knee_20
       rect:
         serializedVersion: 2
-        x: 560
-        y: 4
-        width: 204
-        height: 412
+        x: 420
+        y: 228
+        width: 102
+        height: 206
       alignment: 9
       pivot: {x: 0.4240196, y: 0.011043689}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0df401ad5fbc0fc40bbc6d7e55b3614b
-      internalID: -1790811128
+      spriteID: e1d83ab41c864fe4baa05549b6f4fa19
+      internalID: 476672155
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.knee_26
+      name: kspar.knee_21
       rect:
         serializedVersion: 2
-        x: 3868
-        y: 448
-        width: 232
-        height: 416
+        x: 1546
+        y: 2
+        width: 116
+        height: 208
       alignment: 9
       pivot: {x: 0.48922414, y: 0.015745193}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77eb9ef7b15e096479b6fdc32f0a1bdd
-      internalID: 735528297
+      spriteID: 50655a1735d85614cb86f83ed8bd3577
+      internalID: 872283731
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.knee_27
+      name: kspar.knee_22
       rect:
         serializedVersion: 2
-        x: 768
-        y: 4
-        width: 264
-        height: 412
+        x: 284
+        y: 228
+        width: 132
+        height: 206
       alignment: 9
       pivot: {x: 0.5056818, y: 0.011043689}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48ac07e67e15f1a408af1811f7207c71
-      internalID: 1489496116
+      spriteID: 804b5fee140092a46abe550a45923deb
+      internalID: -739186109
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.knee_28
+      name: kspar.knee_23
       rect:
         serializedVersion: 2
-        x: 1540
-        y: 8
-        width: 272
-        height: 408
-      alignment: 9
-      pivot: {x: 0.49816176, y: 0.008700981}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9b2ccbc8cca002e46bf242c6e2606965
-      internalID: 1110418025
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.knee_29
-      rect:
-        serializedVersion: 2
-        x: 2304
-        y: 12
-        width: 276
-        height: 404
+        x: 924
+        y: 228
+        width: 138
+        height: 202
       alignment: 9
       pivot: {x: 0.49456522, y: 0.013737624}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69c00a8d2fc36cb41935a9a2c82d8604
-      internalID: 83425541
+      spriteID: cb9d3e3da3f18a24bb216c1497a3aaf7
+      internalID: -1708399816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.knee_30
+      name: kspar.knee_24
       rect:
         serializedVersion: 2
-        x: 3016
-        y: 20
-        width: 284
-        height: 396
+        x: 1284
+        y: 228
+        width: 142
+        height: 198
       alignment: 9
       pivot: {x: 0.48415494, y: 0.011489899}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,8 +668,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 919cbc63d664ebb43a450ae780c0e0d0
-      internalID: -2110399577
+      spriteID: 3d443cc6e448dd3489d74a7969cf712f
+      internalID: 1236805903
       vertices: []
       indices: 
       edges: []
@@ -820,24 +701,18 @@ TextureImporter:
       kspar.knee_10: 827839545
       kspar.knee_11: 286698970
       kspar.knee_12: -560751130
-      kspar.knee_13: -134108611
-      kspar.knee_14: 148896747
-      kspar.knee_15: 628227354
-      kspar.knee_16: 1834943104
-      kspar.knee_17: 1026414447
-      kspar.knee_18: -924531375
-      kspar.knee_19: 280546889
-      kspar.knee_20: -2010638176
-      kspar.knee_21: -724970797
-      kspar.knee_22: -615346703
-      kspar.knee_23: 765490014
-      kspar.knee_24: 390722529
-      kspar.knee_25: -1790811128
-      kspar.knee_26: 735528297
-      kspar.knee_27: 1489496116
-      kspar.knee_28: 1110418025
-      kspar.knee_29: 83425541
-      kspar.knee_30: -2110399577
+      kspar.knee_13: -1019170320
+      kspar.knee_14: -752644312
+      kspar.knee_15: 2040262832
+      kspar.knee_16: 589406588
+      kspar.knee_17: 241045379
+      kspar.knee_18: 1770380777
+      kspar.knee_19: 1084297431
+      kspar.knee_20: 476672155
+      kspar.knee_21: 872283731
+      kspar.knee_22: -739186109
+      kspar.knee_23: -1708399816
+      kspar.knee_24: 1236805903
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

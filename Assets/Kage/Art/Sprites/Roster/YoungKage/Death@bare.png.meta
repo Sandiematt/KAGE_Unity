@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Death@bare_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2912
-        width: 244
-        height: 424
+        x: 2
+        y: 2
+        width: 122
+        height: 212
       alignment: 9
       pivot: {x: 0.52663934, y: 0.010731132}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Death@bare_01
       rect:
         serializedVersion: 2
-        x: 252
-        y: 2920
-        width: 272
-        height: 416
+        x: 128
+        y: 2
+        width: 136
+        height: 208
       alignment: 9
       pivot: {x: 0.5643382, y: 0.008533654}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Death@bare_02
       rect:
         serializedVersion: 2
-        x: 528
-        y: 2932
-        width: 300
-        height: 404
+        x: 268
+        y: 2
+        width: 150
+        height: 202
       alignment: 9
       pivot: {x: 0.6116667, y: 0.016212871}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: Death@bare_03
       rect:
         serializedVersion: 2
-        x: 832
-        y: 2948
-        width: 328
-        height: 388
+        x: 422
+        y: 2
+        width: 164
+        height: 194
       alignment: 9
       pivot: {x: 0.6356707, y: 0.009149484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,12 +216,12 @@ TextureImporter:
       name: Death@bare_04
       rect:
         serializedVersion: 2
-        x: 1164
-        y: 2960
-        width: 332
-        height: 376
+        x: 590
+        y: 2
+        width: 164
+        height: 186
       alignment: 9
-      pivot: {x: 0.6460843, y: 0.009441489}
+      pivot: {x: 0.6356707, y: 0.014919355}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Death@bare_05
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 2964
-        width: 328
-        height: 372
+        x: 758
+        y: 2
+        width: 160
+        height: 184
       alignment: 9
-      pivot: {x: 0.6356707, y: 0.014919355}
+      pivot: {x: 0.6296875, y: 0.0123641305}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: Death@bare_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2540
-        width: 320
-        height: 368
+        x: 922
+        y: 2
+        width: 158
+        height: 182
       alignment: 9
-      pivot: {x: 0.6296875, y: 0.0123641305}
+      pivot: {x: 0.625, y: 0.009752748}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: Death@bare_07
       rect:
         serializedVersion: 2
-        x: 328
-        y: 2544
-        width: 316
-        height: 364
+        x: 528
+        y: 218
+        width: 160
+        height: 180
       alignment: 9
-      pivot: {x: 0.625, y: 0.009752748}
+      pivot: {x: 0.6203125, y: 0.009861111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: Death@bare_08
       rect:
         serializedVersion: 2
-        x: 648
-        y: 2544
-        width: 320
-        height: 364
+        x: 692
+        y: 218
+        width: 160
+        height: 180
       alignment: 9
-      pivot: {x: 0.6203125, y: 0.017994506}
+      pivot: {x: 0.6109375, y: 0.012638889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: Death@bare_09
       rect:
         serializedVersion: 2
-        x: 972
-        y: 2548
-        width: 320
-        height: 360
+        x: 1206
+        y: 218
+        width: 164
+        height: 178
       alignment: 9
-      pivot: {x: 0.6203125, y: 0.009861111}
+      pivot: {x: 0.6082317, y: 0.00997191}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: Death@bare_10
       rect:
         serializedVersion: 2
-        x: 1296
-        y: 2548
-        width: 320
-        height: 360
+        x: 1036
+        y: 218
+        width: 166
+        height: 178
       alignment: 9
-      pivot: {x: 0.6109375, y: 0.012638889}
+      pivot: {x: 0.6039157, y: 0.00997191}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: Death@bare_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2176
-        width: 320
-        height: 360
+        x: 180
+        y: 218
+        width: 170
+        height: 180
       alignment: 9
-      pivot: {x: 0.6140625, y: 0.018194444}
+      pivot: {x: 0.5867647, y: 0.015416667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: Death@bare_12
       rect:
         serializedVersion: 2
-        x: 708
-        y: 1816
-        width: 328
-        height: 356
+        x: 354
+        y: 218
+        width: 170
+        height: 180
       alignment: 9
-      pivot: {x: 0.6082317, y: 0.00997191}
+      pivot: {x: 0.5808824, y: 0.012638889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: Death@bare_13
       rect:
         serializedVersion: 2
-        x: 1040
-        y: 1816
-        width: 332
-        height: 356
+        x: 1084
+        y: 2
+        width: 174
+        height: 180
       alignment: 9
-      pivot: {x: 0.6039157, y: 0.00997191}
+      pivot: {x: 0.5531609, y: 0.009861111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: Death@bare_14
       rect:
         serializedVersion: 2
-        x: 328
-        y: 2176
-        width: 336
-        height: 360
+        x: 2
+        y: 218
+        width: 174
+        height: 180
       alignment: 9
-      pivot: {x: 0.5967262, y: 0.018194444}
+      pivot: {x: 0.5445402, y: 0.015416667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: Death@bare_15
       rect:
         serializedVersion: 2
-        x: 668
-        y: 2176
-        width: 340
-        height: 360
+        x: 856
+        y: 218
+        width: 176
+        height: 178
       alignment: 9
-      pivot: {x: 0.5867647, y: 0.015416667}
+      pivot: {x: 0.52982956, y: 0.018398877}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,142 +480,10 @@ TextureImporter:
       name: Death@bare_16
       rect:
         serializedVersion: 2
-        x: 1012
-        y: 2176
-        width: 340
-        height: 360
-      alignment: 9
-      pivot: {x: 0.5808824, y: 0.012638889}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 480f8feff8700f944a3f699ac04c9665
-      internalID: -145298285
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_17
-      rect:
-        serializedVersion: 2
-        x: 1356
-        y: 2176
-        width: 344
-        height: 360
-      alignment: 9
-      pivot: {x: 0.56831396, y: 0.012638889}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 48e04970e37a4114dad091caba9e8d69
-      internalID: 854124744
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_18
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1812
-        width: 348
-        height: 360
-      alignment: 9
-      pivot: {x: 0.5531609, y: 0.009861111}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8721ffb8974097740a2c68f4a7b76750
-      internalID: 160651923
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_19
-      rect:
-        serializedVersion: 2
-        x: 356
-        y: 1812
-        width: 348
-        height: 360
-      alignment: 9
-      pivot: {x: 0.5445402, y: 0.015416667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 566ac6d08e4e3af479d469775009484a
-      internalID: 490908991
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_20
-      rect:
-        serializedVersion: 2
-        x: 1376
-        y: 1816
-        width: 352
-        height: 356
-      alignment: 9
-      pivot: {x: 0.52982956, y: 0.018398877}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bde12c1938571644287b8e1faabd190a
-      internalID: 1434344124
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_21
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1460
-        width: 356
-        height: 348
-      alignment: 9
-      pivot: {x: 0.51825845, y: 0.013074713}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f1b2bf089b2c75f4f865dd6dba789659
-      internalID: -1446304670
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_22
-      rect:
-        serializedVersion: 2
-        x: 364
-        y: 1464
-        width: 360
-        height: 344
+        x: 2
+        y: 402
+        width: 180
+        height: 172
       alignment: 9
       pivot: {x: 0.5125, y: 0.019040698}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b92e2787959e7145a154c0c4147bbcc
-      internalID: 68047332
+      spriteID: 54bd2d12d309f6245a76df3c573cea6b
+      internalID: -205296288
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_23
+      name: Death@bare_17
       rect:
         serializedVersion: 2
-        x: 728
-        y: 1472
-        width: 364
-        height: 336
+        x: 186
+        y: 402
+        width: 182
+        height: 168
       alignment: 9
       pivot: {x: 0.50137365, y: 0.013541667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f8893440e21a7db46b5c00d2703ad84a
-      internalID: -644375372
+      spriteID: 86ab39666b209494eae77b104c910663
+      internalID: -129024404
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_24
+      name: Death@bare_18
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 1476
-        width: 372
-        height: 332
-      alignment: 9
-      pivot: {x: 0.48790324, y: 0.019728916}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c90afcd4c65ab2242b6b965e88a049ed
-      internalID: -1654000894
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_25
-      rect:
-        serializedVersion: 2
-        x: 1472
-        y: 1484
-        width: 376
-        height: 324
+        x: 372
+        y: 402
+        width: 188
+        height: 162
       alignment: 9
       pivot: {x: 0.48271278, y: 0.01712963}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aeee9d0c778b5474ca0bf75c45057e5f
-      internalID: 209270861
+      spriteID: 07e1a2843c69a4f4faa7166fd8b406bf
+      internalID: 1165008405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_26
+      name: Death@bare_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1140
-        width: 380
-        height: 316
-      alignment: 9
-      pivot: {x: 0.48026314, y: 0.01756329}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 172bf0fb6d2b9b449aa2ba7ed4f80be3
-      internalID: -1139450045
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_27
-      rect:
-        serializedVersion: 2
-        x: 388
-        y: 1148
-        width: 384
-        height: 308
+        x: 564
+        y: 402
+        width: 192
+        height: 154
       alignment: 9
       pivot: {x: 0.4752604, y: 0.021266233}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae1f93e5e3823a84ab70361479b17bd2
-      internalID: 1921540105
+      spriteID: e7431410d45d1f94eb8185c7b8c97e9e
+      internalID: -1060977962
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_28
+      name: Death@bare_20
       rect:
         serializedVersion: 2
-        x: 776
-        y: 1160
-        width: 388
-        height: 296
+        x: 760
+        y: 402
+        width: 194
+        height: 148
       alignment: 9
       pivot: {x: 0.47293815, y: 0.015371622}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c8fd7a6ca36df44c8f2d95109a6bfa4
-      internalID: -1242745589
+      spriteID: d51896f02d364924a969e6302daa55f3
+      internalID: 1829946659
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_29
+      name: Death@bare_21
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 1172
-        width: 392
-        height: 284
+        x: 958
+        y: 402
+        width: 196
+        height: 142
       alignment: 9
       pivot: {x: 0.47066328, y: 0.019542253}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d62371a69ca10564a9f0e2291fad4c40
-      internalID: 907465315
+      spriteID: f2225646547642343a8e9efd8b619c45
+      internalID: -1478432431
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_30
+      name: Death@bare_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 864
-        width: 396
-        height: 272
-      alignment: 9
-      pivot: {x: 0.4760101, y: 0.016727941}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 88459b681d8cd224da4ad8491f9cd519
-      internalID: -113057319
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_31
-      rect:
-        serializedVersion: 2
-        x: 404
-        y: 880
-        width: 404
-        height: 256
+        x: 1158
+        y: 402
+        width: 202
+        height: 128
       alignment: 9
       pivot: {x: 0.47648516, y: 0.009960937}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15f5f80e773f1814488c48ee6933f416
-      internalID: 1894084792
+      spriteID: 3fe44b9c7f1e44c4bae2c632b0a61bbb
+      internalID: 851986692
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_32
+      name: Death@bare_23
       rect:
         serializedVersion: 2
-        x: 812
-        y: 896
-        width: 404
-        height: 240
-      alignment: 9
-      pivot: {x: 0.48143566, y: 0.018958334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b2f21c1484bf8464f8f8938f7a652f02
-      internalID: -61405053
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_33
-      rect:
-        serializedVersion: 2
-        x: 1220
-        y: 908
-        width: 404
-        height: 228
+        x: 2
+        y: 578
+        width: 202
+        height: 114
       alignment: 9
       pivot: {x: 0.48143566, y: 0.011184211}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 618b91b06db92334eb747f08b15d3f22
-      internalID: -376231547
+      spriteID: 8184e86505da15a4ba3acd73e1cb44e4
+      internalID: 2094245401
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_34
+      name: Death@bare_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 652
-        width: 416
-        height: 208
+        x: 208
+        y: 578
+        width: 208
+        height: 104
       alignment: 9
       pivot: {x: 0.49639422, y: 0.021875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a7055a53472d9a1408f2f99803289ce6
-      internalID: -1237145722
+      spriteID: edfdb52ceab82f74eb70afa82bc80aea
+      internalID: -1744389556
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_35
+      name: Death@bare_25
       rect:
         serializedVersion: 2
-        x: 424
-        y: 684
-        width: 428
-        height: 176
-      alignment: 9
-      pivot: {x: 0.5081776, y: 0.025852272}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 91070cf393f169d4da78de4d015b022b
-      internalID: -1340762243
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_36
-      rect:
-        serializedVersion: 2
-        x: 1316
-        y: 504
-        width: 440
-        height: 144
+        x: 228
+        y: 696
+        width: 220
+        height: 72
       alignment: 9
       pivot: {x: 0.5306818, y: 0.024652777}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1285b4ff6000ced44bf4da561ff78efb
-      internalID: 657010734
+      spriteID: d0605953398af4348b0243758086310e
+      internalID: -653657270
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_37
+      name: Death@bare_26
       rect:
         serializedVersion: 2
-        x: 920
-        y: 352
-        width: 452
-        height: 136
+        x: 688
+        y: 696
+        width: 226
+        height: 68
       alignment: 9
       pivot: {x: 0.53650445, y: 0.040808823}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d42131eb3cb2639438553d051e25b905
-      internalID: -1395241524
+      spriteID: 9580ba57178efc44cbd0bcf6415b665d
+      internalID: -1157872276
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_38
-      rect:
-        serializedVersion: 2
-        x: 1376
-        y: 352
-        width: 460
-        height: 136
-      alignment: 9
-      pivot: {x: 0.5467391, y: 0.01875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a400503fc66ae6247817802e67c36356
-      internalID: -528834069
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_39
+      name: Death@bare_27
       rect:
         serializedVersion: 2
         x: 452
-        y: 348
-        width: 464
-        height: 140
+        y: 696
+        width: 232
+        height: 70
       alignment: 9
       pivot: {x: 0.55064654, y: 0.018214285}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 22f633edd35e1244b932f445d0c6f1b1
-      internalID: 802270669
+      spriteID: 604bdf55fc7d9454c95ea27f51f2bf5e
+      internalID: 1805999304
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_40
+      name: Death@bare_28
       rect:
         serializedVersion: 2
-        x: 852
-        y: 500
-        width: 460
-        height: 148
+        x: 1064
+        y: 578
+        width: 230
+        height: 74
       alignment: 9
       pivot: {x: 0.5467391, y: 0.030743243}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c202615464e458f46a91c54713a04b88
-      internalID: 1950316981
+      spriteID: c097e5a283a4de24aae571765c655e6b
+      internalID: -316921821
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_41
+      name: Death@bare_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 344
-        width: 444
-        height: 144
+        x: 2
+        y: 696
+        width: 222
+        height: 72
       alignment: 9
       pivot: {x: 0.5326577, y: 0.017708333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 759976816b4458e40815baafddf9b0a4
-      internalID: -760502472
+      spriteID: 1afd8d2456dc8664d9873f192180b572
+      internalID: -660267101
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_42
+      name: Death@bare_30
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 704
-        width: 424
-        height: 156
+        x: 634
+        y: 578
+        width: 212
+        height: 78
       alignment: 9
       pivot: {x: 0.5153302, y: 0.02275641}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b94da64b5f469944bb1ffccaf5287dd
-      internalID: 666932078
+      spriteID: 2cb426883cf6eac439477ffc478c390e
+      internalID: 2019722026
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_43
+      name: Death@bare_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 492
-        width: 420
-        height: 156
-      alignment: 9
-      pivot: {x: 0.5083333, y: 0.02275641}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ff59a06350e1e2948abf7dd37ef09eb1
-      internalID: 431471545
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_44
-      rect:
-        serializedVersion: 2
-        x: 856
-        y: 700
-        width: 420
-        height: 160
+        x: 420
+        y: 578
+        width: 210
+        height: 80
       alignment: 9
       pivot: {x: 0.49642858, y: 0.0346875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77c686e0f1cde5748b6f452c6b3c9679
-      internalID: 176603066
+      spriteID: 6a4078bf9423cc943a41480d1f2a3924
+      internalID: 875910921
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_45
+      name: Death@bare_32
       rect:
         serializedVersion: 2
-        x: 428
-        y: 492
-        width: 420
-        height: 156
+        x: 850
+        y: 578
+        width: 210
+        height: 78
       alignment: 9
       pivot: {x: 0.49166667, y: 0.02275641}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18d411151eb600a46a5c1ed95f717bd8
-      internalID: 248605287
+      spriteID: 502ef51cc57451a4cbebb5e1baf48dcf
+      internalID: 1152920362
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_46
+      name: Death@bare_33
       rect:
         serializedVersion: 2
-        x: 4
-        y: 204
-        width: 428
-        height: 136
-      alignment: 9
-      pivot: {x: 0.48714954, y: 0.033455882}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f0b35d005d0741942b8e116bd642d9e6
-      internalID: 216174161
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_47
-      rect:
-        serializedVersion: 2
-        x: 436
-        y: 216
-        width: 432
-        height: 124
+        x: 918
+        y: 696
+        width: 216
+        height: 62
       alignment: 9
       pivot: {x: 0.4849537, y: 0.044758063}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab2a279234614da4a908541498d01645
-      internalID: 184915762
+      spriteID: d6e499ce2b8539c408d1f4fbde31f153
+      internalID: -26713570
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_48
+      name: Death@bare_34
       rect:
         serializedVersion: 2
-        x: 872
-        y: 232
-        width: 436
-        height: 108
-      alignment: 9
-      pivot: {x: 0.48509175, y: 0.023611112}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e74868eec898bc94eb3ed9285edf0031
-      internalID: 392484937
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_49
-      rect:
-        serializedVersion: 2
-        x: 1312
-        y: 240
-        width: 436
-        height: 100
+        x: 232
+        y: 772
+        width: 218
+        height: 50
       alignment: 9
       pivot: {x: 0.4896789, y: 0.0455}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1179c27bac93796478a4132922aff43b
-      internalID: -1404326754
+      spriteID: 5e4e08d82121f7f4aacf3cb9d66825a4
+      internalID: 1992279924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_50
+      name: Death@bare_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 440
-        height: 92
+        x: 908
+        y: 772
+        width: 220
+        height: 46
       alignment: 9
       pivot: {x: 0.48977274, y: 0.027717391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0863a49a62db67d4ab21a5c6c8a6a856
-      internalID: -1447672248
+      spriteID: e356675e3dbdd8f4b9720ef56b34c6ad
+      internalID: -460782124
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_51
+      name: Death@bare_36
       rect:
         serializedVersion: 2
-        x: 448
-        y: 4
-        width: 440
-        height: 92
+        x: 1132
+        y: 772
+        width: 220
+        height: 46
       alignment: 9
       pivot: {x: 0.49204546, y: 0.027717391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d631aebb7fedd840a156afd399cc32d
-      internalID: -71512432
+      spriteID: 3cfe6dccfae361b4abcd5d028f789f51
+      internalID: 1474176146
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_52
+      name: Death@bare_37
       rect:
         serializedVersion: 2
-        x: 892
-        y: 4
-        width: 440
-        height: 92
-      alignment: 9
-      pivot: {x: 0.49204546, y: 0.027717391}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f14012a228c85e43b22892272f78678
-      internalID: -561396881
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_53
-      rect:
-        serializedVersion: 2
-        x: 1336
-        y: 4
-        width: 444
-        height: 92
+        x: 682
+        y: 772
+        width: 222
+        height: 46
       alignment: 9
       pivot: {x: 0.48986486, y: 0.027717391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 19a8c157e43cedf4b9949ca8467fb897
-      internalID: -28026088
+      spriteID: 4f90ef7a226dd6b4f8c00047c295d947
+      internalID: -664378463
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_54
+      name: Death@bare_38
       rect:
         serializedVersion: 2
-        x: 916
-        y: 104
-        width: 448
-        height: 96
+        x: 454
+        y: 772
+        width: 224
+        height: 48
       alignment: 9
       pivot: {x: 0.49441963, y: 0.047395833}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c46479748dfb8f945bb7a6a838dca84b
-      internalID: -2001350514
+      spriteID: 7a384890052909140a04db5e1a49228b
+      internalID: -498855582
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_55
+      name: Death@bare_39
       rect:
         serializedVersion: 2
-        x: 1368
-        y: 104
-        width: 452
-        height: 96
-      alignment: 9
-      pivot: {x: 0.49668142, y: 0.0265625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 84c39b5c39644b04c8dc1c7766f0dcf9
-      internalID: 1352651441
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@bare_56
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 100
-        width: 452
-        height: 100
+        x: 1138
+        y: 696
+        width: 226
+        height: 50
       alignment: 9
       pivot: {x: 0.4988938, y: 0.0355}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6cd7484b9f6264a4f85f8cfe6feeec93
-      internalID: -364839358
+      spriteID: 51f32e796f9a4a6469d284eb8752ff13
+      internalID: -1310706511
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@bare_57
+      name: Death@bare_40
       rect:
         serializedVersion: 2
-        x: 460
-        y: 100
-        width: 452
-        height: 100
+        x: 2
+        y: 772
+        width: 226
+        height: 50
       alignment: 9
       pivot: {x: 0.49668142, y: 0.0255}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,8 +1020,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe1fed289e32e65449a7779db17035ad
-      internalID: -786534843
+      spriteID: d6914cda873fe2a4489441230aad0e24
+      internalID: -2039197371
       vertices: []
       indices: 
       edges: []
@@ -1417,48 +1056,31 @@ TextureImporter:
       Death@bare_13: -2011634798
       Death@bare_14: -1502470069
       Death@bare_15: 51960831
-      Death@bare_16: -145298285
-      Death@bare_17: 854124744
-      Death@bare_18: 160651923
-      Death@bare_19: 490908991
-      Death@bare_20: 1434344124
-      Death@bare_21: -1446304670
-      Death@bare_22: 68047332
-      Death@bare_23: -644375372
-      Death@bare_24: -1654000894
-      Death@bare_25: 209270861
-      Death@bare_26: -1139450045
-      Death@bare_27: 1921540105
-      Death@bare_28: -1242745589
-      Death@bare_29: 907465315
-      Death@bare_30: -113057319
-      Death@bare_31: 1894084792
-      Death@bare_32: -61405053
-      Death@bare_33: -376231547
-      Death@bare_34: -1237145722
-      Death@bare_35: -1340762243
-      Death@bare_36: 657010734
-      Death@bare_37: -1395241524
-      Death@bare_38: -528834069
-      Death@bare_39: 802270669
-      Death@bare_40: 1950316981
-      Death@bare_41: -760502472
-      Death@bare_42: 666932078
-      Death@bare_43: 431471545
-      Death@bare_44: 176603066
-      Death@bare_45: 248605287
-      Death@bare_46: 216174161
-      Death@bare_47: 184915762
-      Death@bare_48: 392484937
-      Death@bare_49: -1404326754
-      Death@bare_50: -1447672248
-      Death@bare_51: -71512432
-      Death@bare_52: -561396881
-      Death@bare_53: -28026088
-      Death@bare_54: -2001350514
-      Death@bare_55: 1352651441
-      Death@bare_56: -364839358
-      Death@bare_57: -786534843
+      Death@bare_16: -205296288
+      Death@bare_17: -129024404
+      Death@bare_18: 1165008405
+      Death@bare_19: -1060977962
+      Death@bare_20: 1829946659
+      Death@bare_21: -1478432431
+      Death@bare_22: 851986692
+      Death@bare_23: 2094245401
+      Death@bare_24: -1744389556
+      Death@bare_25: -653657270
+      Death@bare_26: -1157872276
+      Death@bare_27: 1805999304
+      Death@bare_28: -316921821
+      Death@bare_29: -660267101
+      Death@bare_30: 2019722026
+      Death@bare_31: 875910921
+      Death@bare_32: 1152920362
+      Death@bare_33: -26713570
+      Death@bare_34: 1992279924
+      Death@bare_35: -460782124
+      Death@bare_36: 1474176146
+      Death@bare_37: -664378463
+      Death@bare_38: -498855582
+      Death@bare_39: -1310706511
+      Death@bare_40: -2039197371
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

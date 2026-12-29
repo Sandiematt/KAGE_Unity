@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: KnockOutLoser_00
       rect:
         serializedVersion: 2
-        x: 2624
-        y: 1344
-        width: 408
-        height: 364
+        x: 2
+        y: 594
+        width: 204
+        height: 182
       alignment: 9
       pivot: {x: 0.4877451, y: 0.017032968}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: KnockOutLoser_01
       rect:
         serializedVersion: 2
-        x: 496
-        y: 968
-        width: 400
-        height: 360
+        x: 210
+        y: 594
+        width: 200
+        height: 180
       alignment: 9
       pivot: {x: 0.4975, y: 0.008888889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: KnockOutLoser_02
       rect:
         serializedVersion: 2
-        x: 440
-        y: 1336
-        width: 396
-        height: 372
+        x: 658
+        y: 402
+        width: 198
+        height: 186
       alignment: 9
       pivot: {x: 0.5050505, y: 0.011290323}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: KnockOutLoser_03
       rect:
         serializedVersion: 2
-        x: 840
-        y: 1336
-        width: 420
-        height: 372
+        x: 444
+        y: 402
+        width: 210
+        height: 186
       alignment: 9
       pivot: {x: 0.54285717, y: 0.011290323}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,12 +216,12 @@ TextureImporter:
       name: KnockOutLoser_04
       rect:
         serializedVersion: 2
-        x: 2188
-        y: 1340
-        width: 432
-        height: 368
+        x: 222
+        y: 402
+        width: 218
+        height: 186
       alignment: 9
-      pivot: {x: 0.5601852, y: 0.011413043}
+      pivot: {x: 0.5733945, y: 0.008602151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: KnockOutLoser_05
       rect:
         serializedVersion: 2
-        x: 1264
-        y: 1336
-        width: 436
-        height: 372
+        x: 2
+        y: 402
+        width: 216
+        height: 188
       alignment: 9
-      pivot: {x: 0.5733945, y: 0.008602151}
+      pivot: {x: 0.5856481, y: 0.011170213}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: KnockOutLoser_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1332
-        width: 432
-        height: 376
+        x: 678
+        y: 204
+        width: 216
+        height: 192
       alignment: 9
-      pivot: {x: 0.5856481, y: 0.011170213}
+      pivot: {x: 0.5810185, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: KnockOutLoser_07
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 1724
-        width: 432
-        height: 380
+        x: 2
+        y: 204
+        width: 216
+        height: 194
       alignment: 9
-      pivot: {x: 0.5833333, y: 0.011052632}
+      pivot: {x: 0.5787037, y: 0.013402062}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: KnockOutLoser_08
       rect:
         serializedVersion: 2
-        x: 1336
-        y: 1720
-        width: 432
-        height: 384
+        x: 222
+        y: 204
+        width: 214
+        height: 194
       alignment: 9
-      pivot: {x: 0.5810185, y: 0.0109375}
+      pivot: {x: 0.5817757, y: 0.008247423}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: KnockOutLoser_09
       rect:
         serializedVersion: 2
-        x: 468
-        y: 1716
-        width: 432
-        height: 388
+        x: 224
+        y: 2
+        width: 214
+        height: 198
       alignment: 9
-      pivot: {x: 0.5787037, y: 0.013402062}
+      pivot: {x: 0.5817757, y: 0.015656566}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: KnockOutLoser_10
       rect:
         serializedVersion: 2
-        x: 904
-        y: 1716
-        width: 428
-        height: 388
+        x: 442
+        y: 2
+        width: 214
+        height: 198
       alignment: 9
-      pivot: {x: 0.5817757, y: 0.008247423}
+      pivot: {x: 0.58411217, y: 0.013131313}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: KnockOutLoser_11
       rect:
         serializedVersion: 2
-        x: 2192
-        y: 2112
-        width: 428
-        height: 392
+        x: 2
+        y: 2
+        width: 218
+        height: 198
       alignment: 9
-      pivot: {x: 0.5817757, y: 0.010714286}
+      pivot: {x: 0.57568806, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: KnockOutLoser_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2108
-        width: 428
-        height: 396
+        x: 894
+        y: 2
+        width: 226
+        height: 196
       alignment: 9
-      pivot: {x: 0.5817757, y: 0.015656566}
+      pivot: {x: 0.5641593, y: 0.008163265}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: KnockOutLoser_13
       rect:
         serializedVersion: 2
-        x: 436
-        y: 2108
-        width: 428
-        height: 396
+        x: 660
+        y: 2
+        width: 230
+        height: 196
       alignment: 9
-      pivot: {x: 0.58411217, y: 0.013131313}
+      pivot: {x: 0.5586957, y: 0.015816327}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: KnockOutLoser_14
       rect:
         serializedVersion: 2
-        x: 868
-        y: 2108
-        width: 432
-        height: 396
+        x: 440
+        y: 204
+        width: 234
+        height: 192
       alignment: 9
-      pivot: {x: 0.5810185, y: 0.010606061}
+      pivot: {x: 0.5534188, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,120 +458,10 @@ TextureImporter:
       name: KnockOutLoser_15
       rect:
         serializedVersion: 2
-        x: 1304
-        y: 2108
-        width: 436
-        height: 396
-      alignment: 9
-      pivot: {x: 0.57568806, y: 0.010606061}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 886e12535cd9b124aa8c18851f00dd74
-      internalID: -1525147786
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_16
-      rect:
-        serializedVersion: 2
-        x: 1744
-        y: 2108
-        width: 444
-        height: 396
-      alignment: 9
-      pivot: {x: 0.5698198, y: 0.013131313}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b029815e47abfab43960cdaf535740aa
-      internalID: 782571529
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_17
-      rect:
-        serializedVersion: 2
-        x: 2624
-        y: 2112
-        width: 452
-        height: 392
-      alignment: 9
-      pivot: {x: 0.5641593, y: 0.008163265}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1b8f27c1e33d1ca478ec909809375e3b
-      internalID: -1608704656
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_18
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1712
-        width: 460
-        height: 392
-      alignment: 9
-      pivot: {x: 0.5586957, y: 0.015816327}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1a7980c3d0d2d6a4ab9879d70d93ad9a
-      internalID: -155632894
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_19
-      rect:
-        serializedVersion: 2
-        x: 1772
-        y: 1720
-        width: 468
-        height: 384
-      alignment: 9
-      pivot: {x: 0.5534188, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e11f327c228bfe40892941e49986e68
-      internalID: -1675170435
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_20
-      rect:
-        serializedVersion: 2
-        x: 2680
-        y: 1724
-        width: 472
-        height: 380
+        x: 898
+        y: 204
+        width: 236
+        height: 190
       alignment: 9
       pivot: {x: 0.55508476, y: 0.01368421}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07de3ea558dd37c4ca6e24063ae5beec
-      internalID: 1046229210
+      spriteID: 4a1c4cca7f4dc9e4e95751e46f6a6a5e
+      internalID: 780442355
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_21
+      name: KnockOutLoser_16
       rect:
         serializedVersion: 2
-        x: 1704
-        y: 1336
-        width: 480
-        height: 372
-      alignment: 9
-      pivot: {x: 0.5520833, y: 0.011290323}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ce62acd8c54e52e43b86d3585859a9b9
-      internalID: 591617906
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 964
-        width: 488
-        height: 364
+        x: 860
+        y: 402
+        width: 244
+        height: 182
       alignment: 9
       pivot: {x: 0.55122954, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77e36f57e36cd994dab1cba7a385305b
-      internalID: 1660035670
+      spriteID: 98881d06ab91e944592f094db43b0d2f
+      internalID: -1378956331
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_23
+      name: KnockOutLoser_17
       rect:
         serializedVersion: 2
-        x: 900
-        y: 972
-        width: 492
-        height: 356
+        x: 414
+        y: 594
+        width: 246
+        height: 178
       alignment: 9
       pivot: {x: 0.55284554, y: 0.01741573}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab7d6e9f73fdefd41840e4e6b25eed63
-      internalID: 1080889515
+      spriteID: aa472b03fb3291b4486e8a451f34c820
+      internalID: -1479178200
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_24
+      name: KnockOutLoser_18
       rect:
         serializedVersion: 2
-        x: 1396
-        y: 984
-        width: 496
-        height: 344
-      alignment: 9
-      pivot: {x: 0.5564516, y: 0.012209303}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 575b54ccbbbb676458399f21186ca8ce
-      internalID: 1899194138
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_25
-      rect:
-        serializedVersion: 2
-        x: 1896
-        y: 1000
-        width: 500
-        height: 328
+        x: 664
+        y: 594
+        width: 250
+        height: 164
       alignment: 9
       pivot: {x: 0.56, y: 0.012804878}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b9378b81c026a784f9a56ed54ac2f42b
-      internalID: -1707273812
+      spriteID: 96d429c7ecb05814c9c5ccc72b42922f
+      internalID: -1385563051
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_26
+      name: KnockOutLoser_19
       rect:
         serializedVersion: 2
-        x: 2400
-        y: 1016
-        width: 504
-        height: 312
-      alignment: 9
-      pivot: {x: 0.56349206, y: 0.019871796}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: faa5a49ce7f9d1246b456bb73738bb1a
-      internalID: 269306864
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_27
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 664
-        width: 508
-        height: 296
+        x: 2
+        y: 780
+        width: 254
+        height: 148
       alignment: 9
       pivot: {x: 0.56692916, y: 0.020945946}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3228fbbfe90cd3441aed8883458269b8
-      internalID: -1111804544
+      spriteID: cffb46c19cc8fb945a2d0c2dab272a02
+      internalID: -1727721554
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_28
+      name: KnockOutLoser_20
       rect:
         serializedVersion: 2
-        x: 516
-        y: 680
-        width: 516
-        height: 280
+        x: 260
+        y: 780
+        width: 258
+        height: 140
       alignment: 9
       pivot: {x: 0.56589144, y: 0.022142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 54f3792afd4bf4f438e6ccdba80873ef
-      internalID: 185283851
+      spriteID: ae2bfed3446a1494ea901322ce0ad9c4
+      internalID: -1240218836
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_29
+      name: KnockOutLoser_21
       rect:
         serializedVersion: 2
-        x: 1036
-        y: 700
-        width: 520
-        height: 260
-      alignment: 9
-      pivot: {x: 0.5673077, y: 0.012307692}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f1e8440802b00de4483bd8bb0bdaa05f
-      internalID: -355729593
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_30
-      rect:
-        serializedVersion: 2
-        x: 1560
-        y: 716
-        width: 524
-        height: 244
+        x: 522
+        y: 780
+        width: 262
+        height: 122
       alignment: 9
       pivot: {x: 0.5667939, y: 0.025409836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41e1a3921e221af4d90afecd8a4d2114
-      internalID: -1349681884
+      spriteID: 1dfe2bb49b2e02a48a4a7bd844c69387
+      internalID: 344983944
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_31
+      name: KnockOutLoser_22
       rect:
         serializedVersion: 2
-        x: 2088
-        y: 740
-        width: 524
-        height: 220
+        x: 788
+        y: 780
+        width: 262
+        height: 110
       alignment: 9
       pivot: {x: 0.5667939, y: 0.01909091}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca8d38afcbfec8247b97146d695c64cb
-      internalID: 1415482973
+      spriteID: 8c9fc9b3589bff0478ff2208c1be38ea
+      internalID: 333844330
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_32
+      name: KnockOutLoser_23
       rect:
         serializedVersion: 2
-        x: 2616
-        y: 764
-        width: 520
-        height: 196
+        x: 2
+        y: 932
+        width: 260
+        height: 98
       alignment: 9
       pivot: {x: 0.5692308, y: 0.01632653}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 72bcfc49ed945d94997f9acccec1249d
-      internalID: 339971316
+      spriteID: 8f82d1455e6117e46b5e7aaad4443964
+      internalID: -615701906
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_33
+      name: KnockOutLoser_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 468
-        width: 516
-        height: 192
-      alignment: 9
-      pivot: {x: 0.5697674, y: 0.027083334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2c40861da1e263649b94a2ce1c220021
-      internalID: -1195951260
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_34
-      rect:
-        serializedVersion: 2
-        x: 1016
-        y: 292
-        width: 520
-        height: 172
+        x: 774
+        y: 1034
+        width: 260
+        height: 86
       alignment: 9
       pivot: {x: 0.5730769, y: 0.012790698}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b8ff65139b7b2f94c9a53f44ef1689ee
-      internalID: 1645007684
+      spriteID: 71dad6dc95d1a804097cd3cbe2b39849
+      internalID: -1164930500
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_35
+      name: KnockOutLoser_25
       rect:
         serializedVersion: 2
-        x: 1540
-        y: 292
-        width: 520
-        height: 172
-      alignment: 9
-      pivot: {x: 0.5730769, y: 0.030232558}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b320fd697850a9b4a9ea76f2fc3b3855
-      internalID: 1651686101
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_36
-      rect:
-        serializedVersion: 2
-        x: 2564
-        y: 476
-        width: 516
-        height: 184
+        x: 2
+        y: 1034
+        width: 258
+        height: 92
       alignment: 9
       pivot: {x: 0.5697674, y: 0.02826087}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0dd65d04940a93c4bbf6cd35e1978eb4
-      internalID: 1598654776
+      spriteID: 9be19da2ce12ad342843e9f76d420749
+      internalID: 2065682013
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_37
+      name: KnockOutLoser_26
       rect:
         serializedVersion: 2
-        x: 1036
-        y: 472
-        width: 512
-        height: 188
+        x: 524
+        y: 932
+        width: 256
+        height: 94
       alignment: 9
       pivot: {x: 0.57421875, y: 0.027659575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c3875902735a0154790bd348470bc692
-      internalID: -556386628
+      spriteID: f89886ae3f8d4ca4ab90fc75b9852af4
+      internalID: 2052219609
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_38
+      name: KnockOutLoser_27
       rect:
         serializedVersion: 2
-        x: 4
-        y: 280
-        width: 512
-        height: 184
+        x: 264
+        y: 1034
+        width: 256
+        height: 92
       alignment: 9
       pivot: {x: 0.5703125, y: 0.017391304}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 372f79a4850a9a843921508a5285e8f4
-      internalID: -244119627
+      spriteID: 88ccbb5996e9176449cae92369812a39
+      internalID: -2112755245
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_39
+      name: KnockOutLoser_28
       rect:
         serializedVersion: 2
-        x: 524
-        y: 468
-        width: 508
-        height: 192
+        x: 266
+        y: 932
+        width: 254
+        height: 96
       alignment: 9
       pivot: {x: 0.56889766, y: 0.021875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a45f4882aefd3184f874309426e44a37
-      internalID: -200002503
+      spriteID: 5bdbbf89bb878104ba7bf4b6e992b1d1
+      internalID: -316588277
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_40
+      name: KnockOutLoser_29
       rect:
         serializedVersion: 2
-        x: 1552
-        y: 472
-        width: 504
-        height: 188
-      alignment: 9
-      pivot: {x: 0.56150794, y: 0.027659575}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0c9c5bdc22543f94c8cf313b0717055f
-      internalID: -1104790770
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_41
-      rect:
-        serializedVersion: 2
-        x: 2060
-        y: 472
-        width: 500
-        height: 188
+        x: 784
+        y: 932
+        width: 250
+        height: 94
       alignment: 9
       pivot: {x: 0.554, y: 0.027659575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4cf8bc67bd135b649bb356dc9f167efe
-      internalID: 644509291
+      spriteID: 580457688c80a8243a89bdba56a6aedd
+      internalID: -1039804485
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_42
+      name: KnockOutLoser_30
       rect:
         serializedVersion: 2
-        x: 520
-        y: 280
-        width: 492
-        height: 184
+        x: 524
+        y: 1034
+        width: 246
+        height: 92
       alignment: 9
       pivot: {x: 0.546748, y: 0.017391304}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3f1f844bc3926f41902b895826bb28d
-      internalID: -680914729
+      spriteID: 44cb6ff2d5f048d46875c338d5555035
+      internalID: 335339050
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_43
+      name: KnockOutLoser_31
       rect:
         serializedVersion: 2
-        x: 2064
-        y: 292
-        width: 500
-        height: 172
-      alignment: 9
-      pivot: {x: 0.54, y: 0.024418605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3aa2c9d09a8f45940a2c51682ab21aa5
-      internalID: 975703580
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_44
-      rect:
-        serializedVersion: 2
-        x: 2568
-        y: 304
-        width: 504
-        height: 160
+        x: 2
+        y: 1130
+        width: 252
+        height: 80
       alignment: 9
       pivot: {x: 0.5376984, y: 0.03875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 03bf8b5ab82ff92469e79e0bbdf43e9f
-      internalID: 282245070
+      spriteID: edb8dfe5bdebff548900a3f701f49190
+      internalID: 2104146941
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_45
+      name: KnockOutLoser_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 132
-        width: 504
-        height: 144
+        x: 258
+        y: 1130
+        width: 252
+        height: 72
       alignment: 9
       pivot: {x: 0.53968257, y: 0.029166667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40d0ad87ec8d2e543bac9d12ace4e7d0
-      internalID: 818690887
+      spriteID: 006a3f0168360104cb3038eb80795ade
+      internalID: -685934398
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_46
+      name: KnockOutLoser_33
       rect:
         serializedVersion: 2
-        x: 512
-        y: 140
-        width: 508
-        height: 136
-      alignment: 9
-      pivot: {x: 0.53543305, y: 0.045588236}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 87a393f9be7e99c4d91ff2719485eccc
-      internalID: 1878943883
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_47
-      rect:
-        serializedVersion: 2
-        x: 2064
-        y: 152
-        width: 508
-        height: 124
+        x: 782
+        y: 1214
+        width: 254
+        height: 62
       alignment: 9
       pivot: {x: 0.53740156, y: 0.03387097}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 71783de346063b344ad69a2283923b41
-      internalID: -1815048765
+      spriteID: fec117bdb1c085a4cb36d1210b36bdd2
+      internalID: -1541482972
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_48
+      name: KnockOutLoser_34
       rect:
         serializedVersion: 2
-        x: 2576
-        y: 152
-        width: 508
-        height: 124
-      alignment: 9
-      pivot: {x: 0.53937006, y: 0.05}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 54c4d595ecd40ce47b455a31db83e5a9
-      internalID: -69764455
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_49
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 512
-        height: 124
+        x: 2
+        y: 1214
+        width: 256
+        height: 62
       alignment: 9
       pivot: {x: 0.5371094, y: 0.03387097}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6aa43af310924c84a9ecb9e60e1104b6
-      internalID: -907653371
+      spriteID: f8f2268517cb03749bce6091eef17888
+      internalID: 48705145
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_50
+      name: KnockOutLoser_35
       rect:
         serializedVersion: 2
-        x: 520
-        y: 4
-        width: 512
-        height: 124
+        x: 262
+        y: 1214
+        width: 256
+        height: 62
       alignment: 9
       pivot: {x: 0.5390625, y: 0.025806451}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ceec399ee2cd8a4980f2b9bfe5a0aa0
-      internalID: -1670075023
+      spriteID: a3c54fcbf1d9ebe489a9efa92789746c
+      internalID: -1310020817
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_51
+      name: KnockOutLoser_36
       rect:
         serializedVersion: 2
-        x: 1036
-        y: 4
-        width: 512
-        height: 124
+        x: 522
+        y: 1214
+        width: 256
+        height: 62
       alignment: 9
       pivot: {x: 0.5410156, y: 0.017741935}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f215359fdcec6b64c854039d755455f2
-      internalID: -1337480123
+      spriteID: be4187be520058c4292068041c8168be
+      internalID: -646380335
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_52
+      name: KnockOutLoser_37
       rect:
         serializedVersion: 2
-        x: 1552
-        y: 4
-        width: 516
-        height: 124
-      alignment: 9
-      pivot: {x: 0.5406977, y: 0.017741935}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ff70c03622066a749a69c9d3d09f7e94
-      internalID: 758149289
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KnockOutLoser_53
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 148
-        width: 516
-        height: 128
+        x: 514
+        y: 1130
+        width: 258
+        height: 64
       alignment: 9
       pivot: {x: 0.5426357, y: 0.0328125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59937afbbccf3054d90013b30dba092a
-      internalID: -11297773
+      spriteID: 349e4caab31db264093bf89001ab3422
+      internalID: -1465379172
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KnockOutLoser_54
+      name: KnockOutLoser_38
       rect:
         serializedVersion: 2
-        x: 1544
-        y: 148
-        width: 516
-        height: 128
+        x: 776
+        y: 1130
+        width: 258
+        height: 64
       alignment: 9
       pivot: {x: 0.5426357, y: 0.0328125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,8 +976,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c844236e31faf14b953cc82ce917830
-      internalID: 347957379
+      spriteID: 5c5477e4223f7b9418ce8e32c0ff02c4
+      internalID: 362066562
       vertices: []
       indices: 
       edges: []
@@ -1350,46 +1011,30 @@ TextureImporter:
       KnockOutLoser_12: -1698232413
       KnockOutLoser_13: 38473404
       KnockOutLoser_14: -1201485684
-      KnockOutLoser_15: -1525147786
-      KnockOutLoser_16: 782571529
-      KnockOutLoser_17: -1608704656
-      KnockOutLoser_18: -155632894
-      KnockOutLoser_19: -1675170435
-      KnockOutLoser_20: 1046229210
-      KnockOutLoser_21: 591617906
-      KnockOutLoser_22: 1660035670
-      KnockOutLoser_23: 1080889515
-      KnockOutLoser_24: 1899194138
-      KnockOutLoser_25: -1707273812
-      KnockOutLoser_26: 269306864
-      KnockOutLoser_27: -1111804544
-      KnockOutLoser_28: 185283851
-      KnockOutLoser_29: -355729593
-      KnockOutLoser_30: -1349681884
-      KnockOutLoser_31: 1415482973
-      KnockOutLoser_32: 339971316
-      KnockOutLoser_33: -1195951260
-      KnockOutLoser_34: 1645007684
-      KnockOutLoser_35: 1651686101
-      KnockOutLoser_36: 1598654776
-      KnockOutLoser_37: -556386628
-      KnockOutLoser_38: -244119627
-      KnockOutLoser_39: -200002503
-      KnockOutLoser_40: -1104790770
-      KnockOutLoser_41: 644509291
-      KnockOutLoser_42: -680914729
-      KnockOutLoser_43: 975703580
-      KnockOutLoser_44: 282245070
-      KnockOutLoser_45: 818690887
-      KnockOutLoser_46: 1878943883
-      KnockOutLoser_47: -1815048765
-      KnockOutLoser_48: -69764455
-      KnockOutLoser_49: -907653371
-      KnockOutLoser_50: -1670075023
-      KnockOutLoser_51: -1337480123
-      KnockOutLoser_52: 758149289
-      KnockOutLoser_53: -11297773
-      KnockOutLoser_54: 347957379
+      KnockOutLoser_15: 780442355
+      KnockOutLoser_16: -1378956331
+      KnockOutLoser_17: -1479178200
+      KnockOutLoser_18: -1385563051
+      KnockOutLoser_19: -1727721554
+      KnockOutLoser_20: -1240218836
+      KnockOutLoser_21: 344983944
+      KnockOutLoser_22: 333844330
+      KnockOutLoser_23: -615701906
+      KnockOutLoser_24: -1164930500
+      KnockOutLoser_25: 2065682013
+      KnockOutLoser_26: 2052219609
+      KnockOutLoser_27: -2112755245
+      KnockOutLoser_28: -316588277
+      KnockOutLoser_29: -1039804485
+      KnockOutLoser_30: 335339050
+      KnockOutLoser_31: 2104146941
+      KnockOutLoser_32: -685934398
+      KnockOutLoser_33: -1541482972
+      KnockOutLoser_34: 48705145
+      KnockOutLoser_35: -1310020817
+      KnockOutLoser_36: -646380335
+      KnockOutLoser_37: -1465379172
+      KnockOutLoser_38: 362066562
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: sweep_00
       rect:
         serializedVersion: 2
-        x: 2264
-        y: 24
-        width: 460
-        height: 424
+        x: 236
+        y: 454
+        width: 230
+        height: 212
       alignment: 9
       pivot: {x: 0.70652175, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: sweep_01
       rect:
         serializedVersion: 2
-        x: 1800
-        y: 16
-        width: 460
-        height: 432
+        x: 2
+        y: 454
+        width: 230
+        height: 216
       alignment: 9
       pivot: {x: 0.7152174, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: sweep_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 480
-        height: 444
+        x: 2
+        y: 2
+        width: 240
+        height: 222
       alignment: 9
       pivot: {x: 0.6, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: sweep_03
       rect:
         serializedVersion: 2
-        x: 488
-        y: 4
-        width: 420
-        height: 444
+        x: 246
+        y: 2
+        width: 210
+        height: 222
       alignment: 9
       pivot: {x: 0.65, y: 0.0072072074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: sweep_04
       rect:
         serializedVersion: 2
-        x: 912
-        y: 4
-        width: 400
-        height: 444
+        x: 2
+        y: 228
+        width: 200
+        height: 222
       alignment: 9
       pivot: {x: 0.72, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: sweep_05
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 8
-        width: 480
-        height: 440
+        x: 206
+        y: 228
+        width: 240
+        height: 220
       alignment: 9
       pivot: {x: 0.5395833, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: sayo.pocketCuts_00
       rect:
         serializedVersion: 2
-        x: 1192
-        y: 2312
-        width: 376
-        height: 612
+        x: 602
+        y: 2
+        width: 188
+        height: 306
       alignment: 9
       pivot: {x: 0.6369681, y: 0.0087418305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: sayo.pocketCuts_01
       rect:
         serializedVersion: 2
-        x: 3312
-        y: 2332
-        width: 384
-        height: 592
+        x: 770
+        y: 326
+        width: 204
+        height: 286
       alignment: 9
-      pivot: {x: 0.56380206, y: 0.005658784}
+      pivot: {x: 0.5208333, y: 0.007604895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: sayo.pocketCuts_02
       rect:
         serializedVersion: 2
-        x: 3164
-        y: 1708
-        width: 408
-        height: 572
+        x: 1284
+        y: 326
+        width: 206
+        height: 284
       alignment: 9
-      pivot: {x: 0.5208333, y: 0.007604895}
+      pivot: {x: 0.5109223, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: sayo.pocketCuts_03
       rect:
         serializedVersion: 2
-        x: 448
-        y: 1116
-        width: 412
-        height: 568
+        x: 2794
+        y: 326
+        width: 206
+        height: 278
       alignment: 9
-      pivot: {x: 0.5109223, y: 0.011179578}
+      pivot: {x: 0.5012136, y: 0.007823741}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: sayo.pocketCuts_04
       rect:
         serializedVersion: 2
-        x: 3760
-        y: 1128
-        width: 412
-        height: 556
+        x: 2580
+        y: 326
+        width: 210
+        height: 278
       alignment: 9
-      pivot: {x: 0.5012136, y: 0.007823741}
+      pivot: {x: 0.49880952, y: 0.011420864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: sayo.pocketCuts_05
       rect:
         serializedVersion: 2
-        x: 4176
-        y: 1128
-        width: 420
-        height: 556
+        x: 2
+        y: 616
+        width: 212
+        height: 276
       alignment: 9
-      pivot: {x: 0.49880952, y: 0.011420864}
+      pivot: {x: 0.49410376, y: 0.009692029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: sayo.pocketCuts_06
       rect:
         serializedVersion: 2
-        x: 608
-        y: 556
-        width: 424
-        height: 552
+        x: 758
+        y: 616
+        width: 208
+        height: 274
       alignment: 9
-      pivot: {x: 0.49410376, y: 0.009692029}
+      pivot: {x: 0.49158654, y: 0.007937957}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: sayo.pocketCuts_07
       rect:
         serializedVersion: 2
-        x: 2052
-        y: 560
-        width: 420
-        height: 548
+        x: 1824
+        y: 616
+        width: 208
+        height: 270
       alignment: 9
-      pivot: {x: 0.4940476, y: 0.0061131385}
+      pivot: {x: 0.47956732, y: 0.0062037036}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: sayo.pocketCuts_08
       rect:
         serializedVersion: 2
-        x: 2476
-        y: 560
-        width: 416
-        height: 548
+        x: 2316
+        y: 616
+        width: 208
+        height: 268
       alignment: 9
-      pivot: {x: 0.49158654, y: 0.007937957}
+      pivot: {x: 0.46514422, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: sayo.pocketCuts_09
       rect:
         serializedVersion: 2
-        x: 536
-        y: 8
-        width: 416
-        height: 540
+        x: 550
+        y: 326
+        width: 216
+        height: 286
       alignment: 9
-      pivot: {x: 0.47956732, y: 0.0062037036}
+      pivot: {x: 0.5081019, y: 0.011101399}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: sayo.pocketCuts_10
       rect:
         serializedVersion: 2
-        x: 1552
-        y: 12
-        width: 416
-        height: 536
+        x: 3076
+        y: 2
+        width: 216
+        height: 290
       alignment: 9
-      pivot: {x: 0.46514422, y: 0.0099813435}
+      pivot: {x: 0.5173611, y: 0.010948276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: sayo.pocketCuts_11
       rect:
         serializedVersion: 2
-        x: 1036
-        y: 556
-        width: 424
-        height: 552
+        x: 2172
+        y: 2
+        width: 220
+        height: 294
       alignment: 9
-      pivot: {x: 0.4893868, y: 0.009692029}
+      pivot: {x: 0.5238636, y: 0.00909864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: sayo.pocketCuts_12
       rect:
         serializedVersion: 2
-        x: 3576
-        y: 1708
-        width: 432
-        height: 572
+        x: 1022
+        y: 2
+        width: 222
+        height: 298
       alignment: 9
-      pivot: {x: 0.5081019, y: 0.011101399}
+      pivot: {x: 0.5394144, y: 0.0056208055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: sayo.pocketCuts_13
       rect:
         serializedVersion: 2
-        x: 2728
-        y: 1700
-        width: 432
-        height: 580
+        x: 1248
+        y: 2
+        width: 222
+        height: 298
       alignment: 9
-      pivot: {x: 0.5173611, y: 0.010948276}
+      pivot: {x: 0.5394144, y: 0.010654363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: sayo.pocketCuts_14
       rect:
         serializedVersion: 2
-        x: 468
-        y: 1692
-        width: 440
-        height: 588
+        x: 2634
+        y: 2
+        width: 222
+        height: 292
       alignment: 9
-      pivot: {x: 0.5238636, y: 0.00909864}
+      pivot: {x: 0.5416667, y: 0.005736301}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: sayo.pocketCuts_15
       rect:
         serializedVersion: 2
-        x: 2416
-        y: 2328
-        width: 444
-        height: 596
+        x: 1706
+        y: 2
+        width: 226
+        height: 296
       alignment: 9
-      pivot: {x: 0.5394144, y: 0.0056208055}
+      pivot: {x: 0.5409292, y: 0.007347973}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: sayo.pocketCuts_16
       rect:
         serializedVersion: 2
-        x: 2864
-        y: 2328
-        width: 444
-        height: 596
+        x: 1474
+        y: 2
+        width: 228
+        height: 296
       alignment: 9
-      pivot: {x: 0.5394144, y: 0.010654363}
+      pivot: {x: 0.54495615, y: 0.007347973}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: sayo.pocketCuts_17
       rect:
         serializedVersion: 2
-        x: 3700
-        y: 2332
-        width: 444
-        height: 592
+        x: 1936
+        y: 2
+        width: 232
+        height: 294
       alignment: 9
-      pivot: {x: 0.5394144, y: 0.010726351}
+      pivot: {x: 0.54418105, y: 0.007397959}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: sayo.pocketCuts_18
       rect:
         serializedVersion: 2
-        x: 1380
-        y: 1696
-        width: 444
-        height: 584
+        x: 2396
+        y: 2
+        width: 234
+        height: 292
       alignment: 9
-      pivot: {x: 0.5416667, y: 0.005736301}
+      pivot: {x: 0.5416667, y: 0.009160959}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: sayo.pocketCuts_19
       rect:
         serializedVersion: 2
-        x: 4148
-        y: 2332
-        width: 452
-        height: 592
+        x: 310
+        y: 326
+        width: 236
+        height: 286
       alignment: 9
-      pivot: {x: 0.5409292, y: 0.007347973}
+      pivot: {x: 0.53919494, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: sayo.pocketCuts_20
       rect:
         serializedVersion: 2
-        x: 4604
-        y: 2332
-        width: 456
-        height: 592
+        x: 2340
+        y: 326
+        width: 236
+        height: 278
       alignment: 9
-      pivot: {x: 0.54495615, y: 0.007347973}
+      pivot: {x: 0.5370763, y: 0.0060251798}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: sayo.pocketCuts_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1688
-        width: 460
-        height: 592
+        x: 2528
+        y: 616
+        width: 244
+        height: 266
       alignment: 9
-      pivot: {x: 0.5445652, y: 0.009037162}
+      pivot: {x: 0.50307375, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,142 +612,10 @@ TextureImporter:
       name: sayo.pocketCuts_22
       rect:
         serializedVersion: 2
-        x: 912
-        y: 1692
-        width: 464
-        height: 588
-      alignment: 9
-      pivot: {x: 0.54418105, y: 0.007397959}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5ab7769d726ce814e83f9cb28d48c502
-      internalID: -2136958376
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.pocketCuts_23
-      rect:
-        serializedVersion: 2
-        x: 1828
-        y: 1696
-        width: 468
-        height: 584
-      alignment: 9
-      pivot: {x: 0.5416667, y: 0.009160959}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2794eb04a50ced54ab350290e85ba515
-      internalID: -2005183380
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.pocketCuts_24
-      rect:
-        serializedVersion: 2
-        x: 4012
-        y: 1708
-        width: 472
-        height: 572
-      alignment: 9
-      pivot: {x: 0.53919494, y: 0.0058566434}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 520ef77e02bbc3f45ab78014e0ac2a6b
-      internalID: 202016838
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.pocketCuts_25
-      rect:
-        serializedVersion: 2
-        x: 4600
-        y: 1128
-        width: 472
-        height: 556
-      alignment: 9
-      pivot: {x: 0.5370763, y: 0.0060251798}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 01eb8b2eaaa15b447a13707d828133b4
-      internalID: 1825873721
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.pocketCuts_26
-      rect:
-        serializedVersion: 2
-        x: 3968
-        y: 564
-        width: 472
-        height: 544
-      alignment: 9
-      pivot: {x: 0.532839, y: 0.0079963235}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 19ce8a36ac151a842917e5e134430798
-      internalID: 468993318
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.pocketCuts_27
-      rect:
-        serializedVersion: 2
-        x: 2528
-        y: 16
-        width: 488
-        height: 532
-      alignment: 9
-      pivot: {x: 0.50307375, y: 0.008176692}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 41c02769941b65445ba631819b65a375
-      internalID: 348461717
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.pocketCuts_28
-      rect:
-        serializedVersion: 2
-        x: 3588
-        y: 20
-        width: 548
-        height: 528
+        x: 3066
+        y: 616
+        width: 274
+        height: 264
       alignment: 9
       pivot: {x: 0.43339416, y: 0.010132575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c1452559afd1bc8478f6f050efc697f4
-      internalID: 1554297659
+      spriteID: 102e3bef05294e449a4bb3f09c524827
+      internalID: -1602744807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_29
+      name: sayo.pocketCuts_23
       rect:
         serializedVersion: 2
-        x: 4140
-        y: 20
-        width: 572
-        height: 528
+        x: 2776
+        y: 616
+        width: 286
+        height: 264
       alignment: 9
       pivot: {x: 0.41346154, y: 0.010132575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2392dd2e8e420b44baddede421e3886e
-      internalID: -1661752433
+      spriteID: 929ff6f5b3dae5d4eb412960eaba0964
+      internalID: -142106
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_30
+      name: sayo.pocketCuts_24
       rect:
         serializedVersion: 2
-        x: 3020
-        y: 16
-        width: 564
-        height: 532
-      alignment: 9
-      pivot: {x: 0.4175532, y: 0.01193609}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: db256b331d67ad64abf7e496abf456c7
-      internalID: -959694384
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.pocketCuts_31
-      rect:
-        serializedVersion: 2
-        x: 1972
-        y: 12
-        width: 552
-        height: 536
+        x: 2036
+        y: 616
+        width: 276
+        height: 268
       alignment: 9
       pivot: {x: 0.42481884, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2fc928b6700945048b5adc05242ee2aa
-      internalID: -1800777377
+      spriteID: abb630c6ec02d354e82943caab3e4f66
+      internalID: 251815072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_32
+      name: sayo.pocketCuts_25
       rect:
         serializedVersion: 2
-        x: 4444
-        y: 564
-        width: 564
-        height: 544
+        x: 970
+        y: 616
+        width: 282
+        height: 272
       alignment: 9
       pivot: {x: 0.41223404, y: 0.0079963235}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dd7cb2fee02f90e4fbee203d0cefa715
-      internalID: -65400540
+      spriteID: ea7c27d43deb2984187b849e98d9e9d3
+      internalID: -1309191991
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_33
+      name: sayo.pocketCuts_26
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 556
-        width: 584
-        height: 552
+        x: 3004
+        y: 326
+        width: 292
+        height: 276
       alignment: 9
       pivot: {x: 0.39811644, y: 0.007880434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ea562aef693b0446b44cc7d04ef1809
-      internalID: -2096018176
+      spriteID: d87a44a115eea554bb01777c3401f11d
+      internalID: -310130428
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_34
+      name: sayo.pocketCuts_27
       rect:
         serializedVersion: 2
-        x: 2088
-        y: 1124
-        width: 604
-        height: 560
-      alignment: 9
-      pivot: {x: 0.38824505, y: 0.009553571}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7c48aee82c353284180b7a664a7eee39
-      internalID: -1318005232
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.pocketCuts_35
-      rect:
-        serializedVersion: 2
-        x: 1472
-        y: 1120
-        width: 612
-        height: 564
+        x: 1494
+        y: 326
+        width: 306
+        height: 282
       alignment: 9
       pivot: {x: 0.38480392, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eedf9bfd12d8d1c4793de5b377d5865c
-      internalID: -231390885
+      spriteID: 369637e5269687c428fab2d5870c2100
+      internalID: 1268259263
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_36
+      name: sayo.pocketCuts_28
       rect:
         serializedVersion: 2
-        x: 4488
-        y: 1708
-        width: 608
-        height: 572
+        x: 2
+        y: 326
+        width: 304
+        height: 286
       alignment: 9
       pivot: {x: 0.39391446, y: 0.011101399}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a81f0e6c9303fb04ba3b0376246d1801
-      internalID: -1981942906
+      spriteID: b84056dbdf701ab4a986b80ed4d17145
+      internalID: -1689760419
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_37
+      name: sayo.pocketCuts_29
       rect:
         serializedVersion: 2
-        x: 864
-        y: 1116
-        width: 604
-        height: 568
+        x: 978
+        y: 326
+        width: 302
+        height: 284
       alignment: 9
       pivot: {x: 0.39983442, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bad2084fd11fa224e9687683959bd629
-      internalID: 729854045
+      spriteID: 0de3349ed420a774b973fb0b2a4407c0
+      internalID: -597839080
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_38
+      name: sayo.pocketCuts_30
       rect:
         serializedVersion: 2
-        x: 2696
-        y: 1124
-        width: 600
-        height: 560
+        x: 1804
+        y: 326
+        width: 300
+        height: 280
       alignment: 9
       pivot: {x: 0.40916666, y: 0.007767857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a47e888950fc5b04fae85e05e849b9bf
-      internalID: 655025194
+      spriteID: da144e0eee5f0c943ac2fa6c74eacb72
+      internalID: -228467649
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_39
+      name: sayo.pocketCuts_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 552
-        width: 600
-        height: 556
-      alignment: 9
-      pivot: {x: 0.41416666, y: 0.011420864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8eafcd092a3020045bb055bcc668aa76
-      internalID: -1279188985
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.pocketCuts_40
-      rect:
-        serializedVersion: 2
-        x: 2896
-        y: 560
-        width: 596
-        height: 548
+        x: 218
+        y: 616
+        width: 298
+        height: 274
       alignment: 9
       pivot: {x: 0.420302, y: 0.009762773}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da000b487d2dfa844a123861d483e1c6
-      internalID: -1156876937
+      spriteID: b5e72716e792a7146961142e363a26e1
+      internalID: 938903644
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_41
+      name: sayo.pocketCuts_32
       rect:
         serializedVersion: 2
-        x: 956
-        y: 8
-        width: 592
-        height: 540
+        x: 1524
+        y: 616
+        width: 296
+        height: 270
       alignment: 9
       pivot: {x: 0.4248311, y: 0.008055556}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 081df0af762d6734588fd47ea24c24f8
-      internalID: -2075246196
+      spriteID: fd51c153cc9461945b67a91400186270
+      internalID: -1808756882
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_42
+      name: sayo.pocketCuts_33
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 528
-        height: 544
+        x: 1256
+        y: 616
+        width: 264
+        height: 272
       alignment: 9
       pivot: {x: 0.47632575, y: 0.011672794}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0cbfe9d3fd6c3a841a151e64648f2616
-      internalID: 842336076
+      spriteID: 7048304603d123a44b8f66f6099d3ee5
+      internalID: 979827471
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_43
+      name: sayo.pocketCuts_34
       rect:
         serializedVersion: 2
-        x: 3496
-        y: 560
-        width: 468
-        height: 548
+        x: 520
+        y: 616
+        width: 234
+        height: 274
       alignment: 9
       pivot: {x: 0.52884614, y: 0.007937957}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b98ead33db1a98e4faa78f5a8a6a144a
-      internalID: -1004017159
+      spriteID: 7de57a535c834da439b8f7868a230716
+      internalID: 763856041
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_44
+      name: sayo.pocketCuts_35
       rect:
         serializedVersion: 2
-        x: 3300
-        y: 1124
-        width: 456
-        height: 560
+        x: 2108
+        y: 326
+        width: 228
+        height: 280
       alignment: 9
       pivot: {x: 0.53179824, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0244accbfcb100040a8b53288a3688fe
-      internalID: -1602564465
+      spriteID: 27c9fb74bb5a613408e47cd9045dd6c3
+      internalID: -616930727
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_45
+      name: sayo.pocketCuts_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1112
-        width: 440
-        height: 572
-      alignment: 9
-      pivot: {x: 0.5375, y: 0.009353147}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b9391a4966164d047becfe3bf5684f52
-      internalID: 1048284149
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.pocketCuts_46
-      rect:
-        serializedVersion: 2
-        x: 2300
-        y: 1696
-        width: 424
-        height: 584
+        x: 2860
+        y: 2
+        width: 212
+        height: 292
       alignment: 9
       pivot: {x: 0.5459906, y: 0.009160959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c72f9107af1a0d409a22de53dc7c893
-      internalID: -1454826884
+      spriteID: ea4a0325c9a750f4fa805d8e9c71ddaa
+      internalID: 1515370944
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_47
+      name: sayo.pocketCuts_37
       rect:
         serializedVersion: 2
-        x: 1964
-        y: 2324
-        width: 448
-        height: 600
+        x: 794
+        y: 2
+        width: 224
+        height: 300
       alignment: 9
       pivot: {x: 0.50558037, y: 0.00725}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a916bcfe60fde074396c34fa94c4d5bf
-      internalID: -689621854
+      spriteID: 0323c65927fc9f3418059014db786c32
+      internalID: 732069346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_48
+      name: sayo.pocketCuts_38
       rect:
         serializedVersion: 2
-        x: 392
-        y: 2292
-        width: 404
-        height: 632
+        x: 198
+        y: 2
+        width: 202
+        height: 316
       alignment: 9
       pivot: {x: 0.5655941, y: 0.0084651895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2371adc78b81da46b61732e261b06c4
-      internalID: 1568462729
+      spriteID: ae342eeb8edee2044af64b6bc8cf9cd2
+      internalID: -233086366
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_49
+      name: sayo.pocketCuts_39
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2284
-        width: 384
-        height: 640
+        x: 2
+        y: 2
+        width: 192
+        height: 320
       alignment: 9
       pivot: {x: 0.61848956, y: 0.006796875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af631cf47206d2a4888d6dedca8dd1cc
-      internalID: 1534562793
+      spriteID: 157970bc4fed59d4dbbd8f180ba1b248
+      internalID: -732333320
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.pocketCuts_50
+      name: sayo.pocketCuts_40
       rect:
         serializedVersion: 2
-        x: 800
-        y: 2296
-        width: 388
-        height: 628
-      alignment: 9
-      pivot: {x: 0.6224227, y: 0.0069267517}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b03abaee73e33664f994e09dd9055959
-      internalID: 109807494
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.pocketCuts_51
-      rect:
-        serializedVersion: 2
-        x: 1572
-        y: 2312
-        width: 388
-        height: 612
+        x: 404
+        y: 2
+        width: 194
+        height: 306
       alignment: 9
       pivot: {x: 0.625, y: 0.007107843}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,8 +1020,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 37fadce4bca1cd24fadbb0934eeb284f
-      internalID: -1826856445
+      spriteID: e8e6862f918669a46b12a1cea541c037
+      internalID: 1515558539
       vertices: []
       indices: 
       edges: []
@@ -1291,36 +1062,25 @@ TextureImporter:
       sayo.pocketCuts_19: -978757060
       sayo.pocketCuts_20: -859651004
       sayo.pocketCuts_21: 1376715910
-      sayo.pocketCuts_22: -2136958376
-      sayo.pocketCuts_23: -2005183380
-      sayo.pocketCuts_24: 202016838
-      sayo.pocketCuts_25: 1825873721
-      sayo.pocketCuts_26: 468993318
-      sayo.pocketCuts_27: 348461717
-      sayo.pocketCuts_28: 1554297659
-      sayo.pocketCuts_29: -1661752433
-      sayo.pocketCuts_30: -959694384
-      sayo.pocketCuts_31: -1800777377
-      sayo.pocketCuts_32: -65400540
-      sayo.pocketCuts_33: -2096018176
-      sayo.pocketCuts_34: -1318005232
-      sayo.pocketCuts_35: -231390885
-      sayo.pocketCuts_36: -1981942906
-      sayo.pocketCuts_37: 729854045
-      sayo.pocketCuts_38: 655025194
-      sayo.pocketCuts_39: -1279188985
-      sayo.pocketCuts_40: -1156876937
-      sayo.pocketCuts_41: -2075246196
-      sayo.pocketCuts_42: 842336076
-      sayo.pocketCuts_43: -1004017159
-      sayo.pocketCuts_44: -1602564465
-      sayo.pocketCuts_45: 1048284149
-      sayo.pocketCuts_46: -1454826884
-      sayo.pocketCuts_47: -689621854
-      sayo.pocketCuts_48: 1568462729
-      sayo.pocketCuts_49: 1534562793
-      sayo.pocketCuts_50: 109807494
-      sayo.pocketCuts_51: -1826856445
+      sayo.pocketCuts_22: -1602744807
+      sayo.pocketCuts_23: -142106
+      sayo.pocketCuts_24: 251815072
+      sayo.pocketCuts_25: -1309191991
+      sayo.pocketCuts_26: -310130428
+      sayo.pocketCuts_27: 1268259263
+      sayo.pocketCuts_28: -1689760419
+      sayo.pocketCuts_29: -597839080
+      sayo.pocketCuts_30: -228467649
+      sayo.pocketCuts_31: 938903644
+      sayo.pocketCuts_32: -1808756882
+      sayo.pocketCuts_33: 979827471
+      sayo.pocketCuts_34: 763856041
+      sayo.pocketCuts_35: -616930727
+      sayo.pocketCuts_36: 1515370944
+      sayo.pocketCuts_37: 732069346
+      sayo.pocketCuts_38: -233086366
+      sayo.pocketCuts_39: -732333320
+      sayo.pocketCuts_40: 1515558539
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

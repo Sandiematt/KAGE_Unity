@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: ward.reach_00
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 2420
-        width: 648
-        height: 436
+        x: 1430
+        y: 2
+        width: 324
+        height: 218
       alignment: 9
       pivot: {x: 0.38734567, y: 0.015137615}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: ward.reach_01
       rect:
         serializedVersion: 2
-        x: 4212
-        y: 2428
-        width: 644
-        height: 428
+        x: 2138
+        y: 2
+        width: 322
+        height: 214
       alignment: 9
       pivot: {x: 0.38664597, y: 0.013084112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: ward.reach_02
       rect:
         serializedVersion: 2
-        x: 4124
-        y: 1576
-        width: 644
-        height: 408
+        x: 778
+        y: 860
+        width: 318
+        height: 198
       alignment: 9
-      pivot: {x: 0.38975155, y: 0.01127451}
+      pivot: {x: 0.3962264, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: ward.reach_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 348
-        width: 636
-        height: 396
+        x: 1856
+        y: 860
+        width: 312
+        height: 190
       alignment: 9
-      pivot: {x: 0.3962264, y: 0.016666668}
+      pivot: {x: 0.4054487, y: 0.017368421}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: ward.reach_04
       rect:
         serializedVersion: 2
-        x: 2148
-        y: 364
-        width: 624
-        height: 380
+        x: 2
+        y: 1066
+        width: 304
+        height: 180
       alignment: 9
-      pivot: {x: 0.4054487, y: 0.017368421}
+      pivot: {x: 0.42105263, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: ward.reach_05
       rect:
         serializedVersion: 2
-        x: 3424
-        y: 384
-        width: 608
-        height: 360
+        x: 310
+        y: 1066
+        width: 298
+        height: 172
       alignment: 9
-      pivot: {x: 0.42105263, y: 0.01}
+      pivot: {x: 0.43288592, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: ward.reach_06
       rect:
         serializedVersion: 2
-        x: 4036
-        y: 400
-        width: 596
-        height: 344
+        x: 612
+        y: 1066
+        width: 290
+        height: 170
       alignment: 9
-      pivot: {x: 0.43288592, y: 0.010465116}
+      pivot: {x: 0.4448276, y: 0.022352941}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: ward.reach_07
       rect:
         serializedVersion: 2
-        x: 4636
-        y: 404
-        width: 588
-        height: 340
+        x: 906
+        y: 1066
+        width: 282
+        height: 168
       alignment: 9
-      pivot: {x: 0.44047618, y: 0.010588235}
+      pivot: {x: 0.4503546, y: 0.022619048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: ward.reach_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 580
-        height: 340
+        x: 1192
+        y: 1066
+        width: 278
+        height: 166
       alignment: 9
-      pivot: {x: 0.4448276, y: 0.022352941}
+      pivot: {x: 0.44244605, y: 0.019879518}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: ward.reach_09
       rect:
         serializedVersion: 2
-        x: 588
-        y: 8
-        width: 564
-        height: 336
+        x: 1474
+        y: 1066
+        width: 268
+        height: 164
       alignment: 9
-      pivot: {x: 0.4503546, y: 0.022619048}
+      pivot: {x: 0.43283582, y: 0.023170732}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: ward.reach_10
       rect:
         serializedVersion: 2
-        x: 1156
-        y: 12
-        width: 556
-        height: 332
+        x: 1746
+        y: 1066
+        width: 266
+        height: 164
       alignment: 9
-      pivot: {x: 0.44244605, y: 0.019879518}
+      pivot: {x: 0.42669174, y: 0.026219511}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: ward.reach_11
       rect:
         serializedVersion: 2
-        x: 1716
-        y: 12
-        width: 548
-        height: 332
+        x: 2016
+        y: 1066
+        width: 262
+        height: 164
       alignment: 9
-      pivot: {x: 0.4361314, y: 0.028915662}
+      pivot: {x: 0.4274809, y: 0.029268293}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: ward.reach_12
       rect:
         serializedVersion: 2
-        x: 2268
-        y: 16
-        width: 536
-        height: 328
+        x: 2282
+        y: 1066
+        width: 260
+        height: 164
       alignment: 9
-      pivot: {x: 0.43283582, y: 0.023170732}
+      pivot: {x: 0.42692307, y: 0.029268293}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: ward.reach_13
       rect:
         serializedVersion: 2
-        x: 2808
-        y: 16
-        width: 532
-        height: 328
+        x: 2172
+        y: 860
+        width: 322
+        height: 184
       alignment: 9
-      pivot: {x: 0.42669174, y: 0.026219511}
+      pivot: {x: 0.39751554, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: ward.reach_14
       rect:
         serializedVersion: 2
-        x: 3344
-        y: 16
-        width: 524
-        height: 328
+        x: 1642
+        y: 226
+        width: 390
+        height: 208
       alignment: 9
-      pivot: {x: 0.4274809, y: 0.029268293}
+      pivot: {x: 0.35897437, y: 0.015865386}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: ward.reach_15
       rect:
         serializedVersion: 2
-        x: 3872
-        y: 16
-        width: 520
-        height: 328
+        x: 822
+        y: 226
+        width: 412
+        height: 208
       alignment: 9
-      pivot: {x: 0.42692307, y: 0.029268293}
+      pivot: {x: 0.342233, y: 0.013461539}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: ward.reach_16
       rect:
         serializedVersion: 2
-        x: 4396
-        y: 16
-        width: 516
-        height: 328
+        x: 2036
+        y: 226
+        width: 424
+        height: 206
       alignment: 9
-      pivot: {x: 0.42635658, y: 0.032317072}
+      pivot: {x: 0.3561321, y: 0.013592233}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: ward.reach_17
       rect:
         serializedVersion: 2
-        x: 2776
-        y: 376
-        width: 644
-        height: 368
+        x: 1220
+        y: 442
+        width: 448
+        height: 204
       alignment: 9
-      pivot: {x: 0.39751554, y: 0.0125}
+      pivot: {x: 0.36495537, y: 0.01127451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: ward.reach_18
       rect:
         serializedVersion: 2
-        x: 804
-        y: 1996
-        width: 780
-        height: 416
+        x: 1672
+        y: 442
+        width: 446
+        height: 204
       alignment: 9
-      pivot: {x: 0.35897437, y: 0.015865386}
+      pivot: {x: 0.36210763, y: 0.01127451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: ward.reach_19
       rect:
         serializedVersion: 2
-        x: 1588
-        y: 1996
-        width: 824
-        height: 416
+        x: 2122
+        y: 442
+        width: 442
+        height: 204
       alignment: 9
-      pivot: {x: 0.342233, y: 0.013461539}
+      pivot: {x: 0.35746607, y: 0.01127451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: ward.reach_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1572
-        width: 848
-        height: 412
+        x: 2
+        y: 652
+        width: 438
+        height: 204
       alignment: 9
-      pivot: {x: 0.3561321, y: 0.013592233}
+      pivot: {x: 0.35045663, y: 0.01127451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: ward.reach_21
       rect:
         serializedVersion: 2
-        x: 4772
-        y: 1576
-        width: 872
-        height: 408
+        x: 444
+        y: 652
+        width: 430
+        height: 204
       alignment: 9
-      pivot: {x: 0.3646789, y: 0.00882353}
+      pivot: {x: 0.34069768, y: 0.01127451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,142 +612,10 @@ TextureImporter:
       name: ward.reach_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1160
-        width: 896
-        height: 408
-      alignment: 9
-      pivot: {x: 0.36495537, y: 0.01127451}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0c074c6b02f87e40baabb9504797e73
-      internalID: -504831147
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.reach_23
-      rect:
-        serializedVersion: 2
-        x: 904
-        y: 1160
-        width: 892
-        height: 408
-      alignment: 9
-      pivot: {x: 0.36210763, y: 0.01127451}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 723a7502feadacb4f88e9a1375df8f99
-      internalID: -1157933480
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.reach_24
-      rect:
-        serializedVersion: 2
-        x: 1800
-        y: 1160
-        width: 884
-        height: 408
-      alignment: 9
-      pivot: {x: 0.35746607, y: 0.01127451}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2af4ae73ab71ae4449a6b443484d7aa1
-      internalID: 2121336960
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.reach_25
-      rect:
-        serializedVersion: 2
-        x: 2688
-        y: 1160
-        width: 876
-        height: 408
-      alignment: 9
-      pivot: {x: 0.35045663, y: 0.01127451}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1869a19d828aab145be5d8dfd051e1a6
-      internalID: 1675235529
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.reach_26
-      rect:
-        serializedVersion: 2
-        x: 3568
-        y: 1160
-        width: 868
-        height: 408
-      alignment: 9
-      pivot: {x: 0.34562212, y: 0.01127451}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1b1f7ba813aacb2428d92ce2e24699b0
-      internalID: -1751832
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.reach_27
-      rect:
-        serializedVersion: 2
-        x: 4440
-        y: 1160
-        width: 860
-        height: 408
-      alignment: 9
-      pivot: {x: 0.34069768, y: 0.01127451}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8d6446cedb32483479ed7024d9ba3128
-      internalID: -1252244733
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.reach_28
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 748
-        width: 852
-        height: 408
+        x: 878
+        y: 652
+        width: 426
+        height: 204
       alignment: 9
       pivot: {x: 0.33568075, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44b0be16b0962784dacd2f24404b0f0f
-      internalID: -113025342
+      spriteID: 1db2d99de9f61c744a39317845d560cb
+      internalID: 624345715
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_29
+      name: ward.reach_23
       rect:
         serializedVersion: 2
-        x: 860
-        y: 748
-        width: 848
-        height: 408
+        x: 1308
+        y: 652
+        width: 424
+        height: 204
       alignment: 9
       pivot: {x: 0.32900944, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5bda20b3699413a418ff03e170adc45a
-      internalID: -120366923
+      spriteID: 951f0a18292f90749b062b53d036a416
+      internalID: -1941552537
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_30
+      name: ward.reach_24
       rect:
         serializedVersion: 2
-        x: 856
-        y: 1572
-        width: 840
-        height: 412
+        x: 2
+        y: 442
+        width: 420
+        height: 206
       alignment: 9
       pivot: {x: 0.325, y: 0.016019417}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d0af10f2561ccd4f800dc5f4076b0ec
-      internalID: -1499105447
+      spriteID: 29e4f6e6950f2014caad130bcc0df649
+      internalID: 1713576499
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_31
+      name: ward.reach_25
       rect:
         serializedVersion: 2
-        x: 1700
-        y: 1572
-        width: 840
-        height: 412
-      alignment: 9
-      pivot: {x: 0.32380953, y: 0.016019417}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 69252c76ba9b15545abcd096197041a5
-      internalID: -250568683
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.reach_32
-      rect:
-        serializedVersion: 2
-        x: 2544
-        y: 1572
-        width: 836
-        height: 412
+        x: 426
+        y: 442
+        width: 418
+        height: 206
       alignment: 9
       pivot: {x: 0.32057416, y: 0.016019417}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 86cc916a97d480b4ab5cb6b5fc11f61d
-      internalID: 1895581140
+      spriteID: 2a636aff8c2e9fb4b8b305b6f588e72b
+      internalID: 389610514
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_33
+      name: ward.reach_26
       rect:
         serializedVersion: 2
-        x: 2416
-        y: 1996
-        width: 828
-        height: 416
+        x: 404
+        y: 226
+        width: 414
+        height: 208
       alignment: 9
       pivot: {x: 0.3164251, y: 0.011057693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ebde697ca2f38aa48ad6e9c3d0ee1b02
-      internalID: -2025102039
+      spriteID: 2fd23cbf9b560664d93ff059ae10b84b
+      internalID: 1409258792
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_34
+      name: ward.reach_27
       rect:
         serializedVersion: 2
-        x: 3248
-        y: 1996
-        width: 808
-        height: 416
-      alignment: 9
-      pivot: {x: 0.31930694, y: 0.008653847}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 448cada5f7ca7f24692a2d1cc102a91d
-      internalID: 812545369
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.reach_35
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1988
-        width: 796
-        height: 424
+        x: 2
+        y: 226
+        width: 398
+        height: 212
       alignment: 9
       pivot: {x: 0.31532663, y: 0.015566038}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73f5975d388eba2469ccf2b1c9b4aa41
-      internalID: 363844410
+      spriteID: d0c0ffa80738efb45aac06a845d1190b
+      internalID: 1991113332
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_36
+      name: ward.reach_28
       rect:
         serializedVersion: 2
-        x: 4060
-        y: 1996
-        width: 800
-        height: 416
+        x: 1238
+        y: 226
+        width: 400
+        height: 208
       alignment: 9
       pivot: {x: 0.315, y: 0.008653847}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd80283e884bc7b42bd74ee316626f5f
-      internalID: 2078588111
+      spriteID: 879140561ab537d4d852967bb8281bbd
+      internalID: -1336766781
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_37
+      name: ward.reach_29
       rect:
         serializedVersion: 2
-        x: 3244
-        y: 752
-        width: 792
-        height: 404
+        x: 2
+        y: 860
+        width: 396
+        height: 202
       alignment: 9
       pivot: {x: 0.3320707, y: 0.013861386}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 126b506e512b70543b3453a91e97f63e
-      internalID: -1681722866
+      spriteID: fd82b044d0b4b05489b9d7a3d6082077
+      internalID: -913914581
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_38
+      name: ward.reach_30
       rect:
         serializedVersion: 2
-        x: 1712
-        y: 748
-        width: 780
-        height: 408
+        x: 1736
+        y: 652
+        width: 390
+        height: 204
       alignment: 9
       pivot: {x: 0.3525641, y: 0.01127451}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6c53e674fdb52447bed5e2e6103b767
-      internalID: -2071619840
+      spriteID: 742de96008c33374da3fe3f0ab86d70f
+      internalID: 1469754096
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_39
+      name: ward.reach_31
       rect:
         serializedVersion: 2
-        x: 4040
-        y: 752
-        width: 768
-        height: 404
-      alignment: 9
-      pivot: {x: 0.36328125, y: 0.008910891}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 589011fe0c308a345834c64685a8940f
-      internalID: 920464304
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.reach_40
-      rect:
-        serializedVersion: 2
-        x: 644
-        y: 352
-        width: 756
-        height: 392
+        x: 1100
+        y: 860
+        width: 378
+        height: 196
       alignment: 9
       pivot: {x: 0.37037036, y: 0.009183673}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91c9eea01d4d57e44a217f33834dfb2b
-      internalID: 1629388568
+      spriteID: 02c1e14a4d790154bb51000431f80890
+      internalID: -523518912
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_41
+      name: ward.reach_32
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 356
-        width: 740
-        height: 388
+        x: 1482
+        y: 860
+        width: 370
+        height: 194
       alignment: 9
       pivot: {x: 0.37567568, y: 0.0092783505}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a42ad84ec5ea87646997a0dbc7e279e3
-      internalID: 2067723052
+      spriteID: d37b18c90a5d68a4ba1904a17a5096b3
+      internalID: 1993536977
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_42
+      name: ward.reach_33
       rect:
         serializedVersion: 2
-        x: 4812
-        y: 752
-        width: 744
-        height: 404
+        x: 402
+        y: 860
+        width: 372
+        height: 202
       alignment: 9
       pivot: {x: 0.3830645, y: 0.016336633}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dea2f306a6a43944388a281b70dc93c2
-      internalID: 834566835
+      spriteID: d4332efaaf602ca4aa1347b3340ad471
+      internalID: 1584390778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_43
+      name: ward.reach_34
       rect:
         serializedVersion: 2
-        x: 2496
-        y: 748
-        width: 744
-        height: 408
+        x: 2130
+        y: 652
+        width: 372
+        height: 204
       alignment: 9
       pivot: {x: 0.38709676, y: 0.01127451}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bcd4ee45a331c954e8fdb141bc3b433d
-      internalID: 208034616
+      spriteID: f1617608b58d8964ba82b0ffca4c851e
+      internalID: -1048665845
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_44
+      name: ward.reach_35
       rect:
         serializedVersion: 2
-        x: 3384
-        y: 1572
-        width: 736
-        height: 412
+        x: 848
+        y: 442
+        width: 368
+        height: 206
       alignment: 9
       pivot: {x: 0.39673913, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67e9973b4997a6b4e9a6a913172abdc3
-      internalID: 1372564413
+      spriteID: 843d54e17ae0e8f4dad25b1615ae3d08
+      internalID: -1060925113
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_45
+      name: ward.reach_36
       rect:
         serializedVersion: 2
-        x: 4864
-        y: 1996
-        width: 732
-        height: 416
-      alignment: 9
-      pivot: {x: 0.4057377, y: 0.013461539}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2d19f292cdbc64d4b9c9e0733388d3b5
-      internalID: 4214674
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.reach_46
-      rect:
-        serializedVersion: 2
-        x: 4860
-        y: 2428
-        width: 752
-        height: 428
+        x: 1758
+        y: 2
+        width: 376
+        height: 214
       alignment: 9
       pivot: {x: 0.44414893, y: 0.008411215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c35b8e5c7c14cd14ca07a80ea8ce98bc
-      internalID: 449670669
+      spriteID: bc200dfb6120767488ba64c3fd1d4787
+      internalID: -1533934346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_47
+      name: ward.reach_37
       rect:
         serializedVersion: 2
-        x: 2060
-        y: 2420
-        width: 748
-        height: 436
+        x: 348
+        y: 2
+        width: 374
+        height: 218
       alignment: 9
       pivot: {x: 0.45989305, y: 0.015137615}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 894108291b0636a49abe4ebacfd8aa78
-      internalID: -428900272
+      spriteID: 62e59afe44b72db439eae6de528ee664
+      internalID: 218725336
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_48
+      name: ward.reach_38
       rect:
         serializedVersion: 2
-        x: 2812
-        y: 2420
-        width: 732
-        height: 436
+        x: 726
+        y: 2
+        width: 366
+        height: 218
       alignment: 9
       pivot: {x: 0.45901638, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0d948c7fedd89d4da3d03dd58ac51a4
-      internalID: -1547505448
+      spriteID: ac8c22994ddad694697221739f2933e0
+      internalID: -81067631
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_49
+      name: ward.reach_39
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2416
-        width: 712
-        height: 440
-      alignment: 9
-      pivot: {x: 0.44101125, y: 0.015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f7ddcd4fe35b7ce44971b3e76a235b77
-      internalID: -1481328257
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.reach_50
-      rect:
-        serializedVersion: 2
-        x: 720
-        y: 2416
-        width: 684
-        height: 440
+        x: 2
+        y: 2
+        width: 342
+        height: 220
       alignment: 9
       pivot: {x: 0.41959065, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28906e98503e320438e1e36957db96ae
-      internalID: 553101477
+      spriteID: 1d8c6cf93b274364fbe906ba05a77f9e
+      internalID: 1413984645
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.reach_51
+      name: ward.reach_40
       rect:
         serializedVersion: 2
-        x: 3548
-        y: 2420
-        width: 660
-        height: 436
+        x: 1096
+        y: 2
+        width: 330
+        height: 218
       alignment: 9
       pivot: {x: 0.40151516, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,8 +1020,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 726a469cd7a21f1419c5217de26f0b7a
-      internalID: 910384381
+      spriteID: 6be8c8d5a8f63364c8f39ca8a396f956
+      internalID: -803562318
       vertices: []
       indices: 
       edges: []
@@ -1291,36 +1062,25 @@ TextureImporter:
       ward.reach_19: -614215856
       ward.reach_20: 2096820706
       ward.reach_21: 1430699888
-      ward.reach_22: -504831147
-      ward.reach_23: -1157933480
-      ward.reach_24: 2121336960
-      ward.reach_25: 1675235529
-      ward.reach_26: -1751832
-      ward.reach_27: -1252244733
-      ward.reach_28: -113025342
-      ward.reach_29: -120366923
-      ward.reach_30: -1499105447
-      ward.reach_31: -250568683
-      ward.reach_32: 1895581140
-      ward.reach_33: -2025102039
-      ward.reach_34: 812545369
-      ward.reach_35: 363844410
-      ward.reach_36: 2078588111
-      ward.reach_37: -1681722866
-      ward.reach_38: -2071619840
-      ward.reach_39: 920464304
-      ward.reach_40: 1629388568
-      ward.reach_41: 2067723052
-      ward.reach_42: 834566835
-      ward.reach_43: 208034616
-      ward.reach_44: 1372564413
-      ward.reach_45: 4214674
-      ward.reach_46: 449670669
-      ward.reach_47: -428900272
-      ward.reach_48: -1547505448
-      ward.reach_49: -1481328257
-      ward.reach_50: 553101477
-      ward.reach_51: 910384381
+      ward.reach_22: 624345715
+      ward.reach_23: -1941552537
+      ward.reach_24: 1713576499
+      ward.reach_25: 389610514
+      ward.reach_26: 1409258792
+      ward.reach_27: 1991113332
+      ward.reach_28: -1336766781
+      ward.reach_29: -913914581
+      ward.reach_30: 1469754096
+      ward.reach_31: -523518912
+      ward.reach_32: 1993536977
+      ward.reach_33: 1584390778
+      ward.reach_34: -1048665845
+      ward.reach_35: -1060925113
+      ward.reach_36: -1533934346
+      ward.reach_37: 218725336
+      ward.reach_38: -81067631
+      ward.reach_39: 1413984645
+      ward.reach_40: -803562318
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

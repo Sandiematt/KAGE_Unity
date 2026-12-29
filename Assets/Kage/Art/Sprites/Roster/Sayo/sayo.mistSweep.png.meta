@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: sayo.mistSweep_00
       rect:
         serializedVersion: 2
-        x: 2384
-        y: 1968
-        width: 376
-        height: 612
+        x: 990
+        y: 2
+        width: 188
+        height: 306
       alignment: 9
       pivot: {x: 0.63164896, y: 0.0054738563}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: sayo.mistSweep_01
       rect:
         serializedVersion: 2
-        x: 3132
-        y: 2000
-        width: 420
-        height: 580
+        x: 1182
+        y: 2
+        width: 210
+        height: 290
       alignment: 9
       pivot: {x: 0.52261907, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: sayo.mistSweep_02
       rect:
         serializedVersion: 2
-        x: 3556
-        y: 2016
-        width: 420
-        height: 564
+        x: 1584
+        y: 2
+        width: 228
+        height: 274
       alignment: 9
-      pivot: {x: 0.5011905, y: 0.007712766}
+      pivot: {x: 0.43969297, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: sayo.mistSweep_03
       rect:
         serializedVersion: 2
-        x: 376
-        y: 1388
-        width: 456
-        height: 548
+        x: 2
+        y: 326
+        width: 272
+        height: 254
       alignment: 9
-      pivot: {x: 0.43969297, y: 0.0061131385}
+      pivot: {x: 0.46047795, y: 0.010531496}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: sayo.mistSweep_04
       rect:
         serializedVersion: 2
-        x: 1220
-        y: 1428
-        width: 544
-        height: 508
+        x: 1168
+        y: 584
+        width: 290
+        height: 224
       alignment: 9
-      pivot: {x: 0.46047795, y: 0.010531496}
+      pivot: {x: 0.47327587, y: 0.0074776784}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: sayo.mistSweep_05
       rect:
         serializedVersion: 2
-        x: 476
-        y: 444
-        width: 580
-        height: 448
+        x: 1246
+        y: 824
+        width: 294
+        height: 212
       alignment: 9
-      pivot: {x: 0.47327587, y: 0.0074776784}
+      pivot: {x: 0.48214287, y: 0.010259434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: sayo.mistSweep_06
       rect:
         serializedVersion: 2
-        x: 2812
-        y: 456
-        width: 584
-        height: 436
+        x: 1790
+        y: 824
+        width: 300
+        height: 202
       alignment: 9
-      pivot: {x: 0.47859588, y: 0.009977064}
+      pivot: {x: 0.48916668, y: 0.010767327}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: sayo.mistSweep_07
       rect:
         serializedVersion: 2
-        x: 2492
-        y: 12
-        width: 588
-        height: 424
+        x: 1544
+        y: 824
+        width: 242
+        height: 210
       alignment: 9
-      pivot: {x: 0.48214287, y: 0.010259434}
+      pivot: {x: 0.37913224, y: -0.001547619}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: sayo.mistSweep_08
       rect:
         serializedVersion: 2
-        x: 3572
-        y: 32
-        width: 600
-        height: 404
+        x: 1000
+        y: 824
+        width: 242
+        height: 214
       alignment: 9
-      pivot: {x: 0.48916668, y: 0.010767327}
+      pivot: {x: 0.375, y: 0.014836448}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: sayo.mistSweep_09
       rect:
         serializedVersion: 2
-        x: 3084
-        y: 16
-        width: 484
-        height: 420
+        x: 1798
+        y: 584
+        width: 238
+        height: 220
       alignment: 9
-      pivot: {x: 0.37913224, y: -0.001547619}
+      pivot: {x: 0.36869746, y: 0.0121590905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: sayo.mistSweep_10
       rect:
         serializedVersion: 2
-        x: 1344
-        y: 8
-        width: 484
-        height: 428
+        x: 298
+        y: 584
+        width: 240
+        height: 236
       alignment: 9
-      pivot: {x: 0.375, y: 0.014836448}
+      pivot: {x: 0.33854166, y: -0.0077330507}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: sayo.mistSweep_11
       rect:
         serializedVersion: 2
-        x: 2332
-        y: 452
-        width: 476
-        height: 440
+        x: 2
+        y: 584
+        width: 292
+        height: 236
       alignment: 9
-      pivot: {x: 0.36869746, y: 0.0121590905}
+      pivot: {x: 0.39297944, y: 0.011334746}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: sayo.mistSweep_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 440
-        width: 468
-        height: 452
+        x: 1750
+        y: 326
+        width: 294
+        height: 236
       alignment: 9
-      pivot: {x: 0.34508547, y: 0.0074115046}
+      pivot: {x: 0.3920068, y: 0.009216102}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: sayo.mistSweep_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 896
-        width: 480
-        height: 472
+        x: 1450
+        y: 326
+        width: 296
+        height: 236
       alignment: 9
-      pivot: {x: 0.33854166, y: -0.0077330507}
+      pivot: {x: 0.3910473, y: 0.011334746}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: sayo.mistSweep_14
       rect:
         serializedVersion: 2
-        x: 488
-        y: 896
-        width: 584
-        height: 472
+        x: 1146
+        y: 326
+        width: 300
+        height: 238
       alignment: 9
-      pivot: {x: 0.39297944, y: 0.011334746}
+      pivot: {x: 0.38416666, y: 0.013340336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: sayo.mistSweep_15
       rect:
         serializedVersion: 2
-        x: 1076
-        y: 896
-        width: 588
-        height: 472
+        x: 838
+        y: 326
+        width: 304
+        height: 238
       alignment: 9
-      pivot: {x: 0.3920068, y: 0.009216102}
+      pivot: {x: 0.3774671, y: 0.007037815}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,98 +480,10 @@ TextureImporter:
       name: sayo.mistSweep_16
       rect:
         serializedVersion: 2
-        x: 1668
-        y: 896
-        width: 592
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3910473, y: 0.009216102}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 53648e32c363b504ca14172fa26f0929
-      internalID: -105278613
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.mistSweep_17
-      rect:
-        serializedVersion: 2
-        x: 2264
-        y: 896
-        width: 592
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3910473, y: 0.011334746}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1f8be878805ec1940af37eb4e6cc3777
-      internalID: 1279516979
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.mistSweep_18
-      rect:
-        serializedVersion: 2
-        x: 2260
-        y: 1460
-        width: 600
-        height: 476
-      alignment: 9
-      pivot: {x: 0.38416666, y: 0.013340336}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b1c32573ae59b0545ae5d608118f13a2
-      internalID: -1629759083
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.mistSweep_19
-      rect:
-        serializedVersion: 2
-        x: 2864
-        y: 1460
-        width: 608
-        height: 476
-      alignment: 9
-      pivot: {x: 0.3774671, y: 0.007037815}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4715a48a5b3ff07489992d8b9e5fcf05
-      internalID: -478399192
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.mistSweep_20
-      rect:
-        serializedVersion: 2
-        x: 3476
-        y: 1460
-        width: 616
-        height: 476
+        x: 526
+        y: 326
+        width: 308
+        height: 238
       alignment: 9
       pivot: {x: 0.3758117, y: 0.009138656}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e23fe15f557afc44890435484d6d5251
-      internalID: -476405657
+      spriteID: 28603b82d41d60f419451aed047b37db
+      internalID: -1321373198
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_21
+      name: sayo.mistSweep_17
       rect:
         serializedVersion: 2
-        x: 2860
-        y: 900
-        width: 636
-        height: 468
+        x: 542
+        y: 584
+        width: 318
+        height: 234
       alignment: 9
       pivot: {x: 0.3922956, y: 0.0071581197}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62b8a0e07380fba4d937d4c5df6ae821
-      internalID: -1240293947
+      spriteID: cb07dc32a4dcef540b16d98eeaedc431
+      internalID: 1859764232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_22
+      name: sayo.mistSweep_18
       rect:
         serializedVersion: 2
-        x: 3500
-        y: 908
-        width: 656
-        height: 460
-      alignment: 9
-      pivot: {x: 0.4047256, y: 0.013804348}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f50aa3f21eacb444fad40fe5908bb526
-      internalID: 1503386600
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.mistSweep_23
-      rect:
-        serializedVersion: 2
-        x: 1664
-        y: 448
-        width: 664
-        height: 444
+        x: 1462
+        y: 584
+        width: 332
+        height: 222
       alignment: 9
       pivot: {x: 0.4134036, y: 0.012049549}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d830c903b7906394ebf11ef826568556
-      internalID: -2082747290
+      spriteID: 99f6e4e7510fde6498a87a51f91cdc28
+      internalID: -1563850022
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_24
+      name: sayo.mistSweep_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 668
-        height: 432
+        x: 326
+        y: 824
+        width: 334
+        height: 216
       alignment: 9
       pivot: {x: 0.41541916, y: 0.014699074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48e225539e37fef44a4316e7c29b6787
-      internalID: 1488126293
+      spriteID: 4141782eab115bf47acb2876eff098f2
+      internalID: 515936883
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_25
+      name: sayo.mistSweep_20
       rect:
         serializedVersion: 2
-        x: 676
-        y: 4
-        width: 664
-        height: 432
+        x: 664
+        y: 824
+        width: 332
+        height: 216
       alignment: 9
       pivot: {x: 0.4118976, y: 0.014699074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 456d450737355a6429ca4a0acf138fb1
-      internalID: -1543036551
+      spriteID: c942b2fb4dc71d54f8de9654dbf78232
+      internalID: 106437462
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_26
+      name: sayo.mistSweep_21
       rect:
         serializedVersion: 2
-        x: 1832
-        y: 8
-        width: 656
-        height: 428
-      alignment: 9
-      pivot: {x: 0.4077744, y: 0.010163551}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5c3a7aa70f10ba84682f6fc6c8c58d84
-      internalID: -991472781
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.mistSweep_27
-      rect:
-        serializedVersion: 2
-        x: 3400
-        y: 456
-        width: 640
-        height: 436
+        x: 2
+        y: 824
+        width: 320
+        height: 218
       alignment: 9
       pivot: {x: 0.39140624, y: 0.009977064}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e5026032353aae419089ff609e68d85
-      internalID: 379968501
+      spriteID: 1be725212e6cb0b44b972b7a466af940
+      internalID: 1854602015
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_28
+      name: sayo.mistSweep_22
       rect:
         serializedVersion: 2
-        x: 1060
-        y: 444
-        width: 600
-        height: 448
+        x: 864
+        y: 584
+        width: 300
+        height: 224
       alignment: 9
       pivot: {x: 0.38416666, y: 0.011941965}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f7bb232d9ca9e204c8452704942aadde
-      internalID: -1833638097
+      spriteID: 120310a983ffc1b4e89e25c89736b127
+      internalID: 2020078186
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_29
+      name: sayo.mistSweep_23
       rect:
         serializedVersion: 2
-        x: 1768
-        y: 1456
-        width: 488
-        height: 480
+        x: 278
+        y: 326
+        width: 244
+        height: 240
       alignment: 9
       pivot: {x: 0.4293033, y: 0.0090625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bfbadea0bc7ff8d4dbfcf1d649534bc0
-      internalID: 1575293713
+      spriteID: 355a93d8ea4e18c4c91fdcf8aff50721
+      internalID: 1765570559
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_30
+      name: sayo.mistSweep_24
       rect:
         serializedVersion: 2
-        x: 836
-        y: 1408
-        width: 380
-        height: 528
+        x: 1816
+        y: 2
+        width: 190
+        height: 264
       alignment: 9
       pivot: {x: 0.5144737, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5c3d5117905fde4d85910ee863558a0
-      internalID: 696575437
+      spriteID: 6307e7a8c816b12498a251b2dd75cdff
+      internalID: 1606638202
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_31
+      name: sayo.mistSweep_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1372
-        width: 368
-        height: 564
+        x: 1396
+        y: 2
+        width: 184
+        height: 282
       alignment: 9
       pivot: {x: 0.50407606, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 79bb5c9862858f7458de123aa65cdadb
-      internalID: 1060934614
+      spriteID: 12220d037ca0e8f4ca00f824acfc343b
+      internalID: 1982699068
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_32
+      name: sayo.mistSweep_26
       rect:
         serializedVersion: 2
-        x: 2764
-        y: 1980
-        width: 364
-        height: 600
-      alignment: 9
-      pivot: {x: 0.50137365, y: 0.010583334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7a974ab243bcbfb45ba785cab8f48f43
-      internalID: 21035701
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.mistSweep_33
-      rect:
-        serializedVersion: 2
-        x: 1644
-        y: 1964
-        width: 336
-        height: 616
+        x: 818
+        y: 2
+        width: 168
+        height: 308
       alignment: 9
       pivot: {x: 0.56994045, y: 0.007061688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28e4b033e23032540895b13c7d65e4a2
-      internalID: 727901827
+      spriteID: 3c28f34ec302efd488fd360ffabab9e5
+      internalID: -1287043196
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_34
+      name: sayo.mistSweep_27
       rect:
         serializedVersion: 2
-        x: 888
-        y: 1952
-        width: 328
-        height: 628
+        x: 448
+        y: 2
+        width: 164
+        height: 314
       alignment: 9
       pivot: {x: 0.61737806, y: 0.0069267517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6eccf04c062cf5c4abfc4e15b0395a60
-      internalID: 2124761431
+      spriteID: 77133611c1fe8784090b0be85507b160
+      internalID: 962006442
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_35
+      name: sayo.mistSweep_28
       rect:
         serializedVersion: 2
-        x: 440
-        y: 1948
-        width: 444
-        height: 632
+        x: 222
+        y: 2
+        width: 222
+        height: 316
       alignment: 9
       pivot: {x: 0.4966216, y: 0.005300633}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ed62a8d651a6de438ebd0882b5f0b73
-      internalID: -1974323925
+      spriteID: 96fe8a8d73f3b344f8b6e052acf418b5
+      internalID: -1967655621
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_36
+      name: sayo.mistSweep_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1940
-        width: 432
-        height: 640
+        x: 2
+        y: 2
+        width: 216
+        height: 320
       alignment: 9
       pivot: {x: 0.5983796, y: 0.009921875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 805d3930fb78c244ba25c1059ef63ddc
-      internalID: 814103849
+      spriteID: e4ca16e6f42837940b857ea3ad53ebb4
+      internalID: -497974773
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.mistSweep_37
+      name: sayo.mistSweep_30
       rect:
         serializedVersion: 2
-        x: 1220
-        y: 1952
-        width: 420
-        height: 628
-      alignment: 9
-      pivot: {x: 0.66071427, y: 0.0069267517}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ebbc143de361c8b45af96eabe9a13050
-      internalID: -1863307417
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.mistSweep_38
-      rect:
-        serializedVersion: 2
-        x: 1984
-        y: 1964
-        width: 396
-        height: 616
+        x: 616
+        y: 2
+        width: 198
+        height: 308
       alignment: 9
       pivot: {x: 0.6527778, y: 0.010308442}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,8 +800,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d151a63426e9d64e87fefaae0e7e948
-      internalID: -2041795326
+      spriteID: aaadf5f10481d2d418ba2995e79b9c24
+      internalID: 667057217
       vertices: []
       indices: 
       edges: []
@@ -999,29 +836,21 @@ TextureImporter:
       sayo.mistSweep_13: -38058287
       sayo.mistSweep_14: -30938690
       sayo.mistSweep_15: 389255740
-      sayo.mistSweep_16: -105278613
-      sayo.mistSweep_17: 1279516979
-      sayo.mistSweep_18: -1629759083
-      sayo.mistSweep_19: -478399192
-      sayo.mistSweep_20: -476405657
-      sayo.mistSweep_21: -1240293947
-      sayo.mistSweep_22: 1503386600
-      sayo.mistSweep_23: -2082747290
-      sayo.mistSweep_24: 1488126293
-      sayo.mistSweep_25: -1543036551
-      sayo.mistSweep_26: -991472781
-      sayo.mistSweep_27: 379968501
-      sayo.mistSweep_28: -1833638097
-      sayo.mistSweep_29: 1575293713
-      sayo.mistSweep_30: 696575437
-      sayo.mistSweep_31: 1060934614
-      sayo.mistSweep_32: 21035701
-      sayo.mistSweep_33: 727901827
-      sayo.mistSweep_34: 2124761431
-      sayo.mistSweep_35: -1974323925
-      sayo.mistSweep_36: 814103849
-      sayo.mistSweep_37: -1863307417
-      sayo.mistSweep_38: -2041795326
+      sayo.mistSweep_16: -1321373198
+      sayo.mistSweep_17: 1859764232
+      sayo.mistSweep_18: -1563850022
+      sayo.mistSweep_19: 515936883
+      sayo.mistSweep_20: 106437462
+      sayo.mistSweep_21: 1854602015
+      sayo.mistSweep_22: 2020078186
+      sayo.mistSweep_23: 1765570559
+      sayo.mistSweep_24: 1606638202
+      sayo.mistSweep_25: 1982699068
+      sayo.mistSweep_26: -1287043196
+      sayo.mistSweep_27: 962006442
+      sayo.mistSweep_28: -1967655621
+      sayo.mistSweep_29: -497974773
+      sayo.mistSweep_30: 667057217
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

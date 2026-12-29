@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: cleaver.overhead_00
       rect:
         serializedVersion: 2
-        x: 2248
-        y: 1080
-        width: 572
-        height: 568
+        x: 848
+        y: 718
+        width: 286
+        height: 284
       alignment: 9
       pivot: {x: 0.28933567, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: cleaver.overhead_01
       rect:
         serializedVersion: 2
-        x: 2264
-        y: 2244
-        width: 388
-        height: 700
+        x: 2656
+        y: 2
+        width: 194
+        height: 350
       alignment: 9
       pivot: {x: 0.38530928, y: 0.004785714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: cleaver.overhead_02
       rect:
         serializedVersion: 2
-        x: 356
-        y: 2988
-        width: 324
-        height: 768
+        x: 180
+        y: 2
+        width: 204
+        height: 366
       alignment: 9
-      pivot: {x: 0.43055555, y: 0.0069661457}
+      pivot: {x: 0.51348037, y: 0.007308743}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: cleaver.overhead_03
       rect:
         serializedVersion: 2
-        x: 684
-        y: 3024
-        width: 408
-        height: 732
+        x: 388
+        y: 2
+        width: 214
+        height: 358
       alignment: 9
-      pivot: {x: 0.51348037, y: 0.007308743}
+      pivot: {x: 0.5432243, y: 0.004678771}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: cleaver.overhead_04
       rect:
         serializedVersion: 2
-        x: 1628
-        y: 3040
-        width: 428
-        height: 716
+        x: 1974
+        y: 2
+        width: 222
+        height: 354
       alignment: 9
-      pivot: {x: 0.5432243, y: 0.004678771}
+      pivot: {x: 0.5574324, y: 0.008968927}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: cleaver.overhead_05
       rect:
         serializedVersion: 2
-        x: 3416
-        y: 3048
-        width: 444
-        height: 708
+        x: 2200
+        y: 2
+        width: 224
+        height: 352
       alignment: 9
-      pivot: {x: 0.5574324, y: 0.008968927}
+      pivot: {x: 0.56808037, y: 0.007599432}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: cleaver.overhead_06
       rect:
         serializedVersion: 2
-        x: 908
-        y: 2240
-        width: 448
-        height: 704
+        x: 2428
+        y: 2
+        width: 224
+        height: 352
       alignment: 9
-      pivot: {x: 0.56808037, y: 0.007599432}
+      pivot: {x: 0.57254463, y: 0.004758523}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: cleaver.overhead_07
       rect:
         serializedVersion: 2
-        x: 1360
-        y: 2240
-        width: 448
-        height: 704
+        x: 1290
+        y: 2
+        width: 224
+        height: 354
       alignment: 9
-      pivot: {x: 0.5703125, y: 0.0061789774}
+      pivot: {x: 0.57254463, y: 0.008968927}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: cleaver.overhead_08
       rect:
         serializedVersion: 2
-        x: 1812
-        y: 2240
-        width: 448
-        height: 704
+        x: 1518
+        y: 2
+        width: 224
+        height: 354
       alignment: 9
-      pivot: {x: 0.57254463, y: 0.004758523}
+      pivot: {x: 0.57477677, y: 0.007556497}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: cleaver.overhead_09
       rect:
         serializedVersion: 2
-        x: 3864
-        y: 3048
-        width: 448
-        height: 708
+        x: 1746
+        y: 2
+        width: 224
+        height: 354
       alignment: 9
-      pivot: {x: 0.57254463, y: 0.008968927}
+      pivot: {x: 0.5770089, y: 0.0061440677}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: cleaver.overhead_10
       rect:
         serializedVersion: 2
-        x: 4316
-        y: 3048
-        width: 448
-        height: 708
+        x: 606
+        y: 2
+        width: 224
+        height: 356
       alignment: 9
-      pivot: {x: 0.57477677, y: 0.007556497}
+      pivot: {x: 0.5792411, y: 0.00891854}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: cleaver.overhead_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2236
-        width: 448
-        height: 708
+        x: 834
+        y: 2
+        width: 224
+        height: 356
       alignment: 9
-      pivot: {x: 0.5770089, y: 0.0061440677}
+      pivot: {x: 0.58147323, y: 0.00891854}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: cleaver.overhead_12
       rect:
         serializedVersion: 2
-        x: 456
-        y: 2236
-        width: 448
-        height: 708
+        x: 1062
+        y: 2
+        width: 224
+        height: 356
       alignment: 9
-      pivot: {x: 0.5792411, y: 0.0047316384}
+      pivot: {x: 0.58370537, y: 0.007514045}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: cleaver.overhead_13
       rect:
         serializedVersion: 2
-        x: 2060
-        y: 3044
-        width: 448
-        height: 712
+        x: 2
+        y: 2
+        width: 174
+        height: 404
       alignment: 9
-      pivot: {x: 0.5792411, y: 0.00891854}
+      pivot: {x: 0.43534482, y: 0.006621287}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: cleaver.overhead_14
       rect:
         serializedVersion: 2
-        x: 2512
-        y: 3044
-        width: 448
-        height: 712
+        x: 2
+        y: 410
+        width: 336
+        height: 304
       alignment: 9
-      pivot: {x: 0.58147323, y: 0.00891854}
+      pivot: {x: 0.22693452, y: 0.0071546054}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: cleaver.overhead_15
       rect:
         serializedVersion: 2
-        x: 2964
-        y: 3044
-        width: 448
-        height: 712
+        x: 1774
+        y: 718
+        width: 368
+        height: 270
       alignment: 9
-      pivot: {x: 0.58370537, y: 0.007514045}
+      pivot: {x: 0.2072011, y: 0.008055556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: cleaver.overhead_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2948
-        width: 348
-        height: 808
+        x: 2146
+        y: 718
+        width: 364
+        height: 266
       alignment: 9
-      pivot: {x: 0.43534482, y: 0.006621287}
+      pivot: {x: 0.21222527, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: cleaver.overhead_17
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 3036
-        width: 528
-        height: 720
+        x: 2
+        y: 1012
+        width: 312
+        height: 258
       alignment: 9
-      pivot: {x: 0.2869318, y: 0.008819444}
+      pivot: {x: 0.26522437, y: 0.012306201}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: cleaver.overhead_18
       rect:
         serializedVersion: 2
-        x: 2656
-        y: 2336
-        width: 672
-        height: 608
+        x: 1518
+        y: 1012
+        width: 302
+        height: 256
       alignment: 9
-      pivot: {x: 0.22693452, y: 0.0071546054}
+      pivot: {x: 0.2673841, y: 0.008496094}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: cleaver.overhead_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 524
-        width: 736
-        height: 540
+        x: 1824
+        y: 1012
+        width: 300
+        height: 256
       alignment: 9
-      pivot: {x: 0.2072011, y: 0.008055556}
+      pivot: {x: 0.26583335, y: 0.0065429686}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: cleaver.overhead_20
       rect:
         serializedVersion: 2
-        x: 744
-        y: 532
-        width: 728
-        height: 532
+        x: 2128
+        y: 1012
+        width: 298
+        height: 256
       alignment: 9
-      pivot: {x: 0.21222527, y: 0.008176692}
+      pivot: {x: 0.2659396, y: 0.0065429686}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,120 +590,10 @@ TextureImporter:
       name: cleaver.overhead_21
       rect:
         serializedVersion: 2
-        x: 2068
-        y: 540
-        width: 656
-        height: 524
-      alignment: 9
-      pivot: {x: 0.24618903, y: 0.00639313}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 01738fec3ebe7e24abf01f4254ab0fce
-      internalID: 576413196
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.overhead_22
-      rect:
-        serializedVersion: 2
-        x: 2728
-        y: 548
-        width: 624
-        height: 516
-      alignment: 9
-      pivot: {x: 0.26522437, y: 0.012306201}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 62aebbee256f36c488f685864b7dcdf8
-      internalID: -1361723520
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.overhead_23
-      rect:
-        serializedVersion: 2
-        x: 2380
-        y: 8
-        width: 604
-        height: 512
-      alignment: 9
-      pivot: {x: 0.2673841, y: 0.008496094}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a94d09ba5a8063941baf0e997ddc2321
-      internalID: 1701061669
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.overhead_24
-      rect:
-        serializedVersion: 2
-        x: 2988
-        y: 8
-        width: 600
-        height: 512
-      alignment: 9
-      pivot: {x: 0.26583335, y: 0.0065429686}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d41c241c7bdfdf64ca82be78493ee3d0
-      internalID: 461674614
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.overhead_25
-      rect:
-        serializedVersion: 2
-        x: 3592
-        y: 8
-        width: 596
-        height: 512
-      alignment: 9
-      pivot: {x: 0.2659396, y: 0.0065429686}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 169f0e95a9c8c2141a687210c72d4998
-      internalID: 997274078
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.overhead_26
-      rect:
-        serializedVersion: 2
-        x: 3356
-        y: 548
-        width: 596
-        height: 516
+        x: 318
+        y: 1012
+        width: 298
+        height: 258
       alignment: 9
       pivot: {x: 0.26426175, y: 0.012306201}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7009592a140a412408e63c48f8422927
-      internalID: -1739796059
+      spriteID: 379d918b8cf904c458aa87b8e6fbca01
+      internalID: 277567856
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_27
+      name: cleaver.overhead_22
       rect:
         serializedVersion: 2
-        x: 3956
-        y: 548
-        width: 592
-        height: 516
-      alignment: 9
-      pivot: {x: 0.2660473, y: 0.012306201}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4de6d2d322a1a8642a374f8a3a5e0eb3
-      internalID: 1135158335
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.overhead_28
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 592
-        height: 516
+        x: 620
+        y: 1012
+        width: 296
+        height: 258
       alignment: 9
       pivot: {x: 0.2643581, y: 0.012306201}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 87a3a12611b04c9448512582a3610429
-      internalID: -1716339193
+      spriteID: 77e9f1d136dc6f74fa5bcea5d7fed9c4
+      internalID: 639582662
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_29
+      name: cleaver.overhead_23
       rect:
         serializedVersion: 2
-        x: 600
-        y: 4
-        width: 592
-        height: 516
+        x: 920
+        y: 1012
+        width: 296
+        height: 258
       alignment: 9
       pivot: {x: 0.2643581, y: 0.010368217}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 367af794deb8eb647af90ab13b7e9fc9
-      internalID: -2035360206
+      spriteID: ccf8e91a7a376f74aa37c28fa03e3534
+      internalID: -1453493733
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_30
+      name: cleaver.overhead_24
       rect:
         serializedVersion: 2
-        x: 1196
-        y: 4
-        width: 588
-        height: 516
+        x: 1220
+        y: 1012
+        width: 294
+        height: 258
       alignment: 9
       pivot: {x: 0.26615646, y: 0.010368217}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d58ac6397c71584fb6d35c4abe9d983
-      internalID: -1636945807
+      spriteID: 1bf476b90d4ef104c815f69f18c82a7b
+      internalID: -185932544
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_31
+      name: cleaver.overhead_25
       rect:
         serializedVersion: 2
-        x: 1788
-        y: 4
-        width: 588
-        height: 516
-      alignment: 9
-      pivot: {x: 0.2644558, y: 0.010368217}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c01ca1b5345095249b0828d942122f65
-      internalID: -1932348858
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.overhead_32
-      rect:
-        serializedVersion: 2
-        x: 1476
-        y: 532
-        width: 588
-        height: 532
+        x: 2514
+        y: 718
+        width: 294
+        height: 266
       alignment: 9
       pivot: {x: 0.25085035, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07a6f55553846c640b669b497a31ab28
-      internalID: -32363750
+      spriteID: 5f6fb2513d0409946a77959c9b02ccd3
+      internalID: 198959573
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_33
+      name: cleaver.overhead_26
       rect:
         serializedVersion: 2
-        x: 2824
-        y: 1088
-        width: 652
-        height: 560
+        x: 1138
+        y: 718
+        width: 326
+        height: 280
       alignment: 9
       pivot: {x: 0.1756135, y: 0.007767857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce3745e0ece22dd4fb487f35726d526a
-      internalID: 1387091734
+      spriteID: 5df15238a09cf2f44b4f196f09f1296e
+      internalID: 2003318207
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_34
+      name: cleaver.overhead_27
       rect:
         serializedVersion: 2
-        x: 3332
-        y: 2364
-        width: 620
-        height: 580
+        x: 342
+        y: 410
+        width: 310
+        height: 290
       alignment: 9
       pivot: {x: 0.16854839, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 267aa1dabf73aac41aa1390d53334364
-      internalID: 509210377
+      spriteID: befc87441c2b18f4ca0872a3b7dccb58
+      internalID: 2134279753
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_35
+      name: cleaver.overhead_28
       rect:
         serializedVersion: 2
-        x: 3956
-        y: 2364
-        width: 616
-        height: 580
+        x: 656
+        y: 410
+        width: 308
+        height: 290
       alignment: 9
       pivot: {x: 0.16964285, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 86a45c8fd722d5b438bcb041288e37f9
-      internalID: 1274359944
+      spriteID: fd812a872476b1d49ad64bd946c23098
+      internalID: 986179200
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_36
+      name: cleaver.overhead_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1652
-        width: 612
-        height: 580
+        x: 968
+        y: 410
+        width: 306
+        height: 290
       alignment: 9
       pivot: {x: 0.17238562, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f24f6b826d303644a5ffa6efcff746a
-      internalID: 1908468036
+      spriteID: 5c182e67e84f7834dacd535c6441d497
+      internalID: -1991596464
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_37
+      name: cleaver.overhead_30
       rect:
         serializedVersion: 2
-        x: 620
-        y: 1652
-        width: 604
-        height: 580
-      alignment: 9
-      pivot: {x: 0.17466888, y: 0.009224138}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 121c881fa0fc2f64ab02efcc314462bb
-      internalID: -1726285218
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.overhead_38
-      rect:
-        serializedVersion: 2
-        x: 1228
-        y: 1652
-        width: 600
-        height: 580
+        x: 1278
+        y: 410
+        width: 300
+        height: 290
       alignment: 9
       pivot: {x: 0.1775, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 118af78c22bbb3348ace4d8a6d536571
-      internalID: -287433783
+      spriteID: 2269a63d7c7066d4897334f019f26032
+      internalID: -634656164
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_39
+      name: cleaver.overhead_31
       rect:
         serializedVersion: 2
-        x: 1832
-        y: 1652
-        width: 592
-        height: 580
+        x: 1582
+        y: 410
+        width: 296
+        height: 290
       alignment: 9
       pivot: {x: 0.17989865, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27a2576d9dbfc4b4f8347bd99ea9f676
-      internalID: -1852921999
+      spriteID: 318c94ce71edfd0408b8d217d9a9c70a
+      internalID: -865913219
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_40
+      name: cleaver.overhead_32
       rect:
         serializedVersion: 2
-        x: 2428
-        y: 1652
-        width: 588
-        height: 580
+        x: 1882
+        y: 410
+        width: 294
+        height: 290
       alignment: 9
       pivot: {x: 0.18112245, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 218d61b74154d20448fe8fe0151b436a
-      internalID: -251244885
+      spriteID: 000aa17389515b449b0e90316ba3141a
+      internalID: -1412892869
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_41
+      name: cleaver.overhead_33
       rect:
         serializedVersion: 2
-        x: 3020
-        y: 1652
-        width: 580
-        height: 580
-      alignment: 9
-      pivot: {x: 0.18189655, y: 0.009224138}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e2b4565d864afc448b4a6a1004556c18
-      internalID: -229065146
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.overhead_42
-      rect:
-        serializedVersion: 2
-        x: 3604
-        y: 1652
-        width: 568
-        height: 580
+        x: 2180
+        y: 410
+        width: 284
+        height: 290
       alignment: 9
       pivot: {x: 0.18221831, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4d01f7e08ab0cf4ca09ee8ac445e672
-      internalID: 106438220
+      spriteID: 2040469c34d538f4cb30911eb2fc80a1
+      internalID: 2024476366
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_43
+      name: cleaver.overhead_34
       rect:
         serializedVersion: 2
-        x: 4176
-        y: 1652
-        width: 556
-        height: 580
+        x: 2468
+        y: 410
+        width: 278
+        height: 290
       alignment: 9
       pivot: {x: 0.18255396, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82a19f95e5a888144962a1f1dc2b4822
-      internalID: -1786166129
+      spriteID: 2dc7f513ac3a0154e96250c0a7afd4fa
+      internalID: 1895784732
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_44
+      name: cleaver.overhead_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1068
-        width: 544
-        height: 580
+        x: 2
+        y: 718
+        width: 272
+        height: 290
       alignment: 9
       pivot: {x: 0.1829044, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c6c7ed3050fa454a9028ad532113620
-      internalID: 1036819832
+      spriteID: 413509300cd5fc044978dfb8692d0b07
+      internalID: -1547293834
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_45
+      name: cleaver.overhead_36
       rect:
         serializedVersion: 2
-        x: 552
-        y: 1068
-        width: 540
-        height: 580
+        x: 278
+        y: 718
+        width: 270
+        height: 290
       alignment: 9
       pivot: {x: 0.18240741, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6a17a17e43275a48a13ea208302621e
-      internalID: -254776280
+      spriteID: 615a154163060694893274038c4bd66f
+      internalID: 595278232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_46
+      name: cleaver.overhead_37
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 1072
-        width: 560
-        height: 576
-      alignment: 9
-      pivot: {x: 0.21517856, y: 0.005815972}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b9132b4090f18d644961f832b0abd74f
-      internalID: -764017591
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.overhead_47
-      rect:
-        serializedVersion: 2
-        x: 1660
-        y: 1076
-        width: 584
-        height: 572
+        x: 552
+        y: 718
+        width: 292
+        height: 286
       alignment: 9
       pivot: {x: 0.25085616, y: 0.011101399}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88f01df8275a16d4e87878b19b6a7c46
-      internalID: 1760769301
+      spriteID: 7bf83b122c185e948a578a3a0c5be3d8
+      internalID: -1018260231
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.overhead_48
+      name: cleaver.overhead_38
       rect:
         serializedVersion: 2
-        x: 3480
-        y: 1088
-        width: 604
-        height: 560
+        x: 1468
+        y: 718
+        width: 302
+        height: 280
       alignment: 9
       pivot: {x: 0.27566224, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,8 +976,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ea937dc94cfe3954d99459c6bc0b50cd
-      internalID: 1956888896
+      spriteID: 7856cbb7c2e781044bad22dcdf8f4ca1
+      internalID: -1901957298
       vertices: []
       indices: 
       edges: []
@@ -1224,34 +1017,24 @@ TextureImporter:
       cleaver.overhead_18: 1448116343
       cleaver.overhead_19: -274524863
       cleaver.overhead_20: 1334762029
-      cleaver.overhead_21: 576413196
-      cleaver.overhead_22: -1361723520
-      cleaver.overhead_23: 1701061669
-      cleaver.overhead_24: 461674614
-      cleaver.overhead_25: 997274078
-      cleaver.overhead_26: -1739796059
-      cleaver.overhead_27: 1135158335
-      cleaver.overhead_28: -1716339193
-      cleaver.overhead_29: -2035360206
-      cleaver.overhead_30: -1636945807
-      cleaver.overhead_31: -1932348858
-      cleaver.overhead_32: -32363750
-      cleaver.overhead_33: 1387091734
-      cleaver.overhead_34: 509210377
-      cleaver.overhead_35: 1274359944
-      cleaver.overhead_36: 1908468036
-      cleaver.overhead_37: -1726285218
-      cleaver.overhead_38: -287433783
-      cleaver.overhead_39: -1852921999
-      cleaver.overhead_40: -251244885
-      cleaver.overhead_41: -229065146
-      cleaver.overhead_42: 106438220
-      cleaver.overhead_43: -1786166129
-      cleaver.overhead_44: 1036819832
-      cleaver.overhead_45: -254776280
-      cleaver.overhead_46: -764017591
-      cleaver.overhead_47: 1760769301
-      cleaver.overhead_48: 1956888896
+      cleaver.overhead_21: 277567856
+      cleaver.overhead_22: 639582662
+      cleaver.overhead_23: -1453493733
+      cleaver.overhead_24: -185932544
+      cleaver.overhead_25: 198959573
+      cleaver.overhead_26: 2003318207
+      cleaver.overhead_27: 2134279753
+      cleaver.overhead_28: 986179200
+      cleaver.overhead_29: -1991596464
+      cleaver.overhead_30: -634656164
+      cleaver.overhead_31: -865913219
+      cleaver.overhead_32: -1412892869
+      cleaver.overhead_33: 2024476366
+      cleaver.overhead_34: 1895784732
+      cleaver.overhead_35: -1547293834
+      cleaver.overhead_36: 595278232
+      cleaver.overhead_37: -1018260231
+      cleaver.overhead_38: -1901957298
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

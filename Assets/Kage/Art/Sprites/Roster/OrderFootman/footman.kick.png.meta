@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: footman.kick_00
       rect:
         serializedVersion: 2
-        x: 4924
-        y: 444
-        width: 364
-        height: 432
+        x: 1300
+        y: 2
+        width: 182
+        height: 216
       alignment: 9
       pivot: {x: 0.4697802, y: 0.014351852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: footman.kick_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 440
-        width: 328
-        height: 436
+        x: 2342
+        y: 2
+        width: 152
+        height: 208
       alignment: 9
-      pivot: {x: 0.54268295, y: 0.009633028}
+      pivot: {x: 0.5855263, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: footman.kick_02
       rect:
         serializedVersion: 2
-        x: 3456
-        y: 12
-        width: 308
-        height: 424
+        x: 2184
+        y: 2
+        width: 154
+        height: 210
       alignment: 9
-      pivot: {x: 0.5746753, y: 0.0099056605}
+      pivot: {x: 0.59415585, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: footman.kick_03
       rect:
         serializedVersion: 2
-        x: 5344
-        y: 20
-        width: 304
-        height: 416
+        x: 2022
+        y: 2
+        width: 158
+        height: 212
       alignment: 9
-      pivot: {x: 0.5855263, y: 0.0076923077}
+      pivot: {x: 0.60126585, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: footman.kick_04
       rect:
         serializedVersion: 2
-        x: 4408
-        y: 16
-        width: 304
-        height: 420
+        x: 2
+        y: 2
+        width: 240
+        height: 218
       alignment: 9
-      pivot: {x: 0.5986842, y: 0.014761905}
+      pivot: {x: 0.5208333, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: footman.kick_05
       rect:
         serializedVersion: 2
-        x: 4716
-        y: 16
-        width: 308
-        height: 420
+        x: 1062
+        y: 2
+        width: 234
+        height: 216
       alignment: 9
-      pivot: {x: 0.59415585, y: 0.012380952}
+      pivot: {x: 0.5, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: footman.kick_06
       rect:
         serializedVersion: 2
-        x: 5028
-        y: 16
-        width: 312
-        height: 420
+        x: 246
+        y: 2
+        width: 232
+        height: 218
       alignment: 9
-      pivot: {x: 0.59294873, y: 0.01}
+      pivot: {x: 0.49568966, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: footman.kick_07
       rect:
         serializedVersion: 2
-        x: 3768
-        y: 12
-        width: 316
-        height: 424
+        x: 482
+        y: 2
+        width: 222
+        height: 218
       alignment: 9
-      pivot: {x: 0.59177214, y: 0.014622642}
+      pivot: {x: 0.509009, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: footman.kick_08
       rect:
         serializedVersion: 2
-        x: 4088
-        y: 12
-        width: 316
-        height: 424
+        x: 708
+        y: 2
+        width: 196
+        height: 218
       alignment: 9
-      pivot: {x: 0.60126585, y: 0.012264151}
+      pivot: {x: 0.5510204, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: footman.kick_09
       rect:
         serializedVersion: 2
-        x: 5292
-        y: 444
-        width: 404
-        height: 432
+        x: 908
+        y: 2
+        width: 150
+        height: 218
       alignment: 9
-      pivot: {x: 0.53960395, y: 0.014351852}
+      pivot: {x: 0.5966667, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: footman.kick_10
       rect:
         serializedVersion: 2
-        x: 336
-        y: 440
-        width: 480
-        height: 436
+        x: 1664
+        y: 2
+        width: 156
+        height: 216
       alignment: 9
-      pivot: {x: 0.5208333, y: 0.014220184}
+      pivot: {x: 0.57051283, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: footman.kick_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 480
-        height: 432
+        x: 1486
+        y: 2
+        width: 174
+        height: 216
       alignment: 9
-      pivot: {x: 0.5125, y: 0.012037037}
+      pivot: {x: 0.49137932, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,384 +392,10 @@ TextureImporter:
       name: footman.kick_12
       rect:
         serializedVersion: 2
-        x: 488
-        y: 4
-        width: 468
-        height: 432
-      alignment: 9
-      pivot: {x: 0.5, y: 0.0074074073}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8c8570fc821d9cc48865a55574704905
-      internalID: 1098888367
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_13
-      rect:
-        serializedVersion: 2
-        x: 820
-        y: 440
-        width: 464
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5, y: 0.014220184}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7536efbdcdf02ac4f93151e8ef6bc644
-      internalID: 1613046330
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_14
-      rect:
-        serializedVersion: 2
-        x: 1288
-        y: 440
-        width: 464
-        height: 436
-      alignment: 9
-      pivot: {x: 0.49784482, y: 0.014220184}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0e8cbaadfc2da24d8971c06b1ac989c
-      internalID: -529579839
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_15
-      rect:
-        serializedVersion: 2
-        x: 1756
-        y: 440
-        width: 464
-        height: 436
-      alignment: 9
-      pivot: {x: 0.49568966, y: 0.014220184}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f98210e317105af488d07cc8f36d636e
-      internalID: -1706986123
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_16
-      rect:
-        serializedVersion: 2
-        x: 2224
-        y: 440
-        width: 456
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5, y: 0.011926605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6af691a221cd3f243812d0b910f09e09
-      internalID: 571140354
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_17
-      rect:
-        serializedVersion: 2
-        x: 2684
-        y: 440
-        width: 444
-        height: 436
-      alignment: 9
-      pivot: {x: 0.509009, y: 0.009633028}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 159d621d7d90f9e4ebf0f34c3a01f6e6
-      internalID: -1073879313
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_18
-      rect:
-        serializedVersion: 2
-        x: 3132
-        y: 440
-        width: 424
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5259434, y: 0.009633028}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: adb385940b0828643a4038d2a5504f39
-      internalID: 2058476575
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_19
-      rect:
-        serializedVersion: 2
-        x: 3560
-        y: 440
-        width: 392
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5510204, y: 0.0073394496}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 67dfe78891d6e0c47848f6b38c6b1823
-      internalID: 171311428
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_20
-      rect:
-        serializedVersion: 2
-        x: 3956
-        y: 440
-        width: 340
-        height: 436
-      alignment: 9
-      pivot: {x: 0.60294116, y: 0.009633028}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f46c7750ca58f60409564bb356b3bfe1
-      internalID: -375681742
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_21
-      rect:
-        serializedVersion: 2
-        x: 4300
-        y: 440
-        width: 316
-        height: 436
-      alignment: 9
-      pivot: {x: 0.6107595, y: 0.011926605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c7c444ef58b75a24d9b89b22e7161215
-      internalID: 18350710
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_22
-      rect:
-        serializedVersion: 2
-        x: 4620
-        y: 440
-        width: 300
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5966667, y: 0.014220184}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f65f1114278303a40a0ce26d2d25b4ce
-      internalID: 1711224395
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_23
-      rect:
-        serializedVersion: 2
-        x: 960
-        y: 4
-        width: 312
-        height: 432
-      alignment: 9
-      pivot: {x: 0.57051283, y: 0.0074074073}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 12447e88fe0eca145a271f0c20bccb5b
-      internalID: 1274822385
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_24
-      rect:
-        serializedVersion: 2
-        x: 1276
-        y: 4
-        width: 316
-        height: 432
-      alignment: 9
-      pivot: {x: 0.54746836, y: 0.012037037}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7916abb6bce628c41b815f508776f483
-      internalID: -1006216347
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_25
-      rect:
-        serializedVersion: 2
-        x: 1596
-        y: 4
-        width: 348
-        height: 432
-      alignment: 9
-      pivot: {x: 0.49137932, y: 0.009722223}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3718f0327e58cf74c8b3603cd3c4ae64
-      internalID: 1070819697
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_26
-      rect:
-        serializedVersion: 2
-        x: 1948
-        y: 4
-        width: 356
-        height: 432
-      alignment: 9
-      pivot: {x: 0.4775281, y: 0.0074074073}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fc8b8003b6acfd0459fdca2368fd52bc
-      internalID: 1439788607
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_27
-      rect:
-        serializedVersion: 2
-        x: 2308
-        y: 4
-        width: 368
-        height: 432
-      alignment: 9
-      pivot: {x: 0.45923913, y: 0.0074074073}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b69b7adced24cb74a9d842ba77d7ae0e
-      internalID: -337577780
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_28
-      rect:
-        serializedVersion: 2
-        x: 2680
-        y: 4
-        width: 380
-        height: 432
-      alignment: 9
-      pivot: {x: 0.44210526, y: 0.014351852}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6ddbd8ec9ba422e4b962c83c7ee01a77
-      internalID: 726820423
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.kick_29
-      rect:
-        serializedVersion: 2
-        x: 3064
-        y: 8
-        width: 388
-        height: 428
+        x: 1824
+        y: 2
+        width: 194
+        height: 214
       alignment: 9
       pivot: {x: 0.43041238, y: 0.014485981}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,8 +404,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e2c2e944e8ed2b4db8561f729db23d5
-      internalID: -206243872
+      spriteID: 8c8570fc821d9cc48865a55574704905
+      internalID: 1098888367
       vertices: []
       indices: 
       edges: []
@@ -798,23 +437,6 @@ TextureImporter:
       footman.kick_10: 785211102
       footman.kick_11: -1247862197
       footman.kick_12: 1098888367
-      footman.kick_13: 1613046330
-      footman.kick_14: -529579839
-      footman.kick_15: -1706986123
-      footman.kick_16: 571140354
-      footman.kick_17: -1073879313
-      footman.kick_18: 2058476575
-      footman.kick_19: 171311428
-      footman.kick_20: -375681742
-      footman.kick_21: 18350710
-      footman.kick_22: 1711224395
-      footman.kick_23: 1274822385
-      footman.kick_24: -1006216347
-      footman.kick_25: 1070819697
-      footman.kick_26: 1439788607
-      footman.kick_27: -337577780
-      footman.kick_28: 726820423
-      footman.kick_29: -206243872
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

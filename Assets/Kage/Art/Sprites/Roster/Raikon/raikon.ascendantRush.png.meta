@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.ascendantRush_00
       rect:
         serializedVersion: 2
-        x: 6244
-        y: 2436
-        width: 552
-        height: 640
+        x: 2
+        y: 1080
+        width: 276
+        height: 320
       alignment: 9
       pivot: {x: 0.5833333, y: 0.0103125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.ascendantRush_01
       rect:
         serializedVersion: 2
-        x: 4148
-        y: 1788
-        width: 576
-        height: 632
+        x: 1250
+        y: 1080
+        width: 288
+        height: 316
       alignment: 9
       pivot: {x: 0.5711806, y: 0.008860759}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.ascendantRush_02
       rect:
         serializedVersion: 2
-        x: 2236
-        y: 1156
-        width: 588
-        height: 620
+        x: 1796
+        y: 1080
+        width: 294
+        height: 314
       alignment: 9
-      pivot: {x: 0.56122446, y: 0.0074193547}
+      pivot: {x: 0.56122446, y: 0.005732484}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.ascendantRush_03
       rect:
         serializedVersion: 2
-        x: 5232
-        y: 1792
-        width: 588
-        height: 628
+        x: 2094
+        y: 1080
+        width: 288
+        height: 314
       alignment: 9
-      pivot: {x: 0.56122446, y: 0.005732484}
+      pivot: {x: 0.5677083, y: 0.005732484}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.ascendantRush_04
       rect:
         serializedVersion: 2
-        x: 5824
-        y: 1792
-        width: 576
-        height: 628
+        x: 2
+        y: 1404
+        width: 284
+        height: 314
       alignment: 9
-      pivot: {x: 0.5677083, y: 0.005732484}
+      pivot: {x: 0.568662, y: 0.007324841}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.ascendantRush_05
       rect:
         serializedVersion: 2
-        x: 6404
-        y: 1792
-        width: 568
-        height: 628
+        x: 290
+        y: 1404
+        width: 278
+        height: 314
       alignment: 9
-      pivot: {x: 0.568662, y: 0.007324841}
+      pivot: {x: 0.573741, y: 0.008917198}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.ascendantRush_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1148
-        width: 556
-        height: 628
+        x: 572
+        y: 1404
+        width: 282
+        height: 312
       alignment: 9
-      pivot: {x: 0.573741, y: 0.008917198}
+      pivot: {x: 0.5851064, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.ascendantRush_07
       rect:
         serializedVersion: 2
-        x: 564
-        y: 1148
-        width: 552
-        height: 628
+        x: 1464
+        y: 1404
+        width: 284
+        height: 310
       alignment: 9
-      pivot: {x: 0.5833333, y: 0.010509554}
+      pivot: {x: 0.5915493, y: 0.009032258}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.ascendantRush_08
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 1152
-        width: 564
-        height: 624
+        x: 2328
+        y: 1404
+        width: 270
+        height: 306
       alignment: 9
-      pivot: {x: 0.5851064, y: 0.008974359}
+      pivot: {x: 0.56666666, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.ascendantRush_09
       rect:
         serializedVersion: 2
-        x: 2828
-        y: 1156
-        width: 568
-        height: 620
+        x: 2046
+        y: 1404
+        width: 278
+        height: 306
       alignment: 9
-      pivot: {x: 0.5915493, y: 0.009032258}
+      pivot: {x: 0.544964, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.ascendantRush_10
       rect:
         serializedVersion: 2
-        x: 4056
-        y: 1160
-        width: 572
-        height: 616
+        x: 400
+        y: 1722
+        width: 286
+        height: 304
       alignment: 9
-      pivot: {x: 0.5944056, y: 0.009090909}
+      pivot: {x: 0.5297203, y: 0.005921053}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.ascendantRush_11
       rect:
         serializedVersion: 2
-        x: 5412
-        y: 1164
-        width: 540
-        height: 612
+        x: 1752
+        y: 1404
+        width: 290
+        height: 306
       alignment: 9
-      pivot: {x: 0.56666666, y: 0.00751634}
+      pivot: {x: 0.5327586, y: 0.010784314}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.ascendantRush_12
       rect:
         serializedVersion: 2
-        x: 5956
-        y: 1164
-        width: 556
-        height: 612
+        x: 1410
+        y: 1722
+        width: 290
+        height: 296
       alignment: 9
-      pivot: {x: 0.544964, y: 0.00751634}
+      pivot: {x: 0.53965515, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.ascendantRush_13
       rect:
         serializedVersion: 2
-        x: 588
-        y: 536
-        width: 572
-        height: 608
+        x: 858
+        y: 1404
+        width: 272
+        height: 312
       alignment: 9
-      pivot: {x: 0.5297203, y: 0.005921053}
+      pivot: {x: 0.5882353, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.ascendantRush_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 532
-        width: 580
-        height: 612
+        x: 1542
+        y: 1080
+        width: 250
+        height: 316
       alignment: 9
-      pivot: {x: 0.5327586, y: 0.010784314}
+      pivot: {x: 0.642, y: 0.007278481}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.ascendantRush_15
       rect:
         serializedVersion: 2
-        x: 1956
-        y: 540
-        width: 580
-        height: 604
+        x: 682
+        y: 750
+        width: 294
+        height: 322
       alignment: 9
-      pivot: {x: 0.5362069, y: 0.007615894}
+      pivot: {x: 0.67346936, y: 0.010248447}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.ascendantRush_16
       rect:
         serializedVersion: 2
-        x: 3972
-        y: 552
-        width: 580
-        height: 592
+        x: 2
+        y: 750
+        width: 320
+        height: 326
       alignment: 9
-      pivot: {x: 0.53965515, y: 0.009459459}
+      pivot: {x: 0.625, y: 0.0101227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.ascendantRush_17
       rect:
         serializedVersion: 2
-        x: 1688
-        y: 1152
-        width: 544
-        height: 624
+        x: 1620
+        y: 416
+        width: 336
+        height: 328
       alignment: 9
-      pivot: {x: 0.5882353, y: 0.010576923}
+      pivot: {x: 0.5967262, y: 0.007012195}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.ascendantRush_18
       rect:
         serializedVersion: 2
-        x: 4728
-        y: 1788
-        width: 500
-        height: 632
+        x: 1928
+        y: 2
+        width: 338
+        height: 334
       alignment: 9
-      pivot: {x: 0.642, y: 0.007278481}
+      pivot: {x: 0.59615386, y: 0.009880239}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.ascendantRush_19
       rect:
         serializedVersion: 2
-        x: 2560
-        y: 2432
-        width: 588
-        height: 644
+        x: 2
+        y: 416
+        width: 340
+        height: 330
       alignment: 9
-      pivot: {x: 0.67346936, y: 0.010248447}
+      pivot: {x: 0.5955882, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: raikon.ascendantRush_20
       rect:
         serializedVersion: 2
-        x: 6336
-        y: 3096
-        width: 596
-        height: 652
+        x: 346
+        y: 416
+        width: 326
+        height: 330
       alignment: 9
-      pivot: {x: 0.6677852, y: 0.0070552146}
+      pivot: {x: 0.6196319, y: 0.0054545454}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: raikon.ascendantRush_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2424
-        width: 640
-        height: 652
+        x: 676
+        y: 416
+        width: 306
+        height: 330
       alignment: 9
-      pivot: {x: 0.625, y: 0.0101227}
+      pivot: {x: 0.65849674, y: 0.0054545454}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: raikon.ascendantRush_22
       rect:
         serializedVersion: 2
-        x: 3728
-        y: 3092
-        width: 672
-        height: 656
+        x: 986
+        y: 416
+        width: 284
+        height: 330
       alignment: 9
-      pivot: {x: 0.5967262, y: 0.007012195}
+      pivot: {x: 0.7077465, y: 0.008484849}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: raikon.ascendantRush_23
       rect:
         serializedVersion: 2
-        x: 5692
-        y: 3936
-        width: 676
-        height: 668
+        x: 2280
+        y: 416
+        width: 352
+        height: 326
       alignment: 9
-      pivot: {x: 0.59615386, y: 0.009880239}
+      pivot: {x: 0.5894886, y: 0.0055214725}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: raikon.ascendantRush_24
       rect:
         serializedVersion: 2
-        x: 6372
-        y: 3936
-        width: 680
-        height: 668
+        x: 326
+        y: 750
+        width: 352
+        height: 322
       alignment: 9
-      pivot: {x: 0.59411764, y: 0.009880239}
+      pivot: {x: 0.59517044, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: raikon.ascendantRush_25
       rect:
         serializedVersion: 2
-        x: 608
-        y: 3088
-        width: 680
-        height: 660
+        x: 2284
+        y: 750
+        width: 348
+        height: 320
       alignment: 9
-      pivot: {x: 0.5955882, y: 0.01}
+      pivot: {x: 0.6034483, y: 0.0071875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: raikon.ascendantRush_26
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 3088
-        width: 652
-        height: 660
+        x: 636
+        y: 1080
+        width: 346
+        height: 318
       alignment: 9
-      pivot: {x: 0.6196319, y: 0.0054545454}
+      pivot: {x: 0.6083815, y: 0.007232704}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: raikon.ascendantRush_27
       rect:
         serializedVersion: 2
-        x: 1948
-        y: 3088
-        width: 612
-        height: 660
+        x: 1908
+        y: 750
+        width: 372
+        height: 320
       alignment: 9
-      pivot: {x: 0.65849674, y: 0.0054545454}
+      pivot: {x: 0.5564516, y: 0.0103125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: raikon.ascendantRush_28
       rect:
         serializedVersion: 2
-        x: 2564
-        y: 3088
-        width: 568
-        height: 660
+        x: 282
+        y: 1080
+        width: 350
+        height: 318
       alignment: 9
-      pivot: {x: 0.7077465, y: 0.008484849}
+      pivot: {x: 0.56285715, y: 0.010377359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: raikon.ascendantRush_29
       rect:
         serializedVersion: 2
-        x: 4404
-        y: 3092
-        width: 664
-        height: 656
+        x: 986
+        y: 1080
+        width: 260
+        height: 318
       alignment: 9
-      pivot: {x: 0.6159639, y: 0.0054878048}
+      pivot: {x: 0.61346155, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: raikon.ascendantRush_30
       rect:
         serializedVersion: 2
-        x: 648
-        y: 2424
-        width: 704
-        height: 652
+        x: 1258
+        y: 750
+        width: 258
+        height: 322
       alignment: 9
-      pivot: {x: 0.5894886, y: 0.0055214725}
+      pivot: {x: 0.64534885, y: 0.010248447}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,208 +810,10 @@ TextureImporter:
       name: raikon.ascendantRush_31
       rect:
         serializedVersion: 2
-        x: 3152
-        y: 2432
-        width: 704
-        height: 644
-      alignment: 9
-      pivot: {x: 0.59517044, y: 0.008695652}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4117899cd7fb5de49902ffb269755850
-      internalID: -622165862
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_32
-      rect:
-        serializedVersion: 2
-        x: 3860
-        y: 2432
-        width: 700
-        height: 644
-      alignment: 9
-      pivot: {x: 0.6, y: 0.007142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 84e6fe957458e3c4092ce1b3b062f8e3
-      internalID: 1183881500
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_33
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1780
-        width: 696
-        height: 640
-      alignment: 9
-      pivot: {x: 0.6034483, y: 0.0071875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 65d7edc92ac5b33498a6dd626c617829
-      internalID: -1581204537
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_34
-      rect:
-        serializedVersion: 2
-        x: 2224
-        y: 1784
-        width: 692
-        height: 636
-      alignment: 9
-      pivot: {x: 0.6083815, y: 0.007232704}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4d001b5ea038bf8429c6cdea3270077b
-      internalID: 758537399
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_35
-      rect:
-        serializedVersion: 2
-        x: 704
-        y: 1780
-        width: 744
-        height: 640
-      alignment: 9
-      pivot: {x: 0.5564516, y: 0.0103125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 81b4818366833c840ab0f1d7d513e295
-      internalID: 692256115
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_36
-      rect:
-        serializedVersion: 2
-        x: 2920
-        y: 1784
-        width: 700
-        height: 636
-      alignment: 9
-      pivot: {x: 0.56285715, y: 0.010377359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fd0b6f42cf7e92e46a223d73a634ad37
-      internalID: -836291477
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_37
-      rect:
-        serializedVersion: 2
-        x: 4564
-        y: 2432
-        width: 608
-        height: 644
-      alignment: 9
-      pivot: {x: 0.62664473, y: 0.005590062}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0b98745fb11d6cf4699a580b4f8ed6ce
-      internalID: 1483845585
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_38
-      rect:
-        serializedVersion: 2
-        x: 3624
-        y: 1784
-        width: 520
-        height: 636
-      alignment: 9
-      pivot: {x: 0.61346155, y: 0.008805032}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 10103eed8a1c93d448450d65477436d0
-      internalID: -2146997163
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_39
-      rect:
-        serializedVersion: 2
-        x: 5176
-        y: 2432
-        width: 516
-        height: 644
-      alignment: 9
-      pivot: {x: 0.64534885, y: 0.010248447}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1180ed49111924744928fcd106f24db2
-      internalID: -1129239864
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_40
-      rect:
-        serializedVersion: 2
-        x: 1452
-        y: 1780
-        width: 768
-        height: 640
+        x: 1520
+        y: 750
+        width: 384
+        height: 320
       alignment: 9
       pivot: {x: 0.43489584, y: 0.0071875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62815825fbbaace44918b894f721ad25
-      internalID: 625157770
+      spriteID: 9cdaeb9c626c78147a8bb678cb5c5da3
+      internalID: 499119276
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_41
+      name: raikon.ascendantRush_32
       rect:
         serializedVersion: 2
-        x: 4632
-        y: 1160
-        width: 776
-        height: 616
-      alignment: 9
-      pivot: {x: 0.43814433, y: 0.0074675325}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8f765350ba1e97d43a1fa667a8dbcfa0
-      internalID: -776742226
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_42
-      rect:
-        serializedVersion: 2
-        x: 1164
-        y: 536
-        width: 788
-        height: 608
+        x: 2
+        y: 1722
+        width: 394
+        height: 304
       alignment: 9
       pivot: {x: 0.4467005, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dd7f58aaba0115c4aa96215978820b91
-      internalID: -513455929
+      spriteID: 75eee936b90e1904cbb02cb5d4ce066e
+      internalID: 190034129
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_43
+      name: raikon.ascendantRush_33
       rect:
         serializedVersion: 2
-        x: 5200
-        y: 572
-        width: 800
-        height: 572
+        x: 1704
+        y: 1722
+        width: 400
+        height: 286
       alignment: 9
       pivot: {x: 0.4575, y: 0.006293706}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 033b84090773e634ca36e990c5bd6dbd
-      internalID: -2126186272
+      spriteID: 710cf3fa77947be46878a943d362f181
+      internalID: 782799263
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_44
+      name: raikon.ascendantRush_34
       rect:
         serializedVersion: 2
-        x: 3228
-        y: 544
-        width: 740
-        height: 600
+        x: 690
+        y: 1722
+        width: 370
+        height: 300
       alignment: 9
       pivot: {x: 0.50945944, y: 0.011}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df47fe30323e44340856e8d8250125bf
-      internalID: 1175070040
+      spriteID: 72fb96c057e89ba41828e8fd92b01d29
+      internalID: 1523113570
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_45
+      name: raikon.ascendantRush_35
       rect:
         serializedVersion: 2
-        x: 540
-        y: 3784
-        width: 552
-        height: 820
+        x: 2
+        y: 2
+        width: 276
+        height: 410
       alignment: 9
       pivot: {x: 0.6847826, y: 0.004390244}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2dc4f422b471376468f407da45c13426
-      internalID: 1437952699
+      spriteID: 8266e2aa031db21419093f43a8d768b3
+      internalID: -887318081
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_46
+      name: raikon.ascendantRush_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3752
-        width: 532
-        height: 852
-      alignment: 9
-      pivot: {x: 0.7180451, y: 0.007746479}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 93d1881f95db97f46918d0389a986528
-      internalID: 2111598459
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_47
-      rect:
-        serializedVersion: 2
-        x: 1736
-        y: 3908
-        width: 576
-        height: 696
+        x: 604
+        y: 2
+        width: 288
+        height: 348
       alignment: 9
       pivot: {x: 0.6909722, y: 0.005172414}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9d03182c763bd449a322676587362ef
-      internalID: -1835882022
+      spriteID: ce330f27b6508294f998ed1c4e9723f6
+      internalID: 382207168
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_48
+      name: raikon.ascendantRush_37
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 3876
-        width: 636
-        height: 728
+        x: 282
+        y: 2
+        width: 318
+        height: 364
       alignment: 9
       pivot: {x: 0.5644654, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f55e63c38c0cbe84c9ee5487eaa190bd
-      internalID: -1996801335
+      spriteID: ed1f292da12369d4db9913957eae3539
+      internalID: 592937146
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_49
+      name: raikon.ascendantRush_38
       rect:
         serializedVersion: 2
-        x: 2924
-        y: 3932
-        width: 756
-        height: 672
+        x: 1200
+        y: 2
+        width: 378
+        height: 336
       alignment: 9
       pivot: {x: 0.41402116, y: 0.009821429}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c977541fd0784f749ab4607e751561d7
-      internalID: -1922914269
+      spriteID: e9c281f4eff36c648baf8075df5e4f08
+      internalID: -768186275
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_50
+      name: raikon.ascendantRush_39
       rect:
         serializedVersion: 2
-        x: 3684
-        y: 3932
-        width: 708
-        height: 672
-      alignment: 9
-      pivot: {x: 0.3983051, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f8b56e69974bcec4d9c24dc56a545862
-      internalID: 304300805
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_51
-      rect:
-        serializedVersion: 2
-        x: 4396
-        y: 3932
-        width: 684
-        height: 672
+        x: 1582
+        y: 2
+        width: 342
+        height: 336
       alignment: 9
       pivot: {x: 0.4005848, y: 0.005357143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 700348bc50787e24dbd0877c087d989d
-      internalID: 1869268671
+      spriteID: 4262168015d43004fb0d4f72521aee61
+      internalID: 880490179
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_52
+      name: raikon.ascendantRush_40
       rect:
         serializedVersion: 2
-        x: 5072
-        y: 3092
-        width: 684
-        height: 656
+        x: 1274
+        y: 416
+        width: 342
+        height: 328
       alignment: 9
       pivot: {x: 0.4005848, y: 0.010060975}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,64 +1020,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 29ce2446579e18440ba65f2552a92715
-      internalID: -1837317150
+      spriteID: 8490a4ca7f9a4164ea9f426a0ee63f14
+      internalID: -1273059399
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_53
+      name: raikon.ascendantRush_41
       rect:
         serializedVersion: 2
-        x: 2540
-        y: 540
-        width: 684
-        height: 604
+        x: 1064
+        y: 1722
+        width: 342
+        height: 300
       alignment: 9
-      pivot: {x: 0.40204677, y: 0.010927152}
+      pivot: {x: 0.40204677, y: 0.006}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d0147fab0b9520478a266c09bf4a3b1
-      internalID: -1320451900
+      spriteID: d5b6053f243ffd941bd63ad73ab74447
+      internalID: -1996449003
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_54
+      name: raikon.ascendantRush_42
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 684
-        height: 524
-      alignment: 9
-      pivot: {x: 0.40350878, y: 0.006870229}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c50d2fc713c64ac4d9c55265b3db961b
-      internalID: -1316162641
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_55
-      rect:
-        serializedVersion: 2
-        x: 1364
-        y: 16
-        width: 680
-        height: 512
+        x: 2
+        y: 2030
+        width: 340
+        height: 256
       alignment: 9
       pivot: {x: 0.40441176, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41a128c487b6d514e873d663fc94aafc
-      internalID: 536724501
+      spriteID: 03d8d8c088ea0c74f95a7ec79642d474
+      internalID: 234050226
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_56
+      name: raikon.ascendantRush_43
       rect:
         serializedVersion: 2
-        x: 2048
-        y: 16
-        width: 680
-        height: 512
+        x: 346
+        y: 2030
+        width: 340
+        height: 256
       alignment: 9
       pivot: {x: 0.40441176, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b75802a3957902e4c9e8c997dd1d6f8c
-      internalID: -2002790825
+      spriteID: 2a61846e1ff75ec469b92fd695d4542f
+      internalID: 1930505308
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_57
+      name: raikon.ascendantRush_44
       rect:
         serializedVersion: 2
-        x: 2732
-        y: 16
-        width: 680
-        height: 512
+        x: 690
+        y: 2030
+        width: 340
+        height: 256
       alignment: 9
       pivot: {x: 0.40441176, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a66891200e1f084d8d22af89bcdedc7
-      internalID: 975865433
+      spriteID: 89be0983577942f41b643a0215a14227
+      internalID: -1338740183
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_58
+      name: raikon.ascendantRush_45
       rect:
         serializedVersion: 2
-        x: 3416
-        y: 16
-        width: 680
-        height: 512
+        x: 1034
+        y: 2030
+        width: 340
+        height: 256
       alignment: 9
       pivot: {x: 0.40441176, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6840b6e20417594b838463b2ca6c214
-      internalID: -1264229160
+      spriteID: 69c8d150339103940b9d17f3add97999
+      internalID: -413322241
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_59
+      name: raikon.ascendantRush_46
       rect:
         serializedVersion: 2
-        x: 4100
-        y: 16
-        width: 680
-        height: 512
+        x: 1378
+        y: 2030
+        width: 340
+        height: 256
       alignment: 9
       pivot: {x: 0.40441176, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b09f50f3aa24c842a8a56f0a4148f10
-      internalID: -527950207
+      spriteID: 59906b829137dc841bc316b708b9d89e
+      internalID: 1003920389
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_60
+      name: raikon.ascendantRush_47
       rect:
         serializedVersion: 2
-        x: 4784
-        y: 16
-        width: 680
-        height: 512
+        x: 1722
+        y: 2030
+        width: 340
+        height: 256
       alignment: 9
       pivot: {x: 0.40441176, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cb4af5f6fff3b46419dd813ddcf31fd4
-      internalID: -596987453
+      spriteID: e5d31a826f1641f419258c6118d2b8ae
+      internalID: -1092942228
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_61
+      name: raikon.ascendantRush_48
       rect:
         serializedVersion: 2
-        x: 5468
-        y: 16
-        width: 680
-        height: 512
+        x: 2066
+        y: 2030
+        width: 340
+        height: 256
       alignment: 9
       pivot: {x: 0.40441176, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,108 +1196,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18c47cc4590df7c42812b0a6a45dafaa
-      internalID: 918862520
+      spriteID: 8db15ff2eb9cac54da1f9cb4fa17d883
+      internalID: -1587051800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_62
+      name: raikon.ascendantRush_49
       rect:
         serializedVersion: 2
-        x: 6152
-        y: 16
-        width: 680
-        height: 512
+        x: 2108
+        y: 1722
+        width: 334
+        height: 272
       alignment: 9
-      pivot: {x: 0.40441176, y: 0.008984375}
+      pivot: {x: 0.39520958, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d5de90f6b0626e428f4d66a6286df62
-      internalID: -2018629234
+      spriteID: 6c7b2610b2277f4489b197428305ea81
+      internalID: 1728260125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_63
+      name: raikon.ascendantRush_50
       rect:
         serializedVersion: 2
-        x: 692
-        y: 8
-        width: 668
-        height: 520
-      alignment: 9
-      pivot: {x: 0.41017964, y: 0.0069230767}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 198a4771cdf75974482ea7bda81c6f72
-      internalID: 1341964927
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_64
-      rect:
-        serializedVersion: 2
-        x: 6004
-        y: 600
-        width: 668
-        height: 544
-      alignment: 9
-      pivot: {x: 0.39371258, y: 0.010294118}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5f41ed032b5cd234281b1bf258e354bd
-      internalID: -593307100
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_65
-      rect:
-        serializedVersion: 2
-        x: 4556
-        y: 552
-        width: 640
-        height: 592
-      alignment: 9
-      pivot: {x: 0.3796875, y: 0.011148648}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5434fe9f80a8d7f4bad0f23848e0b0d0
-      internalID: -1257375934
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_66
-      rect:
-        serializedVersion: 2
-        x: 3400
-        y: 1156
-        width: 652
-        height: 620
+        x: 1134
+        y: 1404
+        width: 326
+        height: 310
       alignment: 9
       pivot: {x: 0.42638037, y: 0.009032258}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1579,184 +1240,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a412a599691ecd40815d6fbc8f9c05a
-      internalID: -159740476
+      spriteID: 6722b90aab3f57c4abf84c7af0ebe9fa
+      internalID: 971238521
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_67
+      name: raikon.ascendantRush_51
       rect:
         serializedVersion: 2
-        x: 1356
-        y: 2428
-        width: 640
-        height: 648
+        x: 1960
+        y: 416
+        width: 316
+        height: 328
       alignment: 9
-      pivot: {x: 0.478125, y: 0.0055555557}
+      pivot: {x: 0.49683544, y: 0.0054878048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 52edebcda19cef34482f4511998d4aff
-      internalID: -962016794
+      spriteID: 82ee7ab12cbc78b4f80e79afbc4c414c
+      internalID: 2098642210
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_68
+      name: raikon.ascendantRush_52
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3080
-        width: 600
-        height: 668
+        x: 896
+        y: 2
+        width: 300
+        height: 338
       alignment: 9
-      pivot: {x: 0.545, y: 0.008383233}
+      pivot: {x: 0.55833334, y: 0.009763313}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a70063417f1b9c346adb414cfa05b55b
-      internalID: 1542765780
+      spriteID: df3903e63996d2444820a9bc25cdcbb4
+      internalID: 1099880540
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_69
+      name: raikon.ascendantRush_53
       rect:
         serializedVersion: 2
-        x: 2316
-        y: 3928
-        width: 604
-        height: 676
+        x: 2270
+        y: 2
+        width: 298
+        height: 334
       alignment: 9
-      pivot: {x: 0.5596027, y: 0.008284024}
+      pivot: {x: 0.56543624, y: 0.0068862275}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 66739bd416c022045a7ac7aebf4a0c43
-      internalID: -1906777579
+      spriteID: 1bf907d263272894a90cc67de41d3273
+      internalID: -819426273
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ascendantRush_70
+      name: raikon.ascendantRush_54
       rect:
         serializedVersion: 2
-        x: 5084
-        y: 3932
-        width: 604
-        height: 672
+        x: 980
+        y: 750
+        width: 274
+        height: 322
       alignment: 9
-      pivot: {x: 0.56125826, y: 0.005357143}
+      pivot: {x: 0.5839416, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c98fe53fdfb5db44f8272b575d11fb9b
-      internalID: 1990431359
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_71
-      rect:
-        serializedVersion: 2
-        x: 3136
-        y: 3088
-        width: 588
-        height: 660
-      alignment: 9
-      pivot: {x: 0.5680272, y: 0.0054545454}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f28cb3b370fc8f342a457c6ba6310a47
-      internalID: 643498196
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_72
-      rect:
-        serializedVersion: 2
-        x: 5760
-        y: 3092
-        width: 572
-        height: 656
-      alignment: 9
-      pivot: {x: 0.5751748, y: 0.010060975}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ba4b32fc01b0bac4cace99ef0121979e
-      internalID: 825484547
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_73
-      rect:
-        serializedVersion: 2
-        x: 2000
-        y: 2428
-        width: 556
-        height: 648
-      alignment: 9
-      pivot: {x: 0.58093524, y: 0.0070987656}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5c18cd63cfe2327498c23ebf551570b4
-      internalID: 1328464965
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ascendantRush_74
-      rect:
-        serializedVersion: 2
-        x: 5696
-        y: 2432
-        width: 544
-        height: 644
-      alignment: 9
-      pivot: {x: 0.58639705, y: 0.010248447}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 899183d9f6ac05744af6e9b5ceb6960b
-      internalID: 1596226287
+      spriteID: 4db2a173654768e4280aaf65c8759019
+      internalID: -1645925564
       vertices: []
       indices: 
       edges: []
@@ -1806,50 +1379,30 @@ TextureImporter:
       raikon.ascendantRush_28: 923103254
       raikon.ascendantRush_29: 199149941
       raikon.ascendantRush_30: 1756498358
-      raikon.ascendantRush_31: -622165862
-      raikon.ascendantRush_32: 1183881500
-      raikon.ascendantRush_33: -1581204537
-      raikon.ascendantRush_34: 758537399
-      raikon.ascendantRush_35: 692256115
-      raikon.ascendantRush_36: -836291477
-      raikon.ascendantRush_37: 1483845585
-      raikon.ascendantRush_38: -2146997163
-      raikon.ascendantRush_39: -1129239864
-      raikon.ascendantRush_40: 625157770
-      raikon.ascendantRush_41: -776742226
-      raikon.ascendantRush_42: -513455929
-      raikon.ascendantRush_43: -2126186272
-      raikon.ascendantRush_44: 1175070040
-      raikon.ascendantRush_45: 1437952699
-      raikon.ascendantRush_46: 2111598459
-      raikon.ascendantRush_47: -1835882022
-      raikon.ascendantRush_48: -1996801335
-      raikon.ascendantRush_49: -1922914269
-      raikon.ascendantRush_50: 304300805
-      raikon.ascendantRush_51: 1869268671
-      raikon.ascendantRush_52: -1837317150
-      raikon.ascendantRush_53: -1320451900
-      raikon.ascendantRush_54: -1316162641
-      raikon.ascendantRush_55: 536724501
-      raikon.ascendantRush_56: -2002790825
-      raikon.ascendantRush_57: 975865433
-      raikon.ascendantRush_58: -1264229160
-      raikon.ascendantRush_59: -527950207
-      raikon.ascendantRush_60: -596987453
-      raikon.ascendantRush_61: 918862520
-      raikon.ascendantRush_62: -2018629234
-      raikon.ascendantRush_63: 1341964927
-      raikon.ascendantRush_64: -593307100
-      raikon.ascendantRush_65: -1257375934
-      raikon.ascendantRush_66: -159740476
-      raikon.ascendantRush_67: -962016794
-      raikon.ascendantRush_68: 1542765780
-      raikon.ascendantRush_69: -1906777579
-      raikon.ascendantRush_70: 1990431359
-      raikon.ascendantRush_71: 643498196
-      raikon.ascendantRush_72: 825484547
-      raikon.ascendantRush_73: 1328464965
-      raikon.ascendantRush_74: 1596226287
+      raikon.ascendantRush_31: 499119276
+      raikon.ascendantRush_32: 190034129
+      raikon.ascendantRush_33: 782799263
+      raikon.ascendantRush_34: 1523113570
+      raikon.ascendantRush_35: -887318081
+      raikon.ascendantRush_36: 382207168
+      raikon.ascendantRush_37: 592937146
+      raikon.ascendantRush_38: -768186275
+      raikon.ascendantRush_39: 880490179
+      raikon.ascendantRush_40: -1273059399
+      raikon.ascendantRush_41: -1996449003
+      raikon.ascendantRush_42: 234050226
+      raikon.ascendantRush_43: 1930505308
+      raikon.ascendantRush_44: -1338740183
+      raikon.ascendantRush_45: -413322241
+      raikon.ascendantRush_46: 1003920389
+      raikon.ascendantRush_47: -1092942228
+      raikon.ascendantRush_48: -1587051800
+      raikon.ascendantRush_49: 1728260125
+      raikon.ascendantRush_50: 971238521
+      raikon.ascendantRush_51: 2098642210
+      raikon.ascendantRush_52: 1099880540
+      raikon.ascendantRush_53: -819426273
+      raikon.ascendantRush_54: -1645925564
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

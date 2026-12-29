@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: spear.jab_00
       rect:
         serializedVersion: 2
-        x: 4168
-        y: 516
-        width: 612
-        height: 504
+        x: 1638
+        y: 286
+        width: 306
+        height: 252
       alignment: 9
       pivot: {x: 0.4248366, y: 0.013095238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: spear.jab_01
       rect:
         serializedVersion: 2
-        x: 2620
-        y: 12
-        width: 612
-        height: 492
+        x: 2826
+        y: 286
+        width: 306
+        height: 246
       alignment: 9
       pivot: {x: 0.44607842, y: 0.011382114}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: spear.jab_02
       rect:
         serializedVersion: 2
-        x: 4124
-        y: 20
-        width: 616
-        height: 484
+        x: 3450
+        y: 286
+        width: 310
+        height: 240
       alignment: 9
-      pivot: {x: 0.4659091, y: 0.013636364}
+      pivot: {x: 0.4887097, y: 0.01375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: spear.jab_03
       rect:
         serializedVersion: 2
-        x: 5368
-        y: 24
-        width: 620
-        height: 480
+        x: 3136
+        y: 286
+        width: 310
+        height: 242
       alignment: 9
-      pivot: {x: 0.4887097, y: 0.01375}
+      pivot: {x: 0.5145161, y: 0.0074380166}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: spear.jab_04
       rect:
         serializedVersion: 2
-        x: 4744
-        y: 20
-        width: 620
-        height: 484
+        x: 2512
+        y: 2
+        width: 312
+        height: 258
       alignment: 9
-      pivot: {x: 0.5145161, y: 0.0074380166}
+      pivot: {x: 0.46634614, y: 0.006976744}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: spear.jab_05
       rect:
         serializedVersion: 2
-        x: 4140
-        y: 1068
-        width: 624
-        height: 516
+        x: 964
+        y: 2
+        width: 374
+        height: 268
       alignment: 9
-      pivot: {x: 0.46634614, y: 0.006976744}
+      pivot: {x: 0.42914438, y: 0.008582089}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: spear.jab_06
       rect:
         serializedVersion: 2
-        x: 1916
-        y: 1048
-        width: 748
-        height: 536
+        x: 452
+        y: 286
+        width: 426
+        height: 254
       alignment: 9
-      pivot: {x: 0.42914438, y: 0.008582089}
+      pivot: {x: 0.37089202, y: 0.007086614}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: spear.jab_07
       rect:
         serializedVersion: 2
-        x: 912
-        y: 512
-        width: 852
-        height: 508
+        x: 2380
+        y: 286
+        width: 442
+        height: 246
       alignment: 9
-      pivot: {x: 0.37089202, y: 0.007086614}
+      pivot: {x: 0.3382353, y: 0.007317073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: spear.jab_08
       rect:
         serializedVersion: 2
-        x: 3236
-        y: 12
-        width: 884
-        height: 492
+        x: 1188
+        y: 286
+        width: 446
+        height: 252
       alignment: 9
-      pivot: {x: 0.3382353, y: 0.007317073}
+      pivot: {x: 0.3206278, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: spear.jab_09
       rect:
         serializedVersion: 2
-        x: 864
-        y: 8
-        width: 884
-        height: 496
+        x: 3284
+        y: 2
+        width: 446
+        height: 254
       alignment: 9
-      pivot: {x: 0.32126698, y: 0.009274193}
+      pivot: {x: 0.32735425, y: 0.009055118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,54 +348,10 @@ TextureImporter:
       name: spear.jab_10
       rect:
         serializedVersion: 2
-        x: 4784
-        y: 516
-        width: 892
-        height: 504
-      alignment: 9
-      pivot: {x: 0.3206278, y: 0.011111111}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 98edc100e13807647afa8edf936e5a7a
-      internalID: 583833233
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.jab_11
-      rect:
-        serializedVersion: 2
-        x: 1768
-        y: 512
-        width: 892
-        height: 508
-      alignment: 9
-      pivot: {x: 0.32735425, y: 0.009055118}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 01cde185c7aa76e4ba9b0505c48e6b0e
-      internalID: 1131774183
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.jab_12
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 508
-        width: 904
-        height: 512
+        x: 2828
+        y: 2
+        width: 452
+        height: 256
       alignment: 9
       pivot: {x: 0.34181416, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3285f594675c05443b5da8e57962da9c
-      internalID: 34291041
+      spriteID: 1b46f57eff4eed14cbaa94ba38cc68b9
+      internalID: 51635053
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.jab_13
+      name: spear.jab_11
       rect:
         serializedVersion: 2
-        x: 2664
-        y: 512
-        width: 892
-        height: 508
+        x: 2
+        y: 286
+        width: 446
+        height: 254
       alignment: 9
       pivot: {x: 0.34865472, y: 0.009055118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7211f3d236e6ba3498cf48fdfadc0b2e
-      internalID: -1922915374
+      spriteID: 21ec3f4737058a84ea3a02e35bebeed6
+      internalID: 1523978202
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.jab_14
+      name: spear.jab_12
       rect:
         serializedVersion: 2
-        x: 1752
-        y: 8
-        width: 864
-        height: 496
-      alignment: 9
-      pivot: {x: 0.3472222, y: 0.0052419356}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 12c0b0612011a14419a02868a0495829
-      internalID: -14946112
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.jab_15
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 856
-        height: 500
+        x: 1948
+        y: 286
+        width: 428
+        height: 250
       alignment: 9
       pivot: {x: 0.36448598, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 429a10f85b141c64e8ea9a37591aa543
-      internalID: 253500562
+      spriteID: 10fe619fc055256468f767364476daa5
+      internalID: -840962357
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.jab_16
+      name: spear.jab_13
       rect:
         serializedVersion: 2
-        x: 4768
-        y: 1068
-        width: 852
-        height: 516
+        x: 2082
+        y: 2
+        width: 426
+        height: 258
       alignment: 9
       pivot: {x: 0.3826291, y: 0.006976744}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ad03cca541fd2ec4fb2dbbfb446ccc83
-      internalID: 1654244345
+      spriteID: 0b9aff11eef79ff42a525a0fcb6c0f81
+      internalID: -1023500696
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.jab_17
+      name: spear.jab_14
       rect:
         serializedVersion: 2
-        x: 2668
-        y: 1052
-        width: 812
-        height: 532
+        x: 1342
+        y: 2
+        width: 406
+        height: 266
       alignment: 9
       pivot: {x: 0.40147784, y: 0.004887218}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14cb8eaf3776a424d8fd6af969a1d91d
-      internalID: 1000301113
+      spriteID: 24575fc8b4306d042b0089442792344e
+      internalID: -193293871
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.jab_18
+      name: spear.jab_15
       rect:
         serializedVersion: 2
-        x: 1172
-        y: 1044
-        width: 740
-        height: 540
+        x: 590
+        y: 2
+        width: 370
+        height: 270
       alignment: 9
       pivot: {x: 0.4189189, y: 0.01037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6aa8fd67766162c42b89904125fb8921
-      internalID: 362939209
+      spriteID: af48dff732a05f44a96964c1985c7d15
+      internalID: -1004415854
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.jab_19
+      name: spear.jab_16
       rect:
         serializedVersion: 2
-        x: 3484
-        y: 1060
-        width: 652
-        height: 524
+        x: 1752
+        y: 2
+        width: 326
+        height: 262
       alignment: 9
       pivot: {x: 0.4309816, y: 0.008778626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e0276bf5f0a2ff429c437a47329ebfe
-      internalID: -2014334294
+      spriteID: 2ad1aaedc17305d49ac27d826f48a283
+      internalID: -841772051
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.jab_20
+      name: spear.jab_17
       rect:
         serializedVersion: 2
-        x: 3560
-        y: 512
-        width: 604
-        height: 508
+        x: 882
+        y: 286
+        width: 302
+        height: 254
       alignment: 9
       pivot: {x: 0.44536424, y: 0.012992126}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d8b8174077ca594994f65380ae557f6
-      internalID: 1521033373
+      spriteID: 7d120f7a7db696b439577c12effe39af
+      internalID: 2066796269
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.jab_21
+      name: spear.jab_18
       rect:
         serializedVersion: 2
-        x: 5624
-        y: 1068
-        width: 596
-        height: 516
-      alignment: 9
-      pivot: {x: 0.44295302, y: 0.0050387597}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 72b1ee31d41c1fc4482cc2c5820e9a1a
-      internalID: 1101247706
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.jab_22
-      rect:
-        serializedVersion: 2
-        x: 584
-        y: 1040
-        width: 584
-        height: 544
+        x: 294
+        y: 2
+        width: 292
+        height: 272
       alignment: 9
       pivot: {x: 0.44178084, y: 0.008455883}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f18512ab50e965b48b4721576dae3c25
-      internalID: 1162702776
+      spriteID: eb8612748eacf6f4386f5e0506ac1711
+      internalID: 1927834897
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.jab_23
+      name: spear.jab_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1024
-        width: 576
-        height: 560
+        x: 2
+        y: 2
+        width: 288
+        height: 280
       alignment: 9
       pivot: {x: 0.453125, y: 0.0064285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 65bf07304f875fb4a87f1143f03d5963
-      internalID: 286884103
+      spriteID: 45dee215f6ac65d4c81fd18f221c055e
+      internalID: 195124581
       vertices: []
       indices: 
       edges: []
@@ -663,20 +588,16 @@ TextureImporter:
       spear.jab_07: -195019520
       spear.jab_08: 1211980247
       spear.jab_09: -1166663693
-      spear.jab_10: 583833233
-      spear.jab_11: 1131774183
-      spear.jab_12: 34291041
-      spear.jab_13: -1922915374
-      spear.jab_14: -14946112
-      spear.jab_15: 253500562
-      spear.jab_16: 1654244345
-      spear.jab_17: 1000301113
-      spear.jab_18: 362939209
-      spear.jab_19: -2014334294
-      spear.jab_20: 1521033373
-      spear.jab_21: 1101247706
-      spear.jab_22: 1162702776
-      spear.jab_23: 286884103
+      spear.jab_10: 51635053
+      spear.jab_11: 1523978202
+      spear.jab_12: -840962357
+      spear.jab_13: -1023500696
+      spear.jab_14: -193293871
+      spear.jab_15: -1004415854
+      spear.jab_16: -841772051
+      spear.jab_17: 2066796269
+      spear.jab_18: 1927834897
+      spear.jab_19: 195124581
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

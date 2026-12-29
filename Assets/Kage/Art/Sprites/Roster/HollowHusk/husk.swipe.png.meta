@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: husk.swipe_00
       rect:
         serializedVersion: 2
-        x: 4192
-        y: 932
-        width: 396
-        height: 492
+        x: 1538
+        y: 2
+        width: 198
+        height: 246
       alignment: 9
       pivot: {x: 0.49747476, y: 0.006707317}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: husk.swipe_01
       rect:
         serializedVersion: 2
-        x: 4992
-        y: 936
-        width: 384
-        height: 488
+        x: 2146
+        y: 2
+        width: 192
+        height: 244
       alignment: 9
       pivot: {x: 0.5052083, y: 0.008811476}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: husk.swipe_02
       rect:
         serializedVersion: 2
-        x: 6996
-        y: 948
-        width: 328
-        height: 476
+        x: 1530
+        y: 502
+        width: 184
+        height: 202
       alignment: 9
-      pivot: {x: 0.5030488, y: 0.0027310925}
+      pivot: {x: 0.5951087, y: 0.0032178217}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: husk.swipe_03
       rect:
         serializedVersion: 2
-        x: 3036
-        y: 20
-        width: 368
-        height: 404
+        x: 1914
+        y: 502
+        width: 180
+        height: 198
       alignment: 9
-      pivot: {x: 0.5951087, y: 0.0032178217}
+      pivot: {x: 0.5777778, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: husk.swipe_04
       rect:
         serializedVersion: 2
-        x: 4224
-        y: 28
-        width: 360
-        height: 396
+        x: 2666
+        y: 502
+        width: 180
+        height: 192
       alignment: 9
-      pivot: {x: 0.5777778, y: 0.008333334}
+      pivot: {x: 0.5694444, y: 0.0033854167}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: husk.swipe_05
       rect:
         serializedVersion: 2
-        x: 6892
-        y: 40
-        width: 360
-        height: 384
+        x: 2480
+        y: 502
+        width: 182
+        height: 194
       alignment: 9
-      pivot: {x: 0.5694444, y: 0.0033854167}
+      pivot: {x: 0.5604396, y: 0.008505154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: husk.swipe_06
       rect:
         serializedVersion: 2
-        x: 6152
-        y: 36
-        width: 364
-        height: 388
+        x: 2290
+        y: 502
+        width: 186
+        height: 196
       alignment: 9
-      pivot: {x: 0.5604396, y: 0.008505154}
+      pivot: {x: 0.5672043, y: 0.010969387}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: husk.swipe_07
       rect:
         serializedVersion: 2
-        x: 6520
-        y: 36
-        width: 368
-        height: 388
+        x: 2098
+        y: 502
+        width: 188
+        height: 196
       alignment: 9
-      pivot: {x: 0.5625, y: 0.0033505154}
+      pivot: {x: 0.56914896, y: 0.005867347}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: husk.swipe_08
       rect:
         serializedVersion: 2
-        x: 4976
-        y: 32
-        width: 372
-        height: 392
+        x: 1718
+        y: 502
+        width: 192
+        height: 198
       alignment: 9
-      pivot: {x: 0.5672043, y: 0.010969387}
+      pivot: {x: 0.5677083, y: 0.010858586}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: husk.swipe_09
       rect:
         serializedVersion: 2
-        x: 5352
-        y: 32
-        width: 376
-        height: 392
+        x: 1112
+        y: 502
+        width: 202
+        height: 204
       alignment: 9
-      pivot: {x: 0.56914896, y: 0.005867347}
+      pivot: {x: 0.5519802, y: 0.008088236}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: husk.swipe_10
       rect:
         serializedVersion: 2
-        x: 4588
-        y: 28
-        width: 384
-        height: 396
+        x: 902
+        y: 502
+        width: 206
+        height: 206
       alignment: 9
-      pivot: {x: 0.5677083, y: 0.010858586}
+      pivot: {x: 0.54611653, y: 0.0031553397}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: husk.swipe_11
       rect:
         serializedVersion: 2
-        x: 3828
-        y: 24
-        width: 392
-        height: 400
+        x: 480
+        y: 502
+        width: 208
+        height: 208
       alignment: 9
-      pivot: {x: 0.56122446, y: 0.00825}
+      pivot: {x: 0.5432692, y: 0.003125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: husk.swipe_12
       rect:
         serializedVersion: 2
-        x: 2628
-        y: 16
-        width: 404
-        height: 408
+        x: 2612
+        y: 264
+        width: 214
+        height: 212
       alignment: 9
-      pivot: {x: 0.5519802, y: 0.008088236}
+      pivot: {x: 0.5303738, y: 0.0054245284}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: husk.swipe_13
       rect:
         serializedVersion: 2
-        x: 2212
-        y: 12
-        width: 412
-        height: 412
+        x: 692
+        y: 502
+        width: 206
+        height: 208
       alignment: 9
-      pivot: {x: 0.54611653, y: 0.0031553397}
+      pivot: {x: 0.5436893, y: 0.010336539}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: husk.swipe_14
       rect:
         serializedVersion: 2
-        x: 428
-        y: 8
-        width: 416
-        height: 416
+        x: 1318
+        y: 502
+        width: 208
+        height: 202
       alignment: 9
-      pivot: {x: 0.5432692, y: 0.003125}
+      pivot: {x: 0.5793269, y: 0.005693069}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: husk.swipe_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 420
-        height: 420
+        x: 420
+        y: 264
+        width: 204
+        height: 232
       alignment: 9
-      pivot: {x: 0.5404762, y: 0.0054761907}
+      pivot: {x: 0.57598037, y: 0.0049568964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: husk.swipe_16
       rect:
         serializedVersion: 2
-        x: 5460
-        y: 480
-        width: 428
-        height: 424
+        x: 2378
+        y: 264
+        width: 230
+        height: 212
       alignment: 9
-      pivot: {x: 0.5303738, y: 0.0054245284}
+      pivot: {x: 0.4826087, y: 0.0054245284}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: husk.swipe_17
       rect:
         serializedVersion: 2
-        x: 848
-        y: 8
-        width: 412
-        height: 416
+        x: 2128
+        y: 264
+        width: 246
+        height: 212
       alignment: 9
-      pivot: {x: 0.5436893, y: 0.010336539}
+      pivot: {x: 0.42682928, y: 0.01014151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: husk.swipe_18
       rect:
         serializedVersion: 2
-        x: 3408
-        y: 20
-        width: 416
-        height: 404
+        x: 2
+        y: 502
+        width: 240
+        height: 208
       alignment: 9
-      pivot: {x: 0.5793269, y: 0.005693069}
+      pivot: {x: 0.42083332, y: 0.007932693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: husk.swipe_19
       rect:
         serializedVersion: 2
-        x: 5732
-        y: 32
-        width: 416
-        height: 392
+        x: 246
+        y: 502
+        width: 230
+        height: 208
       alignment: 9
-      pivot: {x: 0.60336536, y: 0.0033163265}
+      pivot: {x: 0.40434784, y: 0.0055288463}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: husk.swipe_20
       rect:
         serializedVersion: 2
-        x: 824
-        y: 440
-        width: 408
-        height: 464
+        x: 1912
+        y: 264
+        width: 212
+        height: 216
       alignment: 9
-      pivot: {x: 0.57598037, y: 0.0049568964}
+      pivot: {x: 0.41745284, y: 0.007638889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: husk.swipe_21
       rect:
         serializedVersion: 2
-        x: 5892
-        y: 480
-        width: 460
-        height: 424
+        x: 1698
+        y: 264
+        width: 210
+        height: 218
       alignment: 9
-      pivot: {x: 0.4826087, y: 0.0054245284}
+      pivot: {x: 0.43571427, y: 0.0029816513}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: husk.swipe_22
       rect:
         serializedVersion: 2
-        x: 6356
-        y: 480
-        width: 492
-        height: 424
+        x: 1486
+        y: 264
+        width: 208
+        height: 222
       alignment: 9
-      pivot: {x: 0.42682928, y: 0.01014151}
+      pivot: {x: 0.45192307, y: 0.00518018}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,164 +634,10 @@ TextureImporter:
       name: husk.swipe_23
       rect:
         serializedVersion: 2
-        x: 1264
-        y: 8
-        width: 480
-        height: 416
-      alignment: 9
-      pivot: {x: 0.42083332, y: 0.007932693}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aaba88d5b2c0160479018b77ea33cac2
-      internalID: 420351956
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_24
-      rect:
-        serializedVersion: 2
-        x: 1748
-        y: 8
-        width: 460
-        height: 416
-      alignment: 9
-      pivot: {x: 0.40434784, y: 0.0055288463}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d2fce291cb8c67d42b48254a40a07a1a
-      internalID: 1801888099
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_25
-      rect:
-        serializedVersion: 2
-        x: 6852
-        y: 480
-        width: 440
-        height: 424
-      alignment: 9
-      pivot: {x: 0.39318183, y: 0.007783019}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 40ef002ac2e33ed4f98ab030180e6337
-      internalID: 1483365754
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_26
-      rect:
-        serializedVersion: 2
-        x: 5032
-        y: 472
-        width: 424
-        height: 432
-      alignment: 9
-      pivot: {x: 0.41745284, y: 0.007638889}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8023781d4edfbb3459420aa18865eb7b
-      internalID: 1211729661
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_27
-      rect:
-        serializedVersion: 2
-        x: 4608
-        y: 468
-        width: 420
-        height: 436
-      alignment: 9
-      pivot: {x: 0.43571427, y: 0.0029816513}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 754fdef9c14987c4b97cd3d6b1eea1c3
-      internalID: -1799260341
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_28
-      rect:
-        serializedVersion: 2
-        x: 4188
-        y: 460
-        width: 416
-        height: 444
-      alignment: 9
-      pivot: {x: 0.45192307, y: 0.00518018}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5caeb1361063e404bab8a16b20dff9fd
-      internalID: 1197999021
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_29
-      rect:
-        serializedVersion: 2
-        x: 2072
-        y: 452
-        width: 412
-        height: 452
-      alignment: 9
-      pivot: {x: 0.47330096, y: 0.009513275}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 99ee31e9af8415641b869f5244ea2071
-      internalID: -841583906
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_30
-      rect:
-        serializedVersion: 2
-        x: 2488
-        y: 452
-        width: 420
-        height: 452
+        x: 628
+        y: 264
+        width: 210
+        height: 226
       alignment: 9
       pivot: {x: 0.5095238, y: 0.009513275}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38892602538ccf846b3134a6e6084e01
-      internalID: -937839678
+      spriteID: ec5c1f9949d2253418ad8bb77840445c
+      internalID: 135862968
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_31
+      name: husk.swipe_24
       rect:
         serializedVersion: 2
-        x: 3336
-        y: 456
-        width: 424
-        height: 448
+        x: 1056
+        y: 264
+        width: 212
+        height: 224
       alignment: 9
       pivot: {x: 0.5353774, y: 0.0029017858}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8e1e36fe912e16642815ddaee36a98a7
-      internalID: 834374573
+      spriteID: 0aa241aafb979f84c97223e9bd5d5615
+      internalID: 1671134360
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_32
+      name: husk.swipe_25
       rect:
         serializedVersion: 2
-        x: 2912
-        y: 452
-        width: 420
-        height: 452
+        x: 842
+        y: 264
+        width: 210
+        height: 226
       alignment: 9
       pivot: {x: 0.55714285, y: 0.009513275}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e71e6689a126a54f8d50386d092fb48
-      internalID: 210587318
+      spriteID: 519adeed8fa27e1468f72496d05b33d0
+      internalID: -786925638
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_33
+      name: husk.swipe_26
       rect:
         serializedVersion: 2
-        x: 3764
-        y: 456
-        width: 420
-        height: 448
+        x: 1272
+        y: 264
+        width: 210
+        height: 224
       alignment: 9
       pivot: {x: 0.5714286, y: 0.0029017858}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2d1cc2f34ad65b4190a4cdfbf489635
-      internalID: 50421815
+      spriteID: f0f658578c6ef434eb40b5994fc5101f
+      internalID: -1495565815
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_34
+      name: husk.swipe_27
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 448
-        width: 416
-        height: 456
-      alignment: 9
-      pivot: {x: 0.5769231, y: 0.0050438596}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe4f6b2ba34aec54880941721755fa7b
-      internalID: 1407905176
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_35
-      rect:
-        serializedVersion: 2
-        x: 1236
-        y: 440
-        width: 412
-        height: 464
+        x: 210
+        y: 264
+        width: 206
+        height: 232
       alignment: 9
       pivot: {x: 0.5825243, y: 0.007112069}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c08a4975963c37c4085561999d974e9d
-      internalID: -929859100
+      spriteID: 6481acfb41fd3394b8f9d377b8e83369
+      internalID: -1052271986
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_36
+      name: husk.swipe_28
       rect:
         serializedVersion: 2
-        x: 412
-        y: 436
-        width: 408
-        height: 468
+        x: 2
+        y: 264
+        width: 204
+        height: 234
       alignment: 9
       pivot: {x: 0.5882353, y: 0.0027777778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4230f35a146e8d442b1636a18cd32259
-      internalID: 490503951
+      spriteID: 017040af1551521428a53e4193f93be7
+      internalID: 166954746
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_37
+      name: husk.swipe_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 428
-        width: 404
-        height: 476
+        x: 2750
+        y: 2
+        width: 202
+        height: 238
       alignment: 9
       pivot: {x: 0.5940594, y: 0.009033614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 54025b84d779bbb4aaad8f8b7e156e02
-      internalID: 600060745
+      spriteID: 74f7070ae5a4d5a4fbd58a5c7301110a
+      internalID: 191320465
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_38
+      name: husk.swipe_30
       rect:
         serializedVersion: 2
-        x: 6184
-        y: 944
-        width: 400
-        height: 480
-      alignment: 9
-      pivot: {x: 0.6, y: 0.0047916668}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d349147967ab1494b907053ea78393fc
-      internalID: -1956245342
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_39
-      rect:
-        serializedVersion: 2
-        x: 5784
-        y: 940
-        width: 396
-        height: 484
+        x: 2342
+        y: 2
+        width: 198
+        height: 242
       alignment: 9
       pivot: {x: 0.6060606, y: 0.0026859504}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3563e73a68c943c43b5def491586405d
-      internalID: -511975257
+      spriteID: 560cda0c78f22c0488c2eecb34595608
+      internalID: -1407770003
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_40
+      name: husk.swipe_31
       rect:
         serializedVersion: 2
-        x: 4592
-        y: 932
-        width: 396
-        height: 492
+        x: 1740
+        y: 2
+        width: 198
+        height: 246
       alignment: 9
       pivot: {x: 0.60858583, y: 0.008739837}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d37fa87ef55526b4c82dde077a59282e
-      internalID: -2015705283
+      spriteID: 26ca231c751029944b32ab86a3196e4c
+      internalID: -756447133
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_41
+      name: husk.swipe_32
       rect:
         serializedVersion: 2
-        x: 3796
-        y: 928
-        width: 392
-        height: 496
+        x: 1338
+        y: 2
+        width: 196
+        height: 248
       alignment: 9
       pivot: {x: 0.6147959, y: 0.006653226}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1212e2cd8ea16534d845caaf36144572
-      internalID: -373678849
+      spriteID: 997e6f1284b04804f8b199ea80a49acd
+      internalID: 1442777958
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_42
+      name: husk.swipe_33
       rect:
         serializedVersion: 2
-        x: 3016
-        y: 924
-        width: 384
-        height: 500
+        x: 1142
+        y: 2
+        width: 192
+        height: 250
       alignment: 9
       pivot: {x: 0.625, y: 0.0046}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 10c35e237cbcf4b419fb4852d2285e29
-      internalID: -1889291878
+      spriteID: 1521b8b1e1e1499419f88c6ca70c5255
+      internalID: 782388548
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_43
+      name: husk.swipe_34
       rect:
         serializedVersion: 2
-        x: 2632
-        y: 920
-        width: 380
-        height: 504
-      alignment: 9
-      pivot: {x: 0.6315789, y: 0.0025793652}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 09dbde067c91ca7419665e32b39fe1af
-      internalID: 90399817
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_44
-      rect:
-        serializedVersion: 2
-        x: 1868
-        y: 916
-        width: 376
-        height: 508
+        x: 950
+        y: 2
+        width: 188
+        height: 254
       alignment: 9
       pivot: {x: 0.63829786, y: 0.002559055}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6749c394e954614bbd8209d3ffcaec4
-      internalID: 263504846
+      spriteID: 9a3250b730ec27540b082bd0838960f4
+      internalID: -1188209938
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_45
+      name: husk.swipe_35
       rect:
         serializedVersion: 2
-        x: 1116
-        y: 912
-        width: 372
-        height: 512
+        x: 376
+        y: 2
+        width: 186
+        height: 256
       alignment: 9
       pivot: {x: 0.64784944, y: 0.0044921874}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64506d0844f95f048bc166ec041ee0c4
-      internalID: -1099417614
+      spriteID: c61941958413c1d4a976ff78c44b423f
+      internalID: 231684714
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_46
+      name: husk.swipe_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 908
-        width: 368
-        height: 516
+        x: 2
+        y: 2
+        width: 184
+        height: 258
       alignment: 9
       pivot: {x: 0.6548913, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6f3d3342bdf2696479b621dc1ea0a15c
-      internalID: 1332538655
+      spriteID: 4f453ae565454b649adc82bc75aee82f
+      internalID: 1787648528
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_47
+      name: husk.swipe_37
       rect:
         serializedVersion: 2
-        x: 376
-        y: 908
-        width: 368
-        height: 516
-      alignment: 9
-      pivot: {x: 0.6494565, y: 0.006395349}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6b8f3ea29db8c2447b6f6b5017579543
-      internalID: 577177453
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_48
-      rect:
-        serializedVersion: 2
-        x: 748
-        y: 908
-        width: 364
-        height: 516
+        x: 190
+        y: 2
+        width: 182
+        height: 258
       alignment: 9
       pivot: {x: 0.64285713, y: 0.006395349}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c725032f9f341ee4cacbbcaac29f719b
-      internalID: -389484331
+      spriteID: 778c1161c661c84439a03f832615b3fa
+      internalID: -1940435990
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_49
+      name: husk.swipe_38
       rect:
         serializedVersion: 2
-        x: 1492
-        y: 912
-        width: 372
-        height: 512
+        x: 566
+        y: 2
+        width: 186
+        height: 256
       alignment: 9
       pivot: {x: 0.6075269, y: 0.0044921874}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe1072965b42ca44b8ffea57818bae3a
-      internalID: 2085467401
+      spriteID: 82c17b5bd17e3654a8cf0e77aa00a919
+      internalID: -1050174859
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_50
+      name: husk.swipe_39
       rect:
         serializedVersion: 2
-        x: 2248
-        y: 916
-        width: 380
-        height: 508
+        x: 756
+        y: 2
+        width: 190
+        height: 254
       alignment: 9
       pivot: {x: 0.56842107, y: 0.006496063}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da752c767021dbf4aa7a76dbee6b7690
-      internalID: 1833894466
+      spriteID: aeadd55b5c9c9fd4ca021d2eb1062724
+      internalID: 717575792
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_51
+      name: husk.swipe_40
       rect:
         serializedVersion: 2
-        x: 3404
-        y: 924
-        width: 388
-        height: 500
-      alignment: 9
-      pivot: {x: 0.53350514, y: 0.0086}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5f7b493f3f4126443afd8d3e94de6184
-      internalID: 428377516
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: husk.swipe_52
-      rect:
-        serializedVersion: 2
-        x: 5380
-        y: 936
-        width: 400
-        height: 488
+        x: 1942
+        y: 2
+        width: 200
+        height: 244
       alignment: 9
       pivot: {x: 0.4925, y: 0.004713115}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7928ea45f65bf9045be56eab256001ed
-      internalID: 973931807
+      spriteID: 8714ad678e9d5674eb811f3d234250ff
+      internalID: 575975940
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: husk.swipe_53
+      name: husk.swipe_41
       rect:
         serializedVersion: 2
-        x: 6588
-        y: 944
-        width: 404
-        height: 480
+        x: 2544
+        y: 2
+        width: 202
+        height: 240
       alignment: 9
       pivot: {x: 0.47277227, y: 0.0047916668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,8 +1042,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85865bed27ef1b24696da963ac29487c
-      internalID: -1419959090
+      spriteID: e462acdf799e76848a09cd442a027286
+      internalID: 169068067
       vertices: []
       indices: 
       edges: []
@@ -1336,37 +1085,25 @@ TextureImporter:
       husk.swipe_20: -1296271965
       husk.swipe_21: -48329241
       husk.swipe_22: 247808828
-      husk.swipe_23: 420351956
-      husk.swipe_24: 1801888099
-      husk.swipe_25: 1483365754
-      husk.swipe_26: 1211729661
-      husk.swipe_27: -1799260341
-      husk.swipe_28: 1197999021
-      husk.swipe_29: -841583906
-      husk.swipe_30: -937839678
-      husk.swipe_31: 834374573
-      husk.swipe_32: 210587318
-      husk.swipe_33: 50421815
-      husk.swipe_34: 1407905176
-      husk.swipe_35: -929859100
-      husk.swipe_36: 490503951
-      husk.swipe_37: 600060745
-      husk.swipe_38: -1956245342
-      husk.swipe_39: -511975257
-      husk.swipe_40: -2015705283
-      husk.swipe_41: -373678849
-      husk.swipe_42: -1889291878
-      husk.swipe_43: 90399817
-      husk.swipe_44: 263504846
-      husk.swipe_45: -1099417614
-      husk.swipe_46: 1332538655
-      husk.swipe_47: 577177453
-      husk.swipe_48: -389484331
-      husk.swipe_49: 2085467401
-      husk.swipe_50: 1833894466
-      husk.swipe_51: 428377516
-      husk.swipe_52: 973931807
-      husk.swipe_53: -1419959090
+      husk.swipe_23: 135862968
+      husk.swipe_24: 1671134360
+      husk.swipe_25: -786925638
+      husk.swipe_26: -1495565815
+      husk.swipe_27: -1052271986
+      husk.swipe_28: 166954746
+      husk.swipe_29: 191320465
+      husk.swipe_30: -1407770003
+      husk.swipe_31: -756447133
+      husk.swipe_32: 1442777958
+      husk.swipe_33: 782388548
+      husk.swipe_34: -1188209938
+      husk.swipe_35: 231684714
+      husk.swipe_36: 1787648528
+      husk.swipe_37: -1940435990
+      husk.swipe_38: -1050174859
+      husk.swipe_39: 717575792
+      husk.swipe_40: 575975940
+      husk.swipe_41: 169068067
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

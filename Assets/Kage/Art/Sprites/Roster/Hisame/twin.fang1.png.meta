@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: twin.fang1_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1324
-        width: 484
-        height: 464
+        x: 1326
+        y: 288
+        width: 242
+        height: 232
       alignment: 9
       pivot: {x: 0.49380165, y: 0.007974138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: twin.fang1_01
       rect:
         serializedVersion: 2
-        x: 492
-        y: 1324
-        width: 544
-        height: 464
+        x: 1050
+        y: 288
+        width: 272
+        height: 232
       alignment: 9
       pivot: {x: 0.44852942, y: 0.01012931}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: twin.fang1_02
       rect:
         serializedVersion: 2
-        x: 1540
-        y: 1328
-        width: 572
-        height: 460
+        x: 256
+        y: 288
+        width: 282
+        height: 246
       alignment: 9
-      pivot: {x: 0.42657343, y: 0.010217391}
+      pivot: {x: 0.42021278, y: 0.0054878048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: twin.fang1_03
       rect:
         serializedVersion: 2
-        x: 508
-        y: 1796
-        width: 564
-        height: 492
+        x: 534
+        y: 2
+        width: 280
+        height: 270
       alignment: 9
-      pivot: {x: 0.42021278, y: 0.0054878048}
+      pivot: {x: 0.42142856, y: 0.006851852}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: twin.fang1_04
       rect:
         serializedVersion: 2
-        x: 1596
-        y: 2840
-        width: 560
-        height: 540
+        x: 2
+        y: 2
+        width: 276
+        height: 282
       alignment: 9
-      pivot: {x: 0.42142856, y: 0.006851852}
+      pivot: {x: 0.4311594, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: twin.fang1_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2816
-        width: 552
-        height: 564
+        x: 282
+        y: 2
+        width: 248
+        height: 280
       alignment: 9
-      pivot: {x: 0.4311594, y: 0.008333334}
+      pivot: {x: 0.5060484, y: 0.0048214286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: twin.fang1_06
       rect:
         serializedVersion: 2
-        x: 560
-        y: 2816
-        width: 532
-        height: 564
+        x: 818
+        y: 2
+        width: 246
+        height: 260
       alignment: 9
-      pivot: {x: 0.43984962, y: 0.004787234}
+      pivot: {x: 0.54268295, y: 0.010961538}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: twin.fang1_07
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 2820
-        width: 496
-        height: 560
+        x: 1030
+        y: 540
+        width: 308
+        height: 214
       alignment: 9
-      pivot: {x: 0.5060484, y: 0.0048214286}
+      pivot: {x: 0.4318182, y: 0.0063084112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: twin.fang1_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2292
-        width: 492
-        height: 520
+        x: 2
+        y: 774
+        width: 292
+        height: 214
       alignment: 9
-      pivot: {x: 0.54268295, y: 0.010961538}
+      pivot: {x: 0.43835616, y: 0.013317757}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: twin.fang1_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 428
-        width: 616
-        height: 428
+        x: 298
+        y: 774
+        width: 254
+        height: 212
       alignment: 9
-      pivot: {x: 0.4318182, y: 0.0063084112}
+      pivot: {x: 0.46653542, y: 0.0063679246}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: twin.fang1_10
       rect:
         serializedVersion: 2
-        x: 624
-        y: 428
-        width: 584
-        height: 428
+        x: 1266
+        y: 774
+        width: 206
+        height: 206
       alignment: 9
-      pivot: {x: 0.43835616, y: 0.013317757}
+      pivot: {x: 0.5291262, y: 0.0089805825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: twin.fang1_11
       rect:
         serializedVersion: 2
-        x: 1212
-        y: 432
-        width: 508
-        height: 424
+        x: 1048
+        y: 774
+        width: 214
+        height: 206
       alignment: 9
-      pivot: {x: 0.46653542, y: 0.0063679246}
+      pivot: {x: 0.4906542, y: 0.006553398}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: twin.fang1_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 420
-        height: 420
-      alignment: 9
-      pivot: {x: 0.53333336, y: 0.008809524}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4671d89f1b150ec45b381d775f5b5793
-      internalID: -1254513999
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.fang1_13
-      rect:
-        serializedVersion: 2
-        x: 1392
-        y: 12
-        width: 412
-        height: 412
-      alignment: 9
-      pivot: {x: 0.5291262, y: 0.0089805825}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6b6fd779d1093bc4791e2001833a3719
-      internalID: 443782824
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.fang1_14
-      rect:
-        serializedVersion: 2
-        x: 1808
-        y: 12
-        width: 428
-        height: 412
-      alignment: 9
-      pivot: {x: 0.4906542, y: 0.006553398}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5d61b03344a31f543b0a4010de011af4
-      internalID: 1380189783
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.fang1_15
-      rect:
-        serializedVersion: 2
-        x: 428
-        y: 8
-        width: 468
-        height: 416
+        x: 810
+        y: 774
+        width: 234
+        height: 208
       alignment: 9
       pivot: {x: 0.44017094, y: 0.011298077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,42 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bfc006d54c4e21e41a7edd878d995a76
-      internalID: -1513325602
+      spriteID: c44b20e2745c464449d224363a4884a3
+      internalID: 814035820
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.fang1_16
+      name: twin.fang1_13
       rect:
         serializedVersion: 2
-        x: 900
-        y: 8
-        width: 488
-        height: 416
-      alignment: 9
-      pivot: {x: 0.41393444, y: 0.011298077}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2858ce5e1c6325b4a80e8dea74210322
-      internalID: 1658756694
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.fang1_17
-      rect:
-        serializedVersion: 2
-        x: 1724
-        y: 432
-        width: 500
-        height: 424
+        x: 556
+        y: 774
+        width: 250
+        height: 212
       alignment: 9
       pivot: {x: 0.418, y: 0.0063679246}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 897ff202d24089143976c116f859894e
-      internalID: 1104982549
+      spriteID: f45c8e6f2b4a8124c95111204c78985a
+      internalID: -583228759
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.fang1_18
+      name: twin.fang1_14
       rect:
         serializedVersion: 2
-        x: 1528
-        y: 880
-        width: 512
-        height: 440
+        x: 770
+        y: 540
+        width: 256
+        height: 220
       alignment: 9
       pivot: {x: 0.421875, y: 0.012954545}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a268d1dd8d4d371479bce87326a54315
-      internalID: 1890243587
+      spriteID: e2a71b62d68182b4c93f76f23c42f680
+      internalID: 737737668
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.fang1_19
+      name: twin.fang1_15
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 864
-        width: 516
-        height: 456
+        x: 508
+        y: 540
+        width: 258
+        height: 228
       alignment: 9
       pivot: {x: 0.4379845, y: 0.005921053}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d2035e7a0accce3488535854efe47a08
-      internalID: -1715727161
+      spriteID: 57ee6f205ece50242a59e700a6ec020b
+      internalID: -1060510332
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.fang1_20
+      name: twin.fang1_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 860
-        width: 504
-        height: 460
+        x: 2
+        y: 540
+        width: 252
+        height: 230
       alignment: 9
       pivot: {x: 0.47619048, y: 0.010217391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8b25cc94f1c58b94bb26a8ef4fb17279
-      internalID: 1464516820
+      spriteID: 211677e88edf6af4c93c01bf58ff8c8e
+      internalID: 517236043
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.fang1_21
+      name: twin.fang1_17
       rect:
         serializedVersion: 2
-        x: 512
-        y: 860
-        width: 492
-        height: 460
+        x: 258
+        y: 540
+        width: 246
+        height: 230
       alignment: 9
       pivot: {x: 0.5081301, y: 0.005869565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b446710d6a0485c428eaa66d79bfec60
-      internalID: -1409221636
+      spriteID: 76d4f48e84a0f55479493493141d1386
+      internalID: -505847807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.fang1_22
+      name: twin.fang1_18
       rect:
         serializedVersion: 2
-        x: 1040
-        y: 1324
-        width: 496
-        height: 464
-      alignment: 9
-      pivot: {x: 0.51209676, y: 0.01012931}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 00af63cda06d21e4098f826c27e20a24
-      internalID: 1512412312
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.fang1_23
-      rect:
-        serializedVersion: 2
-        x: 1580
-        y: 1820
-        width: 500
-        height: 468
+        x: 796
+        y: 288
+        width: 250
+        height: 234
       alignment: 9
       pivot: {x: 0.51, y: 0.005769231}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5850f72a2b373f94c9c74fb492741cd0
-      internalID: -263582874
+      spriteID: 5f51ac3c55544774c9309883f1d54906
+      internalID: -678495433
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.fang1_24
+      name: twin.fang1_19
       rect:
         serializedVersion: 2
-        x: 1076
-        y: 1804
-        width: 500
-        height: 484
+        x: 542
+        y: 288
+        width: 250
+        height: 242
       alignment: 9
       pivot: {x: 0.506, y: 0.01177686}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3313a535eb31778408d5e2422f75bd57
-      internalID: -122073885
+      spriteID: 1f4c8f9128246a74fa6206fc43085ff2
+      internalID: -1470863016
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.fang1_25
+      name: twin.fang1_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1792
-        width: 500
-        height: 496
+        x: 2
+        y: 288
+        width: 250
+        height: 248
       alignment: 9
       pivot: {x: 0.502, y: 0.0054435483}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3cfe5fd755e09dd4ba6599286e720474
-      internalID: -2116479285
+      spriteID: 030a1eb1147bb2d4a885160f88be4991
+      internalID: -1377857789
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.fang1_26
+      name: twin.fang1_21
       rect:
         serializedVersion: 2
-        x: 1496
-        y: 2304
-        width: 496
-        height: 508
+        x: 1318
+        y: 2
+        width: 248
+        height: 254
       alignment: 9
       pivot: {x: 0.5, y: 0.0053149606}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08901e3957938704a9be9b265419b46e
-      internalID: -208528726
+      spriteID: 689cc0fa69cd5c443a1c71f4b1b04b58
+      internalID: 1616751492
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.fang1_27
+      name: twin.fang1_22
       rect:
         serializedVersion: 2
-        x: 996
-        y: 2296
-        width: 496
-        height: 516
-      alignment: 9
-      pivot: {x: 0.49395162, y: 0.005232558}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ff209598ffa43af42b017f2d68ec175d
-      internalID: -615299248
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.fang1_28
-      rect:
-        serializedVersion: 2
-        x: 500
-        y: 2292
-        width: 492
-        height: 520
+        x: 1068
+        y: 2
+        width: 246
+        height: 260
       alignment: 9
       pivot: {x: 0.49593496, y: 0.0071153846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c8e332b33000e74ea2ba2308668ffc4
-      internalID: -617824733
+      spriteID: 3ec8eed7cdc75704696870fe579c887e
+      internalID: 2026084224
       vertices: []
       indices: 
       edges: []
@@ -775,23 +656,17 @@ TextureImporter:
       twin.fang1_09: 1429069564
       twin.fang1_10: -557894918
       twin.fang1_11: -2034195470
-      twin.fang1_12: -1254513999
-      twin.fang1_13: 443782824
-      twin.fang1_14: 1380189783
-      twin.fang1_15: -1513325602
-      twin.fang1_16: 1658756694
-      twin.fang1_17: 1104982549
-      twin.fang1_18: 1890243587
-      twin.fang1_19: -1715727161
-      twin.fang1_20: 1464516820
-      twin.fang1_21: -1409221636
-      twin.fang1_22: 1512412312
-      twin.fang1_23: -263582874
-      twin.fang1_24: -122073885
-      twin.fang1_25: -2116479285
-      twin.fang1_26: -208528726
-      twin.fang1_27: -615299248
-      twin.fang1_28: -617824733
+      twin.fang1_12: 814035820
+      twin.fang1_13: -583228759
+      twin.fang1_14: 737737668
+      twin.fang1_15: -1060510332
+      twin.fang1_16: 517236043
+      twin.fang1_17: -505847807
+      twin.fang1_18: -678495433
+      twin.fang1_19: -1470863016
+      twin.fang1_20: -1377857789
+      twin.fang1_21: 1616751492
+      twin.fang1_22: 2026084224
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

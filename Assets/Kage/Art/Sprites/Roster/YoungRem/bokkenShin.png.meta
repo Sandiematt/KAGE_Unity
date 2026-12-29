@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: bokkenShin_00
       rect:
         serializedVersion: 2
-        x: 276
-        y: 1104
-        width: 272
-        height: 420
+        x: 140
+        y: 2
+        width: 136
+        height: 210
       alignment: 9
       pivot: {x: 0.49632353, y: 0.011904762}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: bokkenShin_01
       rect:
         serializedVersion: 2
-        x: 1676
-        y: 1116
-        width: 236
-        height: 408
+        x: 712
+        y: 2
+        width: 118
+        height: 204
       alignment: 9
       pivot: {x: 0.529661, y: 0.009803922}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: bokkenShin_02
       rect:
         serializedVersion: 2
-        x: 1596
-        y: 728
-        width: 272
-        height: 368
+        x: 466
+        y: 218
+        width: 136
+        height: 184
       alignment: 9
       pivot: {x: 0.5, y: 0.013586956}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: bokkenShin_03
       rect:
         serializedVersion: 2
-        x: 284
-        y: 340
-        width: 284
-        height: 344
+        x: 884
+        y: 218
+        width: 140
+        height: 166
       alignment: 9
-      pivot: {x: 0.47887325, y: 0.014534884}
+      pivot: {x: 0.4642857, y: 0.009036144}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: bokkenShin_04
       rect:
         serializedVersion: 2
-        x: 840
-        y: 352
-        width: 280
-        height: 332
+        x: 144
+        y: 424
+        width: 136
+        height: 166
       alignment: 9
-      pivot: {x: 0.4642857, y: 0.009036144}
+      pivot: {x: 0.45588234, y: 0.012048192}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: bokkenShin_05
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 352
-        width: 272
-        height: 332
+        x: 284
+        y: 424
+        width: 128
+        height: 166
       alignment: 9
-      pivot: {x: 0.45588234, y: 0.012048192}
+      pivot: {x: 0.45703125, y: 0.012048192}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: bokkenShin_06
       rect:
         serializedVersion: 2
-        x: 1400
-        y: 352
-        width: 256
-        height: 332
+        x: 416
+        y: 424
+        width: 166
+        height: 164
       alignment: 9
-      pivot: {x: 0.45703125, y: 0.012048192}
+      pivot: {x: 0.30722892, y: 0.018292682}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: bokkenShin_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 280
-        height: 328
+        x: 586
+        y: 424
+        width: 160
+        height: 164
       alignment: 9
-      pivot: {x: 0.3892857, y: 0.009146341}
+      pivot: {x: 0.30625, y: 0.018292682}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: bokkenShin_08
       rect:
         serializedVersion: 2
-        x: 288
-        y: 4
-        width: 332
-        height: 328
+        x: 750
+        y: 424
+        width: 154
+        height: 164
       alignment: 9
-      pivot: {x: 0.30722892, y: 0.018292682}
+      pivot: {x: 0.30844155, y: 0.018292682}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: bokkenShin_09
       rect:
         serializedVersion: 2
-        x: 624
-        y: 4
-        width: 320
-        height: 328
+        x: 908
+        y: 424
+        width: 148
+        height: 164
       alignment: 9
-      pivot: {x: 0.30625, y: 0.018292682}
+      pivot: {x: 0.3108108, y: 0.015243903}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: bokkenShin_10
       rect:
         serializedVersion: 2
-        x: 948
-        y: 4
-        width: 308
-        height: 328
+        x: 2
+        y: 424
+        width: 138
+        height: 166
       alignment: 9
-      pivot: {x: 0.30844155, y: 0.018292682}
+      pivot: {x: 0.3115942, y: 0.018072288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: bokkenShin_11
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 4
-        width: 296
-        height: 328
-      alignment: 9
-      pivot: {x: 0.3108108, y: 0.015243903}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b193472e161952440ae403289ce2d391
-      internalID: -1392788857
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenShin_12
-      rect:
-        serializedVersion: 2
-        x: 1560
-        y: 4
-        width: 288
-        height: 328
-      alignment: 9
-      pivot: {x: 0.3090278, y: 0.0121951215}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 04dfa84c9525beb42be936acda4043bc
-      internalID: 337704486
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenShin_13
-      rect:
-        serializedVersion: 2
-        x: 1660
-        y: 352
-        width: 276
-        height: 332
-      alignment: 9
-      pivot: {x: 0.3115942, y: 0.018072288}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 70d04f3b5347dd44186492533f43a542
-      internalID: 1954879704
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenShin_14
-      rect:
-        serializedVersion: 2
-        x: 572
-        y: 348
-        width: 264
-        height: 336
+        x: 748
+        y: 218
+        width: 132
+        height: 168
       alignment: 9
       pivot: {x: 0.3030303, y: 0.017857144}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9428450a31e49a408d0d4cc3454bf3f
-      internalID: 1027499103
+      spriteID: 1421b11f5781c23478ce133795cb37de
+      internalID: -1898432374
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenShin_15
+      name: bokkenShin_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 336
-        width: 276
-        height: 348
+        x: 606
+        y: 218
+        width: 138
+        height: 174
       alignment: 9
       pivot: {x: 0.3115942, y: 0.014367816}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7efa4d81281ef49418f864a6b1828178
-      internalID: -1629054961
+      spriteID: f0fc6b353c3ece44a92566852a2646f2
+      internalID: -11112464
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenShin_16
+      name: bokkenShin_13
       rect:
         serializedVersion: 2
-        x: 1284
-        y: 724
-        width: 308
-        height: 372
+        x: 308
+        y: 218
+        width: 154
+        height: 186
       alignment: 9
       pivot: {x: 0.31493506, y: 0.008064516}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80b5942343a574248996082712230a93
-      internalID: -1039419259
+      spriteID: cfcafd144b5d5a04d86633a16c975c32
+      internalID: -211126313
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenShin_17
+      name: bokkenShin_14
       rect:
         serializedVersion: 2
-        x: 956
-        y: 696
-        width: 324
-        height: 400
+        x: 142
+        y: 218
+        width: 162
+        height: 200
       alignment: 9
       pivot: {x: 0.33024693, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06afdb3e192b57c4a9f6211ad958b483
-      internalID: 823511910
+      spriteID: 2776d3f27bcb6114ca117598114a7b2c
+      internalID: 1950018144
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenShin_18
+      name: bokkenShin_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 688
-        width: 332
-        height: 408
-      alignment: 9
-      pivot: {x: 0.35843372, y: 0.007352941}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bc92dd8c06bff144ba0bfa12ab191967
-      internalID: 1904495762
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenShin_19
-      rect:
-        serializedVersion: 2
-        x: 340
-        y: 692
-        width: 336
-        height: 404
+        x: 834
+        y: 2
+        width: 168
+        height: 202
       alignment: 9
       pivot: {x: 0.3809524, y: 0.0074257427}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5128d1d6d0e307f4b857699f84ae85f5
-      internalID: -112671245
+      spriteID: 15c21faceda80e847823439cb18587c3
+      internalID: -1129961221
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenShin_20
+      name: bokkenShin_16
       rect:
         serializedVersion: 2
-        x: 1100
-        y: 1112
-        width: 296
-        height: 412
+        x: 420
+        y: 2
+        width: 148
+        height: 206
       alignment: 9
       pivot: {x: 0.43243244, y: 0.009708738}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5713d7708b3ae9408a3af8b1d05fe34
-      internalID: -1039982480
+      spriteID: d7e5191bd3a245c40a763fafff57db44
+      internalID: 378293339
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenShin_21
+      name: bokkenShin_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1100
-        width: 268
-        height: 424
+        x: 2
+        y: 2
+        width: 134
+        height: 212
       alignment: 9
       pivot: {x: 0.48507464, y: 0.007075472}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59690d57e643648419d7deae5e1f0467
-      internalID: 1095520799
+      spriteID: 47fddc1981a527149b8e4fdb68310db3
+      internalID: -1185458953
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenShin_22
+      name: bokkenShin_18
       rect:
         serializedVersion: 2
-        x: 552
-        y: 1104
-        width: 268
-        height: 420
-      alignment: 9
-      pivot: {x: 0.48880598, y: 0.007142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3e160a7c407b98a4c84b743c9ae751e7
-      internalID: -1828150778
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenShin_23
-      rect:
-        serializedVersion: 2
-        x: 824
-        y: 1108
-        width: 272
-        height: 416
+        x: 280
+        y: 2
+        width: 136
+        height: 208
       alignment: 9
       pivot: {x: 0.4852941, y: 0.0072115385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 696c90bbcb967ae4aafdbef4f2ac69a7
-      internalID: 1725537023
+      spriteID: b1381576943eca347a1cce860593ab3c
+      internalID: -1217476811
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenShin_24
+      name: bokkenShin_19
       rect:
         serializedVersion: 2
-        x: 1400
-        y: 1112
-        width: 272
-        height: 412
+        x: 572
+        y: 2
+        width: 136
+        height: 206
       alignment: 9
       pivot: {x: 0.48897058, y: 0.014563107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 78ccdaf9807df6a4fbd4bfecbf4ee963
-      internalID: -102753389
+      spriteID: 71c8b5ed506056e4c9676a34d0939a44
+      internalID: -767320113
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenShin_25
+      name: bokkenShin_20
       rect:
         serializedVersion: 2
-        x: 680
-        y: 692
-        width: 272
-        height: 404
+        x: 2
+        y: 218
+        width: 136
+        height: 202
       alignment: 9
       pivot: {x: 0.49264705, y: 0.0074257427}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,8 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61dddbb2ea36e4847be70447474bd4f8
-      internalID: 427571311
+      spriteID: 98dd0240888b33a4bae31ff7b50781a5
+      internalID: -938958319
       vertices: []
       indices: 
       edges: []
@@ -708,21 +611,16 @@ TextureImporter:
       bokkenShin_08: 1068287024
       bokkenShin_09: 700871521
       bokkenShin_10: -212687869
-      bokkenShin_11: -1392788857
-      bokkenShin_12: 337704486
-      bokkenShin_13: 1954879704
-      bokkenShin_14: 1027499103
-      bokkenShin_15: -1629054961
-      bokkenShin_16: -1039419259
-      bokkenShin_17: 823511910
-      bokkenShin_18: 1904495762
-      bokkenShin_19: -112671245
-      bokkenShin_20: -1039982480
-      bokkenShin_21: 1095520799
-      bokkenShin_22: -1828150778
-      bokkenShin_23: 1725537023
-      bokkenShin_24: -102753389
-      bokkenShin_25: 427571311
+      bokkenShin_11: -1898432374
+      bokkenShin_12: -11112464
+      bokkenShin_13: -211126313
+      bokkenShin_14: 1950018144
+      bokkenShin_15: -1129961221
+      bokkenShin_16: 378293339
+      bokkenShin_17: -1185458953
+      bokkenShin_18: -1217476811
+      bokkenShin_19: -767320113
+      bokkenShin_20: -938958319
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

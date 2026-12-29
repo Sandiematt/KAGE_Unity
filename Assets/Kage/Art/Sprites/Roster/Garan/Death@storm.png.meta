@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Death@storm_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3292
-        width: 472
-        height: 604
+        x: 2
+        y: 2
+        width: 236
+        height: 302
       alignment: 9
       pivot: {x: 0.44385594, y: 0.010513245}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Death@storm_01
       rect:
         serializedVersion: 2
-        x: 964
-        y: 3308
-        width: 472
-        height: 588
+        x: 484
+        y: 2
+        width: 236
+        height: 294
       alignment: 9
       pivot: {x: 0.50317794, y: 0.00909864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Death@storm_02
       rect:
         serializedVersion: 2
-        x: 2404
-        y: 3316
-        width: 476
-        height: 580
+        x: 968
+        y: 2
+        width: 238
+        height: 290
       alignment: 9
       pivot: {x: 0.5472689, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: Death@storm_03
       rect:
         serializedVersion: 2
-        x: 1440
-        y: 3308
-        width: 476
-        height: 588
+        x: 242
+        y: 2
+        width: 238
+        height: 294
       alignment: 9
       pivot: {x: 0.572479, y: 0.005697279}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,12 +216,12 @@ TextureImporter:
       name: Death@storm_04
       rect:
         serializedVersion: 2
-        x: 480
-        y: 3304
-        width: 480
-        height: 592
+        x: 724
+        y: 2
+        width: 240
+        height: 292
       alignment: 9
-      pivot: {x: 0.54270834, y: 0.010726351}
+      pivot: {x: 0.46354166, y: 0.00744863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Death@storm_05
       rect:
         serializedVersion: 2
-        x: 1920
-        y: 3312
-        width: 480
-        height: 584
+        x: 1210
+        y: 2
+        width: 264
+        height: 288
       alignment: 9
-      pivot: {x: 0.46354166, y: 0.00744863}
+      pivot: {x: 0.42329547, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: Death@storm_06
       rect:
         serializedVersion: 2
-        x: 2884
-        y: 3320
-        width: 528
-        height: 576
+        x: 1478
+        y: 2
+        width: 292
+        height: 284
       alignment: 9
-      pivot: {x: 0.42329547, y: 0.011024306}
+      pivot: {x: 0.39126712, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: Death@storm_07
       rect:
         serializedVersion: 2
-        x: 3416
-        y: 3328
-        width: 584
-        height: 568
+        x: 2
+        y: 308
+        width: 330
+        height: 276
       alignment: 9
-      pivot: {x: 0.39126712, y: 0.011179578}
+      pivot: {x: 0.35530302, y: 0.009692029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: Death@storm_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2732
-        width: 632
-        height: 556
+        x: 336
+        y: 308
+        width: 334
+        height: 274
       alignment: 9
-      pivot: {x: 0.36787975, y: 0.0060251798}
+      pivot: {x: 0.3510479, y: 0.009762773}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: Death@storm_09
       rect:
         serializedVersion: 2
-        x: 640
-        y: 2736
-        width: 660
-        height: 552
+        x: 1300
+        y: 308
+        width: 326
+        height: 264
       alignment: 9
-      pivot: {x: 0.35530302, y: 0.009692029}
+      pivot: {x: 0.35966256, y: 0.012026515}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: Death@storm_10
       rect:
         serializedVersion: 2
-        x: 1304
-        y: 2740
-        width: 668
-        height: 548
+        x: 630
+        y: 588
+        width: 316
+        height: 260
       alignment: 9
-      pivot: {x: 0.3510479, y: 0.009762773}
+      pivot: {x: 0.36787975, y: 0.008365384}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: Death@storm_11
       rect:
         serializedVersion: 2
-        x: 1976
-        y: 2748
-        width: 668
-        height: 540
+        x: 324
+        y: 588
+        width: 302
+        height: 264
       alignment: 9
-      pivot: {x: 0.3525449, y: 0.011759259}
+      pivot: {x: 0.37003312, y: 0.006344697}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: Death@storm_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2200
-        width: 652
-        height: 528
+        x: 674
+        y: 308
+        width: 306
+        height: 268
       alignment: 9
-      pivot: {x: 0.35966256, y: 0.012026515}
+      pivot: {x: 0.34232026, y: 0.011847015}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: Death@storm_13
       rect:
         serializedVersion: 2
-        x: 2524
-        y: 2208
-        width: 632
-        height: 520
+        x: 984
+        y: 308
+        width: 312
+        height: 266
       alignment: 9
-      pivot: {x: 0.36787975, y: 0.008365384}
+      pivot: {x: 0.32772437, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: Death@storm_14
       rect:
         serializedVersion: 2
-        x: 1908
-        y: 2204
-        width: 612
-        height: 524
+        x: 2
+        y: 588
+        width: 318
+        height: 264
       alignment: 9
-      pivot: {x: 0.373366, y: 0.010209924}
+      pivot: {x: 0.3121069, y: 0.012026515}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: Death@storm_15
       rect:
         serializedVersion: 2
-        x: 660
-        y: 2200
-        width: 604
-        height: 528
+        x: 950
+        y: 588
+        width: 324
+        height: 258
       alignment: 9
-      pivot: {x: 0.37003312, y: 0.006344697}
+      pivot: {x: 0.2955247, y: 0.0064922483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,142 +480,10 @@ TextureImporter:
       name: Death@storm_16
       rect:
         serializedVersion: 2
-        x: 3264
-        y: 2756
-        width: 604
-        height: 532
-      alignment: 9
-      pivot: {x: 0.35678807, y: 0.0062969923}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f4a573c8c74e1f844be79e42c01cf0ae
-      internalID: -1914487657
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_17
-      rect:
-        serializedVersion: 2
-        x: 2648
-        y: 2752
-        width: 612
-        height: 536
-      alignment: 9
-      pivot: {x: 0.34232026, y: 0.011847015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 495be88d1076b22429e0263c0f3d447e
-      internalID: 2077449159
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_18
-      rect:
-        serializedVersion: 2
-        x: 3872
-        y: 2756
-        width: 624
-        height: 532
-      alignment: 9
-      pivot: {x: 0.32772437, y: 0.010056391}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2fac2c19e4b5bd544aed7369b3d0a6cd
-      internalID: -2019907477
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_19
-      rect:
-        serializedVersion: 2
-        x: 1268
-        y: 2200
-        width: 636
-        height: 528
-      alignment: 9
-      pivot: {x: 0.3121069, y: 0.012026515}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f5beb180a3772f944b7863d477b6c105
-      internalID: -648777446
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_20
-      rect:
-        serializedVersion: 2
-        x: 3160
-        y: 2212
-        width: 648
-        height: 516
-      alignment: 9
-      pivot: {x: 0.2955247, y: 0.0064922483}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a4a00614fd64dbe458fd78e1a38ed5b2
-      internalID: -770507402
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_21
-      rect:
-        serializedVersion: 2
-        x: 3812
-        y: 2220
-        width: 656
-        height: 508
-      alignment: 9
-      pivot: {x: 0.28125, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5f0ee0a283754cd4d926fb5c43014c64
-      internalID: -1159517380
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1704
-        width: 660
-        height: 492
+        x: 1278
+        y: 588
+        width: 330
+        height: 246
       alignment: 9
       pivot: {x: 0.26742426, y: 0.008841463}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 70bdfa1c4634e8a438f67bb0ac4c8e0e
-      internalID: 27030842
+      spriteID: f866863b33082e849b15ba92d9c5e697
+      internalID: 1343398632
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_23
+      name: Death@storm_17
       rect:
         serializedVersion: 2
-        x: 668
-        y: 1712
-        width: 660
-        height: 484
+        x: 2
+        y: 856
+        width: 330
+        height: 242
       alignment: 9
       pivot: {x: 0.25833333, y: 0.0131198345}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ecd381474b989e14086c6240f6e9f6b1
-      internalID: 1419661565
+      spriteID: 0b4d1a2d28d6ad54aa4920929a2d2e19
+      internalID: -119147703
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_24
+      name: Death@storm_18
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 1720
-        width: 660
-        height: 476
-      alignment: 9
-      pivot: {x: 0.25227273, y: 0.013340336}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7e83a347ca4a40d4e868daf74cd99959
-      internalID: 1184590885
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_25
-      rect:
-        serializedVersion: 2
-        x: 1996
-        y: 1732
-        width: 664
-        height: 464
+        x: 336
+        y: 856
+        width: 332
+        height: 232
       alignment: 9
       pivot: {x: 0.25075302, y: 0.0072198277}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bbd410e5210f7334ea638dbd19ffcc18
-      internalID: -1342793494
+      spriteID: 274a8a60b450ad4419883092100a8133
+      internalID: 1899432685
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_26
+      name: Death@storm_19
       rect:
         serializedVersion: 2
-        x: 2664
-        y: 1740
-        width: 664
-        height: 456
+        x: 672
+        y: 856
+        width: 332
+        height: 228
       alignment: 9
       pivot: {x: 0.25075302, y: 0.011732456}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fb43b076b30c4a04a9c16b82e416ca3a
-      internalID: -2052785660
+      spriteID: ad84e6dceb1e9be43b9653afe7092016
+      internalID: 51119933
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_27
+      name: Death@storm_20
       rect:
         serializedVersion: 2
-        x: 3332
-        y: 1748
-        width: 664
-        height: 448
-      alignment: 9
-      pivot: {x: 0.25225905, y: 0.011941965}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 25ea34ee28872384380f72d2ed3e0f46
-      internalID: 1654409681
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_28
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1264
-        width: 664
-        height: 436
+        x: 1008
+        y: 856
+        width: 332
+        height: 218
       alignment: 9
       pivot: {x: 0.25376505, y: 0.007683486}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b08504406d68e0949b1cb6252dc0d7d5
-      internalID: 2073398238
+      spriteID: 22593da6713023c4795bcb17e7499ef4
+      internalID: 137539384
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_29
+      name: Death@storm_21
       rect:
         serializedVersion: 2
-        x: 672
-        y: 1280
-        width: 668
-        height: 420
+        x: 1344
+        y: 856
+        width: 334
+        height: 210
       alignment: 9
       pivot: {x: 0.25823355, y: 0.0032142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6155b3039fd94ad42927e6d0b8184184
-      internalID: -1686323810
+      spriteID: ebfcef1ea4f81544b9de3a1906ad795c
+      internalID: -836794405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_30
+      name: Death@storm_22
       rect:
         serializedVersion: 2
-        x: 1344
-        y: 1284
-        width: 672
-        height: 416
-      alignment: 9
-      pivot: {x: 0.26264882, y: 0.008052885}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ed590fbecaed2b441b9557b340606123
-      internalID: -2097153357
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_31
-      rect:
-        serializedVersion: 2
-        x: 2020
-        y: 1308
-        width: 684
-        height: 392
+        x: 2
+        y: 1102
+        width: 342
+        height: 196
       alignment: 9
       pivot: {x: 0.26535088, y: 0.008545918}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e5cc9d24c2d3bc840b0a8eff99d68723
-      internalID: 1009614003
+      spriteID: a52b63bb4cbca4044938d4a2fb58e609
+      internalID: -780344067
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_32
-      rect:
-        serializedVersion: 2
-        x: 3444
-        y: 1332
-        width: 692
-        height: 368
-      alignment: 9
-      pivot: {x: 0.27239883, y: 0.0063858693}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4dad8b9a5d2b9fa4cb18e1ddd8b7c047
-      internalID: 38901856
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_33
+      name: Death@storm_23
       rect:
         serializedVersion: 2
         x: 1440
-        y: 900
-        width: 692
-        height: 360
+        y: 1102
+        width: 346
+        height: 180
       alignment: 9
       pivot: {x: 0.2868497, y: 0.009305555}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e4fc0c2a02a07ca428fe275ab56eb1a3
-      internalID: -370692105
+      spriteID: e216229c573f33540b063af7d183bd59
+      internalID: 963658774
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_34
+      name: Death@storm_24
       rect:
         serializedVersion: 2
-        x: 736
-        y: 896
-        width: 700
-        height: 364
+        x: 1086
+        y: 1102
+        width: 350
+        height: 182
       alignment: 9
       pivot: {x: 0.32214287, y: 0.047664836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b20d637360b6014fa272055de5b2c16
-      internalID: 1992529557
+      spriteID: 5bb9bdc534e86ea4a951a49f503c974e
+      internalID: -2032307051
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_35
+      name: Death@storm_25
       rect:
         serializedVersion: 2
-        x: 2880
-        y: 904
-        width: 724
-        height: 356
+        x: 374
+        y: 1302
+        width: 362
+        height: 178
       alignment: 9
       pivot: {x: 0.37085634, y: 0.045926966}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e433192b649f834686de212c77da65c
-      internalID: -559481886
+      spriteID: cb932499a2b906d40a21f16251e9ef3a
+      internalID: 161038179
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_36
+      name: Death@storm_26
       rect:
         serializedVersion: 2
-        x: 2136
-        y: 900
-        width: 740
-        height: 360
-      alignment: 9
-      pivot: {x: 0.40202704, y: 0.10375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e10ad24c2a5dc544beb444bc8d5e623
-      internalID: 1996133289
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_37
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 540
-        width: 740
-        height: 348
+        x: 740
+        y: 1302
+        width: 370
+        height: 174
       alignment: 9
       pivot: {x: 0.4087838, y: 0.115948275}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f65a3d2e1bb2dd04ab17433b07ea924e
-      internalID: 1693303264
+      spriteID: 76023014e58ad00458a73a6754a24ffe
+      internalID: -874297327
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_38
+      name: Death@storm_27
       rect:
         serializedVersion: 2
-        x: 748
-        y: 548
-        width: 740
-        height: 340
-      alignment: 9
-      pivot: {x: 0.41148648, y: 0.11867647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 26c8e4da47731c94db13de786893fb41
-      internalID: 1898953993
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_39
-      rect:
-        serializedVersion: 2
-        x: 3608
-        y: 904
-        width: 736
-        height: 356
+        x: 2
+        y: 1302
+        width: 368
+        height: 178
       alignment: 9
       pivot: {x: 0.41644022, y: 0.10772472}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b9dcb02194053ff4c86a2849316744ca
-      internalID: 245410169
+      spriteID: 6c3fed445a3e74f479e5730b28930d3e
+      internalID: 1083909338
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_40
+      name: Death@storm_28
       rect:
         serializedVersion: 2
-        x: 2708
-        y: 1328
-        width: 732
-        height: 372
+        x: 348
+        y: 1102
+        width: 366
+        height: 186
       alignment: 9
       pivot: {x: 0.42144808, y: 0.10577957}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 26cd2649723e4394a8a1c6b21e6085c3
-      internalID: -1245753866
+      spriteID: 3cdbfef4e2e1bdf4aba0bbdec0ad9701
+      internalID: 767423439
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_41
+      name: Death@storm_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 892
-        width: 728
-        height: 368
+        x: 718
+        y: 1102
+        width: 364
+        height: 184
       alignment: 9
       pivot: {x: 0.4278846, y: 0.101494566}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1eef6dd306e5eb543b138cee967bd551
-      internalID: 1398146107
+      spriteID: 04626a9d1ed7f3149ba5436611725097
+      internalID: 370304277
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_42
+      name: Death@storm_30
       rect:
         serializedVersion: 2
-        x: 1492
-        y: 556
-        width: 732
-        height: 332
-      alignment: 9
-      pivot: {x: 0.43101093, y: 0.10948795}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 87ee5b15dc4024a4fbe07303e84b0a0a
-      internalID: 1599784344
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_43
-      rect:
-        serializedVersion: 2
-        x: 2228
-        y: 584
-        width: 728
-        height: 304
+        x: 1114
+        y: 1302
+        width: 364
+        height: 152
       alignment: 9
       pivot: {x: 0.43612638, y: 0.12615131}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 94d8374aedef1774db24acab58eea2fe
-      internalID: -758288081
+      spriteID: 717556f18b4d8d34a86c9a91db66c405
+      internalID: 1163246564
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_44
+      name: Death@storm_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 260
-        width: 728
-        height: 276
+        x: 706
+        y: 1484
+        width: 364
+        height: 138
       alignment: 9
       pivot: {x: 0.44574177, y: 0.13894928}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 51d2a7343fa15fd4d978748f8f951041
-      internalID: 1873587523
+      spriteID: 5e28f216f44311f498041b979cda9141
+      internalID: 834203354
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_45
+      name: Death@storm_32
       rect:
         serializedVersion: 2
-        x: 736
-        y: 264
-        width: 724
-        height: 272
+        x: 1074
+        y: 1484
+        width: 362
+        height: 136
       alignment: 9
       pivot: {x: 0.45234805, y: 0.12628676}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c723670c8b14e349a05bad4b776acbb
-      internalID: 845475579
+      spriteID: 549b6b0f81d2ee244ab2a089380d743e
+      internalID: -1808495890
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_46
+      name: Death@storm_33
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 724
-        height: 252
-      alignment: 9
-      pivot: {x: 0.44820443, y: 0.14821428}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3732215b4b8c1784b9e84c7887563afc
-      internalID: 1648184724
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_47
-      rect:
-        serializedVersion: 2
-        x: 732
-        y: 8
-        width: 720
-        height: 248
+        x: 702
+        y: 1630
+        width: 360
+        height: 124
       alignment: 9
       pivot: {x: 0.44791666, y: 0.14657257}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d4ea4549d11da774ab03b9bb21ebbdf6
-      internalID: 2007452372
+      spriteID: bc54c2407dc467d48be8626ca4504c26
+      internalID: -1331893814
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_48
+      name: Death@storm_34
       rect:
         serializedVersion: 2
-        x: 1456
-        y: 8
-        width: 716
-        height: 248
+        x: 1066
+        y: 1630
+        width: 358
+        height: 124
       alignment: 9
       pivot: {x: 0.4476257, y: 0.15060484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e54c6924644f4854b83786f34f784be4
-      internalID: 1078675195
+      spriteID: a9cba6b3e51f2bb40822307d215ff341
+      internalID: -1738979586
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_49
+      name: Death@storm_35
       rect:
         serializedVersion: 2
-        x: 2176
-        y: 8
-        width: 712
-        height: 248
-      alignment: 9
-      pivot: {x: 0.44592696, y: 0.1546371}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 41563bc3ee24c4645a39ad271651b2c1
-      internalID: -690647942
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_50
-      rect:
-        serializedVersion: 2
-        x: 3600
-        y: 12
-        width: 708
-        height: 244
+        x: 1428
+        y: 1630
+        width: 354
+        height: 122
       alignment: 9
       pivot: {x: 0.44279662, y: 0.14487705}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 87d9923f925379b48b7d7c97233f1135
-      internalID: 1680904755
+      spriteID: e8b0d88b05022604db167b33fd9c49b3
+      internalID: 1515435560
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_51
+      name: Death@storm_36
       rect:
         serializedVersion: 2
-        x: 2892
-        y: 8
-        width: 704
-        height: 248
-      alignment: 9
-      pivot: {x: 0.4396307, y: 0.14657257}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b6f5b24299a84a440a69eac4ab5c9326
-      internalID: -404329860
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_52
-      rect:
-        serializedVersion: 2
-        x: 3548
-        y: 280
-        width: 696
-        height: 256
+        x: 350
+        y: 1630
+        width: 348
+        height: 128
       alignment: 9
       pivot: {x: 0.43606323, y: 0.14589843}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e11a914a10668548ba52406e23d5870
-      internalID: -1836694301
+      spriteID: b6b77df84b2410641a494e7de73211f5
+      internalID: -1774654760
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_53
+      name: Death@storm_37
       rect:
         serializedVersion: 2
-        x: 2856
-        y: 272
-        width: 688
-        height: 264
+        x: 2
+        y: 1630
+        width: 344
+        height: 132
       alignment: 9
       pivot: {x: 0.4309593, y: 0.14526515}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8730126ffceb33e4e88a3a725023ceaa
-      internalID: 902789412
+      spriteID: ca34ba6f9fa53524f829b769d797fd05
+      internalID: 436485451
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_54
+      name: Death@storm_38
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 264
-        width: 692
-        height: 272
-      alignment: 9
-      pivot: {x: 0.42991328, y: 0.14834559}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a2741de7ae4a5e0458ab630a269ccf4e
-      internalID: 1830631723
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death@storm_55
-      rect:
-        serializedVersion: 2
-        x: 2160
-        y: 264
-        width: 692
-        height: 272
+        x: 1440
+        y: 1484
+        width: 346
+        height: 136
       alignment: 9
       pivot: {x: 0.43424857, y: 0.13731618}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08265dc43552d5744af90e26cefacadd
-      internalID: 7029019
+      spriteID: 461f6fe0f65fda742930a83dc750e1b8
+      internalID: 1671462069
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_56
+      name: Death@storm_39
       rect:
         serializedVersion: 2
-        x: 3660
-        y: 608
-        width: 696
-        height: 280
+        x: 354
+        y: 1484
+        width: 348
+        height: 140
       alignment: 9
       pivot: {x: 0.43318966, y: 0.14053571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5e326de572b33942bb29c2cd40b530e
-      internalID: -1005555144
+      spriteID: e3ba3d7aed161fa4eb0a93d1947fed2c
+      internalID: 535760807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Death@storm_57
+      name: Death@storm_40
       rect:
         serializedVersion: 2
-        x: 2960
-        y: 604
-        width: 696
-        height: 284
+        x: 2
+        y: 1484
+        width: 348
+        height: 142
       alignment: 9
       pivot: {x: 0.43318966, y: 0.14207746}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,8 +1020,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8716147462d01ed40a82e30072b74dc8
-      internalID: 1665141481
+      spriteID: 634f5401a4fd2f044ad4d385811347de
+      internalID: 175431128
       vertices: []
       indices: 
       edges: []
@@ -1417,48 +1056,31 @@ TextureImporter:
       Death@storm_13: -982573478
       Death@storm_14: -880789927
       Death@storm_15: -676129204
-      Death@storm_16: -1914487657
-      Death@storm_17: 2077449159
-      Death@storm_18: -2019907477
-      Death@storm_19: -648777446
-      Death@storm_20: -770507402
-      Death@storm_21: -1159517380
-      Death@storm_22: 27030842
-      Death@storm_23: 1419661565
-      Death@storm_24: 1184590885
-      Death@storm_25: -1342793494
-      Death@storm_26: -2052785660
-      Death@storm_27: 1654409681
-      Death@storm_28: 2073398238
-      Death@storm_29: -1686323810
-      Death@storm_30: -2097153357
-      Death@storm_31: 1009614003
-      Death@storm_32: 38901856
-      Death@storm_33: -370692105
-      Death@storm_34: 1992529557
-      Death@storm_35: -559481886
-      Death@storm_36: 1996133289
-      Death@storm_37: 1693303264
-      Death@storm_38: 1898953993
-      Death@storm_39: 245410169
-      Death@storm_40: -1245753866
-      Death@storm_41: 1398146107
-      Death@storm_42: 1599784344
-      Death@storm_43: -758288081
-      Death@storm_44: 1873587523
-      Death@storm_45: 845475579
-      Death@storm_46: 1648184724
-      Death@storm_47: 2007452372
-      Death@storm_48: 1078675195
-      Death@storm_49: -690647942
-      Death@storm_50: 1680904755
-      Death@storm_51: -404329860
-      Death@storm_52: -1836694301
-      Death@storm_53: 902789412
-      Death@storm_54: 1830631723
-      Death@storm_55: 7029019
-      Death@storm_56: -1005555144
-      Death@storm_57: 1665141481
+      Death@storm_16: 1343398632
+      Death@storm_17: -119147703
+      Death@storm_18: 1899432685
+      Death@storm_19: 51119933
+      Death@storm_20: 137539384
+      Death@storm_21: -836794405
+      Death@storm_22: -780344067
+      Death@storm_23: 963658774
+      Death@storm_24: -2032307051
+      Death@storm_25: 161038179
+      Death@storm_26: -874297327
+      Death@storm_27: 1083909338
+      Death@storm_28: 767423439
+      Death@storm_29: 370304277
+      Death@storm_30: 1163246564
+      Death@storm_31: 834203354
+      Death@storm_32: -1808495890
+      Death@storm_33: -1331893814
+      Death@storm_34: -1738979586
+      Death@storm_35: 1515435560
+      Death@storm_36: -1774654760
+      Death@storm_37: 436485451
+      Death@storm_38: 1671462069
+      Death@storm_39: 535760807
+      Death@storm_40: 175431128
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

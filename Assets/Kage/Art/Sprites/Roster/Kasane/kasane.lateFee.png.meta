@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kasane.lateFee_00
       rect:
         serializedVersion: 2
-        x: 492
-        y: 3100
-        width: 480
-        height: 676
+        x: 250
+        y: 404
+        width: 240
+        height: 338
       alignment: 9
       pivot: {x: 0.51875, y: 0.009023668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kasane.lateFee_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1776
-        width: 496
-        height: 644
+        x: 1652
+        y: 746
+        width: 248
+        height: 322
       alignment: 9
       pivot: {x: 0.49395162, y: 0.00947205}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kasane.lateFee_02
       rect:
         serializedVersion: 2
-        x: 2224
-        y: 1176
-        width: 572
-        height: 596
+        x: 1416
+        y: 2
+        width: 270
+        height: 340
       alignment: 9
-      pivot: {x: 0.52797204, y: 0.011912752}
+      pivot: {x: 0.46851853, y: 0.010441177}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kasane.lateFee_03
       rect:
         serializedVersion: 2
-        x: 2844
-        y: 3896
-        width: 540
-        height: 680
+        x: 832
+        y: 2
+        width: 286
+        height: 354
       alignment: 9
-      pivot: {x: 0.46851853, y: 0.010441177}
+      pivot: {x: 0.42482516, y: 0.010028249}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kasane.lateFee_04
       rect:
         serializedVersion: 2
-        x: 2268
-        y: 3868
-        width: 572
-        height: 708
+        x: 1122
+        y: 2
+        width: 290
+        height: 340
       alignment: 9
-      pivot: {x: 0.42482516, y: 0.010028249}
+      pivot: {x: 0.37068966, y: 0.008970588}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kasane.lateFee_05
       rect:
         serializedVersion: 2
-        x: 3388
-        y: 3896
-        width: 580
-        height: 680
+        x: 1134
+        y: 1080
+        width: 280
+        height: 312
       alignment: 9
-      pivot: {x: 0.37068966, y: 0.008970588}
+      pivot: {x: 0.36964285, y: 0.008173077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kasane.lateFee_06
       rect:
         serializedVersion: 2
-        x: 4336
-        y: 1796
-        width: 560
-        height: 624
+        x: 1938
+        y: 1402
+        width: 256
+        height: 286
       alignment: 9
-      pivot: {x: 0.36964285, y: 0.008173077}
+      pivot: {x: 0.3984375, y: 0.008916084}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kasane.lateFee_07
       rect:
         serializedVersion: 2
-        x: 4272
-        y: 588
-        width: 524
-        height: 564
+        x: 1676
+        y: 1402
+        width: 258
+        height: 290
       alignment: 9
-      pivot: {x: 0.39503816, y: 0.009042554}
+      pivot: {x: 0.42829457, y: 0.010517241}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kasane.lateFee_08
       rect:
         serializedVersion: 2
-        x: 1868
-        y: 580
-        width: 512
-        height: 572
+        x: 738
+        y: 404
+        width: 302
+        height: 336
       alignment: 9
-      pivot: {x: 0.3984375, y: 0.008916084}
+      pivot: {x: 0.4602649, y: 0.0075892857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kasane.lateFee_09
       rect:
         serializedVersion: 2
-        x: 4268
-        y: 1192
-        width: 516
-        height: 580
+        x: 500
+        y: 2
+        width: 328
+        height: 366
       alignment: 9
-      pivot: {x: 0.42829457, y: 0.010517241}
+      pivot: {x: 0.4679878, y: 0.009699454}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kasane.lateFee_10
       rect:
         serializedVersion: 2
-        x: 2936
-        y: 3104
-        width: 604
-        height: 672
+        x: 822
+        y: 746
+        width: 278
+        height: 324
       alignment: 9
-      pivot: {x: 0.4602649, y: 0.0075892857}
+      pivot: {x: 0.50179857, y: 0.00941358}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kasane.lateFee_11
       rect:
         serializedVersion: 2
-        x: 992
-        y: 3844
-        width: 656
-        height: 732
+        x: 1904
+        y: 1702
+        width: 296
+        height: 276
       alignment: 9
-      pivot: {x: 0.4679878, y: 0.009699454}
+      pivot: {x: 0.5439189, y: 0.012862319}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kasane.lateFee_12
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 3864
-        width: 612
-        height: 712
+        x: 450
+        y: 1402
+        width: 286
+        height: 292
       alignment: 9
-      pivot: {x: 0.48366013, y: 0.00997191}
+      pivot: {x: 0.5262238, y: 0.012157534}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kasane.lateFee_13
       rect:
         serializedVersion: 2
-        x: 3148
-        y: 2444
-        width: 556
-        height: 648
+        x: 1826
+        y: 1080
+        width: 270
+        height: 302
       alignment: 9
-      pivot: {x: 0.50179857, y: 0.00941358}
+      pivot: {x: 0.5092593, y: 0.010099337}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kasane.lateFee_14
       rect:
         serializedVersion: 2
-        x: 3796
-        y: 16
-        width: 592
-        height: 552
+        x: 2
+        y: 746
+        width: 232
+        height: 330
       alignment: 9
-      pivot: {x: 0.5439189, y: 0.012862319}
+      pivot: {x: 0.46336207, y: 0.0062121213}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kasane.lateFee_15
       rect:
         serializedVersion: 2
-        x: 3692
-        y: 1188
-        width: 572
-        height: 584
+        x: 1904
+        y: 746
+        width: 228
+        height: 322
       alignment: 9
-      pivot: {x: 0.5262238, y: 0.012157534}
+      pivot: {x: 0.47368422, y: 0.007919255}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kasane.lateFee_16
       rect:
         serializedVersion: 2
-        x: 816
-        y: 1168
-        width: 540
-        height: 604
+        x: 1104
+        y: 746
+        width: 238
+        height: 324
       alignment: 9
-      pivot: {x: 0.5092593, y: 0.010099337}
+      pivot: {x: 0.47268906, y: 0.00941358}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kasane.lateFee_17
       rect:
         serializedVersion: 2
-        x: 2216
-        y: 1792
-        width: 508
-        height: 628
+        x: 254
+        y: 2
+        width: 242
+        height: 384
       alignment: 9
-      pivot: {x: 0.48818898, y: 0.009713376}
+      pivot: {x: 0.45247933, y: 0.006640625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kasane.lateFee_18
       rect:
         serializedVersion: 2
-        x: 1064
-        y: 2432
-        width: 464
-        height: 660
+        x: 2
+        y: 2
+        width: 248
+        height: 398
       alignment: 9
-      pivot: {x: 0.46336207, y: 0.0062121213}
+      pivot: {x: 0.4516129, y: 0.008919598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kasane.lateFee_19
       rect:
         serializedVersion: 2
-        x: 504
-        y: 1776
-        width: 456
-        height: 644
+        x: 326
+        y: 1080
+        width: 436
+        height: 314
       alignment: 9
-      pivot: {x: 0.47368422, y: 0.007919255}
+      pivot: {x: 0.32110092, y: 0.011305733}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: kasane.lateFee_20
       rect:
         serializedVersion: 2
-        x: 2096
-        y: 2440
-        width: 460
-        height: 652
+        x: 740
+        y: 1402
+        width: 470
+        height: 290
       alignment: 9
-      pivot: {x: 0.48043478, y: 0.01088957}
+      pivot: {x: 0.32765958, y: 0.0070689656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: kasane.lateFee_21
       rect:
         serializedVersion: 2
-        x: 3708
-        y: 2444
-        width: 476
-        height: 648
+        x: 474
+        y: 1702
+        width: 472
+        height: 282
       alignment: 9
-      pivot: {x: 0.47268906, y: 0.00941358}
+      pivot: {x: 0.33474576, y: 0.010815603}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,142 +612,10 @@ TextureImporter:
       name: kasane.lateFee_22
       rect:
         serializedVersion: 2
-        x: 504
-        y: 3808
-        width: 484
-        height: 768
-      alignment: 9
-      pivot: {x: 0.45247933, y: 0.006640625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0270673fce1bd8341883750521866302
-      internalID: -1419336149
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.lateFee_23
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3780
-        width: 496
-        height: 796
-      alignment: 9
-      pivot: {x: 0.4516129, y: 0.008919598}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 06154c0919e963140aa06902d7a1108a
-      internalID: -284086012
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.lateFee_24
-      rect:
-        serializedVersion: 2
-        x: 2728
-        y: 1792
-        width: 872
-        height: 628
-      alignment: 9
-      pivot: {x: 0.32110092, y: 0.011305733}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3d7c8db32377dbe4093dd69073c3ebc9
-      internalID: -1133285206
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.lateFee_25
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 572
-        width: 940
-        height: 580
-      alignment: 9
-      pivot: {x: 0.32765958, y: 0.0070689656}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0bf12291137766448c6ffd476a65de1
-      internalID: -326284396
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.lateFee_26
-      rect:
-        serializedVersion: 2
-        x: 2384
-        y: 580
-        width: 944
-        height: 572
-      alignment: 9
-      pivot: {x: 0.3315678, y: 0.012412587}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: db835d9435876b947a1b0fc19697dc6a
-      internalID: 496685000
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.lateFee_27
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 944
-        height: 564
-      alignment: 9
-      pivot: {x: 0.33474576, y: 0.010815603}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 44110cabac05f1a4eb958e180457d892
-      internalID: 1761667960
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.lateFee_28
-      rect:
-        serializedVersion: 2
-        x: 2844
-        y: 12
-        width: 948
-        height: 556
+        x: 1426
+        y: 1702
+        width: 474
+        height: 278
       alignment: 9
       pivot: {x: 0.33544305, y: 0.007374101}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28007860721b9a64aaad8c97e3b73c6e
-      internalID: -1785517143
+      spriteID: 4a30293967dc46447970c4378a970c76
+      internalID: -884245151
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_29
+      name: kasane.lateFee_23
       rect:
         serializedVersion: 2
-        x: 1896
-        y: 8
-        width: 944
-        height: 560
+        x: 950
+        y: 1702
+        width: 472
+        height: 280
       alignment: 9
       pivot: {x: 0.33368644, y: 0.009107143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d416984fbc8f2404c83a4f1a80f0babe
-      internalID: 1491665206
+      spriteID: 1efa1c843f4017b44a28ff9db9e78ebf
+      internalID: 2085939489
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_30
+      name: kasane.lateFee_24
       rect:
         serializedVersion: 2
-        x: 952
-        y: 4
-        width: 940
-        height: 564
-      alignment: 9
-      pivot: {x: 0.3319149, y: 0.010815603}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7b216bcbc1bd6004b82f5e9f66ccffed
-      internalID: 433914886
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.lateFee_31
-      rect:
-        serializedVersion: 2
-        x: 3332
-        y: 584
-        width: 936
-        height: 568
+        x: 2
+        y: 1702
+        width: 468
+        height: 284
       alignment: 9
       pivot: {x: 0.3301282, y: 0.0089788735}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7698e1c4bc6a8d842adafcc04e4b64d2
-      internalID: -2134189810
+      spriteID: da6e85816dd0c4b4cb82575f150cd148
+      internalID: 2090360242
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_32
+      name: kasane.lateFee_25
       rect:
         serializedVersion: 2
-        x: 948
-        y: 572
-        width: 916
-        height: 580
+        x: 1214
+        y: 1402
+        width: 458
+        height: 290
       alignment: 9
       pivot: {x: 0.32532752, y: 0.010517241}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 02c168fe0cef2504d887069d29aa5594
-      internalID: -2114282853
+      spriteID: 4f7d88af168353a4c8111fb034550ff5
+      internalID: 705741098
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_33
+      name: kasane.lateFee_26
       rect:
         serializedVersion: 2
-        x: 2800
-        y: 1180
-        width: 888
-        height: 592
+        x: 2
+        y: 1402
+        width: 444
+        height: 296
       alignment: 9
       pivot: {x: 0.3198198, y: 0.010304054}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a3f51df8c3b8f145a8905807cb331a1
-      internalID: -1767507982
+      spriteID: 977c445762a92c74e9bf14a6025eceea
+      internalID: 1639165893
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_34
+      name: kasane.lateFee_27
       rect:
         serializedVersion: 2
-        x: 1360
-        y: 1168
-        width: 860
-        height: 604
-      alignment: 9
-      pivot: {x: 0.3116279, y: 0.010099337}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 515ad503f287f6741ba60c52cfef7e18
-      internalID: -773050793
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.lateFee_35
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1156
-        width: 808
-        height: 616
+        x: 1418
+        y: 1080
+        width: 404
+        height: 308
       alignment: 9
       pivot: {x: 0.31930694, y: 0.008279221}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a9317b2e1435b92488d1ebe9f88040f8
-      internalID: 473979004
+      spriteID: bfb27b5f85f036b4eb62b5f50dd96feb
+      internalID: -1819590127
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_36
+      name: kasane.lateFee_28
       rect:
         serializedVersion: 2
-        x: 3604
-        y: 1792
-        width: 728
-        height: 628
+        x: 766
+        y: 1080
+        width: 364
+        height: 314
       alignment: 9
       pivot: {x: 0.34203297, y: 0.008121019}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a3fdfe06094585499a6c0eb6079abc1
-      internalID: 890065431
+      spriteID: 46df21a8da36eac4eb1db8a83643c258
+      internalID: -923504260
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_37
+      name: kasane.lateFee_29
       rect:
         serializedVersion: 2
-        x: 1572
-        y: 1784
-        width: 640
-        height: 636
+        x: 2
+        y: 1080
+        width: 320
+        height: 318
       alignment: 9
       pivot: {x: 0.375, y: 0.008018868}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb85b7a01235b17418b2d8d9e0ddb05c
-      internalID: 569504284
+      spriteID: 4f9e3a5a65ab79e499e745e58e3f341a
+      internalID: 1744252575
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_38
+      name: kasane.lateFee_30
       rect:
         serializedVersion: 2
-        x: 964
-        y: 1776
-        width: 604
-        height: 644
+        x: 1346
+        y: 746
+        width: 302
+        height: 322
       alignment: 9
       pivot: {x: 0.38907284, y: 0.011024845}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6bb22f8ae692f641a066e7558a23f02
-      internalID: -772700693
+      spriteID: 40e7d70d9ed193a449aa0a810b8bd10f
+      internalID: 474485369
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_39
+      name: kasane.lateFee_31
       rect:
         serializedVersion: 2
-        x: 4188
-        y: 2444
-        width: 592
-        height: 648
+        x: 522
+        y: 746
+        width: 296
+        height: 324
       alignment: 9
       pivot: {x: 0.3918919, y: 0.00941358}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c193d027fee0be44b8eb8af5084e7f37
-      internalID: -405288644
+      spriteID: 34f25b10de4e89742a36d7d44c44642f
+      internalID: 1984412516
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_40
+      name: kasane.lateFee_32
       rect:
         serializedVersion: 2
-        x: 2560
-        y: 2440
-        width: 584
-        height: 652
-      alignment: 9
-      pivot: {x: 0.39554796, y: 0.009355828}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bb1b30bcf2ce48049bdb07a49ee2c67a
-      internalID: 2096534140
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.lateFee_41
-      rect:
-        serializedVersion: 2
-        x: 1532
-        y: 2436
-        width: 560
-        height: 656
+        x: 238
+        y: 746
+        width: 280
+        height: 328
       alignment: 9
       pivot: {x: 0.41607141, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de53463ecc408624ea22865d24b2f3ae
-      internalID: 1672913697
+      spriteID: 305c22804b3f30f459dea479f65d2de7
+      internalID: -360904427
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_42
+      name: kasane.lateFee_33
       rect:
         serializedVersion: 2
-        x: 524
-        y: 2428
-        width: 536
-        height: 664
+        x: 1798
+        y: 404
+        width: 268
+        height: 332
       alignment: 9
       pivot: {x: 0.4402985, y: 0.009186747}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ea92d5b7259a4c43a69694042e6c5cf
-      internalID: 1656608039
+      spriteID: 555ea2fd4f7f8f542844ba6a3a06e69a
+      internalID: -183704412
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_43
+      name: kasane.lateFee_34
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2424
-        width: 516
-        height: 668
+        x: 1536
+        y: 404
+        width: 258
+        height: 334
       alignment: 9
       pivot: {x: 0.4631783, y: 0.0076347305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f2c2f431e0a585e4fb9d3d5cc0927906
-      internalID: 1707992754
+      spriteID: 84cd5eb2bfd47c34ab79199dab5abef4
+      internalID: 1950641299
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_44
+      name: kasane.lateFee_35
       rect:
         serializedVersion: 2
-        x: 3544
-        y: 3104
-        width: 492
-        height: 672
+        x: 1044
+        y: 404
+        width: 246
+        height: 336
       alignment: 9
       pivot: {x: 0.49186993, y: 0.0075892857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae7a7de8f3bbd664f8b21d4664c25ea3
-      internalID: 1421030136
+      spriteID: 5e2934201a427e14ebf3685d293c11c2
+      internalID: -67569740
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_45
+      name: kasane.lateFee_36
       rect:
         serializedVersion: 2
-        x: 976
-        y: 3100
-        width: 488
-        height: 676
-      alignment: 9
-      pivot: {x: 0.50409836, y: 0.009023668}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b915b41a0f740414c8bd035ef79aa3ed
-      internalID: -801841700
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.lateFee_46
-      rect:
-        serializedVersion: 2
-        x: 1468
-        y: 3100
-        width: 488
-        height: 676
+        x: 1950
+        y: 2
+        width: 244
+        height: 338
       alignment: 9
       pivot: {x: 0.50614756, y: 0.0075443788}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3eeaa553710260645b9987e59004792f
-      internalID: -81281112
+      spriteID: 316171230f6d6874ea23d8859bdaf100
+      internalID: -1858900408
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_47
+      name: kasane.lateFee_37
       rect:
         serializedVersion: 2
-        x: 1960
-        y: 3100
-        width: 488
-        height: 676
+        x: 2
+        y: 404
+        width: 244
+        height: 338
       alignment: 9
       pivot: {x: 0.50409836, y: 0.006065089}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d1ec3bda6acc0649915a02044f55436
-      internalID: -1981953354
+      spriteID: 188fcb7ba6f1236419ce6ddbe88e1f8f
+      internalID: -9941076
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_48
+      name: kasane.lateFee_38
       rect:
         serializedVersion: 2
-        x: 3972
-        y: 3896
-        width: 512
-        height: 680
+        x: 1690
+        y: 2
+        width: 256
+        height: 340
       alignment: 9
       pivot: {x: 0.47851562, y: 0.010441177}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 32318b7f152fcd24ca55364b0edd26c1
-      internalID: 2070112746
+      spriteID: a0861ede791d8be40bdba6af7894d270
+      internalID: 1402381226
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_49
+      name: kasane.lateFee_39
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3096
-        width: 484
-        height: 680
-      alignment: 9
-      pivot: {x: 0.50619835, y: 0.010441177}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 654efb9569aa77341a44270ffb63e3cf
-      internalID: -344883254
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.lateFee_50
-      rect:
-        serializedVersion: 2
-        x: 2452
-        y: 3100
-        width: 480
-        height: 676
+        x: 494
+        y: 404
+        width: 240
+        height: 338
       alignment: 9
       pivot: {x: 0.5125, y: 0.0075443788}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f320ad992b4f634abae494d61bef16d
-      internalID: -670843931
+      spriteID: 2577258cedccca446977a8d9e8e84f8d
+      internalID: -1412340540
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.lateFee_51
+      name: kasane.lateFee_40
       rect:
         serializedVersion: 2
-        x: 4040
-        y: 3104
-        width: 476
-        height: 672
+        x: 1294
+        y: 404
+        width: 238
+        height: 336
       alignment: 9
       pivot: {x: 0.51890755, y: 0.009077381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,8 +1020,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ccca7754fc35f1546bacc08f22e28b87
-      internalID: -618761489
+      spriteID: 1172aa4aab0a7a149b3101ba74615aec
+      internalID: 405826525
       vertices: []
       indices: 
       edges: []
@@ -1291,36 +1062,25 @@ TextureImporter:
       kasane.lateFee_19: 281141518
       kasane.lateFee_20: -597086848
       kasane.lateFee_21: -64833986
-      kasane.lateFee_22: -1419336149
-      kasane.lateFee_23: -284086012
-      kasane.lateFee_24: -1133285206
-      kasane.lateFee_25: -326284396
-      kasane.lateFee_26: 496685000
-      kasane.lateFee_27: 1761667960
-      kasane.lateFee_28: -1785517143
-      kasane.lateFee_29: 1491665206
-      kasane.lateFee_30: 433914886
-      kasane.lateFee_31: -2134189810
-      kasane.lateFee_32: -2114282853
-      kasane.lateFee_33: -1767507982
-      kasane.lateFee_34: -773050793
-      kasane.lateFee_35: 473979004
-      kasane.lateFee_36: 890065431
-      kasane.lateFee_37: 569504284
-      kasane.lateFee_38: -772700693
-      kasane.lateFee_39: -405288644
-      kasane.lateFee_40: 2096534140
-      kasane.lateFee_41: 1672913697
-      kasane.lateFee_42: 1656608039
-      kasane.lateFee_43: 1707992754
-      kasane.lateFee_44: 1421030136
-      kasane.lateFee_45: -801841700
-      kasane.lateFee_46: -81281112
-      kasane.lateFee_47: -1981953354
-      kasane.lateFee_48: 2070112746
-      kasane.lateFee_49: -344883254
-      kasane.lateFee_50: -670843931
-      kasane.lateFee_51: -618761489
+      kasane.lateFee_22: -884245151
+      kasane.lateFee_23: 2085939489
+      kasane.lateFee_24: 2090360242
+      kasane.lateFee_25: 705741098
+      kasane.lateFee_26: 1639165893
+      kasane.lateFee_27: -1819590127
+      kasane.lateFee_28: -923504260
+      kasane.lateFee_29: 1744252575
+      kasane.lateFee_30: 474485369
+      kasane.lateFee_31: 1984412516
+      kasane.lateFee_32: -360904427
+      kasane.lateFee_33: -183704412
+      kasane.lateFee_34: 1950641299
+      kasane.lateFee_35: -67569740
+      kasane.lateFee_36: -1858900408
+      kasane.lateFee_37: -9941076
+      kasane.lateFee_38: 1402381226
+      kasane.lateFee_39: -1412340540
+      kasane.lateFee_40: 405826525
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

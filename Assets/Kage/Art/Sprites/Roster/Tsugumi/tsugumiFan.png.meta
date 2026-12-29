@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tsugumiFan_00
       rect:
         serializedVersion: 2
-        x: 1064
-        y: 2772
-        width: 576
-        height: 612
+        x: 536
+        y: 2
+        width: 288
+        height: 306
       alignment: 9
       pivot: {x: 0.5260417, y: 0.010784314}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tsugumiFan_01
       rect:
         serializedVersion: 2
-        x: 1644
-        y: 2772
-        width: 556
-        height: 612
+        x: 1400
+        y: 2
+        width: 278
+        height: 306
       alignment: 9
       pivot: {x: 0.52697843, y: 0.009150327}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: tsugumiFan_02
       rect:
         serializedVersion: 2
-        x: 2204
-        y: 2772
-        width: 536
-        height: 612
+        x: 2
+        y: 320
+        width: 272
+        height: 306
       alignment: 9
-      pivot: {x: 0.5354478, y: 0.009150327}
+      pivot: {x: 0.5569853, y: 0.010784314}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: tsugumiFan_03
       rect:
         serializedVersion: 2
-        x: 2744
-        y: 2772
-        width: 544
-        height: 612
+        x: 1116
+        y: 2
+        width: 280
+        height: 306
       alignment: 9
-      pivot: {x: 0.5569853, y: 0.010784314}
+      pivot: {x: 0.5732143, y: 0.010784314}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tsugumiFan_04
       rect:
         serializedVersion: 2
-        x: 3292
-        y: 2772
-        width: 560
-        height: 612
+        x: 828
+        y: 2
+        width: 284
+        height: 306
       alignment: 9
-      pivot: {x: 0.5732143, y: 0.010784314}
+      pivot: {x: 0.5809859, y: 0.012418301}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tsugumiFan_05
       rect:
         serializedVersion: 2
-        x: 3856
-        y: 2772
-        width: 568
-        height: 612
+        x: 838
+        y: 320
+        width: 280
+        height: 304
       alignment: 9
-      pivot: {x: 0.5809859, y: 0.012418301}
+      pivot: {x: 0.56964284, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tsugumiFan_06
       rect:
         serializedVersion: 2
-        x: 4952
-        y: 2776
-        width: 568
-        height: 608
+        x: 1122
+        y: 320
+        width: 270
+        height: 304
       alignment: 9
-      pivot: {x: 0.57746476, y: 0.0075657894}
+      pivot: {x: 0.5555556, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tsugumiFan_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2144
-        width: 560
-        height: 608
+        x: 1396
+        y: 320
+        width: 258
+        height: 302
       alignment: 9
-      pivot: {x: 0.56964284, y: 0.010855263}
+      pivot: {x: 0.53488374, y: 0.007615894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tsugumiFan_08
       rect:
         serializedVersion: 2
-        x: 568
-        y: 2144
-        width: 540
-        height: 608
+        x: 2
+        y: 630
+        width: 256
+        height: 302
       alignment: 9
-      pivot: {x: 0.5555556, y: 0.0125}
+      pivot: {x: 0.5332031, y: 0.009271523}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tsugumiFan_09
       rect:
         serializedVersion: 2
-        x: 1700
-        y: 2148
-        width: 516
-        height: 604
+        x: 278
+        y: 320
+        width: 260
+        height: 306
       alignment: 9
-      pivot: {x: 0.53488374, y: 0.007615894}
+      pivot: {x: 0.5423077, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tsugumiFan_10
       rect:
         serializedVersion: 2
-        x: 2220
-        y: 2148
-        width: 512
-        height: 604
+        x: 272
+        y: 2
+        width: 260
+        height: 312
       alignment: 9
-      pivot: {x: 0.5332031, y: 0.009271523}
+      pivot: {x: 0.55, y: 0.012179487}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tsugumiFan_11
       rect:
         serializedVersion: 2
-        x: 2736
-        y: 2148
-        width: 516
-        height: 604
+        x: 2
+        y: 2
+        width: 266
+        height: 314
       alignment: 9
-      pivot: {x: 0.5368217, y: 0.009271523}
+      pivot: {x: 0.55451125, y: 0.008917198}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: tsugumiFan_12
       rect:
         serializedVersion: 2
-        x: 4428
-        y: 2772
-        width: 520
-        height: 612
+        x: 1164
+        y: 630
+        width: 282
+        height: 290
       alignment: 9
-      pivot: {x: 0.5423077, y: 0.00751634}
+      pivot: {x: 0.5177305, y: 0.009655172}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: tsugumiFan_13
       rect:
         serializedVersion: 2
-        x: 540
-        y: 2760
-        width: 520
-        height: 624
+        x: 2
+        y: 936
+        width: 280
+        height: 288
       alignment: 9
-      pivot: {x: 0.55, y: 0.012179487}
+      pivot: {x: 0.51428574, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: tsugumiFan_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2756
-        width: 532
-        height: 628
+        x: 286
+        y: 936
+        width: 278
+        height: 286
       alignment: 9
-      pivot: {x: 0.55451125, y: 0.008917198}
+      pivot: {x: 0.51079136, y: 0.00979021}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: tsugumiFan_15
       rect:
         serializedVersion: 2
-        x: 3856
-        y: 2152
-        width: 552
-        height: 600
+        x: 2
+        y: 1228
+        width: 276
+        height: 284
       alignment: 9
-      pivot: {x: 0.5289855, y: 0.011}
+      pivot: {x: 0.5054348, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: tsugumiFan_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1560
-        width: 564
-        height: 580
+        x: 282
+        y: 1228
+        width: 272
+        height: 284
       alignment: 9
-      pivot: {x: 0.5177305, y: 0.009655172}
+      pivot: {x: 0.49632353, y: 0.009859155}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: tsugumiFan_17
       rect:
         serializedVersion: 2
-        x: 1144
-        y: 1564
-        width: 560
-        height: 576
+        x: 558
+        y: 1228
+        width: 270
+        height: 284
       alignment: 9
-      pivot: {x: 0.51428574, y: 0.009722223}
+      pivot: {x: 0.4962963, y: 0.009859155}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: tsugumiFan_18
       rect:
         serializedVersion: 2
-        x: 1708
-        y: 1568
-        width: 556
-        height: 572
+        x: 846
+        y: 936
+        width: 270
+        height: 286
       alignment: 9
-      pivot: {x: 0.51079136, y: 0.00979021}
+      pivot: {x: 0.49814814, y: 0.0132867135}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: tsugumiFan_19
       rect:
         serializedVersion: 2
-        x: 3888
-        y: 1572
-        width: 552
-        height: 568
+        x: 568
+        y: 936
+        width: 274
+        height: 286
       alignment: 9
-      pivot: {x: 0.5054348, y: 0.011619719}
+      pivot: {x: 0.50364965, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: tsugumiFan_20
       rect:
         serializedVersion: 2
-        x: 4444
-        y: 1572
-        width: 548
-        height: 568
+        x: 1384
+        y: 936
+        width: 280
+        height: 284
       alignment: 9
-      pivot: {x: 0.5, y: 0.011619719}
+      pivot: {x: 0.51428574, y: 0.013380282}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: tsugumiFan_21
       rect:
         serializedVersion: 2
-        x: 4996
-        y: 1572
-        width: 544
-        height: 568
+        x: 832
+        y: 1228
+        width: 284
+        height: 278
       alignment: 9
-      pivot: {x: 0.49632353, y: 0.009859155}
+      pivot: {x: 0.5123239, y: 0.011870503}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: tsugumiFan_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 988
-        width: 540
-        height: 568
+        x: 1366
+        y: 1228
+        width: 282
+        height: 266
       alignment: 9
-      pivot: {x: 0.4962963, y: 0.009859155}
+      pivot: {x: 0.5035461, y: 0.008646617}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: tsugumiFan_23
       rect:
         serializedVersion: 2
-        x: 2268
-        y: 1568
-        width: 540
-        height: 572
+        x: 2
+        y: 1516
+        width: 276
+        height: 266
       alignment: 9
-      pivot: {x: 0.49814814, y: 0.0132867135}
+      pivot: {x: 0.4963768, y: 0.012406015}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: tsugumiFan_24
       rect:
         serializedVersion: 2
-        x: 2812
-        y: 1568
-        width: 548
-        height: 572
+        x: 282
+        y: 1516
+        width: 272
+        height: 264
       alignment: 9
-      pivot: {x: 0.50364965, y: 0.011538462}
+      pivot: {x: 0.48713234, y: 0.008712121}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,164 +678,10 @@ TextureImporter:
       name: tsugumiFan_25
       rect:
         serializedVersion: 2
-        x: 548
-        y: 988
-        width: 552
-        height: 568
-      alignment: 9
-      pivot: {x: 0.509058, y: 0.008098591}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 15e04e7cb0dd8bb4fb76d109d774eb2c
-      internalID: 1204109136
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_26
-      rect:
-        serializedVersion: 2
-        x: 1104
-        y: 988
-        width: 560
-        height: 568
-      alignment: 9
-      pivot: {x: 0.51428574, y: 0.013380282}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 184d43fa43da8ee4c8676d95d5294cf1
-      internalID: -1980706296
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_27
-      rect:
-        serializedVersion: 2
-        x: 2176
-        y: 1000
-        width: 568
-        height: 556
-      alignment: 9
-      pivot: {x: 0.5123239, y: 0.011870503}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2baff68a49268234a97f2e97e3e9f22e
-      internalID: -236451374
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_28
-      rect:
-        serializedVersion: 2
-        x: 3236
-        y: 1024
-        width: 564
-        height: 532
-      alignment: 9
-      pivot: {x: 0.5035461, y: 0.008646617}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f039f171f0994d74e8cbccc09a580046
-      internalID: 260337283
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_29
-      rect:
-        serializedVersion: 2
-        x: 3804
-        y: 1024
-        width: 560
-        height: 532
-      alignment: 9
-      pivot: {x: 0.50535715, y: 0.010526316}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5958da7ac17c0fb4d9d38f6c9017604a
-      internalID: 1874290733
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_30
-      rect:
-        serializedVersion: 2
-        x: 4368
-        y: 1024
-        width: 552
-        height: 532
-      alignment: 9
-      pivot: {x: 0.4963768, y: 0.012406015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 563a98ae985811d49b302c25aee1fc83
-      internalID: -3691625
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_31
-      rect:
-        serializedVersion: 2
-        x: 4924
-        y: 1028
-        width: 544
-        height: 528
-      alignment: 9
-      pivot: {x: 0.48713234, y: 0.008712121}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cb9d6ffa64e5cbf4582b8b3489f019f5
-      internalID: -1266615805
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_32
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 460
-        width: 532
-        height: 524
+        x: 558
+        y: 1516
+        width: 266
+        height: 262
       alignment: 9
       pivot: {x: 0.4793233, y: 0.008778626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b75e7f620a9116429c051a2cb0a755a
-      internalID: -426899728
+      spriteID: cbab6185fb1ebe94ab551a0ce18d430b
+      internalID: -669982121
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_33
+      name: tsugumiFan_26
       rect:
         serializedVersion: 2
-        x: 540
-        y: 464
-        width: 528
-        height: 520
+        x: 828
+        y: 1516
+        width: 264
+        height: 260
       alignment: 9
       pivot: {x: 0.46780303, y: 0.0088461535}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d537ebca351bcb458576fdfb237472a
-      internalID: 527135350
+      spriteID: b62c4caddc4f6b04a9a5784504395b10
+      internalID: -593762848
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_34
+      name: tsugumiFan_27
       rect:
         serializedVersion: 2
-        x: 1560
-        y: 468
-        width: 520
-        height: 516
-      alignment: 9
-      pivot: {x: 0.46153846, y: 0.008914729}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 519a557ed66e64449a1bd828d05831c2
-      internalID: -410468948
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_35
-      rect:
-        serializedVersion: 2
-        x: 2084
-        y: 472
-        width: 516
-        height: 512
+        x: 1342
+        y: 1516
+        width: 258
+        height: 256
       alignment: 9
       pivot: {x: 0.44767442, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e8997bbf4f2440a41a5bf92497e1a058
-      internalID: -2125720890
+      spriteID: 83b288e6860709a4c9604fd8141f4f3f
+      internalID: 174846781
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_36
+      name: tsugumiFan_28
       rect:
         serializedVersion: 2
-        x: 2604
-        y: 476
-        width: 512
-        height: 508
+        x: 2
+        y: 1786
+        width: 256
+        height: 254
       alignment: 9
       pivot: {x: 0.44140625, y: 0.011023622}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f2770c582222184988c7da2f4326fa8
-      internalID: 946924345
+      spriteID: 3e939c7353150b749a845d603c26feac
+      internalID: 1096554884
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_37
+      name: tsugumiFan_29
       rect:
         serializedVersion: 2
-        x: 3120
-        y: 480
-        width: 516
-        height: 504
+        x: 262
+        y: 1786
+        width: 258
+        height: 252
       alignment: 9
       pivot: {x: 0.43410853, y: 0.013095238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ddde8e7a905d6f848b08ef051eb090eb
-      internalID: -683847095
+      spriteID: f4c5918c972f06f4ea0e377429ee3f30
+      internalID: 294635774
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_38
+      name: tsugumiFan_30
       rect:
         serializedVersion: 2
-        x: 3640
-        y: 484
-        width: 600
-        height: 500
-      alignment: 9
-      pivot: {x: 0.5, y: 0.0152}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 443241b258f87e94aa17b6ab9bf73631
-      internalID: 846616338
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_39
-      rect:
-        serializedVersion: 2
-        x: 4760
-        y: 528
-        width: 544
-        height: 456
+        x: 784
+        y: 1786
+        width: 272
+        height: 228
       alignment: 9
       pivot: {x: 0.44852942, y: 0.010087719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fb42faa70c646ad47bf2f406116e7cc1
-      internalID: -1058737167
+      spriteID: a01ad8e45bfd1f047b373665695a4c84
+      internalID: -253539238
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_40
+      name: tsugumiFan_31
       rect:
         serializedVersion: 2
-        x: 3460
-        y: 48
-        width: 580
-        height: 408
+        x: 884
+        y: 2044
+        width: 290
+        height: 204
       alignment: 9
       pivot: {x: 0.46896553, y: 0.018627452}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4fca60e237db3e748aa643cabec8414f
-      internalID: 1713533004
+      spriteID: c5c96ef1ad1eb974da9a84ffd88cbeb2
+      internalID: -1407728582
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_41
+      name: tsugumiFan_32
       rect:
         serializedVersion: 2
-        x: 4044
-        y: 48
-        width: 580
-        height: 408
+        x: 1178
+        y: 2044
+        width: 290
+        height: 204
       alignment: 9
       pivot: {x: 0.46896553, y: 0.018627452}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 275b4aa7cd65f164e8fdb6f5673e1b8b
-      internalID: -2092365274
+      spriteID: eedba0324946aee40a47c21639f451c7
+      internalID: -1403926687
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_42
+      name: tsugumiFan_33
       rect:
         serializedVersion: 2
-        x: 4628
-        y: 48
-        width: 580
-        height: 408
-      alignment: 9
-      pivot: {x: 0.46896553, y: 0.016176471}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 37947a61aebdbbe4d862925f14f9dad9
-      internalID: 19468229
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_43
-      rect:
-        serializedVersion: 2
-        x: 2876
-        y: 44
-        width: 580
-        height: 412
+        x: 590
+        y: 2044
+        width: 290
+        height: 206
       alignment: 9
       pivot: {x: 0.46896553, y: 0.013592233}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e8be6b3c9a6172a438e7405b8b0d8ff7
-      internalID: 1433036136
+      spriteID: dbfceca7f4649574c81e5d96ca2e7494
+      internalID: -89516794
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_44
+      name: tsugumiFan_34
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 32
-        width: 580
-        height: 424
+        x: 1338
+        y: 1786
+        width: 290
+        height: 212
       alignment: 9
       pivot: {x: 0.46896553, y: 0.013207547}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 944a6818724c4b04781033b91c472104
-      internalID: -1975858488
+      spriteID: 64f38bce8a1ea4a4a82461f7253f8a16
+      internalID: -1543739834
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_45
+      name: tsugumiFan_35
       rect:
         serializedVersion: 2
-        x: 1708
-        y: 36
-        width: 580
-        height: 420
+        x: 2
+        y: 2044
+        width: 290
+        height: 210
       alignment: 9
       pivot: {x: 0.46896553, y: 0.010952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e41645d1e794ff41a128e3e54ea39c3
-      internalID: 333264900
+      spriteID: 391acc5c2210a2a44811c905c1ba7dd5
+      internalID: -662133939
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_46
+      name: tsugumiFan_36
       rect:
         serializedVersion: 2
-        x: 2292
-        y: 36
-        width: 580
-        height: 420
+        x: 296
+        y: 2044
+        width: 290
+        height: 210
       alignment: 9
       pivot: {x: 0.46896553, y: 0.018095238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 057280a90c1ddb741bcf4582e80a6aac
-      internalID: 866856867
+      spriteID: dfa059e11d9a3eb48af1cf92b0d5e6cd
+      internalID: -295670709
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_47
+      name: tsugumiFan_37
       rect:
         serializedVersion: 2
-        x: 556
-        y: 24
-        width: 564
-        height: 432
-      alignment: 9
-      pivot: {x: 0.46276596, y: 0.0129629625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 222caf3b1ecc26742a46e6d673313bbb
-      internalID: -893460690
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_48
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 548
-        height: 452
+        x: 1060
+        y: 1786
+        width: 274
+        height: 226
       alignment: 9
       pivot: {x: 0.45437956, y: 0.01681416}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c5b6c84732c8e2b4fab9a568a5237a11
-      internalID: 1017972262
+      spriteID: 3cbd6297d424a674cabc8eb4e3ba2b30
+      internalID: 1380283400
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_49
+      name: tsugumiFan_38
       rect:
         serializedVersion: 2
-        x: 4244
-        y: 492
-        width: 512
-        height: 492
+        x: 524
+        y: 1786
+        width: 256
+        height: 246
       alignment: 9
       pivot: {x: 0.43945312, y: 0.011382114}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9476347c821b21428880487d19020d6
-      internalID: -985364835
+      spriteID: a2333430d2201f24299b45ff835962c7
+      internalID: 1640136997
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_50
+      name: tsugumiFan_39
       rect:
         serializedVersion: 2
-        x: 1072
-        y: 464
-        width: 484
-        height: 520
+        x: 1096
+        y: 1516
+        width: 242
+        height: 260
       alignment: 9
       pivot: {x: 0.44421488, y: 0.012692308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a383d1647392ce4c828b921d05edf26
-      internalID: 1117314123
+      spriteID: 9869153a3fe89c04f971e7dc09db13dc
+      internalID: 697050125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_51
+      name: tsugumiFan_40
       rect:
         serializedVersion: 2
-        x: 2748
-        y: 1012
-        width: 484
-        height: 544
+        x: 1120
+        y: 1228
+        width: 242
+        height: 272
       alignment: 9
       pivot: {x: 0.46487603, y: 0.012132353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,42 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a7bb81f3345e87469c3e01ed7096c84
-      internalID: 1880848634
+      spriteID: 9f868e486c2e33d4ebf49db1d6c77975
+      internalID: -1474173560
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_52
+      name: tsugumiFan_41
       rect:
         serializedVersion: 2
-        x: 1668
-        y: 992
-        width: 504
-        height: 564
-      alignment: 9
-      pivot: {x: 0.50793654, y: 0.013475177}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d5cf7b8b76769e549959e863eb469089
-      internalID: 118927597
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_53
-      rect:
-        serializedVersion: 2
-        x: 3364
-        y: 1568
-        width: 520
-        height: 572
+        x: 1120
+        y: 936
+        width: 260
+        height: 286
       alignment: 9
       pivot: {x: 0.5365385, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2bf7af8303f344d4f963b3fac2f0cf18
-      internalID: -1736471771
+      spriteID: 5e65fc1afdb752347a34a2399bfb2a11
+      internalID: 176817012
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_54
+      name: tsugumiFan_42
       rect:
         serializedVersion: 2
-        x: 572
-        y: 1560
-        width: 568
-        height: 580
+        x: 876
+        y: 630
+        width: 284
+        height: 290
       alignment: 9
       pivot: {x: 0.54049295, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1523f478e69a6474b95eda7d61865fe5
-      internalID: -608056118
+      spriteID: 5c77d6da790afcd43ac4e2756e83cec9
+      internalID: 313772031
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_55
+      name: tsugumiFan_43
       rect:
         serializedVersion: 2
-        x: 5020
-        y: 2160
-        width: 608
-        height: 592
+        x: 568
+        y: 630
+        width: 304
+        height: 296
       alignment: 9
       pivot: {x: 0.52960527, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d86398cdbdf7594a9d0c6b883fcc4c1
-      internalID: -1241647473
+      spriteID: 293a75de3af40a949abbc98727ac65ba
+      internalID: 1010318110
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_56
+      name: tsugumiFan_44
       rect:
         serializedVersion: 2
-        x: 4412
-        y: 2152
-        width: 604
-        height: 600
+        x: 262
+        y: 630
+        width: 302
+        height: 300
       alignment: 9
       pivot: {x: 0.52483445, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62afbea4ce34f5842893e9861a498586
-      internalID: 1006283289
+      spriteID: 67b853413d2bfd147862db6ddb537464
+      internalID: 860898123
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumiFan_57
+      name: tsugumiFan_45
       rect:
         serializedVersion: 2
-        x: 3256
-        y: 2148
-        width: 596
-        height: 604
-      alignment: 9
-      pivot: {x: 0.52516776, y: 0.007615894}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7a6b421fcf6e61041b34dce4e0ecb034
-      internalID: -574558868
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumiFan_58
-      rect:
-        serializedVersion: 2
-        x: 1112
-        y: 2144
-        width: 584
-        height: 608
+        x: 542
+        y: 320
+        width: 292
+        height: 304
       alignment: 9
       pivot: {x: 0.5291096, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,8 +1130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 782d4e904ec8b8d409c4d09264cf0c1b
-      internalID: 5575553
+      spriteID: 63dbe2e382109d847a193c38fb9be1ec
+      internalID: 1512800730
       vertices: []
       indices: 
       edges: []
@@ -1448,40 +1175,27 @@ TextureImporter:
       tsugumiFan_22: 1630591842
       tsugumiFan_23: -189221660
       tsugumiFan_24: -1736473297
-      tsugumiFan_25: 1204109136
-      tsugumiFan_26: -1980706296
-      tsugumiFan_27: -236451374
-      tsugumiFan_28: 260337283
-      tsugumiFan_29: 1874290733
-      tsugumiFan_30: -3691625
-      tsugumiFan_31: -1266615805
-      tsugumiFan_32: -426899728
-      tsugumiFan_33: 527135350
-      tsugumiFan_34: -410468948
-      tsugumiFan_35: -2125720890
-      tsugumiFan_36: 946924345
-      tsugumiFan_37: -683847095
-      tsugumiFan_38: 846616338
-      tsugumiFan_39: -1058737167
-      tsugumiFan_40: 1713533004
-      tsugumiFan_41: -2092365274
-      tsugumiFan_42: 19468229
-      tsugumiFan_43: 1433036136
-      tsugumiFan_44: -1975858488
-      tsugumiFan_45: 333264900
-      tsugumiFan_46: 866856867
-      tsugumiFan_47: -893460690
-      tsugumiFan_48: 1017972262
-      tsugumiFan_49: -985364835
-      tsugumiFan_50: 1117314123
-      tsugumiFan_51: 1880848634
-      tsugumiFan_52: 118927597
-      tsugumiFan_53: -1736471771
-      tsugumiFan_54: -608056118
-      tsugumiFan_55: -1241647473
-      tsugumiFan_56: 1006283289
-      tsugumiFan_57: -574558868
-      tsugumiFan_58: 5575553
+      tsugumiFan_25: -669982121
+      tsugumiFan_26: -593762848
+      tsugumiFan_27: 174846781
+      tsugumiFan_28: 1096554884
+      tsugumiFan_29: 294635774
+      tsugumiFan_30: -253539238
+      tsugumiFan_31: -1407728582
+      tsugumiFan_32: -1403926687
+      tsugumiFan_33: -89516794
+      tsugumiFan_34: -1543739834
+      tsugumiFan_35: -662133939
+      tsugumiFan_36: -295670709
+      tsugumiFan_37: 1380283400
+      tsugumiFan_38: 1640136997
+      tsugumiFan_39: 697050125
+      tsugumiFan_40: -1474173560
+      tsugumiFan_41: 176817012
+      tsugumiFan_42: 313772031
+      tsugumiFan_43: 1010318110
+      tsugumiFan_44: 860898123
+      tsugumiFan_45: 1512800730
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

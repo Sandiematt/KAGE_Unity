@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.thunderStep_00
       rect:
         serializedVersion: 2
-        x: 2712
-        y: 5332
-        width: 476
-        height: 616
+        x: 1840
+        y: 2
+        width: 238
+        height: 308
       alignment: 9
       pivot: {x: 0.47268906, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.thunderStep_01
       rect:
         serializedVersion: 2
-        x: 3192
-        y: 5332
-        width: 484
-        height: 616
+        x: 1594
+        y: 2
+        width: 242
+        height: 308
       alignment: 9
       pivot: {x: 0.52272725, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.thunderStep_02
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 4700
-        width: 500
-        height: 608
+        x: 896
+        y: 324
+        width: 252
+        height: 304
       alignment: 9
-      pivot: {x: 0.55, y: 0.009210526}
+      pivot: {x: 0.53174603, y: 0.005921053}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.thunderStep_03
       rect:
         serializedVersion: 2
-        x: 2560
-        y: 4700
-        width: 504
-        height: 608
+        x: 1486
+        y: 324
+        width: 324
+        height: 302
       alignment: 9
-      pivot: {x: 0.53174603, y: 0.005921053}
+      pivot: {x: 0.60493827, y: 0.007615894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.thunderStep_04
       rect:
         serializedVersion: 2
-        x: 2380
-        y: 4084
-        width: 648
-        height: 604
+        x: 2068
+        y: 324
+        width: 346
+        height: 300
       alignment: 9
-      pivot: {x: 0.60493827, y: 0.007615894}
+      pivot: {x: 0.6199422, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.thunderStep_05
       rect:
         serializedVersion: 2
-        x: 508
-        y: 3476
-        width: 692
-        height: 600
+        x: 2
+        y: 632
+        width: 346
+        height: 298
       alignment: 9
-      pivot: {x: 0.6199422, y: 0.009333333}
+      pivot: {x: 0.6199422, y: 0.0060402686}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.thunderStep_06
       rect:
         serializedVersion: 2
-        x: 3012
-        y: 3480
-        width: 692
-        height: 596
+        x: 352
+        y: 632
+        width: 346
+        height: 298
       alignment: 9
-      pivot: {x: 0.6199422, y: 0.0060402686}
+      pivot: {x: 0.617052, y: 0.011073826}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.thunderStep_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2872
-        width: 692
-        height: 596
+        x: 2278
+        y: 632
+        width: 342
+        height: 294
       alignment: 9
-      pivot: {x: 0.61849713, y: 0.009395973}
+      pivot: {x: 0.61549705, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.thunderStep_08
       rect:
         serializedVersion: 2
-        x: 700
-        y: 2872
-        width: 692
-        height: 596
+        x: 2
+        y: 934
+        width: 334
+        height: 290
       alignment: 9
-      pivot: {x: 0.617052, y: 0.011073826}
+      pivot: {x: 0.61976045, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.thunderStep_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2280
-        width: 684
-        height: 588
+        x: 1042
+        y: 632
+        width: 312
+        height: 296
       alignment: 9
-      pivot: {x: 0.61549705, y: 0.007823129}
+      pivot: {x: 0.65544873, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.thunderStep_10
       rect:
         serializedVersion: 2
-        x: 2596
-        y: 2288
-        width: 668
-        height: 580
+        x: 2624
+        y: 632
+        width: 302
+        height: 294
       alignment: 9
-      pivot: {x: 0.61976045, y: 0.007931034}
+      pivot: {x: 0.6837748, y: 0.01122449}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.thunderStep_11
       rect:
         serializedVersion: 2
-        x: 612
-        y: 1700
-        width: 640
-        height: 576
+        x: 2
+        y: 324
+        width: 320
+        height: 304
       alignment: 9
-      pivot: {x: 0.6390625, y: 0.00625}
+      pivot: {x: 0.6984375, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.thunderStep_12
       rect:
         serializedVersion: 2
-        x: 1396
-        y: 2876
-        width: 624
-        height: 592
+        x: 2
+        y: 2
+        width: 346
+        height: 318
       alignment: 9
-      pivot: {x: 0.65544873, y: 0.009459459}
+      pivot: {x: 0.6965318, y: 0.007232704}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.thunderStep_13
       rect:
         serializedVersion: 2
-        x: 692
-        y: 2280
-        width: 604
-        height: 588
+        x: 352
+        y: 2
+        width: 364
+        height: 316
       alignment: 9
-      pivot: {x: 0.6837748, y: 0.01122449}
+      pivot: {x: 0.6923077, y: 0.008860759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.thunderStep_14
       rect:
         serializedVersion: 2
-        x: 3068
-        y: 4700
-        width: 640
-        height: 608
+        x: 2536
+        y: 2
+        width: 380
+        height: 304
       alignment: 9
-      pivot: {x: 0.6984375, y: 0.010855263}
+      pivot: {x: 0.65657896, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.thunderStep_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5312
-        width: 692
-        height: 636
+        x: 1884
+        y: 632
+        width: 390
+        height: 294
       alignment: 9
-      pivot: {x: 0.6965318, y: 0.007232704}
+      pivot: {x: 0.6230769, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.thunderStep_16
       rect:
         serializedVersion: 2
-        x: 700
-        y: 5312
-        width: 692
-        height: 636
+        x: 646
+        y: 934
+        width: 402
+        height: 284
       alignment: 9
-      pivot: {x: 0.72109824, y: 0.0056603774}
+      pivot: {x: 0.6032338, y: 0.0063380282}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.thunderStep_17
       rect:
         serializedVersion: 2
-        x: 1396
-        y: 5316
-        width: 728
-        height: 632
+        x: 1714
+        y: 934
+        width: 400
+        height: 282
       alignment: 9
-      pivot: {x: 0.6923077, y: 0.008860759}
+      pivot: {x: 0.60375, y: 0.0063829785}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.thunderStep_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4080
-        width: 760
-        height: 608
+        x: 2118
+        y: 934
+        width: 396
+        height: 282
       alignment: 9
-      pivot: {x: 0.65657896, y: 0.0075657894}
+      pivot: {x: 0.6060606, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.thunderStep_19
       rect:
         serializedVersion: 2
-        x: 1300
-        y: 2280
-        width: 780
-        height: 588
+        x: 402
+        y: 1228
+        width: 388
+        height: 280
       alignment: 9
-      pivot: {x: 0.6230769, y: 0.00952381}
+      pivot: {x: 0.61082476, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: raikon.thunderStep_20
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 1700
-        width: 800
-        height: 576
+        x: 794
+        y: 1228
+        width: 364
+        height: 280
       alignment: 9
-      pivot: {x: 0.59875, y: 0.00625}
+      pivot: {x: 0.6442308, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: raikon.thunderStep_21
       rect:
         serializedVersion: 2
-        x: 2760
-        y: 1708
-        width: 804
-        height: 568
+        x: 702
+        y: 632
+        width: 336
+        height: 296
       alignment: 9
-      pivot: {x: 0.6032338, y: 0.0063380282}
+      pivot: {x: 0.7276786, y: 0.011148648}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: raikon.thunderStep_22
       rect:
         serializedVersion: 2
-        x: 1320
-        y: 1128
-        width: 800
-        height: 564
+        x: 1152
+        y: 324
+        width: 330
+        height: 302
       alignment: 9
-      pivot: {x: 0.60375, y: 0.0063829785}
+      pivot: {x: 0.66515154, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: raikon.thunderStep_23
       rect:
         serializedVersion: 2
-        x: 2124
-        y: 1128
-        width: 792
-        height: 564
+        x: 2418
+        y: 324
+        width: 330
+        height: 300
       alignment: 9
-      pivot: {x: 0.6060606, y: 0.011702128}
+      pivot: {x: 0.6666667, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,164 +656,10 @@ TextureImporter:
       name: raikon.thunderStep_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 560
-        width: 776
-        height: 560
-      alignment: 9
-      pivot: {x: 0.61082476, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8353d18566794f748889e9014192f9bd
-      internalID: -1949567934
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_25
-      rect:
-        serializedVersion: 2
-        x: 784
-        y: 560
-        width: 728
-        height: 560
-      alignment: 9
-      pivot: {x: 0.6442308, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fadc0369227a7c84c80a51a5bb394fff
-      internalID: -1140220810
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_26
-      rect:
-        serializedVersion: 2
-        x: 2060
-        y: 1704
-        width: 696
-        height: 572
-      alignment: 9
-      pivot: {x: 0.6867816, y: 0.011538462}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8e22d7f8a9b6eaa4baacf28f5387c185
-      internalID: -2130235592
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_27
-      rect:
-        serializedVersion: 2
-        x: 2024
-        y: 2876
-        width: 672
-        height: 592
-      alignment: 9
-      pivot: {x: 0.7276786, y: 0.011148648}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b71977873e66d8a409bc2302db908a1a
-      internalID: 1190629553
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_28
-      rect:
-        serializedVersion: 2
-        x: 3032
-        y: 4084
-        width: 660
-        height: 604
-      alignment: 9
-      pivot: {x: 0.66515154, y: 0.010927152}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 06b58f906c093db429f51c257a914879
-      internalID: -1118953493
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_29
-      rect:
-        serializedVersion: 2
-        x: 1204
-        y: 3476
-        width: 660
-        height: 600
-      alignment: 9
-      pivot: {x: 0.6666667, y: 0.009333333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6e9895e6f1cb723449a7a965be383663
-      internalID: -1680433730
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_30
-      rect:
-        serializedVersion: 2
-        x: 2084
-        y: 2284
-        width: 508
-        height: 584
-      alignment: 9
-      pivot: {x: 0.61614174, y: 0.0061643836}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6f6597f1ff091fe42a006f890183f427
-      internalID: 942572147
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1124
-        width: 720
-        height: 568
+        x: 1052
+        y: 934
+        width: 360
+        height: 284
       alignment: 9
       pivot: {x: 0.4888889, y: 0.009859155}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18aed97f70665a341b5be0bc91831e37
-      internalID: 47361294
+      spriteID: 4292a45a654e42a4097c419f2daef2dd
+      internalID: -1197553840
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_32
+      name: raikon.thunderStep_25
       rect:
         serializedVersion: 2
-        x: 2920
-        y: 1128
-        width: 776
-        height: 564
+        x: 2518
+        y: 934
+        width: 388
+        height: 282
       alignment: 9
       pivot: {x: 0.4742268, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e6e107771abea244ab7aec51280c679
-      internalID: -770724346
+      spriteID: 67cfd0b1e1ff2514ba4a09eb3fd858ef
+      internalID: 497813308
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_33
+      name: raikon.thunderStep_26
       rect:
         serializedVersion: 2
-        x: 1516
-        y: 560
-        width: 792
-        height: 560
+        x: 2
+        y: 1228
+        width: 396
+        height: 280
       alignment: 9
       pivot: {x: 0.47727272, y: 0.011785714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 26644253ee8269d42baf0cb26571148d
-      internalID: 1929982824
+      spriteID: d8088328ce534ad4eb41f8a5a258346e
+      internalID: -285180135
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_34
+      name: raikon.thunderStep_27
       rect:
         serializedVersion: 2
-        x: 2936
-        y: 568
-        width: 776
-        height: 552
+        x: 1162
+        y: 1228
+        width: 388
+        height: 276
       alignment: 9
       pivot: {x: 0.496134, y: 0.010144928}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a8e29f4b4dee991458ab127899cdc710
-      internalID: 317914246
+      spriteID: 1ef1ea7ba3ed3ff43812d70bfc66f1b0
+      internalID: 787525639
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_35
+      name: raikon.thunderStep_28
       rect:
         serializedVersion: 2
-        x: 692
-        y: 12
-        width: 768
-        height: 544
-      alignment: 9
-      pivot: {x: 0.50390625, y: 0.010294118}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2520341d748619e4189a902882a97278
-      internalID: 1500139456
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_36
-      rect:
-        serializedVersion: 2
-        x: 2200
-        y: 20
-        width: 760
-        height: 536
+        x: 2270
+        y: 1228
+        width: 380
+        height: 268
       alignment: 9
       pivot: {x: 0.51184213, y: 0.008582089}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1a136df89ca7a324680b63f4a52aba96
-      internalID: -1238032592
+      spriteID: 2cd071a73e58af2408a119edee61f8e9
+      internalID: 1742126031
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_37
+      name: raikon.thunderStep_29
       rect:
         serializedVersion: 2
-        x: 2964
-        y: 24
-        width: 748
-        height: 532
+        x: 2654
+        y: 1228
+        width: 374
+        height: 266
       alignment: 9
       pivot: {x: 0.51604277, y: 0.006766917}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fcf41d377a1733f4eb04f47405e8cfe4
-      internalID: -810318926
+      spriteID: 414a8be6c51456843ae20ef1ca9350ca
+      internalID: -1365613005
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_38
+      name: raikon.thunderStep_30
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 16
-        width: 732
-        height: 540
+        x: 1900
+        y: 1228
+        width: 366
+        height: 270
       alignment: 9
       pivot: {x: 0.51775956, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ef8a4ef6b70a99a4ea0dedf2cafbe489
-      internalID: -1891380537
+      spriteID: d94701de2a8db8a4a95a68af3ca6e9b3
+      internalID: -2087291902
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_39
+      name: raikon.thunderStep_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 684
-        height: 552
+        x: 1554
+        y: 1228
+        width: 342
+        height: 276
       alignment: 9
       pivot: {x: 0.50584793, y: 0.011956521}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e34212d5efba414409eafd968bd4ff08
-      internalID: 152398320
+      spriteID: 50b5c81adfff81d49a4c5c8d6fbb281e
+      internalID: 522278423
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_40
+      name: raikon.thunderStep_32
       rect:
         serializedVersion: 2
-        x: 2312
-        y: 564
-        width: 620
-        height: 556
-      alignment: 9
-      pivot: {x: 0.47419354, y: 0.008273382}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5c18dd57a84f8d245a34fe7baf2fcca7
-      internalID: -434035368
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_41
-      rect:
-        serializedVersion: 2
-        x: 728
-        y: 1124
-        width: 588
-        height: 568
+        x: 1416
+        y: 934
+        width: 294
+        height: 284
       alignment: 9
       pivot: {x: 0.4387755, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62c93063fb099fe4b8cc54c6f7223a12
-      internalID: 1934135137
+      spriteID: 5e7735d50480729468118ef2592f3220
+      internalID: -805384198
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_42
+      name: raikon.thunderStep_33
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1696
-        width: 604
-        height: 580
+        x: 340
+        y: 934
+        width: 302
+        height: 290
       alignment: 9
       pivot: {x: 0.44867548, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee1e66aec9472b34ca69d77792c9effa
-      internalID: 1040400383
+      spriteID: 37957a8a6941c9243b740986330f5c77
+      internalID: -746468651
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_43
+      name: raikon.thunderStep_34
       rect:
         serializedVersion: 2
-        x: 1868
-        y: 3476
-        width: 612
-        height: 600
-      alignment: 9
-      pivot: {x: 0.4624183, y: 0.009333333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 36492c39ebe39f641964478db098e7b8
-      internalID: -24480145
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_44
-      rect:
-        serializedVersion: 2
-        x: 768
-        y: 4080
-        width: 600
-        height: 608
+        x: 326
+        y: 324
+        width: 300
+        height: 304
       alignment: 9
       pivot: {x: 0.48166665, y: 0.005921053}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 248f62637275dce41b6bfa4ed6291bb9
-      internalID: -2109861083
+      spriteID: 97c528f4992141a4b89b47f29bafd46c
+      internalID: 770090722
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_45
+      name: raikon.thunderStep_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4692
-        width: 588
-        height: 616
+        x: 1014
+        y: 2
+        width: 294
+        height: 308
       alignment: 9
       pivot: {x: 0.5017007, y: 0.0074675325}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 207e4ac9198bb9f4ba856b8682e25c1a
-      internalID: -1189953796
+      spriteID: ceab9b9b5e295fb42a9b893379e437e7
+      internalID: -2042555604
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_46
+      name: raikon.thunderStep_36
       rect:
         serializedVersion: 2
-        x: 2128
-        y: 5328
-        width: 580
-        height: 620
+        x: 720
+        y: 2
+        width: 290
+        height: 310
       alignment: 9
       pivot: {x: 0.51724136, y: 0.010645161}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df1ef40bccadb284ebe2ffc1279a4f11
-      internalID: -1810789871
+      spriteID: 87b8281f77ec07e49b03378ac388c535
+      internalID: -1783254546
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_47
+      name: raikon.thunderStep_37
       rect:
         serializedVersion: 2
-        x: 596
-        y: 4692
-        width: 556
-        height: 616
+        x: 1312
+        y: 2
+        width: 278
+        height: 308
       alignment: 9
       pivot: {x: 0.54136693, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e445a3cea58b4c544982d478ee0da1d4
-      internalID: 1838058726
+      spriteID: 4411e12b47883544daabf35e757cfcde
+      internalID: -1544999138
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_48
+      name: raikon.thunderStep_38
       rect:
         serializedVersion: 2
-        x: 1372
-        y: 4080
-        width: 524
-        height: 608
+        x: 630
+        y: 324
+        width: 262
+        height: 304
       alignment: 9
       pivot: {x: 0.5706107, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c2446c7ed9e2a224b983907534d7a570
-      internalID: 316984317
+      spriteID: ca3131b7ea614a14f87328b36e0c5052
+      internalID: -1504372409
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_49
+      name: raikon.thunderStep_39
       rect:
         serializedVersion: 2
-        x: 2484
-        y: 3476
-        width: 524
-        height: 600
-      alignment: 9
-      pivot: {x: 0.5629771, y: 0.009333333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 81d4690fadbcec34fa7e432e68edcca4
-      internalID: -602047273
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_50
-      rect:
-        serializedVersion: 2
-        x: 2700
-        y: 2876
-        width: 520
-        height: 592
+        x: 1358
+        y: 632
+        width: 260
+        height: 296
       alignment: 9
       pivot: {x: 0.5538462, y: 0.00777027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e877cab5b46859b479286d55155303f8
-      internalID: 486769063
+      spriteID: d8ab6ff1e7b0e284daa02ff481e767ea
+      internalID: -1989586154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_51
+      name: raikon.thunderStep_40
       rect:
         serializedVersion: 2
-        x: 3224
-        y: 2876
-        width: 516
-        height: 592
+        x: 1622
+        y: 632
+        width: 258
+        height: 296
       alignment: 9
       pivot: {x: 0.5503876, y: 0.006081081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b9a1040545576d44caf8d5c510256caa
-      internalID: -2074123834
+      spriteID: 8d52ade4f30226645a7632ec11ea2dec
+      internalID: 1515724343
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_52
+      name: raikon.thunderStep_41
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3472
-        width: 500
-        height: 604
+        x: 1814
+        y: 324
+        width: 250
+        height: 302
       alignment: 9
       pivot: {x: 0.536, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,42 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc90118dba5a1344986c364a2d1b1cd9
-      internalID: -1895486625
+      spriteID: fc5b62784ee404d499a1120304687027
+      internalID: -555137670
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_53
+      name: raikon.thunderStep_42
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 4080
-        width: 476
-        height: 608
-      alignment: 9
-      pivot: {x: 0.52310926, y: 0.005921053}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ae4119754f352df4eb8268ea7301f805
-      internalID: -1125056745
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.thunderStep_54
-      rect:
-        serializedVersion: 2
-        x: 1156
-        y: 4696
-        width: 456
-        height: 612
+        x: 2082
+        y: 2
+        width: 228
+        height: 306
       alignment: 9
       pivot: {x: 0.50438595, y: 0.005882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dd3ba6b0a72abdd4fb72c168dfa36b36
-      internalID: -2061904379
+      spriteID: 89fbeb5ae11e02b418764bc69e94c3b9
+      internalID: -1606311862
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.thunderStep_55
+      name: raikon.thunderStep_43
       rect:
         serializedVersion: 2
-        x: 1616
-        y: 4696
-        width: 436
-        height: 612
+        x: 2314
+        y: 2
+        width: 218
+        height: 306
       alignment: 9
       pivot: {x: 0.49541286, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,8 +1086,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 65c3074b30b496b4283da808a0b12ecf
-      internalID: 659441141
+      spriteID: f371beb84a9d3a5409d2f085484b1550
+      internalID: 728421627
       vertices: []
       indices: 
       edges: []
@@ -1381,38 +1130,26 @@ TextureImporter:
       raikon.thunderStep_21: -1707164275
       raikon.thunderStep_22: -2021172773
       raikon.thunderStep_23: 724851128
-      raikon.thunderStep_24: -1949567934
-      raikon.thunderStep_25: -1140220810
-      raikon.thunderStep_26: -2130235592
-      raikon.thunderStep_27: 1190629553
-      raikon.thunderStep_28: -1118953493
-      raikon.thunderStep_29: -1680433730
-      raikon.thunderStep_30: 942572147
-      raikon.thunderStep_31: 47361294
-      raikon.thunderStep_32: -770724346
-      raikon.thunderStep_33: 1929982824
-      raikon.thunderStep_34: 317914246
-      raikon.thunderStep_35: 1500139456
-      raikon.thunderStep_36: -1238032592
-      raikon.thunderStep_37: -810318926
-      raikon.thunderStep_38: -1891380537
-      raikon.thunderStep_39: 152398320
-      raikon.thunderStep_40: -434035368
-      raikon.thunderStep_41: 1934135137
-      raikon.thunderStep_42: 1040400383
-      raikon.thunderStep_43: -24480145
-      raikon.thunderStep_44: -2109861083
-      raikon.thunderStep_45: -1189953796
-      raikon.thunderStep_46: -1810789871
-      raikon.thunderStep_47: 1838058726
-      raikon.thunderStep_48: 316984317
-      raikon.thunderStep_49: -602047273
-      raikon.thunderStep_50: 486769063
-      raikon.thunderStep_51: -2074123834
-      raikon.thunderStep_52: -1895486625
-      raikon.thunderStep_53: -1125056745
-      raikon.thunderStep_54: -2061904379
-      raikon.thunderStep_55: 659441141
+      raikon.thunderStep_24: -1197553840
+      raikon.thunderStep_25: 497813308
+      raikon.thunderStep_26: -285180135
+      raikon.thunderStep_27: 787525639
+      raikon.thunderStep_28: 1742126031
+      raikon.thunderStep_29: -1365613005
+      raikon.thunderStep_30: -2087291902
+      raikon.thunderStep_31: 522278423
+      raikon.thunderStep_32: -805384198
+      raikon.thunderStep_33: -746468651
+      raikon.thunderStep_34: 770090722
+      raikon.thunderStep_35: -2042555604
+      raikon.thunderStep_36: -1783254546
+      raikon.thunderStep_37: -1544999138
+      raikon.thunderStep_38: -1504372409
+      raikon.thunderStep_39: -1989586154
+      raikon.thunderStep_40: 1515724343
+      raikon.thunderStep_41: -555137670
+      raikon.thunderStep_42: -1606311862
+      raikon.thunderStep_43: 728421627
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

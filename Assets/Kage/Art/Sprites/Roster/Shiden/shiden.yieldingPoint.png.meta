@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shiden.yieldingPoint_00
       rect:
         serializedVersion: 2
-        x: 2936
-        y: 2092
-        width: 524
-        height: 528
+        x: 1464
+        y: 2
+        width: 262
+        height: 264
       alignment: 9
       pivot: {x: 0.51240456, y: 0.01126894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: shiden.yieldingPoint_01
       rect:
         serializedVersion: 2
-        x: 3464
-        y: 2092
-        width: 560
-        height: 528
+        x: 1180
+        y: 2
+        width: 280
+        height: 264
       alignment: 9
       pivot: {x: 0.53482145, y: 0.01126894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: shiden.yieldingPoint_02
       rect:
         serializedVersion: 2
-        x: 4028
-        y: 2096
-        width: 620
-        height: 524
+        x: 1730
+        y: 2
+        width: 310
+        height: 262
       alignment: 9
       pivot: {x: 0.5927419, y: 0.009446565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: shiden.yieldingPoint_03
       rect:
         serializedVersion: 2
-        x: 4652
-        y: 2100
-        width: 652
-        height: 520
+        x: 1028
+        y: 572
+        width: 334
+        height: 258
       alignment: 9
-      pivot: {x: 0.62346625, y: 0.009519231}
+      pivot: {x: 0.63997006, y: 0.0057170545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shiden.yieldingPoint_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1492
-        width: 668
-        height: 516
+        x: 366
+        y: 310
+        width: 338
+        height: 258
       alignment: 9
-      pivot: {x: 0.63997006, y: 0.0057170545}
+      pivot: {x: 0.65162724, y: 0.007655039}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shiden.yieldingPoint_05
       rect:
         serializedVersion: 2
-        x: 676
-        y: 1492
-        width: 676
-        height: 516
+        x: 708
+        y: 310
+        width: 338
+        height: 258
       alignment: 9
-      pivot: {x: 0.65162724, y: 0.007655039}
+      pivot: {x: 0.660503, y: 0.007655039}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: shiden.yieldingPoint_06
       rect:
         serializedVersion: 2
-        x: 1356
-        y: 1492
-        width: 676
-        height: 516
+        x: 1050
+        y: 310
+        width: 338
+        height: 258
       alignment: 9
-      pivot: {x: 0.660503, y: 0.007655039}
+      pivot: {x: 0.66346157, y: 0.009593023}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: shiden.yieldingPoint_07
       rect:
         serializedVersion: 2
-        x: 2036
-        y: 1492
-        width: 676
-        height: 516
+        x: 1392
+        y: 310
+        width: 338
+        height: 258
       alignment: 9
-      pivot: {x: 0.66198224, y: 0.009593023}
+      pivot: {x: 0.66494083, y: 0.009593023}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shiden.yieldingPoint_08
       rect:
         serializedVersion: 2
-        x: 2716
-        y: 1492
-        width: 676
-        height: 516
+        x: 1734
+        y: 310
+        width: 338
+        height: 258
       alignment: 9
-      pivot: {x: 0.66346157, y: 0.009593023}
+      pivot: {x: 0.6664201, y: 0.009593023}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shiden.yieldingPoint_09
       rect:
         serializedVersion: 2
-        x: 3396
-        y: 1492
-        width: 676
-        height: 516
+        x: 2076
+        y: 310
+        width: 338
+        height: 258
       alignment: 9
-      pivot: {x: 0.66494083, y: 0.009593023}
+      pivot: {x: 0.6678994, y: 0.009593023}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shiden.yieldingPoint_10
       rect:
         serializedVersion: 2
-        x: 4076
-        y: 1492
-        width: 676
-        height: 516
+        x: 2
+        y: 572
+        width: 338
+        height: 258
       alignment: 9
-      pivot: {x: 0.6664201, y: 0.009593023}
+      pivot: {x: 0.67085797, y: 0.009593023}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shiden.yieldingPoint_11
       rect:
         serializedVersion: 2
-        x: 4756
-        y: 1492
-        width: 676
-        height: 516
+        x: 344
+        y: 572
+        width: 338
+        height: 258
       alignment: 9
-      pivot: {x: 0.6678994, y: 0.009593023}
+      pivot: {x: 0.6723373, y: 0.0115310075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: shiden.yieldingPoint_12
       rect:
         serializedVersion: 2
-        x: 5436
-        y: 1492
-        width: 676
-        height: 516
+        x: 686
+        y: 572
+        width: 338
+        height: 258
       alignment: 9
-      pivot: {x: 0.67085797, y: 0.009593023}
+      pivot: {x: 0.6752958, y: 0.0115310075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: shiden.yieldingPoint_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 972
-        width: 676
-        height: 516
+        x: 1366
+        y: 572
+        width: 338
+        height: 256
       alignment: 9
-      pivot: {x: 0.6723373, y: 0.0115310075}
+      pivot: {x: 0.5140532, y: 0.007714844}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: shiden.yieldingPoint_14
       rect:
         serializedVersion: 2
-        x: 684
-        y: 972
-        width: 676
-        height: 516
+        x: 746
+        y: 834
+        width: 478
+        height: 234
       alignment: 9
-      pivot: {x: 0.6723373, y: 0.0115310075}
+      pivot: {x: 0.26830545, y: 0.012713675}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: shiden.yieldingPoint_15
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 972
-        width: 676
-        height: 516
+        x: 1716
+        y: 834
+        width: 482
+        height: 232
       alignment: 9
-      pivot: {x: 0.6752958, y: 0.0115310075}
+      pivot: {x: 0.26400414, y: 0.010668104}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: shiden.yieldingPoint_16
       rect:
         serializedVersion: 2
-        x: 2768
-        y: 976
-        width: 676
-        height: 512
+        x: 1228
+        y: 834
+        width: 484
+        height: 232
       alignment: 9
-      pivot: {x: 0.5140532, y: 0.007714844}
+      pivot: {x: 0.26188016, y: 0.012823276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,98 +502,10 @@ TextureImporter:
       name: shiden.yieldingPoint_17
       rect:
         serializedVersion: 2
-        x: 1484
-        y: 480
-        width: 872
-        height: 488
-      alignment: 9
-      pivot: {x: 0.32855505, y: 0.006045082}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 34e1492f75d106e448828e69f7ec6116
-      internalID: 1488598427
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.yieldingPoint_18
-      rect:
-        serializedVersion: 2
-        x: 3172
-        y: 500
-        width: 956
-        height: 468
-      alignment: 9
-      pivot: {x: 0.26830545, y: 0.012713675}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 365b3125360d9b542a94133d32fef6cd
-      internalID: 1435396765
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.yieldingPoint_19
-      rect:
-        serializedVersion: 2
-        x: 4132
-        y: 504
-        width: 964
-        height: 464
-      alignment: 9
-      pivot: {x: 0.26400414, y: 0.010668104}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 125823f8e491d46479efeeed2f9e2b4e
-      internalID: 400567586
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.yieldingPoint_20
-      rect:
-        serializedVersion: 2
-        x: 5100
-        y: 504
-        width: 968
-        height: 464
-      alignment: 9
-      pivot: {x: 0.26188016, y: 0.012823276}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f4852083b3710b142a996fc9e07e0d87
-      internalID: 227318204
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.yieldingPoint_21
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 964
-        height: 464
+        x: 2
+        y: 1086
+        width: 482
+        height: 232
       alignment: 9
       pivot: {x: 0.2629668, y: 0.012823276}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,108 +514,86 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da7e96c2acecab649b848271b746bbfc
-      internalID: -1557710467
+      spriteID: 715bcf009f7fc014a92b8592790d5156
+      internalID: -885578649
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.yieldingPoint_22
+      name: shiden.yieldingPoint_18
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1086
+        width: 480
+        height: 232
+      alignment: 9
+      pivot: {x: 0.2640625, y: 0.012823276}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff5877b5055da0646b5cc600d0e58540
+      internalID: 564905392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiden.yieldingPoint_19
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 1086
+        width: 478
+        height: 230
+      alignment: 9
+      pivot: {x: 0.26516736, y: 0.0064130435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72f82c860c1f9bb429345d4e062d1316
+      internalID: -1684340887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiden.yieldingPoint_20
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 1086
+        width: 478
+        height: 230
+      alignment: 9
+      pivot: {x: 0.26516736, y: 0.0064130435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edd4b86d14f0f1748bf5a76dff23c584
+      internalID: 249519736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shiden.yieldingPoint_21
       rect:
         serializedVersion: 2
         x: 972
-        y: 4
-        width: 960
-        height: 464
-      alignment: 9
-      pivot: {x: 0.2640625, y: 0.012823276}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 730111dec0b00744d90f9d5338df55bb
-      internalID: 142118477
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.yieldingPoint_23
-      rect:
-        serializedVersion: 2
-        x: 1936
-        y: 4
-        width: 960
-        height: 464
-      alignment: 9
-      pivot: {x: 0.2640625, y: 0.012823276}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4a7f8ba60e3ed8042ad0bd2914ad4771
-      internalID: -977081969
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.yieldingPoint_24
-      rect:
-        serializedVersion: 2
-        x: 3820
-        y: 8
-        width: 956
-        height: 460
-      alignment: 9
-      pivot: {x: 0.26516736, y: 0.0064130435}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ce9a700edf1078c46a7d44c9228d496c
-      internalID: 889679245
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.yieldingPoint_25
-      rect:
-        serializedVersion: 2
-        x: 4780
-        y: 8
-        width: 956
-        height: 460
-      alignment: 9
-      pivot: {x: 0.26516736, y: 0.0064130435}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 477884276008f4a42b24818c021aeab4
-      internalID: -1178225400
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.yieldingPoint_26
-      rect:
-        serializedVersion: 2
-        x: 2900
-        y: 4
-        width: 916
-        height: 464
+        y: 1086
+        width: 458
+        height: 232
       alignment: 9
       pivot: {x: 0.2745633, y: 0.008512931}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5573221c58f937f4fb8874b587a64971
-      internalID: 838916679
+      spriteID: 58e44a647565ebf489e9ec0a9060204b
+      internalID: 1160101831
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.yieldingPoint_27
+      name: shiden.yieldingPoint_22
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 492
-        width: 808
-        height: 476
-      alignment: 9
-      pivot: {x: 0.3174505, y: 0.00829832}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d557a97cc3c0ff54191302f2ad164bbf
-      internalID: 1468098762
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.yieldingPoint_28
-      rect:
-        serializedVersion: 2
-        x: 740
-        y: 476
-        width: 740
-        height: 492
+        x: 372
+        y: 834
+        width: 370
+        height: 246
       alignment: 9
       pivot: {x: 0.35067567, y: 0.012093496}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8870eaf772e90064587d5687b631ae0a
-      internalID: 549224869
+      spriteID: 88525f4a665a938478110847caadbbd9
+      internalID: 1021696977
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.yieldingPoint_29
+      name: shiden.yieldingPoint_23
       rect:
         serializedVersion: 2
-        x: 4908
-        y: 992
-        width: 736
-        height: 496
+        x: 2076
+        y: 572
+        width: 368
+        height: 248
       alignment: 9
       pivot: {x: 0.3512228, y: 0.0119959675}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18e4ab50c306c2c40ae68f779bdc54ea
-      internalID: -1445015936
+      spriteID: ca13b5597ebb9234ca81a554a20ecf82
+      internalID: -1945550147
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.yieldingPoint_30
+      name: shiden.yieldingPoint_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 472
-        width: 732
-        height: 496
+        x: 2
+        y: 834
+        width: 366
+        height: 248
       alignment: 9
       pivot: {x: 0.3545082, y: 0.0079637095}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9305283d1b88bb488fa9240103e0dbd
-      internalID: 1550598125
+      spriteID: 4ff917d9d8291434daa6c25f94e692d2
+      internalID: -1411616559
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.yieldingPoint_31
+      name: shiden.yieldingPoint_25
       rect:
         serializedVersion: 2
-        x: 4176
-        y: 988
-        width: 728
-        height: 500
+        x: 1708
+        y: 572
+        width: 364
+        height: 250
       alignment: 9
       pivot: {x: 0.35508242, y: 0.0119}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 35d59de50df15cf429392f83c25ffe97
-      internalID: -986009415
+      spriteID: 3c51350b6a5245b48812561226c05f99
+      internalID: 1511608803
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.yieldingPoint_32
+      name: shiden.yieldingPoint_26
       rect:
         serializedVersion: 2
-        x: 3448
-        y: 984
-        width: 724
-        height: 504
-      alignment: 9
-      pivot: {x: 0.3570442, y: 0.011805556}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 069f79b9c211a1b4d9467d5fac58353f
-      internalID: 1149750919
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.yieldingPoint_33
-      rect:
-        serializedVersion: 2
-        x: 2044
-        y: 972
-        width: 720
-        height: 516
+        x: 2
+        y: 310
+        width: 360
+        height: 258
       alignment: 9
       pivot: {x: 0.3826389, y: 0.007655039}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9f2d77caf4c3884497a8f057f438d3f
-      internalID: -1261484998
+      spriteID: e971b659fbace7c4eabfc083de7b0f76
+      internalID: -334920542
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.yieldingPoint_34
+      name: shiden.yieldingPoint_27
       rect:
         serializedVersion: 2
-        x: 5308
-        y: 2100
-        width: 692
-        height: 520
+        x: 2044
+        y: 2
+        width: 346
+        height: 260
       alignment: 9
       pivot: {x: 0.41401735, y: 0.0075961538}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 936631f423659cd4fbee0bfac3198e1c
-      internalID: 1975290744
+      spriteID: a2b288a6265448e4f85ccf9598e6a59d
+      internalID: 2078683274
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.yieldingPoint_35
+      name: shiden.yieldingPoint_28
       rect:
         serializedVersion: 2
-        x: 2304
-        y: 2080
-        width: 628
-        height: 540
+        x: 862
+        y: 2
+        width: 314
+        height: 270
       alignment: 9
       pivot: {x: 0.42914012, y: 0.011018518}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b78cc43516499d04483d0abeeb932476
-      internalID: 1105317988
+      spriteID: a0b754cf59f52fa439924f4660bd1967
+      internalID: 561262814
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.yieldingPoint_36
+      name: shiden.yieldingPoint_29
       rect:
         serializedVersion: 2
-        x: 1700
-        y: 2052
-        width: 600
-        height: 568
+        x: 558
+        y: 2
+        width: 300
+        height: 284
       alignment: 9
       pivot: {x: 0.44583333, y: 0.010475352}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 002cd20f8252cc74b95e98851b7a02dc
-      internalID: -1089961914
+      spriteID: f35093e40ea676740b7bad95dde36ee6
+      internalID: 421044998
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.yieldingPoint_37
+      name: shiden.yieldingPoint_30
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 2032
-        width: 588
-        height: 588
-      alignment: 9
-      pivot: {x: 0.45663264, y: 0.008418367}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe58e5a527c7d494882cffb8866d020c
-      internalID: 477167225
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.yieldingPoint_38
-      rect:
-        serializedVersion: 2
-        x: 540
-        y: 2016
-        width: 564
-        height: 604
+        x: 272
+        y: 2
+        width: 282
+        height: 302
       alignment: 9
       pivot: {x: 0.4742908, y: 0.009850994}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 277557b9203e9b3468159244b0a34141
-      internalID: -372630819
+      spriteID: 060474c73356eba4998f785d03c367f6
+      internalID: 718546406
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.yieldingPoint_39
+      name: shiden.yieldingPoint_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2012
-        width: 532
-        height: 608
+        x: 2
+        y: 2
+        width: 266
+        height: 304
       alignment: 9
       pivot: {x: 0.49530074, y: 0.009786184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20adc19f4036eb44cafd19b930d8f5a0
-      internalID: -1271360223
+      spriteID: a705040e04d8f8648ad2700524f556f8
+      internalID: 206901176
       vertices: []
       indices: 
       edges: []
@@ -1022,29 +859,21 @@ TextureImporter:
       shiden.yieldingPoint_14: 2033793413
       shiden.yieldingPoint_15: -1074584185
       shiden.yieldingPoint_16: 1341715451
-      shiden.yieldingPoint_17: 1488598427
-      shiden.yieldingPoint_18: 1435396765
-      shiden.yieldingPoint_19: 400567586
-      shiden.yieldingPoint_20: 227318204
-      shiden.yieldingPoint_21: -1557710467
-      shiden.yieldingPoint_22: 142118477
-      shiden.yieldingPoint_23: -977081969
-      shiden.yieldingPoint_24: 889679245
-      shiden.yieldingPoint_25: -1178225400
-      shiden.yieldingPoint_26: 838916679
-      shiden.yieldingPoint_27: 1468098762
-      shiden.yieldingPoint_28: 549224869
-      shiden.yieldingPoint_29: -1445015936
-      shiden.yieldingPoint_30: 1550598125
-      shiden.yieldingPoint_31: -986009415
-      shiden.yieldingPoint_32: 1149750919
-      shiden.yieldingPoint_33: -1261484998
-      shiden.yieldingPoint_34: 1975290744
-      shiden.yieldingPoint_35: 1105317988
-      shiden.yieldingPoint_36: -1089961914
-      shiden.yieldingPoint_37: 477167225
-      shiden.yieldingPoint_38: -372630819
-      shiden.yieldingPoint_39: -1271360223
+      shiden.yieldingPoint_17: -885578649
+      shiden.yieldingPoint_18: 564905392
+      shiden.yieldingPoint_19: -1684340887
+      shiden.yieldingPoint_20: 249519736
+      shiden.yieldingPoint_21: 1160101831
+      shiden.yieldingPoint_22: 1021696977
+      shiden.yieldingPoint_23: -1945550147
+      shiden.yieldingPoint_24: -1411616559
+      shiden.yieldingPoint_25: 1511608803
+      shiden.yieldingPoint_26: -334920542
+      shiden.yieldingPoint_27: 2078683274
+      shiden.yieldingPoint_28: 561262814
+      shiden.yieldingPoint_29: 421044998
+      shiden.yieldingPoint_30: 718546406
+      shiden.yieldingPoint_31: 206901176
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

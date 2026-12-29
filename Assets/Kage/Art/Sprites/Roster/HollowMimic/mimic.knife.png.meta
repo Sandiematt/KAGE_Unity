@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: mimic.knife_00
       rect:
         serializedVersion: 2
-        x: 2468
-        y: 924
-        width: 428
-        height: 456
+        x: 1264
+        y: 2
+        width: 214
+        height: 228
       alignment: 9
       pivot: {x: 0.5303738, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: mimic.knife_01
       rect:
         serializedVersion: 2
-        x: 2900
-        y: 924
-        width: 356
-        height: 456
+        x: 2072
+        y: 2
+        width: 178
+        height: 228
       alignment: 9
       pivot: {x: 0.6151685, y: 0.013596491}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: mimic.knife_02
       rect:
         serializedVersion: 2
-        x: 404
-        y: 460
-        width: 352
-        height: 452
+        x: 2
+        y: 236
+        width: 178
+        height: 228
       alignment: 9
-      pivot: {x: 0.6136364, y: 0.007079646}
+      pivot: {x: 0.6123595, y: 0.013596491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: mimic.knife_03
       rect:
         serializedVersion: 2
-        x: 3260
-        y: 924
-        width: 356
-        height: 456
+        x: 184
+        y: 236
+        width: 178
+        height: 228
       alignment: 9
-      pivot: {x: 0.6123595, y: 0.013596491}
+      pivot: {x: 0.6123595, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: mimic.knife_04
       rect:
         serializedVersion: 2
-        x: 3620
-        y: 924
-        width: 356
-        height: 456
+        x: 1884
+        y: 2
+        width: 184
+        height: 228
       alignment: 9
-      pivot: {x: 0.6123595, y: 0.0114035085}
+      pivot: {x: 0.61413044, y: 0.007017544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: mimic.knife_05
       rect:
         serializedVersion: 2
-        x: 3980
-        y: 924
-        width: 368
-        height: 456
+        x: 628
+        y: 2
+        width: 188
+        height: 230
       alignment: 9
-      pivot: {x: 0.61413044, y: 0.007017544}
+      pivot: {x: 0.62234044, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: mimic.knife_06
       rect:
         serializedVersion: 2
-        x: 456
-        y: 920
-        width: 376
-        height: 460
+        x: 426
+        y: 2
+        width: 198
+        height: 230
       alignment: 9
-      pivot: {x: 0.62234044, y: 0.0134782605}
+      pivot: {x: 0.6439394, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: mimic.knife_07
       rect:
         serializedVersion: 2
-        x: 836
-        y: 920
-        width: 388
-        height: 460
+        x: 218
+        y: 2
+        width: 204
+        height: 230
       alignment: 9
-      pivot: {x: 0.62886596, y: 0.011304348}
+      pivot: {x: 0.6519608, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: mimic.knife_08
       rect:
         serializedVersion: 2
-        x: 1228
-        y: 920
-        width: 396
-        height: 460
+        x: 2
+        y: 2
+        width: 212
+        height: 230
       alignment: 9
-      pivot: {x: 0.6439394, y: 0.0134782605}
+      pivot: {x: 0.6698113, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: mimic.knife_09
       rect:
         serializedVersion: 2
-        x: 1628
-        y: 920
-        width: 408
-        height: 460
+        x: 820
+        y: 2
+        width: 218
+        height: 228
       alignment: 9
-      pivot: {x: 0.6519608, y: 0.0134782605}
+      pivot: {x: 0.56880736, y: 0.007017544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: mimic.knife_10
       rect:
         serializedVersion: 2
-        x: 2040
-        y: 920
-        width: 424
-        height: 460
+        x: 1042
+        y: 2
+        width: 218
+        height: 228
       alignment: 9
-      pivot: {x: 0.6698113, y: 0.0134782605}
+      pivot: {x: 0.5619266, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: mimic.knife_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 916
-        width: 448
-        height: 464
+        x: 586
+        y: 236
+        width: 208
+        height: 226
       alignment: 9
-      pivot: {x: 0.63616073, y: 0.009051724}
+      pivot: {x: 0.53846157, y: 0.011504425}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: mimic.knife_12
       rect:
         serializedVersion: 2
-        x: 4352
-        y: 924
-        width: 436
-        height: 456
+        x: 432
+        y: 468
+        width: 200
+        height: 224
       alignment: 9
-      pivot: {x: 0.56880736, y: 0.007017544}
+      pivot: {x: 0.5125, y: 0.011607143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: mimic.knife_13
       rect:
         serializedVersion: 2
-        x: 4792
-        y: 924
-        width: 436
-        height: 456
+        x: 1352
+        y: 468
+        width: 202
+        height: 222
       alignment: 9
-      pivot: {x: 0.5619266, y: 0.009210526}
+      pivot: {x: 0.51237625, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: mimic.knife_14
       rect:
         serializedVersion: 2
-        x: 760
-        y: 460
-        width: 416
-        height: 452
+        x: 1968
+        y: 468
+        width: 202
+        height: 220
       alignment: 9
-      pivot: {x: 0.53846157, y: 0.011504425}
+      pivot: {x: 0.51237625, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: mimic.knife_15
       rect:
         serializedVersion: 2
-        x: 3132
-        y: 464
-        width: 400
-        height: 448
+        x: 1558
+        y: 468
+        width: 202
+        height: 222
       alignment: 9
-      pivot: {x: 0.5125, y: 0.011607143}
+      pivot: {x: 0.5074257, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: mimic.knife_16
       rect:
         serializedVersion: 2
-        x: 3116
-        y: 8
-        width: 404
-        height: 444
+        x: 1764
+        y: 468
+        width: 200
+        height: 222
       alignment: 9
-      pivot: {x: 0.509901, y: 0.011711712}
+      pivot: {x: 0.5075, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: mimic.knife_17
       rect:
         serializedVersion: 2
-        x: 3524
-        y: 8
-        width: 404
-        height: 444
+        x: 636
+        y: 468
+        width: 198
+        height: 224
       alignment: 9
-      pivot: {x: 0.51237625, y: 0.013963964}
+      pivot: {x: 0.5, y: 0.013839286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,120 +524,10 @@ TextureImporter:
       name: mimic.knife_18
       rect:
         serializedVersion: 2
-        x: 5144
-        y: 12
-        width: 404
-        height: 440
-      alignment: 9
-      pivot: {x: 0.51237625, y: 0.0072727273}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2832d1a7b63ace94ca367390cdf95baa
-      internalID: 656777857
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.knife_19
-      rect:
-        serializedVersion: 2
-        x: 3932
-        y: 8
-        width: 404
-        height: 444
-      alignment: 9
-      pivot: {x: 0.5074257, y: 0.013963964}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 955728d59e025764292f0dd205910391
-      internalID: 830835142
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.knife_20
-      rect:
-        serializedVersion: 2
-        x: 4340
-        y: 8
-        width: 400
-        height: 444
-      alignment: 9
-      pivot: {x: 0.5075, y: 0.011711712}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f022a22132f5e3e42b760346cedd3e2b
-      internalID: 703796678
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.knife_21
-      rect:
-        serializedVersion: 2
-        x: 4744
-        y: 8
-        width: 396
-        height: 444
-      alignment: 9
-      pivot: {x: 0.5050505, y: 0.0072072074}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 58975618cb938194492c386dd6df652b
-      internalID: 1610930308
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.knife_22
-      rect:
-        serializedVersion: 2
-        x: 3536
-        y: 464
-        width: 396
-        height: 448
-      alignment: 9
-      pivot: {x: 0.5, y: 0.013839286}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1880c86353b3fe0488359d31c68692d0
-      internalID: -783592836
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.knife_23
-      rect:
-        serializedVersion: 2
-        x: 3936
-        y: 464
-        width: 352
-        height: 448
+        x: 838
+        y: 468
+        width: 176
+        height: 224
       alignment: 9
       pivot: {x: 0.4659091, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e57fbe2cf973cdb4491dc4eedffc0afe
-      internalID: 1641408288
+      spriteID: 379c8ceb9e79e184282fc468825ccd41
+      internalID: -1225437444
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_24
+      name: mimic.knife_19
       rect:
         serializedVersion: 2
-        x: 4292
-        y: 464
-        width: 328
-        height: 448
+        x: 1018
+        y: 468
+        width: 164
+        height: 224
       alignment: 9
       pivot: {x: 0.46036586, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c3aed757cb41a841909b6ee378b590a
-      internalID: -1335029839
+      spriteID: 08f424051d1b99944a21a13de7cb3687
+      internalID: -347762917
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_25
+      name: mimic.knife_20
       rect:
         serializedVersion: 2
-        x: 4624
-        y: 464
-        width: 324
-        height: 448
+        x: 1186
+        y: 468
+        width: 162
+        height: 224
       alignment: 9
       pivot: {x: 0.5, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c4bfaad66e024444911792e0b320fc1
-      internalID: -1291145005
+      spriteID: cc879abd2ccb0ed41a50e2b36adf184a
+      internalID: 572368733
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_26
+      name: mimic.knife_21
       rect:
         serializedVersion: 2
-        x: 4952
-        y: 464
-        width: 320
-        height: 448
-      alignment: 9
-      pivot: {x: 0.5625, y: 0.007142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0a3dac9fee83b3843903570606527dfe
-      internalID: -322940863
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.knife_27
-      rect:
-        serializedVersion: 2
-        x: 1180
-        y: 460
-        width: 340
-        height: 452
+        x: 1184
+        y: 236
+        width: 170
+        height: 226
       alignment: 9
       pivot: {x: 0.57941175, y: 0.013716814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53bdc92da0e03b84b98e060857238523
-      internalID: 1368358369
+      spriteID: 44561738ab867f240940495f03039bac
+      internalID: -94057058
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_28
+      name: mimic.knife_22
       rect:
         serializedVersion: 2
-        x: 1524
-        y: 460
-        width: 364
-        height: 452
+        x: 998
+        y: 236
+        width: 182
+        height: 226
       alignment: 9
       pivot: {x: 0.5934066, y: 0.013716814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 901df0afe13032f43b4cf69ef4de9cac
-      internalID: -1473430685
+      spriteID: d24cbc9d5b547b643a0c1a12318288cb
+      internalID: -152181072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_29
+      name: mimic.knife_23
       rect:
         serializedVersion: 2
-        x: 1892
-        y: 460
-        width: 392
-        height: 452
+        x: 798
+        y: 236
+        width: 196
+        height: 226
       alignment: 9
       pivot: {x: 0.5994898, y: 0.013716814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9c3f885c0b129014892ce0f3f4022842
-      internalID: 1294053962
+      spriteID: 30318ec73cb1e9544a454bb5c7e4986b
+      internalID: 1059110284
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_30
+      name: mimic.knife_24
       rect:
         serializedVersion: 2
-        x: 5276
-        y: 464
-        width: 408
-        height: 448
-      alignment: 9
-      pivot: {x: 0.61519605, y: 0.007142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c407be5cd1224144a81097eb94511653
-      internalID: 1162156754
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.knife_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 424
-        height: 448
+        x: 2
+        y: 468
+        width: 212
+        height: 224
       alignment: 9
       pivot: {x: 0.6226415, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b0041efe674cb24a9d0f0a13b528e71
-      internalID: 1387589760
+      spriteID: 48947cd4512bcae42a4341e5d21a6566
+      internalID: 1950337646
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_32
+      name: mimic.knife_25
       rect:
         serializedVersion: 2
-        x: 2288
-        y: 460
-        width: 432
-        height: 452
+        x: 366
+        y: 236
+        width: 216
+        height: 226
       alignment: 9
       pivot: {x: 0.625, y: 0.013716814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14aa58ed32ffd504e9b6f6979d913b2a
-      internalID: -203279823
+      spriteID: 3c1ff34ec3c3b404bbad4227c0a93348
+      internalID: 865018456
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_33
+      name: mimic.knife_26
       rect:
         serializedVersion: 2
-        x: 432
-        y: 4
-        width: 432
-        height: 448
+        x: 1824
+        y: 236
+        width: 216
+        height: 224
       alignment: 9
       pivot: {x: 0.625, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 89f7fac6cf5d937499e2ed788ec09a91
-      internalID: -1092632223
+      spriteID: 9cf0b6cea0669244c8358815c419165c
+      internalID: -1579789697
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_34
+      name: mimic.knife_27
       rect:
         serializedVersion: 2
-        x: 868
-        y: 4
-        width: 472
-        height: 448
+        x: 1358
+        y: 236
+        width: 236
+        height: 224
       alignment: 9
       pivot: {x: 0.5635593, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a97cf55863e719f4fa6ab6565d73cf78
-      internalID: 1551084202
+      spriteID: 49281fcbd9a0ca448a0238332e986c24
+      internalID: -1550713365
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_35
+      name: mimic.knife_28
       rect:
         serializedVersion: 2
-        x: 1344
-        y: 4
-        width: 460
-        height: 448
-      alignment: 9
-      pivot: {x: 0.5586957, y: 0.009375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aae2c8b537f25f540935f9d2ff7a9e34
-      internalID: -947342250
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.knife_36
-      rect:
-        serializedVersion: 2
-        x: 1808
-        y: 4
-        width: 444
-        height: 448
+        x: 1598
+        y: 236
+        width: 222
+        height: 224
       alignment: 9
       pivot: {x: 0.5585586, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce720b07bc4ea2e49a224ec257ffb167
-      internalID: -1977193969
+      spriteID: 15fdd1b474e0b5048882747c484b8960
+      internalID: 458222166
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_37
+      name: mimic.knife_29
       rect:
         serializedVersion: 2
-        x: 2256
-        y: 4
-        width: 432
-        height: 448
+        x: 2044
+        y: 236
+        width: 216
+        height: 224
       alignment: 9
       pivot: {x: 0.5578704, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f7aeebf43d1c2847931a191266936cc
-      internalID: -2109839411
+      spriteID: 6416fac78d980614d85bdcbe89e0e6f2
+      internalID: -106894929
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_38
+      name: mimic.knife_30
       rect:
         serializedVersion: 2
-        x: 2692
-        y: 4
-        width: 420
-        height: 448
+        x: 218
+        y: 468
+        width: 210
+        height: 224
       alignment: 9
       pivot: {x: 0.5595238, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7cb5b268e741d0948ac83d3843a8b778
-      internalID: 1718588481
+      spriteID: 050fb001cb56e2f48977da00b79c305f
+      internalID: 1450284719
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_39
+      name: mimic.knife_31
       rect:
         serializedVersion: 2
-        x: 2724
-        y: 460
-        width: 404
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5594059, y: 0.011504425}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 86c212aaad33a8641addab75ca8c48d9
-      internalID: -1405594781
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.knife_40
-      rect:
-        serializedVersion: 2
-        x: 5232
-        y: 924
-        width: 392
-        height: 456
+        x: 1684
+        y: 2
+        width: 196
+        height: 228
       alignment: 9
       pivot: {x: 0.56122446, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 90b51ad842481bb4f9f1a1c1ec1bd0b8
-      internalID: -495734444
+      spriteID: 87c409e5dbfb7b84aa9de6084d524e4c
+      internalID: -1324681061
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.knife_41
+      name: mimic.knife_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 456
-        width: 396
-        height: 456
+        x: 1482
+        y: 2
+        width: 198
+        height: 228
       alignment: 9
       pivot: {x: 0.57575756, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,8 +844,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a8940b2a1df5fe74a817fad74c466d31
-      internalID: 1568519133
+      spriteID: eac41e88b3a08a9408bf626f73b82b8c
+      internalID: -1337311806
       vertices: []
       indices: 
       edges: []
@@ -1067,30 +882,21 @@ TextureImporter:
       mimic.knife_15: 1624851417
       mimic.knife_16: -1693792596
       mimic.knife_17: -1833046444
-      mimic.knife_18: 656777857
-      mimic.knife_19: 830835142
-      mimic.knife_20: 703796678
-      mimic.knife_21: 1610930308
-      mimic.knife_22: -783592836
-      mimic.knife_23: 1641408288
-      mimic.knife_24: -1335029839
-      mimic.knife_25: -1291145005
-      mimic.knife_26: -322940863
-      mimic.knife_27: 1368358369
-      mimic.knife_28: -1473430685
-      mimic.knife_29: 1294053962
-      mimic.knife_30: 1162156754
-      mimic.knife_31: 1387589760
-      mimic.knife_32: -203279823
-      mimic.knife_33: -1092632223
-      mimic.knife_34: 1551084202
-      mimic.knife_35: -947342250
-      mimic.knife_36: -1977193969
-      mimic.knife_37: -2109839411
-      mimic.knife_38: 1718588481
-      mimic.knife_39: -1405594781
-      mimic.knife_40: -495734444
-      mimic.knife_41: 1568519133
+      mimic.knife_18: -1225437444
+      mimic.knife_19: -347762917
+      mimic.knife_20: 572368733
+      mimic.knife_21: -94057058
+      mimic.knife_22: -152181072
+      mimic.knife_23: 1059110284
+      mimic.knife_24: 1950337646
+      mimic.knife_25: 865018456
+      mimic.knife_26: -1579789697
+      mimic.knife_27: -1550713365
+      mimic.knife_28: 458222166
+      mimic.knife_29: -106894929
+      mimic.knife_30: 1450284719
+      mimic.knife_31: -1324681061
+      mimic.knife_32: -1337311806
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

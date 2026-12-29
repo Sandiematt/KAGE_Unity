@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: footman.rise_00
       rect:
         serializedVersion: 2
-        x: 3496
-        y: 936
-        width: 356
-        height: 428
+        x: 648
+        y: 278
+        width: 178
+        height: 214
       alignment: 9
       pivot: {x: 0.44382024, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: footman.rise_01
       rect:
         serializedVersion: 2
-        x: 1136
-        y: 396
-        width: 280
-        height: 420
+        x: 190
+        y: 538
+        width: 140
+        height: 210
       alignment: 9
       pivot: {x: 0.4642857, y: 0.014761905}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: footman.rise_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 380
-        height: 384
+        x: 446
+        y: 754
+        width: 210
+        height: 188
       alignment: 9
-      pivot: {x: 0.6447368, y: 0.008333334}
+      pivot: {x: 0.6785714, y: 0.011170213}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: footman.rise_03
       rect:
         serializedVersion: 2
-        x: 800
-        y: 12
-        width: 420
-        height: 376
+        x: 660
+        y: 754
+        width: 208
+        height: 188
       alignment: 9
-      pivot: {x: 0.6785714, y: 0.011170213}
+      pivot: {x: 0.6706731, y: 0.011170213}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: footman.rise_04
       rect:
         serializedVersion: 2
-        x: 1224
-        y: 12
-        width: 416
-        height: 376
+        x: 2
+        y: 962
+        width: 204
+        height: 188
       alignment: 9
-      pivot: {x: 0.6706731, y: 0.011170213}
+      pivot: {x: 0.67156863, y: 0.013829787}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: footman.rise_05
       rect:
         serializedVersion: 2
-        x: 1644
-        y: 12
-        width: 408
-        height: 376
+        x: 418
+        y: 962
+        width: 202
+        height: 188
       alignment: 9
-      pivot: {x: 0.67156863, y: 0.013829787}
+      pivot: {x: 0.66831684, y: 0.013829787}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: footman.rise_06
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 12
-        width: 404
-        height: 376
+        x: 624
+        y: 962
+        width: 202
+        height: 188
       alignment: 9
-      pivot: {x: 0.66831684, y: 0.013829787}
+      pivot: {x: 0.6658416, y: 0.011170213}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: footman.rise_07
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 12
-        width: 404
-        height: 376
+        x: 830
+        y: 962
+        width: 202
+        height: 188
       alignment: 9
-      pivot: {x: 0.6633663, y: 0.013829787}
+      pivot: {x: 0.6658416, y: 0.013829787}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: footman.rise_08
       rect:
         serializedVersion: 2
-        x: 2872
-        y: 12
-        width: 404
-        height: 376
+        x: 210
+        y: 962
+        width: 204
+        height: 188
       alignment: 9
-      pivot: {x: 0.6658416, y: 0.011170213}
+      pivot: {x: 0.65931374, y: 0.013829787}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: footman.rise_09
       rect:
         serializedVersion: 2
-        x: 3280
-        y: 12
-        width: 404
-        height: 376
+        x: 172
+        y: 754
+        width: 134
+        height: 200
       alignment: 9
-      pivot: {x: 0.6658416, y: 0.013829787}
+      pivot: {x: 0.5410448, y: 0.008}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: footman.rise_10
       rect:
         serializedVersion: 2
-        x: 3688
-        y: 12
-        width: 408
-        height: 376
+        x: 334
+        y: 538
+        width: 206
+        height: 206
       alignment: 9
-      pivot: {x: 0.65931374, y: 0.013829787}
+      pivot: {x: 0.27184466, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: footman.rise_11
       rect:
         serializedVersion: 2
-        x: 388
-        y: 4
-        width: 408
-        height: 384
+        x: 266
+        y: 278
+        width: 170
+        height: 232
       alignment: 9
-      pivot: {x: 0.60784316, y: 0.016145833}
+      pivot: {x: 0.31764707, y: 0.013362069}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: footman.rise_12
       rect:
         serializedVersion: 2
-        x: 3480
-        y: 416
-        width: 268
-        height: 400
+        x: 532
+        y: 2
+        width: 134
+        height: 268
       alignment: 9
-      pivot: {x: 0.5410448, y: 0.008}
+      pivot: {x: 0.39925373, y: 0.011567164}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: footman.rise_13
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 404
-        width: 412
-        height: 412
+        x: 268
+        y: 2
+        width: 130
+        height: 270
       alignment: 9
-      pivot: {x: 0.27184466, y: 0.015048544}
+      pivot: {x: 0.41538462, y: 0.005925926}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: footman.rise_14
       rect:
         serializedVersion: 2
-        x: 3152
-        y: 900
-        width: 340
-        height: 464
+        x: 2
+        y: 2
+        width: 130
+        height: 272
       alignment: 9
-      pivot: {x: 0.31764707, y: 0.013362069}
+      pivot: {x: 0.42692307, y: 0.0077205882}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: footman.rise_15
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 848
-        width: 268
-        height: 516
+        x: 136
+        y: 2
+        width: 128
+        height: 272
       alignment: 9
-      pivot: {x: 0.39925373, y: 0.008139535}
+      pivot: {x: 0.44140625, y: 0.0077205882}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,120 +480,10 @@ TextureImporter:
       name: footman.rise_16
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 828
-        width: 268
-        height: 536
-      alignment: 9
-      pivot: {x: 0.39925373, y: 0.011567164}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 223e550a4d5aa2d45a73f10501ba8f5a
-      internalID: -799538937
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.rise_17
-      rect:
-        serializedVersion: 2
-        x: 788
-        y: 824
-        width: 260
-        height: 540
-      alignment: 9
-      pivot: {x: 0.41538462, y: 0.005925926}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5a5239960ce956641ab141777519e410
-      internalID: 1583047243
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.rise_18
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 820
-        width: 260
-        height: 544
-      alignment: 9
-      pivot: {x: 0.42692307, y: 0.0077205882}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0772333b089a0734e8ae63ab9552afb6
-      internalID: -1540192321
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.rise_19
-      rect:
-        serializedVersion: 2
-        x: 268
-        y: 820
-        width: 256
-        height: 544
-      alignment: 9
-      pivot: {x: 0.44140625, y: 0.0077205882}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 00605c2956dcae84d83673c73cb4f354
-      internalID: -1478807553
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.rise_20
-      rect:
-        serializedVersion: 2
-        x: 528
-        y: 820
-        width: 256
-        height: 544
-      alignment: 9
-      pivot: {x: 0.4453125, y: 0.009558824}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ee1e9b3de8d47ec4b890032e1d495a54
-      internalID: 1604692678
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.rise_21
-      rect:
-        serializedVersion: 2
-        x: 1052
-        y: 824
-        width: 252
-        height: 540
+        x: 402
+        y: 2
+        width: 126
+        height: 270
       alignment: 9
       pivot: {x: 0.46825397, y: 0.011481482}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc2baaef0ea8212499ad9a004e370117
-      internalID: 1763570658
+      spriteID: 6397f3a7c1f77954699762d3be834d5c
+      internalID: -1145907881
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_22
+      name: footman.rise_17
       rect:
         serializedVersion: 2
-        x: 1580
-        y: 832
-        width: 256
-        height: 532
+        x: 670
+        y: 2
+        width: 128
+        height: 266
       alignment: 9
       pivot: {x: 0.48046875, y: 0.009774436}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92f1ee005ce0ccc488fff7e594c1f40c
-      internalID: -1356117263
+      spriteID: dec6254697232de4ca6bb6979b9132f0
+      internalID: -833721003
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_23
+      name: footman.rise_18
       rect:
         serializedVersion: 2
-        x: 1840
-        y: 840
-        width: 256
-        height: 524
+        x: 802
+        y: 2
+        width: 128
+        height: 262
       alignment: 9
       pivot: {x: 0.4921875, y: 0.008015268}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bcffab628d2072a4f907ce8f739aeee4
-      internalID: 326854547
+      spriteID: ce7081abf7f999341b1924bb1ee60403
+      internalID: 1464110463
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_24
+      name: footman.rise_19
       rect:
         serializedVersion: 2
-        x: 2100
-        y: 844
-        width: 256
-        height: 520
-      alignment: 9
-      pivot: {x: 0.5, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3884be9efcf7068409ca5dd189ec0926
-      internalID: 32056800
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.rise_25
-      rect:
-        serializedVersion: 2
-        x: 2632
-        y: 852
-        width: 256
-        height: 512
+        x: 2
+        y: 278
+        width: 128
+        height: 256
       alignment: 9
       pivot: {x: 0.51171875, y: 0.008203125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e33a404ca210114d9056c4a4de551f6
-      internalID: 2081482639
+      spriteID: 46993b0a3f9c2304ca8bc7cf05a92496
+      internalID: -20952197
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_26
+      name: footman.rise_20
       rect:
         serializedVersion: 2
-        x: 2892
-        y: 864
-        width: 256
-        height: 500
+        x: 134
+        y: 278
+        width: 128
+        height: 250
       alignment: 9
       pivot: {x: 0.52734375, y: 0.0084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b6f2ad0eaae1a541b84d1aec2c08c1a
-      internalID: -725511402
+      spriteID: 8c2485b7352f20a4cb25c7da5b86f28c
+      internalID: -669217262
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_27
+      name: footman.rise_21
       rect:
         serializedVersion: 2
-        x: 3752
-        y: 416
-        width: 264
-        height: 400
+        x: 310
+        y: 754
+        width: 132
+        height: 200
       alignment: 9
       pivot: {x: 0.60227275, y: 0.013}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31f2054f88c39904094b9358914d8e59
-      internalID: -1436912866
+      spriteID: 37d75311560fd654cb21964f53e71679
+      internalID: -963926133
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_28
+      name: footman.rise_22
       rect:
         serializedVersion: 2
-        x: 2180
-        y: 404
-        width: 288
-        height: 412
+        x: 884
+        y: 538
+        width: 144
+        height: 206
       alignment: 9
       pivot: {x: 0.40625, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 55e7b0016352e9c4faf51488fd833db9
-      internalID: -1430296997
+      spriteID: f98f80819ac3cc344962ad1df8a5aff6
+      internalID: 2067056033
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_29
+      name: footman.rise_23
       rect:
         serializedVersion: 2
-        x: 3856
-        y: 936
-        width: 408
-        height: 428
+        x: 440
+        y: 278
+        width: 204
+        height: 214
       alignment: 9
       pivot: {x: 0.41666666, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5edc27e61e7aa304cbf0378876cdfbf6
-      internalID: -2142619861
+      spriteID: 60ab9eb8ce44eb24790f604d2d8f38f4
+      internalID: 610151067
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_30
+      name: footman.rise_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 392
-        width: 368
-        height: 424
-      alignment: 9
-      pivot: {x: 0.48641303, y: 0.0099056605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4cc65096b583e5f4382b6bf276ea7fd6
-      internalID: 504484103
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.rise_31
-      rect:
-        serializedVersion: 2
-        x: 2472
-        y: 404
-        width: 328
-        height: 412
+        x: 716
+        y: 538
+        width: 164
+        height: 206
       alignment: 9
       pivot: {x: 0.5365854, y: 0.010194175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc230b2bfd96f444b90d685acd445c2a
-      internalID: 144657744
+      spriteID: 561bac093f9e2aa46b10ba8af4c3471f
+      internalID: -525927517
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_32
+      name: footman.rise_25
       rect:
         serializedVersion: 2
-        x: 3144
-        y: 408
-        width: 332
-        height: 408
+        x: 2
+        y: 754
+        width: 166
+        height: 204
       alignment: 9
       pivot: {x: 0.52710843, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 859ea48e34dc67d4498352c621e5a985
-      internalID: 1026801021
+      spriteID: 4b9fddcb7a06dbe4196c1cea343190a3
+      internalID: -1085963139
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_33
+      name: footman.rise_26
       rect:
         serializedVersion: 2
-        x: 2804
-        y: 404
-        width: 336
-        height: 412
+        x: 544
+        y: 538
+        width: 168
+        height: 206
       alignment: 9
       pivot: {x: 0.51785713, y: 0.012621359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 578c80e9ae6a2db4f8b1e160d96ea86c
-      internalID: 1372815373
+      spriteID: af0b2d9d8c8f4cb46a775542271eb9ed
+      internalID: 1487308278
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_34
+      name: footman.rise_27
       rect:
         serializedVersion: 2
-        x: 1420
-        y: 396
-        width: 340
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5088235, y: 0.012380952}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4cd9a0858955cfb4ab3a91bd4cc1c774
-      internalID: 1125902026
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.rise_35
-      rect:
-        serializedVersion: 2
-        x: 376
-        y: 392
-        width: 368
-        height: 424
+        x: 2
+        y: 538
+        width: 184
+        height: 212
       alignment: 9
       pivot: {x: 0.4646739, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ae203c758c1117479d63efd2ebe071c
-      internalID: -1184030282
+      spriteID: ecbc672b4fbb5c64bbc03e6d24ec647b
+      internalID: -40042641
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.rise_36
+      name: footman.rise_28
       rect:
         serializedVersion: 2
-        x: 748
-        y: 392
-        width: 384
-        height: 424
+        x: 830
+        y: 278
+        width: 192
+        height: 212
       alignment: 9
       pivot: {x: 0.4375, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,8 +756,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d53b95576de2370418c4fc4d0a912c66
-      internalID: 1983445530
+      spriteID: 7f93634984a09ab4db554099ee8f8c75
+      internalID: -1132631172
       vertices: []
       indices: 
       edges: []
@@ -955,27 +792,19 @@ TextureImporter:
       footman.rise_13: 922770921
       footman.rise_14: -2062658934
       footman.rise_15: -290988644
-      footman.rise_16: -799538937
-      footman.rise_17: 1583047243
-      footman.rise_18: -1540192321
-      footman.rise_19: -1478807553
-      footman.rise_20: 1604692678
-      footman.rise_21: 1763570658
-      footman.rise_22: -1356117263
-      footman.rise_23: 326854547
-      footman.rise_24: 32056800
-      footman.rise_25: 2081482639
-      footman.rise_26: -725511402
-      footman.rise_27: -1436912866
-      footman.rise_28: -1430296997
-      footman.rise_29: -2142619861
-      footman.rise_30: 504484103
-      footman.rise_31: 144657744
-      footman.rise_32: 1026801021
-      footman.rise_33: 1372815373
-      footman.rise_34: 1125902026
-      footman.rise_35: -1184030282
-      footman.rise_36: 1983445530
+      footman.rise_16: -1145907881
+      footman.rise_17: -833721003
+      footman.rise_18: 1464110463
+      footman.rise_19: -20952197
+      footman.rise_20: -669217262
+      footman.rise_21: -963926133
+      footman.rise_22: 2067056033
+      footman.rise_23: 610151067
+      footman.rise_24: -525927517
+      footman.rise_25: -1085963139
+      footman.rise_26: 1487308278
+      footman.rise_27: -40042641
+      footman.rise_28: -1132631172
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: footman.thrust_00
       rect:
         serializedVersion: 2
-        x: 392
-        y: 1212
-        width: 372
-        height: 432
+        x: 198
+        y: 2
+        width: 186
+        height: 216
       alignment: 9
       pivot: {x: 0.4543011, y: 0.014351852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: footman.thrust_01
       rect:
         serializedVersion: 2
-        x: 768
-        y: 1216
-        width: 328
-        height: 428
+        x: 586
+        y: 2
+        width: 164
+        height: 214
       alignment: 9
       pivot: {x: 0.527439, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: footman.thrust_02
       rect:
         serializedVersion: 2
-        x: 2560
-        y: 1236
-        width: 332
-        height: 408
+        x: 352
+        y: 224
+        width: 166
+        height: 204
       alignment: 9
       pivot: {x: 0.5301205, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: footman.thrust_03
       rect:
         serializedVersion: 2
-        x: 1696
-        y: 800
-        width: 328
-        height: 404
+        x: 334
+        y: 434
+        width: 164
+        height: 202
       alignment: 9
-      pivot: {x: 0.53963417, y: 0.015346535}
+      pivot: {x: 0.53963417, y: 0.012871287}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: footman.thrust_04
       rect:
         serializedVersion: 2
-        x: 2028
-        y: 800
-        width: 328
-        height: 404
+        x: 502
+        y: 434
+        width: 164
+        height: 202
       alignment: 9
-      pivot: {x: 0.53963417, y: 0.012871287}
+      pivot: {x: 0.53963417, y: 0.01039604}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: footman.thrust_05
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 800
-        width: 328
-        height: 404
+        x: 670
+        y: 434
+        width: 162
+        height: 202
       alignment: 9
-      pivot: {x: 0.53963417, y: 0.01039604}
+      pivot: {x: 0.54320985, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: footman.thrust_06
       rect:
         serializedVersion: 2
-        x: 2692
-        y: 800
-        width: 324
-        height: 404
+        x: 690
+        y: 224
+        width: 162
+        height: 204
       alignment: 9
-      pivot: {x: 0.54320985, y: 0.007920792}
+      pivot: {x: 0.54012346, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: footman.thrust_07
       rect:
         serializedVersion: 2
-        x: 2896
-        y: 1236
-        width: 324
-        height: 408
+        x: 856
+        y: 224
+        width: 162
+        height: 204
       alignment: 9
-      pivot: {x: 0.54012346, y: 0.015196078}
+      pivot: {x: 0.537037, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: footman.thrust_08
       rect:
         serializedVersion: 2
-        x: 3224
-        y: 1236
-        width: 324
-        height: 408
+        x: 2
+        y: 434
+        width: 162
+        height: 204
       alignment: 9
-      pivot: {x: 0.54012346, y: 0.012745098}
+      pivot: {x: 0.5339506, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: footman.thrust_09
       rect:
         serializedVersion: 2
-        x: 3552
-        y: 1236
-        width: 324
-        height: 408
+        x: 168
+        y: 434
+        width: 162
+        height: 204
       alignment: 9
-      pivot: {x: 0.537037, y: 0.010294118}
+      pivot: {x: 0.5339506, y: 0.007843138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: footman.thrust_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 796
-        width: 324
-        height: 408
+        x: 180
+        y: 224
+        width: 168
+        height: 206
       alignment: 9
-      pivot: {x: 0.5339506, y: 0.010294118}
+      pivot: {x: 0.5089286, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: footman.thrust_11
       rect:
         serializedVersion: 2
-        x: 332
-        y: 796
-        width: 324
-        height: 408
+        x: 2
+        y: 224
+        width: 174
+        height: 206
       alignment: 9
-      pivot: {x: 0.5339506, y: 0.007843138}
+      pivot: {x: 0.45689654, y: 0.010194175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: footman.thrust_12
       rect:
         serializedVersion: 2
-        x: 660
-        y: 796
-        width: 328
-        height: 408
+        x: 522
+        y: 224
+        width: 164
+        height: 204
       alignment: 9
-      pivot: {x: 0.5243902, y: 0.007843138}
+      pivot: {x: 0.36890244, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: footman.thrust_13
       rect:
         serializedVersion: 2
-        x: 1868
-        y: 1232
-        width: 336
-        height: 412
+        x: 782
+        y: 1044
+        width: 230
+        height: 188
       alignment: 9
-      pivot: {x: 0.5089286, y: 0.015048544}
+      pivot: {x: 0.3043478, y: 0.008510638}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: footman.thrust_14
       rect:
         serializedVersion: 2
-        x: 2208
-        y: 1232
-        width: 348
-        height: 412
+        x: 378
+        y: 1044
+        width: 230
+        height: 190
       alignment: 9
-      pivot: {x: 0.45689654, y: 0.010194175}
+      pivot: {x: 0.3152174, y: 0.008421052}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: footman.thrust_15
       rect:
         serializedVersion: 2
-        x: 992
-        y: 796
-        width: 328
-        height: 408
+        x: 382
+        y: 844
+        width: 224
+        height: 194
       alignment: 9
-      pivot: {x: 0.36890244, y: 0.010294118}
+      pivot: {x: 0.3325893, y: 0.015979381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: footman.thrust_16
       rect:
         serializedVersion: 2
-        x: 2816
-        y: 404
-        width: 444
-        height: 388
+        x: 610
+        y: 844
+        width: 220
+        height: 194
       alignment: 9
-      pivot: {x: 0.29954955, y: 0.008247423}
+      pivot: {x: 0.3409091, y: 0.010824743}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,98 +502,10 @@ TextureImporter:
       name: footman.thrust_17
       rect:
         serializedVersion: 2
-        x: 3240
-        y: 16
-        width: 460
-        height: 376
-      alignment: 9
-      pivot: {x: 0.3043478, y: 0.008510638}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 72dcbe5b8b5fecd4a99ec7a61f673b69
-      internalID: 259327400
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.thrust_18
-      rect:
-        serializedVersion: 2
-        x: 2440
-        y: 12
-        width: 460
-        height: 380
-      alignment: 9
-      pivot: {x: 0.3152174, y: 0.008421052}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7a51354f9bbdfa94eaf7c15bbdb04eea
-      internalID: 605011135
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.thrust_19
-      rect:
-        serializedVersion: 2
-        x: 3264
-        y: 404
-        width: 448
-        height: 388
-      alignment: 9
-      pivot: {x: 0.3325893, y: 0.015979381}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fc23726bc08cd154da6259cf474c0e94
-      internalID: 633793890
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.thrust_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 440
-        height: 388
-      alignment: 9
-      pivot: {x: 0.3409091, y: 0.010824743}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 97e3fdebe48dcf74d80f0a5775d8046f
-      internalID: -364902867
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.thrust_21
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 4
-        width: 432
-        height: 388
+        x: 834
+        y: 844
+        width: 216
+        height: 194
       alignment: 9
       pivot: {x: 0.3472222, y: 0.008247423}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ee01dee8f909ad478fc6bbeacafbaf1
-      internalID: -1406297412
+      spriteID: 4fecf6a21385c3745b678cb21149702c
+      internalID: 152428549
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_22
+      name: footman.thrust_18
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 400
-        width: 420
-        height: 392
-      alignment: 9
-      pivot: {x: 0.35714287, y: 0.015816327}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 491dc38c48c43bd40b0059102b89f555
-      internalID: -2006575550
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.thrust_23
-      rect:
-        serializedVersion: 2
-        x: 2064
-        y: 400
-        width: 364
-        height: 392
+        x: 196
+        y: 844
+        width: 182
+        height: 196
       alignment: 9
       pivot: {x: 0.40384614, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46240f47e810e094a82f7259cdc0362d
-      internalID: 547333284
+      spriteID: 06272b71f71be464c96e83ed4e628c5c
+      internalID: 515452071
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_24
+      name: footman.thrust_19
       rect:
         serializedVersion: 2
-        x: 2904
-        y: 12
-        width: 332
-        height: 380
+        x: 612
+        y: 1044
+        width: 166
+        height: 190
       alignment: 9
       pivot: {x: 0.44879517, y: 0.011052632}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5794d3e344f65d41b3e7cd62dc0f3c5
-      internalID: -1459708171
+      spriteID: c24ab4ee763375e41b9a73229d1e0a47
+      internalID: -79855857
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_25
+      name: footman.thrust_20
       rect:
         serializedVersion: 2
-        x: 2072
-        y: 8
-        width: 364
-        height: 384
+        x: 192
+        y: 1044
+        width: 182
+        height: 192
       alignment: 9
       pivot: {x: 0.40384614, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20167c51c832eb94fb55919e6e66778f
-      internalID: -1056631861
+      spriteID: 430d41109573bc4408a5843209d01f7b
+      internalID: 399206421
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_26
+      name: footman.thrust_21
       rect:
         serializedVersion: 2
-        x: 884
-        y: 4
-        width: 372
-        height: 388
+        x: 2
+        y: 1044
+        width: 186
+        height: 194
       alignment: 9
       pivot: {x: 0.39247313, y: 0.015979381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee5621c4ac3ef3041abaeb655338c549
-      internalID: 1521958044
+      spriteID: ef754cde6c7e86b48821c4efdbb68d10
+      internalID: 678845365
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_27
+      name: footman.thrust_22
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 4
-        width: 376
-        height: 388
-      alignment: 9
-      pivot: {x: 0.3856383, y: 0.008247423}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 032ead0927e690742bbeca0c4b8d0c0d
-      internalID: -2135350724
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.thrust_28
-      rect:
-        serializedVersion: 2
-        x: 2432
-        y: 400
-        width: 380
-        height: 392
+        x: 2
+        y: 844
+        width: 190
+        height: 196
       alignment: 9
       pivot: {x: 0.38157895, y: 0.013265306}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0bf31e1a237dcfd428aeb4825338228c
-      internalID: 138156365
+      spriteID: 43cc7e0c614e1dc46b0720ed2e02c02c
+      internalID: 1852137326
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_29
+      name: footman.thrust_23
       rect:
         serializedVersion: 2
-        x: 3440
-        y: 808
-        width: 392
-        height: 396
+        x: 434
+        y: 642
+        width: 196
+        height: 198
       alignment: 9
       pivot: {x: 0.37244898, y: 0.015656566}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 894ef6699f710eb4498ee564c7e5580d
-      internalID: 441491577
+      spriteID: 684c897ece253cb4ab5bfb460efc67c2
+      internalID: -996697120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_30
+      name: footman.thrust_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 396
-        width: 392
-        height: 396
+        x: 634
+        y: 642
+        width: 196
+        height: 198
       alignment: 9
       pivot: {x: 0.3469388, y: 0.008080808}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b35e135f2bd885448a0b11e3edfd0df9
-      internalID: 672594195
+      spriteID: 2c382453bb01ad241a9647be5f50221b
+      internalID: -1673378391
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_31
+      name: footman.thrust_25
       rect:
         serializedVersion: 2
-        x: 3020
-        y: 804
-        width: 416
-        height: 400
+        x: 836
+        y: 434
+        width: 208
+        height: 200
       alignment: 9
       pivot: {x: 0.33894232, y: 0.013}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3dfd26397fdf8c74b81aa774d7a6d995
-      internalID: 1906220850
+      spriteID: 28c349f5bd98ddf429e98021d34b2ba9
+      internalID: 207715694
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_32
+      name: footman.thrust_26
       rect:
         serializedVersion: 2
-        x: 400
-        y: 396
-        width: 432
-        height: 396
+        x: 2
+        y: 642
+        width: 216
+        height: 198
       alignment: 9
       pivot: {x: 0.3611111, y: 0.015656566}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e32acdf4f7b505e4b8d8ee10838d7f4b
-      internalID: 519288334
+      spriteID: 73735bd12514b134ea545696910b66f5
+      internalID: -688147466
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_33
+      name: footman.thrust_27
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 4
-        width: 428
-        height: 388
-      alignment: 9
-      pivot: {x: 0.38084114, y: 0.008247423}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8072d30a1c21a7148983714c266e111a
-      internalID: -924558389
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.thrust_34
-      rect:
-        serializedVersion: 2
-        x: 836
-        y: 396
-        width: 416
-        height: 396
+        x: 222
+        y: 642
+        width: 208
+        height: 198
       alignment: 9
       pivot: {x: 0.42307693, y: 0.013131313}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25271dec7ba90d94d8d101f60ca2a48b
-      internalID: -1781076060
+      spriteID: 6a762f6d5d384074d872096a57301d52
+      internalID: -409959233
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_35
+      name: footman.thrust_28
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 396
-        width: 380
-        height: 396
+        x: 834
+        y: 642
+        width: 190
+        height: 198
       alignment: 9
       pivot: {x: 0.4631579, y: 0.008080808}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1aa5e62950d9ce541ba8c3b417591f50
-      internalID: 823424276
+      spriteID: bee6f9249d14a984abeed65f7c981d00
+      internalID: -1388321165
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_36
+      name: footman.thrust_29
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 796
-        width: 368
-        height: 408
-      alignment: 9
-      pivot: {x: 0.47826087, y: 0.012745098}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c19e47a5c9765d647a802f8e59ab3921
-      internalID: -937467970
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.thrust_37
-      rect:
-        serializedVersion: 2
-        x: 1492
-        y: 1220
-        width: 372
-        height: 424
+        x: 754
+        y: 2
+        width: 186
+        height: 212
       alignment: 9
       pivot: {x: 0.4704301, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb050f35a8377714b87e2e48c6fc85a3
-      internalID: 1536197854
+      spriteID: 5bbcd52350cd4734a8f04734578ed65d
+      internalID: 1755036323
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_38
+      name: footman.thrust_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1208
-        width: 384
-        height: 436
+        x: 2
+        y: 2
+        width: 192
+        height: 218
       alignment: 9
       pivot: {x: 0.44791666, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee79a0e318a97334ba8597e15fbaf419
-      internalID: 1291390325
+      spriteID: fc443fc55f8d3914185d890d081a54e6
+      internalID: 1352393715
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.thrust_39
+      name: footman.thrust_31
       rect:
         serializedVersion: 2
-        x: 1100
-        y: 1216
-        width: 388
-        height: 428
+        x: 388
+        y: 2
+        width: 194
+        height: 214
       alignment: 9
       pivot: {x: 0.43556702, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c52569461b1c20344a090b001b56311d
-      internalID: 1893218440
+      spriteID: d5ae42a6512099d4cb834304f5d7f9fc
+      internalID: -1514184737
       vertices: []
       indices: 
       edges: []
@@ -1022,29 +859,21 @@ TextureImporter:
       footman.thrust_14: 1699827605
       footman.thrust_15: -2034837584
       footman.thrust_16: -43278469
-      footman.thrust_17: 259327400
-      footman.thrust_18: 605011135
-      footman.thrust_19: 633793890
-      footman.thrust_20: -364902867
-      footman.thrust_21: -1406297412
-      footman.thrust_22: -2006575550
-      footman.thrust_23: 547333284
-      footman.thrust_24: -1459708171
-      footman.thrust_25: -1056631861
-      footman.thrust_26: 1521958044
-      footman.thrust_27: -2135350724
-      footman.thrust_28: 138156365
-      footman.thrust_29: 441491577
-      footman.thrust_30: 672594195
-      footman.thrust_31: 1906220850
-      footman.thrust_32: 519288334
-      footman.thrust_33: -924558389
-      footman.thrust_34: -1781076060
-      footman.thrust_35: 823424276
-      footman.thrust_36: -937467970
-      footman.thrust_37: 1536197854
-      footman.thrust_38: 1291390325
-      footman.thrust_39: 1893218440
+      footman.thrust_17: 152428549
+      footman.thrust_18: 515452071
+      footman.thrust_19: -79855857
+      footman.thrust_20: 399206421
+      footman.thrust_21: 678845365
+      footman.thrust_22: 1852137326
+      footman.thrust_23: -996697120
+      footman.thrust_24: -1673378391
+      footman.thrust_25: 207715694
+      footman.thrust_26: -688147466
+      footman.thrust_27: -409959233
+      footman.thrust_28: -1388321165
+      footman.thrust_29: 1755036323
+      footman.thrust_30: 1352393715
+      footman.thrust_31: -1514184737
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

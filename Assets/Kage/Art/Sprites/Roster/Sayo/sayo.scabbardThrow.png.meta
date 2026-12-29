@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: sayo.scabbardThrow_00
       rect:
         serializedVersion: 2
-        x: 2136
-        y: 2860
-        width: 380
-        height: 612
+        x: 2
+        y: 332
+        width: 190
+        height: 306
       alignment: 9
       pivot: {x: 0.625, y: 0.010375817}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: sayo.scabbardThrow_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2212
-        width: 396
-        height: 604
+        x: 196
+        y: 332
+        width: 198
+        height: 302
       alignment: 9
       pivot: {x: 0.58964646, y: 0.010513245}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: sayo.scabbardThrow_02
       rect:
         serializedVersion: 2
-        x: 404
-        y: 2220
-        width: 400
-        height: 596
+        x: 398
+        y: 332
+        width: 200
+        height: 296
       alignment: 9
-      pivot: {x: 0.57875, y: 0.0056208055}
+      pivot: {x: 0.57125, y: 0.009037162}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: sayo.scabbardThrow_03
       rect:
         serializedVersion: 2
-        x: 808
-        y: 2224
-        width: 400
-        height: 592
+        x: 402
+        y: 642
+        width: 204
+        height: 290
       alignment: 9
-      pivot: {x: 0.57125, y: 0.009037162}
+      pivot: {x: 0.5502451, y: 0.010948276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: sayo.scabbardThrow_04
       rect:
         serializedVersion: 2
-        x: 2812
-        y: 2236
-        width: 408
-        height: 580
+        x: 218
+        y: 940
+        width: 206
+        height: 284
       alignment: 9
-      pivot: {x: 0.5502451, y: 0.010948276}
+      pivot: {x: 0.54004854, y: 0.007658451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: sayo.scabbardThrow_05
       rect:
         serializedVersion: 2
-        x: 1204
-        y: 1640
-        width: 412
-        height: 568
+        x: 428
+        y: 940
+        width: 206
+        height: 284
       alignment: 9
-      pivot: {x: 0.54004854, y: 0.007658451}
+      pivot: {x: 0.53519416, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: sayo.scabbardThrow_06
       rect:
         serializedVersion: 2
-        x: 1620
-        y: 1640
-        width: 412
-        height: 568
+        x: 2
+        y: 1228
+        width: 204
+        height: 282
       alignment: 9
-      pivot: {x: 0.53519416, y: 0.011179578}
+      pivot: {x: 0.52818626, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: sayo.scabbardThrow_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1060
-        width: 408
-        height: 564
+        x: 334
+        y: 1228
+        width: 204
+        height: 280
       alignment: 9
-      pivot: {x: 0.5355392, y: 0.007712766}
+      pivot: {x: 0.5183824, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: sayo.scabbardThrow_08
       rect:
         serializedVersion: 2
-        x: 416
-        y: 1060
-        width: 408
-        height: 564
+        x: 684
+        y: 1228
+        width: 206
+        height: 278
       alignment: 9
-      pivot: {x: 0.52818626, y: 0.009485816}
+      pivot: {x: 0.5012136, y: 0.009622302}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: sayo.scabbardThrow_09
       rect:
         serializedVersion: 2
-        x: 1300
-        y: 1064
-        width: 408
-        height: 560
+        x: 392
+        y: 1514
+        width: 210
+        height: 274
       alignment: 9
-      pivot: {x: 0.5183824, y: 0.005982143}
+      pivot: {x: 0.46785715, y: 0.011587591}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: sayo.scabbardThrow_10
       rect:
         serializedVersion: 2
-        x: 1712
-        y: 1064
-        width: 412
-        height: 560
+        x: 606
+        y: 1514
+        width: 218
+        height: 272
       alignment: 9
-      pivot: {x: 0.5109223, y: 0.011339285}
+      pivot: {x: 0.4162844, y: 0.011672794}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: sayo.scabbardThrow_11
       rect:
         serializedVersion: 2
-        x: 2408
-        y: 1068
-        width: 412
-        height: 556
+        x: 174
+        y: 1514
+        width: 214
+        height: 274
       alignment: 9
-      pivot: {x: 0.5012136, y: 0.009622302}
+      pivot: {x: 0.38901868, y: 0.009762773}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: sayo.scabbardThrow_12
       rect:
         serializedVersion: 2
-        x: 344
-        y: 508
-        width: 420
-        height: 548
+        x: 2
+        y: 940
+        width: 212
+        height: 284
       alignment: 9
-      pivot: {x: 0.46785715, y: 0.011587591}
+      pivot: {x: 0.39504716, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: sayo.scabbardThrow_13
       rect:
         serializedVersion: 2
-        x: 1200
-        y: 512
-        width: 436
-        height: 544
+        x: 792
+        y: 642
+        width: 210
+        height: 286
       alignment: 9
-      pivot: {x: 0.4162844, y: 0.011672794}
+      pivot: {x: 0.39166668, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: sayo.scabbardThrow_14
       rect:
         serializedVersion: 2
-        x: 768
-        y: 508
-        width: 428
-        height: 548
+        x: 192
+        y: 642
+        width: 206
+        height: 290
       alignment: 9
-      pivot: {x: 0.38901868, y: 0.009762773}
+      pivot: {x: 0.41140777, y: 0.010948276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: sayo.scabbardThrow_15
       rect:
         serializedVersion: 2
-        x: 2824
-        y: 1068
-        width: 428
-        height: 556
+        x: 798
+        y: 332
+        width: 208
+        height: 294
       alignment: 9
-      pivot: {x: 0.3936916, y: 0.0060251798}
+      pivot: {x: 0.41947114, y: 0.0107993195}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: sayo.scabbardThrow_16
       rect:
         serializedVersion: 2
-        x: 2036
-        y: 1640
-        width: 424
-        height: 568
+        x: 602
+        y: 332
+        width: 192
+        height: 296
       alignment: 9
-      pivot: {x: 0.39504716, y: 0.011179578}
+      pivot: {x: 0.49609375, y: 0.009037162}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: sayo.scabbardThrow_17
       rect:
         serializedVersion: 2
-        x: 780
-        y: 1636
-        width: 420
-        height: 572
+        x: 2
+        y: 642
+        width: 186
+        height: 294
       alignment: 9
-      pivot: {x: 0.39166668, y: 0.0058566434}
+      pivot: {x: 0.5389785, y: 0.00909864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: sayo.scabbardThrow_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1628
-        width: 412
-        height: 580
+        x: 610
+        y: 642
+        width: 178
+        height: 290
       alignment: 9
-      pivot: {x: 0.41140777, y: 0.010948276}
+      pivot: {x: 0.5716292, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: sayo.scabbardThrow_19
       rect:
         serializedVersion: 2
-        x: 2396
-        y: 2232
-        width: 412
-        height: 584
+        x: 812
+        y: 940
+        width: 132
+        height: 284
       alignment: 9
-      pivot: {x: 0.4186893, y: 0.009160959}
+      pivot: {x: 0.62689394, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: sayo.scabbardThrow_20
       rect:
         serializedVersion: 2
-        x: 1600
-        y: 2228
-        width: 416
-        height: 588
+        x: 210
+        y: 1228
+        width: 120
+        height: 282
       alignment: 9
-      pivot: {x: 0.41947114, y: 0.0107993195}
+      pivot: {x: 0.65208334, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,142 +590,10 @@ TextureImporter:
       name: sayo.scabbardThrow_21
       rect:
         serializedVersion: 2
-        x: 1212
-        y: 2224
-        width: 384
-        height: 592
-      alignment: 9
-      pivot: {x: 0.49609375, y: 0.009037162}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e36b23e51b69a314b96a40d21c13d80a
-      internalID: 883639601
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.scabbardThrow_22
-      rect:
-        serializedVersion: 2
-        x: 2020
-        y: 2228
-        width: 372
-        height: 588
-      alignment: 9
-      pivot: {x: 0.5389785, y: 0.00909864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d632919a2c760c2419b8b35878f9e612
-      internalID: 308295745
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.scabbardThrow_23
-      rect:
-        serializedVersion: 2
-        x: 420
-        y: 1628
-        width: 356
-        height: 580
-      alignment: 9
-      pivot: {x: 0.5716292, y: 0.009224138}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7270e7cd5f0e6ee4585ddbaec60716f4
-      internalID: -1567035397
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.scabbardThrow_24
-      rect:
-        serializedVersion: 2
-        x: 2464
-        y: 1640
-        width: 264
-        height: 568
-      alignment: 9
-      pivot: {x: 0.62689394, y: 0.011179578}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 835a99bb7f0048b4ab1f56eb608f6cd3
-      internalID: -1913291773
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.scabbardThrow_25
-      rect:
-        serializedVersion: 2
-        x: 828
-        y: 1060
-        width: 224
-        height: 564
-      alignment: 9
-      pivot: {x: 0.65401787, y: 0.009485816}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3982a8771219c8d41a51a6315a92551a
-      internalID: -1324931754
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.scabbardThrow_26
-      rect:
-        serializedVersion: 2
-        x: 1056
-        y: 1060
-        width: 240
-        height: 564
-      alignment: 9
-      pivot: {x: 0.65208334, y: 0.009485816}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9a40dcbab7b026f4bb4db5ed0704b72e
-      internalID: -1723802439
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.scabbardThrow_27
-      rect:
-        serializedVersion: 2
-        x: 2128
-        y: 1064
-        width: 276
-        height: 560
+        x: 542
+        y: 1228
+        width: 138
+        height: 280
       alignment: 9
       pivot: {x: 0.6539855, y: 0.007767857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 442f02c83847a31468eb9a7b6af33aa4
-      internalID: -1610739441
+      spriteID: ad391e6bd0897144fb598766cf635dfe
+      internalID: 1119630400
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_28
+      name: sayo.scabbardThrow_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 504
-        width: 336
-        height: 552
+        x: 2
+        y: 1514
+        width: 168
+        height: 276
       alignment: 9
       pivot: {x: 0.6235119, y: 0.007880434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a92f6796afb798b45a1f482d06767f39
-      internalID: 1886107433
+      spriteID: 68f88e1f899f73149b2297d461d3df89
+      internalID: 1153825069
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_29
+      name: sayo.scabbardThrow_23
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 520
-        width: 392
-        height: 536
+        x: 2
+        y: 1794
+        width: 196
+        height: 268
       alignment: 9
       pivot: {x: 0.5752551, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f79f82587a431540a370fff538f6ff0
-      internalID: -1694868643
+      spriteID: 52713b1a5829e8a4abcbe78bb8d604ce
+      internalID: -1353047075
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_30
+      name: sayo.scabbardThrow_24
       rect:
         serializedVersion: 2
-        x: 2036
-        y: 528
-        width: 412
-        height: 528
-      alignment: 9
-      pivot: {x: 0.5764563, y: 0.012026515}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6449e5b654ed7114d9eeec534d69668b
-      internalID: -1082952706
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.scabbardThrow_31
-      rect:
-        serializedVersion: 2
-        x: 2452
-        y: 540
-        width: 420
-        height: 516
+        x: 202
+        y: 1794
+        width: 210
+        height: 258
       alignment: 9
       pivot: {x: 0.5845238, y: 0.008430232}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a615ce36bfb64443aed63d34ff8d30f
-      internalID: 311288519
+      spriteID: bf0cace96b6abb148af0422c93259335
+      internalID: 849692800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_32
+      name: sayo.scabbardThrow_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 424
-        height: 496
+        x: 608
+        y: 1794
+        width: 212
+        height: 248
       alignment: 9
       pivot: {x: 0.6025943, y: 0.01078629}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 32cd8d016ff789948b62f28c177fd72d
-      internalID: 892014064
+      spriteID: 324fc5fb454e9a942aa957855689496a
+      internalID: 1986762548
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_33
+      name: sayo.scabbardThrow_26
       rect:
         serializedVersion: 2
-        x: 432
-        y: 28
-        width: 412
-        height: 472
-      alignment: 9
-      pivot: {x: 0.61771846, y: 0.0070974575}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7ab47188236fc0c4897c88cc6f621208
-      internalID: -326823873
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.scabbardThrow_34
-      rect:
-        serializedVersion: 2
-        x: 848
-        y: 28
-        width: 408
-        height: 472
+        x: 2
+        y: 2066
+        width: 204
+        height: 236
       alignment: 9
       pivot: {x: 0.6237745, y: 0.009216102}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f52a1495bbdd401409876cc0d1bf709d
-      internalID: -1788022683
+      spriteID: b9aa5899d084628409dd0f71d57a145a
+      internalID: 1643535151
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_35
+      name: sayo.scabbardThrow_27
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 28
-        width: 404
-        height: 472
+        x: 210
+        y: 2066
+        width: 202
+        height: 236
       alignment: 9
       pivot: {x: 0.6299505, y: 0.0134533895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 79a511d24dda527459b33ea93b921a29
-      internalID: -459378147
+      spriteID: d42a2abb173f4f24c968ccf29750da9b
+      internalID: -1059379667
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_36
+      name: sayo.scabbardThrow_28
       rect:
         serializedVersion: 2
-        x: 2052
-        y: 36
-        width: 392
-        height: 464
+        x: 610
+        y: 2066
+        width: 196
+        height: 232
       alignment: 9
       pivot: {x: 0.6466837, y: 0.0072198277}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: afdc793007817354ab31562df82f0bd3
-      internalID: 1361365359
+      spriteID: 4962ee0ac556c5c4d88824259a038d7e
+      internalID: 311220696
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_37
+      name: sayo.scabbardThrow_29
       rect:
         serializedVersion: 2
-        x: 2448
-        y: 36
-        width: 392
-        height: 464
+        x: 810
+        y: 2066
+        width: 196
+        height: 232
       alignment: 9
       pivot: {x: 0.6364796, y: 0.011530172}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f40820a7a3f5c924ba7332c349485531
-      internalID: 1309418594
+      spriteID: 42a446a434a19f6478e41f3dff495f30
+      internalID: -107566781
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_38
+      name: sayo.scabbardThrow_30
       rect:
         serializedVersion: 2
-        x: 2844
-        y: 40
-        width: 388
-        height: 460
-      alignment: 9
-      pivot: {x: 0.6404639, y: 0.0072826087}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 18a426cb7c8232d4aa22635356e0a824
-      internalID: -1376187731
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.scabbardThrow_39
-      rect:
-        serializedVersion: 2
-        x: 1668
-        y: 32
-        width: 380
-        height: 468
+        x: 416
+        y: 2066
+        width: 190
+        height: 234
       alignment: 9
       pivot: {x: 0.6381579, y: 0.009294872}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ad123a6a8aaad842989bab2e5f5832e
-      internalID: -1430418371
+      spriteID: ae5efe0d871ee924f881457a4f646a35
+      internalID: 11566797
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_40
+      name: sayo.scabbardThrow_31
       rect:
         serializedVersion: 2
-        x: 2876
-        y: 552
-        width: 376
-        height: 504
+        x: 416
+        y: 1794
+        width: 188
+        height: 252
       alignment: 9
       pivot: {x: 0.60771275, y: 0.0066468255}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e7302a935ede3944923642ce4719a0d
-      internalID: 544312169
+      spriteID: abc42686cb2a2204d97fa33e711a4050
+      internalID: 467081080
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_41
+      name: sayo.scabbardThrow_32
       rect:
         serializedVersion: 2
-        x: 2732
-        y: 1640
-        width: 340
-        height: 568
+        x: 638
+        y: 940
+        width: 170
+        height: 284
       alignment: 9
       pivot: {x: 0.54558825, y: 0.0058978875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cb63518db7fac4041b0137c1516e9653
-      internalID: -1275058329
+      spriteID: 4ea585b274c076246bac3ada92dc1f7d
+      internalID: 644855076
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_42
+      name: sayo.scabbardThrow_33
       rect:
         serializedVersion: 2
-        x: 1912
-        y: 2856
-        width: 220
-        height: 616
+        x: 660
+        y: 2
+        width: 110
+        height: 308
       alignment: 9
       pivot: {x: 0.34772727, y: 0.007061688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6f42b8fff98c071489b40fdd4c68b094
-      internalID: 44175797
+      spriteID: 772701a91169d1d4eb7c1b2bf9b23ae9
+      internalID: 1416098787
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_43
+      name: sayo.scabbardThrow_34
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 2840
-        width: 252
-        height: 632
-      alignment: 9
-      pivot: {x: 0.5297619, y: 0.0084651895}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5c95062dfb5a7e24eac452e931c359f1
-      internalID: 488541691
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.scabbardThrow_44
-      rect:
-        serializedVersion: 2
-        x: 308
-        y: 2828
-        width: 268
-        height: 644
+        x: 332
+        y: 2
+        width: 134
+        height: 322
       alignment: 9
       pivot: {x: 0.625, y: 0.008307453}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5fc34029712ff94b9bfb3c15ad17d50
-      internalID: -935001151
+      spriteID: 841ec8b1200eff348a6d804d6f1ba0a3
+      internalID: -669539980
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_45
+      name: sayo.scabbardThrow_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2820
-        width: 300
-        height: 652
+        x: 2
+        y: 2
+        width: 150
+        height: 326
       alignment: 9
       pivot: {x: 0.52166665, y: 0.008205522}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2d794d422f8bdd47ac48c77ba695cdc
-      internalID: -2050642608
+      spriteID: e3a7704d4dcf44543afa834ef3dede67
+      internalID: -2051977622
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_46
+      name: sayo.scabbardThrow_36
       rect:
         serializedVersion: 2
-        x: 580
-        y: 2828
-        width: 344
-        height: 644
+        x: 156
+        y: 2
+        width: 172
+        height: 322
       alignment: 9
       pivot: {x: 0.54505813, y: 0.005201863}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 36ae3ae03c78ddf41923ba53f0679c9e
-      internalID: 2144356398
+      spriteID: db150032e73a2504fb2f242b77520995
+      internalID: 1928776003
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_47
+      name: sayo.scabbardThrow_37
       rect:
         serializedVersion: 2
-        x: 928
-        y: 2836
-        width: 348
-        height: 636
-      alignment: 9
-      pivot: {x: 0.55890805, y: 0.0084119495}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe346302b4dcd8248937e4ba775f9bf3
-      internalID: -2092711577
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.scabbardThrow_48
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 2848
-        width: 372
-        height: 624
+        x: 470
+        y: 2
+        width: 186
+        height: 312
       alignment: 9
       pivot: {x: 0.608871, y: 0.008573718}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9f68375b16643443915ca013cd864e3
-      internalID: -1838315871
+      spriteID: 8f78810d855b39d459d1de06fe8b10a0
+      internalID: 66389310
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.scabbardThrow_49
+      name: sayo.scabbardThrow_38
       rect:
         serializedVersion: 2
-        x: 2520
-        y: 2860
-        width: 384
-        height: 612
+        x: 774
+        y: 2
+        width: 192
+        height: 306
       alignment: 9
       pivot: {x: 0.63932294, y: 0.0054738563}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,8 +976,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 095eadce13e87c349a044d2abff7ec20
-      internalID: 105722895
+      spriteID: e5cc7c20c6d9b0c438d9ab0dee24ca80
+      internalID: -645064765
       vertices: []
       indices: 
       edges: []
@@ -1246,35 +1017,24 @@ TextureImporter:
       sayo.scabbardThrow_18: 2094987269
       sayo.scabbardThrow_19: -1749488638
       sayo.scabbardThrow_20: -175125727
-      sayo.scabbardThrow_21: 883639601
-      sayo.scabbardThrow_22: 308295745
-      sayo.scabbardThrow_23: -1567035397
-      sayo.scabbardThrow_24: -1913291773
-      sayo.scabbardThrow_25: -1324931754
-      sayo.scabbardThrow_26: -1723802439
-      sayo.scabbardThrow_27: -1610739441
-      sayo.scabbardThrow_28: 1886107433
-      sayo.scabbardThrow_29: -1694868643
-      sayo.scabbardThrow_30: -1082952706
-      sayo.scabbardThrow_31: 311288519
-      sayo.scabbardThrow_32: 892014064
-      sayo.scabbardThrow_33: -326823873
-      sayo.scabbardThrow_34: -1788022683
-      sayo.scabbardThrow_35: -459378147
-      sayo.scabbardThrow_36: 1361365359
-      sayo.scabbardThrow_37: 1309418594
-      sayo.scabbardThrow_38: -1376187731
-      sayo.scabbardThrow_39: -1430418371
-      sayo.scabbardThrow_40: 544312169
-      sayo.scabbardThrow_41: -1275058329
-      sayo.scabbardThrow_42: 44175797
-      sayo.scabbardThrow_43: 488541691
-      sayo.scabbardThrow_44: -935001151
-      sayo.scabbardThrow_45: -2050642608
-      sayo.scabbardThrow_46: 2144356398
-      sayo.scabbardThrow_47: -2092711577
-      sayo.scabbardThrow_48: -1838315871
-      sayo.scabbardThrow_49: 105722895
+      sayo.scabbardThrow_21: 1119630400
+      sayo.scabbardThrow_22: 1153825069
+      sayo.scabbardThrow_23: -1353047075
+      sayo.scabbardThrow_24: 849692800
+      sayo.scabbardThrow_25: 1986762548
+      sayo.scabbardThrow_26: 1643535151
+      sayo.scabbardThrow_27: -1059379667
+      sayo.scabbardThrow_28: 311220696
+      sayo.scabbardThrow_29: -107566781
+      sayo.scabbardThrow_30: 11566797
+      sayo.scabbardThrow_31: 467081080
+      sayo.scabbardThrow_32: 644855076
+      sayo.scabbardThrow_33: 1416098787
+      sayo.scabbardThrow_34: -669539980
+      sayo.scabbardThrow_35: -2051977622
+      sayo.scabbardThrow_36: 1928776003
+      sayo.scabbardThrow_37: 66389310
+      sayo.scabbardThrow_38: -645064765
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

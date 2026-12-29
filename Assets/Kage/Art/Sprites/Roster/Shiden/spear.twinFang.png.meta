@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: spear.twinFang_00
       rect:
         serializedVersion: 2
-        x: 1052
-        y: 1664
-        width: 536
-        height: 596
+        x: 266
+        y: 2
+        width: 268
+        height: 298
       alignment: 9
       pivot: {x: 0.48787314, y: 0.004949664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: spear.twinFang_01
       rect:
         serializedVersion: 2
-        x: 2120
-        y: 1676
-        width: 640
-        height: 584
+        x: 804
+        y: 2
+        width: 320
+        height: 292
       alignment: 9
       pivot: {x: 0.40390626, y: 0.008476027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: spear.twinFang_02
       rect:
         serializedVersion: 2
-        x: 940
-        y: 1096
-        width: 720
-        height: 556
+        x: 2
+        y: 888
+        width: 360
+        height: 278
       alignment: 9
       pivot: {x: 0.34652779, y: 0.010701438}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: spear.twinFang_03
       rect:
         serializedVersion: 2
-        x: 5944
-        y: 556
-        width: 748
-        height: 528
+        x: 2
+        y: 1992
+        width: 396
+        height: 262
       alignment: 9
-      pivot: {x: 0.32419786, y: 0.0074810605}
+      pivot: {x: 0.33396465, y: 0.0075381678}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: spear.twinFang_04
       rect:
         serializedVersion: 2
-        x: 840
-        y: 8
-        width: 792
-        height: 524
+        x: 2
+        y: 1724
+        width: 416
+        height: 264
       alignment: 9
-      pivot: {x: 0.33396465, y: 0.0075381678}
+      pivot: {x: 0.3359375, y: 0.01126894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: spear.twinFang_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 832
-        height: 528
+        x: 2
+        y: 1448
+        width: 468
+        height: 272
       alignment: 9
-      pivot: {x: 0.3359375, y: 0.01126894}
+      pivot: {x: 0.3253205, y: 0.009099265}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: spear.twinFang_06
       rect:
         serializedVersion: 2
-        x: 5052
-        y: 548
-        width: 888
-        height: 536
+        x: 856
+        y: 1170
+        width: 484
+        height: 272
       alignment: 9
-      pivot: {x: 0.3338964, y: 0.009235075}
+      pivot: {x: 0.31559917, y: 0.0054227943}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: spear.twinFang_07
       rect:
         serializedVersion: 2
-        x: 720
-        y: 540
-        width: 936
-        height: 544
+        x: 2
+        y: 1170
+        width: 490
+        height: 274
       alignment: 9
-      pivot: {x: 0.3253205, y: 0.009099265}
+      pivot: {x: 0.30765307, y: 0.009032846}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: spear.twinFang_08
       rect:
         serializedVersion: 2
-        x: 1660
-        y: 540
-        width: 968
-        height: 544
+        x: 472
+        y: 602
+        width: 496
+        height: 278
       alignment: 9
-      pivot: {x: 0.31559917, y: 0.0054227943}
+      pivot: {x: 0.29586694, y: 0.010701438}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: spear.twinFang_09
       rect:
         serializedVersion: 2
-        x: 5480
-        y: 1104
-        width: 980
-        height: 548
+        x: 474
+        y: 1448
+        width: 330
+        height: 272
       alignment: 9
-      pivot: {x: 0.30765307, y: 0.009032846}
+      pivot: {x: 0.33106062, y: 0.0072610294}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: spear.twinFang_10
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 1096
-        width: 992
-        height: 556
+        x: 496
+        y: 1170
+        width: 356
+        height: 274
       alignment: 9
-      pivot: {x: 0.29586694, y: 0.010701438}
+      pivot: {x: 0.27457866, y: 0.009032846}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: spear.twinFang_11
       rect:
         serializedVersion: 2
-        x: 2632
-        y: 540
-        width: 660
-        height: 544
+        x: 996
+        y: 888
+        width: 378
+        height: 276
       alignment: 9
-      pivot: {x: 0.33106062, y: 0.0072610294}
+      pivot: {x: 0.25992063, y: 0.008967391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: spear.twinFang_12
       rect:
         serializedVersion: 2
-        x: 3296
-        y: 540
-        width: 656
-        height: 544
+        x: 972
+        y: 602
+        width: 402
+        height: 278
       alignment: 9
-      pivot: {x: 0.28887194, y: 0.0072610294}
+      pivot: {x: 0.25808457, y: 0.010701438}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: spear.twinFang_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 536
-        width: 712
-        height: 548
+        x: 656
+        y: 308
+        width: 424
+        height: 284
       alignment: 9
-      pivot: {x: 0.27457866, y: 0.009032846}
+      pivot: {x: 0.25884435, y: 0.005193662}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: spear.twinFang_14
       rect:
         serializedVersion: 2
-        x: 4720
-        y: 1100
-        width: 756
-        height: 552
+        x: 2
+        y: 602
+        width: 466
+        height: 282
       alignment: 9
-      pivot: {x: 0.25992063, y: 0.008967391}
+      pivot: {x: 0.27092275, y: 0.008776596}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,98 +458,10 @@ TextureImporter:
       name: spear.twinFang_15
       rect:
         serializedVersion: 2
-        x: 2660
-        y: 1096
-        width: 804
-        height: 556
-      alignment: 9
-      pivot: {x: 0.25808457, y: 0.010701438}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 72e8a34798ba43242b23fbec507d67f7
-      internalID: 1220157853
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.twinFang_16
-      rect:
-        serializedVersion: 2
-        x: 5492
-        y: 1692
-        width: 848
-        height: 568
-      alignment: 9
-      pivot: {x: 0.25884435, y: 0.005193662}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 645700cea8e00b54ea1ab27908f24bb4
-      internalID: -1752304302
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.twinFang_17
-      rect:
-        serializedVersion: 2
-        x: 3968
-        y: 1688
-        width: 896
-        height: 572
-      alignment: 9
-      pivot: {x: 0.26729912, y: 0.0051573426}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fb3f5eed8893ede469a3f4eea3f1584e
-      internalID: -757519121
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.twinFang_18
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1088
-        width: 932
-        height: 564
-      alignment: 9
-      pivot: {x: 0.27092275, y: 0.008776596}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5c315e25c1336144b826e006259a9dd5
-      internalID: -1175826920
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.twinFang_19
-      rect:
-        serializedVersion: 2
-        x: 1636
-        y: 8
-        width: 940
-        height: 524
+        x: 422
+        y: 1724
+        width: 470
+        height: 262
       alignment: 9
       pivot: {x: 0.3101064, y: 0.009446565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93c95106f1cf79c48845ef21671f46b3
-      internalID: -1879761916
+      spriteID: dc551380c3c5836449ff7fc3d3c7d28a
+      internalID: -827016004
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_20
+      name: spear.twinFang_16
       rect:
         serializedVersion: 2
-        x: 5128
-        y: 24
-        width: 904
-        height: 508
+        x: 848
+        y: 1992
+        width: 452
+        height: 254
       alignment: 9
       pivot: {x: 0.34347346, y: 0.011712599}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9af72e6df61a76d46a3ee990c8042cbb
-      internalID: -602045688
+      spriteID: 1c66ae00328eb284b9f82e0514f2f93f
+      internalID: 1768993640
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_21
+      name: spear.twinFang_17
       rect:
         serializedVersion: 2
-        x: 4240
-        y: 20
-        width: 884
-        height: 512
+        x: 402
+        y: 1992
+        width: 442
+        height: 256
       alignment: 9
       pivot: {x: 0.34106335, y: 0.011621093}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d522b7554791334ca0edfb4e9083fce
-      internalID: 255442631
+      spriteID: c60794359d06a284f9858553e46b8490
+      internalID: 1083906856
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_22
+      name: spear.twinFang_18
       rect:
         serializedVersion: 2
-        x: 3388
-        y: 16
-        width: 848
-        height: 516
-      alignment: 9
-      pivot: {x: 0.3260613, y: 0.007655039}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1f714de95b9d1e64cbda042f92b24eee
-      internalID: -1921966099
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.twinFang_23
-      rect:
-        serializedVersion: 2
-        x: 2580
-        y: 8
-        width: 804
-        height: 524
+        x: 896
+        y: 1724
+        width: 402
+        height: 262
       alignment: 9
       pivot: {x: 0.3215174, y: 0.0075381678}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ddfc4f77635f87941af3fa84c8d30635
-      internalID: 1569208438
+      spriteID: 659d5d6ba6166ee4fb8a8e773675b137
+      internalID: 825164732
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_24
+      name: spear.twinFang_19
       rect:
         serializedVersion: 2
-        x: 3468
-        y: 1096
-        width: 716
-        height: 556
+        x: 366
+        y: 888
+        width: 358
+        height: 278
       alignment: 9
       pivot: {x: 0.32332402, y: 0.0071043167}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85aafb0c1fd384c4da293506b8337fd1
-      internalID: 193979507
+      spriteID: a2f958694c8e44942ac7dfcd58b23a9a
+      internalID: -1474722535
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_25
+      name: spear.twinFang_20
       rect:
         serializedVersion: 2
-        x: 3292
-        y: 1680
-        width: 672
-        height: 580
+        x: 2
+        y: 308
+        width: 336
+        height: 290
       alignment: 9
       pivot: {x: 0.3950893, y: 0.005086207}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 171fc25e61db5c64bba3cc1e9d4c851f
-      internalID: -1407515427
+      spriteID: 1b2d0bcc402e7594bb58943ba47103c0
+      internalID: 1484027340
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_26
+      name: spear.twinFang_21
       rect:
         serializedVersion: 2
-        x: 4868
-        y: 1688
-        width: 620
-        height: 572
+        x: 342
+        y: 308
+        width: 310
+        height: 286
       alignment: 9
       pivot: {x: 0.4733871, y: 0.0051573426}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d8924a985cf9f94cbd264d7a681cdee
-      internalID: 1811001183
+      spriteID: 3297e81484efda146968e5f6232e0e4f
+      internalID: 2087375459
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_27
+      name: spear.twinFang_22
       rect:
         serializedVersion: 2
-        x: 3956
-        y: 540
-        width: 560
-        height: 544
-      alignment: 9
-      pivot: {x: 0.5205357, y: 0.0072610294}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d3584241b3c1b5a46bf5af9466e64f26
-      internalID: -1541022598
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.twinFang_28
-      rect:
-        serializedVersion: 2
-        x: 4520
-        y: 540
-        width: 528
-        height: 544
+        x: 808
+        y: 1448
+        width: 264
+        height: 272
       alignment: 9
       pivot: {x: 0.53314394, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb556bf8f41f8704b9472294a05090ee
-      internalID: -83293723
+      spriteID: 54caffaa4c5100c49925cf54debf4f46
+      internalID: 1843757525
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_29
+      name: spear.twinFang_23
       rect:
         serializedVersion: 2
-        x: 4188
-        y: 1096
-        width: 528
-        height: 556
+        x: 728
+        y: 888
+        width: 264
+        height: 278
       alignment: 9
       pivot: {x: 0.52935606, y: 0.010701438}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06c06700da11e06419030d8531ae21a8
-      internalID: 278392459
+      spriteID: 11384c78d9a5d324cb8444d5ba5d5e39
+      internalID: -1667967513
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_30
+      name: spear.twinFang_24
       rect:
         serializedVersion: 2
-        x: 6344
-        y: 1692
-        width: 528
-        height: 568
+        x: 1084
+        y: 308
+        width: 264
+        height: 284
       alignment: 9
       pivot: {x: 0.5255682, y: 0.005193662}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b334997683f515459bf7332a3cb7a95
-      internalID: -546029672
+      spriteID: 4641ea347785e414fbd62f731e15653e
+      internalID: -640808391
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_31
+      name: spear.twinFang_25
       rect:
         serializedVersion: 2
-        x: 2764
-        y: 1676
-        width: 524
-        height: 584
+        x: 1128
+        y: 2
+        width: 262
+        height: 292
       alignment: 9
       pivot: {x: 0.52194655, y: 0.0067636985}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 950bd56d1912187458fa8ac805a5fba3
-      internalID: 1162177245
+      spriteID: 45e2049a026e6f746b68caa37c3ebe69
+      internalID: 1384642045
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_32
+      name: spear.twinFang_26
       rect:
         serializedVersion: 2
-        x: 1592
-        y: 1664
-        width: 524
-        height: 596
+        x: 538
+        y: 2
+        width: 262
+        height: 298
       alignment: 9
       pivot: {x: 0.514313, y: 0.008305369}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d454003ca03c4f4448a509586187c582
-      internalID: 298952369
+      spriteID: ef908d462b2309342bbd47eb23c5f43a
+      internalID: 1282400844
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.twinFang_33
+      name: spear.twinFang_27
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1656
-        width: 520
-        height: 604
-      alignment: 9
-      pivot: {x: 0.5105769, y: 0.009850994}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cb9416a6625aa8746b477941a7068b4b
-      internalID: 1320174462
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.twinFang_34
-      rect:
-        serializedVersion: 2
-        x: 528
-        y: 1656
-        width: 520
-        height: 604
+        x: 2
+        y: 2
+        width: 260
+        height: 302
       alignment: 9
       pivot: {x: 0.5048077, y: 0.004884106}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,8 +734,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27c942773aa1c9d4abfc505b62e40fa9
-      internalID: -1324117755
+      spriteID: 3596e4a540ccd1141a8325d65390edec
+      internalID: 538330251
       vertices: []
       indices: 
       edges: []
@@ -910,26 +769,19 @@ TextureImporter:
       spear.twinFang_12: -1364823747
       spear.twinFang_13: -1819371854
       spear.twinFang_14: 1898471915
-      spear.twinFang_15: 1220157853
-      spear.twinFang_16: -1752304302
-      spear.twinFang_17: -757519121
-      spear.twinFang_18: -1175826920
-      spear.twinFang_19: -1879761916
-      spear.twinFang_20: -602045688
-      spear.twinFang_21: 255442631
-      spear.twinFang_22: -1921966099
-      spear.twinFang_23: 1569208438
-      spear.twinFang_24: 193979507
-      spear.twinFang_25: -1407515427
-      spear.twinFang_26: 1811001183
-      spear.twinFang_27: -1541022598
-      spear.twinFang_28: -83293723
-      spear.twinFang_29: 278392459
-      spear.twinFang_30: -546029672
-      spear.twinFang_31: 1162177245
-      spear.twinFang_32: 298952369
-      spear.twinFang_33: 1320174462
-      spear.twinFang_34: -1324117755
+      spear.twinFang_15: -827016004
+      spear.twinFang_16: 1768993640
+      spear.twinFang_17: 1083906856
+      spear.twinFang_18: 825164732
+      spear.twinFang_19: -1474722535
+      spear.twinFang_20: 1484027340
+      spear.twinFang_21: 2087375459
+      spear.twinFang_22: 1843757525
+      spear.twinFang_23: -1667967513
+      spear.twinFang_24: -640808391
+      spear.twinFang_25: 1384642045
+      spear.twinFang_26: 1282400844
+      spear.twinFang_27: 538330251
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

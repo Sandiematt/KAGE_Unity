@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: utsushi.borrowedCut_00
       rect:
         serializedVersion: 2
-        x: 4020
-        y: 600
-        width: 460
-        height: 584
+        x: 2
+        y: 302
+        width: 230
+        height: 292
       alignment: 9
       pivot: {x: 0.46521738, y: 0.0061643836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: utsushi.borrowedCut_01
       rect:
         serializedVersion: 2
-        x: 1012
-        y: 596
-        width: 496
-        height: 588
+        x: 1020
+        y: 2
+        width: 248
+        height: 294
       alignment: 9
       pivot: {x: 0.45362905, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: utsushi.borrowedCut_02
       rect:
         serializedVersion: 2
-        x: 1512
-        y: 596
-        width: 504
-        height: 588
+        x: 510
+        y: 2
+        width: 252
+        height: 294
       alignment: 9
       pivot: {x: 0.45436507, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: utsushi.borrowedCut_03
       rect:
         serializedVersion: 2
-        x: 2020
-        y: 596
-        width: 508
-        height: 588
+        x: 1516
+        y: 2
+        width: 254
+        height: 292
       alignment: 9
-      pivot: {x: 0.4566929, y: 0.00952381}
+      pivot: {x: 0.4586614, y: 0.007876712}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: utsushi.borrowedCut_04
       rect:
         serializedVersion: 2
-        x: 4484
-        y: 600
-        width: 508
-        height: 584
+        x: 728
+        y: 302
+        width: 256
+        height: 290
       alignment: 9
-      pivot: {x: 0.4586614, y: 0.007876712}
+      pivot: {x: 0.45898438, y: 0.0062068966}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: utsushi.borrowedCut_05
       rect:
         serializedVersion: 2
-        x: 968
-        y: 8
-        width: 512
-        height: 580
+        x: 988
+        y: 302
+        width: 256
+        height: 290
       alignment: 9
-      pivot: {x: 0.45898438, y: 0.0062068966}
+      pivot: {x: 0.4609375, y: 0.009655172}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: utsushi.borrowedCut_06
       rect:
         serializedVersion: 2
-        x: 1484
-        y: 8
-        width: 512
-        height: 580
+        x: 466
+        y: 302
+        width: 258
+        height: 290
       alignment: 9
-      pivot: {x: 0.4609375, y: 0.009655172}
+      pivot: {x: 0.46124032, y: 0.01137931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: utsushi.borrowedCut_07
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 8
-        width: 516
-        height: 580
+        x: 1506
+        y: 302
+        width: 258
+        height: 288
       alignment: 9
-      pivot: {x: 0.46124032, y: 0.01137931}
+      pivot: {x: 0.46124032, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,54 +304,10 @@ TextureImporter:
       name: utsushi.borrowedCut_08
       rect:
         serializedVersion: 2
-        x: 3032
-        y: 12
-        width: 516
-        height: 576
-      alignment: 9
-      pivot: {x: 0.4631783, y: 0.007986112}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d5aea671ffa4cc647b24e2d154428861
-      internalID: 1137276832
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.borrowedCut_09
-      rect:
-        serializedVersion: 2
-        x: 3552
-        y: 12
-        width: 516
-        height: 576
-      alignment: 9
-      pivot: {x: 0.46124032, y: 0.007986112}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bf31c17f28789fb4b9e105387e19123e
-      internalID: 1379134077
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.borrowedCut_10
-      rect:
-        serializedVersion: 2
-        x: 4072
-        y: 12
-        width: 512
-        height: 576
+        x: 1768
+        y: 302
+        width: 256
+        height: 288
       alignment: 9
       pivot: {x: 0.45703125, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,20 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e568dc1abafb91b45aab7bef7de77946
-      internalID: 309518187
+      spriteID: b60aba9aadef2434483c25f8713e9b83
+      internalID: -1874140762
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCut_11
+      name: utsushi.borrowedCut_09
       rect:
         serializedVersion: 2
-        x: 2520
-        y: 8
-        width: 508
-        height: 580
+        x: 1248
+        y: 302
+        width: 254
+        height: 290
       alignment: 9
       pivot: {x: 0.4547244, y: 0.0062068966}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfd29d6fd16ff3c46a3dbd00cdaeabb1
-      internalID: -1485162205
+      spriteID: 3a5d6a0a62d1dae40a5aaafd4085c9f2
+      internalID: -1736739731
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCut_12
+      name: utsushi.borrowedCut_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 504
-        height: 584
+        x: 1774
+        y: 2
+        width: 252
+        height: 292
       alignment: 9
       pivot: {x: 0.45238096, y: 0.007876712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 796d6767922b8cf47b8dd785cc02b8e1
-      internalID: 320451973
+      spriteID: 91f74c96872e3ee4e97dad863cef1a53
+      internalID: 1683068568
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCut_13
+      name: utsushi.borrowedCut_11
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 596
-        width: 500
-        height: 588
+        x: 766
+        y: 2
+        width: 250
+        height: 294
       alignment: 9
       pivot: {x: 0.45, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fb312add10d7e6b4581ad2c12b5717d2
-      internalID: 1038758129
+      spriteID: 22aa7906a96e7144b8d529543375aa5c
+      internalID: -79275620
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCut_14
+      name: utsushi.borrowedCut_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 592
-        width: 500
-        height: 592
+        x: 2
+        y: 2
+        width: 250
+        height: 296
       alignment: 9
       pivot: {x: 0.442, y: 0.011148648}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9c1849297c2171a4aaf25f3b8824ef82
-      internalID: 1346536296
+      spriteID: 4b2bde2e9b5cdcd40bd00f79dbfbd98d
+      internalID: -1800305144
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCut_15
+      name: utsushi.borrowedCut_13
       rect:
         serializedVersion: 2
-        x: 508
-        y: 592
-        width: 500
-        height: 592
+        x: 256
+        y: 2
+        width: 250
+        height: 296
       alignment: 9
       pivot: {x: 0.436, y: 0.011148648}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7fefb86403340c348a277dba4e1d8148
-      internalID: 473308559
+      spriteID: a5c120c4c57a75a41a7b3a48e74eee18
+      internalID: -946142955
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCut_16
+      name: utsushi.borrowedCut_14
       rect:
         serializedVersion: 2
-        x: 3036
-        y: 596
-        width: 496
-        height: 588
-      alignment: 9
-      pivot: {x: 0.43145162, y: 0.006122449}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c0b0111b82a3d5d43be4f128db1f6b73
-      internalID: -1370311786
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.borrowedCut_17
-      rect:
-        serializedVersion: 2
-        x: 3536
-        y: 596
-        width: 480
-        height: 588
+        x: 1272
+        y: 2
+        width: 240
+        height: 294
       alignment: 9
       pivot: {x: 0.43958333, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7cf1c3296be98314686058428e2146c8
-      internalID: 832881771
+      spriteID: 0ec1658a3afd7c24aa3a45557f1c4c0e
+      internalID: 1461026590
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.borrowedCut_18
+      name: utsushi.borrowedCut_15
       rect:
         serializedVersion: 2
-        x: 512
-        y: 4
-        width: 452
-        height: 584
+        x: 236
+        y: 302
+        width: 226
+        height: 292
       alignment: 9
       pivot: {x: 0.46238938, y: 0.007876712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,8 +470,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfd59ab92c6f4d649bd883284c07c2a6
-      internalID: 1576518279
+      spriteID: ee4f7d150e17e4b408ee994e5f71c6cd
+      internalID: -1484444909
       vertices: []
       indices: 
       edges: []
@@ -551,17 +498,14 @@ TextureImporter:
       utsushi.borrowedCut_05: 1008055003
       utsushi.borrowedCut_06: 1725880819
       utsushi.borrowedCut_07: -483621849
-      utsushi.borrowedCut_08: 1137276832
-      utsushi.borrowedCut_09: 1379134077
-      utsushi.borrowedCut_10: 309518187
-      utsushi.borrowedCut_11: -1485162205
-      utsushi.borrowedCut_12: 320451973
-      utsushi.borrowedCut_13: 1038758129
-      utsushi.borrowedCut_14: 1346536296
-      utsushi.borrowedCut_15: 473308559
-      utsushi.borrowedCut_16: -1370311786
-      utsushi.borrowedCut_17: 832881771
-      utsushi.borrowedCut_18: 1576518279
+      utsushi.borrowedCut_08: -1874140762
+      utsushi.borrowedCut_09: -1736739731
+      utsushi.borrowedCut_10: 1683068568
+      utsushi.borrowedCut_11: -79275620
+      utsushi.borrowedCut_12: -1800305144
+      utsushi.borrowedCut_13: -946142955
+      utsushi.borrowedCut_14: 1461026590
+      utsushi.borrowedCut_15: -1484444909
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

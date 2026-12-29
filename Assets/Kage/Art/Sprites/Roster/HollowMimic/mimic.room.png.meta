@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: mimic.room_00
       rect:
         serializedVersion: 2
-        x: 1688
-        y: 892
-        width: 396
-        height: 448
+        x: 432
+        y: 2
+        width: 198
+        height: 224
       alignment: 9
       pivot: {x: 0.5858586, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: mimic.room_01
       rect:
         serializedVersion: 2
-        x: 2480
-        y: 896
-        width: 400
-        height: 444
+        x: 1118
+        y: 462
+        width: 204
+        height: 212
       alignment: 9
-      pivot: {x: 0.59, y: 0.011711712}
+      pivot: {x: 0.61519605, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: mimic.room_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 408
-        height: 424
+        x: 906
+        y: 462
+        width: 208
+        height: 214
       alignment: 9
-      pivot: {x: 0.61519605, y: 0.012264151}
+      pivot: {x: 0.65865386, y: 0.012149532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: mimic.room_03
       rect:
         serializedVersion: 2
-        x: 5656
-        y: 448
-        width: 416
-        height: 428
+        x: 500
+        y: 462
+        width: 210
+        height: 216
       alignment: 9
-      pivot: {x: 0.65865386, y: 0.012149532}
+      pivot: {x: 0.6785714, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: mimic.room_04
       rect:
         serializedVersion: 2
-        x: 4408
-        y: 444
-        width: 420
-        height: 432
+        x: 1196
+        y: 236
+        width: 220
+        height: 220
       alignment: 9
-      pivot: {x: 0.6785714, y: 0.009722223}
+      pivot: {x: 0.6568182, y: 0.014090909}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: mimic.room_05
       rect:
         serializedVersion: 2
-        x: 1056
-        y: 436
-        width: 440
-        height: 440
+        x: 1602
+        y: 2
+        width: 226
+        height: 222
       alignment: 9
-      pivot: {x: 0.6568182, y: 0.014090909}
+      pivot: {x: 0.63495576, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: mimic.room_06
       rect:
         serializedVersion: 2
-        x: 2884
-        y: 896
-        width: 452
-        height: 444
+        x: 2
+        y: 236
+        width: 224
+        height: 222
       alignment: 9
-      pivot: {x: 0.63495576, y: 0.013963964}
+      pivot: {x: 0.625, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: mimic.room_07
       rect:
         serializedVersion: 2
-        x: 3340
-        y: 896
-        width: 448
-        height: 444
+        x: 230
+        y: 236
+        width: 222
+        height: 222
       alignment: 9
-      pivot: {x: 0.6316964, y: 0.011711712}
+      pivot: {x: 0.6193694, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: mimic.room_08
       rect:
         serializedVersion: 2
-        x: 3792
-        y: 896
-        width: 448
-        height: 444
+        x: 456
+        y: 236
+        width: 220
+        height: 222
       alignment: 9
-      pivot: {x: 0.625, y: 0.011711712}
+      pivot: {x: 0.6090909, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: mimic.room_09
       rect:
         serializedVersion: 2
-        x: 4244
-        y: 896
-        width: 444
-        height: 444
+        x: 1362
+        y: 2
+        width: 236
+        height: 222
       alignment: 9
-      pivot: {x: 0.6193694, y: 0.013963964}
+      pivot: {x: 0.54025424, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: mimic.room_10
       rect:
         serializedVersion: 2
-        x: 4692
-        y: 896
-        width: 440
-        height: 444
+        x: 832
+        y: 2
+        width: 262
+        height: 222
       alignment: 9
-      pivot: {x: 0.6090909, y: 0.013963964}
+      pivot: {x: 0.53435117, y: 0.0072072074}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: mimic.room_11
       rect:
         serializedVersion: 2
-        x: 5136
-        y: 896
-        width: 472
-        height: 444
+        x: 680
+        y: 236
+        width: 266
+        height: 220
       alignment: 9
-      pivot: {x: 0.54025424, y: 0.013963964}
+      pivot: {x: 0.5394737, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: mimic.room_12
       rect:
         serializedVersion: 2
-        x: 5612
-        y: 896
-        width: 520
-        height: 444
+        x: 2
+        y: 462
+        width: 270
+        height: 218
       alignment: 9
-      pivot: {x: 0.52692306, y: 0.013963964}
+      pivot: {x: 0.54814816, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: mimic.room_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 432
-        width: 524
-        height: 444
+        x: 1098
+        y: 2
+        width: 260
+        height: 222
       alignment: 9
-      pivot: {x: 0.53435117, y: 0.0072072074}
+      pivot: {x: 0.5480769, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: mimic.room_14
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 436
-        width: 532
-        height: 440
+        x: 950
+        y: 236
+        width: 242
+        height: 220
       alignment: 9
-      pivot: {x: 0.5394737, y: 0.0072727273}
+      pivot: {x: 0.5681818, y: 0.009545455}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: mimic.room_15
       rect:
         serializedVersion: 2
-        x: 2036
-        y: 436
-        width: 536
-        height: 440
+        x: 590
+        y: 684
+        width: 206
+        height: 208
       alignment: 9
-      pivot: {x: 0.54291046, y: 0.014090909}
+      pivot: {x: 0.5825243, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: mimic.room_16
       rect:
         serializedVersion: 2
-        x: 3864
-        y: 440
-        width: 540
-        height: 436
+        x: 800
+        y: 684
+        width: 182
+        height: 206
       alignment: 9
-      pivot: {x: 0.54814816, y: 0.009633028}
+      pivot: {x: 0.5686813, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: mimic.room_17
       rect:
         serializedVersion: 2
-        x: 532
-        y: 432
-        width: 520
-        height: 444
+        x: 2
+        y: 684
+        width: 180
+        height: 210
       alignment: 9
-      pivot: {x: 0.5480769, y: 0.011711712}
+      pivot: {x: 0.5388889, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,120 +524,10 @@ TextureImporter:
       name: mimic.room_18
       rect:
         serializedVersion: 2
-        x: 2576
-        y: 436
-        width: 484
-        height: 440
-      alignment: 9
-      pivot: {x: 0.5681818, y: 0.009545455}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b5d298eed68d6ce42be3156574ab21d0
-      internalID: -1343158177
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.room_19
-      rect:
-        serializedVersion: 2
-        x: 1908
-        y: 12
-        width: 412
-        height: 416
-      alignment: 9
-      pivot: {x: 0.5825243, y: 0.0076923077}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3a9c1a83e941fb84786409eb659d3ef8
-      internalID: -326939700
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.room_20
-      rect:
-        serializedVersion: 2
-        x: 2760
-        y: 16
-        width: 380
-        height: 412
-      alignment: 9
-      pivot: {x: 0.5736842, y: 0.015048544}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f647729c7602234418cf5fd12f2304d8
-      internalID: 1144286723
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.room_21
-      rect:
-        serializedVersion: 2
-        x: 3144
-        y: 16
-        width: 364
-        height: 412
-      alignment: 9
-      pivot: {x: 0.5686813, y: 0.015048544}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 614728c915530fc4684bf5fc3e05ccf6
-      internalID: -585680862
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.room_22
-      rect:
-        serializedVersion: 2
-        x: 1180
-        y: 8
-        width: 360
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5388889, y: 0.0076190475}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 57bf24dcb46e361418beb44367a34141
-      internalID: -1860698079
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.room_23
-      rect:
-        serializedVersion: 2
-        x: 1544
-        y: 8
-        width: 360
-        height: 420
+        x: 186
+        y: 684
+        width: 180
+        height: 210
       alignment: 9
       pivot: {x: 0.51944447, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce397f0e96460344db5e55c56f6ba442
-      internalID: -1889562038
+      spriteID: 7e32199d0f259524db558806ea946b49
+      internalID: 1810628964
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_24
+      name: mimic.room_19
       rect:
         serializedVersion: 2
-        x: 416
-        y: 4
-        width: 388
-        height: 424
+        x: 1326
+        y: 462
+        width: 194
+        height: 212
       alignment: 9
       pivot: {x: 0.5412371, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc9787c9975b3f04e84c723fcff1173a
-      internalID: -771157574
+      spriteID: 0b8d9a5fd105dab419865a8e70d3e5d9
+      internalID: 499111231
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_25
+      name: mimic.room_20
       rect:
         serializedVersion: 2
-        x: 3064
-        y: 436
-        width: 412
-        height: 440
+        x: 1420
+        y: 236
+        width: 206
+        height: 220
       alignment: 9
       pivot: {x: 0.55825245, y: 0.011818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ec0f4171b53fae428dff52123583f43
-      internalID: 1650711340
+      spriteID: 94a6a3cd725a63f40ba691be765e23c6
+      internalID: -1575352331
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_26
+      name: mimic.room_21
       rect:
         serializedVersion: 2
-        x: 452
-        y: 884
-        width: 432
-        height: 456
-      alignment: 9
-      pivot: {x: 0.5671296, y: 0.009210526}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 499e10e1291e99e40b168c5f35780585
-      internalID: 1215736453
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.room_27
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 880
-        width: 444
-        height: 460
+        x: 2
+        y: 2
+        width: 222
+        height: 230
       alignment: 9
       pivot: {x: 0.5675676, y: 0.009130435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ec9f951771885540b7a303e4c033af5
-      internalID: -677424570
+      spriteID: d7f2c8613a8bf844ab368ee4e066a2da
+      internalID: -334761242
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_28
+      name: mimic.room_22
       rect:
         serializedVersion: 2
-        x: 4832
-        y: 444
-        width: 440
-        height: 432
+        x: 276
+        y: 462
+        width: 220
+        height: 216
       alignment: 9
       pivot: {x: 0.5568182, y: 0.014351852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a08d162e2a016b4fab78e4127ed4675
-      internalID: 2116247700
+      spriteID: 4f4f62fd45757e345bfd32d8ec78cc76
+      internalID: -2081974705
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_29
+      name: mimic.room_23
       rect:
         serializedVersion: 2
-        x: 2324
-        y: 12
-        width: 432
-        height: 416
+        x: 370
+        y: 684
+        width: 216
+        height: 208
       alignment: 9
       pivot: {x: 0.537037, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a753d8350b4260e42928bba764216c26
-      internalID: 1310364462
+      spriteID: c70ca006069a814438eec1c46c67dbd6
+      internalID: 1039402485
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_30
+      name: mimic.room_24
       rect:
         serializedVersion: 2
-        x: 3880
-        y: 28
-        width: 424
-        height: 400
-      alignment: 9
-      pivot: {x: 0.5165094, y: 0.013}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ebfde47de7379d041a595149ed4ec78f
-      internalID: -1119096869
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.room_31
-      rect:
-        serializedVersion: 2
-        x: 4680
-        y: 40
-        width: 404
-        height: 388
+        x: 1172
+        y: 684
+        width: 202
+        height: 194
       alignment: 9
       pivot: {x: 0.5074257, y: 0.008247423}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 094e1cd6f0db1ba41b892189273e5e6a
-      internalID: 490985480
+      spriteID: c2daf801da57fd14899a125247dc27f4
+      internalID: 696665461
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_32
+      name: mimic.room_25
       rect:
         serializedVersion: 2
-        x: 5460
-        y: 44
-        width: 388
-        height: 384
+        x: 1566
+        y: 684
+        width: 194
+        height: 192
       alignment: 9
       pivot: {x: 0.4974227, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a795f1960818704b86d84ef0cdaf964
-      internalID: 1255130474
+      spriteID: a2c8210d20ec91e4b87eb55662db77e0
+      internalID: 754841737
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_33
+      name: mimic.room_26
       rect:
         serializedVersion: 2
-        x: 5088
-        y: 40
-        width: 368
-        height: 388
+        x: 1378
+        y: 684
+        width: 184
+        height: 194
       alignment: 9
       pivot: {x: 0.48369566, y: 0.008247423}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cb038783020da7345addb7cb5524c14c
-      internalID: -641851248
+      spriteID: efd0c9b3c954fa4438d7133e1bae6eef
+      internalID: -1647629876
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_34
+      name: mimic.room_27
       rect:
         serializedVersion: 2
-        x: 4308
-        y: 28
-        width: 368
-        height: 400
-      alignment: 9
-      pivot: {x: 0.49456522, y: 0.0155}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f8b17a98349c3bd468ea68a21b90920d
-      internalID: 1723746303
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.room_35
-      rect:
-        serializedVersion: 2
-        x: 3512
-        y: 16
-        width: 364
-        height: 412
+        x: 986
+        y: 684
+        width: 182
+        height: 206
       alignment: 9
       pivot: {x: 0.510989, y: 0.012621359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da63d0ba1ded64e4da2620777304820d
-      internalID: 435063206
+      spriteID: 854b9a8cc3af3c647a2993a094ba9777
+      internalID: 60535678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_36
+      name: mimic.room_28
       rect:
         serializedVersion: 2
-        x: 808
-        y: 4
-        width: 368
-        height: 424
+        x: 1524
+        y: 462
+        width: 184
+        height: 212
       alignment: 9
       pivot: {x: 0.53532606, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 22893b8a71321314e8228703fc314206
-      internalID: 517467732
+      spriteID: 4636cd23cffc47d46abf93b1a161f522
+      internalID: 1504161676
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_37
+      name: mimic.room_29
       rect:
         serializedVersion: 2
-        x: 5276
-        y: 444
-        width: 376
-        height: 432
+        x: 714
+        y: 462
+        width: 188
+        height: 216
       alignment: 9
       pivot: {x: 0.5505319, y: 0.014351852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e1b26839c0429ce479f125d328ff7790
-      internalID: 1044677779
+      spriteID: 6335e461117ab8244b2f8aecceb6c529
+      internalID: 1545176199
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_38
+      name: mimic.room_30
       rect:
         serializedVersion: 2
-        x: 3480
-        y: 436
-        width: 380
-        height: 440
+        x: 1630
+        y: 236
+        width: 190
+        height: 220
       alignment: 9
       pivot: {x: 0.5631579, y: 0.014090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aaac58f0827507e4d8212564399597fb
-      internalID: 1502382672
+      spriteID: 045ea167fd8684c4a8ffb84c02c02941
+      internalID: 358761445
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_39
+      name: mimic.room_31
       rect:
         serializedVersion: 2
-        x: 2088
-        y: 892
-        width: 388
-        height: 448
+        x: 634
+        y: 2
+        width: 194
+        height: 224
       alignment: 9
       pivot: {x: 0.5670103, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fdba325ad361b1a40b8775fc204ec27b
-      internalID: 731357292
+      spriteID: 689d6c825f4fc204fb7ea1af15e07ecb
+      internalID: -115139695
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: mimic.room_40
+      name: mimic.room_32
       rect:
         serializedVersion: 2
-        x: 888
-        y: 884
-        width: 392
-        height: 456
-      alignment: 9
-      pivot: {x: 0.57908165, y: 0.0114035085}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c8a3cd20975a05140a6930551ff914d9
-      internalID: 2135018108
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mimic.room_41
-      rect:
-        serializedVersion: 2
-        x: 1284
-        y: 888
-        width: 400
-        height: 452
+        x: 228
+        y: 2
+        width: 200
+        height: 226
       alignment: 9
       pivot: {x: 0.5825, y: 0.007079646}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,8 +844,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a54e6449270e49142b3daab040217816
-      internalID: 188165294
+      spriteID: 42434525970181846b99def72bd74106
+      internalID: 500013249
       vertices: []
       indices: 
       edges: []
@@ -1067,30 +882,21 @@ TextureImporter:
       mimic.room_15: 1939100556
       mimic.room_16: 1339086480
       mimic.room_17: -229124450
-      mimic.room_18: -1343158177
-      mimic.room_19: -326939700
-      mimic.room_20: 1144286723
-      mimic.room_21: -585680862
-      mimic.room_22: -1860698079
-      mimic.room_23: -1889562038
-      mimic.room_24: -771157574
-      mimic.room_25: 1650711340
-      mimic.room_26: 1215736453
-      mimic.room_27: -677424570
-      mimic.room_28: 2116247700
-      mimic.room_29: 1310364462
-      mimic.room_30: -1119096869
-      mimic.room_31: 490985480
-      mimic.room_32: 1255130474
-      mimic.room_33: -641851248
-      mimic.room_34: 1723746303
-      mimic.room_35: 435063206
-      mimic.room_36: 517467732
-      mimic.room_37: 1044677779
-      mimic.room_38: 1502382672
-      mimic.room_39: 731357292
-      mimic.room_40: 2135018108
-      mimic.room_41: 188165294
+      mimic.room_18: 1810628964
+      mimic.room_19: 499111231
+      mimic.room_20: -1575352331
+      mimic.room_21: -334761242
+      mimic.room_22: -2081974705
+      mimic.room_23: 1039402485
+      mimic.room_24: 696665461
+      mimic.room_25: 754841737
+      mimic.room_26: -1647629876
+      mimic.room_27: 60535678
+      mimic.room_28: 1504161676
+      mimic.room_29: 1545176199
+      mimic.room_30: 358761445
+      mimic.room_31: -115139695
+      mimic.room_32: 500013249
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.charge_00
       rect:
         serializedVersion: 2
-        x: 1760
-        y: 1624
-        width: 376
-        height: 548
+        x: 3154
+        y: 296
+        width: 188
+        height: 274
       alignment: 9
       pivot: {x: 0.39228722, y: 0.011587591}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: garan.charge_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1076
-        width: 384
-        height: 540
+        x: 888
+        y: 580
+        width: 192
+        height: 270
       alignment: 9
       pivot: {x: 0.4075521, y: 0.008055556}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: garan.charge_02
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 1080
-        width: 396
-        height: 536
+        x: 1084
+        y: 580
+        width: 198
+        height: 268
       alignment: 9
       pivot: {x: 0.4179293, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: garan.charge_03
       rect:
         serializedVersion: 2
-        x: 3140
-        y: 1084
-        width: 400
-        height: 532
+        x: 1238
+        y: 854
+        width: 200
+        height: 266
       alignment: 9
       pivot: {x: 0.42625, y: 0.0062969923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: garan.charge_04
       rect:
         serializedVersion: 2
-        x: 3544
-        y: 1084
-        width: 400
-        height: 532
+        x: 1442
+        y: 854
+        width: 200
+        height: 266
       alignment: 9
       pivot: {x: 0.42875, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.charge_05
       rect:
         serializedVersion: 2
-        x: 3948
-        y: 1084
-        width: 400
-        height: 532
+        x: 2
+        y: 854
+        width: 202
+        height: 266
       alignment: 9
-      pivot: {x: 0.42875, y: 0.008176692}
+      pivot: {x: 0.4269802, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,10 +260,10 @@ TextureImporter:
       name: garan.charge_06
       rect:
         serializedVersion: 2
-        x: 4352
-        y: 1084
-        width: 404
-        height: 532
+        x: 208
+        y: 854
+        width: 202
+        height: 266
       alignment: 9
       pivot: {x: 0.4269802, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: garan.charge_07
       rect:
         serializedVersion: 2
-        x: 4760
-        y: 1084
-        width: 404
-        height: 532
+        x: 414
+        y: 854
+        width: 202
+        height: 266
       alignment: 9
       pivot: {x: 0.4269802, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.charge_08
       rect:
         serializedVersion: 2
-        x: 5168
-        y: 1084
-        width: 404
-        height: 532
+        x: 620
+        y: 854
+        width: 202
+        height: 266
       alignment: 9
-      pivot: {x: 0.4269802, y: 0.008176692}
+      pivot: {x: 0.42945546, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.charge_09
       rect:
         serializedVersion: 2
-        x: 5576
-        y: 1084
-        width: 404
-        height: 532
+        x: 826
+        y: 854
+        width: 202
+        height: 266
       alignment: 9
-      pivot: {x: 0.42945546, y: 0.008176692}
+      pivot: {x: 0.4319307, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.charge_10
       rect:
         serializedVersion: 2
-        x: 5984
-        y: 1084
-        width: 404
-        height: 532
+        x: 1032
+        y: 854
+        width: 202
+        height: 266
       alignment: 9
-      pivot: {x: 0.42945546, y: 0.008176692}
+      pivot: {x: 0.4319307, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.charge_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 540
-        width: 404
-        height: 532
+        x: 2768
+        y: 580
+        width: 204
+        height: 266
       alignment: 9
-      pivot: {x: 0.4319307, y: 0.008176692}
+      pivot: {x: 0.43014705, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.charge_12
       rect:
         serializedVersion: 2
-        x: 412
-        y: 540
-        width: 404
-        height: 532
+        x: 2976
+        y: 580
+        width: 204
+        height: 266
       alignment: 9
-      pivot: {x: 0.4319307, y: 0.010056391}
+      pivot: {x: 0.43014705, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.charge_13
       rect:
         serializedVersion: 2
-        x: 820
-        y: 540
-        width: 408
-        height: 532
+        x: 3184
+        y: 580
+        width: 204
+        height: 266
       alignment: 9
-      pivot: {x: 0.43014705, y: 0.010056391}
+      pivot: {x: 0.43014705, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.charge_14
       rect:
         serializedVersion: 2
-        x: 1232
-        y: 540
-        width: 408
-        height: 532
+        x: 3392
+        y: 580
+        width: 204
+        height: 266
       alignment: 9
-      pivot: {x: 0.43014705, y: 0.010056391}
+      pivot: {x: 0.43259802, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.charge_15
       rect:
         serializedVersion: 2
-        x: 1644
-        y: 540
-        width: 408
-        height: 532
+        x: 3600
+        y: 580
+        width: 204
+        height: 266
       alignment: 9
-      pivot: {x: 0.43014705, y: 0.010056391}
+      pivot: {x: 0.43259802, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.charge_16
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 540
-        width: 408
-        height: 532
+        x: 3808
+        y: 580
+        width: 204
+        height: 266
       alignment: 9
-      pivot: {x: 0.43014705, y: 0.008176692}
+      pivot: {x: 0.43259802, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.charge_17
       rect:
         serializedVersion: 2
-        x: 2468
-        y: 540
-        width: 408
-        height: 532
+        x: 1770
+        y: 296
+        width: 202
+        height: 276
       alignment: 9
-      pivot: {x: 0.43259802, y: 0.008176692}
+      pivot: {x: 0.41460395, y: 0.009692029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.charge_18
       rect:
         serializedVersion: 2
-        x: 2880
-        y: 540
-        width: 408
-        height: 532
+        x: 888
+        y: 2
+        width: 258
+        height: 286
       alignment: 9
-      pivot: {x: 0.43259802, y: 0.008176692}
+      pivot: {x: 0.5397287, y: 0.011101399}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.charge_19
       rect:
         serializedVersion: 2
-        x: 3292
-        y: 540
-        width: 408
-        height: 532
+        x: 2918
+        y: 2
+        width: 286
+        height: 282
       alignment: 9
-      pivot: {x: 0.43259802, y: 0.008176692}
+      pivot: {x: 0.5777972, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: garan.charge_20
       rect:
         serializedVersion: 2
-        x: 3704
-        y: 540
-        width: 408
-        height: 532
+        x: 1444
+        y: 2
+        width: 288
+        height: 284
       alignment: 9
-      pivot: {x: 0.43259802, y: 0.008176692}
+      pivot: {x: 0.5737847, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: garan.charge_21
       rect:
         serializedVersion: 2
-        x: 5852
-        y: 2188
-        width: 404
-        height: 552
+        x: 1150
+        y: 2
+        width: 290
+        height: 284
       alignment: 9
-      pivot: {x: 0.41460395, y: 0.009692029}
+      pivot: {x: 0.56810343, y: 0.007658451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: garan.charge_22
       rect:
         serializedVersion: 2
-        x: 588
-        y: 2752
-        width: 516
-        height: 572
+        x: 3208
+        y: 2
+        width: 290
+        height: 280
       alignment: 9
-      pivot: {x: 0.5397287, y: 0.011101399}
+      pivot: {x: 0.5612069, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: garan.charge_23
       rect:
         serializedVersion: 2
-        x: 4032
-        y: 2760
-        width: 568
-        height: 564
+        x: 2272
+        y: 296
+        width: 290
+        height: 274
       alignment: 9
-      pivot: {x: 0.5818662, y: 0.007712766}
+      pivot: {x: 0.5577586, y: 0.007937957}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: garan.charge_24
       rect:
         serializedVersion: 2
-        x: 4604
-        y: 2760
-        width: 572
-        height: 564
+        x: 2566
+        y: 296
+        width: 290
+        height: 274
       alignment: 9
-      pivot: {x: 0.5777972, y: 0.0059397165}
+      pivot: {x: 0.55948275, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: garan.charge_25
       rect:
         serializedVersion: 2
-        x: 2284
-        y: 2756
-        width: 576
-        height: 568
+        x: 594
+        y: 580
+        width: 290
+        height: 270
       alignment: 9
-      pivot: {x: 0.5737847, y: 0.009419014}
+      pivot: {x: 0.5646552, y: 0.008055556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,164 +700,10 @@ TextureImporter:
       name: garan.charge_26
       rect:
         serializedVersion: 2
-        x: 2864
-        y: 2756
-        width: 580
-        height: 568
-      alignment: 9
-      pivot: {x: 0.56810343, y: 0.007658451}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51e98871573c82740bc64e7e60d49662
-      internalID: -226033454
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_27
-      rect:
-        serializedVersion: 2
-        x: 1760
-        y: 2180
-        width: 580
-        height: 560
-      alignment: 9
-      pivot: {x: 0.5612069, y: 0.005982143}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1ce512063c9ab3c419c2109cbcc5dcb5
-      internalID: -385202640
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_28
-      rect:
-        serializedVersion: 2
-        x: 3512
-        y: 2184
-        width: 580
-        height: 556
-      alignment: 9
-      pivot: {x: 0.5577586, y: 0.011420864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: af23b5de4aacab34dadb2df556429b2f
-      internalID: -1332071950
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_29
-      rect:
-        serializedVersion: 2
-        x: 2140
-        y: 1624
-        width: 580
-        height: 548
-      alignment: 9
-      pivot: {x: 0.5577586, y: 0.007937957}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d6780760ee16fab4bbd5605b0879024d
-      internalID: 1054461696
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_30
-      rect:
-        serializedVersion: 2
-        x: 2724
-        y: 1624
-        width: 580
-        height: 548
-      alignment: 9
-      pivot: {x: 0.55948275, y: 0.0061131385}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 078c15349fb43114cb309be8fa61272d
-      internalID: 287485658
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_31
-      rect:
-        serializedVersion: 2
-        x: 3308
-        y: 1624
-        width: 580
-        height: 548
-      alignment: 9
-      pivot: {x: 0.5612069, y: 0.011587591}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8d3b05d21d94dc740bdde854c0170803
-      internalID: -2100930963
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_32
-      rect:
-        serializedVersion: 2
-        x: 392
-        y: 1076
-        width: 580
-        height: 540
-      alignment: 9
-      pivot: {x: 0.5646552, y: 0.008055556}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5b28914c6a271e8469c932812d78f9f4
-      internalID: 1798231627
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_33
-      rect:
-        serializedVersion: 2
-        x: 4116
-        y: 540
-        width: 580
-        height: 532
+        x: 2474
+        y: 580
+        width: 290
+        height: 266
       alignment: 9
       pivot: {x: 0.56982756, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9293d26390c1d044cad8c26eece5d2c5
-      internalID: 1661143438
+      spriteID: 30ba9987e496e174ea0a5e57a9c113cf
+      internalID: 872593573
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_34
+      name: garan.charge_27
       rect:
         serializedVersion: 2
-        x: 596
-        y: 8
-        width: 584
-        height: 528
+        x: 2242
+        y: 854
+        width: 292
+        height: 264
       alignment: 9
       pivot: {x: 0.572774, y: 0.012026515}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b95986332b5a5f344a41fc4022c8878c
-      internalID: 329792747
+      spriteID: fcf77fbb77bddce409fb4b05fec1c439
+      internalID: -1877666805
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_35
+      name: garan.charge_28
       rect:
         serializedVersion: 2
-        x: 1184
-        y: 8
-        width: 584
-        height: 528
+        x: 2538
+        y: 854
+        width: 292
+        height: 264
       alignment: 9
       pivot: {x: 0.57791096, y: 0.010132575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1926c47231f75a3418259211c58d184a
-      internalID: -1082355369
+      spriteID: be1067954b5dbdf4a98a298672a9d06d
+      internalID: -952690458
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_36
+      name: garan.charge_29
       rect:
         serializedVersion: 2
-        x: 4700
-        y: 540
-        width: 584
-        height: 532
+        x: 1882
+        y: 580
+        width: 292
+        height: 266
       alignment: 9
       pivot: {x: 0.5796233, y: 0.0062969923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 066016d0761832c489131d35cc532471
-      internalID: -1638648149
+      spriteID: 36c70c66c309d6241b732bd934161c2f
+      internalID: -597149515
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_37
+      name: garan.charge_30
       rect:
         serializedVersion: 2
-        x: 5064
-        y: 1628
-        width: 584
-        height: 544
+        x: 3346
+        y: 296
+        width: 292
+        height: 272
       alignment: 9
       pivot: {x: 0.5744863, y: 0.009834559}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 37c8c1d2b02dfb449ad7e416c5b030dc
-      internalID: -1664390755
+      spriteID: ba4f377178c993a40b33092d607be0e3
+      internalID: 1139152862
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_38
+      name: garan.charge_31
       rect:
         serializedVersion: 2
-        x: 4096
-        y: 2184
-        width: 584
-        height: 556
+        x: 296
+        y: 296
+        width: 292
+        height: 278
       alignment: 9
       pivot: {x: 0.56763697, y: 0.011420864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b74694229a941064e8e3e6009ae4ebf9
-      internalID: 252599545
+      spriteID: 8acf86680ea0a1b47bc8f203d5667e52
+      internalID: -1365747666
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_39
+      name: garan.charge_32
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 2752
-        width: 584
-        height: 572
+        x: 296
+        y: 2
+        width: 292
+        height: 286
       alignment: 9
       pivot: {x: 0.5607877, y: 0.007604895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9c41b57254eabc449d8ddf1ad22386b
-      internalID: -949795233
+      spriteID: 1d1ca25dee6bfb54f8363e6fea0f76c9
+      internalID: -1799149354
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_40
+      name: garan.charge_33
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2744
-        width: 580
-        height: 580
+        x: 2
+        y: 2
+        width: 290
+        height: 290
       alignment: 9
       pivot: {x: 0.55948275, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d12a65c6274e8e40ac00ae041e44208
-      internalID: 242526214
+      spriteID: eef8c1e47442b904596b1482b1d34f2e
+      internalID: -1883670925
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_41
+      name: garan.charge_34
       rect:
         serializedVersion: 2
-        x: 1696
-        y: 2752
-        width: 584
-        height: 572
+        x: 592
+        y: 2
+        width: 292
+        height: 286
       alignment: 9
       pivot: {x: 0.5556507, y: 0.011101399}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b1f0bdfbc15204468382d0ddb141e8f
-      internalID: -626595620
+      spriteID: 7d20617d58bb03641a7edeba3b40304b
+      internalID: -1677440648
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_42
+      name: garan.charge_35
       rect:
         serializedVersion: 2
-        x: 5180
-        y: 2760
-        width: 584
-        height: 564
+        x: 1736
+        y: 2
+        width: 292
+        height: 282
       alignment: 9
       pivot: {x: 0.55736303, y: 0.007712766}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c44822027ea83e14ca707fab2a92828f
-      internalID: -826244715
+      spriteID: 4222bdcf92ba8ff49ba6030754ba52e9
+      internalID: -999383003
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_43
+      name: garan.charge_36
       rect:
         serializedVersion: 2
-        x: 2344
-        y: 2180
-        width: 580
-        height: 560
+        x: 3502
+        y: 2
+        width: 290
+        height: 280
       alignment: 9
       pivot: {x: 0.56293106, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 367e5d17cef539d47a31c02d80788835
-      internalID: -1261146720
+      spriteID: 6c92ae852defd9b43b43d12c3e74acc5
+      internalID: -310102416
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_44
+      name: garan.charge_37
       rect:
         serializedVersion: 2
-        x: 3892
-        y: 1624
-        width: 580
-        height: 548
+        x: 2860
+        y: 296
+        width: 290
+        height: 274
       alignment: 9
       pivot: {x: 0.5663793, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e31d9c46cd54df4d939ad2e30167870
-      internalID: 1072033783
+      spriteID: ede4c480e67513a44882c307d0a4f95f
+      internalID: -99171823
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_45
+      name: garan.charge_38
       rect:
         serializedVersion: 2
-        x: 976
-        y: 1076
-        width: 584
-        height: 540
+        x: 2
+        y: 580
+        width: 292
+        height: 270
       alignment: 9
       pivot: {x: 0.5693493, y: 0.011759259}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9bfe7642b6b4c3479b88d5d4d59345e
-      internalID: -276448084
+      spriteID: 3c6955f9291bb824fba15235578583d7
+      internalID: 614610563
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_46
+      name: garan.charge_39
       rect:
         serializedVersion: 2
-        x: 5288
-        y: 540
-        width: 588
-        height: 532
+        x: 1286
+        y: 580
+        width: 294
+        height: 266
       alignment: 9
       pivot: {x: 0.5739796, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b80e757a99d04646a0060b04f8862d9
-      internalID: -409258867
+      spriteID: 7fdacbef1577d1b4196a9e6942a7a277
+      internalID: -1719908733
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_47
+      name: garan.charge_40
       rect:
         serializedVersion: 2
-        x: 1772
-        y: 8
-        width: 588
-        height: 528
+        x: 1646
+        y: 854
+        width: 294
+        height: 264
       alignment: 9
       pivot: {x: 0.57738096, y: 0.006344697}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91e6558aeeb7311428852cc8fef2db7e
-      internalID: 1707714854
+      spriteID: d04ea9d13b3c9434a9a88af6f595036a
+      internalID: -1207499785
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_48
+      name: garan.charge_41
       rect:
         serializedVersion: 2
-        x: 2364
-        y: 8
-        width: 584
-        height: 528
+        x: 2834
+        y: 854
+        width: 292
+        height: 264
       alignment: 9
       pivot: {x: 0.5796233, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4534b27fc30e4834b9a67d3cd1216b80
-      internalID: -1459823046
+      spriteID: 8caf696422d6f2f47bcabfa198e07330
+      internalID: 370413752
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_49
+      name: garan.charge_42
       rect:
         serializedVersion: 2
-        x: 2552
-        y: 1080
-        width: 584
-        height: 536
-      alignment: 9
-      pivot: {x: 0.5796233, y: 0.011847015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c78c4d73156b7374c860bb254f400d99
-      internalID: 1041767813
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_50
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1620
-        width: 584
-        height: 552
+        x: 886
+        y: 296
+        width: 292
+        height: 276
       alignment: 9
       pivot: {x: 0.5744863, y: 0.0060688406}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8b15214c67169d546b9116e2a6b4da9c
-      internalID: -1616607990
+      spriteID: 653ebf97efc5e0147be7439ad5675521
+      internalID: -1143529866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_51
+      name: garan.charge_43
       rect:
         serializedVersion: 2
-        x: 5768
-        y: 2760
-        width: 584
-        height: 564
+        x: 2032
+        y: 2
+        width: 292
+        height: 282
       alignment: 9
       pivot: {x: 0.56763697, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,42 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a844cd298ba92645ba5a86389097feb
-      internalID: -805129152
+      spriteID: 69a2fc45f98c059478ea04b0f7b30b4e
+      internalID: 1673444349
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_52
+      name: garan.charge_44
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2176
-        width: 580
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5646552, y: 0.007712766}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2721be3925f24a347a33770bef4096ec
-      internalID: 334993389
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_53
-      rect:
-        serializedVersion: 2
-        x: 4684
-        y: 2184
-        width: 580
-        height: 556
+        x: 592
+        y: 296
+        width: 290
+        height: 278
       alignment: 9
       pivot: {x: 0.55948275, y: 0.007823741}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 009947ea92c90194180ac7b66d5bfe77
-      internalID: -2107144494
+      spriteID: 2039f5999eea4e040a79a9121bb26e51
+      internalID: -1410839494
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_54
+      name: garan.charge_45
       rect:
         serializedVersion: 2
-        x: 592
-        y: 1620
-        width: 580
-        height: 552
+        x: 1182
+        y: 296
+        width: 290
+        height: 276
       alignment: 9
       pivot: {x: 0.55948275, y: 0.011503623}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4aca1cfbda5b2e44e917dc47971d427e
-      internalID: 420975750
+      spriteID: 1fdcc04e6c9b3cc48b8d3ce1b92e29db
+      internalID: -1560357568
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_55
+      name: garan.charge_46
       rect:
         serializedVersion: 2
-        x: 5652
-        y: 1628
-        width: 580
-        height: 544
+        x: 3642
+        y: 296
+        width: 290
+        height: 272
       alignment: 9
       pivot: {x: 0.5646552, y: 0.011672794}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 462182277f905bb4e9cb64323cc4354d
-      internalID: 833937798
+      spriteID: 1317913ec762b7145a10c2824f580fc3
+      internalID: 85987964
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_56
+      name: garan.charge_47
       rect:
         serializedVersion: 2
-        x: 588
-        y: 2176
-        width: 580
-        height: 564
+        x: 2624
+        y: 2
+        width: 290
+        height: 282
       alignment: 9
       pivot: {x: 0.5612069, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18672e27a6e342e46ab2c4e25429a47f
-      internalID: -1615131972
+      spriteID: 7059472319afcda4abbfca9117f6cc06
+      internalID: -1348509335
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_57
+      name: garan.charge_48
       rect:
         serializedVersion: 2
-        x: 5268
-        y: 2184
-        width: 580
-        height: 556
-      alignment: 9
-      pivot: {x: 0.5646552, y: 0.007823741}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 078b7404072fc1d43a4bb527056c4dba
-      internalID: -2064785449
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_58
-      rect:
-        serializedVersion: 2
-        x: 4476
-        y: 1624
-        width: 584
-        height: 548
+        x: 1976
+        y: 296
+        width: 292
+        height: 274
       alignment: 9
       pivot: {x: 0.5642123, y: 0.009762773}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca0e6b44d49d1064fb3559ab7ff0afc0
-      internalID: -1067427347
+      spriteID: 7ac1fa07aaf90c04fb19c56c747e4671
+      internalID: 529433853
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_59
+      name: garan.charge_49
       rect:
         serializedVersion: 2
-        x: 1564
-        y: 1076
-        width: 584
-        height: 540
+        x: 298
+        y: 580
+        width: 292
+        height: 270
       alignment: 9
       pivot: {x: 0.57791096, y: 0.008055556}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fab68085c54834740892791e9ec19dc8
-      internalID: 642047486
+      spriteID: 84f6bc94465eb11479939a9be268fdc9
+      internalID: 1713678049
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_60
+      name: garan.charge_50
       rect:
         serializedVersion: 2
-        x: 1172
-        y: 2176
-        width: 584
-        height: 564
+        x: 2328
+        y: 2
+        width: 292
+        height: 282
       alignment: 9
       pivot: {x: 0.5710617, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 60a1722628223ce4fa7801c5c518ab1c
-      internalID: 1459693451
+      spriteID: b73b9efe8e9adee46bc7e8f4d094e740
+      internalID: 1519955764
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_61
+      name: garan.charge_51
       rect:
         serializedVersion: 2
-        x: 2952
-        y: 8
-        width: 584
-        height: 528
+        x: 3130
+        y: 854
+        width: 292
+        height: 264
       alignment: 9
       pivot: {x: 0.5710617, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,20 +1262,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5ae823d34951fb4db03ae830efa3dd9
-      internalID: 86493629
+      spriteID: 322af27806393974fb7b7acf784e1eae
+      internalID: 972060531
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_62
+      name: garan.charge_52
       rect:
         serializedVersion: 2
-        x: 3540
-        y: 8
-        width: 584
-        height: 528
+        x: 3426
+        y: 854
+        width: 292
+        height: 264
       alignment: 9
       pivot: {x: 0.57619864, y: 0.010132575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1491,64 +1284,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 418873cedf839a54fb29882b0fd9f40a
-      internalID: -750881758
+      spriteID: 391c7400aefe44640a9338d45aa8107b
+      internalID: 492507808
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_63
+      name: garan.charge_53
       rect:
         serializedVersion: 2
-        x: 4128
-        y: 8
-        width: 588
-        height: 528
-      alignment: 9
-      pivot: {x: 0.57568026, y: 0.006344697}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4395c5dfb547cae4f880fcc4101f915e
-      internalID: 1893631949
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_64
-      rect:
-        serializedVersion: 2
-        x: 3448
-        y: 2756
-        width: 580
-        height: 568
-      alignment: 9
-      pivot: {x: 0.5646552, y: 0.011179578}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8408e1796a74a354590b80f46a0d917c
-      internalID: 81670113
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_65
-      rect:
-        serializedVersion: 2
-        x: 2928
-        y: 2180
-        width: 580
-        height: 560
+        x: 2
+        y: 296
+        width: 290
+        height: 280
       alignment: 9
       pivot: {x: 0.5612069, y: 0.007767857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1557,20 +1306,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76db210e23602364e9fadc755f37cf17
-      internalID: -74920294
+      spriteID: 3b7ec32b52a38924f894cfa8435668ca
+      internalID: -2052266891
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_66
+      name: garan.charge_54
       rect:
         serializedVersion: 2
-        x: 1176
-        y: 1620
-        width: 580
-        height: 552
+        x: 1476
+        y: 296
+        width: 290
+        height: 276
       alignment: 9
       pivot: {x: 0.5577586, y: 0.0060688406}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1579,20 +1328,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dee69c20ed728134ebd2049ec40a0cb4
-      internalID: -407163747
+      spriteID: c548bbd9181cfc0448def15b21266f9b
+      internalID: -1087904133
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_67
+      name: garan.charge_55
       rect:
         serializedVersion: 2
-        x: 5880
-        y: 540
-        width: 584
-        height: 532
+        x: 2178
+        y: 580
+        width: 292
+        height: 266
       alignment: 9
       pivot: {x: 0.57619864, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1601,20 +1350,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 788a7ab8c2a46394c93a03b9cf2f8f71
-      internalID: 1127075159
+      spriteID: a5d013bec7784f645af3ed4d8b4e5656
+      internalID: 1025115183
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_68
+      name: garan.charge_56
       rect:
         serializedVersion: 2
-        x: 4720
-        y: 8
-        width: 588
-        height: 528
+        x: 1944
+        y: 854
+        width: 294
+        height: 264
       alignment: 9
       pivot: {x: 0.57568026, y: 0.006344697}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1623,42 +1372,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc65074eee90bc64a9abbb6526f93ccb
-      internalID: -2103983310
+      spriteID: 9d366405b25311846834b8b938d1c21f
+      internalID: 698314131
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_69
+      name: garan.charge_57
       rect:
         serializedVersion: 2
-        x: 5312
-        y: 8
-        width: 588
-        height: 528
-      alignment: 9
-      pivot: {x: 0.57738096, y: 0.006344697}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 437aaaaeba732004ab295af57ddb7377
-      internalID: -1765113102
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.charge_70
-      rect:
-        serializedVersion: 2
-        x: 5904
-        y: 8
-        width: 584
-        height: 528
+        x: 3722
+        y: 854
+        width: 292
+        height: 264
       alignment: 9
       pivot: {x: 0.5744863, y: 0.010132575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1667,20 +1394,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf2c66be76e55084986d2c26d232068f
-      internalID: -910752445
+      spriteID: 5b761a19b93940a4e8b21c7b27096ed5
+      internalID: -1712636722
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.charge_71
+      name: garan.charge_58
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 588
-        height: 532
+        x: 1584
+        y: 580
+        width: 294
+        height: 266
       alignment: 9
       pivot: {x: 0.57568026, y: 0.01193609}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1689,8 +1416,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76898bc2fdd89e440a1a0e95e4c3e530
-      internalID: 59543402
+      spriteID: 2ccf6cac1d64ea34a86d0820903531c1
+      internalID: -521443256
       vertices: []
       indices: 
       edges: []
@@ -1735,52 +1462,39 @@ TextureImporter:
       garan.charge_23: -767749471
       garan.charge_24: 359565688
       garan.charge_25: -1854477689
-      garan.charge_26: -226033454
-      garan.charge_27: -385202640
-      garan.charge_28: -1332071950
-      garan.charge_29: 1054461696
-      garan.charge_30: 287485658
-      garan.charge_31: -2100930963
-      garan.charge_32: 1798231627
-      garan.charge_33: 1661143438
-      garan.charge_34: 329792747
-      garan.charge_35: -1082355369
-      garan.charge_36: -1638648149
-      garan.charge_37: -1664390755
-      garan.charge_38: 252599545
-      garan.charge_39: -949795233
-      garan.charge_40: 242526214
-      garan.charge_41: -626595620
-      garan.charge_42: -826244715
-      garan.charge_43: -1261146720
-      garan.charge_44: 1072033783
-      garan.charge_45: -276448084
-      garan.charge_46: -409258867
-      garan.charge_47: 1707714854
-      garan.charge_48: -1459823046
-      garan.charge_49: 1041767813
-      garan.charge_50: -1616607990
-      garan.charge_51: -805129152
-      garan.charge_52: 334993389
-      garan.charge_53: -2107144494
-      garan.charge_54: 420975750
-      garan.charge_55: 833937798
-      garan.charge_56: -1615131972
-      garan.charge_57: -2064785449
-      garan.charge_58: -1067427347
-      garan.charge_59: 642047486
-      garan.charge_60: 1459693451
-      garan.charge_61: 86493629
-      garan.charge_62: -750881758
-      garan.charge_63: 1893631949
-      garan.charge_64: 81670113
-      garan.charge_65: -74920294
-      garan.charge_66: -407163747
-      garan.charge_67: 1127075159
-      garan.charge_68: -2103983310
-      garan.charge_69: -1765113102
-      garan.charge_70: -910752445
-      garan.charge_71: 59543402
+      garan.charge_26: 872593573
+      garan.charge_27: -1877666805
+      garan.charge_28: -952690458
+      garan.charge_29: -597149515
+      garan.charge_30: 1139152862
+      garan.charge_31: -1365747666
+      garan.charge_32: -1799149354
+      garan.charge_33: -1883670925
+      garan.charge_34: -1677440648
+      garan.charge_35: -999383003
+      garan.charge_36: -310102416
+      garan.charge_37: -99171823
+      garan.charge_38: 614610563
+      garan.charge_39: -1719908733
+      garan.charge_40: -1207499785
+      garan.charge_41: 370413752
+      garan.charge_42: -1143529866
+      garan.charge_43: 1673444349
+      garan.charge_44: -1410839494
+      garan.charge_45: -1560357568
+      garan.charge_46: 85987964
+      garan.charge_47: -1348509335
+      garan.charge_48: 529433853
+      garan.charge_49: 1713678049
+      garan.charge_50: 1519955764
+      garan.charge_51: 972060531
+      garan.charge_52: 492507808
+      garan.charge_53: -2052266891
+      garan.charge_54: -1087904133
+      garan.charge_55: 1025115183
+      garan.charge_56: 698314131
+      garan.charge_57: -1712636722
+      garan.charge_58: -521443256
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

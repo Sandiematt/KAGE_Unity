@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: utsushi.hemCut_00
       rect:
         serializedVersion: 2
-        x: 3420
-        y: 1944
-        width: 460
-        height: 568
+        x: 240
+        y: 292
+        width: 230
+        height: 284
       alignment: 9
       pivot: {x: 0.4695652, y: 0.008098591}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: utsushi.hemCut_01
       rect:
         serializedVersion: 2
-        x: 4836
-        y: 1948
-        width: 452
-        height: 564
+        x: 474
+        y: 292
+        width: 226
+        height: 282
       alignment: 9
       pivot: {x: 0.46681416, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: utsushi.hemCut_02
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 1392
-        width: 452
-        height: 544
+        x: 1234
+        y: 292
+        width: 228
+        height: 262
       alignment: 9
-      pivot: {x: 0.460177, y: 0.008455883}
+      pivot: {x: 0.46710527, y: 0.006870229}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: utsushi.hemCut_03
       rect:
         serializedVersion: 2
-        x: 2040
-        y: 1412
-        width: 456
-        height: 524
+        x: 292
+        y: 580
+        width: 278
+        height: 252
       alignment: 9
-      pivot: {x: 0.46710527, y: 0.006870229}
+      pivot: {x: 0.5647482, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: utsushi.hemCut_04
       rect:
         serializedVersion: 2
-        x: 3076
-        y: 1432
-        width: 556
-        height: 504
+        x: 872
+        y: 580
+        width: 288
+        height: 246
       alignment: 9
-      pivot: {x: 0.5647482, y: 0.011111111}
+      pivot: {x: 0.5798611, y: 0.009349594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: utsushi.hemCut_05
       rect:
         serializedVersion: 2
-        x: 4228
-        y: 1444
-        width: 576
-        height: 492
+        x: 1164
+        y: 580
+        width: 292
+        height: 240
       alignment: 9
-      pivot: {x: 0.5798611, y: 0.009349594}
+      pivot: {x: 0.5856164, y: 0.011666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: utsushi.hemCut_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 892
-        width: 584
-        height: 480
+        x: 888
+        y: 844
+        width: 296
+        height: 232
       alignment: 9
-      pivot: {x: 0.5856164, y: 0.011666667}
+      pivot: {x: 0.5912162, y: 0.014224138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: utsushi.hemCut_07
       rect:
         serializedVersion: 2
-        x: 1196
-        y: 900
-        width: 588
-        height: 472
+        x: 594
+        y: 844
+        width: 290
+        height: 234
       alignment: 9
-      pivot: {x: 0.58843535, y: 0.011864407}
+      pivot: {x: 0.5482759, y: 0.00982906}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: utsushi.hemCut_08
       rect:
         serializedVersion: 2
-        x: 2944
-        y: 908
-        width: 592
-        height: 464
+        x: 306
+        y: 844
+        width: 284
+        height: 236
       alignment: 9
-      pivot: {x: 0.5912162, y: 0.014224138}
+      pivot: {x: 0.47359154, y: 0.013983051}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: utsushi.hemCut_09
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 904
-        width: 580
-        height: 468
+        x: 634
+        y: 1086
+        width: 310
+        height: 222
       alignment: 9
-      pivot: {x: 0.5482759, y: 0.00982906}
+      pivot: {x: 0.43225807, y: 0.01036036}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: utsushi.hemCut_10
       rect:
         serializedVersion: 2
-        x: 1788
-        y: 900
-        width: 568
-        height: 472
+        x: 2
+        y: 1086
+        width: 312
+        height: 222
       alignment: 9
-      pivot: {x: 0.47359154, y: 0.013983051}
+      pivot: {x: 0.43269232, y: 0.01036036}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: utsushi.hemCut_11
       rect:
         serializedVersion: 2
-        x: 3540
-        y: 916
-        width: 548
-        height: 456
+        x: 318
+        y: 1086
+        width: 312
+        height: 222
       alignment: 9
-      pivot: {x: 0.45255473, y: 0.007894737}
+      pivot: {x: 0.43589744, y: 0.01036036}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: utsushi.hemCut_12
       rect:
         serializedVersion: 2
-        x: 4692
-        y: 928
-        width: 620
-        height: 444
+        x: 948
+        y: 1086
+        width: 308
+        height: 222
       alignment: 9
-      pivot: {x: 0.43225807, y: 0.01036036}
+      pivot: {x: 0.4431818, y: 0.012612613}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: utsushi.hemCut_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 444
-        width: 624
-        height: 444
+        x: 2
+        y: 1312
+        width: 302
+        height: 222
       alignment: 9
-      pivot: {x: 0.43269232, y: 0.01036036}
+      pivot: {x: 0.45198676, y: 0.012612613}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: utsushi.hemCut_14
       rect:
         serializedVersion: 2
-        x: 632
-        y: 444
-        width: 624
-        height: 444
+        x: 308
+        y: 1312
+        width: 298
+        height: 222
       alignment: 9
-      pivot: {x: 0.43589744, y: 0.01036036}
+      pivot: {x: 0.45973155, y: 0.014864865}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: utsushi.hemCut_15
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 444
-        width: 616
-        height: 444
+        x: 610
+        y: 1312
+        width: 298
+        height: 220
       alignment: 9
-      pivot: {x: 0.4431818, y: 0.012612613}
+      pivot: {x: 0.45973155, y: 0.012727273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: utsushi.hemCut_16
       rect:
         serializedVersion: 2
-        x: 1880
-        y: 444
-        width: 612
-        height: 444
+        x: 912
+        y: 1312
+        width: 296
+        height: 218
       alignment: 9
-      pivot: {x: 0.44607842, y: 0.012612613}
+      pivot: {x: 0.46283785, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: utsushi.hemCut_17
       rect:
         serializedVersion: 2
-        x: 2496
-        y: 444
-        width: 604
-        height: 444
+        x: 1212
+        y: 1312
+        width: 296
+        height: 218
       alignment: 9
-      pivot: {x: 0.45198676, y: 0.012612613}
+      pivot: {x: 0.46283785, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: utsushi.hemCut_18
       rect:
         serializedVersion: 2
-        x: 3104
-        y: 444
-        width: 596
-        height: 444
+        x: 2
+        y: 1538
+        width: 296
+        height: 216
       alignment: 9
-      pivot: {x: 0.45973155, y: 0.014864865}
+      pivot: {x: 0.46283785, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,20 +546,20 @@ TextureImporter:
       name: utsushi.hemCut_19
       rect:
         serializedVersion: 2
-        x: 4300
-        y: 448
-        width: 596
-        height: 440
+        x: 302
+        y: 1538
+        width: 294
+        height: 216
       alignment: 9
-      pivot: {x: 0.45973155, y: 0.012727273}
+      pivot: {x: 0.4659864, y: 0.0129629625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e7fcc259617bfd4408fd02fbca8dfc54
-      internalID: -1882676260
+      spriteID: 486f1c261ff94594396dac0abb5ce7cf
+      internalID: 1781432785
       vertices: []
       indices: 
       edges: []
@@ -555,20 +568,20 @@ TextureImporter:
       name: utsushi.hemCut_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 592
-        height: 436
+        x: 600
+        y: 1538
+        width: 294
+        height: 216
       alignment: 9
-      pivot: {x: 0.46283785, y: 0.010550459}
+      pivot: {x: 0.4659864, y: 0.015277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b5c0b87ebb1bb14ea3091db648770e1
-      internalID: -188894663
+      spriteID: bc0e8b4234890924aad16258252f8f79
+      internalID: 651674220
       vertices: []
       indices: 
       edges: []
@@ -577,20 +590,20 @@ TextureImporter:
       name: utsushi.hemCut_21
       rect:
         serializedVersion: 2
-        x: 600
-        y: 4
-        width: 592
-        height: 436
+        x: 898
+        y: 1538
+        width: 294
+        height: 216
       alignment: 9
-      pivot: {x: 0.46283785, y: 0.010550459}
+      pivot: {x: 0.4642857, y: 0.0129629625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a24f005250bf0554eb02625bd6883191
-      internalID: -829660180
+      spriteID: 9ff70414d654af949a012f42125e2665
+      internalID: 934797740
       vertices: []
       indices: 
       edges: []
@@ -600,141 +613,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1196
-        y: 4
-        width: 592
-        height: 436
-      alignment: 9
-      pivot: {x: 0.46283785, y: 0.012844036}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4e701d1966e360d40af7c4a04d291ef5
-      internalID: -549449162
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.hemCut_23
-      rect:
-        serializedVersion: 2
-        x: 1792
-        y: 8
-        width: 592
-        height: 432
-      alignment: 9
-      pivot: {x: 0.46283785, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 42d1f6a89df8b4a41abd50bad6d50cc2
-      internalID: 617407365
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.hemCut_24
-      rect:
-        serializedVersion: 2
-        x: 2388
-        y: 8
-        width: 588
-        height: 432
-      alignment: 9
-      pivot: {x: 0.4659864, y: 0.0129629625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 77538258e76758648b68b1c2dc76c4fe
-      internalID: -718323976
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.hemCut_25
-      rect:
-        serializedVersion: 2
-        x: 2980
-        y: 8
-        width: 588
-        height: 432
-      alignment: 9
-      pivot: {x: 0.4659864, y: 0.015277778}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8aa3cba9efd4b15439b0eca03fe64441
-      internalID: 1687953914
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.hemCut_26
-      rect:
-        serializedVersion: 2
-        x: 3572
-        y: 8
-        width: 588
-        height: 432
-      alignment: 9
-      pivot: {x: 0.4659864, y: 0.015277778}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d6dba6a6baab4ef46814b5ba37b1c92e
-      internalID: -1629923585
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.hemCut_27
-      rect:
-        serializedVersion: 2
-        x: 4164
-        y: 8
-        width: 588
-        height: 432
-      alignment: 9
-      pivot: {x: 0.4642857, y: 0.0129629625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 479a138a2369e3841bbbd59d443a3f4a
-      internalID: -1716064921
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.hemCut_28
-      rect:
-        serializedVersion: 2
-        x: 4756
-        y: 8
-        width: 588
-        height: 432
+        y: 1538
+        width: 294
+        height: 216
       alignment: 9
       pivot: {x: 0.4659864, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b66e5026c0cc6e4ea25d4b29700cc0d
-      internalID: -1040384744
+      spriteID: d35a0f50ae6109b4587d7dc7c54dd242
+      internalID: 1099317750
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_29
+      name: utsushi.hemCut_23
       rect:
         serializedVersion: 2
-        x: 3704
-        y: 444
-        width: 592
-        height: 444
-      alignment: 9
-      pivot: {x: 0.46283785, y: 0.01036036}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5907b4b4771f4bf42b6e3bcf06c9925d
-      internalID: 118198156
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.hemCut_30
-      rect:
-        serializedVersion: 2
-        x: 4092
-        y: 920
-        width: 596
-        height: 452
+        x: 1188
+        y: 844
+        width: 298
+        height: 226
       alignment: 9
       pivot: {x: 0.45973155, y: 0.007964602}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20822524efda12b40b3c656f9c77378f
-      internalID: 1074570269
+      spriteID: 484d86ae31ee22441b9a8f50fc2e8abf
+      internalID: -816161523
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_31
+      name: utsushi.hemCut_24
       rect:
         serializedVersion: 2
-        x: 592
-        y: 896
-        width: 600
-        height: 476
+        x: 2
+        y: 844
+        width: 300
+        height: 238
       alignment: 9
       pivot: {x: 0.45666668, y: 0.009663866}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5c7503d4a0b7fd4faf25dd01bcf6dd3
-      internalID: -1386955796
+      spriteID: 478c4a8cf22d54643a023c176c6e9614
+      internalID: 1448938682
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_32
+      name: utsushi.hemCut_25
       rect:
         serializedVersion: 2
-        x: 3636
-        y: 1440
-        width: 588
-        height: 496
+        x: 574
+        y: 580
+        width: 294
+        height: 248
       alignment: 9
       pivot: {x: 0.4642857, y: 0.0072580646}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c890da25ea8289941a03f45b83c32f1c
-      internalID: 2080468759
+      spriteID: a5ef90c686f85db4bb9967a9dcd19d83
+      internalID: 2102009912
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_33
+      name: utsushi.hemCut_26
       rect:
         serializedVersion: 2
-        x: 2500
-        y: 1416
-        width: 572
-        height: 520
+        x: 2
+        y: 580
+        width: 286
+        height: 260
       alignment: 9
       pivot: {x: 0.47377622, y: 0.012692308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ace412712fcd1564186ef4f50273e38d
-      internalID: 711199517
+      spriteID: 0cbe8a7b3f65556418b9946b8be6d4b9
+      internalID: -721567706
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_34
+      name: utsushi.hemCut_27
       rect:
         serializedVersion: 2
-        x: 1480
-        y: 1400
-        width: 556
-        height: 536
+        x: 952
+        y: 292
+        width: 278
+        height: 268
       alignment: 9
       pivot: {x: 0.47841728, y: 0.006716418}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b46865e55b8bfe40a5ae3ebbf443afa
-      internalID: -1433486538
+      spriteID: b0085e7314d08a145982a2a0348c5281
+      internalID: -1880310332
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_35
+      name: utsushi.hemCut_28
       rect:
         serializedVersion: 2
-        x: 496
-        y: 1388
-        width: 524
-        height: 548
-      alignment: 9
-      pivot: {x: 0.4923664, y: 0.006569343}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 151f1edce2d613340ab7e3f7c61767b7
-      internalID: 1319986471
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.hemCut_36
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1376
-        width: 488
-        height: 560
+        x: 704
+        y: 292
+        width: 244
+        height: 280
       alignment: 9
       pivot: {x: 0.5081967, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15cdb11abc9cb9b4eb012a6432d0e679
-      internalID: 1529266499
+      spriteID: 56218c0aeb3c90e4eba9008db8792ce8
+      internalID: 1510780098
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_37
+      name: utsushi.hemCut_29
       rect:
         serializedVersion: 2
-        x: 3884
-        y: 1944
-        width: 476
-        height: 568
+        x: 1236
+        y: 2
+        width: 238
+        height: 284
       alignment: 9
       pivot: {x: 0.5042017, y: 0.009859155}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05e8c48395c8bd64fbbded136cec2605
-      internalID: -1732674364
+      spriteID: d423e2800e9c9c046b7ad9c1faeb7203
+      internalID: -1460669496
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_38
+      name: utsushi.hemCut_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1940
-        width: 468
-        height: 572
+        x: 998
+        y: 2
+        width: 234
+        height: 286
       alignment: 9
       pivot: {x: 0.50641024, y: 0.006293706}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fa589b43509e9934abaf97239f8e82e4
-      internalID: 196174461
+      spriteID: 5e7a67576a8b4244da5c1f886f482773
+      internalID: -769037432
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_39
+      name: utsushi.hemCut_31
       rect:
         serializedVersion: 2
-        x: 476
-        y: 1940
-        width: 480
-        height: 572
-      alignment: 9
-      pivot: {x: 0.5208333, y: 0.006293706}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 92964596f8831d94fb2d7f0d91d51f65
-      internalID: -1442975600
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.hemCut_40
-      rect:
-        serializedVersion: 2
-        x: 960
-        y: 1940
-        width: 488
-        height: 572
+        x: 502
+        y: 2
+        width: 244
+        height: 286
       alignment: 9
       pivot: {x: 0.52868855, y: 0.008041958}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ad8ceb920cd4c040b5dff4c3444657a
-      internalID: 1891312500
+      spriteID: 037bff3b8bc509443b298b70538718cf
+      internalID: -1600295574
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_41
+      name: utsushi.hemCut_32
       rect:
         serializedVersion: 2
-        x: 1452
-        y: 1940
-        width: 492
-        height: 572
+        x: 2
+        y: 2
+        width: 246
+        height: 286
       alignment: 9
       pivot: {x: 0.5243902, y: 0.008041958}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 634219180d3818a4fb0f7485b13aeb82
-      internalID: 52975246
+      spriteID: 3b244d78901880045823b678e12137a9
+      internalID: -1200610759
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_42
+      name: utsushi.hemCut_33
       rect:
         serializedVersion: 2
-        x: 1948
-        y: 1940
-        width: 492
-        height: 572
+        x: 252
+        y: 2
+        width: 246
+        height: 286
       alignment: 9
       pivot: {x: 0.51829267, y: 0.008041958}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85ae7dc2953d3574e8349dd2a07710fb
-      internalID: -1888326451
+      spriteID: 14b43c65d6583e3478c810233cb5d356
+      internalID: -350310600
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_43
+      name: utsushi.hemCut_34
       rect:
         serializedVersion: 2
-        x: 2444
-        y: 1940
-        width: 488
-        height: 572
+        x: 750
+        y: 2
+        width: 244
+        height: 286
       alignment: 9
       pivot: {x: 0.5081967, y: 0.006293706}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c4f322d456c5834ab9a4670b091cc7c
-      internalID: 568782180
+      spriteID: ac84a61e5b391674781375bfb5af57b6
+      internalID: 422906695
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: utsushi.hemCut_44
+      name: utsushi.hemCut_35
       rect:
         serializedVersion: 2
-        x: 2936
-        y: 1940
-        width: 480
-        height: 572
-      alignment: 9
-      pivot: {x: 0.49375, y: 0.006293706}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 64fe3728de79da1498972c27d341c551
-      internalID: -2021455477
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: utsushi.hemCut_45
-      rect:
-        serializedVersion: 2
-        x: 4364
-        y: 1944
-        width: 468
-        height: 568
+        x: 2
+        y: 292
+        width: 234
+        height: 284
       alignment: 9
       pivot: {x: 0.48504272, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,8 +910,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 81b8ee86a1b8794439dec7adee80d2af
-      internalID: 882887035
+      spriteID: bfba16891f6ab4e489b8342923e1b097
+      internalID: -1001016028
       vertices: []
       indices: 
       edges: []
@@ -1156,33 +949,23 @@ TextureImporter:
       utsushi.hemCut_16: 133174385
       utsushi.hemCut_17: 1547397028
       utsushi.hemCut_18: -1292262029
-      utsushi.hemCut_19: -1882676260
-      utsushi.hemCut_20: -188894663
-      utsushi.hemCut_21: -829660180
-      utsushi.hemCut_22: -549449162
-      utsushi.hemCut_23: 617407365
-      utsushi.hemCut_24: -718323976
-      utsushi.hemCut_25: 1687953914
-      utsushi.hemCut_26: -1629923585
-      utsushi.hemCut_27: -1716064921
-      utsushi.hemCut_28: -1040384744
-      utsushi.hemCut_29: 118198156
-      utsushi.hemCut_30: 1074570269
-      utsushi.hemCut_31: -1386955796
-      utsushi.hemCut_32: 2080468759
-      utsushi.hemCut_33: 711199517
-      utsushi.hemCut_34: -1433486538
-      utsushi.hemCut_35: 1319986471
-      utsushi.hemCut_36: 1529266499
-      utsushi.hemCut_37: -1732674364
-      utsushi.hemCut_38: 196174461
-      utsushi.hemCut_39: -1442975600
-      utsushi.hemCut_40: 1891312500
-      utsushi.hemCut_41: 52975246
-      utsushi.hemCut_42: -1888326451
-      utsushi.hemCut_43: 568782180
-      utsushi.hemCut_44: -2021455477
-      utsushi.hemCut_45: 882887035
+      utsushi.hemCut_19: 1781432785
+      utsushi.hemCut_20: 651674220
+      utsushi.hemCut_21: 934797740
+      utsushi.hemCut_22: 1099317750
+      utsushi.hemCut_23: -816161523
+      utsushi.hemCut_24: 1448938682
+      utsushi.hemCut_25: 2102009912
+      utsushi.hemCut_26: -721567706
+      utsushi.hemCut_27: -1880310332
+      utsushi.hemCut_28: 1510780098
+      utsushi.hemCut_29: -1460669496
+      utsushi.hemCut_30: -769037432
+      utsushi.hemCut_31: -1600295574
+      utsushi.hemCut_32: -1200610759
+      utsushi.hemCut_33: -350310600
+      utsushi.hemCut_34: 422906695
+      utsushi.hemCut_35: -1001016028
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

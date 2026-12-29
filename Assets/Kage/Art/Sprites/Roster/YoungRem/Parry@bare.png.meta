@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Parry@bare_00
       rect:
         serializedVersion: 2
-        x: 280
-        y: 1888
-        width: 264
-        height: 380
+        x: 2
+        y: 394
+        width: 132
+        height: 190
       alignment: 9
       pivot: {x: 0.49621212, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: Parry@bare_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1500
-        width: 268
-        height: 380
+        x: 2
+        y: 198
+        width: 134
+        height: 192
       alignment: 9
-      pivot: {x: 0.49626866, y: 0.007894737}
+      pivot: {x: 0.5, y: 0.013020833}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: Parry@bare_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2660
-        width: 268
-        height: 384
+        x: 2
+        y: 2
+        width: 136
+        height: 192
       alignment: 9
-      pivot: {x: 0.5, y: 0.013020833}
+      pivot: {x: 0.5036765, y: 0.013020833}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: Parry@bare_03
       rect:
         serializedVersion: 2
-        x: 276
-        y: 2660
-        width: 272
-        height: 384
+        x: 2
+        y: 588
+        width: 136
+        height: 188
       alignment: 9
-      pivot: {x: 0.5, y: 0.0078125}
+      pivot: {x: 0.5110294, y: 0.013297873}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: Parry@bare_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2272
-        width: 272
-        height: 384
+        x: 2
+        y: 780
+        width: 138
+        height: 186
       alignment: 9
-      pivot: {x: 0.5036765, y: 0.010416667}
+      pivot: {x: 0.5072464, y: 0.01344086}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Parry@bare_05
       rect:
         serializedVersion: 2
-        x: 280
-        y: 2272
-        width: 272
-        height: 384
+        x: 2
+        y: 970
+        width: 138
+        height: 184
       alignment: 9
-      pivot: {x: 0.5036765, y: 0.013020833}
+      pivot: {x: 0.51086956, y: 0.010869565}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: Parry@bare_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1884
-        width: 272
-        height: 384
+        x: 2
+        y: 1158
+        width: 138
+        height: 182
       alignment: 9
-      pivot: {x: 0.5036765, y: 0.015625}
+      pivot: {x: 0.51811594, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: Parry@bare_07
       rect:
         serializedVersion: 2
-        x: 276
-        y: 1500
-        width: 272
-        height: 380
+        x: 2
+        y: 1344
+        width: 138
+        height: 182
       alignment: 9
-      pivot: {x: 0.50735295, y: 0.013157895}
+      pivot: {x: 0.51811594, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -283,182 +296,6 @@ TextureImporter:
       bones: []
       spriteID: c64e61dd43102ee4fbf3b1783cd40f48
       internalID: 954508392
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Parry@bare_08
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1120
-        width: 272
-        height: 376
-      alignment: 9
-      pivot: {x: 0.5110294, y: 0.013297873}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: edc5a8d90a023514d8759b3f0de9eea9
-      internalID: -692992105
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Parry@bare_09
-      rect:
-        serializedVersion: 2
-        x: 280
-        y: 1124
-        width: 276
-        height: 372
-      alignment: 9
-      pivot: {x: 0.5072464, y: 0.008064516}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6f335b30c61344b4c8cfab0deedd1895
-      internalID: -1762442304
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Parry@bare_10
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 744
-        width: 276
-        height: 372
-      alignment: 9
-      pivot: {x: 0.5072464, y: 0.01344086}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f6098a0c37af0df489fdd9045512b564
-      internalID: -334675267
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Parry@bare_11
-      rect:
-        serializedVersion: 2
-        x: 284
-        y: 748
-        width: 276
-        height: 368
-      alignment: 9
-      pivot: {x: 0.51086956, y: 0.008152174}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3a6c413e03bd03d4eb5434f4f744d2b7
-      internalID: 1766513102
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Parry@bare_12
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 372
-        width: 276
-        height: 368
-      alignment: 9
-      pivot: {x: 0.51086956, y: 0.010869565}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c9b84bddd9d6f994e8922ab81831e081
-      internalID: -538812138
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Parry@bare_13
-      rect:
-        serializedVersion: 2
-        x: 284
-        y: 372
-        width: 276
-        height: 368
-      alignment: 9
-      pivot: {x: 0.51449275, y: 0.016304348}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8de210a5acf5cae4dbbbd5f96bd53e44
-      internalID: 1224998397
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Parry@bare_14
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 276
-        height: 364
-      alignment: 9
-      pivot: {x: 0.51811594, y: 0.010989011}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0c56f7f4503f0af46a4ba415ad9727e6
-      internalID: -1054240863
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Parry@bare_15
-      rect:
-        serializedVersion: 2
-        x: 284
-        y: 4
-        width: 276
-        height: 364
-      alignment: 9
-      pivot: {x: 0.51811594, y: 0.010989011}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 26a804c40ee21104d87b7a99dd8b0d98
-      internalID: 1641510158
       vertices: []
       indices: 
       edges: []
@@ -485,14 +322,6 @@ TextureImporter:
       Parry@bare_05: 566107914
       Parry@bare_06: -69236217
       Parry@bare_07: 954508392
-      Parry@bare_08: -692992105
-      Parry@bare_09: -1762442304
-      Parry@bare_10: -334675267
-      Parry@bare_11: 1766513102
-      Parry@bare_12: -538812138
-      Parry@bare_13: 1224998397
-      Parry@bare_14: -1054240863
-      Parry@bare_15: 1641510158
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

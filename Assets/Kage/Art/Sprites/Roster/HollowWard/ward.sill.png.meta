@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: ward.sill_00
       rect:
         serializedVersion: 2
-        x: 664
-        y: 1504
-        width: 648
-        height: 436
+        x: 666
+        y: 2
+        width: 324
+        height: 218
       alignment: 9
       pivot: {x: 0.38734567, y: 0.015137615}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: ward.sill_01
       rect:
         serializedVersion: 2
-        x: 3988
-        y: 1512
-        width: 648
-        height: 428
+        x: 2382
+        y: 2
+        width: 324
+        height: 214
       alignment: 9
       pivot: {x: 0.38271606, y: 0.015420561}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: ward.sill_02
       rect:
         serializedVersion: 2
-        x: 1480
-        y: 1088
-        width: 560
-        height: 408
+        x: 1498
+        y: 224
+        width: 214
+        height: 196
       alignment: 9
-      pivot: {x: 0.44464287, y: 0.01372549}
+      pivot: {x: 0.5817757, y: 0.011734694}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: ward.sill_03
       rect:
         serializedVersion: 2
-        x: 4296
-        y: 1104
-        width: 428
-        height: 392
+        x: 2474
+        y: 224
+        width: 212
+        height: 188
       alignment: 9
-      pivot: {x: 0.5817757, y: 0.011734694}
+      pivot: {x: 0.5849057, y: 0.0148936175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: ward.sill_04
       rect:
         serializedVersion: 2
-        x: 6236
-        y: 1120
-        width: 424
-        height: 376
+        x: 1550
+        y: 436
+        width: 250
+        height: 178
       alignment: 9
-      pivot: {x: 0.5849057, y: 0.0148936175}
+      pivot: {x: 0.644, y: 0.012921348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: ward.sill_05
       rect:
         serializedVersion: 2
-        x: 2296
-        y: 720
-        width: 500
-        height: 356
+        x: 818
+        y: 804
+        width: 318
+        height: 170
       alignment: 9
-      pivot: {x: 0.644, y: 0.012921348}
+      pivot: {x: 0.7154088, y: 0.019411765}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: ward.sill_06
       rect:
         serializedVersion: 2
-        x: 1628
-        y: 8
-        width: 636
-        height: 340
+        x: 1372
+        y: 804
+        width: 322
+        height: 166
       alignment: 9
-      pivot: {x: 0.7154088, y: 0.019411765}
+      pivot: {x: 0.7220497, y: 0.022891566}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: ward.sill_07
       rect:
         serializedVersion: 2
-        x: 2268
-        y: 12
-        width: 640
-        height: 336
+        x: 1698
+        y: 804
+        width: 324
+        height: 164
       alignment: 9
-      pivot: {x: 0.7203125, y: 0.019642858}
+      pivot: {x: 0.72376543, y: 0.02012195}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: ward.sill_08
       rect:
         serializedVersion: 2
-        x: 3372
-        y: 16
-        width: 644
-        height: 332
+        x: 2026
+        y: 804
+        width: 326
+        height: 162
       alignment: 9
-      pivot: {x: 0.7220497, y: 0.022891566}
+      pivot: {x: 0.72392637, y: 0.02654321}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: ward.sill_09
       rect:
         serializedVersion: 2
-        x: 4020
-        y: 20
-        width: 648
-        height: 328
+        x: 2356
+        y: 804
+        width: 328
+        height: 160
       alignment: 9
-      pivot: {x: 0.72376543, y: 0.02012195}
+      pivot: {x: 0.7210366, y: 0.026875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: ward.sill_10
       rect:
         serializedVersion: 2
-        x: 4672
-        y: 24
-        width: 652
-        height: 324
+        x: 1140
+        y: 804
+        width: 228
+        height: 168
       alignment: 9
-      pivot: {x: 0.72392637, y: 0.02654321}
+      pivot: {x: 0.5, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: ward.sill_11
       rect:
         serializedVersion: 2
-        x: 5328
-        y: 28
-        width: 656
-        height: 320
+        x: 770
+        y: 436
+        width: 386
+        height: 178
       alignment: 9
-      pivot: {x: 0.7210366, y: 0.026875}
+      pivot: {x: 0.3173575, y: 0.018539326}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: ward.sill_12
       rect:
         serializedVersion: 2
-        x: 5988
-        y: 32
-        width: 432
-        height: 316
+        x: 1804
+        y: 436
+        width: 398
+        height: 176
       alignment: 9
-      pivot: {x: 0.5810185, y: 0.030379746}
+      pivot: {x: 0.3316583, y: 0.01590909}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: ward.sill_13
       rect:
         serializedVersion: 2
-        x: 2912
-        y: 12
-        width: 456
-        height: 336
+        x: 2042
+        y: 626
+        width: 408
+        height: 172
       alignment: 9
-      pivot: {x: 0.5, y: 0.016666668}
+      pivot: {x: 0.35171568, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: ward.sill_14
       rect:
         serializedVersion: 2
-        x: 2800
-        y: 720
-        width: 772
-        height: 356
+        x: 800
+        y: 626
+        width: 410
+        height: 172
       alignment: 9
-      pivot: {x: 0.3173575, y: 0.018539326}
+      pivot: {x: 0.35365853, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: ward.sill_15
       rect:
         serializedVersion: 2
-        x: 4352
-        y: 724
-        width: 796
-        height: 352
+        x: 1214
+        y: 626
+        width: 410
+        height: 172
       alignment: 9
-      pivot: {x: 0.3316583, y: 0.01590909}
+      pivot: {x: 0.35609755, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: ward.sill_16
       rect:
         serializedVersion: 2
-        x: 5936
-        y: 728
-        width: 812
-        height: 348
+        x: 1628
+        y: 626
+        width: 410
+        height: 172
       alignment: 9
-      pivot: {x: 0.34236452, y: 0.013218391}
+      pivot: {x: 0.3597561, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: ward.sill_17
       rect:
         serializedVersion: 2
-        x: 2384
-        y: 356
-        width: 816
-        height: 344
+        x: 2
+        y: 804
+        width: 406
+        height: 172
       alignment: 9
-      pivot: {x: 0.35171568, y: 0.010465116}
+      pivot: {x: 0.3546798, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: ward.sill_18
       rect:
         serializedVersion: 2
-        x: 3204
-        y: 356
-        width: 820
-        height: 344
+        x: 412
+        y: 804
+        width: 402
+        height: 172
       alignment: 9
-      pivot: {x: 0.35365853, y: 0.010465116}
+      pivot: {x: 0.3482587, y: 0.010465116}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: ward.sill_19
       rect:
         serializedVersion: 2
-        x: 4028
-        y: 356
-        width: 820
-        height: 344
+        x: 2
+        y: 626
+        width: 398
+        height: 174
       alignment: 9
-      pivot: {x: 0.35609755, y: 0.010465116}
+      pivot: {x: 0.34296483, y: 0.018965518}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,142 +568,10 @@ TextureImporter:
       name: ward.sill_20
       rect:
         serializedVersion: 2
-        x: 4852
-        y: 356
-        width: 820
-        height: 344
-      alignment: 9
-      pivot: {x: 0.3597561, y: 0.010465116}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b0eb8c138e716b546a396eaa8f737e7b
-      internalID: 189510529
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.sill_21
-      rect:
-        serializedVersion: 2
-        x: 5676
-        y: 356
-        width: 816
-        height: 344
-      alignment: 9
-      pivot: {x: 0.35906863, y: 0.010465116}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7101c64ac2638b34c81ec0f35fbef728
-      internalID: 1366232990
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.sill_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 812
-        height: 344
-      alignment: 9
-      pivot: {x: 0.3546798, y: 0.010465116}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 96bdb9db67065d8429696e90fd3bb502
-      internalID: -1433991922
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.sill_23
-      rect:
-        serializedVersion: 2
-        x: 820
-        y: 4
-        width: 804
-        height: 344
-      alignment: 9
-      pivot: {x: 0.3482587, y: 0.010465116}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a82d01148592fc94a898a464b63c1877
-      internalID: -284329645
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.sill_24
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 352
-        width: 796
-        height: 348
-      alignment: 9
-      pivot: {x: 0.34296483, y: 0.018965518}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 44754472670173349a0ea2de4fe2e85d
-      internalID: 1342205539
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.sill_25
-      rect:
-        serializedVersion: 2
-        x: 804
-        y: 352
-        width: 788
-        height: 348
-      alignment: 9
-      pivot: {x: 0.3388325, y: 0.016091954}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ec1261282b5a27a4598dd72582d92138
-      internalID: -114540731
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.sill_26
-      rect:
-        serializedVersion: 2
-        x: 1596
-        y: 352
-        width: 784
-        height: 348
+        x: 404
+        y: 626
+        width: 392
+        height: 174
       alignment: 9
       pivot: {x: 0.3380102, y: 0.013218391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a50ac886896d10c4aafbaea639631ef1
-      internalID: -918675557
+      spriteID: 06b6b9a228f8b3a45ae2c2c7642e63d4
+      internalID: -1467453931
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_27
+      name: ward.sill_21
       rect:
         serializedVersion: 2
-        x: 5152
-        y: 724
-        width: 780
-        height: 352
+        x: 2206
+        y: 436
+        width: 390
+        height: 176
       alignment: 9
       pivot: {x: 0.33717948, y: 0.01875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6fc6cf95295736445b26fcae9ee498b6
-      internalID: -1985499428
+      spriteID: 5cee553d05dd46846a08f1b807532f5a
+      internalID: 1933544079
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_28
+      name: ward.sill_22
       rect:
         serializedVersion: 2
-        x: 3576
-        y: 720
-        width: 772
-        height: 356
+        x: 1160
+        y: 436
+        width: 386
+        height: 178
       alignment: 9
       pivot: {x: 0.33549222, y: 0.018539326}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7513dbce3935ae4fbe750b8def6c125
-      internalID: 1907557351
+      spriteID: bfd46206bd3ea2f4c894754e978831e1
+      internalID: 630129729
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_29
+      name: ward.sill_23
       rect:
         serializedVersion: 2
-        x: 1524
-        y: 716
-        width: 768
-        height: 360
+        x: 382
+        y: 436
+        width: 384
+        height: 180
       alignment: 9
       pivot: {x: 0.3346354, y: 0.015555556}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bbefabf5807f34c429652729ea62f85f
-      internalID: -69782293
+      spriteID: 152562e3b44c72849aa5c133c9b0e16d
+      internalID: 890088215
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_30
+      name: ward.sill_24
       rect:
         serializedVersion: 2
-        x: 760
-        y: 712
-        width: 760
-        height: 364
-      alignment: 9
-      pivot: {x: 0.33684212, y: 0.00989011}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ebb30e7d610fb8b48b5155976052a2cd
-      internalID: -1754859858
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.sill_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 704
-        width: 752
-        height: 372
+        x: 2
+        y: 436
+        width: 376
+        height: 186
       alignment: 9
       pivot: {x: 0.34042552, y: 0.015053763}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b1b08017fb6d5f94291be8a4ccc148cf
-      internalID: -1470786810
+      spriteID: b118780ebaacfa245b211e16abc9d2d5
+      internalID: -1959912921
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_32
+      name: ward.sill_25
       rect:
         serializedVersion: 2
-        x: 5484
-        y: 1116
-        width: 748
-        height: 380
+        x: 2096
+        y: 224
+        width: 374
+        height: 190
       alignment: 9
       pivot: {x: 0.34625667, y: 0.014736842}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc4b2fd413c98354199f9a03a3fd2cad
-      internalID: -385460815
+      spriteID: 52972f821834e9b4f9a3c8a26cb6265f
+      internalID: -936916299
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_33
+      name: ward.sill_26
       rect:
         serializedVersion: 2
-        x: 4728
-        y: 1108
-        width: 752
-        height: 388
+        x: 1716
+        y: 224
+        width: 376
+        height: 194
       alignment: 9
       pivot: {x: 0.35106382, y: 0.0092783505}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25c8989906d8b5045b1b7304ec68550d
-      internalID: -961387707
+      spriteID: 5df18997ea444d544b2070475aa332ba
+      internalID: 2041406526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_34
+      name: ward.sill_27
       rect:
         serializedVersion: 2
-        x: 3544
-        y: 1100
-        width: 748
-        height: 396
-      alignment: 9
-      pivot: {x: 0.35695186, y: 0.014141414}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 39c764de28a1b5e4cad7e4e2cfc4c4aa
-      internalID: -2124023483
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.sill_35
-      rect:
-        serializedVersion: 2
-        x: 2792
-        y: 1096
-        width: 748
-        height: 400
+        x: 1120
+        y: 224
+        width: 374
+        height: 200
       alignment: 9
       pivot: {x: 0.36229947, y: 0.009}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b83952a6fcee10144bd2764015d8411b
-      internalID: -1467917003
+      spriteID: d82fa66817e6037479f38c2c9fd662eb
+      internalID: 1617552090
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_36
+      name: ward.sill_28
       rect:
         serializedVersion: 2
-        x: 2044
-        y: 1088
-        width: 744
-        height: 408
+        x: 744
+        y: 224
+        width: 372
+        height: 204
       alignment: 9
       pivot: {x: 0.3669355, y: 0.016176471}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ec5c19a1ea2af9428b58dc75c58f65e
-      internalID: -1149658731
+      spriteID: 909b382d6a7120c46880a3ab7f230fa5
+      internalID: 1401573898
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_37
+      name: ward.sill_29
       rect:
         serializedVersion: 2
-        x: 736
-        y: 1084
-        width: 740
-        height: 412
+        x: 370
+        y: 224
+        width: 370
+        height: 206
       alignment: 9
       pivot: {x: 0.3716216, y: 0.013592233}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ac2d4b7049ee9d14eb93c2924ac244cd
-      internalID: 1488179524
+      spriteID: 26aceaa6ac6aa364aa93ba5158b04a45
+      internalID: 753175959
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_38
+      name: ward.sill_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1080
-        width: 728
-        height: 416
+        x: 2
+        y: 224
+        width: 364
+        height: 208
       alignment: 9
       pivot: {x: 0.37774727, y: 0.008653847}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd76c422477d51e479e1dbc0a6e04032
-      internalID: 2099512777
+      spriteID: 0f7313073c5a31e41b63d4750bcaf8b9
+      internalID: -1328232802
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_39
+      name: ward.sill_31
       rect:
         serializedVersion: 2
-        x: 6048
-        y: 1516
-        width: 720
-        height: 424
-      alignment: 9
-      pivot: {x: 0.38194445, y: 0.015566038}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0ab95d81e9480e24b84930bcf109a087
-      internalID: 458123990
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.sill_40
-      rect:
-        serializedVersion: 2
-        x: 4640
-        y: 1512
-        width: 708
-        height: 428
+        x: 1674
+        y: 2
+        width: 354
+        height: 214
       alignment: 9
       pivot: {x: 0.3855932, y: 0.015420561}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fbebc01bed15d9645a9f5241fb081d2b
-      internalID: -1221262461
+      spriteID: 11202f016e3813045bbea0ba0c84e055
+      internalID: -1240791806
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_41
+      name: ward.sill_32
       rect:
         serializedVersion: 2
-        x: 5352
-        y: 1512
-        width: 692
-        height: 428
+        x: 2032
+        y: 2
+        width: 346
+        height: 214
       alignment: 9
       pivot: {x: 0.3916185, y: 0.008411215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b17b6acc4ea635346aa02265336cbfaf
-      internalID: 1995700662
+      spriteID: 335625ab8bf11ab49875b6e056a3985d
+      internalID: -1326665337
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_42
+      name: ward.sill_33
       rect:
         serializedVersion: 2
-        x: 2636
-        y: 1508
-        width: 680
-        height: 432
+        x: 994
+        y: 2
+        width: 340
+        height: 216
       alignment: 9
       pivot: {x: 0.39411765, y: 0.0129629625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de41b25cfbccac14fa5334f04e85b4ed
-      internalID: -1879250503
+      spriteID: 8964d003e138a4545819b8900d81b6e4
+      internalID: -1277280577
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_43
+      name: ward.sill_34
       rect:
         serializedVersion: 2
-        x: 3320
-        y: 1508
-        width: 664
-        height: 432
+        x: 1338
+        y: 2
+        width: 332
+        height: 216
       alignment: 9
       pivot: {x: 0.4006024, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e91540db8c6d4e44e95de0b7221916b1
-      internalID: 499909866
+      spriteID: e52c37f46e16c5045a6a1126f8f040d3
+      internalID: 943363918
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_44
+      name: ward.sill_35
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 1504
-        width: 660
-        height: 436
+        x: 2
+        y: 2
+        width: 330
+        height: 218
       alignment: 9
       pivot: {x: 0.39848486, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f086ffb6f4f2a844ba99a7a910d6dca
-      internalID: 151500481
+      spriteID: 597b66453fb1f2f4191feaa7c5d0809e
+      internalID: -1206842573
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.sill_45
+      name: ward.sill_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1500
-        width: 656
-        height: 440
-      alignment: 9
-      pivot: {x: 0.39481708, y: 0.012727273}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b5516802a8f4a384c906f78f13f0ef6d
-      internalID: 2108449176
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.sill_46
-      rect:
-        serializedVersion: 2
-        x: 1980
-        y: 1504
-        width: 652
-        height: 436
+        x: 336
+        y: 2
+        width: 326
+        height: 218
       alignment: 9
       pivot: {x: 0.39263803, y: 0.010550459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,8 +932,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 45692247b7fd25744b509c331a413bf2
-      internalID: 1357001594
+      spriteID: fa896eb1c52e9e4408591bb920162feb
+      internalID: 1984322325
       vertices: []
       indices: 
       edges: []
@@ -1179,33 +972,23 @@ TextureImporter:
       ward.sill_17: 2058997350
       ward.sill_18: 1073502749
       ward.sill_19: 2001372467
-      ward.sill_20: 189510529
-      ward.sill_21: 1366232990
-      ward.sill_22: -1433991922
-      ward.sill_23: -284329645
-      ward.sill_24: 1342205539
-      ward.sill_25: -114540731
-      ward.sill_26: -918675557
-      ward.sill_27: -1985499428
-      ward.sill_28: 1907557351
-      ward.sill_29: -69782293
-      ward.sill_30: -1754859858
-      ward.sill_31: -1470786810
-      ward.sill_32: -385460815
-      ward.sill_33: -961387707
-      ward.sill_34: -2124023483
-      ward.sill_35: -1467917003
-      ward.sill_36: -1149658731
-      ward.sill_37: 1488179524
-      ward.sill_38: 2099512777
-      ward.sill_39: 458123990
-      ward.sill_40: -1221262461
-      ward.sill_41: 1995700662
-      ward.sill_42: -1879250503
-      ward.sill_43: 499909866
-      ward.sill_44: 151500481
-      ward.sill_45: 2108449176
-      ward.sill_46: 1357001594
+      ward.sill_20: -1467453931
+      ward.sill_21: 1933544079
+      ward.sill_22: 630129729
+      ward.sill_23: 890088215
+      ward.sill_24: -1959912921
+      ward.sill_25: -936916299
+      ward.sill_26: 2041406526
+      ward.sill_27: 1617552090
+      ward.sill_28: 1401573898
+      ward.sill_29: 753175959
+      ward.sill_30: -1328232802
+      ward.sill_31: -1240791806
+      ward.sill_32: -1326665337
+      ward.sill_33: -1277280577
+      ward.sill_34: 943363918
+      ward.sill_35: -1206842573
+      ward.sill_36: 1984322325
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

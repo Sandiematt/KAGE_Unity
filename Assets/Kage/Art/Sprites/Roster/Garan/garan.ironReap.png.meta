@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.ironReap_00
       rect:
         serializedVersion: 2
-        x: 2852
-        y: 1108
-        width: 384
-        height: 560
+        x: 998
+        y: 598
+        width: 192
+        height: 280
       alignment: 9
       pivot: {x: 0.41015625, y: 0.009553571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: garan.ironReap_01
       rect:
         serializedVersion: 2
-        x: 3240
-        y: 1108
-        width: 388
-        height: 560
+        x: 800
+        y: 598
+        width: 194
+        height: 280
       alignment: 9
-      pivot: {x: 0.41108248, y: 0.009553571}
+      pivot: {x: 0.41365978, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.ironReap_02
       rect:
         serializedVersion: 2
-        x: 3632
-        y: 1108
-        width: 388
-        height: 560
+        x: 400
+        y: 598
+        width: 196
+        height: 280
       alignment: 9
-      pivot: {x: 0.41365978, y: 0.011339285}
+      pivot: {x: 0.41709185, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.ironReap_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 536
-        width: 392
-        height: 560
+        x: 1194
+        y: 598
+        width: 196
+        height: 278
       alignment: 9
-      pivot: {x: 0.41709185, y: 0.011339285}
+      pivot: {x: 0.44005102, y: 0.007823741}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.ironReap_04
       rect:
         serializedVersion: 2
-        x: 1208
-        y: 540
-        width: 392
-        height: 556
+        x: 2
+        y: 884
+        width: 256
+        height: 268
       alignment: 9
-      pivot: {x: 0.44005102, y: 0.007823741}
+      pivot: {x: 0.58496094, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.ironReap_05
       rect:
         serializedVersion: 2
-        x: 3160
-        y: 560
-        width: 512
-        height: 536
+        x: 262
+        y: 884
+        width: 292
+        height: 266
       alignment: 9
-      pivot: {x: 0.58496094, y: 0.00625}
+      pivot: {x: 0.64297944, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.ironReap_06
       rect:
         serializedVersion: 2
-        x: 3676
-        y: 564
-        width: 584
-        height: 532
+        x: 558
+        y: 884
+        width: 286
+        height: 264
       alignment: 9
-      pivot: {x: 0.64297944, y: 0.010056391}
+      pivot: {x: 0.6354895, y: 0.010132575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.ironReap_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 576
-        height: 528
+        x: 848
+        y: 884
+        width: 282
+        height: 262
       alignment: 9
-      pivot: {x: 0.6397569, y: 0.006344697}
+      pivot: {x: 0.6320922, y: 0.008301526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.ironReap_08
       rect:
         serializedVersion: 2
-        x: 584
-        y: 4
-        width: 572
-        height: 528
+        x: 1134
+        y: 884
+        width: 278
+        height: 262
       alignment: 9
-      pivot: {x: 0.6354895, y: 0.010132575}
+      pivot: {x: 0.6303957, y: 0.008301526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.ironReap_09
       rect:
         serializedVersion: 2
-        x: 1160
-        y: 8
-        width: 564
-        height: 524
+        x: 1416
+        y: 884
+        width: 270
+        height: 262
       alignment: 9
-      pivot: {x: 0.6320922, y: 0.008301526}
+      pivot: {x: 0.6212963, y: 0.010209924}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.ironReap_10
       rect:
         serializedVersion: 2
-        x: 1728
-        y: 8
-        width: 556
-        height: 524
+        x: 1690
+        y: 884
+        width: 254
+        height: 262
       alignment: 9
-      pivot: {x: 0.6303957, y: 0.008301526}
+      pivot: {x: 0.59744096, y: 0.010209924}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.ironReap_11
       rect:
         serializedVersion: 2
-        x: 2288
-        y: 8
-        width: 552
-        height: 524
+        x: 1948
+        y: 884
+        width: 198
+        height: 262
       alignment: 9
-      pivot: {x: 0.6240942, y: 0.008301526}
+      pivot: {x: 0.5012626, y: 0.00639313}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.ironReap_12
       rect:
         serializedVersion: 2
-        x: 2844
-        y: 8
-        width: 540
-        height: 524
+        x: 1786
+        y: 598
+        width: 194
+        height: 270
       alignment: 9
-      pivot: {x: 0.6212963, y: 0.010209924}
+      pivot: {x: 0.54252577, y: 0.011759259}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.ironReap_13
       rect:
         serializedVersion: 2
-        x: 3388
-        y: 8
-        width: 508
-        height: 524
+        x: 520
+        y: 2
+        width: 210
+        height: 294
       alignment: 9
-      pivot: {x: 0.59744096, y: 0.010209924}
+      pivot: {x: 0.50595236, y: 0.00909864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.ironReap_14
       rect:
         serializedVersion: 2
-        x: 3900
-        y: 8
-        width: 396
-        height: 524
+        x: 2
+        y: 2
+        width: 246
+        height: 300
       alignment: 9
-      pivot: {x: 0.5012626, y: 0.00639313}
+      pivot: {x: 0.42174795, y: 0.010583334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.ironReap_15
       rect:
         serializedVersion: 2
-        x: 2768
-        y: 556
-        width: 388
-        height: 540
+        x: 252
+        y: 2
+        width: 264
+        height: 296
       alignment: 9
-      pivot: {x: 0.54252577, y: 0.011759259}
+      pivot: {x: 0.3873106, y: 0.010726351}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.ironReap_16
       rect:
         serializedVersion: 2
-        x: 1232
-        y: 1104
-        width: 404
-        height: 564
+        x: 1322
+        y: 2
+        width: 254
+        height: 290
       alignment: 9
-      pivot: {x: 0.5136139, y: 0.007712766}
+      pivot: {x: 0.38484251, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.ironReap_17
       rect:
         serializedVersion: 2
-        x: 1032
-        y: 2268
-        width: 420
-        height: 588
+        x: 1762
+        y: 2
+        width: 250
+        height: 288
       alignment: 9
-      pivot: {x: 0.50595236, y: 0.00909864}
+      pivot: {x: 0.391, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.ironReap_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2256
-        width: 492
-        height: 600
+        x: 398
+        y: 306
+        width: 244
+        height: 286
       alignment: 9
-      pivot: {x: 0.42174795, y: 0.010583334}
+      pivot: {x: 0.40061477, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.ironReap_19
       rect:
         serializedVersion: 2
-        x: 500
-        y: 2264
-        width: 528
-        height: 592
+        x: 646
+        y: 306
+        width: 238
+        height: 286
       alignment: 9
-      pivot: {x: 0.3873106, y: 0.010726351}
+      pivot: {x: 0.4107143, y: 0.007604895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,142 +568,10 @@ TextureImporter:
       name: garan.ironReap_20
       rect:
         serializedVersion: 2
-        x: 2236
-        y: 2272
-        width: 528
-        height: 584
-      alignment: 9
-      pivot: {x: 0.37973484, y: 0.00744863}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 76bcc81b885eaf344828d119864d13fe
-      internalID: 806968223
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.ironReap_21
-      rect:
-        serializedVersion: 2
-        x: 3560
-        y: 2276
-        width: 508
-        height: 580
-      alignment: 9
-      pivot: {x: 0.38484251, y: 0.009224138}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0a51be737cbad6a42afd133f73be5f8f
-      internalID: -356021390
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.ironReap_22
-      rect:
-        serializedVersion: 2
-        x: 740
-        y: 1676
-        width: 500
-        height: 576
-      alignment: 9
-      pivot: {x: 0.391, y: 0.007552083}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7d8599a4c14afd74ca48921784155539
-      internalID: -572016589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.ironReap_23
-      rect:
-        serializedVersion: 2
-        x: 2028
-        y: 1680
-        width: 488
-        height: 572
-      alignment: 9
-      pivot: {x: 0.40061477, y: 0.0058566434}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d6151f8d4b47be849a9ee618a0c13cf8
-      internalID: 27165434
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.ironReap_24
-      rect:
-        serializedVersion: 2
-        x: 2520
-        y: 1680
-        width: 476
-        height: 572
-      alignment: 9
-      pivot: {x: 0.4107143, y: 0.007604895}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fd14f90206b3f4141a61d7746d938640
-      internalID: -253054360
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.ironReap_25
-      rect:
-        serializedVersion: 2
-        x: 3000
-        y: 1680
-        width: 460
-        height: 572
-      alignment: 9
-      pivot: {x: 0.425, y: 0.011101399}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2e6fa1c6fb0bb3d459dc6f959dc49fa0
-      internalID: -747064355
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.ironReap_26
-      rect:
-        serializedVersion: 2
-        x: 3840
-        y: 1684
-        width: 440
-        height: 568
+        x: 1078
+        y: 306
+        width: 220
+        height: 284
       alignment: 9
       pivot: {x: 0.44204545, y: 0.009419014}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98e01d50b7ce3704eab35454172aa913
-      internalID: 797155145
+      spriteID: 4254498cf1d9d6b408bb41539c8b5853
+      internalID: -767679926
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_27
+      name: garan.ironReap_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1100
-        width: 424
-        height: 568
+        x: 1302
+        y: 306
+        width: 212
+        height: 284
       alignment: 9
       pivot: {x: 0.4587264, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c3ab07cfa828ad4ba6f3144b8d1c513
-      internalID: 816288153
+      spriteID: b1a94f94a8fc4f84ba1b9447d2acd794
+      internalID: 1310363935
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_28
+      name: garan.ironReap_22
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 1104
-        width: 412
-        height: 564
+        x: 1940
+        y: 306
+        width: 206
+        height: 282
       alignment: 9
       pivot: {x: 0.4696602, y: 0.007712766}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3d3542d2fa015e348aacbae691db6096
-      internalID: 1005148873
+      spriteID: e2297524397a37243b93f7d747e7ab29
+      internalID: -129026562
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_29
+      name: garan.ironReap_23
       rect:
         serializedVersion: 2
-        x: 400
-        y: 536
-        width: 392
-        height: 560
+        x: 600
+        y: 598
+        width: 196
+        height: 280
       alignment: 9
       pivot: {x: 0.49362245, y: 0.007767857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9645a67e45bac741a48f4f03b070906
-      internalID: -293457071
+      spriteID: 4c36643aafdbcbf4aaa81af784b54558
+      internalID: 1978030628
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_30
+      name: garan.ironReap_24
       rect:
         serializedVersion: 2
-        x: 1604
-        y: 540
-        width: 384
-        height: 556
-      alignment: 9
-      pivot: {x: 0.49609375, y: 0.011420864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cf69289f9e18e2049a26d9207aed787e
-      internalID: -789999473
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.ironReap_31
-      rect:
-        serializedVersion: 2
-        x: 1992
-        y: 544
-        width: 396
-        height: 552
+        x: 1394
+        y: 598
+        width: 198
+        height: 276
       alignment: 9
       pivot: {x: 0.4709596, y: 0.0060688406}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8112a4f91c8df6746baf9d6750801572
-      internalID: 1176846834
+      spriteID: fc0552826b585b145ae05db42ddad515
+      internalID: 1033069782
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_32
+      name: garan.ironReap_25
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 1104
-        width: 416
-        height: 564
+        x: 1728
+        y: 306
+        width: 208
+        height: 282
       alignment: 9
       pivot: {x: 0.5108173, y: 0.0059397165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b15d3bb83fa40054fa9085510cb457dc
-      internalID: -130173129
+      spriteID: c3e5ce4a48a6b2442ae81e2715acdf07
+      internalID: -803000941
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_33
+      name: garan.ironReap_26
       rect:
         serializedVersion: 2
-        x: 2768
-        y: 2272
-        width: 416
-        height: 584
+        x: 922
+        y: 2
+        width: 208
+        height: 292
       alignment: 9
       pivot: {x: 0.55649036, y: 0.010873288}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ad73cbc156004947af36519f4eab80d
-      internalID: 1226295928
+      spriteID: 5cb4a45ff1b010e48a9c32de603ba9cb
+      internalID: -994851376
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_34
+      name: garan.ironReap_27
       rect:
         serializedVersion: 2
-        x: 1456
-        y: 2268
-        width: 404
-        height: 588
-      alignment: 9
-      pivot: {x: 0.5977723, y: 0.0107993195}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dc80e4e12b12ad84795d0f1bfb5c20df
-      internalID: -1205693609
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.ironReap_35
-      rect:
-        serializedVersion: 2
-        x: 432
-        y: 1100
-        width: 412
-        height: 568
+        x: 1518
+        y: 306
+        width: 206
+        height: 284
       alignment: 9
       pivot: {x: 0.6031553, y: 0.0058978875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dd9d409bf770c2e46926ecedb0b0591e
-      internalID: 1926598579
+      spriteID: 5d271aa1e175e9248af0e3a293fbee1a
+      internalID: 114780054
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_36
+      name: garan.ironReap_28
       rect:
         serializedVersion: 2
-        x: 796
-        y: 536
-        width: 408
-        height: 560
+        x: 192
+        y: 598
+        width: 204
+        height: 280
       alignment: 9
       pivot: {x: 0.5747549, y: 0.007767857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 526275b530789f74791254164fc62659
-      internalID: 1585261565
+      spriteID: a292885b994c14247830bbd94a3ed626
+      internalID: 324059580
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_37
+      name: garan.ironReap_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1672
-        width: 356
-        height: 580
+        x: 1580
+        y: 2
+        width: 178
+        height: 290
       alignment: 9
       pivot: {x: 0.5042135, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3df3839b345dd53429e0c2f35631cda8
-      internalID: 1881701787
+      spriteID: 190fee5e7e8aebf4ebee1c8effcec9ef
+      internalID: -137747421
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_38
+      name: garan.ironReap_30
       rect:
         serializedVersion: 2
-        x: 1864
-        y: 2268
-        width: 368
-        height: 588
+        x: 734
+        y: 2
+        width: 184
+        height: 294
       alignment: 9
       pivot: {x: 0.5013587, y: 0.007397959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd0e2f1fb386f5647bf57522d05de205
-      internalID: -1480345858
+      spriteID: de417566492199b48b000a010cfd05d6
+      internalID: 324892173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_39
+      name: garan.ironReap_31
       rect:
         serializedVersion: 2
-        x: 3188
-        y: 2272
-        width: 368
-        height: 584
+        x: 1134
+        y: 2
+        width: 184
+        height: 292
       alignment: 9
       pivot: {x: 0.4986413, y: 0.009160959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 43ad091b064d219449d886cf9f560fa9
-      internalID: -434990823
+      spriteID: 1329f700316a1284eb5e0fdf0056ae17
+      internalID: -2026551160
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_40
+      name: garan.ironReap_32
       rect:
         serializedVersion: 2
-        x: 364
-        y: 1672
-        width: 372
-        height: 580
-      alignment: 9
-      pivot: {x: 0.4905914, y: 0.009224138}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 11c7039ef90f6dd479c0fe6494a76000
-      internalID: 1129185056
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.ironReap_41
-      rect:
-        serializedVersion: 2
-        x: 3464
-        y: 1680
-        width: 372
-        height: 572
+        x: 888
+        y: 306
+        width: 186
+        height: 286
       alignment: 9
       pivot: {x: 0.48521507, y: 0.009353147}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 403c35d2ea3bb9d4c883a58ea331adb5
-      internalID: -1242677508
+      spriteID: 4284a114963dee94fb607a78c22c5715
+      internalID: 1688690242
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_42
+      name: garan.ironReap_33
       rect:
         serializedVersion: 2
-        x: 2392
-        y: 548
-        width: 372
-        height: 548
+        x: 1596
+        y: 598
+        width: 186
+        height: 274
       alignment: 9
       pivot: {x: 0.4341398, y: 0.007937957}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a72d7f8ed89ee344cb2e6f938f20ddd1
-      internalID: 863988539
+      spriteID: 5271be7ac47dfdf499cc816301398a52
+      internalID: 139943680
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_43
+      name: garan.ironReap_34
       rect:
         serializedVersion: 2
-        x: 2476
-        y: 1104
-        width: 372
-        height: 564
+        x: 2
+        y: 598
+        width: 186
+        height: 282
       alignment: 9
       pivot: {x: 0.40188172, y: 0.011258866}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5222c6198e7e8fe4f8a11a4ebef014da
-      internalID: -585280935
+      spriteID: a3025fb125ee82048adbc3d045e16967
+      internalID: -2137569604
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_44
+      name: garan.ironReap_35
       rect:
         serializedVersion: 2
-        x: 848
-        y: 1100
-        width: 380
-        height: 568
-      alignment: 9
-      pivot: {x: 0.40131578, y: 0.009419014}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6c3e411fccd662749b92dd96fb069f69
-      internalID: 1569972024
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.ironReap_45
-      rect:
-        serializedVersion: 2
-        x: 1244
-        y: 1676
-        width: 388
-        height: 576
+        x: 2
+        y: 306
+        width: 194
+        height: 288
       alignment: 9
       pivot: {x: 0.42139176, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18b94e66feb841b499480b11b9513f56
-      internalID: 34108316
+      spriteID: f1130b53b08517c488fd08bdaa0a298e
+      internalID: 250275162
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.ironReap_46
+      name: garan.ironReap_36
       rect:
         serializedVersion: 2
-        x: 1636
-        y: 1676
-        width: 388
-        height: 576
+        x: 200
+        y: 306
+        width: 194
+        height: 288
       alignment: 9
       pivot: {x: 0.43427834, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,8 +932,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6abefb5b4307971419afb67071980afb
-      internalID: 1181075632
+      spriteID: 346266d26207c9e4e976eb8cf1d5e94e
+      internalID: -1981748440
       vertices: []
       indices: 
       edges: []
@@ -1179,33 +972,23 @@ TextureImporter:
       garan.ironReap_17: -1798906274
       garan.ironReap_18: 9400033
       garan.ironReap_19: 449842263
-      garan.ironReap_20: 806968223
-      garan.ironReap_21: -356021390
-      garan.ironReap_22: -572016589
-      garan.ironReap_23: 27165434
-      garan.ironReap_24: -253054360
-      garan.ironReap_25: -747064355
-      garan.ironReap_26: 797155145
-      garan.ironReap_27: 816288153
-      garan.ironReap_28: 1005148873
-      garan.ironReap_29: -293457071
-      garan.ironReap_30: -789999473
-      garan.ironReap_31: 1176846834
-      garan.ironReap_32: -130173129
-      garan.ironReap_33: 1226295928
-      garan.ironReap_34: -1205693609
-      garan.ironReap_35: 1926598579
-      garan.ironReap_36: 1585261565
-      garan.ironReap_37: 1881701787
-      garan.ironReap_38: -1480345858
-      garan.ironReap_39: -434990823
-      garan.ironReap_40: 1129185056
-      garan.ironReap_41: -1242677508
-      garan.ironReap_42: 863988539
-      garan.ironReap_43: -585280935
-      garan.ironReap_44: 1569972024
-      garan.ironReap_45: 34108316
-      garan.ironReap_46: 1181075632
+      garan.ironReap_20: -767679926
+      garan.ironReap_21: 1310363935
+      garan.ironReap_22: -129026562
+      garan.ironReap_23: 1978030628
+      garan.ironReap_24: 1033069782
+      garan.ironReap_25: -803000941
+      garan.ironReap_26: -994851376
+      garan.ironReap_27: 114780054
+      garan.ironReap_28: 324059580
+      garan.ironReap_29: -137747421
+      garan.ironReap_30: 324892173
+      garan.ironReap_31: -2026551160
+      garan.ironReap_32: 1688690242
+      garan.ironReap_33: 139943680
+      garan.ironReap_34: -2137569604
+      garan.ironReap_35: 250275162
+      garan.ironReap_36: -1981748440
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

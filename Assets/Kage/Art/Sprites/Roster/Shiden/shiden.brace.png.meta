@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shiden.brace_00
       rect:
         serializedVersion: 2
-        x: 1048
-        y: 5344
-        width: 512
-        height: 596
+        x: 528
+        y: 2
+        width: 256
+        height: 298
       alignment: 9
       pivot: {x: 0.5126953, y: 0.004949664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: shiden.brace_01
       rect:
         serializedVersion: 2
-        x: 2084
-        y: 5352
-        width: 548
-        height: 588
+        x: 1048
+        y: 2
+        width: 296
+        height: 284
       alignment: 9
-      pivot: {x: 0.4808394, y: 0.008418367}
+      pivot: {x: 0.44679055, y: 0.008714789}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: shiden.brace_02
       rect:
         serializedVersion: 2
-        x: 3152
-        y: 5372
-        width: 592
-        height: 568
+        x: 1870
+        y: 2
+        width: 318
+        height: 270
       alignment: 9
-      pivot: {x: 0.44679055, y: 0.008714789}
+      pivot: {x: 0.41745284, y: 0.009166666}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: shiden.brace_03
       rect:
         serializedVersion: 2
-        x: 524
-        y: 4792
-        width: 636
-        height: 540
+        x: 2
+        y: 308
+        width: 334
+        height: 256
       alignment: 9
-      pivot: {x: 0.41745284, y: 0.009166666}
+      pivot: {x: 0.3974551, y: 0.011621093}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shiden.brace_04
       rect:
         serializedVersion: 2
-        x: 2276
-        y: 4820
-        width: 668
-        height: 512
+        x: 636
+        y: 308
+        width: 340
+        height: 246
       alignment: 9
-      pivot: {x: 0.3974551, y: 0.011621093}
+      pivot: {x: 0.38897058, y: 0.012093496}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shiden.brace_05
       rect:
         serializedVersion: 2
-        x: 4128
-        y: 4840
-        width: 680
-        height: 492
+        x: 980
+        y: 308
+        width: 342
+        height: 242
       alignment: 9
-      pivot: {x: 0.38897058, y: 0.012093496}
+      pivot: {x: 0.3896199, y: 0.008161157}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: shiden.brace_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4292
-        width: 684
-        height: 488
+        x: 1326
+        y: 308
+        width: 342
+        height: 240
       alignment: 9
-      pivot: {x: 0.3896199, y: 0.012192623}
+      pivot: {x: 0.3896199, y: 0.0061458335}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: shiden.brace_07
       rect:
         serializedVersion: 2
-        x: 692
-        y: 4296
-        width: 684
-        height: 484
+        x: 350
+        y: 568
+        width: 342
+        height: 238
       alignment: 9
-      pivot: {x: 0.3896199, y: 0.008161157}
+      pivot: {x: 0.3896199, y: 0.006197479}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shiden.brace_08
       rect:
         serializedVersion: 2
-        x: 1380
-        y: 4300
-        width: 684
-        height: 480
+        x: 696
+        y: 568
+        width: 342
+        height: 238
       alignment: 9
-      pivot: {x: 0.3896199, y: 0.0061458335}
+      pivot: {x: 0.3896199, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shiden.brace_09
       rect:
         serializedVersion: 2
-        x: 3984
-        y: 4304
-        width: 684
-        height: 476
+        x: 1732
+        y: 1290
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.3896199, y: 0.006197479}
+      pivot: {x: 0.39191177, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shiden.brace_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3812
-        width: 684
-        height: 476
+        x: 2076
+        y: 1290
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.3896199, y: 0.0125}
+      pivot: {x: 0.39191177, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shiden.brace_11
       rect:
         serializedVersion: 2
-        x: 2080
-        y: 3816
-        width: 680
-        height: 472
+        x: 2420
+        y: 1290
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.39191177, y: 0.008368644}
+      pivot: {x: 0.39191177, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,10 +392,10 @@ TextureImporter:
       name: shiden.brace_12
       rect:
         serializedVersion: 2
-        x: 2764
-        y: 3816
-        width: 680
-        height: 472
+        x: 2
+        y: 1530
+        width: 340
+        height: 236
       alignment: 9
       pivot: {x: 0.39191177, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -401,10 +414,10 @@ TextureImporter:
       name: shiden.brace_13
       rect:
         serializedVersion: 2
-        x: 3448
-        y: 3816
-        width: 680
-        height: 472
+        x: 346
+        y: 1530
+        width: 340
+        height: 236
       alignment: 9
       pivot: {x: 0.39191177, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -423,12 +436,12 @@ TextureImporter:
       name: shiden.brace_14
       rect:
         serializedVersion: 2
-        x: 4132
-        y: 3816
-        width: 680
-        height: 472
+        x: 690
+        y: 1530
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.39191177, y: 0.010487288}
+      pivot: {x: 0.39044118, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: shiden.brace_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3336
-        width: 680
-        height: 472
+        x: 1034
+        y: 1530
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.39191177, y: 0.010487288}
+      pivot: {x: 0.39044118, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: shiden.brace_16
       rect:
         serializedVersion: 2
-        x: 688
-        y: 3336
-        width: 680
-        height: 472
+        x: 1378
+        y: 1530
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.39191177, y: 0.010487288}
+      pivot: {x: 0.39044118, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: shiden.brace_17
       rect:
         serializedVersion: 2
-        x: 1372
-        y: 3336
-        width: 680
-        height: 472
+        x: 1722
+        y: 1530
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.39191177, y: 0.010487288}
+      pivot: {x: 0.39044118, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,10 +524,10 @@ TextureImporter:
       name: shiden.brace_18
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 3336
-        width: 680
-        height: 472
+        x: 2066
+        y: 1530
+        width: 340
+        height: 236
       alignment: 9
       pivot: {x: 0.39044118, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -533,10 +546,10 @@ TextureImporter:
       name: shiden.brace_19
       rect:
         serializedVersion: 2
-        x: 2740
-        y: 3336
-        width: 680
-        height: 472
+        x: 2410
+        y: 1530
+        width: 340
+        height: 236
       alignment: 9
       pivot: {x: 0.39044118, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -555,10 +568,10 @@ TextureImporter:
       name: shiden.brace_20
       rect:
         serializedVersion: 2
-        x: 3424
-        y: 3336
-        width: 680
-        height: 472
+        x: 2
+        y: 1770
+        width: 340
+        height: 236
       alignment: 9
       pivot: {x: 0.39044118, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -577,10 +590,10 @@ TextureImporter:
       name: shiden.brace_21
       rect:
         serializedVersion: 2
-        x: 4108
-        y: 3336
-        width: 680
-        height: 472
+        x: 346
+        y: 1770
+        width: 340
+        height: 236
       alignment: 9
       pivot: {x: 0.39044118, y: 0.010487288}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -599,12 +612,12 @@ TextureImporter:
       name: shiden.brace_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2860
-        width: 680
-        height: 472
+        x: 690
+        y: 1770
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.39044118, y: 0.010487288}
+      pivot: {x: 0.39044118, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: shiden.brace_23
       rect:
         serializedVersion: 2
-        x: 688
-        y: 2860
-        width: 680
-        height: 472
+        x: 1034
+        y: 1770
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.39044118, y: 0.010487288}
+      pivot: {x: 0.39044118, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,10 +656,10 @@ TextureImporter:
       name: shiden.brace_24
       rect:
         serializedVersion: 2
-        x: 1372
-        y: 2860
-        width: 680
-        height: 472
+        x: 1378
+        y: 1770
+        width: 340
+        height: 236
       alignment: 9
       pivot: {x: 0.39044118, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -665,12 +678,12 @@ TextureImporter:
       name: shiden.brace_25
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 2860
-        width: 680
-        height: 472
+        x: 350
+        y: 810
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.39044118, y: 0.008368644}
+      pivot: {x: 0.3881579, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: shiden.brace_26
       rect:
         serializedVersion: 2
-        x: 2740
-        y: 2860
-        width: 680
-        height: 472
+        x: 1722
+        y: 1770
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.39044118, y: 0.010487288}
+      pivot: {x: 0.38897058, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: shiden.brace_27
       rect:
         serializedVersion: 2
-        x: 3424
-        y: 2860
-        width: 680
-        height: 472
+        x: 2066
+        y: 1770
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.39044118, y: 0.010487288}
+      pivot: {x: 0.38897058, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: shiden.brace_28
       rect:
         serializedVersion: 2
-        x: 4108
-        y: 2860
-        width: 680
-        height: 472
+        x: 2410
+        y: 1770
+        width: 340
+        height: 236
       alignment: 9
-      pivot: {x: 0.39044118, y: 0.010487288}
+      pivot: {x: 0.38897058, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: shiden.brace_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2384
-        width: 680
-        height: 472
+        x: 696
+        y: 810
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.39044118, y: 0.008368644}
+      pivot: {x: 0.3866959, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: shiden.brace_30
       rect:
         serializedVersion: 2
-        x: 688
-        y: 2384
-        width: 680
-        height: 472
+        x: 1042
+        y: 810
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.39044118, y: 0.008368644}
+      pivot: {x: 0.3866959, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +810,12 @@ TextureImporter:
       name: shiden.brace_31
       rect:
         serializedVersion: 2
-        x: 1372
-        y: 2384
-        width: 680
-        height: 472
+        x: 1388
+        y: 810
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.39044118, y: 0.008368644}
+      pivot: {x: 0.3866959, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +832,12 @@ TextureImporter:
       name: shiden.brace_32
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 2384
-        width: 680
-        height: 472
+        x: 1734
+        y: 810
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.39044118, y: 0.008368644}
+      pivot: {x: 0.3866959, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -841,12 +854,12 @@ TextureImporter:
       name: shiden.brace_33
       rect:
         serializedVersion: 2
-        x: 2740
-        y: 2384
-        width: 684
-        height: 472
+        x: 2080
+        y: 810
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.3881579, y: 0.008368644}
+      pivot: {x: 0.3866959, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -863,12 +876,12 @@ TextureImporter:
       name: shiden.brace_34
       rect:
         serializedVersion: 2
-        x: 3428
-        y: 2384
-        width: 680
-        height: 472
+        x: 2426
+        y: 810
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.38897058, y: 0.008368644}
+      pivot: {x: 0.3866959, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -885,12 +898,12 @@ TextureImporter:
       name: shiden.brace_35
       rect:
         serializedVersion: 2
-        x: 4112
-        y: 2384
-        width: 680
-        height: 472
+        x: 2
+        y: 1050
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.38897058, y: 0.008368644}
+      pivot: {x: 0.3866959, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -907,20 +920,20 @@ TextureImporter:
       name: shiden.brace_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1908
-        width: 680
-        height: 472
+        x: 348
+        y: 1050
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.38897058, y: 0.008368644}
+      pivot: {x: 0.3866959, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 288482bcf1334cb4ca7afea941769331
-      internalID: -932031075
+      spriteID: c8d69beccec2dd943b63cccd66ef752a
+      internalID: 998443329
       vertices: []
       indices: 
       edges: []
@@ -929,20 +942,20 @@ TextureImporter:
       name: shiden.brace_37
       rect:
         serializedVersion: 2
-        x: 688
-        y: 1908
-        width: 680
-        height: 472
+        x: 694
+        y: 1050
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.38897058, y: 0.008368644}
+      pivot: {x: 0.3866959, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b953058f2abb9424497b5d677d6f6163
-      internalID: 572338238
+      spriteID: 43f4ffc40c22e3548a5c2473e164e3d0
+      internalID: -1448486254
       vertices: []
       indices: 
       edges: []
@@ -951,20 +964,20 @@ TextureImporter:
       name: shiden.brace_38
       rect:
         serializedVersion: 2
-        x: 1372
-        y: 1908
-        width: 684
-        height: 472
+        x: 1040
+        y: 1050
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.3852339, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f844927bbe2ef2408d6494e8db0e26e
-      internalID: 2054584897
+      spriteID: dd83921a98906954eaaadd50dc0e84ac
+      internalID: -741106805
       vertices: []
       indices: 
       edges: []
@@ -973,20 +986,20 @@ TextureImporter:
       name: shiden.brace_39
       rect:
         serializedVersion: 2
-        x: 2060
-        y: 1908
-        width: 684
-        height: 472
+        x: 1386
+        y: 1050
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.3852339, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 86865e5e2284bb046a95400ac497035f
-      internalID: 895282872
+      spriteID: 3ee7bebe51cb1e4459582c693d075ab6
+      internalID: 582130720
       vertices: []
       indices: 
       edges: []
@@ -995,20 +1008,20 @@ TextureImporter:
       name: shiden.brace_40
       rect:
         serializedVersion: 2
-        x: 2748
-        y: 1908
-        width: 684
-        height: 472
+        x: 1732
+        y: 1050
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.3852339, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa2b49e894d1ba04f84ecfcfcfcbc2d4
-      internalID: 390458268
+      spriteID: c1cee40750e6074429a4a7f9ec993bb9
+      internalID: -1585086763
       vertices: []
       indices: 
       edges: []
@@ -1017,20 +1030,20 @@ TextureImporter:
       name: shiden.brace_41
       rect:
         serializedVersion: 2
-        x: 3436
-        y: 1908
-        width: 684
-        height: 472
+        x: 2078
+        y: 1050
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.3852339, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 266cbadff754f12439ef0806b6631ee4
-      internalID: 655745985
+      spriteID: 4523a9bf3368ae74fbdf639d1faac46b
+      internalID: -1819754155
       vertices: []
       indices: 
       edges: []
@@ -1039,20 +1052,20 @@ TextureImporter:
       name: shiden.brace_42
       rect:
         serializedVersion: 2
-        x: 4124
-        y: 1908
-        width: 684
-        height: 472
+        x: 2424
+        y: 1050
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.3852339, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 090bb2835f9cca34fb5cb7c4178b6466
-      internalID: 644530615
+      spriteID: 6c22bcbb3c34ba245b7c318e6231b4ff
+      internalID: -1459797622
       vertices: []
       indices: 
       edges: []
@@ -1061,20 +1074,20 @@ TextureImporter:
       name: shiden.brace_43
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1432
-        width: 684
-        height: 472
+        x: 2
+        y: 1290
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.3852339, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3852ee7dc09ac6f46b781b2348f4e412
-      internalID: -222620351
+      spriteID: a82f6578843578f408defc7a3ae8881d
+      internalID: 1278260473
       vertices: []
       indices: 
       edges: []
@@ -1083,20 +1096,20 @@ TextureImporter:
       name: shiden.brace_44
       rect:
         serializedVersion: 2
-        x: 692
-        y: 1432
-        width: 684
-        height: 472
+        x: 348
+        y: 1290
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.3852339, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76227d7d5534b0b4eaf6cd22d370332e
-      internalID: 1166859877
+      spriteID: 09a22af2cda969749b6d967315c77311
+      internalID: 1842571696
       vertices: []
       indices: 
       edges: []
@@ -1105,20 +1118,20 @@ TextureImporter:
       name: shiden.brace_45
       rect:
         serializedVersion: 2
-        x: 1380
-        y: 1432
-        width: 684
-        height: 472
+        x: 694
+        y: 1290
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.3852339, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e82b4d7b21e70564b912fb98eb3fca80
-      internalID: -2078866627
+      spriteID: 0d247be1fc9fd1b46b98e0135b826790
+      internalID: 1227510932
       vertices: []
       indices: 
       edges: []
@@ -1127,20 +1140,20 @@ TextureImporter:
       name: shiden.brace_46
       rect:
         serializedVersion: 2
-        x: 2068
-        y: 1432
-        width: 684
-        height: 472
+        x: 1040
+        y: 1290
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.3852339, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c68692c757b141d48995ea166235a04f
-      internalID: -1659182545
+      spriteID: f298fa373e46f6a4886fd2aa3f2bb6c6
+      internalID: -1749050597
       vertices: []
       indices: 
       edges: []
@@ -1149,20 +1162,20 @@ TextureImporter:
       name: shiden.brace_47
       rect:
         serializedVersion: 2
-        x: 2756
-        y: 1432
-        width: 684
-        height: 472
+        x: 1386
+        y: 1290
+        width: 342
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.3852339, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5622d215aa369d84e80e4b1623ba4ed9
-      internalID: 1917167935
+      spriteID: 21df9210ff99fef4890dc9ca38fd2b23
+      internalID: -38900362
       vertices: []
       indices: 
       edges: []
@@ -1171,20 +1184,20 @@ TextureImporter:
       name: shiden.brace_48
       rect:
         serializedVersion: 2
-        x: 3444
-        y: 1432
-        width: 684
-        height: 472
+        x: 1042
+        y: 568
+        width: 344
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.38299417, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25da3e34e305e6d42b02dcf52f519041
-      internalID: 796668108
+      spriteID: 85f33990b44ef4745b472720f0a06ad4
+      internalID: -223456459
       vertices: []
       indices: 
       edges: []
@@ -1193,20 +1206,20 @@ TextureImporter:
       name: shiden.brace_49
       rect:
         serializedVersion: 2
-        x: 4132
-        y: 1432
-        width: 684
-        height: 472
+        x: 1390
+        y: 568
+        width: 344
+        height: 236
       alignment: 9
-      pivot: {x: 0.3866959, y: 0.008368644}
+      pivot: {x: 0.38299417, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7114b3c5850b8134092c9b15aa6c4827
-      internalID: -1014274383
+      spriteID: 8c87a8845e2428645b5e3e367bc334fd
+      internalID: 352167451
       vertices: []
       indices: 
       edges: []
@@ -1215,20 +1228,20 @@ TextureImporter:
       name: shiden.brace_50
       rect:
         serializedVersion: 2
-        x: 4
-        y: 956
-        width: 684
-        height: 472
+        x: 1738
+        y: 568
+        width: 344
+        height: 236
       alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
+      pivot: {x: 0.38299417, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 968c574d0afcb89428af476be96fbc4d
-      internalID: 8479305
+      spriteID: d8b8980cee3f9e84e9871c68e841ee86
+      internalID: -2027965745
       vertices: []
       indices: 
       edges: []
@@ -1237,20 +1250,20 @@ TextureImporter:
       name: shiden.brace_51
       rect:
         serializedVersion: 2
-        x: 692
-        y: 956
-        width: 684
-        height: 472
+        x: 2086
+        y: 568
+        width: 344
+        height: 236
       alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
+      pivot: {x: 0.38299417, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e1d08f03ce69694588bb37b114dfcf6
-      internalID: -100584606
+      spriteID: fcf07d1686650314ea029bb76a6fb851
+      internalID: -464817813
       vertices: []
       indices: 
       edges: []
@@ -1259,362 +1272,10 @@ TextureImporter:
       name: shiden.brace_52
       rect:
         serializedVersion: 2
-        x: 1380
-        y: 956
-        width: 684
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d385c0a066652f346aa2b9b4b5e08cfd
-      internalID: 335902986
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_53
-      rect:
-        serializedVersion: 2
-        x: 2068
-        y: 956
-        width: 684
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 88a6e33529df99042bbf910b635b65d0
-      internalID: 1405259446
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_54
-      rect:
-        serializedVersion: 2
-        x: 2756
-        y: 956
-        width: 684
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cb09bb0af679a8e4d9a5b2248942187f
-      internalID: 1523048522
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_55
-      rect:
-        serializedVersion: 2
-        x: 3444
-        y: 956
-        width: 684
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b1a2eb2f5ad15bf46a5d0bb755e5a73f
-      internalID: -986053167
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_56
-      rect:
-        serializedVersion: 2
-        x: 4132
-        y: 956
-        width: 684
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2736aec93d9bb874dada0db671553500
-      internalID: 714214239
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_57
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 480
-        width: 684
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 69109cff039943a49bdcdbf331c56037
-      internalID: -908461008
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_58
-      rect:
-        serializedVersion: 2
-        x: 692
-        y: 480
-        width: 684
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 05c12335d5b12114ea1c5f7f89f076b3
-      internalID: 697104387
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_59
-      rect:
-        serializedVersion: 2
-        x: 1380
-        y: 480
-        width: 684
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 81366efb093396e40a97c39a2ab3a245
-      internalID: 662990762
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_60
-      rect:
-        serializedVersion: 2
-        x: 2068
-        y: 480
-        width: 684
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c310e06045c5c5c4796143c7c64b3a49
-      internalID: -151079217
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_61
-      rect:
-        serializedVersion: 2
-        x: 2756
-        y: 480
-        width: 684
-        height: 472
-      alignment: 9
-      pivot: {x: 0.3852339, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: edcfd9755119fa54caf4b1a6c1ea72db
-      internalID: 16785859
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_62
-      rect:
-        serializedVersion: 2
-        x: 3444
-        y: 480
-        width: 688
-        height: 472
-      alignment: 9
-      pivot: {x: 0.38299417, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b5f6e8767d01e8d4bb5ee561f620ba8b
-      internalID: 1198422168
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_63
-      rect:
-        serializedVersion: 2
-        x: 4136
-        y: 480
-        width: 688
-        height: 472
-      alignment: 9
-      pivot: {x: 0.38299417, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ecaa1cbf1335d684fbe465f82542d55c
-      internalID: -1197762554
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_64
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 688
-        height: 472
-      alignment: 9
-      pivot: {x: 0.38299417, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b75a75fda6c6eec4c8cd8df59beb84f6
-      internalID: 383258880
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_65
-      rect:
-        serializedVersion: 2
-        x: 696
-        y: 4
-        width: 688
-        height: 472
-      alignment: 9
-      pivot: {x: 0.38299417, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ab5694dc5fe82304cb244e9a9931abea
-      internalID: 996972450
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_66
-      rect:
-        serializedVersion: 2
-        x: 1388
-        y: 4
-        width: 688
-        height: 472
-      alignment: 9
-      pivot: {x: 0.38299417, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a183bea804bdd3d49b882feb85c13a2a
-      internalID: 1317869295
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_67
-      rect:
-        serializedVersion: 2
-        x: 2080
-        y: 4
-        width: 688
-        height: 472
-      alignment: 9
-      pivot: {x: 0.38299417, y: 0.008368644}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2fc03e23a7f4c294b98a8673e8875000
-      internalID: -1038791967
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_68
-      rect:
-        serializedVersion: 2
-        x: 2772
-        y: 4
-        width: 688
-        height: 472
+        x: 2434
+        y: 568
+        width: 344
+        height: 236
       alignment: 9
       pivot: {x: 0.3815407, y: 0.008368644}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1623,20 +1284,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20fe9029425dc1849af631dc5a1ec514
-      internalID: -1760218010
+      spriteID: 3e92b9e5f43cf8343ae602f280dc761d
+      internalID: -1224985337
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_69
+      name: shiden.brace_53
       rect:
         serializedVersion: 2
-        x: 3464
-        y: 4
-        width: 688
-        height: 472
+        x: 2
+        y: 810
+        width: 344
+        height: 236
       alignment: 9
       pivot: {x: 0.3800872, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1645,42 +1306,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f0723113a4bdbc45b7daa7323491ff6
-      internalID: 1824895570
+      spriteID: 94501ca0390af1046ba9ac1587852cb7
+      internalID: -1923591296
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_70
+      name: shiden.brace_54
       rect:
         serializedVersion: 2
-        x: 692
-        y: 3812
-        width: 692
-        height: 476
-      alignment: 9
-      pivot: {x: 0.37355492, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 24d512b0a372dd94e900343411243537
-      internalID: 273153399
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_71
-      rect:
-        serializedVersion: 2
-        x: 1388
-        y: 3812
-        width: 688
-        height: 476
+        x: 2
+        y: 568
+        width: 344
+        height: 238
       alignment: 9
       pivot: {x: 0.37427327, y: 0.00829832}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1689,20 +1328,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 54014b933cf22684faf1e264215e8ea4
-      internalID: -2023064221
+      spriteID: ad35bf3e074021e4aacfa010a83534b4
+      internalID: 1315560346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_72
+      name: shiden.brace_55
       rect:
         serializedVersion: 2
-        x: 2068
-        y: 4300
-        width: 668
-        height: 480
+        x: 1672
+        y: 308
+        width: 334
+        height: 240
       alignment: 9
       pivot: {x: 0.38697603, y: 0.012395834}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1711,20 +1350,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44d56af3e1dea9a42b33b4528db2f264
-      internalID: -1036292792
+      spriteID: af5e0f9a4f2425f40b8105120b7c73bd
+      internalID: 1635630486
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_73
+      name: shiden.brace_56
       rect:
         serializedVersion: 2
-        x: 2740
-        y: 4300
-        width: 636
-        height: 480
+        x: 2010
+        y: 308
+        width: 318
+        height: 240
       alignment: 9
       pivot: {x: 0.4095912, y: 0.0103125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1733,20 +1372,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9a92e1a732e423f478b7f9205c0e40d6
-      internalID: -1806447712
+      spriteID: 14174f251c67c764f8b9ec195cd194c3
+      internalID: -1253845326
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_74
+      name: shiden.brace_57
       rect:
         serializedVersion: 2
-        x: 3380
-        y: 4300
-        width: 600
-        height: 480
+        x: 2332
+        y: 308
+        width: 300
+        height: 240
       alignment: 9
       pivot: {x: 0.4325, y: 0.0061458335}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1755,42 +1394,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c488c74d15f41c49b598b50957b4a79
-      internalID: 169506905
+      spriteID: b65acdcbce9fa8943814707169b0cbcc
+      internalID: -1913160126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_75
+      name: shiden.brace_58
       rect:
         serializedVersion: 2
-        x: 3536
-        y: 4832
-        width: 588
-        height: 500
-      alignment: 9
-      pivot: {x: 0.43112245, y: 0.0059}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5d2845f929c081a4e85222dc278d86f2
-      internalID: 921991207
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_76
-      rect:
-        serializedVersion: 2
-        x: 2948
-        y: 4820
-        width: 584
-        height: 512
+        x: 340
+        y: 308
+        width: 292
+        height: 256
       alignment: 9
       pivot: {x: 0.44948632, y: 0.005761719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1799,20 +1416,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a19972a06026ba049acccf7d139956a9
-      internalID: 1573715384
+      spriteID: b6fa238285d4bea408264c14830b0e62
+      internalID: 489450103
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_77
+      name: shiden.brace_59
       rect:
         serializedVersion: 2
-        x: 1704
-        y: 4804
-        width: 568
-        height: 528
+        x: 2464
+        y: 2
+        width: 284
+        height: 264
       alignment: 9
       pivot: {x: 0.47623238, y: 0.0074810605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1821,20 +1438,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 100326d496883994a8d0e53563699db8
-      internalID: 2032020400
+      spriteID: 1624a9a156bc4bc4eae35e9592a61002
+      internalID: 578981415
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_78
+      name: shiden.brace_60
       rect:
         serializedVersion: 2
-        x: 1164
-        y: 4792
-        width: 536
-        height: 540
+        x: 2192
+        y: 2
+        width: 268
+        height: 270
       alignment: 9
       pivot: {x: 0.5083955, y: 0.011018518}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1843,20 +1460,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e7f79f41834402438de8eb70341d266
-      internalID: 1136701094
+      spriteID: 83d1bb3a2edf9f6428c783eb36dad6d7
+      internalID: 486829523
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_79
+      name: shiden.brace_61
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4784
-        width: 516
-        height: 548
+        x: 1608
+        y: 2
+        width: 258
+        height: 274
       alignment: 9
       pivot: {x: 0.5242248, y: 0.010857664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1865,42 +1482,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 558f9b5f826c35e418c4b83b930fb88f
-      internalID: 1817737581
+      spriteID: d90aa97772d1c53448c83226714a15ca
+      internalID: -832270003
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_80
+      name: shiden.brace_62
       rect:
         serializedVersion: 2
-        x: 4264
-        y: 5384
-        width: 508
-        height: 556
-      alignment: 9
-      pivot: {x: 0.5305118, y: 0.010701438}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8bc62a2c50f8656498c345d89517322e
-      internalID: -1578234967
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_81
-      rect:
-        serializedVersion: 2
-        x: 3748
-        y: 5372
-        width: 512
-        height: 568
+        x: 1348
+        y: 2
+        width: 256
+        height: 284
       alignment: 9
       pivot: {x: 0.52441406, y: 0.0069542252}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1909,20 +1504,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ec33ceae91d75f438e716612682ca67
-      internalID: 1020552044
+      spriteID: 8b97261c9356d174789ce8279c7c7834
+      internalID: -1584257749
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_82
+      name: shiden.brace_63
       rect:
         serializedVersion: 2
-        x: 2636
-        y: 5356
-        width: 512
-        height: 584
+        x: 788
+        y: 2
+        width: 256
+        height: 292
       alignment: 9
       pivot: {x: 0.52246094, y: 0.008476027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1931,20 +1526,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a62edaea938736d4e9548f052c0ae4e9
-      internalID: 735383247
+      spriteID: 42f1f6e10eb0f1a41b8c07e7d6636a65
+      internalID: 736184316
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_83
+      name: shiden.brace_64
       rect:
         serializedVersion: 2
-        x: 1564
-        y: 5344
-        width: 516
-        height: 596
+        x: 266
+        y: 2
+        width: 258
+        height: 298
       alignment: 9
       pivot: {x: 0.5145349, y: 0.008305369}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1953,42 +1548,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 799341d6b9d0e0b43bb47897f8151b9e
-      internalID: -1010186904
+      spriteID: 44ecc878b8e632c4b94d5f2def33e223
+      internalID: 1777705014
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shiden.brace_84
+      name: shiden.brace_65
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5336
-        width: 516
-        height: 604
-      alignment: 9
-      pivot: {x: 0.5106589, y: 0.008195364}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 24c8f0be229433347a313fcd0c8b6ea0
-      internalID: -526499085
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shiden.brace_85
-      rect:
-        serializedVersion: 2
-        x: 524
-        y: 5336
-        width: 520
-        height: 604
+        x: 2
+        y: 2
+        width: 260
+        height: 302
       alignment: 9
       pivot: {x: 0.5048077, y: 0.004884106}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1997,8 +1570,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1a73ae1fd99041444b2642462144f6b9
-      internalID: -1541469978
+      spriteID: 9580ff015f7d83845b59544bb807eca3
+      internalID: -1929740598
       vertices: []
       indices: 
       edges: []
@@ -2053,56 +1626,36 @@ TextureImporter:
       shiden.brace_33: 1238188049
       shiden.brace_34: 60031364
       shiden.brace_35: 1485080150
-      shiden.brace_36: -932031075
-      shiden.brace_37: 572338238
-      shiden.brace_38: 2054584897
-      shiden.brace_39: 895282872
-      shiden.brace_40: 390458268
-      shiden.brace_41: 655745985
-      shiden.brace_42: 644530615
-      shiden.brace_43: -222620351
-      shiden.brace_44: 1166859877
-      shiden.brace_45: -2078866627
-      shiden.brace_46: -1659182545
-      shiden.brace_47: 1917167935
-      shiden.brace_48: 796668108
-      shiden.brace_49: -1014274383
-      shiden.brace_50: 8479305
-      shiden.brace_51: -100584606
-      shiden.brace_52: 335902986
-      shiden.brace_53: 1405259446
-      shiden.brace_54: 1523048522
-      shiden.brace_55: -986053167
-      shiden.brace_56: 714214239
-      shiden.brace_57: -908461008
-      shiden.brace_58: 697104387
-      shiden.brace_59: 662990762
-      shiden.brace_60: -151079217
-      shiden.brace_61: 16785859
-      shiden.brace_62: 1198422168
-      shiden.brace_63: -1197762554
-      shiden.brace_64: 383258880
-      shiden.brace_65: 996972450
-      shiden.brace_66: 1317869295
-      shiden.brace_67: -1038791967
-      shiden.brace_68: -1760218010
-      shiden.brace_69: 1824895570
-      shiden.brace_70: 273153399
-      shiden.brace_71: -2023064221
-      shiden.brace_72: -1036292792
-      shiden.brace_73: -1806447712
-      shiden.brace_74: 169506905
-      shiden.brace_75: 921991207
-      shiden.brace_76: 1573715384
-      shiden.brace_77: 2032020400
-      shiden.brace_78: 1136701094
-      shiden.brace_79: 1817737581
-      shiden.brace_80: -1578234967
-      shiden.brace_81: 1020552044
-      shiden.brace_82: 735383247
-      shiden.brace_83: -1010186904
-      shiden.brace_84: -526499085
-      shiden.brace_85: -1541469978
+      shiden.brace_36: 998443329
+      shiden.brace_37: -1448486254
+      shiden.brace_38: -741106805
+      shiden.brace_39: 582130720
+      shiden.brace_40: -1585086763
+      shiden.brace_41: -1819754155
+      shiden.brace_42: -1459797622
+      shiden.brace_43: 1278260473
+      shiden.brace_44: 1842571696
+      shiden.brace_45: 1227510932
+      shiden.brace_46: -1749050597
+      shiden.brace_47: -38900362
+      shiden.brace_48: -223456459
+      shiden.brace_49: 352167451
+      shiden.brace_50: -2027965745
+      shiden.brace_51: -464817813
+      shiden.brace_52: -1224985337
+      shiden.brace_53: -1923591296
+      shiden.brace_54: 1315560346
+      shiden.brace_55: 1635630486
+      shiden.brace_56: -1253845326
+      shiden.brace_57: -1913160126
+      shiden.brace_58: 489450103
+      shiden.brace_59: 578981415
+      shiden.brace_60: 486829523
+      shiden.brace_61: -832270003
+      shiden.brace_62: -1584257749
+      shiden.brace_63: 736184316
+      shiden.brace_64: 1777705014
+      shiden.brace_65: -1929740598
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: courierStep_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1624
-        width: 576
-        height: 612
+        x: 2
+        y: 2
+        width: 288
+        height: 306
       alignment: 9
       pivot: {x: 0.5243056, y: 0.009150327}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: courierStep_01
       rect:
         serializedVersion: 2
-        x: 1172
-        y: 1632
-        width: 544
-        height: 604
+        x: 1238
+        y: 2
+        width: 256
+        height: 290
       alignment: 9
-      pivot: {x: 0.5183824, y: 0.007615894}
+      pivot: {x: 0.5292969, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: courierStep_02
       rect:
         serializedVersion: 2
-        x: 2916
-        y: 1644
-        width: 520
-        height: 592
+        x: 2
+        y: 312
+        width: 242
+        height: 276
       alignment: 9
-      pivot: {x: 0.5365385, y: 0.00777027}
+      pivot: {x: 0.50619835, y: 0.010144928}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: courierStep_03
       rect:
         serializedVersion: 2
-        x: 5988
-        y: 1656
-        width: 512
-        height: 580
+        x: 1966
+        y: 312
+        width: 242
+        height: 258
       alignment: 9
-      pivot: {x: 0.5292969, y: 0.007931034}
+      pivot: {x: 0.5144628, y: 0.012790698}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: courierStep_04
       rect:
         serializedVersion: 2
-        x: 600
-        y: 1052
-        width: 496
-        height: 568
+        x: 234
+        y: 592
+        width: 262
+        height: 250
       alignment: 9
-      pivot: {x: 0.5201613, y: 0.013380282}
+      pivot: {x: 0.4923664, y: 0.0132}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: courierStep_05
       rect:
         serializedVersion: 2
-        x: 3592
-        y: 1068
-        width: 484
-        height: 552
+        x: 1098
+        y: 592
+        width: 266
+        height: 246
       alignment: 9
-      pivot: {x: 0.50619835, y: 0.010144928}
+      pivot: {x: 0.48872182, y: 0.009349594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: courierStep_06
       rect:
         serializedVersion: 2
-        x: 5836
-        y: 1084
-        width: 480
-        height: 536
+        x: 1368
+        y: 592
+        width: 266
+        height: 240
       alignment: 9
-      pivot: {x: 0.50208336, y: 0.008582089}
+      pivot: {x: 0.49624062, y: 0.0095833335}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: courierStep_07
       rect:
         serializedVersion: 2
-        x: 2272
-        y: 512
-        width: 480
-        height: 528
+        x: 1638
+        y: 592
+        width: 264
+        height: 238
       alignment: 9
-      pivot: {x: 0.5104167, y: 0.01439394}
+      pivot: {x: 0.50189394, y: 0.015966387}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: courierStep_08
       rect:
         serializedVersion: 2
-        x: 5496
-        y: 524
-        width: 484
-        height: 516
+        x: 1906
+        y: 592
+        width: 262
+        height: 234
       alignment: 9
-      pivot: {x: 0.5144628, y: 0.012790698}
+      pivot: {x: 0.50763357, y: 0.016239317}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: courierStep_09
       rect:
         serializedVersion: 2
-        x: 5984
-        y: 528
-        width: 496
-        height: 512
+        x: 500
+        y: 592
+        width: 248
+        height: 250
       alignment: 9
-      pivot: {x: 0.5080645, y: 0.01484375}
+      pivot: {x: 0.49596775, y: 0.0132}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: courierStep_10
       rect:
         serializedVersion: 2
-        x: 7476
-        y: 536
-        width: 512
-        height: 504
+        x: 2
+        y: 592
+        width: 228
+        height: 254
       alignment: 9
-      pivot: {x: 0.49804688, y: 0.011111111}
+      pivot: {x: 0.47807017, y: 0.009055118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: courierStep_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 524
-        height: 500
+        x: 752
+        y: 592
+        width: 342
+        height: 248
       alignment: 9
-      pivot: {x: 0.4923664, y: 0.0132}
+      pivot: {x: 0.4649123, y: 0.015322581}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: courierStep_12
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 12
-        width: 532
-        height: 492
+        x: 1498
+        y: 2
+        width: 340
+        height: 288
       alignment: 9
-      pivot: {x: 0.48872182, y: 0.009349594}
+      pivot: {x: 0.46617648, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: courierStep_13
       rect:
         serializedVersion: 2
-        x: 2256
-        y: 16
-        width: 532
-        height: 488
+        x: 894
+        y: 2
+        width: 340
+        height: 294
       alignment: 9
-      pivot: {x: 0.4906015, y: 0.00942623}
+      pivot: {x: 0.46470588, y: 0.01122449}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: courierStep_14
       rect:
         serializedVersion: 2
-        x: 2792
-        y: 20
-        width: 536
-        height: 484
+        x: 542
+        y: 312
+        width: 294
+        height: 272
       alignment: 9
-      pivot: {x: 0.49067163, y: 0.011570248}
+      pivot: {x: 0.43537414, y: 0.013970588}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: courierStep_15
       rect:
         serializedVersion: 2
-        x: 3332
-        y: 24
-        width: 532
-        height: 480
+        x: 1688
+        y: 312
+        width: 274
+        height: 262
       alignment: 9
-      pivot: {x: 0.49624062, y: 0.0095833335}
+      pivot: {x: 0.45072994, y: 0.01259542}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: courierStep_16
       rect:
         serializedVersion: 2
-        x: 3868
-        y: 28
-        width: 532
-        height: 476
+        x: 1414
+        y: 312
+        width: 270
+        height: 264
       alignment: 9
-      pivot: {x: 0.49624062, y: 0.009663866}
+      pivot: {x: 0.4611111, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: courierStep_17
       rect:
         serializedVersion: 2
-        x: 4404
-        y: 28
-        width: 528
-        height: 476
+        x: 1130
+        y: 312
+        width: 280
+        height: 266
       alignment: 9
-      pivot: {x: 0.50189394, y: 0.015966387}
+      pivot: {x: 0.4625, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: courierStep_18
       rect:
         serializedVersion: 2
-        x: 4936
-        y: 32
-        width: 524
-        height: 472
+        x: 840
+        y: 312
+        width: 286
+        height: 266
       alignment: 9
-      pivot: {x: 0.5057252, y: 0.013983051}
+      pivot: {x: 0.4597902, y: 0.008646617}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: courierStep_19
       rect:
         serializedVersion: 2
-        x: 5464
-        y: 36
-        width: 524
-        height: 468
+        x: 248
+        y: 312
+        width: 290
+        height: 274
       alignment: 9
-      pivot: {x: 0.50763357, y: 0.011965812}
+      pivot: {x: 0.46206897, y: 0.00839416}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: courierStep_20
       rect:
         serializedVersion: 2
-        x: 5992
-        y: 36
-        width: 524
-        height: 468
+        x: 1842
+        y: 2
+        width: 294
+        height: 284
       alignment: 9
-      pivot: {x: 0.50763357, y: 0.016239317}
+      pivot: {x: 0.47619048, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: courierStep_21
       rect:
         serializedVersion: 2
-        x: 6520
-        y: 36
-        width: 528
-        height: 468
+        x: 590
+        y: 2
+        width: 300
+        height: 296
       alignment: 9
-      pivot: {x: 0.5037879, y: 0.016239317}
+      pivot: {x: 0.50666666, y: 0.00777027}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,714 +612,10 @@ TextureImporter:
       name: courierStep_22
       rect:
         serializedVersion: 2
-        x: 7052
-        y: 36
-        width: 528
-        height: 468
-      alignment: 9
-      pivot: {x: 0.5056818, y: 0.016239317}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0ec9c1c7c4573248b4676a1550a942d
-      internalID: 1083890708
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_23
-      rect:
-        serializedVersion: 2
-        x: 532
-        y: 4
-        width: 496
-        height: 500
-      alignment: 9
-      pivot: {x: 0.49596775, y: 0.0132}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cf328d235642c3b47882cd41e4c5cbcb
-      internalID: -135240412
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_24
-      rect:
-        serializedVersion: 2
-        x: 6484
-        y: 532
-        width: 456
-        height: 508
-      alignment: 9
-      pivot: {x: 0.47807017, y: 0.009055118}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ce6b16a3753f3cc4d897f9c2c222c9ec
-      internalID: 973123862
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_25
-      rect:
-        serializedVersion: 2
-        x: 6944
-        y: 532
-        width: 528
-        height: 508
-      alignment: 9
-      pivot: {x: 0.46780303, y: 0.012992126}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 146b7a955045c004997efeaf22bb296c
-      internalID: -1062243745
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_26
-      rect:
-        serializedVersion: 2
-        x: 1032
-        y: 8
-        width: 684
-        height: 496
-      alignment: 9
-      pivot: {x: 0.4649123, y: 0.015322581}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ac21f09da82cee74d82e943ba3e881af
-      internalID: -1593982245
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_27
-      rect:
-        serializedVersion: 2
-        x: 6320
-        y: 1088
-        width: 684
-        height: 532
-      alignment: 9
-      pivot: {x: 0.4649123, y: 0.014285714}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2dcb10e91f46d174da91749a28b96070
-      internalID: 1520505992
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_28
-      rect:
-        serializedVersion: 2
-        x: 1692
-        y: 1056
-        width: 684
-        height: 564
-      alignment: 9
-      pivot: {x: 0.4649123, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6289fbdd3377bc54da35e11210526448
-      internalID: -1743768059
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_29
-      rect:
-        serializedVersion: 2
-        x: 7188
-        y: 1660
-        width: 680
-        height: 576
-      alignment: 9
-      pivot: {x: 0.46617648, y: 0.009722223}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 600ab9daeb2b03a43aa8a712ca974124
-      internalID: -881028773
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_30
-      rect:
-        serializedVersion: 2
-        x: 6504
-        y: 1656
-        width: 680
-        height: 580
-      alignment: 9
-      pivot: {x: 0.46617648, y: 0.009655172}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c5d3cb9341be6e444938404d05fac284
-      internalID: 844251404
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_31
-      rect:
-        serializedVersion: 2
-        x: 4044
-        y: 1648
-        width: 680
-        height: 588
-      alignment: 9
-      pivot: {x: 0.46470588, y: 0.01122449}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9afc5aed60ce4bf489c053741bf7db06
-      internalID: 1190167314
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_32
-      rect:
-        serializedVersion: 2
-        x: 4728
-        y: 1652
-        width: 656
-        height: 584
-      alignment: 9
-      pivot: {x: 0.4512195, y: 0.009589041}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a9630e54e63b4c244af5329077af2f6f
-      internalID: -376444545
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_33
-      rect:
-        serializedVersion: 2
-        x: 2380
-        y: 1056
-        width: 620
-        height: 564
-      alignment: 9
-      pivot: {x: 0.43548387, y: 0.008156029}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ddfd56a70e1226c41a464a3295ba189a
-      internalID: 1738946317
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_34
-      rect:
-        serializedVersion: 2
-        x: 4664
-        y: 1076
-        width: 588
-        height: 544
-      alignment: 9
-      pivot: {x: 0.43537414, y: 0.013970588}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 27e8fe625558de346960883343b78139
-      internalID: 1019395573
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_35
-      rect:
-        serializedVersion: 2
-        x: 7008
-        y: 1088
-        width: 560
-        height: 532
-      alignment: 9
-      pivot: {x: 0.4375, y: 0.014285714}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 24d73eeb073f614499144c4818aa7caa
-      internalID: -1813846146
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_36
-      rect:
-        serializedVersion: 2
-        x: 4396
-        y: 516
-        width: 548
-        height: 524
-      alignment: 9
-      pivot: {x: 0.45072994, y: 0.01259542}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 50125723d6ccc534792ae5e6528b1624
-      internalID: -864355702
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_37
-      rect:
-        serializedVersion: 2
-        x: 4948
-        y: 516
-        width: 544
-        height: 524
-      alignment: 9
-      pivot: {x: 0.45588234, y: 0.0106870225}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 75208d2b82abb7946941cc2a2254e6c8
-      internalID: 652852383
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_38
-      rect:
-        serializedVersion: 2
-        x: 2756
-        y: 512
-        width: 544
-        height: 528
-      alignment: 9
-      pivot: {x: 0.45772058, y: 0.01439394}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ddd0a2a87053a2146b90ea1f49692219
-      internalID: -48917692
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_39
-      rect:
-        serializedVersion: 2
-        x: 3304
-        y: 512
-        width: 540
-        height: 528
-      alignment: 9
-      pivot: {x: 0.4611111, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: be5ca4f1ebd182c43906fb1b30d6cbde
-      internalID: 773426485
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_40
-      rect:
-        serializedVersion: 2
-        x: 3848
-        y: 512
-        width: 544
-        height: 528
-      alignment: 9
-      pivot: {x: 0.46139705, y: 0.010606061}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e9bb6427b2ed19a4cb80a9b9d931439f
-      internalID: 1596247020
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_41
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 508
-        width: 552
-        height: 532
-      alignment: 9
-      pivot: {x: 0.46376812, y: 0.012406015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b073fa3fe89aaf04c94c2774271938ff
-      internalID: -1768609617
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_42
-      rect:
-        serializedVersion: 2
-        x: 560
-        y: 508
-        width: 560
-        height: 532
-      alignment: 9
-      pivot: {x: 0.4625, y: 0.010526316}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bcabdd178bf2d54438983768c15e9117
-      internalID: 1766821748
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_43
-      rect:
-        serializedVersion: 2
-        x: 1124
-        y: 508
-        width: 568
-        height: 532
-      alignment: 9
-      pivot: {x: 0.45950705, y: 0.008646617}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 97a3bdc1432c14f4c8d4c5db40c5c008
-      internalID: -512610407
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_44
-      rect:
-        serializedVersion: 2
-        x: 1696
-        y: 508
-        width: 572
-        height: 532
-      alignment: 9
-      pivot: {x: 0.4597902, y: 0.008646617}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6cd172c6312915f45979e644c92c7ef9
-      internalID: -182687008
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_45
-      rect:
-        serializedVersion: 2
-        x: 5256
-        y: 1080
-        width: 576
-        height: 540
-      alignment: 9
-      pivot: {x: 0.46006945, y: 0.008518519}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 740a33e2722765e4cac3de4dbaaeb8d2
-      internalID: -603626613
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_46
-      rect:
-        serializedVersion: 2
-        x: 4080
-        y: 1072
-        width: 580
-        height: 548
-      alignment: 9
-      pivot: {x: 0.46206897, y: 0.00839416}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3a77d1c427a5992439735f71677ae709
-      internalID: -1102756404
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_47
-      rect:
-        serializedVersion: 2
-        x: 3004
-        y: 1064
-        width: 584
-        height: 556
-      alignment: 9
-      pivot: {x: 0.46575344, y: 0.008273382}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9b78b98b97ad20b4ab7b0bc4f882e32d
-      internalID: 1045815505
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_48
-      rect:
-        serializedVersion: 2
-        x: 1100
-        y: 1052
-        width: 588
-        height: 568
-      alignment: 9
-      pivot: {x: 0.47619048, y: 0.011619719}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0ee2f54e37252f140801bc7ad6d9f2e4
-      internalID: -1256735130
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_49
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1044
-        width: 592
-        height: 576
-      alignment: 9
-      pivot: {x: 0.4881757, y: 0.007986112}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fc778407f9984ae4db0467bf0aaa4754
-      internalID: -1097716419
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_50
-      rect:
-        serializedVersion: 2
-        x: 5388
-        y: 1652
-        width: 596
-        height: 584
-      alignment: 9
-      pivot: {x: 0.5, y: 0.007876712}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f66773a0d737a6d4d96396e8f3c49192
-      internalID: 612065568
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_51
-      rect:
-        serializedVersion: 2
-        x: 3440
-        y: 1644
-        width: 600
-        height: 592
-      alignment: 9
-      pivot: {x: 0.50666666, y: 0.00777027}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b5418b90be56c3a459a129da463c6b5c
-      internalID: 203401945
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_52
-      rect:
-        serializedVersion: 2
-        x: 2316
-        y: 1636
-        width: 596
-        height: 600
-      alignment: 9
-      pivot: {x: 0.51510066, y: 0.009333333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a895225309265c64380ce75f7a85cd18
-      internalID: -353755918
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_53
-      rect:
-        serializedVersion: 2
-        x: 1720
-        y: 1632
-        width: 592
-        height: 604
-      alignment: 9
-      pivot: {x: 0.5185811, y: 0.007615894}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3193871097edf434ea911a26e5a4b737
-      internalID: -1277929626
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: courierStep_54
-      rect:
-        serializedVersion: 2
-        x: 584
-        y: 1628
-        width: 584
-        height: 608
+        x: 294
+        y: 2
+        width: 292
+        height: 304
       alignment: 9
       pivot: {x: 0.52568495, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 89db7892d7d0baa40a1d37ec24f949a6
-      internalID: 827171183
+      spriteID: e0ec9c1c7c4573248b4676a1550a942d
+      internalID: 1083890708
       vertices: []
       indices: 
       edges: []
@@ -1358,38 +667,6 @@ TextureImporter:
       courierStep_20: 796817920
       courierStep_21: 904409214
       courierStep_22: 1083890708
-      courierStep_23: -135240412
-      courierStep_24: 973123862
-      courierStep_25: -1062243745
-      courierStep_26: -1593982245
-      courierStep_27: 1520505992
-      courierStep_28: -1743768059
-      courierStep_29: -881028773
-      courierStep_30: 844251404
-      courierStep_31: 1190167314
-      courierStep_32: -376444545
-      courierStep_33: 1738946317
-      courierStep_34: 1019395573
-      courierStep_35: -1813846146
-      courierStep_36: -864355702
-      courierStep_37: 652852383
-      courierStep_38: -48917692
-      courierStep_39: 773426485
-      courierStep_40: 1596247020
-      courierStep_41: -1768609617
-      courierStep_42: 1766821748
-      courierStep_43: -512610407
-      courierStep_44: -182687008
-      courierStep_45: -603626613
-      courierStep_46: -1102756404
-      courierStep_47: 1045815505
-      courierStep_48: -1256735130
-      courierStep_49: -1097716419
-      courierStep_50: 612065568
-      courierStep_51: 203401945
-      courierStep_52: -353755918
-      courierStep_53: -1277929626
-      courierStep_54: 827171183
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

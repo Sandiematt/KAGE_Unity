@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.whirlwindFeint_00
       rect:
         serializedVersion: 2
-        x: 4184
-        y: 2368
-        width: 432
-        height: 612
+        x: 1890
+        y: 2
+        width: 216
+        height: 306
       alignment: 9
       pivot: {x: 0.47916666, y: 0.005882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.whirlwindFeint_01
       rect:
         serializedVersion: 2
-        x: 440
-        y: 1748
-        width: 432
-        height: 608
+        x: 2330
+        y: 2
+        width: 216
+        height: 304
       alignment: 9
       pivot: {x: 0.4652778, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_02
       rect:
         serializedVersion: 2
-        x: 4552
-        y: 1764
-        width: 436
-        height: 592
+        x: 1196
+        y: 316
+        width: 238
+        height: 294
       alignment: 9
-      pivot: {x: 0.45183486, y: 0.009459459}
+      pivot: {x: 0.48109242, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_03
       rect:
         serializedVersion: 2
-        x: 4992
-        y: 1768
-        width: 476
-        height: 588
+        x: 610
+        y: 316
+        width: 292
+        height: 294
       alignment: 9
-      pivot: {x: 0.48109242, y: 0.007823129}
+      pivot: {x: 0.58047944, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1152
-        width: 584
-        height: 588
+        x: 282
+        y: 316
+        width: 324
+        height: 294
       alignment: 9
-      pivot: {x: 0.58047944, y: 0.006122449}
+      pivot: {x: 0.6373457, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_05
       rect:
         serializedVersion: 2
-        x: 592
-        y: 1152
-        width: 648
-        height: 588
+        x: 1984
+        y: 316
+        width: 328
+        height: 290
       alignment: 9
-      pivot: {x: 0.6373457, y: 0.007823129}
+      pivot: {x: 0.6585366, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_06
       rect:
         serializedVersion: 2
-        x: 2904
-        y: 1160
-        width: 656
-        height: 580
+        x: 2550
+        y: 2
+        width: 352
+        height: 300
       alignment: 9
-      pivot: {x: 0.6585366, y: 0.007931034}
+      pivot: {x: 0.6207386, y: 0.011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_07
       rect:
         serializedVersion: 2
-        x: 1392
-        y: 1756
-        width: 672
-        height: 600
+        x: 3176
+        y: 2
+        width: 340
+        height: 298
       alignment: 9
-      pivot: {x: 0.6443452, y: 0.009333333}
+      pivot: {x: 0.6, y: 0.011073826}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_08
       rect:
         serializedVersion: 2
-        x: 2068
-        y: 1756
-        width: 704
-        height: 600
+        x: 1740
+        y: 316
+        width: 240
+        height: 292
       alignment: 9
-      pivot: {x: 0.6207386, y: 0.011}
+      pivot: {x: 0.4375, y: 0.0061643836}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_09
       rect:
         serializedVersion: 2
-        x: 3312
-        y: 1760
-        width: 680
-        height: 596
+        x: 2244
+        y: 618
+        width: 242
+        height: 282
       alignment: 9
-      pivot: {x: 0.6, y: 0.011073826}
+      pivot: {x: 0.44008264, y: 0.008156029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_10
       rect:
         serializedVersion: 2
-        x: 1820
-        y: 1156
-        width: 480
-        height: 584
+        x: 3072
+        y: 618
+        width: 248
+        height: 264
       alignment: 9
-      pivot: {x: 0.4375, y: 0.0061643836}
+      pivot: {x: 0.43346775, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 484
-        height: 564
+        x: 3324
+        y: 618
+        width: 264
+        height: 262
       alignment: 9
-      pivot: {x: 0.44008264, y: 0.008156029}
+      pivot: {x: 0.43939394, y: 0.01259542}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_12
       rect:
         serializedVersion: 2
-        x: 3660
-        y: 28
-        width: 488
-        height: 540
+        x: 2828
+        y: 618
+        width: 240
+        height: 274
       alignment: 9
-      pivot: {x: 0.44057378, y: 0.012222222}
+      pivot: {x: 0.45416668, y: 0.00839416}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_13
       rect:
         serializedVersion: 2
-        x: 4152
-        y: 40
-        width: 496
-        height: 528
+        x: 1340
+        y: 618
+        width: 226
+        height: 284
       alignment: 9
-      pivot: {x: 0.43346775, y: 0.010606061}
+      pivot: {x: 0.4778761, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_14
       rect:
         serializedVersion: 2
-        x: 4652
-        y: 44
-        width: 528
-        height: 524
+        x: 3294
+        y: 316
+        width: 264
+        height: 288
       alignment: 9
-      pivot: {x: 0.43939394, y: 0.01259542}
+      pivot: {x: 0.45454547, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_15
       rect:
         serializedVersion: 2
-        x: 3176
-        y: 20
-        width: 480
-        height: 548
+        x: 2316
+        y: 316
+        width: 312
+        height: 290
       alignment: 9
-      pivot: {x: 0.45416668, y: 0.00839416}
+      pivot: {x: 0.39102563, y: 0.0062068966}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_16
       rect:
         serializedVersion: 2
-        x: 2368
-        y: 580
-        width: 452
-        height: 568
+        x: 2632
+        y: 316
+        width: 342
+        height: 288
       alignment: 9
-      pivot: {x: 0.4778761, y: 0.011619719}
+      pivot: {x: 0.34649122, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_17
       rect:
         serializedVersion: 2
-        x: 1272
-        y: 576
-        width: 440
-        height: 572
+        x: 330
+        y: 618
+        width: 338
+        height: 284
       alignment: 9
-      pivot: {x: 0.50454545, y: 0.008041958}
+      pivot: {x: 0.33136094, y: 0.0063380282}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_18
       rect:
         serializedVersion: 2
-        x: 4192
-        y: 1164
-        width: 528
-        height: 576
+        x: 672
+        y: 618
+        width: 334
+        height: 284
       alignment: 9
-      pivot: {x: 0.45454547, y: 0.00625}
+      pivot: {x: 0.31437126, y: 0.009859155}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.whirlwindFeint_19
       rect:
         serializedVersion: 2
-        x: 3564
-        y: 1160
-        width: 624
-        height: 580
+        x: 1570
+        y: 618
+        width: 334
+        height: 282
       alignment: 9
-      pivot: {x: 0.39102563, y: 0.0062068966}
+      pivot: {x: 0.31437126, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,120 +568,10 @@ TextureImporter:
       name: raikon.whirlwindFeint_20
       rect:
         serializedVersion: 2
-        x: 4724
-        y: 1164
-        width: 684
-        height: 576
-      alignment: 9
-      pivot: {x: 0.34649122, y: 0.00625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0aaea2e56ee29164eb5ed17208ee3565
-      internalID: -931646352
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.whirlwindFeint_21
-      rect:
-        serializedVersion: 2
-        x: 2824
-        y: 580
-        width: 676
-        height: 568
-      alignment: 9
-      pivot: {x: 0.33136094, y: 0.0063380282}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ffd60525193945c45b3a7645e5974c5c
-      internalID: -2093651363
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.whirlwindFeint_22
-      rect:
-        serializedVersion: 2
-        x: 3504
-        y: 580
-        width: 668
-        height: 568
-      alignment: 9
-      pivot: {x: 0.31736526, y: 0.011619719}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e12c479c827d6404eb812e7046341263
-      internalID: 2069723692
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.whirlwindFeint_23
-      rect:
-        serializedVersion: 2
-        x: 4176
-        y: 580
-        width: 668
-        height: 568
-      alignment: 9
-      pivot: {x: 0.31437126, y: 0.009859155}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 62a560111ba93ee45b942dc4ef093e7f
-      internalID: -1591989168
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.whirlwindFeint_24
-      rect:
-        serializedVersion: 2
-        x: 492
-        y: 4
-        width: 668
-        height: 564
-      alignment: 9
-      pivot: {x: 0.31437126, y: 0.009929078}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 962151614bfe99144b4b9881783be851
-      internalID: -581118462
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.whirlwindFeint_25
-      rect:
-        serializedVersion: 2
-        x: 1832
-        y: 8
-        width: 668
-        height: 560
+        x: 2490
+        y: 618
+        width: 334
+        height: 280
       alignment: 9
       pivot: {x: 0.31437126, y: 0.008214286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f247ad2e80b967f47ad99cdc2db82263
-      internalID: -1562487814
+      spriteID: 7f72f3486bc984941aa94d4febb82df3
+      internalID: -273851930
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_26
+      name: raikon.whirlwindFeint_21
       rect:
         serializedVersion: 2
-        x: 2504
-        y: 8
-        width: 668
-        height: 560
-      alignment: 9
-      pivot: {x: 0.31437126, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fba4bd6501da42648ae93a737ecdf6e7
-      internalID: -596989628
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.whirlwindFeint_27
-      rect:
-        serializedVersion: 2
-        x: 1164
-        y: 4
-        width: 664
-        height: 564
+        x: 1908
+        y: 618
+        width: 332
+        height: 282
       alignment: 9
       pivot: {x: 0.31174698, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 823faf360a39ffc4f84df6f35ffdb7e7
-      internalID: -1120696530
+      spriteID: 05b9f1c391ca3b14698ce5f1298899b8
+      internalID: 1550000405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_28
+      name: raikon.whirlwindFeint_22
       rect:
         serializedVersion: 2
-        x: 4848
-        y: 580
-        width: 652
-        height: 568
+        x: 1010
+        y: 618
+        width: 326
+        height: 284
       alignment: 9
       pivot: {x: 0.31288344, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f19dc2d5911bfc940809f0c1bd6d2940
-      internalID: 827583681
+      spriteID: e493ccffb378f834b84f6a05572d9133
+      internalID: 1203553423
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_29
+      name: raikon.whirlwindFeint_23
       rect:
         serializedVersion: 2
-        x: 1716
-        y: 576
-        width: 648
-        height: 572
+        x: 2
+        y: 618
+        width: 324
+        height: 286
       alignment: 9
       pivot: {x: 0.3148148, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 620a6fdbc6559cf48a1bb2960140440e
-      internalID: 725705370
+      spriteID: f2a9dcac16bb19f44a344cb52bb8adf6
+      internalID: -1390732652
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_30
+      name: raikon.whirlwindFeint_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 572
-        width: 636
-        height: 576
-      alignment: 9
-      pivot: {x: 0.3191824, y: 0.011458334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 05a78d9de2ecb9b42a9e7ef969d5b23f
-      internalID: -410403806
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.whirlwindFeint_31
-      rect:
-        serializedVersion: 2
-        x: 644
-        y: 572
-        width: 624
-        height: 576
+        x: 2978
+        y: 316
+        width: 312
+        height: 288
       alignment: 9
       pivot: {x: 0.32051283, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df8324b65e2c7a14b9b9329f5be8a646
-      internalID: 1600372510
+      spriteID: 1e13aa43e08bda14f94c6020a2197390
+      internalID: 2135749010
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_32
+      name: raikon.whirlwindFeint_25
       rect:
         serializedVersion: 2
-        x: 2304
-        y: 1156
-        width: 596
-        height: 584
+        x: 1438
+        y: 316
+        width: 298
+        height: 292
       alignment: 9
       pivot: {x: 0.32214764, y: 0.009589041}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e293669c182c394db7b96767066aceb
-      internalID: -827335671
+      spriteID: d8c6dc6840b92994db47afb624af7087
+      internalID: 1104903462
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_33
+      name: raikon.whirlwindFeint_26
       rect:
         serializedVersion: 2
-        x: 1244
-        y: 1152
-        width: 572
-        height: 588
+        x: 906
+        y: 316
+        width: 286
+        height: 294
       alignment: 9
       pivot: {x: 0.32692307, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38f172439fdcfd0468a02045d464c9fa
-      internalID: 783215757
+      spriteID: a59aa6cc34165c54db1079f1a53a6054
+      internalID: 542960506
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_34
+      name: raikon.whirlwindFeint_27
       rect:
         serializedVersion: 2
-        x: 3996
-        y: 1760
-        width: 552
-        height: 596
+        x: 2
+        y: 316
+        width: 276
+        height: 298
       alignment: 9
       pivot: {x: 0.35507247, y: 0.009395973}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6cfbae13599b3ed45a822a554c6cd6f3
-      internalID: 813708406
+      spriteID: 170181a3169f5c04fa90390ae621ffe2
+      internalID: 1558300617
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_35
+      name: raikon.whirlwindFeint_28
       rect:
         serializedVersion: 2
-        x: 2776
-        y: 1756
-        width: 532
-        height: 600
+        x: 2906
+        y: 2
+        width: 266
+        height: 300
       alignment: 9
       pivot: {x: 0.38345864, y: 0.006}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4fa6000af7bfbb409855b676d0eb0e7
-      internalID: 200565936
+      spriteID: 203f5f01015ed4f4ea45576752b615b6
+      internalID: 1400473881
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_36
+      name: raikon.whirlwindFeint_29
       rect:
         serializedVersion: 2
-        x: 876
-        y: 1748
-        width: 512
-        height: 608
-      alignment: 9
-      pivot: {x: 0.40625, y: 0.010855263}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ff703842b5a7ccb4ebd003cdf8fe50b7
-      internalID: 2128607921
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.whirlwindFeint_37
-      rect:
-        serializedVersion: 2
-        x: 4620
-        y: 2368
-        width: 488
-        height: 612
+        x: 1642
+        y: 2
+        width: 244
+        height: 306
       alignment: 9
       pivot: {x: 0.4262295, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53ed64ea6d0d1fc4c9cef531b89162e6
-      internalID: 593519984
+      spriteID: 4a935a874c73d4b4baf4c892ff3c0333
+      internalID: -59522368
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_38
+      name: raikon.whirlwindFeint_30
       rect:
         serializedVersion: 2
-        x: 3280
-        y: 2364
-        width: 456
-        height: 616
+        x: 1186
+        y: 2
+        width: 228
+        height: 308
       alignment: 9
       pivot: {x: 0.4517544, y: 0.0074675325}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f39703b3ab690f49a9f3a6341b0da21
-      internalID: -1293162286
+      spriteID: 8834ae35dc817fd4fb23981a9b455459
+      internalID: 753682687
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_39
+      name: raikon.whirlwindFeint_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2360
-        width: 468
-        height: 620
+        x: 242
+        y: 2
+        width: 234
+        height: 310
       alignment: 9
       pivot: {x: 0.44658118, y: 0.010645161}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0613ff08bcaaf124c9cf910f8795d6cd
-      internalID: -1925861009
+      spriteID: 0fb6d90ad18a83e4184c709a3c412a1e
+      internalID: -209392789
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_40
+      name: raikon.whirlwindFeint_32
       rect:
         serializedVersion: 2
-        x: 476
-        y: 2360
-        width: 472
-        height: 620
+        x: 2
+        y: 2
+        width: 236
+        height: 310
       alignment: 9
       pivot: {x: 0.44279662, y: 0.009032258}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92479207d1cab8e4f92efcc11f3347dc
-      internalID: 1898999930
+      spriteID: 3b444e01a17c51842ac37457844f82d7
+      internalID: 1509554503
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_41
+      name: raikon.whirlwindFeint_33
       rect:
         serializedVersion: 2
-        x: 952
-        y: 2360
-        width: 472
-        height: 620
-      alignment: 9
-      pivot: {x: 0.43432203, y: 0.009032258}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 971b0bb62c9436d44a2e8d620e7e851b
-      internalID: -1022119437
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.whirlwindFeint_42
-      rect:
-        serializedVersion: 2
-        x: 1428
-        y: 2360
-        width: 468
-        height: 620
+        x: 480
+        y: 2
+        width: 234
+        height: 310
       alignment: 9
       pivot: {x: 0.42735043, y: 0.0074193547}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 00449bb715cf071418dfe63c76873fb8
-      internalID: -790258933
+      spriteID: 22d2d9ee0c2ccee49ac6d225f64dfcd0
+      internalID: 739674160
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_43
+      name: raikon.whirlwindFeint_34
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 2360
-        width: 464
-        height: 620
+        x: 718
+        y: 2
+        width: 232
+        height: 310
       alignment: 9
       pivot: {x: 0.42887932, y: 0.0058064517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0f1f2a8461294c46ba0e5c3b59c0e76
-      internalID: -1608440819
+      spriteID: 2b09818ca6ac48143b9182dbad3628b0
+      internalID: 635352173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_44
+      name: raikon.whirlwindFeint_35
       rect:
         serializedVersion: 2
-        x: 2368
-        y: 2360
-        width: 456
-        height: 620
+        x: 954
+        y: 2
+        width: 228
+        height: 310
       alignment: 9
       pivot: {x: 0.44078946, y: 0.0058064517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 931a1aa4f329d7141b45a655ec62b120
-      internalID: -840460663
+      spriteID: a24992affb364604eab51fa9203fe22b
+      internalID: 825150569
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_45
+      name: raikon.whirlwindFeint_36
       rect:
         serializedVersion: 2
-        x: 2828
-        y: 2360
-        width: 448
-        height: 620
-      alignment: 9
-      pivot: {x: 0.45535713, y: 0.009032258}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 046f75ed8d2acbd4c997ae4eaa8bb1df
-      internalID: 1158471294
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.whirlwindFeint_46
-      rect:
-        serializedVersion: 2
-        x: 3740
-        y: 2364
-        width: 440
-        height: 616
+        x: 1418
+        y: 2
+        width: 220
+        height: 308
       alignment: 9
       pivot: {x: 0.47045454, y: 0.0074675325}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a47be0ddb6ffa27498e07363d39756d1
-      internalID: -690389295
+      spriteID: 31b3e828b8b615043b33cef973ce134d
+      internalID: -578415932
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.whirlwindFeint_47
+      name: raikon.whirlwindFeint_37
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1744
-        width: 432
-        height: 612
+        x: 2110
+        y: 2
+        width: 216
+        height: 306
       alignment: 9
       pivot: {x: 0.4837963, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,8 +954,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b0e333d9a2943641b41c7ec1d920c44
-      internalID: 402097402
+      spriteID: 68383c3676844e245979cf04342fdc25
+      internalID: 1833744323
       vertices: []
       indices: 
       edges: []
@@ -1201,34 +994,24 @@ TextureImporter:
       raikon.whirlwindFeint_17: 1407619790
       raikon.whirlwindFeint_18: 780151065
       raikon.whirlwindFeint_19: 1998580201
-      raikon.whirlwindFeint_20: -931646352
-      raikon.whirlwindFeint_21: -2093651363
-      raikon.whirlwindFeint_22: 2069723692
-      raikon.whirlwindFeint_23: -1591989168
-      raikon.whirlwindFeint_24: -581118462
-      raikon.whirlwindFeint_25: -1562487814
-      raikon.whirlwindFeint_26: -596989628
-      raikon.whirlwindFeint_27: -1120696530
-      raikon.whirlwindFeint_28: 827583681
-      raikon.whirlwindFeint_29: 725705370
-      raikon.whirlwindFeint_30: -410403806
-      raikon.whirlwindFeint_31: 1600372510
-      raikon.whirlwindFeint_32: -827335671
-      raikon.whirlwindFeint_33: 783215757
-      raikon.whirlwindFeint_34: 813708406
-      raikon.whirlwindFeint_35: 200565936
-      raikon.whirlwindFeint_36: 2128607921
-      raikon.whirlwindFeint_37: 593519984
-      raikon.whirlwindFeint_38: -1293162286
-      raikon.whirlwindFeint_39: -1925861009
-      raikon.whirlwindFeint_40: 1898999930
-      raikon.whirlwindFeint_41: -1022119437
-      raikon.whirlwindFeint_42: -790258933
-      raikon.whirlwindFeint_43: -1608440819
-      raikon.whirlwindFeint_44: -840460663
-      raikon.whirlwindFeint_45: 1158471294
-      raikon.whirlwindFeint_46: -690389295
-      raikon.whirlwindFeint_47: 402097402
+      raikon.whirlwindFeint_20: -273851930
+      raikon.whirlwindFeint_21: 1550000405
+      raikon.whirlwindFeint_22: 1203553423
+      raikon.whirlwindFeint_23: -1390732652
+      raikon.whirlwindFeint_24: 2135749010
+      raikon.whirlwindFeint_25: 1104903462
+      raikon.whirlwindFeint_26: 542960506
+      raikon.whirlwindFeint_27: 1558300617
+      raikon.whirlwindFeint_28: 1400473881
+      raikon.whirlwindFeint_29: -59522368
+      raikon.whirlwindFeint_30: 753682687
+      raikon.whirlwindFeint_31: -209392789
+      raikon.whirlwindFeint_32: 1509554503
+      raikon.whirlwindFeint_33: 739674160
+      raikon.whirlwindFeint_34: 635352173
+      raikon.whirlwindFeint_35: 825150569
+      raikon.whirlwindFeint_36: -578415932
+      raikon.whirlwindFeint_37: 1833744323
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

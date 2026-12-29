@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: ward.refuse_00
       rect:
         serializedVersion: 2
-        x: 1328
-        y: 2440
-        width: 648
-        height: 436
+        x: 998
+        y: 298
+        width: 324
+        height: 218
       alignment: 9
       pivot: {x: 0.38734567, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: ward.refuse_01
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 2440
-        width: 628
-        height: 436
+        x: 1326
+        y: 298
+        width: 314
+        height: 218
       alignment: 9
       pivot: {x: 0.3933121, y: 0.015137615}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: ward.refuse_02
       rect:
         serializedVersion: 2
-        x: 3464
-        y: 2992
-        width: 580
-        height: 480
+        x: 954
+        y: 2
+        width: 270
+        height: 272
       alignment: 9
-      pivot: {x: 0.4224138, y: 0.0075}
+      pivot: {x: 0.45925927, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: ward.refuse_03
       rect:
         serializedVersion: 2
-        x: 2364
-        y: 2928
-        width: 540
-        height: 544
+        x: 470
+        y: 2
+        width: 254
+        height: 284
       alignment: 9
-      pivot: {x: 0.45925927, y: 0.010294118}
+      pivot: {x: 0.48818898, y: 0.009859155}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: ward.refuse_04
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 2904
-        width: 508
-        height: 568
+        x: 2
+        y: 2
+        width: 242
+        height: 292
       alignment: 9
-      pivot: {x: 0.48818898, y: 0.009859155}
+      pivot: {x: 0.5144628, y: 0.007876712}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: ward.refuse_05
       rect:
         serializedVersion: 2
-        x: 476
-        y: 2888
-        width: 484
-        height: 584
+        x: 248
+        y: 2
+        width: 218
+        height: 292
       alignment: 9
-      pivot: {x: 0.5144628, y: 0.007876712}
+      pivot: {x: 0.5733945, y: 0.011301369}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: ward.refuse_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2880
-        width: 468
-        height: 592
+        x: 728
+        y: 2
+        width: 222
+        height: 274
       alignment: 9
-      pivot: {x: 0.53418803, y: 0.006081081}
+      pivot: {x: 0.5653153, y: 0.012043796}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: ward.refuse_07
       rect:
         serializedVersion: 2
-        x: 964
-        y: 2888
-        width: 436
-        height: 584
+        x: 1228
+        y: 2
+        width: 276
+        height: 246
       alignment: 9
-      pivot: {x: 0.5733945, y: 0.011301369}
+      pivot: {x: 0.6557971, y: 0.013414634}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: ward.refuse_08
       rect:
         serializedVersion: 2
-        x: 1916
-        y: 2924
-        width: 444
-        height: 548
+        x: 1046
+        y: 522
+        width: 328
+        height: 212
       alignment: 9
-      pivot: {x: 0.5653153, y: 0.012043796}
+      pivot: {x: 0.7378049, y: 0.010849057}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: ward.refuse_09
       rect:
         serializedVersion: 2
-        x: 2908
-        y: 2980
-        width: 552
-        height: 492
+        x: 620
+        y: 742
+        width: 214
+        height: 210
       alignment: 9
-      pivot: {x: 0.6557971, y: 0.013414634}
+      pivot: {x: 0.6331776, y: 0.010952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: ward.refuse_10
       rect:
         serializedVersion: 2
-        x: 2080
-        y: 2008
-        width: 656
-        height: 424
+        x: 370
+        y: 742
+        width: 246
+        height: 210
       alignment: 9
-      pivot: {x: 0.7378049, y: 0.010849057}
+      pivot: {x: 0.52845526, y: 0.013333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: ward.refuse_11
       rect:
         serializedVersion: 2
-        x: 2740
-        y: 2008
-        width: 676
-        height: 424
+        x: 2
+        y: 956
+        width: 392
+        height: 202
       alignment: 9
-      pivot: {x: 0.76035506, y: 0.015566038}
+      pivot: {x: 0.34566328, y: 0.011386138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: ward.refuse_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1576
-        width: 428
-        height: 420
+        x: 780
+        y: 956
+        width: 406
+        height: 198
       alignment: 9
-      pivot: {x: 0.6331776, y: 0.010952381}
+      pivot: {x: 0.35221675, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: ward.refuse_13
       rect:
         serializedVersion: 2
-        x: 436
-        y: 1576
-        width: 492
-        height: 420
+        x: 2
+        y: 1162
+        width: 420
+        height: 194
       alignment: 9
-      pivot: {x: 0.52845526, y: 0.013333334}
+      pivot: {x: 0.36666667, y: 0.017010309}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: ward.refuse_14
       rect:
         serializedVersion: 2
-        x: 3152
-        y: 1592
-        width: 784
-        height: 404
+        x: 426
+        y: 1162
+        width: 420
+        height: 192
       alignment: 9
-      pivot: {x: 0.34566328, y: 0.011386138}
+      pivot: {x: 0.3642857, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: ward.refuse_15
       rect:
         serializedVersion: 2
-        x: 1520
-        y: 1176
-        width: 812
-        height: 396
+        x: 850
+        y: 1162
+        width: 418
+        height: 192
       alignment: 9
-      pivot: {x: 0.35221675, y: 0.009090909}
+      pivot: {x: 0.36124402, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: ward.refuse_16
       rect:
         serializedVersion: 2
-        x: 2336
-        y: 1180
-        width: 832
-        height: 392
+        x: 1272
+        y: 1162
+        width: 410
+        height: 192
       alignment: 9
-      pivot: {x: 0.359375, y: 0.011734694}
+      pivot: {x: 0.35243902, y: 0.014583333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: ward.refuse_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 776
-        width: 840
-        height: 388
+        x: 2
+        y: 1360
+        width: 406
+        height: 192
       alignment: 9
-      pivot: {x: 0.36666667, y: 0.017010309}
+      pivot: {x: 0.34729064, y: 0.0171875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: ward.refuse_18
       rect:
         serializedVersion: 2
-        x: 848
-        y: 780
-        width: 840
-        height: 384
+        x: 412
+        y: 1360
+        width: 404
+        height: 192
       alignment: 9
-      pivot: {x: 0.3642857, y: 0.009375}
+      pivot: {x: 0.34282178, y: 0.0171875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,142 +546,10 @@ TextureImporter:
       name: ward.refuse_19
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 780
-        width: 836
-        height: 384
-      alignment: 9
-      pivot: {x: 0.36124402, y: 0.009375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 748d593f2abf5864a90ee40d062209c5
-      internalID: -834114157
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.refuse_20
-      rect:
-        serializedVersion: 2
-        x: 2532
-        y: 780
-        width: 828
-        height: 384
-      alignment: 9
-      pivot: {x: 0.35748792, y: 0.011979166}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e6414dcac850e941a3b515a0274a82e
-      internalID: 1025377330
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.refuse_21
-      rect:
-        serializedVersion: 2
-        x: 3364
-        y: 780
-        width: 820
-        height: 384
-      alignment: 9
-      pivot: {x: 0.35243902, y: 0.014583333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 37d70fbe6a1140e4c9c61d50b3cf611b
-      internalID: -1285349866
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.refuse_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 388
-        width: 812
-        height: 384
-      alignment: 9
-      pivot: {x: 0.34729064, y: 0.0171875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2d56d4fd65a0c9545894fa8378ad3182
-      internalID: 1346542258
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.refuse_23
-      rect:
-        serializedVersion: 2
-        x: 820
-        y: 388
-        width: 808
-        height: 384
-      alignment: 9
-      pivot: {x: 0.34282178, y: 0.0171875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0856f73e141fa264eb05b4458d72036e
-      internalID: 1116641807
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.refuse_24
-      rect:
-        serializedVersion: 2
-        x: 2408
-        y: 392
-        width: 804
-        height: 380
-      alignment: 9
-      pivot: {x: 0.3432836, y: 0.009473684}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 128532fe639dd234bac8a5aa1692976d
-      internalID: -619933819
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.refuse_25
-      rect:
-        serializedVersion: 2
-        x: 3216
-        y: 392
-        width: 804
-        height: 380
+        x: 1210
+        y: 1360
+        width: 402
+        height: 190
       alignment: 9
       pivot: {x: 0.3432836, y: 0.014736842}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15cb2bd62d80cc44681774e96dbf52a0
-      internalID: -132907497
+      spriteID: 7ff0ed58dff598544b5a39268d0b5251
+      internalID: 1643659418
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_26
+      name: ward.refuse_20
       rect:
         serializedVersion: 2
-        x: 796
-        y: 8
-        width: 808
-        height: 376
+        x: 400
+        y: 1556
+        width: 404
+        height: 188
       alignment: 9
       pivot: {x: 0.34653464, y: 0.0148936175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 72be35f506bb04142b8f20e369388566
-      internalID: 1545844127
+      spriteID: 0343cb7eb15ee6b4faf9c761ec0fc695
+      internalID: 1871897230
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_27
+      name: ward.refuse_21
       rect:
         serializedVersion: 2
-        x: 1608
-        y: 8
-        width: 808
-        height: 376
+        x: 808
+        y: 1556
+        width: 404
+        height: 188
       alignment: 9
       pivot: {x: 0.3440594, y: 0.017553192}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3285827d9d1c9b1428f44f5d3ed1679c
-      internalID: 447982167
+      spriteID: 7777abccb49815a41996d0c4d085e9d5
+      internalID: -890318960
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_28
+      name: ward.refuse_22
       rect:
         serializedVersion: 2
-        x: 2420
-        y: 8
-        width: 804
-        height: 376
+        x: 1216
+        y: 1556
+        width: 402
+        height: 188
       alignment: 9
       pivot: {x: 0.3432836, y: 0.017553192}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f90fbaa09e3a9d4d9f1509b046f601d
-      internalID: -304425468
+      spriteID: d9b75b84c1ddc8a44bf30da79544849b
+      internalID: 939975880
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_29
+      name: ward.refuse_23
       rect:
         serializedVersion: 2
-        x: 3228
-        y: 8
-        width: 796
-        height: 376
-      alignment: 9
-      pivot: {x: 0.34170854, y: 0.012234042}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 242b2bf78db3cf64c92b4278dc805fdc
-      internalID: -1088183421
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.refuse_30
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 788
-        height: 380
+        x: 2
+        y: 1556
+        width: 394
+        height: 190
       alignment: 9
       pivot: {x: 0.3401015, y: 0.014736842}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c204641a97414f4291763e4a9512e86
-      internalID: 498168866
+      spriteID: ebfb9cc414c49824f8d704c61fdf0e38
+      internalID: 1750328533
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_31
+      name: ward.refuse_24
       rect:
         serializedVersion: 2
-        x: 1632
-        y: 388
-        width: 772
-        height: 384
+        x: 820
+        y: 1360
+        width: 386
+        height: 192
       alignment: 9
       pivot: {x: 0.34067357, y: 0.011979166}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d4df58ee185b5354386e9d057f55da19
-      internalID: -1280974920
+      spriteID: d360e6c6ef674e6418a19e4f9d52aabc
+      internalID: 235646251
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_32
+      name: ward.refuse_25
       rect:
         serializedVersion: 2
-        x: 3172
-        y: 1180
-        width: 760
-        height: 392
+        x: 1190
+        y: 956
+        width: 380
+        height: 196
       alignment: 9
       pivot: {x: 0.34473684, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e5fbccae4e2704243b04efe0778a2c34
-      internalID: -876658814
+      spriteID: aab1311e07dea1d4b99353560b029e0d
+      internalID: 1620341837
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_33
+      name: ward.refuse_26
       rect:
         serializedVersion: 2
-        x: 760
-        y: 1172
-        width: 756
-        height: 400
+        x: 398
+        y: 956
+        width: 378
+        height: 200
       alignment: 9
       pivot: {x: 0.3478836, y: 0.0165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8cb12dde3ee854d4faf9df4e771ca06d
-      internalID: -56679529
+      spriteID: 3a13ae60e6b80534882ac9154286f474
+      internalID: 336581981
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_34
+      name: ward.refuse_27
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1168
-        width: 752
-        height: 404
-      alignment: 9
-      pivot: {x: 0.3537234, y: 0.008910891}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ead9b1f5a4f9eda48bae532853f1dc1a
-      internalID: -134401679
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.refuse_35
-      rect:
-        serializedVersion: 2
-        x: 2404
-        y: 1584
-        width: 744
-        height: 412
+        x: 1210
+        y: 742
+        width: 372
+        height: 206
       alignment: 9
       pivot: {x: 0.36021507, y: 0.013592233}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3385541161818be49ba63900ca46a1d3
-      internalID: 750621192
+      spriteID: f457d53722bbd844e886f472c328c1d8
+      internalID: -1879498373
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_36
+      name: ward.refuse_28
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 1580
-        width: 736
-        height: 416
+        x: 838
+        y: 742
+        width: 368
+        height: 208
       alignment: 9
       pivot: {x: 0.36820653, y: 0.011057693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be2839e4ea35cc0438adabe8878c36fc
-      internalID: 1004528910
+      spriteID: 33fb27f1620b1534db570ab4629f7545
+      internalID: -615810458
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_37
+      name: ward.refuse_29
       rect:
         serializedVersion: 2
-        x: 932
-        y: 1576
-        width: 728
-        height: 420
+        x: 2
+        y: 742
+        width: 364
+        height: 210
       alignment: 9
       pivot: {x: 0.37362638, y: 0.010952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82a185c85b76f6a45a253ff1eefb5cb5
-      internalID: -1836277150
+      spriteID: 21661866f7b8dbd44bf1f6ab87ec1c23
+      internalID: -1007907943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_38
+      name: ward.refuse_30
       rect:
         serializedVersion: 2
-        x: 3420
-        y: 2008
-        width: 716
-        height: 424
-      alignment: 9
-      pivot: {x: 0.37988827, y: 0.010849057}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 44f7ed94c30bbd64983890c1581b472d
-      internalID: -653899096
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.refuse_39
-      rect:
-        serializedVersion: 2
-        x: 1372
-        y: 2004
-        width: 704
-        height: 428
+        x: 690
+        y: 522
+        width: 352
+        height: 214
       alignment: 9
       pivot: {x: 0.38636363, y: 0.013084112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2814a10a55241d448d9558b05c7a5d3
-      internalID: -1087025988
+      spriteID: e889c9d5ba374d645b171142f25d1250
+      internalID: -2074125709
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_40
+      name: ward.refuse_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2000
-        width: 688
-        height: 432
+        x: 2
+        y: 522
+        width: 344
+        height: 216
       alignment: 9
       pivot: {x: 0.39244187, y: 0.015277778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f164a7ce8b6dcf5469c010f9a22274bd
-      internalID: -397576753
+      spriteID: e828078fcba09af41bc9007076794e0c
+      internalID: -1067766544
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_41
+      name: ward.refuse_32
       rect:
         serializedVersion: 2
-        x: 696
-        y: 2000
-        width: 672
-        height: 432
+        x: 350
+        y: 522
+        width: 336
+        height: 216
       alignment: 9
       pivot: {x: 0.39880952, y: 0.010648148}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8e6e1e83fe29f754c996c897711b9466
-      internalID: -1932395220
+      spriteID: 99e885373b6fc7c44be5e69bd2eef090
+      internalID: -686200977
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_42
+      name: ward.refuse_33
       rect:
         serializedVersion: 2
-        x: 2612
-        y: 2440
-        width: 660
-        height: 436
+        x: 334
+        y: 298
+        width: 330
+        height: 218
       alignment: 9
       pivot: {x: 0.40151516, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 725c7936e86b59e4580c1d744ca6ebd0
-      internalID: 1529814816
+      spriteID: 1650adc9b0b745e46ba4ce932e631d15
+      internalID: 1299123546
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_43
+      name: ward.refuse_34
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2436
-        width: 660
-        height: 440
-      alignment: 9
-      pivot: {x: 0.3969697, y: 0.015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f419e21810ac8f409ab1da91f805d80
-      internalID: -13663484
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ward.refuse_44
-      rect:
-        serializedVersion: 2
-        x: 668
-        y: 2436
-        width: 656
-        height: 440
+        x: 2
+        y: 298
+        width: 328
+        height: 220
       alignment: 9
       pivot: {x: 0.39481708, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df925afdd49b7c447a5fafc7b356ee42
-      internalID: 505393148
+      spriteID: e4c1f2ab34cccb2478a70a0dcf3e7c2b
+      internalID: 203884098
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ward.refuse_45
+      name: ward.refuse_35
       rect:
         serializedVersion: 2
-        x: 3276
-        y: 2440
-        width: 652
-        height: 436
+        x: 668
+        y: 298
+        width: 326
+        height: 218
       alignment: 9
       pivot: {x: 0.39263803, y: 0.012844036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,8 +910,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 870c32a423bc02148a3908d2155c3da1
-      internalID: -1829086637
+      spriteID: 6cb563f21c9bd0441a6c3bbc549dddea
+      internalID: 2112954495
       vertices: []
       indices: 
       edges: []
@@ -1156,33 +949,23 @@ TextureImporter:
       ward.refuse_16: -912234554
       ward.refuse_17: 1399568987
       ward.refuse_18: -1321153403
-      ward.refuse_19: -834114157
-      ward.refuse_20: 1025377330
-      ward.refuse_21: -1285349866
-      ward.refuse_22: 1346542258
-      ward.refuse_23: 1116641807
-      ward.refuse_24: -619933819
-      ward.refuse_25: -132907497
-      ward.refuse_26: 1545844127
-      ward.refuse_27: 447982167
-      ward.refuse_28: -304425468
-      ward.refuse_29: -1088183421
-      ward.refuse_30: 498168866
-      ward.refuse_31: -1280974920
-      ward.refuse_32: -876658814
-      ward.refuse_33: -56679529
-      ward.refuse_34: -134401679
-      ward.refuse_35: 750621192
-      ward.refuse_36: 1004528910
-      ward.refuse_37: -1836277150
-      ward.refuse_38: -653899096
-      ward.refuse_39: -1087025988
-      ward.refuse_40: -397576753
-      ward.refuse_41: -1932395220
-      ward.refuse_42: 1529814816
-      ward.refuse_43: -13663484
-      ward.refuse_44: 505393148
-      ward.refuse_45: -1829086637
+      ward.refuse_19: 1643659418
+      ward.refuse_20: 1871897230
+      ward.refuse_21: -890318960
+      ward.refuse_22: 939975880
+      ward.refuse_23: 1750328533
+      ward.refuse_24: 235646251
+      ward.refuse_25: 1620341837
+      ward.refuse_26: 336581981
+      ward.refuse_27: -1879498373
+      ward.refuse_28: -615810458
+      ward.refuse_29: -1007907943
+      ward.refuse_30: -2074125709
+      ward.refuse_31: -1067766544
+      ward.refuse_32: -686200977
+      ward.refuse_33: 1299123546
+      ward.refuse_34: 203884098
+      ward.refuse_35: 2112954495
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

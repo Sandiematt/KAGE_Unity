@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: footman.cut_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 808
-        width: 356
-        height: 428
+        x: 194
+        y: 2
+        width: 178
+        height: 214
       alignment: 9
       pivot: {x: 0.46348315, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: footman.cut_01
       rect:
         serializedVersion: 2
-        x: 744
-        y: 812
-        width: 324
-        height: 424
+        x: 574
+        y: 2
+        width: 162
+        height: 212
       alignment: 9
       pivot: {x: 0.5123457, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: footman.cut_02
       rect:
         serializedVersion: 2
-        x: 3608
-        y: 832
-        width: 396
-        height: 404
+        x: 692
+        y: 220
+        width: 224
+        height: 198
       alignment: 9
-      pivot: {x: 0.6262626, y: 0.015346535}
+      pivot: {x: 0.66964287, y: 0.008080808}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: footman.cut_03
       rect:
         serializedVersion: 2
-        x: 408
-        y: 408
-        width: 448
-        height: 396
+        x: 920
+        y: 220
+        width: 224
+        height: 198
       alignment: 9
-      pivot: {x: 0.66964287, y: 0.008080808}
+      pivot: {x: 0.671875, y: 0.008080808}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: footman.cut_04
       rect:
         serializedVersion: 2
-        x: 860
-        y: 408
-        width: 448
-        height: 396
+        x: 2
+        y: 220
+        width: 226
+        height: 198
       alignment: 9
-      pivot: {x: 0.671875, y: 0.008080808}
+      pivot: {x: 0.67256635, y: 0.008080808}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: footman.cut_05
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 408
-        width: 452
-        height: 396
+        x: 1642
+        y: 2
+        width: 228
+        height: 198
       alignment: 9
-      pivot: {x: 0.67256635, y: 0.008080808}
+      pivot: {x: 0.67105263, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: footman.cut_06
       rect:
         serializedVersion: 2
-        x: 1768
-        y: 408
-        width: 456
-        height: 396
+        x: 232
+        y: 220
+        width: 226
+        height: 198
       alignment: 9
-      pivot: {x: 0.67105263, y: 0.010606061}
+      pivot: {x: 0.67256635, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: footman.cut_07
       rect:
         serializedVersion: 2
-        x: 2228
-        y: 408
-        width: 456
-        height: 396
+        x: 462
+        y: 220
+        width: 226
+        height: 198
       alignment: 9
-      pivot: {x: 0.67105263, y: 0.010606061}
+      pivot: {x: 0.670354, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: footman.cut_08
       rect:
         serializedVersion: 2
-        x: 2688
-        y: 408
-        width: 452
-        height: 396
+        x: 1148
+        y: 220
+        width: 224
+        height: 198
       alignment: 9
-      pivot: {x: 0.67256635, y: 0.010606061}
+      pivot: {x: 0.671875, y: 0.013131313}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: footman.cut_09
       rect:
         serializedVersion: 2
-        x: 3144
-        y: 408
-        width: 452
-        height: 396
+        x: 1376
+        y: 220
+        width: 182
+        height: 198
       alignment: 9
-      pivot: {x: 0.670354, y: 0.010606061}
+      pivot: {x: 0.6043956, y: 0.015656566}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: footman.cut_10
       rect:
         serializedVersion: 2
-        x: 3600
-        y: 408
-        width: 448
-        height: 396
+        x: 1562
+        y: 220
+        width: 246
+        height: 196
       alignment: 9
-      pivot: {x: 0.671875, y: 0.013131313}
+      pivot: {x: 0.33739838, y: 0.015816327}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: footman.cut_11
       rect:
         serializedVersion: 2
-        x: 4052
-        y: 408
-        width: 364
-        height: 396
+        x: 166
+        y: 422
+        width: 234
+        height: 194
       alignment: 9
-      pivot: {x: 0.6043956, y: 0.015656566}
+      pivot: {x: 0.35042736, y: 0.013402062}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: footman.cut_12
       rect:
         serializedVersion: 2
-        x: 4008
-        y: 832
-        width: 324
-        height: 404
+        x: 404
+        y: 422
+        width: 220
+        height: 192
       alignment: 9
-      pivot: {x: 0.4382716, y: 0.015346535}
+      pivot: {x: 0.36818182, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: footman.cut_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 492
-        height: 392
+        x: 628
+        y: 422
+        width: 208
+        height: 192
       alignment: 9
-      pivot: {x: 0.33739838, y: 0.015816327}
+      pivot: {x: 0.3846154, y: 0.013541667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,98 +436,10 @@ TextureImporter:
       name: footman.cut_14
       rect:
         serializedVersion: 2
-        x: 824
-        y: 8
-        width: 468
-        height: 388
-      alignment: 9
-      pivot: {x: 0.35042736, y: 0.013402062}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 962d0df226905b344bea93876133176d
-      internalID: 1109917157
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.cut_15
-      rect:
-        serializedVersion: 2
-        x: 1296
-        y: 12
-        width: 440
-        height: 384
-      alignment: 9
-      pivot: {x: 0.36818182, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 63af92eb5597f1a4ab712e9e21c0efec
-      internalID: 744988995
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.cut_16
-      rect:
-        serializedVersion: 2
-        x: 1740
-        y: 12
-        width: 416
-        height: 384
-      alignment: 9
-      pivot: {x: 0.3846154, y: 0.013541667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3ef35b592d3be13408ee6d0106b9e9c6
-      internalID: -1836555395
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.cut_17
-      rect:
-        serializedVersion: 2
-        x: 2160
-        y: 12
-        width: 392
-        height: 384
-      alignment: 9
-      pivot: {x: 0.4005102, y: 0.016145833}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d58c5b6634a16a34a823dd4bb7918964
-      internalID: -1403287773
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.cut_18
-      rect:
-        serializedVersion: 2
-        x: 2556
-        y: 16
-        width: 380
-        height: 380
+        x: 840
+        y: 422
+        width: 190
+        height: 190
       alignment: 9
       pivot: {x: 0.4105263, y: 0.008421052}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b1f580669399a9f47a9642eae588db13
-      internalID: -622689877
+      spriteID: aa03b24dfd29b774387fdb06d53a0b0c
+      internalID: 2092613583
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_19
+      name: footman.cut_15
       rect:
         serializedVersion: 2
-        x: 2940
-        y: 16
-        width: 368
-        height: 380
+        x: 1034
+        y: 422
+        width: 184
+        height: 190
       alignment: 9
       pivot: {x: 0.42119566, y: 0.011052632}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f153c2d3b3a837649961345a84e5996c
-      internalID: -9862763
+      spriteID: 6f26e69b55724d04198e19b8c5d93dff
+      internalID: -1215213702
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_20
+      name: footman.cut_16
       rect:
         serializedVersion: 2
-        x: 3312
-        y: 16
-        width: 356
-        height: 380
+        x: 1222
+        y: 422
+        width: 178
+        height: 190
       alignment: 9
       pivot: {x: 0.42977527, y: 0.01368421}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c3f20e6ceb1a014da7cdddca4bee8bf
-      internalID: 1929564702
+      spriteID: 2b8deca6e041c414f92dbb77215eee0c
+      internalID: 1437982781
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_21
+      name: footman.cut_17
       rect:
         serializedVersion: 2
-        x: 3920
-        y: 20
-        width: 344
-        height: 376
-      alignment: 9
-      pivot: {x: 0.4360465, y: 0.008510638}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1c4909e266ef2ad4eaa710ec6ba7b3d2
-      internalID: -1027303365
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.cut_22
-      rect:
-        serializedVersion: 2
-        x: 4268
-        y: 20
-        width: 252
-        height: 376
+        x: 1530
+        y: 422
+        width: 126
+        height: 188
       alignment: 9
       pivot: {x: 0.43253967, y: 0.011170213}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28b4efdcf2e3a9d42886ff8c3a7655ee
-      internalID: 318603956
+      spriteID: 0c7b2df7ccef901439bfe7597bf066c4
+      internalID: 1213085172
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_23
+      name: footman.cut_18
       rect:
         serializedVersion: 2
-        x: 3672
-        y: 16
-        width: 244
-        height: 380
+        x: 1404
+        y: 422
+        width: 122
+        height: 190
       alignment: 9
       pivot: {x: 0.44672132, y: 0.01631579}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9972f8e79b976044dbc3a0c082a3a188
-      internalID: -738478059
+      spriteID: 1b686d3134d4d6a4989cc475b8b2fe13
+      internalID: 145212648
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_24
+      name: footman.cut_19
       rect:
         serializedVersion: 2
-        x: 500
-        y: 4
-        width: 320
-        height: 392
+        x: 2
+        y: 422
+        width: 160
+        height: 196
       alignment: 9
       pivot: {x: 0.45625, y: 0.013265306}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 97e733151ac2b9b438937793b12f9e68
-      internalID: 2005126096
+      spriteID: a884b0887e95c234b8f14fe7c79d8eac
+      internalID: -674984482
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_25
+      name: footman.cut_20
       rect:
         serializedVersion: 2
-        x: 2172
-        y: 828
-        width: 392
-        height: 408
+        x: 916
+        y: 2
+        width: 196
+        height: 204
       alignment: 9
       pivot: {x: 0.4234694, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68c1b0a11e5f7d94782a87ccb57d92d7
-      internalID: -600125361
+      spriteID: 3676cbeab717062498d497054673dc9d
+      internalID: 1793473125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_26
+      name: footman.cut_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 400
-        width: 400
-        height: 404
-      alignment: 9
-      pivot: {x: 0.45, y: 0.007920792}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7d4e8e8376be9cf4fb5824bc07d2fdec
-      internalID: -176046537
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.cut_27
-      rect:
-        serializedVersion: 2
-        x: 2568
-        y: 828
-        width: 340
-        height: 408
+        x: 1468
+        y: 2
+        width: 170
+        height: 204
       alignment: 9
       pivot: {x: 0.5117647, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f883ecc11336ead42b6e70a99a58be0b
-      internalID: 1118147121
+      spriteID: c6d50fc80320aac4fa3a20041012edb2
+      internalID: 562999126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_28
+      name: footman.cut_22
       rect:
         serializedVersion: 2
-        x: 2912
-        y: 828
-        width: 344
-        height: 408
+        x: 1116
+        y: 2
+        width: 172
+        height: 204
       alignment: 9
       pivot: {x: 0.502907, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b3ebdaa1767e1b46b4d90f9e3c93fea
-      internalID: 2078376906
+      spriteID: 011056679e80d074b8ccb87d5748fcc8
+      internalID: 1693580899
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_29
+      name: footman.cut_23
       rect:
         serializedVersion: 2
-        x: 3260
-        y: 828
-        width: 344
-        height: 408
+        x: 1292
+        y: 2
+        width: 172
+        height: 204
       alignment: 9
       pivot: {x: 0.50581396, y: 0.007843138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4426b6ee3d0b5c14c8bad7c6f3dc1266
-      internalID: 1889005492
+      spriteID: 47065d7bf91a72e4d85d301bc1ba8fbf
+      internalID: -799838826
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_30
+      name: footman.cut_24
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 820
-        width: 344
-        height: 416
+        x: 740
+        y: 2
+        width: 172
+        height: 208
       alignment: 9
       pivot: {x: 0.5, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d35c47047c55d8c47b9fd9649b207893
-      internalID: 1889211268
+      spriteID: 61e2f293594aecf43b54ecd2bf844133
+      internalID: 22324215
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_31
+      name: footman.cut_25
       rect:
         serializedVersion: 2
-        x: 1072
-        y: 812
-        width: 356
-        height: 424
-      alignment: 9
-      pivot: {x: 0.48033708, y: 0.0099056605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 40cfeac2e1781b2409a14e6daee823da
-      internalID: -1387203872
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: footman.cut_32
-      rect:
-        serializedVersion: 2
-        x: 364
-        y: 808
-        width: 376
-        height: 428
+        x: 2
+        y: 2
+        width: 188
+        height: 214
       alignment: 9
       pivot: {x: 0.44946808, y: 0.014485981}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62f9627951e8ead4ab51d46c52e0917e
-      internalID: -705462940
+      spriteID: 1befb0c0ba6925f4d863d6062154b806
+      internalID: -1401704795
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: footman.cut_33
+      name: footman.cut_26
       rect:
         serializedVersion: 2
-        x: 1432
-        y: 812
-        width: 388
-        height: 424
+        x: 376
+        y: 2
+        width: 194
+        height: 212
       alignment: 9
       pivot: {x: 0.4329897, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,8 +712,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6eac9cb8fde997e408776f0c32a3e75b
-      internalID: -899518662
+      spriteID: 539d0c39627234f4dbe6b37b46d2d9ce
+      internalID: -910977414
       vertices: []
       indices: 
       edges: []
@@ -887,26 +746,19 @@ TextureImporter:
       footman.cut_11: 2096959511
       footman.cut_12: 1371038319
       footman.cut_13: -161526272
-      footman.cut_14: 1109917157
-      footman.cut_15: 744988995
-      footman.cut_16: -1836555395
-      footman.cut_17: -1403287773
-      footman.cut_18: -622689877
-      footman.cut_19: -9862763
-      footman.cut_20: 1929564702
-      footman.cut_21: -1027303365
-      footman.cut_22: 318603956
-      footman.cut_23: -738478059
-      footman.cut_24: 2005126096
-      footman.cut_25: -600125361
-      footman.cut_26: -176046537
-      footman.cut_27: 1118147121
-      footman.cut_28: 2078376906
-      footman.cut_29: 1889005492
-      footman.cut_30: 1889211268
-      footman.cut_31: -1387203872
-      footman.cut_32: -705462940
-      footman.cut_33: -899518662
+      footman.cut_14: 2092613583
+      footman.cut_15: -1215213702
+      footman.cut_16: 1437982781
+      footman.cut_17: 1213085172
+      footman.cut_18: 145212648
+      footman.cut_19: -674984482
+      footman.cut_20: 1793473125
+      footman.cut_21: 562999126
+      footman.cut_22: 1693580899
+      footman.cut_23: -799838826
+      footman.cut_24: 22324215
+      footman.cut_25: -1401704795
+      footman.cut_26: -910977414
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

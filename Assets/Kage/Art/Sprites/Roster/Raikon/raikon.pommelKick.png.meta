@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.pommelKick_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 620
-        width: 436
-        height: 624
+        x: 946
+        y: 334
+        width: 218
+        height: 312
       alignment: 9
       pivot: {x: 0.46330276, y: 0.005769231}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.pommelKick_01
       rect:
         serializedVersion: 2
-        x: 4864
-        y: 1276
-        width: 408
-        height: 628
+        x: 504
+        y: 334
+        width: 204
+        height: 314
       alignment: 9
       pivot: {x: 0.47549018, y: 0.007324841}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: raikon.pommelKick_02
       rect:
         serializedVersion: 2
-        x: 5276
-        y: 1276
-        width: 432
-        height: 628
+        x: 284
+        y: 334
+        width: 216
+        height: 314
       alignment: 9
       pivot: {x: 0.4652778, y: 0.008917198}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.pommelKick_03
       rect:
         serializedVersion: 2
-        x: 444
-        y: 620
-        width: 444
-        height: 624
+        x: 712
+        y: 334
+        width: 230
+        height: 312
       alignment: 9
-      pivot: {x: 0.47972974, y: 0.007371795}
+      pivot: {x: 0.51304346, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.pommelKick_04
       rect:
         serializedVersion: 2
-        x: 892
-        y: 620
-        width: 460
-        height: 624
+        x: 2
+        y: 652
+        width: 236
+        height: 310
       alignment: 9
-      pivot: {x: 0.51304346, y: 0.008974359}
+      pivot: {x: 0.5444915, y: 0.009032258}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.pommelKick_05
       rect:
         serializedVersion: 2
-        x: 1356
-        y: 624
-        width: 472
-        height: 620
+        x: 610
+        y: 966
+        width: 260
+        height: 304
       alignment: 9
-      pivot: {x: 0.5444915, y: 0.009032258}
+      pivot: {x: 0.51346153, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.pommelKick_06
       rect:
         serializedVersion: 2
-        x: 6472
-        y: 632
-        width: 484
-        height: 612
+        x: 874
+        y: 966
+        width: 260
+        height: 304
       alignment: 9
-      pivot: {x: 0.553719, y: 0.005882353}
+      pivot: {x: 0.51346153, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.pommelKick_07
       rect:
         serializedVersion: 2
-        x: 2372
-        y: 8
-        width: 520
-        height: 608
+        x: 1396
+        y: 966
+        width: 260
+        height: 302
       alignment: 9
-      pivot: {x: 0.51346153, y: 0.010855263}
+      pivot: {x: 0.51346153, y: 0.0059602647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.pommelKick_08
       rect:
         serializedVersion: 2
-        x: 2896
-        y: 8
-        width: 520
-        height: 608
+        x: 1660
+        y: 966
+        width: 260
+        height: 302
       alignment: 9
-      pivot: {x: 0.51346153, y: 0.010855263}
+      pivot: {x: 0.51153845, y: 0.007615894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.pommelKick_09
       rect:
         serializedVersion: 2
-        x: 5456
-        y: 12
-        width: 520
-        height: 604
+        x: 1138
+        y: 966
+        width: 254
+        height: 304
       alignment: 9
-      pivot: {x: 0.51346153, y: 0.0059602647}
+      pivot: {x: 0.511811, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.pommelKick_10
       rect:
         serializedVersion: 2
-        x: 5980
-        y: 12
-        width: 520
-        height: 604
+        x: 1882
+        y: 334
+        width: 244
+        height: 310
       alignment: 9
-      pivot: {x: 0.51153845, y: 0.007615894}
+      pivot: {x: 0.5143443, y: 0.009032258}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.pommelKick_11
       rect:
         serializedVersion: 2
-        x: 3420
-        y: 8
-        width: 508
-        height: 608
+        x: 1114
+        y: 2
+        width: 216
+        height: 320
       alignment: 9
-      pivot: {x: 0.511811, y: 0.009210526}
+      pivot: {x: 0.5277778, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.pommelKick_12
       rect:
         serializedVersion: 2
-        x: 1832
-        y: 624
-        width: 488
-        height: 620
+        x: 902
+        y: 2
+        width: 208
+        height: 322
       alignment: 9
-      pivot: {x: 0.5143443, y: 0.009032258}
+      pivot: {x: 0.52163464, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.pommelKick_13
       rect:
         serializedVersion: 2
-        x: 4400
-        y: 1272
-        width: 460
-        height: 632
+        x: 650
+        y: 2
+        width: 248
+        height: 322
       alignment: 9
-      pivot: {x: 0.5217391, y: 0.007278481}
+      pivot: {x: 0.5826613, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.pommelKick_14
       rect:
         serializedVersion: 2
-        x: 3072
-        y: 1264
-        width: 432
-        height: 640
+        x: 1784
+        y: 2
+        width: 346
+        height: 314
       alignment: 9
-      pivot: {x: 0.5277778, y: 0.00875}
+      pivot: {x: 0.51589596, y: 0.007324841}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.pommelKick_15
       rect:
         serializedVersion: 2
-        x: 1744
-        y: 1260
-        width: 416
-        height: 644
+        x: 1168
+        y: 334
+        width: 372
+        height: 310
       alignment: 9
-      pivot: {x: 0.52163464, y: 0.007142857}
+      pivot: {x: 0.5201613, y: 0.010645161}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.pommelKick_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1248
-        width: 452
-        height: 656
+        x: 1158
+        y: 652
+        width: 378
+        height: 306
       alignment: 9
-      pivot: {x: 0.5221239, y: 0.010060975}
+      pivot: {x: 0.52645504, y: 0.005882353}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,98 +502,10 @@ TextureImporter:
       name: raikon.pommelKick_17
       rect:
         serializedVersion: 2
-        x: 2164
-        y: 1260
-        width: 496
-        height: 644
-      alignment: 9
-      pivot: {x: 0.5826613, y: 0.007142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 122f38329d04d6c4ca42a61949bf26d7
-      internalID: -1259504964
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.pommelKick_18
-      rect:
-        serializedVersion: 2
-        x: 5712
-        y: 1276
-        width: 692
-        height: 628
-      alignment: 9
-      pivot: {x: 0.51589596, y: 0.007324841}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f1cb7d35e57181746bf97ac018160dc5
-      internalID: -544612526
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.pommelKick_19
-      rect:
-        serializedVersion: 2
-        x: 2324
-        y: 624
-        width: 744
-        height: 620
-      alignment: 9
-      pivot: {x: 0.5201613, y: 0.010645161}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1b94ee9116d02bf45bc2e56db383a426
-      internalID: -1839946306
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.pommelKick_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 756
-        height: 612
-      alignment: 9
-      pivot: {x: 0.52645504, y: 0.005882353}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2b34dd2653c1b684f830ee08a1efafc1
-      internalID: 100535830
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.pommelKick_21
-      rect:
-        serializedVersion: 2
-        x: 3932
-        y: 8
-        width: 764
-        height: 608
+        x: 224
+        y: 966
+        width: 382
+        height: 304
       alignment: 9
       pivot: {x: 0.5274869, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e539af4d565302e4a8eff24949e4a449
-      internalID: 1525786877
+      spriteID: 3b8c0e06db61fcc4a9ea699361ad55b6
+      internalID: -1164232370
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_22
+      name: raikon.pommelKick_18
       rect:
         serializedVersion: 2
-        x: 4700
-        y: 8
-        width: 752
-        height: 608
-      alignment: 9
-      pivot: {x: 0.5265958, y: 0.0075657894}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b66b8253d33a1cb42ac8de28e803eb97
-      internalID: 1902260710
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.pommelKick_23
-      rect:
-        serializedVersion: 2
-        x: 764
-        y: 4
-        width: 720
-        height: 612
+        x: 1540
+        y: 652
+        width: 360
+        height: 306
       alignment: 9
       pivot: {x: 0.5222222, y: 0.005882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1987fc8a264eb844c8236b2aa2fc10f3
-      internalID: 1789876505
+      spriteID: bfe7526cb128a7845b277ae0d74a8780
+      internalID: -15181808
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_24
+      name: raikon.pommelKick_19
       rect:
         serializedVersion: 2
-        x: 3072
-        y: 624
-        width: 668
-        height: 620
+        x: 1544
+        y: 334
+        width: 334
+        height: 310
       alignment: 9
       pivot: {x: 0.51197606, y: 0.0074193547}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20768d5db2247b741a7f3a22a88b679a
-      internalID: 58283558
+      spriteID: 15f353bcb1213094b8b18ccf4f3211e1
+      internalID: 156956405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_25
+      name: raikon.pommelKick_20
       rect:
         serializedVersion: 2
-        x: 6408
-        y: 1276
-        width: 556
-        height: 628
+        x: 2
+        y: 334
+        width: 278
+        height: 314
       alignment: 9
       pivot: {x: 0.54136693, y: 0.007324841}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31d15361f4a20db418a403fe73817860
-      internalID: 662866482
+      spriteID: 9ce021edcc8f71c4bb8ce214718feb25
+      internalID: 1710758545
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_26
+      name: raikon.pommelKick_21
       rect:
         serializedVersion: 2
-        x: 3508
-        y: 1268
-        width: 460
-        height: 636
+        x: 1334
+        y: 2
+        width: 230
+        height: 318
       alignment: 9
       pivot: {x: 0.57608694, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41065186a1dce364da57a5f77292a0f0
-      internalID: -1925840248
+      spriteID: dd4d07044a7334c43aa7ea8af3310982
+      internalID: -1576903251
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_27
+      name: raikon.pommelKick_22
       rect:
         serializedVersion: 2
-        x: 2664
-        y: 1260
-        width: 404
-        height: 644
-      alignment: 9
-      pivot: {x: 0.6188119, y: 0.005590062}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3d0c383ff127ca04a8dd1e7032b87fbb
-      internalID: -535553863
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.pommelKick_28
-      rect:
-        serializedVersion: 2
-        x: 892
-        y: 1252
-        width: 412
-        height: 652
+        x: 220
+        y: 2
+        width: 206
+        height: 326
       alignment: 9
       pivot: {x: 0.5873786, y: 0.0070552146}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e18b44bd768d074e8723d6daf50705f
-      internalID: 1237283941
+      spriteID: 31ffe885c34ce5744a96a83dc76ee291
+      internalID: -1728680173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_29
+      name: raikon.pommelKick_23
       rect:
         serializedVersion: 2
-        x: 460
-        y: 1248
-        width: 428
-        height: 656
+        x: 2
+        y: 2
+        width: 214
+        height: 328
       alignment: 9
       pivot: {x: 0.55841124, y: 0.010060975}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 449e7df58509726448bc54ebffc6c1dd
-      internalID: -763242841
+      spriteID: bf01f6e967d99ad458c66c8a020893a1
+      internalID: 1693483472
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_30
+      name: raikon.pommelKick_24
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 1256
-        width: 432
-        height: 648
+        x: 430
+        y: 2
+        width: 216
+        height: 324
       alignment: 9
       pivot: {x: 0.5439815, y: 0.0055555557}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 56740fdf12ff23d478edd8102f578d0e
-      internalID: 476417833
+      spriteID: 3eb4598a336d3b848ae326e766789bd5
+      internalID: 701064954
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_31
+      name: raikon.pommelKick_25
       rect:
         serializedVersion: 2
-        x: 3972
-        y: 1268
-        width: 424
-        height: 636
+        x: 1568
+        y: 2
+        width: 212
+        height: 318
       alignment: 9
       pivot: {x: 0.5259434, y: 0.007232704}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a28cfb6145447944a8c90cf9b4e3ed2e
-      internalID: -1484618577
+      spriteID: 7e1b09726da983543a96ffdb1239a02a
+      internalID: -1358722813
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_32
+      name: raikon.pommelKick_26
       rect:
         serializedVersion: 2
-        x: 3744
-        y: 624
-        width: 432
-        height: 620
+        x: 242
+        y: 652
+        width: 216
+        height: 310
       alignment: 9
       pivot: {x: 0.5092593, y: 0.009032258}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05a5bc88269a03d4e92f5b5f6aee0349
-      internalID: -1214944798
+      spriteID: 420837a35189904488742fb97f2bcd32
+      internalID: 1830999158
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_33
+      name: raikon.pommelKick_27
       rect:
         serializedVersion: 2
-        x: 4180
-        y: 628
-        width: 448
-        height: 616
-      alignment: 9
-      pivot: {x: 0.51116073, y: 0.0074675325}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b92763cb64e5bc7498b7f5949e94df0e
-      internalID: -470774987
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.pommelKick_34
-      rect:
-        serializedVersion: 2
-        x: 4632
-        y: 628
-        width: 460
-        height: 616
+        x: 462
+        y: 652
+        width: 230
+        height: 308
       alignment: 9
       pivot: {x: 0.51304346, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 223eecfac9a0ef24a9a9c659f7982403
-      internalID: -844728933
+      spriteID: c86425cdc12f28845b6b6f8cfc3b7ad2
+      internalID: 278765694
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_35
+      name: raikon.pommelKick_28
       rect:
         serializedVersion: 2
-        x: 5096
-        y: 628
-        width: 460
-        height: 616
+        x: 696
+        y: 652
+        width: 230
+        height: 308
       alignment: 9
       pivot: {x: 0.5021739, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ffc2a061d9c8217439c861bb7ef6685b
-      internalID: 1535165862
+      spriteID: 4822d72f3cdc48846ba557330dc724cb
+      internalID: 350808905
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_36
+      name: raikon.pommelKick_29
       rect:
         serializedVersion: 2
-        x: 5560
-        y: 628
-        width: 456
-        height: 616
-      alignment: 9
-      pivot: {x: 0.49122807, y: 0.009090909}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d7fa12f8ff557f8478ac9f7ff4f12d3a
-      internalID: -815815526
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.pommelKick_37
-      rect:
-        serializedVersion: 2
-        x: 6020
-        y: 628
-        width: 448
-        height: 616
+        x: 930
+        y: 652
+        width: 224
+        height: 308
       alignment: 9
       pivot: {x: 0.49107143, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 354c3fb7f75d7294f8c3baae7692a65e
-      internalID: 1346239644
+      spriteID: 965b3162634b0174a8adea7541e1422a
+      internalID: -1665222211
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_38
+      name: raikon.pommelKick_30
       rect:
         serializedVersion: 2
-        x: 1488
-        y: 4
-        width: 440
-        height: 612
+        x: 1904
+        y: 652
+        width: 220
+        height: 306
       alignment: 9
       pivot: {x: 0.48863637, y: 0.005882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 23a76acc9948294439ccceb9104362d9
-      internalID: -1199012459
+      spriteID: a2140622441c2dc4b80ecdff2f72031b
+      internalID: -1419384045
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.pommelKick_39
+      name: raikon.pommelKick_31
       rect:
         serializedVersion: 2
-        x: 1932
-        y: 4
-        width: 436
-        height: 612
+        x: 2
+        y: 966
+        width: 218
+        height: 306
       alignment: 9
       pivot: {x: 0.48623854, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7be8970f741018f4690b1b0ea78032d8
-      internalID: -1814572168
+      spriteID: f09cc9f5fc674be4895b6b5c7f199bdb
+      internalID: -1635441853
       vertices: []
       indices: 
       edges: []
@@ -1022,29 +859,21 @@ TextureImporter:
       raikon.pommelKick_14: -1400891652
       raikon.pommelKick_15: 1295719964
       raikon.pommelKick_16: -881572698
-      raikon.pommelKick_17: -1259504964
-      raikon.pommelKick_18: -544612526
-      raikon.pommelKick_19: -1839946306
-      raikon.pommelKick_20: 100535830
-      raikon.pommelKick_21: 1525786877
-      raikon.pommelKick_22: 1902260710
-      raikon.pommelKick_23: 1789876505
-      raikon.pommelKick_24: 58283558
-      raikon.pommelKick_25: 662866482
-      raikon.pommelKick_26: -1925840248
-      raikon.pommelKick_27: -535553863
-      raikon.pommelKick_28: 1237283941
-      raikon.pommelKick_29: -763242841
-      raikon.pommelKick_30: 476417833
-      raikon.pommelKick_31: -1484618577
-      raikon.pommelKick_32: -1214944798
-      raikon.pommelKick_33: -470774987
-      raikon.pommelKick_34: -844728933
-      raikon.pommelKick_35: 1535165862
-      raikon.pommelKick_36: -815815526
-      raikon.pommelKick_37: 1346239644
-      raikon.pommelKick_38: -1199012459
-      raikon.pommelKick_39: -1814572168
+      raikon.pommelKick_17: -1164232370
+      raikon.pommelKick_18: -15181808
+      raikon.pommelKick_19: 156956405
+      raikon.pommelKick_20: 1710758545
+      raikon.pommelKick_21: -1576903251
+      raikon.pommelKick_22: -1728680173
+      raikon.pommelKick_23: 1693483472
+      raikon.pommelKick_24: 701064954
+      raikon.pommelKick_25: -1358722813
+      raikon.pommelKick_26: 1830999158
+      raikon.pommelKick_27: 278765694
+      raikon.pommelKick_28: 350808905
+      raikon.pommelKick_29: -1665222211
+      raikon.pommelKick_30: -1419384045
+      raikon.pommelKick_31: -1635441853
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

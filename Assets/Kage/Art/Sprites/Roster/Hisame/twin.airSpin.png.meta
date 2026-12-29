@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: twin.airSpin_00
       rect:
         serializedVersion: 2
-        x: 1284
-        y: 496
-        width: 424
-        height: 484
+        x: 614
+        y: 934
+        width: 212
+        height: 242
       alignment: 9
       pivot: {x: 0.4787736, y: 0.009710744}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: twin.airSpin_01
       rect:
         serializedVersion: 2
-        x: 536
-        y: 996
-        width: 484
-        height: 500
+        x: 1358
+        y: 670
+        width: 242
+        height: 250
       alignment: 9
       pivot: {x: 0.44008264, y: 0.0114}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: twin.airSpin_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2024
-        width: 544
-        height: 528
+        x: 488
+        y: 670
+        width: 300
+        height: 256
       alignment: 9
-      pivot: {x: 0.40992647, y: 0.0107954545}
+      pivot: {x: 0.42833334, y: 0.0052734376}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: twin.airSpin_03
       rect:
         serializedVersion: 2
-        x: 1624
-        y: 1508
-        width: 600
-        height: 512
+        x: 830
+        y: 934
+        width: 306
+        height: 240
       alignment: 9
-      pivot: {x: 0.42833334, y: 0.0052734376}
+      pivot: {x: 0.4591503, y: 0.0077083334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: twin.airSpin_04
       rect:
         serializedVersion: 2
-        x: 2256
-        y: 500
-        width: 612
-        height: 480
+        x: 1418
+        y: 934
+        width: 304
+        height: 238
       alignment: 9
-      pivot: {x: 0.4591503, y: 0.0077083334}
+      pivot: {x: 0.47532895, y: 0.005672269}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: twin.airSpin_05
       rect:
         serializedVersion: 2
-        x: 556
-        y: 8
-        width: 608
-        height: 476
+        x: 2
+        y: 368
+        width: 304
+        height: 298
       alignment: 9
-      pivot: {x: 0.47532895, y: 0.005672269}
+      pivot: {x: 0.48519737, y: 0.007885906}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: twin.airSpin_06
       rect:
         serializedVersion: 2
-        x: 676
-        y: 492
-        width: 604
-        height: 488
+        x: 1252
+        y: 2
+        width: 302
+        height: 316
       alignment: 9
-      pivot: {x: 0.4834437, y: 0.011680328}
+      pivot: {x: 0.47682118, y: 0.007436709}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: twin.airSpin_07
       rect:
         serializedVersion: 2
-        x: 2412
-        y: 3188
-        width: 608
-        height: 596
+        x: 1558
+        y: 2
+        width: 304
+        height: 312
       alignment: 9
-      pivot: {x: 0.48519737, y: 0.007885906}
+      pivot: {x: 0.48026314, y: 0.0059294873}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: twin.airSpin_08
       rect:
         serializedVersion: 2
-        x: 612
-        y: 3152
-        width: 604
-        height: 632
+        x: 950
+        y: 2
+        width: 298
+        height: 324
       alignment: 9
-      pivot: {x: 0.47682118, y: 0.007436709}
+      pivot: {x: 0.47651008, y: 0.004166667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: twin.airSpin_09
       rect:
         serializedVersion: 2
-        x: 1220
-        y: 3160
-        width: 608
-        height: 624
+        x: 2
+        y: 2
+        width: 248
+        height: 362
       alignment: 9
-      pivot: {x: 0.48026314, y: 0.0059294873}
+      pivot: {x: 0.41532257, y: 0.005110497}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: twin.airSpin_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3144
-        width: 604
-        height: 640
+        x: 254
+        y: 2
+        width: 236
+        height: 358
       alignment: 9
-      pivot: {x: 0.47682118, y: 0.00890625}
+      pivot: {x: 0.42161018, y: 0.0037709498}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: twin.airSpin_11
       rect:
         serializedVersion: 2
-        x: 1884
-        y: 3864
-        width: 596
-        height: 648
+        x: 494
+        y: 2
+        width: 216
+        height: 350
       alignment: 9
-      pivot: {x: 0.47651008, y: 0.004166667}
+      pivot: {x: 0.44444445, y: 0.0038571428}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: twin.airSpin_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3788
-        width: 496
-        height: 724
+        x: 714
+        y: 2
+        width: 232
+        height: 338
       alignment: 9
-      pivot: {x: 0.41532257, y: 0.005110497}
+      pivot: {x: 0.4073276, y: 0.003994083}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: twin.airSpin_13
       rect:
         serializedVersion: 2
-        x: 504
-        y: 3796
-        width: 472
-        height: 716
+        x: 1866
+        y: 2
+        width: 288
+        height: 308
       alignment: 9
-      pivot: {x: 0.42161018, y: 0.0037709498}
+      pivot: {x: 0.453125, y: 0.0060064937}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: twin.airSpin_14
       rect:
         serializedVersion: 2
-        x: 980
-        y: 3812
-        width: 432
-        height: 700
+        x: 310
+        y: 368
+        width: 306
+        height: 292
       alignment: 9
-      pivot: {x: 0.44444445, y: 0.0038571428}
+      pivot: {x: 0.4640523, y: 0.009760274}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: twin.airSpin_15
       rect:
         serializedVersion: 2
-        x: 1416
-        y: 3836
-        width: 464
-        height: 676
+        x: 620
+        y: 368
+        width: 316
+        height: 276
       alignment: 9
-      pivot: {x: 0.4073276, y: 0.003994083}
+      pivot: {x: 0.47468355, y: 0.010326087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: twin.airSpin_16
       rect:
         serializedVersion: 2
-        x: 2484
-        y: 3864
-        width: 504
-        height: 648
+        x: 2
+        y: 934
+        width: 334
+        height: 246
       alignment: 9
-      pivot: {x: 0.4186508, y: 0.008796296}
+      pivot: {x: 0.48952097, y: 0.011585366}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: twin.airSpin_17
       rect:
         serializedVersion: 2
-        x: 1832
-        y: 3168
-        width: 576
-        height: 616
+        x: 1604
+        y: 670
+        width: 334
+        height: 248
       alignment: 9
-      pivot: {x: 0.453125, y: 0.0060064937}
+      pivot: {x: 0.48652694, y: 0.0054435483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,120 +524,10 @@ TextureImporter:
       name: twin.airSpin_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2556
-        width: 612
-        height: 584
-      alignment: 9
-      pivot: {x: 0.4640523, y: 0.009760274}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2cbe2d2d46ad9ce4db4ff60c24094203
-      internalID: 1323013277
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airSpin_19
-      rect:
-        serializedVersion: 2
-        x: 620
-        y: 2588
-        width: 632
-        height: 552
-      alignment: 9
-      pivot: {x: 0.47468355, y: 0.010326087}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 70b43a59011eaa24ab2ba0283165fb07
-      internalID: 1481638754
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airSpin_20
-      rect:
-        serializedVersion: 2
-        x: 968
-        y: 1504
-        width: 652
-        height: 516
-      alignment: 9
-      pivot: {x: 0.48312885, y: 0.011046512}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3f7152d0d17a6b544871689cae05ac12
-      internalID: 1196013028
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airSpin_21
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 488
-        width: 668
-        height: 492
-      alignment: 9
-      pivot: {x: 0.48952097, y: 0.011585366}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 69583d1953a73f94990b6ef611fa0513
-      internalID: 543319343
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airSpin_22
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 1000
-        width: 668
-        height: 496
-      alignment: 9
-      pivot: {x: 0.48652694, y: 0.0054435483}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d66541b1f91869442991ab341d36d475
-      internalID: -560982451
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airSpin_23
-      rect:
-        serializedVersion: 2
-        x: 2228
-        y: 1508
-        width: 588
-        height: 512
+        x: 792
+        y: 670
+        width: 294
+        height: 256
       alignment: 9
       pivot: {x: 0.4642857, y: 0.0072265626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f4390b4ed4810843be9217641b6dfbd
-      internalID: -237302283
+      spriteID: 09653c2292d902244b8586e3ff41ea4e
+      internalID: -1157726
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_24
+      name: twin.airSpin_19
       rect:
         serializedVersion: 2
-        x: 1560
-        y: 2032
-        width: 568
-        height: 520
+        x: 1704
+        y: 368
+        width: 284
+        height: 260
       alignment: 9
       pivot: {x: 0.47007042, y: 0.0071153846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 78e0e13bdcbe4a246bebc59ba8a2c798
-      internalID: -335381886
+      spriteID: 0377845ef0764734180052641454f3b9
+      internalID: -521772149
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_25
+      name: twin.airSpin_20
       rect:
         serializedVersion: 2
-        x: 552
-        y: 2028
-        width: 548
-        height: 524
-      alignment: 9
-      pivot: {x: 0.47262773, y: 0.010877863}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 33ab27f6c44d4414bb6ac7ad4e69ca52
-      internalID: -385761104
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airSpin_26
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 984
-        width: 528
-        height: 512
+        x: 1090
+        y: 670
+        width: 264
+        height: 256
       alignment: 9
       pivot: {x: 0.46969697, y: 0.0052734376}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ff55658c1f892a746a9c85cde8d10554
-      internalID: 449141890
+      spriteID: d9da626a5cf813b419f99eb388855d4e
+      internalID: 828626289
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_27
+      name: twin.airSpin_21
       rect:
         serializedVersion: 2
-        x: 1696
-        y: 1000
-        width: 528
-        height: 496
+        x: 1942
+        y: 670
+        width: 264
+        height: 248
       alignment: 9
       pivot: {x: 0.48295453, y: 0.011491936}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57389c4cc1833d743a7482efcf63d830
-      internalID: 204869470
+      spriteID: 00dad91fd01d20c439fc3f3119f33323
+      internalID: -1031407389
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_28
+      name: twin.airSpin_22
       rect:
         serializedVersion: 2
-        x: 1712
-        y: 496
-        width: 540
-        height: 484
+        x: 340
+        y: 934
+        width: 270
+        height: 242
       alignment: 9
       pivot: {x: 0.48703703, y: 0.0055785123}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8abf7c4b77aa2104790c0b315852de35
-      internalID: -1696783343
+      spriteID: 2aa28af4390794340a448c7086c9fbbc
+      internalID: -1266287655
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_29
+      name: twin.airSpin_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 548
-        height: 480
+        x: 1140
+        y: 934
+        width: 274
+        height: 240
       alignment: 9
       pivot: {x: 0.49270073, y: 0.009791667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c91bf639a7c8634fb5f470d94b5d04e
-      internalID: 573819522
+      spriteID: c9a32dffa1e5da44097c4b65701df762
+      internalID: -1170350319
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_30
+      name: twin.airSpin_24
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 8
-        width: 560
-        height: 476
-      alignment: 9
-      pivot: {x: 0.49107143, y: 0.01197479}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 39d6b50a3c9b2104b998befa68dd80f6
-      internalID: -908774347
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airSpin_31
-      rect:
-        serializedVersion: 2
-        x: 2300
-        y: 12
-        width: 564
-        height: 472
+        x: 2012
+        y: 934
+        width: 282
+        height: 236
       alignment: 9
       pivot: {x: 0.49468085, y: 0.012076271}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 36a5ff0bfc795404390d3f8ae4e9180e
-      internalID: -420441039
+      spriteID: 3f71338b0e3b9e04dafc77985886b470
+      internalID: -1232359893
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_32
+      name: twin.airSpin_25
       rect:
         serializedVersion: 2
-        x: 1732
-        y: 8
-        width: 564
-        height: 476
+        x: 1726
+        y: 934
+        width: 282
+        height: 238
       alignment: 9
       pivot: {x: 0.49468085, y: 0.005672269}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 43348d278f4fc1546863626c8ab8d18e
-      internalID: 1455891338
+      spriteID: 8d8de072c0ee5114980e08db84d5a9a6
+      internalID: 992130241
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_33
+      name: twin.airSpin_26
       rect:
         serializedVersion: 2
-        x: 2228
-        y: 1000
-        width: 560
-        height: 496
-      alignment: 9
-      pivot: {x: 0.49464285, y: 0.0074596773}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3a404dd62378bb944aa0f8825d7295ac
-      internalID: 378107908
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airSpin_34
-      rect:
-        serializedVersion: 2
-        x: 2132
-        y: 2032
-        width: 552
-        height: 520
+        x: 1992
+        y: 368
+        width: 276
+        height: 260
       alignment: 9
       pivot: {x: 0.4981884, y: 0.0071153846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 531e705337914e547a1a7efbaf72869c
-      internalID: -1198170461
+      spriteID: 8464539a7a458754ca3c6480e2d5cc17
+      internalID: -1003665267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_35
+      name: twin.airSpin_27
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 2600
-        width: 532
-        height: 540
+        x: 1196
+        y: 368
+        width: 266
+        height: 270
       alignment: 9
       pivot: {x: 0.50751877, y: 0.010555555}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 56257be6d9c7a2e4687b8d88b4aed5ff
-      internalID: -823196599
+      spriteID: 909ec4969f4f2ef42b3e6044efb9b349
+      internalID: -308648536
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_36
+      name: twin.airSpin_28
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 2596
-        width: 504
-        height: 544
+        x: 940
+        y: 368
+        width: 252
+        height: 272
       alignment: 9
       pivot: {x: 0.5257937, y: 0.0049632355}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2cff435dd933204f91259c27055babe
-      internalID: -917866757
+      spriteID: f13e147db61d6484ea0e0954fef57b4a
+      internalID: -511746607
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_37
+      name: twin.airSpin_29
       rect:
         serializedVersion: 2
-        x: 2300
-        y: 2600
-        width: 468
-        height: 540
+        x: 1466
+        y: 368
+        width: 234
+        height: 270
       alignment: 9
       pivot: {x: 0.5534188, y: 0.006851852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3d10cd034b6a1ac42a8e1174dbd73d54
-      internalID: -458171652
+      spriteID: 5ba7fba0bb90f8b41bc614fdbc89bd76
+      internalID: -1697596964
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_38
+      name: twin.airSpin_30
       rect:
         serializedVersion: 2
-        x: 1104
-        y: 2028
-        width: 452
-        height: 524
-      alignment: 9
-      pivot: {x: 0.5597345, y: 0.010877863}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 00dfb415b4dd1b944b2dfedf90e65f80
-      internalID: 1752979766
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airSpin_39
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1500
-        width: 472
-        height: 520
+        x: 248
+        y: 670
+        width: 236
+        height: 260
       alignment: 9
       pivot: {x: 0.52330506, y: 0.0051923078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4abbbef86a37673449a4dd0a3059e40e
-      internalID: 1487275589
+      spriteID: 5e0ce7b2c63957946aab60f1fd280483
+      internalID: 1969125596
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airSpin_40
+      name: twin.airSpin_31
       rect:
         serializedVersion: 2
-        x: 480
-        y: 1500
-        width: 484
-        height: 520
+        x: 2
+        y: 670
+        width: 242
+        height: 260
       alignment: 9
       pivot: {x: 0.5, y: 0.0051923078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af8099f1b16bfdb4fa1161b9a76e4294
-      internalID: -2002743288
+      spriteID: cae4bb728b1462d4a8c1257561d5068d
+      internalID: -1878821712
       vertices: []
       indices: 
       edges: []
@@ -1045,29 +860,20 @@ TextureImporter:
       twin.airSpin_15: 213354196
       twin.airSpin_16: 1979740139
       twin.airSpin_17: 1301521641
-      twin.airSpin_18: 1323013277
-      twin.airSpin_19: 1481638754
-      twin.airSpin_20: 1196013028
-      twin.airSpin_21: 543319343
-      twin.airSpin_22: -560982451
-      twin.airSpin_23: -237302283
-      twin.airSpin_24: -335381886
-      twin.airSpin_25: -385761104
-      twin.airSpin_26: 449141890
-      twin.airSpin_27: 204869470
-      twin.airSpin_28: -1696783343
-      twin.airSpin_29: 573819522
-      twin.airSpin_30: -908774347
-      twin.airSpin_31: -420441039
-      twin.airSpin_32: 1455891338
-      twin.airSpin_33: 378107908
-      twin.airSpin_34: -1198170461
-      twin.airSpin_35: -823196599
-      twin.airSpin_36: -917866757
-      twin.airSpin_37: -458171652
-      twin.airSpin_38: 1752979766
-      twin.airSpin_39: 1487275589
-      twin.airSpin_40: -2002743288
+      twin.airSpin_18: -1157726
+      twin.airSpin_19: -521772149
+      twin.airSpin_20: 828626289
+      twin.airSpin_21: -1031407389
+      twin.airSpin_22: -1266287655
+      twin.airSpin_23: -1170350319
+      twin.airSpin_24: -1232359893
+      twin.airSpin_25: 992130241
+      twin.airSpin_26: -1003665267
+      twin.airSpin_27: -308648536
+      twin.airSpin_28: -511746607
+      twin.airSpin_29: -1697596964
+      twin.airSpin_30: 1969125596
+      twin.airSpin_31: -1878821712
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

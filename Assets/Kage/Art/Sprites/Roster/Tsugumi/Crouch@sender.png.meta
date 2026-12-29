@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Crouch@sender_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 508
-        width: 436
-        height: 500
+        x: 1346
+        y: 256
+        width: 218
+        height: 250
       alignment: 9
       pivot: {x: 0.45642203, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Crouch@sender_01
       rect:
         serializedVersion: 2
-        x: 444
-        y: 508
-        width: 436
-        height: 500
+        x: 1568
+        y: 256
+        width: 218
+        height: 250
       alignment: 9
       pivot: {x: 0.45642203, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Crouch@sender_02
       rect:
         serializedVersion: 2
-        x: 884
-        y: 508
-        width: 436
-        height: 500
+        x: 1790
+        y: 256
+        width: 218
+        height: 250
       alignment: 9
       pivot: {x: 0.45642203, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: Crouch@sender_03
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 508
-        width: 436
-        height: 500
+        x: 2012
+        y: 256
+        width: 218
+        height: 250
       alignment: 9
       pivot: {x: 0.45642203, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: Crouch@sender_04
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 508
-        width: 436
-        height: 500
+        x: 2234
+        y: 256
+        width: 218
+        height: 250
       alignment: 9
       pivot: {x: 0.45642203, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: Crouch@sender_05
       rect:
         serializedVersion: 2
-        x: 2204
-        y: 508
-        width: 436
-        height: 500
+        x: 2456
+        y: 256
+        width: 218
+        height: 250
       alignment: 9
       pivot: {x: 0.45642203, y: 0.0112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: Crouch@sender_06
       rect:
         serializedVersion: 2
-        x: 2644
-        y: 508
-        width: 436
-        height: 500
+        x: 2678
+        y: 256
+        width: 218
+        height: 250
       alignment: 9
       pivot: {x: 0.45642203, y: 0.0112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: Crouch@sender_07
       rect:
         serializedVersion: 2
-        x: 3084
-        y: 508
-        width: 436
-        height: 500
+        x: 2900
+        y: 256
+        width: 218
+        height: 250
       alignment: 9
       pivot: {x: 0.4587156, y: 0.0112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +304,10 @@ TextureImporter:
       name: Crouch@sender_08
       rect:
         serializedVersion: 2
-        x: 3524
-        y: 508
-        width: 436
-        height: 500
+        x: 3122
+        y: 256
+        width: 218
+        height: 250
       alignment: 9
       pivot: {x: 0.46100917, y: 0.0112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,10 +326,10 @@ TextureImporter:
       name: Crouch@sender_09
       rect:
         serializedVersion: 2
-        x: 3964
-        y: 508
-        width: 440
-        height: 500
+        x: 2
+        y: 256
+        width: 220
+        height: 250
       alignment: 9
       pivot: {x: 0.46363637, y: 0.0132}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,10 +348,10 @@ TextureImporter:
       name: Crouch@sender_10
       rect:
         serializedVersion: 2
-        x: 4408
-        y: 508
-        width: 440
-        height: 500
+        x: 226
+        y: 256
+        width: 220
+        height: 250
       alignment: 9
       pivot: {x: 0.46818182, y: 0.0132}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -357,10 +370,10 @@ TextureImporter:
       name: Crouch@sender_11
       rect:
         serializedVersion: 2
-        x: 4852
-        y: 508
-        width: 444
-        height: 500
+        x: 2068
+        y: 2
+        width: 222
+        height: 250
       alignment: 9
       pivot: {x: 0.46846846, y: 0.0132}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -379,10 +392,10 @@ TextureImporter:
       name: Crouch@sender_12
       rect:
         serializedVersion: 2
-        x: 5300
-        y: 508
-        width: 444
-        height: 500
+        x: 2294
+        y: 2
+        width: 222
+        height: 250
       alignment: 9
       pivot: {x: 0.47297296, y: 0.0132}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -401,12 +414,12 @@ TextureImporter:
       name: Crouch@sender_13
       rect:
         serializedVersion: 2
-        x: 5748
-        y: 508
-        width: 448
-        height: 500
+        x: 234
+        y: 2
+        width: 226
+        height: 250
       alignment: 9
-      pivot: {x: 0.47544643, y: 0.0152}
+      pivot: {x: 0.4800885, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: Crouch@sender_14
       rect:
         serializedVersion: 2
-        x: 6200
-        y: 508
-        width: 452
-        height: 500
+        x: 464
+        y: 2
+        width: 226
+        height: 250
       alignment: 9
-      pivot: {x: 0.4800885, y: 0.0152}
+      pivot: {x: 0.48672566, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,32 +458,10 @@ TextureImporter:
       name: Crouch@sender_15
       rect:
         serializedVersion: 2
-        x: 6656
-        y: 508
-        width: 452
-        height: 500
-      alignment: 9
-      pivot: {x: 0.48672566, y: 0.0152}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2760b1be0bbc0d14dbc5d66dd4e75611
-      internalID: -531981938
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Crouch@sender_16
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 456
-        height: 500
+        x: 2
+        y: 2
+        width: 228
+        height: 250
       alignment: 9
       pivot: {x: 0.4868421, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aba9d39b8a9f9f245a22da8bf72cd924
-      internalID: 494846132
+      spriteID: 7e429d5a0edd15c4796eb0a5a83d969e
+      internalID: 1145538530
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Crouch@sender_17
+      name: Crouch@sender_16
       rect:
         serializedVersion: 2
-        x: 464
-        y: 4
-        width: 452
-        height: 500
+        x: 694
+        y: 2
+        width: 226
+        height: 250
       alignment: 9
       pivot: {x: 0.48893806, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a311a715e9fd234dbd8add5397339ed
-      internalID: 160727014
+      spriteID: 39cb2812de694c54ab5df0116227958c
+      internalID: 1874161134
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Crouch@sender_18
+      name: Crouch@sender_17
       rect:
         serializedVersion: 2
-        x: 920
-        y: 4
-        width: 452
-        height: 500
+        x: 924
+        y: 2
+        width: 226
+        height: 250
       alignment: 9
       pivot: {x: 0.48672566, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f520f861f5c88f4ca70e41949124cbc
-      internalID: 1898227341
+      spriteID: 9488619b096aa324eb8d2c53c9082ef9
+      internalID: -911231537
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Crouch@sender_19
+      name: Crouch@sender_18
       rect:
         serializedVersion: 2
-        x: 1376
-        y: 4
-        width: 452
-        height: 500
+        x: 1154
+        y: 2
+        width: 226
+        height: 250
       alignment: 9
       pivot: {x: 0.48230088, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec3722ecfd7b3f644933c7d7b715c8b4
-      internalID: 1476565366
+      spriteID: a51a663d8f6768d4e8bfba7e79a02a5e
+      internalID: -2121674645
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Crouch@sender_20
+      name: Crouch@sender_19
       rect:
         serializedVersion: 2
-        x: 1832
-        y: 4
-        width: 448
-        height: 500
+        x: 1384
+        y: 2
+        width: 224
+        height: 250
       alignment: 9
       pivot: {x: 0.484375, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69425a350bcba334f8fb75405c5d14b8
-      internalID: -1424999104
+      spriteID: cec1ff922e7c18746a5a3c0ce4e6cbcb
+      internalID: -249962258
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Crouch@sender_21
+      name: Crouch@sender_20
       rect:
         serializedVersion: 2
-        x: 2284
-        y: 4
-        width: 448
-        height: 500
+        x: 1612
+        y: 2
+        width: 224
+        height: 250
       alignment: 9
       pivot: {x: 0.48214287, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ea0dd5a7d48b59c4289410d23ed4a361
-      internalID: 2137441114
+      spriteID: 6b2cb642b189d79448c6ecf3f53c7cfa
+      internalID: 1990470526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Crouch@sender_22
+      name: Crouch@sender_21
       rect:
         serializedVersion: 2
-        x: 2736
-        y: 4
-        width: 448
-        height: 500
+        x: 1840
+        y: 2
+        width: 224
+        height: 250
       alignment: 9
       pivot: {x: 0.4799107, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d142df6c751fdb04185dee6defa07740
-      internalID: 2074841877
+      spriteID: 049f6a6e6e80ce246b47ced5bcef33e9
+      internalID: -1805401805
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Crouch@sender_23
+      name: Crouch@sender_22
       rect:
         serializedVersion: 2
-        x: 3188
-        y: 4
-        width: 444
-        height: 500
+        x: 2520
+        y: 2
+        width: 222
+        height: 250
       alignment: 9
       pivot: {x: 0.481982, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,8 +624,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b67c7c1c4355a0949864e36a1ff196c3
-      internalID: 1280132079
+      spriteID: 5f898bab33b7b3847b6c911d704a02ca
+      internalID: 255801102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@sender_23
+      rect:
+        serializedVersion: 2
+        x: 2746
+        y: 2
+        width: 222
+        height: 250
+      alignment: 9
+      pivot: {x: 0.4774775, y: 0.0152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b16e677ceccc444fbd2b7163a11ef9d
+      internalID: 1585367548
       vertices: []
       indices: 
       edges: []
@@ -643,10 +656,10 @@ TextureImporter:
       name: Crouch@sender_24
       rect:
         serializedVersion: 2
-        x: 3636
-        y: 4
-        width: 444
-        height: 500
+        x: 2972
+        y: 2
+        width: 222
+        height: 250
       alignment: 9
       pivot: {x: 0.4774775, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +668,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d62baafa13ea7c246b56e779648c914f
-      internalID: -1571027760
+      spriteID: d6caead859710d749a47c14e45408665
+      internalID: -1692177835
       vertices: []
       indices: 
       edges: []
@@ -665,32 +678,10 @@ TextureImporter:
       name: Crouch@sender_25
       rect:
         serializedVersion: 2
-        x: 4084
-        y: 4
-        width: 444
-        height: 500
-      alignment: 9
-      pivot: {x: 0.4774775, y: 0.0152}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8e8eb2f82a541f34898cbc9e7a89a248
-      internalID: 1964466453
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Crouch@sender_26
-      rect:
-        serializedVersion: 2
-        x: 4532
-        y: 4
-        width: 440
-        height: 500
+        x: 450
+        y: 256
+        width: 220
+        height: 250
       alignment: 9
       pivot: {x: 0.47954544, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,8 +690,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3187865df629a6c43865d7ddb5f1d955
-      internalID: -370474844
+      spriteID: 8e993bed541b1db49aa6f24a3293e297
+      internalID: 2127223843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crouch@sender_26
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 256
+        width: 220
+        height: 250
+      alignment: 9
+      pivot: {x: 0.47727272, y: 0.0152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0754bc5c455bbb48a3a19b3d147718f
+      internalID: -1421806872
       vertices: []
       indices: 
       edges: []
@@ -709,10 +722,10 @@ TextureImporter:
       name: Crouch@sender_27
       rect:
         serializedVersion: 2
-        x: 4976
-        y: 4
-        width: 440
-        height: 500
+        x: 898
+        y: 256
+        width: 220
+        height: 250
       alignment: 9
       pivot: {x: 0.47727272, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,8 +734,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5379d135a44d6841903874d4b388c3c
-      internalID: -992511465
+      spriteID: 91ef4e64fd9610a428821f5f5ff57bf9
+      internalID: 982741093
       vertices: []
       indices: 
       edges: []
@@ -731,10 +744,10 @@ TextureImporter:
       name: Crouch@sender_28
       rect:
         serializedVersion: 2
-        x: 5420
-        y: 4
-        width: 440
-        height: 500
+        x: 1122
+        y: 256
+        width: 220
+        height: 250
       alignment: 9
       pivot: {x: 0.47727272, y: 0.0152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,52 +756,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77567b99a1c037446b1bb1acd0620fdc
-      internalID: 1256752098
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Crouch@sender_29
-      rect:
-        serializedVersion: 2
-        x: 5864
-        y: 4
-        width: 440
-        height: 500
-      alignment: 9
-      pivot: {x: 0.47727272, y: 0.0152}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e42fb55bdb1814a428f94e45af6a2554
-      internalID: 2100205331
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Crouch@sender_30
-      rect:
-        serializedVersion: 2
-        x: 6308
-        y: 4
-        width: 440
-        height: 500
-      alignment: 9
-      pivot: {x: 0.47727272, y: 0.0152}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 31f38b48ad340ac4c939c7ed912f559c
-      internalID: 2079025224
+      spriteID: d88cf79c1a107f041807b552a4c1ac5d
+      internalID: 1075301407
       vertices: []
       indices: 
       edges: []
@@ -822,22 +791,20 @@ TextureImporter:
       Crouch@sender_12: 1345243228
       Crouch@sender_13: 1359645137
       Crouch@sender_14: 1116025778
-      Crouch@sender_15: -531981938
-      Crouch@sender_16: 494846132
-      Crouch@sender_17: 160727014
-      Crouch@sender_18: 1898227341
-      Crouch@sender_19: 1476565366
-      Crouch@sender_20: -1424999104
-      Crouch@sender_21: 2137441114
-      Crouch@sender_22: 2074841877
-      Crouch@sender_23: 1280132079
-      Crouch@sender_24: -1571027760
-      Crouch@sender_25: 1964466453
-      Crouch@sender_26: -370474844
-      Crouch@sender_27: -992511465
-      Crouch@sender_28: 1256752098
-      Crouch@sender_29: 2100205331
-      Crouch@sender_30: 2079025224
+      Crouch@sender_15: 1145538530
+      Crouch@sender_16: 1874161134
+      Crouch@sender_17: -911231537
+      Crouch@sender_18: -2121674645
+      Crouch@sender_19: -249962258
+      Crouch@sender_20: 1990470526
+      Crouch@sender_21: -1805401805
+      Crouch@sender_22: 255801102
+      Crouch@sender_23: 1585367548
+      Crouch@sender_24: -1692177835
+      Crouch@sender_25: 2127223843
+      Crouch@sender_26: -1421806872
+      Crouch@sender_27: 982741093
+      Crouch@sender_28: 1075301407
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

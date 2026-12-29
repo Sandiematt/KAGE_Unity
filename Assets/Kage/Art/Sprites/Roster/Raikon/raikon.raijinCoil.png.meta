@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.raijinCoil_00
       rect:
         serializedVersion: 2
-        x: 3148
-        y: 1204
-        width: 472
-        height: 628
+        x: 550
+        y: 982
+        width: 236
+        height: 314
       alignment: 9
       pivot: {x: 0.5, y: 0.008917198}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.raijinCoil_01
       rect:
         serializedVersion: 2
-        x: 3624
-        y: 1204
-        width: 480
-        height: 628
+        x: 306
+        y: 982
+        width: 240
+        height: 314
       alignment: 9
       pivot: {x: 0.5729167, y: 0.005732484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.raijinCoil_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1196
-        width: 496
-        height: 636
+        x: 594
+        y: 660
+        width: 282
+        height: 316
       alignment: 9
-      pivot: {x: 0.5766129, y: 0.010377359}
+      pivot: {x: 0.62234044, y: 0.008860759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.raijinCoil_03
       rect:
         serializedVersion: 2
-        x: 1568
-        y: 1200
-        width: 564
-        height: 632
+        x: 2
+        y: 982
+        width: 300
+        height: 314
       alignment: 9
-      pivot: {x: 0.62234044, y: 0.008860759}
+      pivot: {x: 0.6483333, y: 0.008917198}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.raijinCoil_04
       rect:
         serializedVersion: 2
-        x: 4108
-        y: 1204
-        width: 600
-        height: 628
+        x: 790
+        y: 982
+        width: 296
+        height: 312
       alignment: 9
-      pivot: {x: 0.6483333, y: 0.008917198}
+      pivot: {x: 0.6418919, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.raijinCoil_05
       rect:
         serializedVersion: 2
-        x: 5332
-        y: 1208
-        width: 592
-        height: 624
+        x: 756
+        y: 1300
+        width: 338
+        height: 304
       alignment: 9
-      pivot: {x: 0.6418919, y: 0.010576923}
+      pivot: {x: 0.58284026, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.raijinCoil_06
       rect:
         serializedVersion: 2
-        x: 440
-        y: 576
-        width: 640
-        height: 616
+        x: 240
+        y: 1614
+        width: 334
+        height: 302
       alignment: 9
-      pivot: {x: 0.6171875, y: 0.009090909}
+      pivot: {x: 0.5778443, y: 0.007615894}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.raijinCoil_07
       rect:
         serializedVersion: 2
-        x: 2144
-        y: 584
-        width: 676
-        height: 608
+        x: 578
+        y: 1614
+        width: 330
+        height: 300
       alignment: 9
-      pivot: {x: 0.58284026, y: 0.0075657894}
+      pivot: {x: 0.5712121, y: 0.0076666665}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.raijinCoil_08
       rect:
         serializedVersion: 2
-        x: 3888
-        y: 588
-        width: 668
-        height: 604
+        x: 1188
+        y: 1614
+        width: 324
+        height: 298
       alignment: 9
-      pivot: {x: 0.5778443, y: 0.007615894}
+      pivot: {x: 0.5648148, y: 0.009395973}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.raijinCoil_09
       rect:
         serializedVersion: 2
-        x: 4560
-        y: 592
-        width: 660
-        height: 600
+        x: 2
+        y: 1614
+        width: 234
+        height: 304
       alignment: 9
-      pivot: {x: 0.5712121, y: 0.0076666665}
+      pivot: {x: 0.4551282, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.raijinCoil_10
       rect:
         serializedVersion: 2
-        x: 5772
-        y: 596
-        width: 648
-        height: 596
+        x: 534
+        y: 1300
+        width: 218
+        height: 308
       alignment: 9
-      pivot: {x: 0.5648148, y: 0.009395973}
+      pivot: {x: 0.46330276, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.raijinCoil_11
       rect:
         serializedVersion: 2
-        x: 6424
-        y: 596
-        width: 576
-        height: 596
+        x: 1362
+        y: 982
+        width: 212
+        height: 312
       alignment: 9
-      pivot: {x: 0.5295139, y: 0.0060402686}
+      pivot: {x: 0.5023585, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.raijinCoil_12
       rect:
         serializedVersion: 2
-        x: 2824
-        y: 584
-        width: 468
-        height: 608
+        x: 880
+        y: 660
+        width: 208
+        height: 316
       alignment: 9
-      pivot: {x: 0.4551282, y: 0.010855263}
+      pivot: {x: 0.5432692, y: 0.008860759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.raijinCoil_13
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 576
-        width: 436
-        height: 616
+        x: 1010
+        y: 2
+        width: 244
+        height: 324
       alignment: 9
-      pivot: {x: 0.46330276, y: 0.010714286}
+      pivot: {x: 0.5614754, y: 0.008641975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.raijinCoil_14
       rect:
         serializedVersion: 2
-        x: 5928
-        y: 1208
-        width: 424
-        height: 624
+        x: 2
+        y: 2
+        width: 250
+        height: 326
       alignment: 9
-      pivot: {x: 0.5023585, y: 0.008974359}
+      pivot: {x: 0.588, y: 0.0101227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.raijinCoil_15
       rect:
         serializedVersion: 2
-        x: 2136
-        y: 1200
-        width: 416
-        height: 632
+        x: 256
+        y: 2
+        width: 248
+        height: 326
       alignment: 9
-      pivot: {x: 0.5432692, y: 0.008860759}
+      pivot: {x: 0.608871, y: 0.0101227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.raijinCoil_16
       rect:
         serializedVersion: 2
-        x: 6952
-        y: 1848
-        width: 452
-        height: 640
+        x: 508
+        y: 2
+        width: 246
+        height: 326
       alignment: 9
-      pivot: {x: 0.5420354, y: 0.00875}
+      pivot: {x: 0.62601626, y: 0.0101227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.raijinCoil_17
       rect:
         serializedVersion: 2
-        x: 1504
-        y: 1840
-        width: 488
-        height: 648
+        x: 1258
+        y: 2
+        width: 238
+        height: 324
       alignment: 9
-      pivot: {x: 0.5614754, y: 0.008641975}
+      pivot: {x: 0.64285713, y: 0.0070987656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.raijinCoil_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1836
-        width: 500
-        height: 652
+        x: 2
+        y: 332
+        width: 238
+        height: 324
       alignment: 9
-      pivot: {x: 0.588, y: 0.0101227}
+      pivot: {x: 0.6386555, y: 0.0070987656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.raijinCoil_19
       rect:
         serializedVersion: 2
-        x: 508
-        y: 1836
-        width: 496
-        height: 652
+        x: 244
+        y: 332
+        width: 238
+        height: 324
       alignment: 9
-      pivot: {x: 0.608871, y: 0.0101227}
+      pivot: {x: 0.6302521, y: 0.0070987656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: raikon.raijinCoil_20
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 1836
-        width: 492
-        height: 652
+        x: 486
+        y: 332
+        width: 236
+        height: 324
       alignment: 9
-      pivot: {x: 0.62601626, y: 0.0101227}
+      pivot: {x: 0.6292373, y: 0.0070987656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: raikon.raijinCoil_21
       rect:
         serializedVersion: 2
-        x: 1996
-        y: 1840
-        width: 480
-        height: 648
+        x: 726
+        y: 332
+        width: 236
+        height: 324
       alignment: 9
-      pivot: {x: 0.64375, y: 0.0055555557}
+      pivot: {x: 0.62288135, y: 0.0070987656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: raikon.raijinCoil_22
       rect:
         serializedVersion: 2
-        x: 2480
-        y: 1840
-        width: 476
-        height: 648
+        x: 758
+        y: 2
+        width: 248
+        height: 324
       alignment: 9
-      pivot: {x: 0.64285713, y: 0.0070987656}
+      pivot: {x: 0.59879035, y: 0.010185185}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: raikon.raijinCoil_23
       rect:
         serializedVersion: 2
-        x: 2960
-        y: 1840
-        width: 476
-        height: 648
+        x: 1090
+        y: 982
+        width: 268
+        height: 312
       alignment: 9
-      pivot: {x: 0.6386555, y: 0.0070987656}
+      pivot: {x: 0.58022386, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: raikon.raijinCoil_24
       rect:
         serializedVersion: 2
-        x: 3440
-        y: 1840
-        width: 476
-        height: 648
+        x: 248
+        y: 1922
+        width: 262
+        height: 276
       alignment: 9
-      pivot: {x: 0.6344538, y: 0.0070987656}
+      pivot: {x: 0.509542, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: raikon.raijinCoil_25
       rect:
         serializedVersion: 2
-        x: 3920
-        y: 1840
-        width: 476
-        height: 648
+        x: 776
+        y: 1922
+        width: 252
+        height: 276
       alignment: 9
-      pivot: {x: 0.6302521, y: 0.0070987656}
+      pivot: {x: 0.49603173, y: 0.010144928}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,186 +700,10 @@ TextureImporter:
       name: raikon.raijinCoil_26
       rect:
         serializedVersion: 2
-        x: 4400
-        y: 1840
-        width: 472
-        height: 648
-      alignment: 9
-      pivot: {x: 0.6292373, y: 0.0070987656}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7976f9a4392410642aa4f826a4e31d34
-      internalID: -917351432
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.raijinCoil_27
-      rect:
-        serializedVersion: 2
-        x: 4876
-        y: 1840
-        width: 472
-        height: 648
-      alignment: 9
-      pivot: {x: 0.62288135, y: 0.0070987656}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0bffd6ce24736184094debc40d189f55
-      internalID: -897422590
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.raijinCoil_28
-      rect:
-        serializedVersion: 2
-        x: 5352
-        y: 1840
-        width: 496
-        height: 648
-      alignment: 9
-      pivot: {x: 0.59879035, y: 0.010185185}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4fae536b7d0ef4a498bbb802c044af21
-      internalID: -19676022
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.raijinCoil_29
-      rect:
-        serializedVersion: 2
-        x: 6356
-        y: 1208
-        width: 536
-        height: 624
-      alignment: 9
-      pivot: {x: 0.58022386, y: 0.008974359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 111c144fa5c13ea4daf857f44783317b
-      internalID: 1495694474
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.raijinCoil_30
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 580
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5603448, y: 0.008156029}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eb37326b62f214e49b53e5d78308f790
-      internalID: 246307165
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.raijinCoil_31
-      rect:
-        serializedVersion: 2
-        x: 1588
-        y: 16
-        width: 524
-        height: 552
-      alignment: 9
-      pivot: {x: 0.509542, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6e3c2c387a5aa344aab4f741f1612418
-      internalID: 21777740
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.raijinCoil_32
-      rect:
-        serializedVersion: 2
-        x: 2116
-        y: 16
-        width: 504
-        height: 552
-      alignment: 9
-      pivot: {x: 0.49603173, y: 0.010144928}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1230e8adef89bc64e872233586f3ebef
-      internalID: -1789865075
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.raijinCoil_33
-      rect:
-        serializedVersion: 2
-        x: 1076
-        y: 8
-        width: 508
-        height: 560
-      alignment: 9
-      pivot: {x: 0.4980315, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 05cc3381db41dfb41acbc262bd001e3f
-      internalID: -2128860397
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.raijinCoil_34
-      rect:
-        serializedVersion: 2
-        x: 2624
-        y: 16
-        width: 516
-        height: 552
+        x: 514
+        y: 1922
+        width: 258
+        height: 276
       alignment: 9
       pivot: {x: 0.5, y: 0.010144928}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2fa5dd5b85ce37440a1e55ef87edb0ef
-      internalID: -1213205062
+      spriteID: 70dc62eab54daee4ab3ab386ffcae4b6
+      internalID: 764772109
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_35
+      name: raikon.raijinCoil_27
       rect:
         serializedVersion: 2
-        x: 3648
-        y: 28
-        width: 516
-        height: 540
+        x: 1286
+        y: 1922
+        width: 258
+        height: 270
       alignment: 9
       pivot: {x: 0.501938, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d01f59a70c1a7b4c9e1959c6fb2298b
-      internalID: -861734199
+      spriteID: 48d7c566fe6666045bd1f69ce94affd0
+      internalID: -344917956
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_36
+      name: raikon.raijinCoil_28
       rect:
         serializedVersion: 2
-        x: 4168
-        y: 28
-        width: 516
-        height: 540
+        x: 2
+        y: 2208
+        width: 258
+        height: 270
       alignment: 9
       pivot: {x: 0.5, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8dadcaf63f85b6644a1ba122b1685be1
-      internalID: -963901644
+      spriteID: cdbe762c46bc82e4a954ab9ff1ba3dde
+      internalID: -669256811
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_37
+      name: raikon.raijinCoil_29
       rect:
         serializedVersion: 2
-        x: 4688
-        y: 28
-        width: 516
-        height: 540
+        x: 264
+        y: 2208
+        width: 258
+        height: 270
       alignment: 9
       pivot: {x: 0.5, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2cfe79304aaea8e4e88d3916150ef8a3
-      internalID: 358536089
+      spriteID: 4abcbcba37462324bb3829840c8b91f4
+      internalID: -2076480768
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_38
+      name: raikon.raijinCoil_30
       rect:
         serializedVersion: 2
-        x: 5208
-        y: 28
-        width: 516
-        height: 540
+        x: 526
+        y: 2208
+        width: 258
+        height: 270
       alignment: 9
       pivot: {x: 0.5, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3fc217887cd1a04095c0849c006bd96
-      internalID: -314388011
+      spriteID: 6ecf6665a7d8958438f5c9c67aa197c9
+      internalID: -1337422148
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_39
+      name: raikon.raijinCoil_31
       rect:
         serializedVersion: 2
-        x: 5728
-        y: 28
-        width: 512
-        height: 540
+        x: 788
+        y: 2208
+        width: 256
+        height: 270
       alignment: 9
       pivot: {x: 0.5019531, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5bdf2f06c6110249b11fc125b3f709d
-      internalID: -1631852308
+      spriteID: 669c0f11832e49f429fc3000ff292579
+      internalID: -1066959901
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_40
+      name: raikon.raijinCoil_32
       rect:
         serializedVersion: 2
-        x: 6244
-        y: 28
-        width: 512
-        height: 540
+        x: 1048
+        y: 2208
+        width: 256
+        height: 270
       alignment: 9
       pivot: {x: 0.5019531, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dd1aae5847b802e479db1f4367dbaa6e
-      internalID: 1202898448
+      spriteID: 80f89243835ba704b92f09d78073d941
+      internalID: -1847741305
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_41
+      name: raikon.raijinCoil_33
       rect:
         serializedVersion: 2
-        x: 6760
-        y: 28
-        width: 512
-        height: 540
+        x: 1308
+        y: 2208
+        width: 256
+        height: 270
       alignment: 9
       pivot: {x: 0.5019531, y: 0.008518519}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6107b322f01c2f2459bc314c549e7d3c
-      internalID: -437575315
+      spriteID: 4074bb0e3f7170640840f06b4203a545
+      internalID: 574134267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_42
+      name: raikon.raijinCoil_34
       rect:
         serializedVersion: 2
-        x: 3144
-        y: 20
-        width: 500
-        height: 548
+        x: 1032
+        y: 1922
+        width: 250
+        height: 274
       alignment: 9
       pivot: {x: 0.496, y: 0.010218978}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7463dfc525c23c54d82139034f472ffb
-      internalID: -861286228
+      spriteID: 0b873bc581d6d9d4d87190381d584053
+      internalID: -856171568
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_43
+      name: raikon.raijinCoil_35
       rect:
         serializedVersion: 2
-        x: 588
-        y: 4
-        width: 484
-        height: 564
+        x: 2
+        y: 1922
+        width: 242
+        height: 282
       alignment: 9
       pivot: {x: 0.49586776, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 83e777dfaf1a0444ca1faa4fd4c5ac5f
-      internalID: 943723091
+      spriteID: 10a8f338b449b9d4cb9e72787fa8592d
+      internalID: 1911772669
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_44
+      name: raikon.raijinCoil_36
       rect:
         serializedVersion: 2
-        x: 7004
-        y: 604
-        width: 500
-        height: 588
-      alignment: 9
-      pivot: {x: 0.504, y: 0.01122449}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cbf0aa186d8d657439a0b124a4e6a794
-      internalID: 575270599
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.raijinCoil_45
-      rect:
-        serializedVersion: 2
-        x: 5224
-        y: 592
-        width: 544
-        height: 600
+        x: 912
+        y: 1614
+        width: 272
+        height: 300
       alignment: 9
       pivot: {x: 0.47058824, y: 0.011}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee0829e487a1fc0479dedb7de6ee0747
-      internalID: 971017187
+      spriteID: 8037a41aa5c978147b0574ec1ee41256
+      internalID: -1436426120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_46
+      name: raikon.raijinCoil_37
       rect:
         serializedVersion: 2
-        x: 3296
-        y: 584
-        width: 588
-        height: 608
+        x: 1098
+        y: 1300
+        width: 294
+        height: 304
       alignment: 9
       pivot: {x: 0.44217688, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8b339a28c65916b4d9cb085b90611155
-      internalID: 650064748
+      spriteID: 04e092f4abdc75542a95d4d31cbe6fdf
+      internalID: 784037137
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_47
+      name: raikon.raijinCoil_38
       rect:
         serializedVersion: 2
-        x: 1524
-        y: 576
-        width: 616
-        height: 616
+        x: 222
+        y: 1300
+        width: 308
+        height: 308
       alignment: 9
       pivot: {x: 0.42857143, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 37d073010cd1736468b414e60ce1def3
-      internalID: 1239793033
+      spriteID: 689599c9b1f7bd143810bbdb3e8217a0
+      internalID: -1340246711
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_48
+      name: raikon.raijinCoil_39
       rect:
         serializedVersion: 2
-        x: 6896
-        y: 1212
-        width: 628
-        height: 620
-      alignment: 9
-      pivot: {x: 0.42993632, y: 0.0058064517}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2f868882048939d49b892a6677a63a3a
-      internalID: 1614819080
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.raijinCoil_49
-      rect:
-        serializedVersion: 2
-        x: 4712
-        y: 1204
-        width: 616
-        height: 628
+        x: 1092
+        y: 660
+        width: 308
+        height: 314
       alignment: 9
       pivot: {x: 0.44805196, y: 0.010509554}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f75a84e849739004d888c7d8b5f7269c
-      internalID: 111550437
+      spriteID: e95afd850a8b40f4ab5c42eee2c89a08
+      internalID: 1671692010
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_50
+      name: raikon.raijinCoil_40
       rect:
         serializedVersion: 2
-        x: 2556
-        y: 1200
-        width: 588
-        height: 632
+        x: 296
+        y: 660
+        width: 294
+        height: 316
       alignment: 9
       pivot: {x: 0.4727891, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20758eb8934b6904abb61b3275174566
-      internalID: -706986482
+      spriteID: 2bf9130547d7d844e8d1b363bbbacfba
+      internalID: -1133566861
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_51
+      name: raikon.raijinCoil_41
       rect:
         serializedVersion: 2
-        x: 504
-        y: 1196
-        width: 580
-        height: 636
+        x: 2
+        y: 660
+        width: 290
+        height: 318
       alignment: 9
       pivot: {x: 0.49137932, y: 0.0056603774}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc4389908812f5a4dac10ad7bd03026e
-      internalID: -1881725170
+      spriteID: 80d88788831d6b0489b1859599211d3d
+      internalID: 1930589041
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_52
+      name: raikon.raijinCoil_42
       rect:
         serializedVersion: 2
-        x: 5852
-        y: 1844
-        width: 564
-        height: 644
+        x: 966
+        y: 332
+        width: 282
+        height: 322
       alignment: 9
       pivot: {x: 0.5070922, y: 0.010248447}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a541f670483913a49a0e1dcc926905ae
-      internalID: -2043533342
+      spriteID: a10ce47851d50e544a054c7ebdb251b6
+      internalID: -2076802840
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_53
+      name: raikon.raijinCoil_43
       rect:
         serializedVersion: 2
-        x: 6420
-        y: 1844
-        width: 528
-        height: 644
+        x: 1252
+        y: 332
+        width: 264
+        height: 322
       alignment: 9
       pivot: {x: 0.5151515, y: 0.010248447}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,42 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c8894a1b3f07e0549ad44aa24c94752e
-      internalID: -2028163002
+      spriteID: 714123d3b9bef274cba9c0accc77a331
+      internalID: 1050034064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.raijinCoil_54
+      name: raikon.raijinCoil_44
       rect:
         serializedVersion: 2
-        x: 1088
-        y: 1196
-        width: 476
-        height: 636
-      alignment: 9
-      pivot: {x: 0.51890755, y: 0.010377359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a6ef8b2168697ec419985a38dcbfa3aa
-      internalID: -1574207476
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.raijinCoil_55
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 572
-        width: 432
-        height: 620
+        x: 2
+        y: 1300
+        width: 216
+        height: 310
       alignment: 9
       pivot: {x: 0.5115741, y: 0.009032258}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,8 +1108,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25b3ed9f85f65154bb5f3478bceec0d2
-      internalID: -716953098
+      spriteID: 3c0fca69c7b5f0443bd1e9cc50828157
+      internalID: -66151815
       vertices: []
       indices: 
       edges: []
@@ -1383,36 +1154,25 @@ TextureImporter:
       raikon.raijinCoil_23: -791502997
       raikon.raijinCoil_24: 1598476744
       raikon.raijinCoil_25: -1506356407
-      raikon.raijinCoil_26: -917351432
-      raikon.raijinCoil_27: -897422590
-      raikon.raijinCoil_28: -19676022
-      raikon.raijinCoil_29: 1495694474
-      raikon.raijinCoil_30: 246307165
-      raikon.raijinCoil_31: 21777740
-      raikon.raijinCoil_32: -1789865075
-      raikon.raijinCoil_33: -2128860397
-      raikon.raijinCoil_34: -1213205062
-      raikon.raijinCoil_35: -861734199
-      raikon.raijinCoil_36: -963901644
-      raikon.raijinCoil_37: 358536089
-      raikon.raijinCoil_38: -314388011
-      raikon.raijinCoil_39: -1631852308
-      raikon.raijinCoil_40: 1202898448
-      raikon.raijinCoil_41: -437575315
-      raikon.raijinCoil_42: -861286228
-      raikon.raijinCoil_43: 943723091
-      raikon.raijinCoil_44: 575270599
-      raikon.raijinCoil_45: 971017187
-      raikon.raijinCoil_46: 650064748
-      raikon.raijinCoil_47: 1239793033
-      raikon.raijinCoil_48: 1614819080
-      raikon.raijinCoil_49: 111550437
-      raikon.raijinCoil_50: -706986482
-      raikon.raijinCoil_51: -1881725170
-      raikon.raijinCoil_52: -2043533342
-      raikon.raijinCoil_53: -2028163002
-      raikon.raijinCoil_54: -1574207476
-      raikon.raijinCoil_55: -716953098
+      raikon.raijinCoil_26: 764772109
+      raikon.raijinCoil_27: -344917956
+      raikon.raijinCoil_28: -669256811
+      raikon.raijinCoil_29: -2076480768
+      raikon.raijinCoil_30: -1337422148
+      raikon.raijinCoil_31: -1066959901
+      raikon.raijinCoil_32: -1847741305
+      raikon.raijinCoil_33: 574134267
+      raikon.raijinCoil_34: -856171568
+      raikon.raijinCoil_35: 1911772669
+      raikon.raijinCoil_36: -1436426120
+      raikon.raijinCoil_37: 784037137
+      raikon.raijinCoil_38: -1340246711
+      raikon.raijinCoil_39: 1671692010
+      raikon.raijinCoil_40: -1133566861
+      raikon.raijinCoil_41: 1930589041
+      raikon.raijinCoil_42: -2076802840
+      raikon.raijinCoil_43: 1050034064
+      raikon.raijinCoil_44: -66151815
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

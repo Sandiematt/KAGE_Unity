@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: hisame.inazumaStep_00
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 916
-        width: 488
-        height: 524
+        x: 272
+        y: 2
+        width: 244
+        height: 262
       alignment: 9
       pivot: {x: 0.48155737, y: 0.0051526716}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: hisame.inazumaStep_01
       rect:
         serializedVersion: 2
-        x: 3528
-        y: 932
-        width: 496
-        height: 508
+        x: 1572
+        y: 2
+        width: 248
+        height: 254
       alignment: 9
       pivot: {x: 0.44354838, y: 0.0053149606}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: hisame.inazumaStep_02
       rect:
         serializedVersion: 2
-        x: 6504
-        y: 972
-        width: 396
-        height: 468
+        x: 1416
+        y: 274
+        width: 220
+        height: 226
       alignment: 9
-      pivot: {x: 0.530303, y: 0.005769231}
+      pivot: {x: 0.55227274, y: 0.008185841}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: hisame.inazumaStep_03
       rect:
         serializedVersion: 2
-        x: 1276
-        y: 448
-        width: 440
-        height: 452
+        x: 1868
+        y: 274
+        width: 228
+        height: 222
       alignment: 9
-      pivot: {x: 0.55227274, y: 0.008185841}
+      pivot: {x: 0.5548246, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: hisame.inazumaStep_04
       rect:
         serializedVersion: 2
-        x: 2804
-        y: 456
-        width: 456
-        height: 444
+        x: 2
+        y: 524
+        width: 242
+        height: 218
       alignment: 9
-      pivot: {x: 0.5548246, y: 0.008333334}
+      pivot: {x: 0.54545456, y: 0.010779817}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: hisame.inazumaStep_05
       rect:
         serializedVersion: 2
-        x: 3264
-        y: 464
-        width: 484
-        height: 436
+        x: 1552
+        y: 524
+        width: 250
+        height: 212
       alignment: 9
-      pivot: {x: 0.54545456, y: 0.010779817}
+      pivot: {x: 0.544, y: 0.0063679246}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: hisame.inazumaStep_06
       rect:
         serializedVersion: 2
-        x: 5800
-        y: 476
-        width: 500
-        height: 424
+        x: 1806
+        y: 524
+        width: 248
+        height: 210
       alignment: 9
-      pivot: {x: 0.544, y: 0.0063679246}
+      pivot: {x: 0.5766129, y: 0.0064285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: hisame.inazumaStep_07
       rect:
         serializedVersion: 2
-        x: 6304
-        y: 476
-        width: 500
-        height: 424
+        x: 266
+        y: 746
+        width: 248
+        height: 208
       alignment: 9
-      pivot: {x: 0.56, y: 0.0063679246}
+      pivot: {x: 0.58870965, y: 0.011298077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: hisame.inazumaStep_08
       rect:
         serializedVersion: 2
-        x: 544
-        y: 8
-        width: 496
-        height: 420
+        x: 518
+        y: 746
+        width: 246
+        height: 206
       alignment: 9
-      pivot: {x: 0.5766129, y: 0.0064285714}
+      pivot: {x: 0.60365856, y: 0.0089805825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: hisame.inazumaStep_09
       rect:
         serializedVersion: 2
-        x: 1572
-        y: 12
-        width: 496
-        height: 416
+        x: 768
+        y: 746
+        width: 250
+        height: 202
       alignment: 9
-      pivot: {x: 0.58870965, y: 0.011298077}
+      pivot: {x: 0.616, y: 0.009158416}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: hisame.inazumaStep_10
       rect:
         serializedVersion: 2
-        x: 2596
-        y: 16
-        width: 492
-        height: 412
+        x: 1022
+        y: 746
+        width: 256
+        height: 198
       alignment: 9
-      pivot: {x: 0.60365856, y: 0.0089805825}
+      pivot: {x: 0.6191406, y: 0.011868686}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: hisame.inazumaStep_11
       rect:
         serializedVersion: 2
-        x: 3720
-        y: 20
-        width: 496
-        height: 408
+        x: 2
+        y: 746
+        width: 260
+        height: 208
       alignment: 9
-      pivot: {x: 0.608871, y: 0.009068628}
+      pivot: {x: 0.63076925, y: 0.0040865387}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: hisame.inazumaStep_12
       rect:
         serializedVersion: 2
-        x: 4220
-        y: 24
-        width: 500
-        height: 404
+        x: 2
+        y: 2
+        width: 266
+        height: 268
       alignment: 9
-      pivot: {x: 0.616, y: 0.009158416}
+      pivot: {x: 0.63721806, y: 0.0031716418}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: hisame.inazumaStep_13
       rect:
         serializedVersion: 2
-        x: 4724
-        y: 32
-        width: 512
-        height: 396
+        x: 1258
+        y: 2
+        width: 310
+        height: 254
       alignment: 9
-      pivot: {x: 0.6191406, y: 0.011868686}
+      pivot: {x: 0.56774193, y: -0.002559055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: hisame.inazumaStep_14
       rect:
         serializedVersion: 2
-        x: 2072
-        y: 12
-        width: 520
-        height: 416
+        x: 456
+        y: 274
+        width: 316
+        height: 234
       alignment: 9
-      pivot: {x: 0.63076925, y: 0.0040865387}
+      pivot: {x: 0.5648734, y: 0.0036324786}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: hisame.inazumaStep_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 904
-        width: 532
-        height: 536
+        x: 1098
+        y: 274
+        width: 314
+        height: 226
       alignment: 9
-      pivot: {x: 0.63721806, y: 0.0031716418}
+      pivot: {x: 0.5764331, y: 0.0059734513}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: hisame.inazumaStep_16
       rect:
         serializedVersion: 2
-        x: 540
-        y: 908
-        width: 540
-        height: 532
+        x: 476
+        y: 524
+        width: 312
+        height: 216
       alignment: 9
-      pivot: {x: 0.64074075, y: 0.0031954888}
+      pivot: {x: 0.5833333, y: -0.0030092592}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,120 +502,10 @@ TextureImporter:
       name: hisame.inazumaStep_17
       rect:
         serializedVersion: 2
-        x: 4028
-        y: 932
-        width: 620
-        height: 508
-      alignment: 9
-      pivot: {x: 0.56774193, y: -0.002559055}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 57475f4bbce817d45ac3a9431b2a272c
-      internalID: 288946906
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.inazumaStep_18
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 432
-        width: 632
-        height: 468
-      alignment: 9
-      pivot: {x: 0.5648734, y: 0.0036324786}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d9b2c09d4ac7bb24abbeef48c150da20
-      internalID: -1157461317
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.inazumaStep_19
-      rect:
-        serializedVersion: 2
-        x: 1720
-        y: 448
-        width: 628
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5764331, y: 0.0059734513}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ee6d94b27e8b7104b8516f1b469ea308
-      internalID: -1265070630
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.inazumaStep_20
-      rect:
-        serializedVersion: 2
-        x: 4204
-        y: 468
-        width: 624
-        height: 432
-      alignment: 9
-      pivot: {x: 0.5833333, y: -0.0030092592}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5e86c3923bf2633449b836cef168b654
-      internalID: -524876551
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.inazumaStep_21
-      rect:
-        serializedVersion: 2
-        x: 3092
-        y: 16
-        width: 624
-        height: 412
-      alignment: 9
-      pivot: {x: 0.57852566, y: 0.0016990291}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2fdebe5b703f74740835f3eb88077bed
-      internalID: -506850595
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.inazumaStep_22
-      rect:
-        serializedVersion: 2
-        x: 5240
-        y: 40
-        width: 628
-        height: 388
+        x: 1282
+        y: 746
+        width: 314
+        height: 194
       alignment: 9
       pivot: {x: 0.5621019, y: 0.006958763}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9748e21a3c6b517449aa6f0ceb0f851e
-      internalID: -190683700
+      spriteID: de167eee2e9bf454e8d71016d8f37ef6
+      internalID: -1814025504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_23
+      name: hisame.inazumaStep_18
       rect:
         serializedVersion: 2
-        x: 6460
-        y: 92
-        width: 608
-        height: 336
+        x: 1600
+        y: 746
+        width: 304
+        height: 168
       alignment: 9
       pivot: {x: 0.56085527, y: 0.016964287}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd44745dcc23f0f41a7fd63838444518
-      internalID: -1767935794
+      spriteID: dc3019c677541384fb3e0102d1806f1c
+      internalID: 1852105720
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_24
+      name: hisame.inazumaStep_19
       rect:
         serializedVersion: 2
-        x: 5872
-        y: 80
-        width: 584
-        height: 348
-      alignment: 9
-      pivot: {x: 0.5462329, y: 0.010632184}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 13bdf5d50a22ea64bb3faddeef9f82fb
-      internalID: 432136548
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.inazumaStep_25
-      rect:
-        serializedVersion: 2
-        x: 4832
-        y: 472
-        width: 508
-        height: 428
+        x: 792
+        y: 524
+        width: 254
+        height: 214
       alignment: 9
       pivot: {x: 0.507874, y: 0.001635514}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9169db7c1d6110b4093b27b6f8df9c3a
-      internalID: 1036053003
+      spriteID: 28a11ee31b370a949b292fb687a3ace1
+      internalID: -1910218650
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_26
+      name: hisame.inazumaStep_20
       rect:
         serializedVersion: 2
-        x: 2352
-        y: 452
-        width: 448
-        height: 448
+        x: 1640
+        y: 274
+        width: 224
+        height: 224
       alignment: 9
       pivot: {x: 0.43973213, y: 0.0015625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e12353282badec240a9aef703de1581c
-      internalID: -639953945
+      spriteID: 054cc4b04ef2b2548b35fb6309f30706
+      internalID: 462841020
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_27
+      name: hisame.inazumaStep_21
       rect:
         serializedVersion: 2
-        x: 5344
-        y: 472
-        width: 452
-        height: 428
+        x: 1050
+        y: 524
+        width: 226
+        height: 214
       alignment: 9
       pivot: {x: 0.41150442, y: -0.0077102804}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48ba3120b0e10164fa08f236a9bd8de7
-      internalID: 743406966
+      spriteID: 6f777086a3666e44799708dc887b5684
+      internalID: -138700401
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_28
+      name: hisame.inazumaStep_22
       rect:
         serializedVersion: 2
-        x: 3752
-        y: 464
-        width: 448
-        height: 436
+        x: 248
+        y: 524
+        width: 224
+        height: 218
       alignment: 9
       pivot: {x: 0.4642857, y: 0.0016055045}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c365467965259c84b8de57217dc3677e
-      internalID: 1489400594
+      spriteID: 1f8880c0880e73c4a9de6aeb7df86535
+      internalID: -546547464
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_29
+      name: hisame.inazumaStep_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 536
-        height: 424
+        x: 1280
+        y: 524
+        width: 268
+        height: 212
       alignment: 9
       pivot: {x: 0.44402984, y: 0.015801886}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 75f150b9ac02b4242957563011eff8a5
-      internalID: -1551773918
+      spriteID: 94b2f3e749779f64e8aea047e3959c12
+      internalID: 404534649
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_30
+      name: hisame.inazumaStep_24
       rect:
         serializedVersion: 2
-        x: 1044
-        y: 8
-        width: 524
-        height: 420
-      alignment: 9
-      pivot: {x: 0.52671754, y: 0.0064285714}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a5b937ef1a1d1b54dbdd98a395f76ed6
-      internalID: 516424187
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.inazumaStep_31
-      rect:
-        serializedVersion: 2
-        x: 960
-        y: 444
-        width: 312
-        height: 456
+        x: 938
+        y: 274
+        width: 156
+        height: 228
       alignment: 9
       pivot: {x: 0.63782054, y: 0.008114035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 451972784df5933489893b9a4c628def
-      internalID: 2021750764
+      spriteID: f74812f8368df864d8d3a80193403080
+      internalID: -1758055296
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_32
+      name: hisame.inazumaStep_25
       rect:
         serializedVersion: 2
-        x: 640
-        y: 432
-        width: 316
-        height: 468
+        x: 776
+        y: 274
+        width: 158
+        height: 234
       alignment: 9
       pivot: {x: 0.664557, y: 0.005769231}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2d1699283ad70fd4b9bf4789ad3c7edc
-      internalID: -276440500
+      spriteID: db2dacd5213ae4740b5998996eefab50
+      internalID: 1451794133
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_33
+      name: hisame.inazumaStep_26
       rect:
         serializedVersion: 2
-        x: 6104
-        y: 964
-        width: 396
-        height: 476
+        x: 254
+        y: 274
+        width: 198
+        height: 238
       alignment: 9
       pivot: {x: 0.510101, y: 0.00987395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 71027d24a177fc64c82058ae2cb380be
-      internalID: -870571393
+      spriteID: 70e5f898f7daf2049944454d3e373f9b
+      internalID: 2093303562
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_34
+      name: hisame.inazumaStep_27
       rect:
         serializedVersion: 2
-        x: 5644
-        y: 960
-        width: 456
-        height: 480
-      alignment: 9
-      pivot: {x: 0.47807017, y: 0.005625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ee94131b9ca711641ad7264cb3ef0ec6
-      internalID: 740800241
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.inazumaStep_35
-      rect:
-        serializedVersion: 2
-        x: 5144
-        y: 948
-        width: 496
-        height: 492
+        x: 2
+        y: 274
+        width: 248
+        height: 246
       alignment: 9
       pivot: {x: 0.5080645, y: 0.007520325}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 753ab62c953a2c844b42882ae66559cf
-      internalID: -238843192
+      spriteID: d189c8eeb0d8057429795574edf76df8
+      internalID: 1806733862
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_36
+      name: hisame.inazumaStep_28
       rect:
         serializedVersion: 2
-        x: 4652
-        y: 936
-        width: 488
-        height: 504
+        x: 1824
+        y: 2
+        width: 244
+        height: 252
       alignment: 9
       pivot: {x: 0.51229507, y: 0.00734127}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fea6104bd03416442b6b83ad962598ed
-      internalID: 1109885821
+      spriteID: ddee1ec31c177eb4da8f5eeb02dcd2a3
+      internalID: -1015502191
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_37
+      name: hisame.inazumaStep_29
       rect:
         serializedVersion: 2
-        x: 3048
-        y: 928
-        width: 476
-        height: 512
+        x: 1016
+        y: 2
+        width: 238
+        height: 256
       alignment: 9
       pivot: {x: 0.52100843, y: 0.009179687}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b4fa1a77a0ceaaf439d6b4afd792b72d
-      internalID: -2044259305
+      spriteID: f282a4a886adb4b468bc7be247f815e7
+      internalID: -304842623
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_38
+      name: hisame.inazumaStep_30
       rect:
         serializedVersion: 2
-        x: 1576
-        y: 920
-        width: 484
-        height: 520
-      alignment: 9
-      pivot: {x: 0.50619835, y: 0.010961538}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f0be8c7c5eee67b45bf2394c3ef15f06
-      internalID: -560488836
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hisame.inazumaStep_39
-      rect:
-        serializedVersion: 2
-        x: 2064
-        y: 920
-        width: 488
-        height: 520
+        x: 520
+        y: 2
+        width: 244
+        height: 260
       alignment: 9
       pivot: {x: 0.49590164, y: 0.0051923078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 445f3e8b6c21e5148a277ce0a323634d
-      internalID: -1956625664
+      spriteID: 9676315f8e3e5b8459f1b57b86d83ad1
+      internalID: 1740143860
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hisame.inazumaStep_40
+      name: hisame.inazumaStep_31
       rect:
         serializedVersion: 2
-        x: 2556
-        y: 920
-        width: 488
-        height: 520
+        x: 768
+        y: 2
+        width: 244
+        height: 260
       alignment: 9
       pivot: {x: 0.4918033, y: 0.0051923078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d00eb3e6dfac444b85cea09347b3d14
-      internalID: 371835010
+      spriteID: efc533d3660903a42a729ad0dd660031
+      internalID: -1050619289
       vertices: []
       indices: 
       edges: []
@@ -1044,30 +859,21 @@ TextureImporter:
       hisame.inazumaStep_14: 1054819204
       hisame.inazumaStep_15: -1566041016
       hisame.inazumaStep_16: -281452985
-      hisame.inazumaStep_17: 288946906
-      hisame.inazumaStep_18: -1157461317
-      hisame.inazumaStep_19: -1265070630
-      hisame.inazumaStep_20: -524876551
-      hisame.inazumaStep_21: -506850595
-      hisame.inazumaStep_22: -190683700
-      hisame.inazumaStep_23: -1767935794
-      hisame.inazumaStep_24: 432136548
-      hisame.inazumaStep_25: 1036053003
-      hisame.inazumaStep_26: -639953945
-      hisame.inazumaStep_27: 743406966
-      hisame.inazumaStep_28: 1489400594
-      hisame.inazumaStep_29: -1551773918
-      hisame.inazumaStep_30: 516424187
-      hisame.inazumaStep_31: 2021750764
-      hisame.inazumaStep_32: -276440500
-      hisame.inazumaStep_33: -870571393
-      hisame.inazumaStep_34: 740800241
-      hisame.inazumaStep_35: -238843192
-      hisame.inazumaStep_36: 1109885821
-      hisame.inazumaStep_37: -2044259305
-      hisame.inazumaStep_38: -560488836
-      hisame.inazumaStep_39: -1956625664
-      hisame.inazumaStep_40: 371835010
+      hisame.inazumaStep_17: -1814025504
+      hisame.inazumaStep_18: 1852105720
+      hisame.inazumaStep_19: -1910218650
+      hisame.inazumaStep_20: 462841020
+      hisame.inazumaStep_21: -138700401
+      hisame.inazumaStep_22: -546547464
+      hisame.inazumaStep_23: 404534649
+      hisame.inazumaStep_24: -1758055296
+      hisame.inazumaStep_25: 1451794133
+      hisame.inazumaStep_26: 2093303562
+      hisame.inazumaStep_27: 1806733862
+      hisame.inazumaStep_28: -1015502191
+      hisame.inazumaStep_29: -304842623
+      hisame.inazumaStep_30: 1740143860
+      hisame.inazumaStep_31: -1050619289
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

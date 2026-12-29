@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: bokkenRetreat_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 272
-        height: 384
+        x: 964
+        y: 212
+        width: 136
+        height: 192
       alignment: 9
       pivot: {x: 0.4595588, y: 0.015625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: bokkenRetreat_01
       rect:
         serializedVersion: 2
-        x: 4092
-        y: 16
-        width: 360
-        height: 372
+        x: 1674
+        y: 212
+        width: 180
+        height: 186
       alignment: 9
       pivot: {x: 0.30555555, y: 0.01344086}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: bokkenRetreat_02
       rect:
         serializedVersion: 2
-        x: 3412
-        y: 12
-        width: 348
-        height: 376
+        x: 1496
+        y: 212
+        width: 174
+        height: 188
       alignment: 9
       pivot: {x: 0.35344827, y: 0.015957447}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: bokkenRetreat_03
       rect:
         serializedVersion: 2
-        x: 3764
-        y: 12
-        width: 324
-        height: 376
+        x: 2
+        y: 212
+        width: 156
+        height: 194
       alignment: 9
-      pivot: {x: 0.3919753, y: 0.007978723}
+      pivot: {x: 0.42628205, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: bokkenRetreat_04
       rect:
         serializedVersion: 2
-        x: 4108
-        y: 416
-        width: 312
-        height: 388
+        x: 584
+        y: 212
+        width: 196
+        height: 192
       alignment: 9
-      pivot: {x: 0.42628205, y: 0.012886598}
+      pivot: {x: 0.36734694, y: 0.010416667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: bokkenRetreat_05
       rect:
         serializedVersion: 2
-        x: 280
-        y: 4
-        width: 392
-        height: 384
+        x: 162
+        y: 212
+        width: 208
+        height: 192
       alignment: 9
-      pivot: {x: 0.36734694, y: 0.010416667}
+      pivot: {x: 0.37259614, y: 0.013020833}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: bokkenRetreat_06
       rect:
         serializedVersion: 2
-        x: 676
-        y: 4
-        width: 416
-        height: 384
+        x: 374
+        y: 212
+        width: 206
+        height: 192
       alignment: 9
-      pivot: {x: 0.37259614, y: 0.013020833}
+      pivot: {x: 0.3907767, y: 0.015625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: bokkenRetreat_07
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 4
-        width: 412
-        height: 384
+        x: 1104
+        y: 212
+        width: 196
+        height: 190
       alignment: 9
-      pivot: {x: 0.3907767, y: 0.015625}
+      pivot: {x: 0.43367347, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: bokkenRetreat_08
       rect:
         serializedVersion: 2
-        x: 2232
-        y: 8
-        width: 400
-        height: 380
+        x: 1304
+        y: 212
+        width: 188
+        height: 190
       alignment: 9
-      pivot: {x: 0.4125, y: 0.007894737}
+      pivot: {x: 0.46010637, y: 0.013157895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: bokkenRetreat_09
       rect:
         serializedVersion: 2
-        x: 2636
-        y: 8
-        width: 392
-        height: 380
+        x: 1022
+        y: 2
+        width: 182
+        height: 198
       alignment: 9
-      pivot: {x: 0.43367347, y: 0.010526316}
+      pivot: {x: 0.48626372, y: 0.015151516}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: bokkenRetreat_10
       rect:
         serializedVersion: 2
-        x: 3032
-        y: 8
-        width: 376
-        height: 380
+        x: 508
+        y: 2
+        width: 178
+        height: 202
       alignment: 9
-      pivot: {x: 0.46010637, y: 0.013157895}
+      pivot: {x: 0.51123595, y: 0.012376238}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: bokkenRetreat_11
       rect:
         serializedVersion: 2
-        x: 2704
-        y: 408
-        width: 364
-        height: 396
-      alignment: 9
-      pivot: {x: 0.48626372, y: 0.015151516}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5fb716a80059e5648a27164df2737ce9
-      internalID: -1433209410
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenRetreat_12
-      rect:
-        serializedVersion: 2
-        x: 1316
-        y: 400
-        width: 356
-        height: 404
-      alignment: 9
-      pivot: {x: 0.51123595, y: 0.012376238}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 82101ed702f43474bbce71c86caae892
-      internalID: 197603665
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenRetreat_13
-      rect:
-        serializedVersion: 2
-        x: 1956
-        y: 404
-        width: 368
-        height: 400
-      alignment: 9
-      pivot: {x: 0.5081522, y: 0.015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e8ab76d8c51b924490de5128dccc65f
-      internalID: -2085182167
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenRetreat_14
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 392
-        width: 376
-        height: 412
+        x: 2
+        y: 2
+        width: 188
+        height: 206
       alignment: 9
       pivot: {x: 0.50797874, y: 0.014563107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20473546c70757d49bed1be0221d016f
-      internalID: -1844427767
+      spriteID: f9c3283e3b5a5f6448d1cd23eaf7e7a7
+      internalID: -83735686
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenRetreat_15
+      name: bokkenRetreat_12
       rect:
         serializedVersion: 2
-        x: 2328
-        y: 404
-        width: 372
-        height: 400
+        x: 832
+        y: 2
+        width: 186
+        height: 200
       alignment: 9
       pivot: {x: 0.51344085, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b425cf2523d6a3449dd5b840def67de
-      internalID: -504748207
+      spriteID: 381bdb4f2fe4d6d43a472bf49a8da0b1
+      internalID: -1793414173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenRetreat_16
+      name: bokkenRetreat_13
       rect:
         serializedVersion: 2
-        x: 3400
-        y: 412
-        width: 368
-        height: 392
+        x: 1374
+        y: 2
+        width: 184
+        height: 196
       alignment: 9
       pivot: {x: 0.5163044, y: 0.015306123}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae8a7e5b9607de442b245d86d44c2bea
-      internalID: -17845804
+      spriteID: 067cc9d330c5c0f4aacf5bfb608ef749
+      internalID: -1235897521
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenRetreat_17
+      name: bokkenRetreat_14
       rect:
         serializedVersion: 2
-        x: 1512
-        y: 4
-        width: 360
-        height: 384
-      alignment: 9
-      pivot: {x: 0.525, y: 0.0078125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 28f9cd8151aed4b4bb9f8d7808eaf3ca
-      internalID: 2131466904
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenRetreat_18
-      rect:
-        serializedVersion: 2
-        x: 1876
-        y: 4
-        width: 352
-        height: 384
+        x: 784
+        y: 212
+        width: 176
+        height: 192
       alignment: 9
       pivot: {x: 0.5369318, y: 0.0078125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f58f1783ab3883545b8ce8eedc72c658
-      internalID: -16848979
+      spriteID: c2584cdd234d1b74792bda5f1e45a5ac
+      internalID: 1593796556
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenRetreat_19
+      name: bokkenRetreat_15
       rect:
         serializedVersion: 2
-        x: 4424
-        y: 416
-        width: 340
-        height: 388
+        x: 1732
+        y: 2
+        width: 170
+        height: 194
       alignment: 9
       pivot: {x: 0.55588233, y: 0.010309278}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ac7e692239e635469a18aa6e961c913
-      internalID: -2019406285
+      spriteID: 87273943ae83bba4f81555625425548f
+      internalID: -2039477820
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenRetreat_20
+      name: bokkenRetreat_16
       rect:
         serializedVersion: 2
-        x: 3772
-        y: 412
-        width: 332
-        height: 392
+        x: 1562
+        y: 2
+        width: 166
+        height: 196
       alignment: 9
       pivot: {x: 0.57228917, y: 0.015306123}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e2c613107101d44f946a38b6e101c47
-      internalID: 110785123
+      spriteID: a2d2a359dbc925a4786f095bd828d2f9
+      internalID: -1877304439
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenRetreat_21
+      name: bokkenRetreat_17
       rect:
         serializedVersion: 2
-        x: 3072
-        y: 408
-        width: 324
-        height: 396
+        x: 1208
+        y: 2
+        width: 162
+        height: 198
       alignment: 9
       pivot: {x: 0.5740741, y: 0.01010101}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d73f438e49c366f48997a91818876da3
-      internalID: -1606023364
+      spriteID: ef5698067e5e49740b5c5735a0eb567d
+      internalID: 988091795
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenRetreat_22
+      name: bokkenRetreat_18
       rect:
         serializedVersion: 2
-        x: 384
-        y: 396
-        width: 320
-        height: 408
+        x: 194
+        y: 2
+        width: 160
+        height: 204
       alignment: 9
       pivot: {x: 0.54375, y: 0.014705882}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 43edd1052035d10438b9fc1cfb6647d0
-      internalID: -1711189450
+      spriteID: c2be322c6103bb34e9614da39dd47792
+      internalID: -1500986283
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenRetreat_23
+      name: bokkenRetreat_19
       rect:
         serializedVersion: 2
-        x: 708
-        y: 396
-        width: 308
-        height: 408
-      alignment: 9
-      pivot: {x: 0.50974023, y: 0.009803922}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 499da96f730c2494082aafc3a59ea263
-      internalID: 97082865
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenRetreat_24
-      rect:
-        serializedVersion: 2
-        x: 1020
-        y: 396
-        width: 292
-        height: 408
+        x: 358
+        y: 2
+        width: 146
+        height: 204
       alignment: 9
       pivot: {x: 0.48972604, y: 0.009803922}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af6a6b97ec36603459b6bf63a31bcb26
-      internalID: 1926540479
+      spriteID: b06d4443d54983b41bf0f6c1d8477960
+      internalID: -1104504366
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenRetreat_25
+      name: bokkenRetreat_20
       rect:
         serializedVersion: 2
-        x: 1676
-        y: 400
-        width: 276
-        height: 404
+        x: 690
+        y: 2
+        width: 138
+        height: 202
       alignment: 9
       pivot: {x: 0.49275362, y: 0.0074257427}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,8 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1cb97b41c6278b84f920503637ffbffd
-      internalID: -1873922439
+      spriteID: d515e4d6d1f33ba4885e45cb3c935f5d
+      internalID: 348306287
       vertices: []
       indices: 
       edges: []
@@ -708,21 +611,16 @@ TextureImporter:
       bokkenRetreat_08: -645897800
       bokkenRetreat_09: -2120048288
       bokkenRetreat_10: 809164712
-      bokkenRetreat_11: -1433209410
-      bokkenRetreat_12: 197603665
-      bokkenRetreat_13: -2085182167
-      bokkenRetreat_14: -1844427767
-      bokkenRetreat_15: -504748207
-      bokkenRetreat_16: -17845804
-      bokkenRetreat_17: 2131466904
-      bokkenRetreat_18: -16848979
-      bokkenRetreat_19: -2019406285
-      bokkenRetreat_20: 110785123
-      bokkenRetreat_21: -1606023364
-      bokkenRetreat_22: -1711189450
-      bokkenRetreat_23: 97082865
-      bokkenRetreat_24: 1926540479
-      bokkenRetreat_25: -1873922439
+      bokkenRetreat_11: -83735686
+      bokkenRetreat_12: -1793414173
+      bokkenRetreat_13: -1235897521
+      bokkenRetreat_14: 1593796556
+      bokkenRetreat_15: -2039477820
+      bokkenRetreat_16: -1877304439
+      bokkenRetreat_17: 988091795
+      bokkenRetreat_18: -1500986283
+      bokkenRetreat_19: -1104504366
+      bokkenRetreat_20: 348306287
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

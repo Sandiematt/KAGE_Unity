@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tsugumi.flyingKnee_00
       rect:
         serializedVersion: 2
-        x: 1836
-        y: 528
-        width: 456
-        height: 524
+        x: 2
+        y: 862
+        width: 228
+        height: 262
       alignment: 9
       pivot: {x: 0.4890351, y: 0.008778626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_01
       rect:
         serializedVersion: 2
-        x: 3592
-        y: 1088
-        width: 456
-        height: 528
+        x: 260
+        y: 588
+        width: 224
+        height: 266
       alignment: 9
-      pivot: {x: 0.49780703, y: 0.010606061}
+      pivot: {x: 0.4888393, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_02
       rect:
         serializedVersion: 2
-        x: 3140
-        y: 1084
-        width: 448
-        height: 532
+        x: 952
+        y: 588
+        width: 224
+        height: 264
       alignment: 9
-      pivot: {x: 0.4888393, y: 0.014285714}
+      pivot: {x: 0.4955357, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_03
       rect:
         serializedVersion: 2
-        x: 4052
-        y: 1088
-        width: 448
-        height: 528
+        x: 464
+        y: 862
+        width: 224
+        height: 262
       alignment: 9
-      pivot: {x: 0.4955357, y: 0.010606061}
+      pivot: {x: 0.50446427, y: 0.014503817}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_04
       rect:
         serializedVersion: 2
-        x: 2296
-        y: 528
-        width: 448
-        height: 524
+        x: 1148
+        y: 862
+        width: 224
+        height: 258
       alignment: 9
-      pivot: {x: 0.50446427, y: 0.014503817}
+      pivot: {x: 0.51339287, y: 0.010852713}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 448
-        height: 516
+        x: 680
+        y: 1128
+        width: 224
+        height: 254
       alignment: 9
-      pivot: {x: 0.51339287, y: 0.010852713}
+      pivot: {x: 0.52008927, y: 0.009055118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_06
       rect:
         serializedVersion: 2
-        x: 2704
-        y: 12
-        width: 448
-        height: 508
+        x: 908
+        y: 1128
+        width: 228
+        height: 250
       alignment: 9
-      pivot: {x: 0.52008927, y: 0.009055118}
+      pivot: {x: 0.51096493, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_07
       rect:
         serializedVersion: 2
-        x: 3156
-        y: 16
-        width: 452
-        height: 504
+        x: 1140
+        y: 1128
+        width: 228
+        height: 250
       alignment: 9
-      pivot: {x: 0.5154867, y: 0.0091269845}
+      pivot: {x: 0.502193, y: 0.0132}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_08
       rect:
         serializedVersion: 2
-        x: 3612
-        y: 20
-        width: 456
-        height: 500
+        x: 1372
+        y: 1128
+        width: 228
+        height: 248
       alignment: 9
-      pivot: {x: 0.51096493, y: 0.0092}
+      pivot: {x: 0.48464912, y: 0.011290323}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_09
       rect:
         serializedVersion: 2
-        x: 4072
-        y: 20
-        width: 456
-        height: 500
+        x: 1372
+        y: 302
+        width: 224
+        height: 274
       alignment: 9
-      pivot: {x: 0.502193, y: 0.0132}
+      pivot: {x: 0.50223213, y: 0.010218978}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_10
       rect:
         serializedVersion: 2
-        x: 4532
-        y: 24
-        width: 456
-        height: 496
+        x: 476
+        y: 2
+        width: 222
+        height: 294
       alignment: 9
-      pivot: {x: 0.48464912, y: 0.011290323}
+      pivot: {x: 0.5472973, y: 0.01122449}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_11
       rect:
         serializedVersion: 2
-        x: 2748
-        y: 528
-        width: 452
-        height: 524
+        x: 2
+        y: 2
+        width: 240
+        height: 296
       alignment: 9
-      pivot: {x: 0.49557522, y: 0.01259542}
+      pivot: {x: 0.5833333, y: 0.012837837}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_12
       rect:
         serializedVersion: 2
-        x: 2176
-        y: 1068
-        width: 448
-        height: 548
+        x: 278
+        y: 302
+        width: 292
+        height: 280
       alignment: 9
-      pivot: {x: 0.50223213, y: 0.010218978}
+      pivot: {x: 0.6181507, y: 0.013571428}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_13
       rect:
         serializedVersion: 2
-        x: 1472
-        y: 1628
-        width: 444
-        height: 588
+        x: 574
+        y: 302
+        width: 292
+        height: 280
       alignment: 9
-      pivot: {x: 0.5472973, y: 0.01122449}
+      pivot: {x: 0.6181507, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_14
       rect:
         serializedVersion: 2
-        x: 536
-        y: 1624
-        width: 480
-        height: 592
+        x: 926
+        y: 2
+        width: 288
+        height: 284
       alignment: 9
-      pivot: {x: 0.5833333, y: 0.012837837}
+      pivot: {x: 0.6145833, y: 0.013380282}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1620
-        width: 528
-        height: 596
+        x: 2
+        y: 302
+        width: 272
+        height: 282
       alignment: 9
-      pivot: {x: 0.5890151, y: 0.011073826}
+      pivot: {x: 0.5992647, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1056
-        width: 584
-        height: 560
+        x: 1218
+        y: 2
+        width: 258
+        height: 284
       alignment: 9
-      pivot: {x: 0.6181507, y: 0.013571428}
+      pivot: {x: 0.57945734, y: 0.013380282}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: tsugumi.flyingKnee_17
       rect:
         serializedVersion: 2
-        x: 592
-        y: 1056
-        width: 584
-        height: 560
+        x: 2
+        y: 588
+        width: 254
+        height: 270
       alignment: 9
-      pivot: {x: 0.6181507, y: 0.01}
+      pivot: {x: 0.5748032, y: 0.008518519}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,120 +524,10 @@ TextureImporter:
       name: tsugumi.flyingKnee_18
       rect:
         serializedVersion: 2
-        x: 2820
-        y: 1648
-        width: 576
-        height: 568
-      alignment: 9
-      pivot: {x: 0.6145833, y: 0.013380282}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b2518b1be702cf445a8859f0650aa3b6
-      internalID: 1792979982
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.flyingKnee_19
-      rect:
-        serializedVersion: 2
-        x: 4440
-        y: 1652
-        width: 544
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5992647, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fcf35171bf63d6a41a83ddb79f462545
-      internalID: -708888932
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.flyingKnee_20
-      rect:
-        serializedVersion: 2
-        x: 3400
-        y: 1648
-        width: 516
-        height: 568
-      alignment: 9
-      pivot: {x: 0.5833333, y: 0.008098591}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: db3596bf603024749927c9cc8bb5f572
-      internalID: 836061370
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.flyingKnee_21
-      rect:
-        serializedVersion: 2
-        x: 3920
-        y: 1648
-        width: 516
-        height: 568
-      alignment: 9
-      pivot: {x: 0.57945734, y: 0.013380282}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dc7a0158a9b7de5448a410486ef192c1
-      internalID: -57843247
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.flyingKnee_22
-      rect:
-        serializedVersion: 2
-        x: 2628
-        y: 1076
-        width: 508
-        height: 540
-      alignment: 9
-      pivot: {x: 0.5748032, y: 0.008518519}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 79ecdbebe7967034797872fd55a7170d
-      internalID: -653023781
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.flyingKnee_23
-      rect:
-        serializedVersion: 2
-        x: 1668
-        y: 1064
-        width: 504
-        height: 552
+        x: 1116
+        y: 302
+        width: 252
+        height: 276
       alignment: 9
       pivot: {x: 0.54761904, y: 0.010144928}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9907f473acac8542af2145ec88b44a7
-      internalID: -1461053077
+      spriteID: fa2fec9ff02a7524990b6bf4aea30491
+      internalID: 15924171
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_24
+      name: tsugumi.flyingKnee_19
       rect:
         serializedVersion: 2
-        x: 1180
-        y: 1056
-        width: 484
-        height: 560
+        x: 870
+        y: 302
+        width: 242
+        height: 280
       alignment: 9
       pivot: {x: 0.5495868, y: 0.011785714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0490a845993e3864dbca13351795d1c8
-      internalID: -1844312919
+      spriteID: b7b695ed0a8e55940bb6a88fbc64452b
+      internalID: 763349004
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_25
+      name: tsugumi.flyingKnee_20
       rect:
         serializedVersion: 2
-        x: 1920
-        y: 1628
-        width: 440
-        height: 588
+        x: 702
+        y: 2
+        width: 220
+        height: 294
       alignment: 9
       pivot: {x: 0.5840909, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0fa7f4b24e7539d4f8f76195e0262b51
-      internalID: 1622852673
+      spriteID: 8601d57f81d111b4e814dc96c098c6c2
+      internalID: 1785352970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_26
+      name: tsugumi.flyingKnee_21
       rect:
         serializedVersion: 2
-        x: 1020
-        y: 1624
-        width: 448
-        height: 592
-      alignment: 9
-      pivot: {x: 0.53571427, y: 0.011148648}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51773deb4460a784d903499e741eed3a
-      internalID: -723590629
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.flyingKnee_27
-      rect:
-        serializedVersion: 2
-        x: 2364
-        y: 1628
-        width: 452
-        height: 588
+        x: 246
+        y: 2
+        width: 226
+        height: 294
       alignment: 9
       pivot: {x: 0.46460176, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fea1308525271d046abc84598492d74c
-      internalID: 2137483415
+      spriteID: 4989a85065f2f4f4285ed4c7dcaafdf2
+      internalID: 991251141
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_28
+      name: tsugumi.flyingKnee_22
       rect:
         serializedVersion: 2
-        x: 4108
-        y: 532
-        width: 460
-        height: 520
+        x: 692
+        y: 862
+        width: 230
+        height: 260
       alignment: 9
       pivot: {x: 0.42173913, y: 0.012692308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 637fccae5446cda4ab637e80680f33f7
-      internalID: 2008116167
+      spriteID: 2286390881fbe8e4c9f8727b28a3cd29
+      internalID: 2098114796
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_29
+      name: tsugumi.flyingKnee_23
       rect:
         serializedVersion: 2
-        x: 1328
-        y: 8
-        width: 464
-        height: 512
-      alignment: 9
-      pivot: {x: 0.41810346, y: 0.0109375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 20e83c0b90f58ab44b3f95ec5404371f
-      internalID: -2028878302
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.flyingKnee_30
-      rect:
-        serializedVersion: 2
-        x: 1796
-        y: 8
-        width: 456
-        height: 512
+        x: 222
+        y: 1128
+        width: 228
+        height: 256
       alignment: 9
       pivot: {x: 0.41666666, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c95591714ec9ce0408dc6f3e14021ab6
-      internalID: 709122697
+      spriteID: 99ef0b5ed96676f42ba80da3dee71a0b
+      internalID: -584147665
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_31
+      name: tsugumi.flyingKnee_24
       rect:
         serializedVersion: 2
-        x: 2256
-        y: 8
-        width: 444
-        height: 512
+        x: 454
+        y: 1128
+        width: 222
+        height: 256
       alignment: 9
       pivot: {x: 0.4256757, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fa7552b697b82b149bbd8ba9e3675c5d
-      internalID: 394814545
+      spriteID: c04f637ff0792bb4e938466bb7adf564
+      internalID: -1973451858
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_32
+      name: tsugumi.flyingKnee_25
       rect:
         serializedVersion: 2
-        x: 456
-        y: 4
-        width: 432
-        height: 516
+        x: 1376
+        y: 862
+        width: 216
+        height: 258
       alignment: 9
       pivot: {x: 0.4398148, y: 0.014728682}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e81cd59ea01e6d478ad1ef9203d4eb1
-      internalID: 528044188
+      spriteID: 4799d8b9e8038a8448a27d9737fe61ab
+      internalID: -1193017891
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_33
+      name: tsugumi.flyingKnee_26
       rect:
         serializedVersion: 2
-        x: 892
-        y: 4
-        width: 432
-        height: 516
+        x: 2
+        y: 1128
+        width: 216
+        height: 258
       alignment: 9
       pivot: {x: 0.4375, y: 0.008914729}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ff00fbc78505a774bbf104f6eeb01086
-      internalID: -1652683030
+      spriteID: 0dfab086ea2f50646907a9010200cdc9
+      internalID: -2137026608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_34
+      name: tsugumi.flyingKnee_27
       rect:
         serializedVersion: 2
-        x: 4572
-        y: 532
-        width: 436
-        height: 520
+        x: 926
+        y: 862
+        width: 218
+        height: 260
       alignment: 9
       pivot: {x: 0.4357798, y: 0.01076923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9a24c67249c16ad4fbd806b161c482bf
-      internalID: -167766756
+      spriteID: 207e55c7ecc051141b041743ee4a020f
+      internalID: -911688801
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_35
+      name: tsugumi.flyingKnee_28
       rect:
         serializedVersion: 2
-        x: 3204
-        y: 528
-        width: 444
-        height: 524
-      alignment: 9
-      pivot: {x: 0.44144145, y: 0.01259542}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dc44573f3b1a65749ae8fc066e35b6ae
-      internalID: 538509209
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.flyingKnee_36
-      rect:
-        serializedVersion: 2
-        x: 3652
-        y: 528
-        width: 452
-        height: 524
+        x: 234
+        y: 862
+        width: 226
+        height: 262
       alignment: 9
       pivot: {x: 0.44911504, y: 0.008778626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b509a91a6831b8a4c918e4b7a4482c72
-      internalID: 1013534415
+      spriteID: f54d0e66d854ec9468fdb9cf2f80cc28
+      internalID: -1743279566
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_37
+      name: tsugumi.flyingKnee_29
       rect:
         serializedVersion: 2
-        x: 4504
-        y: 1088
-        width: 448
-        height: 528
+        x: 1180
+        y: 588
+        width: 224
+        height: 264
       alignment: 9
       pivot: {x: 0.453125, y: 0.01439394}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e6d18f1a51f3224bb406fd21451cbcc
-      internalID: 221687720
+      spriteID: a07351bf3f5017c4c824603a27cb67f2
+      internalID: -700453361
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_38
+      name: tsugumi.flyingKnee_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 524
-        width: 448
-        height: 528
+        x: 1408
+        y: 588
+        width: 224
+        height: 264
       alignment: 9
       pivot: {x: 0.45089287, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ec08025a5c757947b0ac1ef428337fb
-      internalID: 487453714
+      spriteID: 8ad3456c5fab95046a0b3eac7cb004fb
+      internalID: 657845044
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_39
+      name: tsugumi.flyingKnee_31
       rect:
         serializedVersion: 2
-        x: 456
-        y: 524
-        width: 452
-        height: 528
+        x: 722
+        y: 588
+        width: 226
+        height: 264
       alignment: 9
       pivot: {x: 0.45575222, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 26dbabe536efbf343879de83ce0027bb
-      internalID: 933173218
+      spriteID: d0055d571e90e664d8eed794c4407978
+      internalID: 1197234349
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tsugumi.flyingKnee_40
+      name: tsugumi.flyingKnee_32
       rect:
         serializedVersion: 2
-        x: 912
-        y: 524
-        width: 456
-        height: 528
-      alignment: 9
-      pivot: {x: 0.47149122, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 08a4ead5271c157478bf24a6dd0cce17
-      internalID: -1698895820
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tsugumi.flyingKnee_41
-      rect:
-        serializedVersion: 2
-        x: 1372
-        y: 524
-        width: 460
-        height: 528
+        x: 488
+        y: 588
+        width: 230
+        height: 264
       alignment: 9
       pivot: {x: 0.4869565, y: 0.01439394}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,8 +844,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7ae3d7e116681f41bf1379c8bec8f7e
-      internalID: -1985012477
+      spriteID: c019081816a5e4e459e5a7743a57ee87
+      internalID: 835486463
       vertices: []
       indices: 
       edges: []
@@ -1067,30 +882,21 @@ TextureImporter:
       tsugumi.flyingKnee_15: 1318405316
       tsugumi.flyingKnee_16: 1090069083
       tsugumi.flyingKnee_17: 1385501669
-      tsugumi.flyingKnee_18: 1792979982
-      tsugumi.flyingKnee_19: -708888932
-      tsugumi.flyingKnee_20: 836061370
-      tsugumi.flyingKnee_21: -57843247
-      tsugumi.flyingKnee_22: -653023781
-      tsugumi.flyingKnee_23: -1461053077
-      tsugumi.flyingKnee_24: -1844312919
-      tsugumi.flyingKnee_25: 1622852673
-      tsugumi.flyingKnee_26: -723590629
-      tsugumi.flyingKnee_27: 2137483415
-      tsugumi.flyingKnee_28: 2008116167
-      tsugumi.flyingKnee_29: -2028878302
-      tsugumi.flyingKnee_30: 709122697
-      tsugumi.flyingKnee_31: 394814545
-      tsugumi.flyingKnee_32: 528044188
-      tsugumi.flyingKnee_33: -1652683030
-      tsugumi.flyingKnee_34: -167766756
-      tsugumi.flyingKnee_35: 538509209
-      tsugumi.flyingKnee_36: 1013534415
-      tsugumi.flyingKnee_37: 221687720
-      tsugumi.flyingKnee_38: 487453714
-      tsugumi.flyingKnee_39: 933173218
-      tsugumi.flyingKnee_40: -1698895820
-      tsugumi.flyingKnee_41: -1985012477
+      tsugumi.flyingKnee_18: 15924171
+      tsugumi.flyingKnee_19: 763349004
+      tsugumi.flyingKnee_20: 1785352970
+      tsugumi.flyingKnee_21: 991251141
+      tsugumi.flyingKnee_22: 2098114796
+      tsugumi.flyingKnee_23: -584147665
+      tsugumi.flyingKnee_24: -1973451858
+      tsugumi.flyingKnee_25: -1193017891
+      tsugumi.flyingKnee_26: -2137026608
+      tsugumi.flyingKnee_27: -911688801
+      tsugumi.flyingKnee_28: -1743279566
+      tsugumi.flyingKnee_29: -700453361
+      tsugumi.flyingKnee_30: 657845044
+      tsugumi.flyingKnee_31: 1197234349
+      tsugumi.flyingKnee_32: 835486463
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

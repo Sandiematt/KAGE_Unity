@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.quake_00
       rect:
         serializedVersion: 2
-        x: 2076
-        y: 1408
-        width: 592
-        height: 568
+        x: 758
+        y: 1216
+        width: 296
+        height: 284
       alignment: 9
       pivot: {x: 0.27449325, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: garan.quake_01
       rect:
         serializedVersion: 2
-        x: 3220
-        y: 2696
-        width: 492
-        height: 592
+        x: 1124
+        y: 858
+        width: 246
+        height: 296
       alignment: 9
       pivot: {x: 0.29166666, y: 0.007347973}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.quake_02
       rect:
         serializedVersion: 2
-        x: 876
-        y: 2608
-        width: 312
-        height: 680
+        x: 2648
+        y: 432
+        width: 158
+        height: 356
       alignment: 9
-      pivot: {x: 0.4375, y: 0.0093382355}
+      pivot: {x: 0.47310126, y: 0.004705056}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.quake_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2576
-        width: 316
-        height: 712
+        x: 2426
+        y: 432
+        width: 218
+        height: 360
       alignment: 9
-      pivot: {x: 0.47310126, y: 0.004705056}
+      pivot: {x: 0.56995416, y: 0.008819444}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.quake_04
       rect:
         serializedVersion: 2
-        x: 3008
-        y: 3408
-        width: 436
-        height: 720
+        x: 2
+        y: 858
+        width: 274
+        height: 354
       alignment: 9
-      pivot: {x: 0.56995416, y: 0.008819444}
+      pivot: {x: 0.6359489, y: 0.0061440677}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.quake_05
       rect:
         serializedVersion: 2
-        x: 324
-        y: 2580
-        width: 548
-        height: 708
+        x: 2134
+        y: 432
+        width: 288
+        height: 382
       alignment: 9
-      pivot: {x: 0.6359489, y: 0.0061440677}
+      pivot: {x: 0.6692708, y: 0.0043848166}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.quake_06
       rect:
         serializedVersion: 2
-        x: 2428
-        y: 3364
-        width: 576
-        height: 764
+        x: 1522
+        y: 432
+        width: 298
+        height: 418
       alignment: 9
-      pivot: {x: 0.6692708, y: 0.0043848166}
+      pivot: {x: 0.6669463, y: 0.0063995216}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.quake_07
       rect:
         serializedVersion: 2
-        x: 1220
-        y: 3320
-        width: 592
-        height: 808
+        x: 1218
+        y: 432
+        width: 300
+        height: 420
       alignment: 9
-      pivot: {x: 0.6697635, y: 0.0041460395}
+      pivot: {x: 0.66583335, y: 0.003988095}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.quake_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3292
-        width: 596
-        height: 836
+        x: 2
+        y: 432
+        width: 300
+        height: 422
       alignment: 9
-      pivot: {x: 0.6669463, y: 0.0063995216}
+      pivot: {x: 0.6641667, y: 0.007523697}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.quake_09
       rect:
         serializedVersion: 2
-        x: 3028
-        y: 4136
-        width: 600
-        height: 840
+        x: 306
+        y: 432
+        width: 300
+        height: 422
       alignment: 9
-      pivot: {x: 0.66583335, y: 0.003988095}
+      pivot: {x: 0.6625, y: 0.0051540285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.quake_10
       rect:
         serializedVersion: 2
-        x: 3024
-        y: 4984
-        width: 600
-        height: 844
+        x: 610
+        y: 432
+        width: 300
+        height: 422
       alignment: 9
-      pivot: {x: 0.6641667, y: 0.007523697}
+      pivot: {x: 0.6625, y: 0.0039691944}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.quake_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4132
-        width: 600
-        height: 844
+        x: 914
+        y: 432
+        width: 300
+        height: 422
       alignment: 9
-      pivot: {x: 0.6641667, y: 0.0063388627}
+      pivot: {x: 0.66083336, y: 0.0039691944}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.quake_12
       rect:
         serializedVersion: 2
-        x: 608
-        y: 4132
-        width: 600
-        height: 844
+        x: 1218
+        y: 2
+        width: 300
+        height: 424
       alignment: 9
-      pivot: {x: 0.6625, y: 0.0051540285}
+      pivot: {x: 0.66083336, y: 0.0074882074}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.quake_13
       rect:
         serializedVersion: 2
-        x: 1212
-        y: 4132
-        width: 600
-        height: 844
+        x: 1522
+        y: 2
+        width: 300
+        height: 424
       alignment: 9
-      pivot: {x: 0.6625, y: 0.0039691944}
+      pivot: {x: 0.6591667, y: 0.005129717}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.quake_14
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 4132
-        width: 600
-        height: 844
+        x: 1826
+        y: 2
+        width: 300
+        height: 424
       alignment: 9
-      pivot: {x: 0.66083336, y: 0.0039691944}
+      pivot: {x: 0.6575, y: 0.005129717}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.quake_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4980
-        width: 600
-        height: 848
+        x: 2130
+        y: 2
+        width: 300
+        height: 424
       alignment: 9
-      pivot: {x: 0.66083336, y: 0.0074882074}
+      pivot: {x: 0.6558333, y: 0.0039504715}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.quake_16
       rect:
         serializedVersion: 2
-        x: 608
-        y: 4980
-        width: 600
-        height: 848
+        x: 2
+        y: 2
+        width: 300
+        height: 426
       alignment: 9
-      pivot: {x: 0.6591667, y: 0.006308962}
+      pivot: {x: 0.65416664, y: 0.007453052}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.quake_17
       rect:
         serializedVersion: 2
-        x: 1212
-        y: 4980
-        width: 600
-        height: 848
+        x: 306
+        y: 2
+        width: 300
+        height: 426
       alignment: 9
-      pivot: {x: 0.6591667, y: 0.005129717}
+      pivot: {x: 0.6525, y: 0.006279343}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.quake_18
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 4980
-        width: 600
-        height: 848
+        x: 610
+        y: 2
+        width: 300
+        height: 426
       alignment: 9
-      pivot: {x: 0.6575, y: 0.005129717}
+      pivot: {x: 0.6525, y: 0.006279343}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.quake_19
       rect:
         serializedVersion: 2
-        x: 2420
-        y: 4980
-        width: 600
-        height: 848
+        x: 914
+        y: 2
+        width: 300
+        height: 426
       alignment: 9
-      pivot: {x: 0.6558333, y: 0.0039504715}
+      pivot: {x: 0.6508333, y: 0.007453052}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: garan.quake_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5832
-        width: 600
-        height: 852
+        x: 2434
+        y: 2
+        width: 302
+        height: 422
       alignment: 9
-      pivot: {x: 0.6558333, y: 0.007453052}
+      pivot: {x: 0.6481788, y: 0.0063388627}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: garan.quake_21
       rect:
         serializedVersion: 2
-        x: 608
-        y: 5832
-        width: 600
-        height: 852
+        x: 1824
+        y: 432
+        width: 306
+        height: 414
       alignment: 9
-      pivot: {x: 0.65416664, y: 0.007453052}
+      pivot: {x: 0.64297384, y: 0.0052536232}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: garan.quake_22
       rect:
         serializedVersion: 2
-        x: 1212
-        y: 5832
-        width: 600
-        height: 852
+        x: 280
+        y: 858
+        width: 262
+        height: 340
       alignment: 9
-      pivot: {x: 0.6525, y: 0.006279343}
+      pivot: {x: 0.5601145, y: 0.0063970587}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: garan.quake_23
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 5832
-        width: 600
-        height: 852
+        x: 1774
+        y: 1216
+        width: 242
+        height: 230
       alignment: 9
-      pivot: {x: 0.6525, y: 0.006279343}
+      pivot: {x: 0.52995867, y: 0.018152174}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: garan.quake_24
       rect:
         serializedVersion: 2
-        x: 2420
-        y: 5832
-        width: 600
-        height: 852
+        x: 2260
+        y: 1216
+        width: 256
+        height: 228
       alignment: 9
-      pivot: {x: 0.6508333, y: 0.0051056338}
+      pivot: {x: 0.5341797, y: 0.0073464913}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: garan.quake_25
       rect:
         serializedVersion: 2
-        x: 3024
-        y: 5832
-        width: 600
-        height: 852
+        x: 2
+        y: 1508
+        width: 254
+        height: 226
       alignment: 9
-      pivot: {x: 0.6508333, y: 0.007453052}
+      pivot: {x: 0.5344488, y: -0.010287611}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: garan.quake_26
       rect:
         serializedVersion: 2
-        x: 2420
-        y: 4132
-        width: 604
-        height: 844
+        x: 260
+        y: 1508
+        width: 254
+        height: 226
       alignment: 9
-      pivot: {x: 0.6481788, y: 0.0063388627}
+      pivot: {x: 0.5344488, y: -0.010287611}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: garan.quake_27
       rect:
         serializedVersion: 2
-        x: 604
-        y: 3300
-        width: 612
-        height: 828
+        x: 518
+        y: 1508
+        width: 254
+        height: 226
       alignment: 9
-      pivot: {x: 0.64297384, y: 0.0052536232}
+      pivot: {x: 0.5344488, y: -0.010287611}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: garan.quake_28
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 3320
-        width: 608
-        height: 808
+        x: 776
+        y: 1508
+        width: 254
+        height: 226
       alignment: 9
-      pivot: {x: 0.6324013, y: 0.0053836633}
+      pivot: {x: 0.5344488, y: -0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,20 +766,20 @@ TextureImporter:
       name: garan.quake_29
       rect:
         serializedVersion: 2
-        x: 1192
-        y: 2608
-        width: 524
-        height: 680
+        x: 1034
+        y: 1508
+        width: 254
+        height: 226
       alignment: 9
-      pivot: {x: 0.5601145, y: 0.0063970587}
+      pivot: {x: 0.5324803, y: -0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 651a03d7994897c44bc1408869e957da
-      internalID: 1379745909
+      spriteID: 744be05be71a05f4588b98e5ae54a118
+      internalID: 616825662
       vertices: []
       indices: 
       edges: []
@@ -775,20 +788,20 @@ TextureImporter:
       name: garan.quake_30
       rect:
         serializedVersion: 2
-        x: 856
-        y: 932
-        width: 484
-        height: 460
+        x: 1292
+        y: 1508
+        width: 254
+        height: 226
       alignment: 9
-      pivot: {x: 0.52995867, y: 0.018152174}
+      pivot: {x: 0.5324803, y: -0.01471239}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b18588921fb366c4f86d1c5fb1f0e064
-      internalID: 294673566
+      spriteID: cc354ca482acc3444b2ebd6bd14a4bea
+      internalID: -454981107
       vertices: []
       indices: 
       edges: []
@@ -797,20 +810,20 @@ TextureImporter:
       name: garan.quake_31
       rect:
         serializedVersion: 2
-        x: 1820
-        y: 936
-        width: 512
-        height: 456
+        x: 1550
+        y: 1508
+        width: 254
+        height: 226
       alignment: 9
-      pivot: {x: 0.5341797, y: 0.0073464913}
+      pivot: {x: 0.5324803, y: -0.01471239}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab07be470dc5d6a4886719efd78df01c
-      internalID: 1081694583
+      spriteID: 31a0ab11d2b2c2343a0407f5d351b1c4
+      internalID: -631637056
       vertices: []
       indices: 
       edges: []
@@ -819,20 +832,20 @@ TextureImporter:
       name: garan.quake_32
       rect:
         serializedVersion: 2
-        x: 3076
-        y: 8
-        width: 508
-        height: 448
+        x: 1808
+        y: 1508
+        width: 254
+        height: 226
       alignment: 9
-      pivot: {x: 0.5364173, y: -0.01484375}
+      pivot: {x: 0.5324803, y: -0.01471239}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f8c817bcddabb04bbf952f5938687b5
-      internalID: -866633950
+      spriteID: b17945ffbe7007746bdd274c798fb998
+      internalID: -1424435843
       vertices: []
       indices: 
       edges: []
@@ -841,230 +854,10 @@ TextureImporter:
       name: garan.quake_33
       rect:
         serializedVersion: 2
-        x: 2840
-        y: 940
-        width: 508
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5344488, y: -0.010287611}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 628651744475bcb45b2daec8a942f56b
-      internalID: 1073152305
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_34
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 460
-        width: 508
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5344488, y: -0.010287611}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 19e54b6eb7c5a8c4f9d0a4ea8e26dfa2
-      internalID: 113736021
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_35
-      rect:
-        serializedVersion: 2
-        x: 516
-        y: 460
-        width: 508
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5344488, y: -0.010287611}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d3cdb1fc4dd05234e9cdc80cf604289a
-      internalID: 651392356
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_36
-      rect:
-        serializedVersion: 2
-        x: 1028
-        y: 460
-        width: 508
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5344488, y: -0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 21ff2acd479f7e44988f060066a08200
-      internalID: -1692794971
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_37
-      rect:
-        serializedVersion: 2
-        x: 1540
-        y: 460
-        width: 508
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5324803, y: -0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7b46784e82c723c4280705018aa41be3
-      internalID: -756628503
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_38
-      rect:
-        serializedVersion: 2
-        x: 2052
-        y: 460
-        width: 508
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5324803, y: -0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 375ca8b8a5193d9499866cf4d8a07f4c
-      internalID: -241372035
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_39
-      rect:
-        serializedVersion: 2
-        x: 2564
-        y: 460
-        width: 508
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5324803, y: -0.01471239}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e10492a09b31bd5499823c0232915c0c
-      internalID: -929353215
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_40
-      rect:
-        serializedVersion: 2
-        x: 3076
-        y: 460
-        width: 508
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5324803, y: -0.01471239}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1f29627397f1c3546be2ee5437b1b3fa
-      internalID: 1415555113
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_41
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 508
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5324803, y: -0.01471239}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4968a2cb4021f15409c9cbffb7d6ea5c
-      internalID: -1685334357
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_42
-      rect:
-        serializedVersion: 2
-        x: 516
-        y: 4
-        width: 508
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5324803, y: -0.01471239}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cada4ae0fd3214d429ffec70e0930558
-      internalID: 902457247
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_43
-      rect:
-        serializedVersion: 2
-        x: 1028
-        y: 4
-        width: 508
-        height: 452
+        x: 2066
+        y: 1508
+        width: 254
+        height: 226
       alignment: 9
       pivot: {x: 0.5324803, y: -0.016924778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af7038b6ef24914408ba3636e785a4e5
-      internalID: -444397358
+      spriteID: 49da54ebe5549b243b2dbf303f7cdcb5
+      internalID: -476825762
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_44
+      name: garan.quake_34
       rect:
         serializedVersion: 2
-        x: 1540
-        y: 4
-        width: 508
-        height: 452
+        x: 2324
+        y: 1508
+        width: 254
+        height: 226
       alignment: 9
       pivot: {x: 0.5305118, y: -0.016924778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: beb516a714c7aca4696d9a2f9f179cf4
-      internalID: -1814582215
+      spriteID: b7dab87e13e07bb4796712461da04a3e
+      internalID: -615776644
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_45
+      name: garan.quake_35
       rect:
         serializedVersion: 2
-        x: 2052
-        y: 4
-        width: 508
-        height: 452
+        x: 2582
+        y: 1508
+        width: 254
+        height: 226
       alignment: 9
       pivot: {x: 0.5305118, y: -0.016924778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3433cafd16a57904fb97603b92ea6bcd
-      internalID: 1505390356
+      spriteID: 051970610fb97614e861e1b73f36bdcf
+      internalID: 2125847525
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_46
+      name: garan.quake_36
       rect:
         serializedVersion: 2
-        x: 2564
-        y: 4
-        width: 508
-        height: 452
-      alignment: 9
-      pivot: {x: 0.5305118, y: -0.016924778}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 40ba8448b6319a440a2f142e3234cb40
-      internalID: -1920889612
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_47
-      rect:
-        serializedVersion: 2
-        x: 2336
-        y: 936
-        width: 500
-        height: 456
+        x: 2520
+        y: 1216
+        width: 250
+        height: 228
       alignment: 9
       pivot: {x: 0.519, y: -0.012390351}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1552a1b9a7bc20345a57fe5111f5e03e
-      internalID: -1771974633
+      spriteID: 583b772ee4354414281a29d31a21cd8c
+      internalID: -37806612
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_48
+      name: garan.quake_37
       rect:
         serializedVersion: 2
-        x: 1344
-        y: 932
-        width: 472
-        height: 460
+        x: 2020
+        y: 1216
+        width: 236
+        height: 230
       alignment: 9
       pivot: {x: 0.49258474, y: -0.012282609}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f97fb34ebad9214f9653dbfc08935db
-      internalID: -202876716
+      spriteID: 7f7c7a717ba6cf84ea5e1e8b04b0ccfb
+      internalID: -1147274758
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_49
+      name: garan.quake_38
       rect:
         serializedVersion: 2
-        x: 412
-        y: 924
-        width: 440
-        height: 468
+        x: 1550
+        y: 1216
+        width: 220
+        height: 234
       alignment: 9
       pivot: {x: 0.46931818, y: -0.0056623933}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b90ef7d8f4abc6e4b9c6ecbb0c5da868
-      internalID: 509003663
+      spriteID: 27260fe80b751824d8f98d442964c7cc
+      internalID: -914367583
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_50
+      name: garan.quake_39
       rect:
         serializedVersion: 2
-        x: 4
-        y: 916
-        width: 404
-        height: 476
-      alignment: 9
-      pivot: {x: 0.4319307, y: -0.0034663866}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 54b022fbd718b6249917975463441576
-      internalID: 240698471
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_51
-      rect:
-        serializedVersion: 2
-        x: 3280
-        y: 1464
-        width: 364
-        height: 512
+        x: 1364
+        y: 1216
+        width: 182
+        height: 256
       alignment: 9
       pivot: {x: 0.385989, y: 0.008496094}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b0b70eede7468b41b28fdfda1be456c
-      internalID: 1379294367
+      spriteID: 3e4b1b5de56b1d14ebb77c85c83d495b
+      internalID: -939878541
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_52
+      name: garan.quake_40
       rect:
         serializedVersion: 2
-        x: 576
-        y: 1400
-        width: 364
-        height: 576
+        x: 572
+        y: 1216
+        width: 182
+        height: 288
       alignment: 9
       pivot: {x: 0.3997253, y: 0.009288195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 193ba4366c5695348bf0152b4a13521d
-      internalID: 476133919
+      spriteID: 9cece364563d3454fb3c0e0bc8bc7c22
+      internalID: -1931412369
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_53
+      name: garan.quake_41
       rect:
         serializedVersion: 2
-        x: 2436
-        y: 2656
-        width: 360
-        height: 632
+        x: 728
+        y: 858
+        width: 180
+        height: 316
       alignment: 9
       pivot: {x: 0.4097222, y: 0.0084651895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59557978af01df64eb857d512b0d15f7
-      internalID: 1962266799
+      spriteID: 704eef1d38321e3469f2e1b8839d0925
+      internalID: -552174034
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_54
+      name: garan.quake_42
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 2644
-        width: 356
-        height: 644
+        x: 546
+        y: 858
+        width: 178
+        height: 322
       alignment: 9
       pivot: {x: 0.41151685, y: 0.008307453}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ccfad5adce48c549b49e4777529266c
-      internalID: 432250557
+      spriteID: 8ee5a8c1f6baa024185061763b9737a7
+      internalID: 2093971329
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_55
+      name: garan.quake_43
       rect:
         serializedVersion: 2
-        x: 2080
-        y: 2648
-        width: 352
-        height: 640
-      alignment: 9
-      pivot: {x: 0.41051137, y: 0.005234375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c23c27de124b6f34fb539a182de3d2e4
-      internalID: -1212166052
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_56
-      rect:
-        serializedVersion: 2
-        x: 2800
-        y: 2664
-        width: 416
-        height: 624
+        x: 912
+        y: 858
+        width: 208
+        height: 312
       alignment: 9
       pivot: {x: 0.34014422, y: 0.010176282}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 52f3ff5cfe93dbd4ca3c2e9fec97aa66
-      internalID: 1894153500
+      spriteID: 77763884344b8684ba4256332d49e54f
+      internalID: -510973707
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_57
+      name: garan.quake_44
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1980
-        width: 488
-        height: 592
+        x: 1374
+        y: 858
+        width: 244
+        height: 296
       alignment: 9
       pivot: {x: 0.2817623, y: 0.009037162}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 242dea2b0b45c314997f5b160dc2df92
-      internalID: -561086609
+      spriteID: 82caad80123ee7843a8e3654954baf8b
+      internalID: 825424871
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_58
+      name: garan.quake_45
       rect:
         serializedVersion: 2
-        x: 944
-        y: 1400
-        width: 536
-        height: 576
+        x: 300
+        y: 1216
+        width: 268
+        height: 288
       alignment: 9
       pivot: {x: 0.24720149, y: 0.005815972}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d7d29ce40f1de50469e40592363edc53
-      internalID: 905131972
+      spriteID: 575c45bd1b1ac644380c31d0a916929f
+      internalID: 588417661
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_59
+      name: garan.quake_46
       rect:
         serializedVersion: 2
-        x: 496
-        y: 1992
-        width: 564
-        height: 580
+        x: 2496
+        y: 858
+        width: 282
+        height: 290
       alignment: 9
       pivot: {x: 0.22429077, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,42 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f86a0422ebccc58469193f7f59b37300
-      internalID: 1010636822
+      spriteID: 4191d1d7be3fa8445a2c0875e631027d
+      internalID: -289943776
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_60
+      name: garan.quake_47
       rect:
         serializedVersion: 2
-        x: 1064
-        y: 1992
-        width: 576
-        height: 580
-      alignment: 9
-      pivot: {x: 0.2092014, y: 0.005775862}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0c4fb8df18e02e418e9d123cb902a3b
-      internalID: -1999847624
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_61
-      rect:
-        serializedVersion: 2
-        x: 1644
-        y: 1992
-        width: 580
-        height: 580
+        x: 1622
+        y: 858
+        width: 290
+        height: 290
       alignment: 9
       pivot: {x: 0.19568965, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,20 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b3c174f14acaba34a86e2c79fc63032b
-      internalID: -2089270690
+      spriteID: 2e4c4beae1de0104dac194c1386318d3
+      internalID: 1638399590
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_62
+      name: garan.quake_48
       rect:
         serializedVersion: 2
-        x: 2228
-        y: 1992
-        width: 572
-        height: 580
+        x: 1916
+        y: 858
+        width: 286
+        height: 290
       alignment: 9
       pivot: {x: 0.18444055, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1491,20 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6cc0d323a749c7488c46e5db9eb3667
-      internalID: -1055429762
+      spriteID: 3997d018e311c04499d45418e7267c3f
+      internalID: -128113854
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_63
+      name: garan.quake_49
       rect:
         serializedVersion: 2
-        x: 2804
-        y: 1992
-        width: 572
-        height: 580
+        x: 2206
+        y: 858
+        width: 286
+        height: 290
       alignment: 9
       pivot: {x: 0.18444055, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,42 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9a35b3da1e71d6b458ac2a7af385d2cf
-      internalID: 823157458
+      spriteID: e5948c6ca3fee7242b6d054bbf7fd914
+      internalID: 82271133
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_64
+      name: garan.quake_50
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1396
-        width: 568
-        height: 580
-      alignment: 9
-      pivot: {x: 0.18397887, y: 0.009224138}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d00f06711b2cff2489790f776f5c1c35
-      internalID: -515161514
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.quake_65
-      rect:
-        serializedVersion: 2
-        x: 1484
-        y: 1400
-        width: 588
-        height: 576
+        x: 2
+        y: 1216
+        width: 294
+        height: 288
       alignment: 9
       pivot: {x: 0.22704081, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1557,20 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 04bbba5b9aeea274faa95c589781324f
-      internalID: -1325494581
+      spriteID: dccfd006ed26a0c40a597ca318ae195f
+      internalID: -944872466
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.quake_66
+      name: garan.quake_51
       rect:
         serializedVersion: 2
-        x: 2672
-        y: 1412
-        width: 604
-        height: 564
+        x: 1058
+        y: 1216
+        width: 302
+        height: 282
       alignment: 9
       pivot: {x: 0.26903972, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1579,8 +1262,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a10aab1083165a648abcc557dd8a0459
-      internalID: -389338209
+      spriteID: 9338c02acf4000d458a9a0c3efbf2764
+      internalID: -596239298
       vertices: []
       indices: 
       edges: []
@@ -1628,44 +1311,29 @@ TextureImporter:
       garan.quake_26: -588390363
       garan.quake_27: -1491978367
       garan.quake_28: -1723378624
-      garan.quake_29: 1379745909
-      garan.quake_30: 294673566
-      garan.quake_31: 1081694583
-      garan.quake_32: -866633950
-      garan.quake_33: 1073152305
-      garan.quake_34: 113736021
-      garan.quake_35: 651392356
-      garan.quake_36: -1692794971
-      garan.quake_37: -756628503
-      garan.quake_38: -241372035
-      garan.quake_39: -929353215
-      garan.quake_40: 1415555113
-      garan.quake_41: -1685334357
-      garan.quake_42: 902457247
-      garan.quake_43: -444397358
-      garan.quake_44: -1814582215
-      garan.quake_45: 1505390356
-      garan.quake_46: -1920889612
-      garan.quake_47: -1771974633
-      garan.quake_48: -202876716
-      garan.quake_49: 509003663
-      garan.quake_50: 240698471
-      garan.quake_51: 1379294367
-      garan.quake_52: 476133919
-      garan.quake_53: 1962266799
-      garan.quake_54: 432250557
-      garan.quake_55: -1212166052
-      garan.quake_56: 1894153500
-      garan.quake_57: -561086609
-      garan.quake_58: 905131972
-      garan.quake_59: 1010636822
-      garan.quake_60: -1999847624
-      garan.quake_61: -2089270690
-      garan.quake_62: -1055429762
-      garan.quake_63: 823157458
-      garan.quake_64: -515161514
-      garan.quake_65: -1325494581
-      garan.quake_66: -389338209
+      garan.quake_29: 616825662
+      garan.quake_30: -454981107
+      garan.quake_31: -631637056
+      garan.quake_32: -1424435843
+      garan.quake_33: -476825762
+      garan.quake_34: -615776644
+      garan.quake_35: 2125847525
+      garan.quake_36: -37806612
+      garan.quake_37: -1147274758
+      garan.quake_38: -914367583
+      garan.quake_39: -939878541
+      garan.quake_40: -1931412369
+      garan.quake_41: -552174034
+      garan.quake_42: 2093971329
+      garan.quake_43: -510973707
+      garan.quake_44: 825424871
+      garan.quake_45: 588417661
+      garan.quake_46: -289943776
+      garan.quake_47: 1638399590
+      garan.quake_48: -128113854
+      garan.quake_49: 82271133
+      garan.quake_50: -944872466
+      garan.quake_51: -596239298
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

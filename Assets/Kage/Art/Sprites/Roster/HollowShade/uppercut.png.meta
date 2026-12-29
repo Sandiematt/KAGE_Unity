@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: uppercut_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 436
-        height: 412
+        x: 884
+        y: 2
+        width: 218
+        height: 206
       alignment: 9
       pivot: {x: 0.6880734, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: uppercut_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 840
-        width: 448
-        height: 416
+        x: 434
+        y: 2
+        width: 224
+        height: 208
       alignment: 9
       pivot: {x: 0.64508927, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: uppercut_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 420
-        width: 436
-        height: 416
+        x: 662
+        y: 2
+        width: 218
+        height: 208
       alignment: 9
       pivot: {x: 0.6330275, y: 0.014903846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: uppercut_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1260
-        width: 448
-        height: 420
+        x: 206
+        y: 2
+        width: 224
+        height: 210
       alignment: 9
       pivot: {x: 0.6808036, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: uppercut_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1684
-        width: 400
-        height: 436
+        x: 2
+        y: 2
+        width: 200
+        height: 218
       alignment: 9
       pivot: {x: 0.64, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}

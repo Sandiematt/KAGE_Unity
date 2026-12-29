@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kspar.hook_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 372
-        width: 288
-        height: 392
+        x: 2
+        y: 2
+        width: 144
+        height: 196
       alignment: 9
       pivot: {x: 0.47569445, y: 0.015306123}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kspar.hook_01
       rect:
         serializedVersion: 2
-        x: 2252
-        y: 392
-        width: 296
-        height: 372
+        x: 1000
+        y: 2
+        width: 148
+        height: 186
       alignment: 9
       pivot: {x: 0.4695946, y: 0.008064516}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: kspar.hook_02
       rect:
         serializedVersion: 2
-        x: 584
-        y: 8
-        width: 296
-        height: 360
+        x: 1722
+        y: 2
+        width: 148
+        height: 180
       alignment: 9
       pivot: {x: 0.44594595, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: kspar.hook_03
       rect:
         serializedVersion: 2
-        x: 3096
-        y: 400
-        width: 296
-        height: 364
+        x: 1428
+        y: 2
+        width: 150
+        height: 182
       alignment: 9
-      pivot: {x: 0.4493243, y: 0.016483517}
+      pivot: {x: 0.44333333, y: 0.016483517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kspar.hook_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 300
-        height: 364
+        x: 578
+        y: 2
+        width: 142
+        height: 192
       alignment: 9
-      pivot: {x: 0.44333333, y: 0.016483517}
+      pivot: {x: 0.46478873, y: 0.015625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kspar.hook_05
       rect:
         serializedVersion: 2
-        x: 1420
-        y: 380
-        width: 284
-        height: 384
+        x: 1152
+        y: 2
+        width: 134
+        height: 186
       alignment: 9
-      pivot: {x: 0.46478873, y: 0.015625}
+      pivot: {x: 0.50373137, y: 0.008064516}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kspar.hook_06
       rect:
         serializedVersion: 2
-        x: 2552
-        y: 392
-        width: 268
-        height: 372
+        x: 1582
+        y: 2
+        width: 136
+        height: 182
       alignment: 9
-      pivot: {x: 0.50373137, y: 0.008064516}
+      pivot: {x: 0.5367647, y: 0.013736264}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kspar.hook_07
       rect:
         serializedVersion: 2
-        x: 308
-        y: 4
-        width: 272
-        height: 364
+        x: 2022
+        y: 2
+        width: 138
+        height: 180
       alignment: 9
-      pivot: {x: 0.5367647, y: 0.013736264}
+      pivot: {x: 0.5362319, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kspar.hook_08
       rect:
         serializedVersion: 2
-        x: 884
-        y: 8
-        width: 276
-        height: 360
+        x: 2306
+        y: 2
+        width: 142
+        height: 178
       alignment: 9
-      pivot: {x: 0.5362319, y: 0.011111111}
+      pivot: {x: 0.52816904, y: 0.008426966}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kspar.hook_09
       rect:
         serializedVersion: 2
-        x: 1164
-        y: 8
-        width: 280
-        height: 360
+        x: 2452
+        y: 2
+        width: 142
+        height: 178
       alignment: 9
-      pivot: {x: 0.5321429, y: 0.013888889}
+      pivot: {x: 0.52816904, y: 0.008426966}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,10 +348,10 @@ TextureImporter:
       name: kspar.hook_10
       rect:
         serializedVersion: 2
-        x: 2020
-        y: 12
-        width: 284
-        height: 356
+        x: 2598
+        y: 2
+        width: 142
+        height: 178
       alignment: 9
       pivot: {x: 0.52816904, y: 0.008426966}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,8 +360,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2bf85e2be0362d54985d878b290c9026
-      internalID: 156063883
+      spriteID: dcf32ca5d5c4fdb46ab0baabb7d80cd1
+      internalID: -1488593695
       vertices: []
       indices: 
       edges: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: kspar.hook_11
       rect:
         serializedVersion: 2
-        x: 2308
-        y: 12
-        width: 284
-        height: 356
-      alignment: 9
-      pivot: {x: 0.52816904, y: 0.008426966}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c41026a725d7d624e9f07f57ab1a1920
-      internalID: 1198155058
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.hook_12
-      rect:
-        serializedVersion: 2
-        x: 2596
-        y: 12
-        width: 284
-        height: 356
-      alignment: 9
-      pivot: {x: 0.52816904, y: 0.008426966}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f0a97394c8d6ce84f8dc745a0664a339
-      internalID: -1503201412
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.hook_13
-      rect:
-        serializedVersion: 2
-        x: 2884
-        y: 12
-        width: 288
-        height: 356
-      alignment: 9
-      pivot: {x: 0.5208333, y: 0.008426966}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d1dad861ae69e164fa3a80077b8630b7
-      internalID: 1076805967
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.hook_14
-      rect:
-        serializedVersion: 2
-        x: 1448
-        y: 8
-        width: 288
-        height: 360
+        x: 1874
+        y: 2
+        width: 144
+        height: 180
       alignment: 9
       pivot: {x: 0.5104167, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d32a966156acf8429662df8d477ed25
-      internalID: 437559981
+      spriteID: 32764fa57d317e343b4f2fcef0d63981
+      internalID: 1040827400
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.hook_15
+      name: kspar.hook_12
       rect:
         serializedVersion: 2
-        x: 1740
-        y: 8
-        width: 276
-        height: 360
+        x: 2164
+        y: 2
+        width: 138
+        height: 180
       alignment: 9
       pivot: {x: 0.51449275, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80c030dbb43807b44ab7f5adb1bf2c24
-      internalID: -893608676
+      spriteID: 11f87f78232934c4cb66124fca542d76
+      internalID: -388796865
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.hook_16
+      name: kspar.hook_13
       rect:
         serializedVersion: 2
-        x: 2824
-        y: 396
-        width: 268
-        height: 368
+        x: 1290
+        y: 2
+        width: 134
+        height: 184
       alignment: 9
       pivot: {x: 0.51492536, y: 0.008152174}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ecccb37ede34a1a4cbca6afaf0313cde
-      internalID: -1014315256
+      spriteID: add1e548df02a0c4e8a5f950a609671a
+      internalID: -281848669
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.hook_17
+      name: kspar.hook_14
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 388
-        width: 268
-        height: 376
+        x: 862
+        y: 2
+        width: 134
+        height: 188
       alignment: 9
       pivot: {x: 0.5, y: 0.010638298}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fdaed411f61edd347aff290e7cf30c01
-      internalID: -1626424472
+      spriteID: 9e00fc70e3e6045429891a72942a1be3
+      internalID: -1277535344
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.hook_18
+      name: kspar.hook_15
       rect:
         serializedVersion: 2
-        x: 1708
-        y: 384
-        width: 268
-        height: 380
+        x: 724
+        y: 2
+        width: 134
+        height: 190
       alignment: 9
       pivot: {x: 0.48507464, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a2db67f3a8e3dc448cf93f7b232bbdd
-      internalID: 120610180
+      spriteID: 0e8d2666564a41e4a931672858f5eeec
+      internalID: -1611184742
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.hook_19
+      name: kspar.hook_16
       rect:
         serializedVersion: 2
-        x: 1148
-        y: 376
-        width: 268
-        height: 388
+        x: 440
+        y: 2
+        width: 134
+        height: 194
       alignment: 9
       pivot: {x: 0.4664179, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c9e54e1f716720d44bdf5dd2f56763e7
-      internalID: 1051512016
+      spriteID: 0ac3c09779f195442a4792f6455f1082
+      internalID: -204132991
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.hook_20
+      name: kspar.hook_17
       rect:
         serializedVersion: 2
         x: 296
-        y: 372
-        width: 276
-        height: 392
-      alignment: 9
-      pivot: {x: 0.4673913, y: 0.010204081}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0445e305974755b429c60f0d4b7e6d23
-      internalID: 1202151871
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.hook_21
-      rect:
-        serializedVersion: 2
-        x: 576
-        y: 372
-        width: 280
-        height: 392
+        y: 2
+        width: 140
+        height: 196
       alignment: 9
       pivot: {x: 0.475, y: 0.0076530613}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3916b30194ce33c4387a01ddb5cfbbf9
-      internalID: 495597114
+      spriteID: fad14571bc601004c8274af74ad38a88
+      internalID: -1539107952
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.hook_22
+      name: kspar.hook_18
       rect:
         serializedVersion: 2
-        x: 860
-        y: 372
-        width: 284
-        height: 392
+        x: 150
+        y: 2
+        width: 142
+        height: 196
       alignment: 9
       pivot: {x: 0.47887325, y: 0.010204081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,8 +536,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eae0a7f18aebf7940aae0feb584d101e
-      internalID: 185656715
+      spriteID: cffa78857c4fc7a4289b68ec2e864ef7
+      internalID: 1681398091
       vertices: []
       indices: 
       edges: []
@@ -641,19 +566,15 @@ TextureImporter:
       kspar.hook_07: 646783263
       kspar.hook_08: -169734555
       kspar.hook_09: 312939811
-      kspar.hook_10: 156063883
-      kspar.hook_11: 1198155058
-      kspar.hook_12: -1503201412
-      kspar.hook_13: 1076805967
-      kspar.hook_14: 437559981
-      kspar.hook_15: -893608676
-      kspar.hook_16: -1014315256
-      kspar.hook_17: -1626424472
-      kspar.hook_18: 120610180
-      kspar.hook_19: 1051512016
-      kspar.hook_20: 1202151871
-      kspar.hook_21: 495597114
-      kspar.hook_22: 185656715
+      kspar.hook_10: -1488593695
+      kspar.hook_11: 1040827400
+      kspar.hook_12: -388796865
+      kspar.hook_13: -281848669
+      kspar.hook_14: -1277535344
+      kspar.hook_15: -1611184742
+      kspar.hook_16: -204132991
+      kspar.hook_17: -1539107952
+      kspar.hook_18: 1681398091
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

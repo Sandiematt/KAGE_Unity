@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.blinkFlurry3_00
       rect:
         serializedVersion: 2
-        x: 2252
-        y: 1144
-        width: 652
-        height: 556
+        x: 1134
+        y: 1092
+        width: 326
+        height: 278
       alignment: 9
       pivot: {x: 0.6733129, y: 0.0028776978}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.blinkFlurry3_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1104
-        width: 548
-        height: 596
+        x: 2
+        y: 1092
+        width: 274
+        height: 298
       alignment: 9
       pivot: {x: 0.6478102, y: 0.009395973}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_02
       rect:
         serializedVersion: 2
-        x: 2968
-        y: 3800
-        width: 536
-        height: 752
+        x: 298
+        y: 2
+        width: 266
+        height: 386
       alignment: 9
-      pivot: {x: 0.71268654, y: 0.006117021}
+      pivot: {x: 0.7481203, y: 0.007253886}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_03
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 3780
-        width: 532
-        height: 772
+        x: 1144
+        y: 2
+        width: 266
+        height: 370
       alignment: 9
-      pivot: {x: 0.7481203, y: 0.007253886}
+      pivot: {x: 0.7969925, y: 0.0075675678}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_04
       rect:
         serializedVersion: 2
-        x: 3508
-        y: 3812
-        width: 532
-        height: 740
+        x: 652
+        y: 398
+        width: 296
+        height: 350
       alignment: 9
-      pivot: {x: 0.7969925, y: 0.0075675678}
+      pivot: {x: 0.7111486, y: 0.008}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_05
       rect:
         serializedVersion: 2
-        x: 2692
-        y: 3052
-        width: 592
-        height: 700
+        x: 2
+        y: 398
+        width: 298
+        height: 360
       alignment: 9
-      pivot: {x: 0.7111486, y: 0.008}
+      pivot: {x: 0.659396, y: 0.009166666}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_06
       rect:
         serializedVersion: 2
-        x: 1400
-        y: 3032
-        width: 596
-        height: 720
+        x: 836
+        y: 2
+        width: 304
+        height: 380
       alignment: 9
-      pivot: {x: 0.659396, y: 0.009166666}
+      pivot: {x: 0.62828946, y: 0.0086842105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3012
-        width: 612
-        height: 740
+        x: 2
+        y: 2
+        width: 292
+        height: 392
       alignment: 9
-      pivot: {x: 0.63398695, y: 0.0062162164}
+      pivot: {x: 0.67808217, y: 0.0045918366}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_08
       rect:
         serializedVersion: 2
-        x: 2356
-        y: 3792
-        width: 608
-        height: 760
+        x: 568
+        y: 2
+        width: 264
+        height: 382
       alignment: 9
-      pivot: {x: 0.62828946, y: 0.0086842105}
+      pivot: {x: 0.7386364, y: 0.008638743}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_09
       rect:
         serializedVersion: 2
-        x: 700
-        y: 3768
-        width: 584
-        height: 784
+        x: 1414
+        y: 2
+        width: 388
+        height: 368
       alignment: 9
-      pivot: {x: 0.67808217, y: 0.0045918366}
+      pivot: {x: 0.46907216, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_10
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 3788
-        width: 528
-        height: 764
+        x: 304
+        y: 398
+        width: 344
+        height: 352
       alignment: 9
-      pivot: {x: 0.7386364, y: 0.008638743}
+      pivot: {x: 0.4360465, y: 0.005113636}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3756
-        width: 692
-        height: 796
+        x: 952
+        y: 398
+        width: 318
+        height: 336
       alignment: 9
-      pivot: {x: 0.5101156, y: 0.0057788943}
+      pivot: {x: 0.41666666, y: 0.009821429}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_12
       rect:
         serializedVersion: 2
-        x: 620
-        y: 3016
-        width: 776
-        height: 736
+        x: 1248
+        y: 762
+        width: 314
+        height: 310
       alignment: 9
-      pivot: {x: 0.46907216, y: 0.00625}
+      pivot: {x: 0.41401273, y: 0.0074193547}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_13
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 3048
-        width: 688
-        height: 704
+        x: 560
+        y: 1092
+        width: 298
+        height: 282
       alignment: 9
-      pivot: {x: 0.4360465, y: 0.005113636}
+      pivot: {x: 0.37919462, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_14
       rect:
         serializedVersion: 2
-        x: 3288
-        y: 3080
-        width: 636
-        height: 672
+        x: 1576
+        y: 1672
+        width: 276
+        height: 258
       alignment: 9
-      pivot: {x: 0.41666666, y: 0.009821429}
+      pivot: {x: 0.35869566, y: 0.014728682}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_15
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 1724
-        width: 628
-        height: 620
+        x: 1324
+        y: 1672
+        width: 248
+        height: 260
       alignment: 9
-      pivot: {x: 0.41401273, y: 0.0074193547}
+      pivot: {x: 0.37298387, y: 0.012692308}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_16
       rect:
         serializedVersion: 2
-        x: 2984
-        y: 1744
-        width: 624
-        height: 600
+        x: 1098
+        y: 1672
+        width: 222
+        height: 270
       alignment: 9
-      pivot: {x: 0.3926282, y: 0.0076666665}
+      pivot: {x: 0.38513514, y: 0.012222222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_17
       rect:
         serializedVersion: 2
-        x: 1112
-        y: 1136
-        width: 596
-        height: 564
+        x: 840
+        y: 1672
+        width: 254
+        height: 272
       alignment: 9
-      pivot: {x: 0.37919462, y: 0.011702128}
+      pivot: {x: 0.46850392, y: 0.008455883}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_18
       rect:
         serializedVersion: 2
-        x: 3204
-        y: 32
-        width: 552
-        height: 516
+        x: 568
+        y: 1672
+        width: 268
+        height: 272
       alignment: 9
-      pivot: {x: 0.35869566, y: 0.014728682}
+      pivot: {x: 0.4664179, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_19
       rect:
         serializedVersion: 2
-        x: 2704
-        y: 28
-        width: 496
-        height: 520
+        x: 284
+        y: 1394
+        width: 276
+        height: 274
       alignment: 9
-      pivot: {x: 0.37298387, y: 0.012692308}
+      pivot: {x: 0.45471016, y: 0.010218978}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_20
       rect:
         serializedVersion: 2
-        x: 2256
-        y: 8
-        width: 444
-        height: 540
+        x: 564
+        y: 1394
+        width: 276
+        height: 274
       alignment: 9
-      pivot: {x: 0.38513514, y: 0.012222222}
+      pivot: {x: 0.45471016, y: 0.010218978}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_21
       rect:
         serializedVersion: 2
-        x: 2908
-        y: 1144
-        width: 468
-        height: 556
+        x: 844
+        y: 1394
+        width: 276
+        height: 274
       alignment: 9
-      pivot: {x: 0.43376067, y: 0.008273382}
+      pivot: {x: 0.45471016, y: 0.010218978}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: raikon.blinkFlurry3_22
       rect:
         serializedVersion: 2
-        x: 2792
-        y: 556
-        width: 508
-        height: 544
+        x: 1464
+        y: 1092
+        width: 278
+        height: 274
       alignment: 9
-      pivot: {x: 0.46850392, y: 0.008455883}
+      pivot: {x: 0.44964027, y: 0.012043796}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,20 +634,20 @@ TextureImporter:
       name: raikon.blinkFlurry3_23
       rect:
         serializedVersion: 2
-        x: 3304
-        y: 556
-        width: 536
-        height: 544
+        x: 2
+        y: 1394
+        width: 278
+        height: 274
       alignment: 9
-      pivot: {x: 0.4664179, y: 0.006617647}
+      pivot: {x: 0.44964027, y: 0.012043796}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 319fdbbe904644243944118fa363e644
-      internalID: -1895933237
+      spriteID: 856141fb20ab2d8409bf40be111759ec
+      internalID: -1352674261
       vertices: []
       indices: 
       edges: []
@@ -643,142 +656,10 @@ TextureImporter:
       name: raikon.blinkFlurry3_24
       rect:
         serializedVersion: 2
-        x: 3380
-        y: 1152
-        width: 552
-        height: 548
-      alignment: 9
-      pivot: {x: 0.45471016, y: 0.010218978}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b10c19dd594fc5a4ba9d6feff5baaeaa
-      internalID: 2057504650
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.blinkFlurry3_25
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 552
-        width: 552
-        height: 548
-      alignment: 9
-      pivot: {x: 0.45471016, y: 0.010218978}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e8491772511071741b0e9697623c06ec
-      internalID: 1799399256
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.blinkFlurry3_26
-      rect:
-        serializedVersion: 2
-        x: 560
-        y: 552
-        width: 552
-        height: 548
-      alignment: 9
-      pivot: {x: 0.45471016, y: 0.010218978}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 585d06e00aad385459277d7e669cfa9d
-      internalID: 2058802302
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.blinkFlurry3_27
-      rect:
-        serializedVersion: 2
-        x: 1116
-        y: 552
-        width: 552
-        height: 548
-      alignment: 9
-      pivot: {x: 0.45471016, y: 0.010218978}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4891a3f254daaea41aaa3d89ea3444f6
-      internalID: 1068800450
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.blinkFlurry3_28
-      rect:
-        serializedVersion: 2
-        x: 1672
-        y: 552
-        width: 556
-        height: 548
-      alignment: 9
-      pivot: {x: 0.44964027, y: 0.012043796}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ab977d1bc67eeed4b973efc4a9ea4a13
-      internalID: 1805668707
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.blinkFlurry3_29
-      rect:
-        serializedVersion: 2
-        x: 2232
-        y: 552
-        width: 556
-        height: 548
-      alignment: 9
-      pivot: {x: 0.44964027, y: 0.012043796}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5a2764597c6f1e544b5dd539867da96a
-      internalID: 1586738426
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.blinkFlurry3_30
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 556
-        height: 544
+        x: 286
+        y: 1672
+        width: 278
+        height: 272
       alignment: 9
       pivot: {x: 0.44784173, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce77ef7a01cb8614bb6b7c209aea3822
-      internalID: 1930622898
+      spriteID: f24d491f82ad51f40941dec8b07e4f97
+      internalID: -1116747688
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_31
+      name: raikon.blinkFlurry3_25
       rect:
         serializedVersion: 2
-        x: 564
-        y: 4
-        width: 560
-        height: 544
+        x: 1124
+        y: 1394
+        width: 280
+        height: 272
       alignment: 9
       pivot: {x: 0.44464287, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f38fae0eafc7b8e4ea64581cecfe606c
-      internalID: 1173339025
+      spriteID: 021da31a0a9f35c428b40ef12fe33807
+      internalID: 904951656
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_32
+      name: raikon.blinkFlurry3_26
       rect:
         serializedVersion: 2
-        x: 1128
-        y: 4
-        width: 560
-        height: 544
+        x: 1408
+        y: 1394
+        width: 280
+        height: 272
       alignment: 9
       pivot: {x: 0.44464287, y: 0.008455883}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 97c8f11777a88b84db8b97c5f56bfb5a
-      internalID: -1689221132
+      spriteID: 975ed95e8ee3b524ea602791bb19edc4
+      internalID: -594432480
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_33
+      name: raikon.blinkFlurry3_27
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 4
-        width: 560
-        height: 544
+        x: 2
+        y: 1672
+        width: 280
+        height: 272
       alignment: 9
       pivot: {x: 0.44285715, y: 0.008455883}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2fcf783c57120914f80822a8a5ca9ccc
-      internalID: -1275768746
+      spriteID: 6c94270fcfb67e241bb81a2bb079b046
+      internalID: -350813900
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_34
+      name: raikon.blinkFlurry3_28
       rect:
         serializedVersion: 2
-        x: 1712
-        y: 1136
-        width: 536
-        height: 564
+        x: 862
+        y: 1092
+        width: 268
+        height: 282
       alignment: 9
       pivot: {x: 0.48134327, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92ad0dbcf8b6f00428d8fcade61e94ea
-      internalID: -2106684162
+      spriteID: a8bc4fc86aa2b43458a6705eb0d026a5
+      internalID: -1836483050
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_35
+      name: raikon.blinkFlurry3_29
       rect:
         serializedVersion: 2
-        x: 556
-        y: 1120
-        width: 552
-        height: 580
+        x: 280
+        y: 1092
+        width: 276
+        height: 290
       alignment: 9
       pivot: {x: 0.48550725, y: 0.007931034}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f54921631b00b9a43a79423c968b3ccf
-      internalID: -1530532116
+      spriteID: 582ac128d77c9b84b9489e0e6a593845
+      internalID: 682552205
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_36
+      name: raikon.blinkFlurry3_30
       rect:
         serializedVersion: 2
-        x: 2396
-        y: 1736
-        width: 584
-        height: 608
+        x: 1566
+        y: 762
+        width: 292
+        height: 304
       alignment: 9
       pivot: {x: 0.48972604, y: 0.005921053}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b9a3444bdcc5e3341ab8be0a07f26c2b
-      internalID: -1067987265
+      spriteID: fe403e439eb96694f9deed283b83499a
+      internalID: 211682954
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_37
+      name: raikon.blinkFlurry3_31
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 1716
-        width: 640
-        height: 628
+        x: 924
+        y: 762
+        width: 320
+        height: 314
       alignment: 9
       pivot: {x: 0.4640625, y: 0.010509554}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c3cc86525031e754fb632a1497051a59
-      internalID: 1953359803
+      spriteID: cc26725c00b263b41a84ee8837406dc5
+      internalID: 81793882
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_38
+      name: raikon.blinkFlurry3_32
       rect:
         serializedVersion: 2
-        x: 3136
-        y: 2368
-        width: 692
-        height: 640
-      alignment: 9
-      pivot: {x: 0.44219652, y: 0.0103125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0a041323e86667942a5b6cb0b0fe3465
-      internalID: 1201540847
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.blinkFlurry3_39
-      rect:
-        serializedVersion: 2
-        x: 2436
-        y: 2360
-        width: 696
-        height: 648
+        x: 296
+        y: 762
+        width: 348
+        height: 324
       alignment: 9
       pivot: {x: 0.44827586, y: 0.0055555557}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,86 +844,64 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd1413b4756f88e4b9d8838019648f04
-      internalID: 1264196614
+      spriteID: ab492a9394780844792753c4c69aa9f8
+      internalID: -1538236764
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_40
+      name: raikon.blinkFlurry3_33
       rect:
         serializedVersion: 2
-        x: 1192
-        y: 2356
-        width: 656
-        height: 652
+        x: 1570
+        y: 398
+        width: 320
+        height: 326
       alignment: 9
-      pivot: {x: 0.4817073, y: 0.0055214725}
+      pivot: {x: 0.4953125, y: 0.0055214725}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62a322420b0080143aa3057ecf34c163
-      internalID: 918807645
+      spriteID: d408bc2a7a8f69f41944ae5e234be12d
+      internalID: 773570569
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_41
+      name: raikon.blinkFlurry3_34
       rect:
         serializedVersion: 2
-        x: 596
-        y: 2352
-        width: 592
-        height: 656
+        x: 1274
+        y: 398
+        width: 292
+        height: 330
       alignment: 9
-      pivot: {x: 0.5388514, y: 0.0054878048}
+      pivot: {x: 0.5479452, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4062c1b23f3ddac4198413742de1849d
-      internalID: 1383552080
+      spriteID: f70bbd67b38cfdf48835a69be599df65
+      internalID: 528911486
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_42
+      name: raikon.blinkFlurry3_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2348
-        width: 588
-        height: 660
-      alignment: 9
-      pivot: {x: 0.54591835, y: 0.008484849}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ea71b276f05aa6049bcf57fda2d18427
-      internalID: -1475407066
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.blinkFlurry3_43
-      rect:
-        serializedVersion: 2
-        x: 1852
-        y: 2356
-        width: 580
-        height: 652
+        x: 2
+        y: 762
+        width: 290
+        height: 326
       alignment: 9
       pivot: {x: 0.55344826, y: 0.0055214725}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 60d29bd5c60a49d4eb2d281f73cc56cc
-      internalID: -1301443069
+      spriteID: 5ecf67ccbba6ca941a693c5d036dcd97
+      internalID: -1519484569
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.blinkFlurry3_44
+      name: raikon.blinkFlurry3_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1704
-        width: 564
-        height: 640
-      alignment: 9
-      pivot: {x: 0.56560284, y: 0.0103125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 936d8a8b0c8922a429136cf31e538066
-      internalID: -198413386
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.blinkFlurry3_45
-      rect:
-        serializedVersion: 2
-        x: 572
-        y: 1704
-        width: 544
-        height: 640
+        x: 648
+        y: 762
+        width: 272
+        height: 320
       alignment: 9
       pivot: {x: 0.58455884, y: 0.0071875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,8 +932,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c620840d0488974b8c285697a3429eb
-      internalID: -916385482
+      spriteID: 08d0a9d5067215044a5a198d62e9a618
+      internalID: 1700365266
       vertices: []
       indices: 
       edges: []
@@ -1160,29 +975,20 @@ TextureImporter:
       raikon.blinkFlurry3_20: 611548198
       raikon.blinkFlurry3_21: 1403370226
       raikon.blinkFlurry3_22: 6800773
-      raikon.blinkFlurry3_23: -1895933237
-      raikon.blinkFlurry3_24: 2057504650
-      raikon.blinkFlurry3_25: 1799399256
-      raikon.blinkFlurry3_26: 2058802302
-      raikon.blinkFlurry3_27: 1068800450
-      raikon.blinkFlurry3_28: 1805668707
-      raikon.blinkFlurry3_29: 1586738426
-      raikon.blinkFlurry3_30: 1930622898
-      raikon.blinkFlurry3_31: 1173339025
-      raikon.blinkFlurry3_32: -1689221132
-      raikon.blinkFlurry3_33: -1275768746
-      raikon.blinkFlurry3_34: -2106684162
-      raikon.blinkFlurry3_35: -1530532116
-      raikon.blinkFlurry3_36: -1067987265
-      raikon.blinkFlurry3_37: 1953359803
-      raikon.blinkFlurry3_38: 1201540847
-      raikon.blinkFlurry3_39: 1264196614
-      raikon.blinkFlurry3_40: 918807645
-      raikon.blinkFlurry3_41: 1383552080
-      raikon.blinkFlurry3_42: -1475407066
-      raikon.blinkFlurry3_43: -1301443069
-      raikon.blinkFlurry3_44: -198413386
-      raikon.blinkFlurry3_45: -916385482
+      raikon.blinkFlurry3_23: -1352674261
+      raikon.blinkFlurry3_24: -1116747688
+      raikon.blinkFlurry3_25: 904951656
+      raikon.blinkFlurry3_26: -594432480
+      raikon.blinkFlurry3_27: -350813900
+      raikon.blinkFlurry3_28: -1836483050
+      raikon.blinkFlurry3_29: 682552205
+      raikon.blinkFlurry3_30: 211682954
+      raikon.blinkFlurry3_31: 81793882
+      raikon.blinkFlurry3_32: -1538236764
+      raikon.blinkFlurry3_33: 773570569
+      raikon.blinkFlurry3_34: 528911486
+      raikon.blinkFlurry3_35: -1519484569
+      raikon.blinkFlurry3_36: 1700365266
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

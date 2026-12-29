@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.grindstone_00
       rect:
         serializedVersion: 2
-        x: 4108
-        y: 2760
-        width: 364
-        height: 580
+        x: 1534
+        y: 2
+        width: 182
+        height: 290
       alignment: 9
       pivot: {x: 0.45741758, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: garan.grindstone_01
       rect:
         serializedVersion: 2
-        x: 2972
-        y: 2756
-        width: 368
-        height: 584
+        x: 1326
+        y: 2
+        width: 204
+        height: 292
       alignment: 9
-      pivot: {x: 0.51222825, y: 0.005736301}
+      pivot: {x: 0.5870098, y: 0.010873288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.grindstone_02
       rect:
         serializedVersion: 2
-        x: 3344
-        y: 2756
-        width: 408
-        height: 584
+        x: 494
+        y: 302
+        width: 226
+        height: 286
       alignment: 9
-      pivot: {x: 0.5870098, y: 0.010873288}
+      pivot: {x: 0.6050885, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.grindstone_03
       rect:
         serializedVersion: 2
-        x: 856
-        y: 2172
-        width: 452
-        height: 572
+        x: 724
+        y: 302
+        width: 246
+        height: 284
       alignment: 9
-      pivot: {x: 0.6050885, y: 0.0058566434}
+      pivot: {x: 0.5945122, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.grindstone_04
       rect:
         serializedVersion: 2
-        x: 2820
-        y: 2176
-        width: 492
-        height: 568
+        x: 2028
+        y: 302
+        width: 260
+        height: 280
       alignment: 9
-      pivot: {x: 0.5945122, y: 0.011179578}
+      pivot: {x: 0.5875, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.grindstone_05
       rect:
         serializedVersion: 2
-        x: 4836
-        y: 2184
-        width: 520
-        height: 560
+        x: 546
+        y: 592
+        width: 270
+        height: 276
       alignment: 9
-      pivot: {x: 0.5875, y: 0.011339285}
+      pivot: {x: 0.58055556, y: 0.009692029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.grindstone_06
       rect:
         serializedVersion: 2
-        x: 3228
-        y: 1612
-        width: 540
-        height: 552
+        x: 1060
+        y: 592
+        width: 278
+        height: 272
       alignment: 9
-      pivot: {x: 0.58055556, y: 0.009692029}
+      pivot: {x: 0.5746403, y: 0.0079963235}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.grindstone_07
       rect:
         serializedVersion: 2
-        x: 4248
-        y: 1616
-        width: 548
-        height: 548
+        x: 1546
+        y: 592
+        width: 282
+        height: 270
       alignment: 9
-      pivot: {x: 0.57755476, y: 0.009762773}
+      pivot: {x: 0.57003546, y: 0.009907408}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.grindstone_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1056
-        width: 556
-        height: 544
+        x: 2
+        y: 874
+        width: 252
+        height: 268
       alignment: 9
-      pivot: {x: 0.5746403, y: 0.0079963235}
+      pivot: {x: 0.52876985, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.grindstone_09
       rect:
         serializedVersion: 2
-        x: 968
-        y: 1060
-        width: 564
-        height: 540
+        x: 456
+        y: 874
+        width: 234
+        height: 266
       alignment: 9
-      pivot: {x: 0.57003546, y: 0.009907408}
+      pivot: {x: 0.40491453, y: 0.01193609}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.grindstone_10
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 1064
-        width: 556
-        height: 536
+        x: 908
+        y: 874
+        width: 228
+        height: 264
       alignment: 9
-      pivot: {x: 0.5656475, y: 0.00625}
+      pivot: {x: 0.39144737, y: 0.006344697}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.grindstone_11
       rect:
         serializedVersion: 2
-        x: 3024
-        y: 1064
-        width: 504
-        height: 536
+        x: 1140
+        y: 874
+        width: 224
+        height: 264
       alignment: 9
-      pivot: {x: 0.52876985, y: 0.0099813435}
+      pivot: {x: 0.3783482, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.grindstone_12
       rect:
         serializedVersion: 2
-        x: 4464
-        y: 1068
-        width: 468
-        height: 532
+        x: 1368
+        y: 874
+        width: 216
+        height: 264
       alignment: 9
-      pivot: {x: 0.40491453, y: 0.01193609}
+      pivot: {x: 0.36458334, y: 0.010132575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.grindstone_13
       rect:
         serializedVersion: 2
-        x: 428
-        y: 524
-        width: 456
-        height: 528
+        x: 1996
+        y: 874
+        width: 212
+        height: 262
       alignment: 9
-      pivot: {x: 0.39144737, y: 0.006344697}
+      pivot: {x: 0.4115566, y: 0.010209924}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.grindstone_14
       rect:
         serializedVersion: 2
-        x: 888
-        y: 524
-        width: 448
-        height: 528
+        x: 2
+        y: 1146
+        width: 202
+        height: 260
       alignment: 9
-      pivot: {x: 0.3783482, y: 0.008238636}
+      pivot: {x: 0.42945546, y: 0.010288461}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.grindstone_15
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 524
-        width: 432
-        height: 528
+        x: 426
+        y: 1146
+        width: 190
+        height: 258
       alignment: 9
-      pivot: {x: 0.36458334, y: 0.010132575}
+      pivot: {x: 0.44078946, y: 0.010368217}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.grindstone_16
       rect:
         serializedVersion: 2
-        x: 2584
-        y: 528
-        width: 436
-        height: 524
+        x: 620
+        y: 1146
+        width: 178
+        height: 254
       alignment: 9
-      pivot: {x: 0.3864679, y: 0.00639313}
+      pivot: {x: 0.4733146, y: 0.010531496}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.grindstone_17
       rect:
         serializedVersion: 2
-        x: 3024
-        y: 528
-        width: 424
-        height: 524
+        x: 802
+        y: 1146
+        width: 174
+        height: 252
       alignment: 9
-      pivot: {x: 0.4115566, y: 0.010209924}
+      pivot: {x: 0.48706895, y: 0.008630953}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.grindstone_18
       rect:
         serializedVersion: 2
-        x: 3452
-        y: 532
-        width: 404
-        height: 520
+        x: 980
+        y: 1146
+        width: 174
+        height: 252
       alignment: 9
-      pivot: {x: 0.42945546, y: 0.010288461}
+      pivot: {x: 0.49568966, y: 0.0125992065}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.grindstone_19
       rect:
         serializedVersion: 2
-        x: 4424
-        y: 536
-        width: 380
-        height: 516
+        x: 208
+        y: 1146
+        width: 214
+        height: 258
       alignment: 9
-      pivot: {x: 0.44078946, y: 0.010368217}
+      pivot: {x: 0.5829439, y: 0.008430232}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: garan.grindstone_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 368
-        height: 512
+        x: 820
+        y: 592
+        width: 236
+        height: 276
       alignment: 9
-      pivot: {x: 0.46331522, y: 0.012402344}
+      pivot: {x: 0.6091102, y: 0.0060688406}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: garan.grindstone_21
       rect:
         serializedVersion: 2
-        x: 376
-        y: 8
-        width: 356
-        height: 508
+        x: 2
+        y: 592
+        width: 282
+        height: 278
       alignment: 9
-      pivot: {x: 0.4733146, y: 0.010531496}
+      pivot: {x: 0.54343975, y: 0.009622302}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: garan.grindstone_22
       rect:
         serializedVersion: 2
-        x: 736
-        y: 12
-        width: 348
-        height: 504
+        x: 2292
+        y: 302
+        width: 284
+        height: 278
       alignment: 9
-      pivot: {x: 0.48706895, y: 0.008630953}
+      pivot: {x: 0.53961265, y: 0.007823741}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: garan.grindstone_23
       rect:
         serializedVersion: 2
-        x: 1088
-        y: 12
-        width: 348
-        height: 504
+        x: 1740
+        y: 302
+        width: 284
+        height: 280
       alignment: 9
-      pivot: {x: 0.49568966, y: 0.0125992065}
+      pivot: {x: 0.5378521, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: garan.grindstone_24
       rect:
         serializedVersion: 2
-        x: 2020
-        y: 16
-        width: 348
-        height: 500
+        x: 1206
+        y: 302
+        width: 278
+        height: 282
       alignment: 9
-      pivot: {x: 0.49856323, y: 0.0087}
+      pivot: {x: 0.54766184, y: 0.007712766}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: garan.grindstone_25
       rect:
         serializedVersion: 2
-        x: 4808
-        y: 536
-        width: 428
-        height: 516
+        x: 2336
+        y: 2
+        width: 264
+        height: 286
       alignment: 9
-      pivot: {x: 0.5829439, y: 0.008430232}
+      pivot: {x: 0.55965906, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: garan.grindstone_26
       rect:
         serializedVersion: 2
-        x: 3772
-        y: 1612
-        width: 472
-        height: 552
+        x: 2
+        y: 302
+        width: 244
+        height: 286
       alignment: 9
-      pivot: {x: 0.6091102, y: 0.0060688406}
+      pivot: {x: 0.5706967, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: garan.grindstone_27
       rect:
         serializedVersion: 2
-        x: 576
-        y: 1608
-        width: 564
-        height: 556
+        x: 974
+        y: 302
+        width: 228
+        height: 284
       alignment: 9
-      pivot: {x: 0.54343975, y: 0.009622302}
+      pivot: {x: 0.55811405, y: 0.0058978875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: garan.grindstone_28
       rect:
         serializedVersion: 2
-        x: 1144
-        y: 1608
-        width: 568
-        height: 556
+        x: 1342
+        y: 592
+        width: 200
+        height: 272
       alignment: 9
-      pivot: {x: 0.53961265, y: 0.007823741}
+      pivot: {x: 0.50625, y: 0.009834559}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,186 +766,10 @@ TextureImporter:
       name: garan.grindstone_29
       rect:
         serializedVersion: 2
-        x: 1716
-        y: 1608
-        width: 568
-        height: 556
-      alignment: 9
-      pivot: {x: 0.53961265, y: 0.0060251798}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 552bc5d7875c29e49b07c727b6f2067e
-      internalID: -1637384233
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_30
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1604
-        width: 568
-        height: 560
-      alignment: 9
-      pivot: {x: 0.5378521, y: 0.011339285}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 114bf6992b38ca74caf00efcec5ca63b
-      internalID: -1161163123
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_31
-      rect:
-        serializedVersion: 2
-        x: 3776
-        y: 2180
-        width: 556
-        height: 564
-      alignment: 9
-      pivot: {x: 0.54766184, y: 0.007712766}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 05eb5c886593f1040a4393a41479dbb1
-      internalID: 1671212311
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_32
-      rect:
-        serializedVersion: 2
-        x: 1312
-        y: 2172
-        width: 528
-        height: 572
-      alignment: 9
-      pivot: {x: 0.55965906, y: 0.0058566434}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 768984a94a6f8184e969b1234ac868e5
-      internalID: -223501043
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_33
-      rect:
-        serializedVersion: 2
-        x: 1844
-        y: 2172
-        width: 488
-        height: 572
-      alignment: 9
-      pivot: {x: 0.5706967, y: 0.0058566434}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e6337d75ec1cd2543a78e932130232cf
-      internalID: -2064992594
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_34
-      rect:
-        serializedVersion: 2
-        x: 3316
-        y: 2176
-        width: 456
-        height: 568
-      alignment: 9
-      pivot: {x: 0.55811405, y: 0.0058978875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f8ee3d622b39a2e4da6f41fb82ac3078
-      internalID: 305679992
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_35
-      rect:
-        serializedVersion: 2
-        x: 2288
-        y: 1608
-        width: 424
-        height: 556
-      alignment: 9
-      pivot: {x: 0.5294811, y: 0.007823741}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e840fa9984747ff4eb55b4c57b3f3791
-      internalID: 564559439
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_36
-      rect:
-        serializedVersion: 2
-        x: 564
-        y: 1056
-        width: 400
-        height: 544
-      alignment: 9
-      pivot: {x: 0.50625, y: 0.009834559}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e652c48e76598164b95c8ab7237e4eef
-      internalID: 649988060
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_37
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 1060
-        width: 392
-        height: 540
+        x: 2100
+        y: 592
+        width: 196
+        height: 270
       alignment: 9
       pivot: {x: 0.49362245, y: 0.009907408}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5f3f9b470c18e8e4cb9487b7d1ea60f4
-      internalID: 933338576
+      spriteID: a204faff7e0efdf4295b362daf427e1b
+      internalID: -1978472307
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_38
+      name: garan.grindstone_30
       rect:
         serializedVersion: 2
-        x: 3532
-        y: 1064
-        width: 388
-        height: 536
+        x: 258
+        y: 874
+        width: 194
+        height: 268
       alignment: 9
       pivot: {x: 0.48582473, y: 0.008115672}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 159d683adc49cc8489cbdc2e342bff52
-      internalID: 1198846635
+      spriteID: ab5344c95aba4b848a3db5de30e6a0cb
+      internalID: 802096228
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_39
+      name: garan.grindstone_31
       rect:
         serializedVersion: 2
-        x: 4936
-        y: 1068
-        width: 380
-        height: 532
-      alignment: 9
-      pivot: {x: 0.48289475, y: 0.0062969923}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 10ae6075ba8db4649988e55512341d46
-      internalID: -870713686
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_40
-      rect:
-        serializedVersion: 2
-        x: 1776
-        y: 524
-        width: 372
-        height: 528
+        x: 1806
+        y: 874
+        width: 186
+        height: 264
       alignment: 9
       pivot: {x: 0.47446236, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b4b8ac973c26914b84be50edb0c78e5
-      internalID: -839567017
+      spriteID: 58f64bed12f6df941a19631df7a220ce
+      internalID: -570730062
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_41
+      name: garan.grindstone_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 520
-        width: 420
-        height: 532
+        x: 694
+        y: 874
+        width: 210
+        height: 266
       alignment: 9
       pivot: {x: 0.52261907, y: 0.010056391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7fadd36b3494a4c4287a90b215826982
-      internalID: -1797772941
+      spriteID: e990ab45768b2c448a0f04fb49e684e1
+      internalID: -858206443
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_42
+      name: garan.grindstone_33
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 524
-        width: 428
-        height: 528
+        x: 1588
+        y: 874
+        width: 214
+        height: 264
       alignment: 9
       pivot: {x: 0.5525701, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 21101607efd8d704ea809c8236343f42
-      internalID: -2020889407
+      spriteID: a4e0c9f244106d14c995cbf3def5e961
+      internalID: 1898530759
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_43
+      name: garan.grindstone_34
       rect:
         serializedVersion: 2
-        x: 2372
-        y: 16
-        width: 508
-        height: 500
-      alignment: 9
-      pivot: {x: 0.57972443, y: 0.0087}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6d5ecea3013e90a4393d9a1aa106d027
-      internalID: 1999888443
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_44
-      rect:
-        serializedVersion: 2
-        x: 4068
-        y: 24
-        width: 588
-        height: 492
+        x: 1754
+        y: 1146
+        width: 294
+        height: 246
       alignment: 9
       pivot: {x: 0.5314626, y: 0.006808943}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd566e2da9e3b1d468f71ea354a38ad9
-      internalID: 528375250
+      spriteID: 9c3a2938833b0a24bbba749cd3a1761d
+      internalID: 1456273879
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_45
+      name: garan.grindstone_35
       rect:
         serializedVersion: 2
-        x: 2884
-        y: 20
-        width: 588
-        height: 496
+        x: 1158
+        y: 1146
+        width: 294
+        height: 248
       alignment: 9
       pivot: {x: 0.5297619, y: 0.012802419}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f84cac6041517af4d9228fec3488c6d0
-      internalID: -928936899
+      spriteID: 2f17d504a7e5e834490b4bdb0b5dd6c8
+      internalID: -936339420
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_46
+      name: garan.grindstone_36
       rect:
         serializedVersion: 2
-        x: 3476
-        y: 20
-        width: 588
-        height: 496
+        x: 1456
+        y: 1146
+        width: 294
+        height: 248
       alignment: 9
       pivot: {x: 0.5280612, y: 0.012802419}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15a1608de08c27f4fa010b491271bd74
-      internalID: 1628064089
+      spriteID: 45d8c5b99eb30f445ad8db9fe8b86ec7
+      internalID: -1834843790
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_47
+      name: garan.grindstone_37
       rect:
         serializedVersion: 2
-        x: 4660
-        y: 24
-        width: 588
-        height: 492
+        x: 2052
+        y: 1146
+        width: 294
+        height: 246
       alignment: 9
       pivot: {x: 0.5297619, y: 0.008841463}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eae26653b0c62a14c81a0efc76d8fe34
-      internalID: -1718835370
+      spriteID: d1e0c7a3ef9813647a6edea3b0216d94
+      internalID: -746667705
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_48
+      name: garan.grindstone_38
       rect:
         serializedVersion: 2
-        x: 1440
-        y: 12
-        width: 576
-        height: 504
-      alignment: 9
-      pivot: {x: 0.5355903, y: 0.0066468255}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4c9a13c59721f1e4a8e184e0e12acc7e
-      internalID: 1657308761
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_49
-      rect:
-        serializedVersion: 2
-        x: 3860
-        y: 532
-        width: 560
-        height: 520
+        x: 2212
+        y: 874
+        width: 280
+        height: 260
       alignment: 9
       pivot: {x: 0.5401786, y: 0.0064423075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b3a77291cd3ff1146a7126f2681978e4
-      internalID: -781674773
+      spriteID: b7074b8b62272df429451247386d450c
+      internalID: 409641192
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_50
+      name: garan.grindstone_39
       rect:
         serializedVersion: 2
-        x: 3924
-        y: 1064
-        width: 536
-        height: 536
+        x: 2300
+        y: 592
+        width: 268
+        height: 268
       alignment: 9
       pivot: {x: 0.54570895, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6b4b22ee580f4c43854c74ed0b8888a
-      internalID: -173872690
+      spriteID: 908d3c9ef90d14e489f8e1fef3067c09
+      internalID: -1362438771
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_51
+      name: garan.grindstone_40
       rect:
         serializedVersion: 2
-        x: 1932
-        y: 1060
-        width: 528
-        height: 540
+        x: 1832
+        y: 592
+        width: 264
+        height: 270
       alignment: 9
       pivot: {x: 0.5407197, y: 0.0062037036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,42 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06e2402f31f05a341a3747eeb4b73420
-      internalID: 2113070005
+      spriteID: f0ea5a265b8d3dd41917dd72c4579c44
+      internalID: 1200697583
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_52
+      name: garan.grindstone_41
       rect:
         serializedVersion: 2
-        x: 4800
-        y: 1616
-        width: 520
-        height: 548
-      alignment: 9
-      pivot: {x: 0.53557694, y: 0.007937957}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5a256085ee6fb6b4b8b38f072831df02
-      internalID: 1709326506
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_53
-      rect:
-        serializedVersion: 2
-        x: 2716
-        y: 1608
-        width: 508
-        height: 556
+        x: 288
+        y: 592
+        width: 254
+        height: 278
       alignment: 9
       pivot: {x: 0.5305118, y: 0.0060251798}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f21437f01171e2a4587e0afcc7cf8bf4
-      internalID: 496419711
+      spriteID: 516924cb49b2bd84aacfed5b4b9613ff
+      internalID: 261967963
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_54
+      name: garan.grindstone_42
       rect:
         serializedVersion: 2
-        x: 4336
-        y: 2180
-        width: 496
-        height: 564
+        x: 1488
+        y: 302
+        width: 248
+        height: 282
       alignment: 9
       pivot: {x: 0.5231855, y: 0.007712766}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f7fcd5336085784c926edecc4a70642
-      internalID: -623249735
+      spriteID: 60c09b8f715edfd40b451d6611a40150
+      internalID: 1552569504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_55
+      name: garan.grindstone_43
       rect:
         serializedVersion: 2
-        x: 2336
-        y: 2172
-        width: 480
-        height: 572
+        x: 250
+        y: 302
+        width: 240
+        height: 286
       alignment: 9
       pivot: {x: 0.51770836, y: 0.009353147}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dea9f010af47e7940b64364088935462
-      internalID: -54755661
+      spriteID: e65d035b8321f3d40bd61e249aa0e5f5
+      internalID: 2005396359
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_56
+      name: garan.grindstone_44
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2168
-        width: 464
-        height: 576
+        x: 1906
+        y: 2
+        width: 232
+        height: 288
       alignment: 9
       pivot: {x: 0.5096983, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93e29c0c8dbc9aa429ef9366e89b5154
-      internalID: -2091444735
+      spriteID: d86a92248f28f9a49a3a0ee4f694a764
+      internalID: -578619957
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_57
+      name: garan.grindstone_45
       rect:
         serializedVersion: 2
-        x: 4476
-        y: 2760
-        width: 448
-        height: 580
-      alignment: 9
-      pivot: {x: 0.5011161, y: 0.005775862}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5b62e2e9c399c7149bab630a78e9b94b
-      internalID: -2041111209
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_58
-      rect:
-        serializedVersion: 2
-        x: 2540
-        y: 2752
-        width: 428
-        height: 588
+        x: 1108
+        y: 2
+        width: 214
+        height: 294
       alignment: 9
       pivot: {x: 0.48948598, y: 0.0107993195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e97a009c9750d034584467a0736d701f
-      internalID: 1978508745
+      spriteID: ef1410b8d7e04c94ba2f6542f096f0e0
+      internalID: -1098570389
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_59
+      name: garan.grindstone_46
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2748
-        width: 404
-        height: 592
+        x: 2
+        y: 2
+        width: 202
+        height: 296
       alignment: 9
       pivot: {x: 0.4789604, y: 0.010726351}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 54dab627578c5e14daa0af83ae43b46f
-      internalID: -549234977
+      spriteID: 24751f50e6f202844ae2308ab945a709
+      internalID: -1479152485
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_60
+      name: garan.grindstone_47
       rect:
         serializedVersion: 2
-        x: 412
-        y: 2748
-        width: 380
-        height: 592
+        x: 208
+        y: 2
+        width: 190
+        height: 296
       alignment: 9
       pivot: {x: 0.46710527, y: 0.007347973}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 335a8998aa24bd946be4e5844ddbc055
-      internalID: -735837769
+      spriteID: e074de1844a780c47b598bf3d1352fd9
+      internalID: 363665220
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_61
+      name: garan.grindstone_48
       rect:
         serializedVersion: 2
-        x: 796
-        y: 2748
-        width: 356
-        height: 592
+        x: 402
+        y: 2
+        width: 178
+        height: 296
       alignment: 9
       pivot: {x: 0.45646068, y: 0.005658784}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,42 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da93cc0495b6fd94a8179ec72e38c749
-      internalID: 986573168
+      spriteID: bf176c140f2839c4981d2569c52246dc
+      internalID: 604750942
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_62
+      name: garan.grindstone_49
       rect:
         serializedVersion: 2
-        x: 1156
-        y: 2748
-        width: 344
-        height: 592
-      alignment: 9
-      pivot: {x: 0.44331396, y: 0.007347973}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cca5de42c2a61d843ac7a3de8a0294e4
-      internalID: 725604063
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_63
-      rect:
-        serializedVersion: 2
-        x: 1504
-        y: 2748
-        width: 340
-        height: 592
+        x: 760
+        y: 2
+        width: 170
+        height: 296
       alignment: 9
       pivot: {x: 0.44264707, y: 0.007347973}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61da60fb5064c5b428c3ca9a36d37f98
-      internalID: -1325122726
+      spriteID: 01aeb7858704e424189d666299a615db
+      internalID: 953162348
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_64
+      name: garan.grindstone_50
       rect:
         serializedVersion: 2
-        x: 1848
-        y: 2748
-        width: 340
-        height: 592
+        x: 934
+        y: 2
+        width: 170
+        height: 296
       alignment: 9
       pivot: {x: 0.45147058, y: 0.007347973}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1535,20 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3d79c611624101a4eb097725d35c1ae7
-      internalID: 1471651130
+      spriteID: a56d0190263e1b2448cb0583878379a8
+      internalID: 779968860
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_65
+      name: garan.grindstone_51
       rect:
         serializedVersion: 2
-        x: 2192
-        y: 2748
-        width: 344
-        height: 592
+        x: 584
+        y: 2
+        width: 172
+        height: 296
       alignment: 9
       pivot: {x: 0.45784885, y: 0.010726351}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1557,42 +1262,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e57ab24db0fc5e4592723f170f64be2
-      internalID: -512095720
+      spriteID: 0ddd2bd4725e45340ab9d9c48a6137f8
+      internalID: 213942599
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_66
+      name: garan.grindstone_52
       rect:
         serializedVersion: 2
-        x: 3756
-        y: 2756
-        width: 348
-        height: 584
-      alignment: 9
-      pivot: {x: 0.46695402, y: 0.005736301}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 583b827095e1ba244a1e5d5b796a86fb
-      internalID: 1259476091
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.grindstone_67
-      rect:
-        serializedVersion: 2
-        x: 4928
-        y: 2760
-        width: 364
-        height: 580
+        x: 1720
+        y: 2
+        width: 182
+        height: 290
       alignment: 9
       pivot: {x: 0.45741758, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1601,20 +1284,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ea5af13368f93f4ea7ad84e3bb5716a
-      internalID: 358140353
+      spriteID: cc6cf603fd7491c44b1e0518a771150d
+      internalID: 1726112653
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.grindstone_68
+      name: garan.grindstone_53
       rect:
         serializedVersion: 2
-        x: 472
-        y: 2168
-        width: 380
-        height: 576
+        x: 2142
+        y: 2
+        width: 190
+        height: 288
       alignment: 9
       pivot: {x: 0.44605264, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1623,8 +1306,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3b8494139aecc6469fe6850553ee6a1
-      internalID: -93710034
+      spriteID: da78062dff261db4b827e84f884f99c6
+      internalID: 453892409
       vertices: []
       indices: 
       edges: []
@@ -1672,46 +1355,31 @@ TextureImporter:
       garan.grindstone_26: 116939253
       garan.grindstone_27: 602024087
       garan.grindstone_28: 2112926363
-      garan.grindstone_29: -1637384233
-      garan.grindstone_30: -1161163123
-      garan.grindstone_31: 1671212311
-      garan.grindstone_32: -223501043
-      garan.grindstone_33: -2064992594
-      garan.grindstone_34: 305679992
-      garan.grindstone_35: 564559439
-      garan.grindstone_36: 649988060
-      garan.grindstone_37: 933338576
-      garan.grindstone_38: 1198846635
-      garan.grindstone_39: -870713686
-      garan.grindstone_40: -839567017
-      garan.grindstone_41: -1797772941
-      garan.grindstone_42: -2020889407
-      garan.grindstone_43: 1999888443
-      garan.grindstone_44: 528375250
-      garan.grindstone_45: -928936899
-      garan.grindstone_46: 1628064089
-      garan.grindstone_47: -1718835370
-      garan.grindstone_48: 1657308761
-      garan.grindstone_49: -781674773
-      garan.grindstone_50: -173872690
-      garan.grindstone_51: 2113070005
-      garan.grindstone_52: 1709326506
-      garan.grindstone_53: 496419711
-      garan.grindstone_54: -623249735
-      garan.grindstone_55: -54755661
-      garan.grindstone_56: -2091444735
-      garan.grindstone_57: -2041111209
-      garan.grindstone_58: 1978508745
-      garan.grindstone_59: -549234977
-      garan.grindstone_60: -735837769
-      garan.grindstone_61: 986573168
-      garan.grindstone_62: 725604063
-      garan.grindstone_63: -1325122726
-      garan.grindstone_64: 1471651130
-      garan.grindstone_65: -512095720
-      garan.grindstone_66: 1259476091
-      garan.grindstone_67: 358140353
-      garan.grindstone_68: -93710034
+      garan.grindstone_29: -1978472307
+      garan.grindstone_30: 802096228
+      garan.grindstone_31: -570730062
+      garan.grindstone_32: -858206443
+      garan.grindstone_33: 1898530759
+      garan.grindstone_34: 1456273879
+      garan.grindstone_35: -936339420
+      garan.grindstone_36: -1834843790
+      garan.grindstone_37: -746667705
+      garan.grindstone_38: 409641192
+      garan.grindstone_39: -1362438771
+      garan.grindstone_40: 1200697583
+      garan.grindstone_41: 261967963
+      garan.grindstone_42: 1552569504
+      garan.grindstone_43: 2005396359
+      garan.grindstone_44: -578619957
+      garan.grindstone_45: -1098570389
+      garan.grindstone_46: -1479152485
+      garan.grindstone_47: 363665220
+      garan.grindstone_48: 604750942
+      garan.grindstone_49: 953162348
+      garan.grindstone_50: 779968860
+      garan.grindstone_51: 213942599
+      garan.grindstone_52: 1726112653
+      garan.grindstone_53: 453892409
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

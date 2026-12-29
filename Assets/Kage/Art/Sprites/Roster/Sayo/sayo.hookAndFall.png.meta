@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: sayo.hookAndFall_00
       rect:
         serializedVersion: 2
-        x: 2352
-        y: 2252
-        width: 476
-        height: 652
+        x: 1186
+        y: 2
+        width: 238
+        height: 326
       alignment: 9
       pivot: {x: 0.44432774, y: 0.005138037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: sayo.hookAndFall_01
       rect:
         serializedVersion: 2
-        x: 3268
-        y: 2256
-        width: 552
-        height: 648
+        x: 1648
+        y: 2
+        width: 276
+        height: 324
       alignment: 9
       pivot: {x: 0.38858697, y: 0.006712963}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: sayo.hookAndFall_02
       rect:
         serializedVersion: 2
-        x: 4300
-        y: 2264
-        width: 424
-        height: 640
+        x: 1428
+        y: 2
+        width: 216
+        height: 326
       alignment: 9
-      pivot: {x: 0.5153302, y: 0.008359375}
+      pivot: {x: 0.5011574, y: 0.005138037}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: sayo.hookAndFall_03
       rect:
         serializedVersion: 2
-        x: 2832
-        y: 2252
-        width: 432
-        height: 652
+        x: 2
+        y: 2
+        width: 216
+        height: 336
       alignment: 9
-      pivot: {x: 0.5011574, y: 0.005138037}
+      pivot: {x: 0.5081019, y: 0.009449405}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: sayo.hookAndFall_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2232
-        width: 432
-        height: 672
+        x: 460
+        y: 2
+        width: 218
+        height: 334
       alignment: 9
-      pivot: {x: 0.5081019, y: 0.009449405}
+      pivot: {x: 0.49426606, y: 0.009505988}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: sayo.hookAndFall_05
       rect:
         serializedVersion: 2
-        x: 440
-        y: 2236
-        width: 436
-        height: 668
+        x: 2428
+        y: 2
+        width: 218
+        height: 312
       alignment: 9
-      pivot: {x: 0.49426606, y: 0.009505988}
+      pivot: {x: 0.48509175, y: 0.008573718}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: sayo.hookAndFall_06
       rect:
         serializedVersion: 2
-        x: 5244
-        y: 2280
-        width: 436
-        height: 624
+        x: 874
+        y: 652
+        width: 234
+        height: 278
       alignment: 9
-      pivot: {x: 0.48509175, y: 0.008573718}
+      pivot: {x: 0.50747865, y: 0.0060251798}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: sayo.hookAndFall_07
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 1640
-        width: 444
-        height: 588
+        x: 1692
+        y: 652
+        width: 234
+        height: 276
       alignment: 9
-      pivot: {x: 0.48536035, y: 0.007397959}
+      pivot: {x: 0.50747865, y: 0.0060688406}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: sayo.hookAndFall_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1056
-        width: 468
-        height: 556
+        x: 1930
+        y: 652
+        width: 234
+        height: 276
       alignment: 9
-      pivot: {x: 0.50747865, y: 0.0060251798}
+      pivot: {x: 0.50747865, y: 0.009692029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: sayo.hookAndFall_09
       rect:
         serializedVersion: 2
-        x: 2208
-        y: 1060
-        width: 468
-        height: 552
+        x: 1452
+        y: 652
+        width: 236
+        height: 276
       alignment: 9
-      pivot: {x: 0.50747865, y: 0.0060688406}
+      pivot: {x: 0.5052966, y: 0.009692029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: sayo.hookAndFall_10
       rect:
         serializedVersion: 2
-        x: 2680
-        y: 1060
-        width: 468
-        height: 552
+        x: 556
+        y: 934
+        width: 250
+        height: 268
       alignment: 9
-      pivot: {x: 0.50747865, y: 0.009692029}
+      pivot: {x: 0.513, y: 0.0099813435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: sayo.hookAndFall_11
       rect:
         serializedVersion: 2
-        x: 5436
-        y: 1064
-        width: 472
-        height: 548
+        x: 1682
+        y: 934
+        width: 298
+        height: 260
       alignment: 9
-      pivot: {x: 0.5052966, y: 0.0061131385}
+      pivot: {x: 0.4555369, y: 0.008365384}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: sayo.hookAndFall_12
       rect:
         serializedVersion: 2
-        x: 3152
-        y: 1060
-        width: 472
-        height: 552
+        x: 1384
+        y: 934
+        width: 294
+        height: 262
       alignment: 9
-      pivot: {x: 0.5052966, y: 0.009692029}
+      pivot: {x: 0.45663264, y: 0.010209924}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: sayo.hookAndFall_13
       rect:
         serializedVersion: 2
-        x: 708
-        y: 516
-        width: 500
-        height: 536
+        x: 1096
+        y: 934
+        width: 284
+        height: 264
       alignment: 9
-      pivot: {x: 0.513, y: 0.0099813435}
+      pivot: {x: 0.46390846, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: sayo.hookAndFall_14
       rect:
         serializedVersion: 2
-        x: 4780
-        y: 532
-        width: 596
-        height: 520
+        x: 810
+        y: 934
+        width: 282
+        height: 266
       alignment: 9
-      pivot: {x: 0.4555369, y: 0.008365384}
+      pivot: {x: 0.45833334, y: 0.0062969923}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: sayo.hookAndFall_15
       rect:
         serializedVersion: 2
-        x: 3604
-        y: 528
-        width: 588
-        height: 524
+        x: 2
+        y: 934
+        width: 278
+        height: 270
       alignment: 9
-      pivot: {x: 0.45663264, y: 0.010209924}
+      pivot: {x: 0.45593524, y: 0.0062037036}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: sayo.hookAndFall_16
       rect:
         serializedVersion: 2
-        x: 4196
-        y: 528
-        width: 580
-        height: 524
+        x: 2
+        y: 342
+        width: 276
+        height: 306
       alignment: 9
-      pivot: {x: 0.45948276, y: 0.00639313}
+      pivot: {x: 0.40307972, y: 0.0087418305}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: sayo.hookAndFall_17
       rect:
         serializedVersion: 2
-        x: 2320
-        y: 524
-        width: 568
-        height: 528
+        x: 682
+        y: 2
+        width: 248
+        height: 330
       alignment: 9
-      pivot: {x: 0.46390846, y: 0.008238636}
+      pivot: {x: 0.49495968, y: 0.009621212}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: sayo.hookAndFall_18
       rect:
         serializedVersion: 2
-        x: 1752
-        y: 520
-        width: 564
-        height: 532
+        x: 934
+        y: 2
+        width: 248
+        height: 328
       alignment: 9
-      pivot: {x: 0.45833334, y: 0.0062969923}
+      pivot: {x: 0.5030242, y: 0.009679878}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: sayo.hookAndFall_19
       rect:
         serializedVersion: 2
-        x: 5912
-        y: 1072
-        width: 556
-        height: 540
+        x: 2168
+        y: 2
+        width: 256
+        height: 320
       alignment: 9
-      pivot: {x: 0.45593524, y: 0.0062037036}
+      pivot: {x: 0.4951172, y: 0.005234375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: sayo.hookAndFall_20
       rect:
         serializedVersion: 2
-        x: 3628
-        y: 1060
-        width: 552
-        height: 552
+        x: 1172
+        y: 342
+        width: 314
+        height: 290
       alignment: 9
-      pivot: {x: 0.45018116, y: 0.009692029}
+      pivot: {x: 0.40684712, y: 0.010948276}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: sayo.hookAndFall_21
       rect:
         serializedVersion: 2
-        x: 6152
-        y: 2292
-        width: 552
-        height: 612
+        x: 2022
+        y: 342
+        width: 302
+        height: 280
       alignment: 9
-      pivot: {x: 0.40307972, y: 0.0087418305}
+      pivot: {x: 0.432947, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: sayo.hookAndFall_22
       rect:
         serializedVersion: 2
-        x: 1352
-        y: 2244
-        width: 496
-        height: 660
+        x: 2328
+        y: 342
+        width: 288
+        height: 280
       alignment: 9
-      pivot: {x: 0.49495968, y: 0.009621212}
+      pivot: {x: 0.4644097, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: sayo.hookAndFall_23
       rect:
         serializedVersion: 2
-        x: 1852
-        y: 2248
-        width: 496
-        height: 656
+        x: 2
+        y: 652
+        width: 288
+        height: 278
       alignment: 9
-      pivot: {x: 0.5030242, y: 0.009679878}
+      pivot: {x: 0.46788195, y: 0.011420864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: sayo.hookAndFall_24
       rect:
         serializedVersion: 2
-        x: 4728
-        y: 2264
-        width: 512
-        height: 640
+        x: 294
+        y: 652
+        width: 286
+        height: 278
       alignment: 9
-      pivot: {x: 0.4951172, y: 0.005234375}
+      pivot: {x: 0.4729021, y: 0.011420864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,164 +678,10 @@ TextureImporter:
       name: sayo.hookAndFall_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1616
-        width: 616
-        height: 612
-      alignment: 9
-      pivot: {x: 0.41314936, y: 0.0054738563}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a50bdc41c358da242a70e01f9690ddcd
-      internalID: -1176035699
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_26
-      rect:
-        serializedVersion: 2
-        x: 3348
-        y: 1648
-        width: 628
-        height: 580
-      alignment: 9
-      pivot: {x: 0.40684712, y: 0.010948276}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bc1db3d40938b1f41bd2e3eaffa7bc62
-      internalID: 716434053
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_27
-      rect:
-        serializedVersion: 2
-        x: 5516
-        y: 1668
-        width: 604
-        height: 560
-      alignment: 9
-      pivot: {x: 0.432947, y: 0.005982143}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 05d502fb87491a541a13ab2e4c8e92d1
-      internalID: -1928907631
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_28
-      rect:
-        serializedVersion: 2
-        x: 6124
-        y: 1668
-        width: 576
-        height: 560
-      alignment: 9
-      pivot: {x: 0.4644097, y: 0.011339285}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4115a892b9166ec49862ce0c03cf830e
-      internalID: 599548258
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_29
-      rect:
-        serializedVersion: 2
-        x: 476
-        y: 1056
-        width: 576
-        height: 556
-      alignment: 9
-      pivot: {x: 0.46788195, y: 0.011420864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: df72eb73481fd9b47aaf5790c3f413ed
-      internalID: -773681222
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_30
-      rect:
-        serializedVersion: 2
-        x: 4184
-        y: 1060
-        width: 572
-        height: 552
-      alignment: 9
-      pivot: {x: 0.4729021, y: 0.0060688406}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d6f31195cd91565439010aad610d5439
-      internalID: -309224500
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_31
-      rect:
-        serializedVersion: 2
-        x: 1056
-        y: 1056
-        width: 572
-        height: 556
-      alignment: 9
-      pivot: {x: 0.4729021, y: 0.011420864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ee6eb81c77ea57b4393a5b26370faf7a
-      internalID: 1224378773
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_32
-      rect:
-        serializedVersion: 2
-        x: 1632
-        y: 1056
-        width: 572
-        height: 556
+        x: 584
+        y: 652
+        width: 286
+        height: 278
       alignment: 9
       pivot: {x: 0.47465035, y: 0.0060251798}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08c078e21c3894141b6273f442559374
-      internalID: 6626920
+      spriteID: 00ee5eba91ecfd444985231a623f77ce
+      internalID: -602343237
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_33
+      name: sayo.hookAndFall_26
       rect:
         serializedVersion: 2
-        x: 4460
-        y: 1660
-        width: 548
-        height: 568
+        x: 1490
+        y: 342
+        width: 274
+        height: 284
       alignment: 9
       pivot: {x: 0.4899635, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9d42adce606791498c5ab1cb3562d7b
-      internalID: -724264789
+      spriteID: 34b16aa7b40b5904c80827403a86a405
+      internalID: -1038624045
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_34
+      name: sayo.hookAndFall_27
       rect:
         serializedVersion: 2
-        x: 1060
-        y: 1636
-        width: 508
-        height: 592
-      alignment: 9
-      pivot: {x: 0.50688976, y: 0.010726351}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8263503cbc7abf54887b393f1f07ada8
-      internalID: -1603972014
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_35
-      rect:
-        serializedVersion: 2
-        x: 880
-        y: 2236
-        width: 468
-        height: 668
+        x: 222
+        y: 2
+        width: 234
+        height: 334
       alignment: 9
       pivot: {x: 0.46260685, y: 0.00501497}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 213067e6167a07c46a6ab9faf291bcc4
-      internalID: 703569082
+      spriteID: f7e4cf76e22adf2478d99d2c10916a60
+      internalID: -792801753
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_36
+      name: sayo.hookAndFall_28
       rect:
         serializedVersion: 2
-        x: 4760
-        y: 1060
-        width: 672
-        height: 552
+        x: 1112
+        y: 652
+        width: 336
+        height: 276
       alignment: 9
       pivot: {x: 0.40104166, y: 0.007880434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2caf803ff88865418b80f05ac75d5d9
-      internalID: 2049981518
+      spriteID: 817606a14565b254fb84f071126b2661
+      internalID: 919126342
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_37
+      name: sayo.hookAndFall_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 512
-        width: 700
-        height: 540
+        x: 2168
+        y: 652
+        width: 350
+        height: 270
       alignment: 9
       pivot: {x: 0.425, y: 0.0062037036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 273525fc6da241548b16c8615c9df900
-      internalID: -1913331711
+      spriteID: cb771f49d335521458f78d16edac46d3
+      internalID: 1992052294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_38
+      name: sayo.hookAndFall_30
       rect:
         serializedVersion: 2
-        x: 2892
-        y: 524
-        width: 708
-        height: 528
-      alignment: 9
-      pivot: {x: 0.44985875, y: 0.006344697}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a7d009d9d5ece3542b3fe578dc99195b
-      internalID: 909468176
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_39
-      rect:
-        serializedVersion: 2
-        x: 5380
-        y: 540
-        width: 700
-        height: 512
+        x: 1984
+        y: 934
+        width: 350
+        height: 256
       alignment: 9
       pivot: {x: 0.46928573, y: 0.010449219}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d29d7353228ecd4dbbf0e6954275744
-      internalID: -1688411289
+      spriteID: 96f3e5c65827c6e4ebad58636473e342
+      internalID: -1052122736
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_40
+      name: sayo.hookAndFall_31
       rect:
         serializedVersion: 2
-        x: 6084
-        y: 540
-        width: 692
-        height: 512
+        x: 2338
+        y: 934
+        width: 346
+        height: 256
       alignment: 9
       pivot: {x: 0.47615606, y: 0.012402344}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7123a4f91f44c154d81a5a262f3fcca8
-      internalID: -1398206751
+      spriteID: 8277be9d6dd7b794ab283031e89ac849
+      internalID: 1001047362
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_41
+      name: sayo.hookAndFall_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 684
-        height: 504
+        x: 2
+        y: 1208
+        width: 342
+        height: 252
       alignment: 9
       pivot: {x: 0.48172516, y: 0.0066468255}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 779ae5a2099f53244a89464741bfdfdc
-      internalID: 857502891
+      spriteID: 2c5cf128354468d4fb177c5b137773dc
+      internalID: 126928499
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_42
+      name: sayo.hookAndFall_33
       rect:
         serializedVersion: 2
-        x: 1300
-        y: 12
-        width: 676
-        height: 496
+        x: 654
+        y: 1208
+        width: 338
+        height: 248
       alignment: 9
       pivot: {x: 0.48742604, y: 0.0067540323}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b6cf612390ebf94a97c58befb108f98
-      internalID: 1942516511
+      spriteID: 0239c86bfead8a641832953871fe5886
+      internalID: -1034825459
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_43
+      name: sayo.hookAndFall_34
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 20
-        width: 672
-        height: 488
+        x: 996
+        y: 1208
+        width: 336
+        height: 244
       alignment: 9
       pivot: {x: 0.4903274, y: 0.010963115}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e2418cabd353b148a5e630dfbc78b05
-      internalID: 1581765716
+      spriteID: 7d145d871e1d43048ab50d0974eda618
+      internalID: -1291963419
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_44
+      name: sayo.hookAndFall_35
       rect:
         serializedVersion: 2
-        x: 3308
-        y: 36
-        width: 672
-        height: 472
-      alignment: 9
-      pivot: {x: 0.4903274, y: 0.0070974575}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1f07771196f6a6b4a83bbf61e3730b84
-      internalID: -979211576
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_45
-      rect:
-        serializedVersion: 2
-        x: 3984
-        y: 48
-        width: 668
-        height: 460
+        x: 1664
+        y: 1208
+        width: 334
+        height: 230
       alignment: 9
       pivot: {x: 0.49326348, y: 0.013804348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc73a23d1efd66348b9e5eebfdb854be
-      internalID: -1578472759
+      spriteID: 930ae653249c0424bb128b014fd78d04
+      internalID: -377185228
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_46
+      name: sayo.hookAndFall_36
       rect:
         serializedVersion: 2
-        x: 6000
-        y: 64
-        width: 668
-        height: 444
+        x: 2340
+        y: 1208
+        width: 334
+        height: 222
       alignment: 9
       pivot: {x: 0.49326348, y: 0.007545045}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77e828f4c61c703479362cec72d24556
-      internalID: -15269477
+      spriteID: 6f3433181a0432046a62c781a0e2e93d
+      internalID: 784591483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_47
+      name: sayo.hookAndFall_37
       rect:
         serializedVersion: 2
-        x: 4656
-        y: 60
-        width: 668
-        height: 448
-      alignment: 9
-      pivot: {x: 0.49026945, y: 0.014174107}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5833d946c2381e545a73f6212b20edf0
-      internalID: 2010540046
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_48
-      rect:
-        serializedVersion: 2
-        x: 5328
-        y: 60
-        width: 668
-        height: 448
+        x: 2002
+        y: 1208
+        width: 334
+        height: 224
       alignment: 9
       pivot: {x: 0.48577845, y: 0.009709821}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 601b63abd031cfa40a6645114e339018
-      internalID: -374290433
+      spriteID: b7c398b8278098a428e22f0b3962d94f
+      internalID: -351196036
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_49
+      name: sayo.hookAndFall_38
       rect:
         serializedVersion: 2
-        x: 2656
-        y: 24
-        width: 648
-        height: 484
+        x: 1336
+        y: 1208
+        width: 324
+        height: 242
       alignment: 9
       pivot: {x: 0.4652778, y: 0.0131198345}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 742f8662383af1945abf063a6e6f22ad
-      internalID: 1565318943
+      spriteID: c40d461a27da04a4cb1ca1fb5777ce7f
+      internalID: 466132759
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_50
+      name: sayo.hookAndFall_39
       rect:
         serializedVersion: 2
-        x: 692
-        y: 8
-        width: 604
-        height: 500
+        x: 348
+        y: 1208
+        width: 302
+        height: 250
       alignment: 9
       pivot: {x: 0.4362583, y: 0.0067}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5343d9e7a4ebf0e42a0b231b8ae345f5
-      internalID: -981715887
+      spriteID: e1221b763e058de429014e8edea31df9
+      internalID: 1118755322
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_51
+      name: sayo.hookAndFall_40
       rect:
         serializedVersion: 2
-        x: 1212
-        y: 516
-        width: 536
-        height: 536
+        x: 284
+        y: 934
+        width: 268
+        height: 268
       alignment: 9
       pivot: {x: 0.39458954, y: 0.011847015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ac9ce67f35e3fe047aac58658a686366
-      internalID: -1722882790
+      spriteID: a57c61cca2359a5448d7c96490d199de
+      internalID: 105328933
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_52
+      name: sayo.hookAndFall_41
       rect:
         serializedVersion: 2
-        x: 5012
-        y: 1664
-        width: 500
-        height: 564
+        x: 1768
+        y: 342
+        width: 250
+        height: 282
       alignment: 9
       pivot: {x: 0.405, y: 0.009485816}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,42 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0df8cc8fc2e6a5d4d93613c11745941b
-      internalID: 1079575340
+      spriteID: 158a1834c1374b64197a9b7f3f06ada2
+      internalID: 1465466399
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_53
+      name: sayo.hookAndFall_42
       rect:
         serializedVersion: 2
-        x: 3980
-        y: 1648
-        width: 476
-        height: 580
-      alignment: 9
-      pivot: {x: 0.40651262, y: 0.0075}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f83e9d3031d6cc448839b585159e60fc
-      internalID: 523374697
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_54
-      rect:
-        serializedVersion: 2
-        x: 1572
-        y: 1636
-        width: 456
-        height: 592
+        x: 502
+        y: 342
+        width: 228
+        height: 296
       alignment: 9
       pivot: {x: 0.41557017, y: 0.007347973}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7139bd8bfcd702845930e30cdbd6dc9c
-      internalID: -297470800
+      spriteID: 95f7fef71bb45f644822d1bd52f2ca8a
+      internalID: 1153182725
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_55
+      name: sayo.hookAndFall_43
       rect:
         serializedVersion: 2
-        x: 624
-        y: 1632
-        width: 432
-        height: 596
+        x: 282
+        y: 342
+        width: 216
+        height: 298
       alignment: 9
       pivot: {x: 0.4386574, y: 0.010654363}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8db9990a22318be4cb5b0d53a9f720f9
-      internalID: 2082670924
+      spriteID: efdf376f03bd3a04fbb7ae21f7c25f0f
+      internalID: 589842706
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_56
+      name: sayo.hookAndFall_44
       rect:
         serializedVersion: 2
-        x: 2032
-        y: 1636
-        width: 428
-        height: 592
+        x: 734
+        y: 342
+        width: 214
+        height: 296
       alignment: 9
       pivot: {x: 0.45443925, y: 0.005658784}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0635879b6fe869548968cb3cd312c7e9
-      internalID: 354292211
+      spriteID: 1c9896b30b26a914ab4df61f1efb545a
+      internalID: 412951014
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_57
+      name: sayo.hookAndFall_45
       rect:
         serializedVersion: 2
-        x: 2912
-        y: 1640
-        width: 432
-        height: 588
+        x: 952
+        y: 342
+        width: 216
+        height: 294
       alignment: 9
       pivot: {x: 0.48032406, y: 0.0107993195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,42 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62683a78be5b5394b929d2d4dea5b34e
-      internalID: 1374015359
+      spriteID: 17158b3413490d24f9aead151ae7d8d6
+      internalID: 1241192966
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sayo.hookAndFall_58
+      name: sayo.hookAndFall_46
       rect:
         serializedVersion: 2
-        x: 5684
-        y: 2280
-        width: 464
-        height: 624
-      alignment: 9
-      pivot: {x: 0.46443966, y: 0.010176282}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3301b782f0b35d34c9485b30dacfe7fe
-      internalID: 1181559801
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sayo.hookAndFall_59
-      rect:
-        serializedVersion: 2
-        x: 3824
-        y: 2260
-        width: 472
-        height: 644
+        x: 1928
+        y: 2
+        width: 236
+        height: 322
       alignment: 9
       pivot: {x: 0.45444915, y: 0.008307453}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,8 +1152,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bbd1d7666928b224f811bfb7ae531d83
-      internalID: -746918024
+      spriteID: a5d02c6010dbc204289f5ad3c8148f1e
+      internalID: 1600431101
       vertices: []
       indices: 
       edges: []
@@ -1470,41 +1197,28 @@ TextureImporter:
       sayo.hookAndFall_22: 1593301686
       sayo.hookAndFall_23: 1504434963
       sayo.hookAndFall_24: 768176050
-      sayo.hookAndFall_25: -1176035699
-      sayo.hookAndFall_26: 716434053
-      sayo.hookAndFall_27: -1928907631
-      sayo.hookAndFall_28: 599548258
-      sayo.hookAndFall_29: -773681222
-      sayo.hookAndFall_30: -309224500
-      sayo.hookAndFall_31: 1224378773
-      sayo.hookAndFall_32: 6626920
-      sayo.hookAndFall_33: -724264789
-      sayo.hookAndFall_34: -1603972014
-      sayo.hookAndFall_35: 703569082
-      sayo.hookAndFall_36: 2049981518
-      sayo.hookAndFall_37: -1913331711
-      sayo.hookAndFall_38: 909468176
-      sayo.hookAndFall_39: -1688411289
-      sayo.hookAndFall_40: -1398206751
-      sayo.hookAndFall_41: 857502891
-      sayo.hookAndFall_42: 1942516511
-      sayo.hookAndFall_43: 1581765716
-      sayo.hookAndFall_44: -979211576
-      sayo.hookAndFall_45: -1578472759
-      sayo.hookAndFall_46: -15269477
-      sayo.hookAndFall_47: 2010540046
-      sayo.hookAndFall_48: -374290433
-      sayo.hookAndFall_49: 1565318943
-      sayo.hookAndFall_50: -981715887
-      sayo.hookAndFall_51: -1722882790
-      sayo.hookAndFall_52: 1079575340
-      sayo.hookAndFall_53: 523374697
-      sayo.hookAndFall_54: -297470800
-      sayo.hookAndFall_55: 2082670924
-      sayo.hookAndFall_56: 354292211
-      sayo.hookAndFall_57: 1374015359
-      sayo.hookAndFall_58: 1181559801
-      sayo.hookAndFall_59: -746918024
+      sayo.hookAndFall_25: -602343237
+      sayo.hookAndFall_26: -1038624045
+      sayo.hookAndFall_27: -792801753
+      sayo.hookAndFall_28: 919126342
+      sayo.hookAndFall_29: 1992052294
+      sayo.hookAndFall_30: -1052122736
+      sayo.hookAndFall_31: 1001047362
+      sayo.hookAndFall_32: 126928499
+      sayo.hookAndFall_33: -1034825459
+      sayo.hookAndFall_34: -1291963419
+      sayo.hookAndFall_35: -377185228
+      sayo.hookAndFall_36: 784591483
+      sayo.hookAndFall_37: -351196036
+      sayo.hookAndFall_38: 466132759
+      sayo.hookAndFall_39: 1118755322
+      sayo.hookAndFall_40: 105328933
+      sayo.hookAndFall_41: 1465466399
+      sayo.hookAndFall_42: 1153182725
+      sayo.hookAndFall_43: 589842706
+      sayo.hookAndFall_44: 412951014
+      sayo.hookAndFall_45: 1241192966
+      sayo.hookAndFall_46: 1600431101
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

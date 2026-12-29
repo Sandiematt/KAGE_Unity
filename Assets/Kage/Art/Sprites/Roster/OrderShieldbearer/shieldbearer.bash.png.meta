@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: shieldbearer.bash_00
       rect:
         serializedVersion: 2
-        x: 6700
-        y: 512
-        width: 492
-        height: 472
+        x: 1094
+        y: 258
+        width: 246
+        height: 236
       alignment: 9
       pivot: {x: 0.32723576, y: 0.009533898}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: shieldbearer.bash_01
       rect:
         serializedVersion: 2
-        x: 1844
-        y: 8
-        width: 448
-        height: 468
+        x: 1556
+        y: 258
+        width: 224
+        height: 234
       alignment: 9
       pivot: {x: 0.36830357, y: 0.009615385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: shieldbearer.bash_02
       rect:
         serializedVersion: 2
-        x: 3576
-        y: 20
-        width: 336
-        height: 456
+        x: 506
+        y: 502
+        width: 168
+        height: 228
       alignment: 9
       pivot: {x: 0.41369048, y: 0.0076754387}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: shieldbearer.bash_03
       rect:
         serializedVersion: 2
-        x: 3568
-        y: 492
-        width: 348
-        height: 492
+        x: 1600
+        y: 2
+        width: 180
+        height: 246
       alignment: 9
-      pivot: {x: 0.40229884, y: 0.011178861}
+      pivot: {x: 0.39722222, y: 0.013211383}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: shieldbearer.bash_04
       rect:
         serializedVersion: 2
-        x: 3920
-        y: 492
-        width: 360
-        height: 492
+        x: 1784
+        y: 258
+        width: 208
+        height: 234
       alignment: 9
-      pivot: {x: 0.39722222, y: 0.013211383}
+      pivot: {x: 0.47355768, y: 0.0074786325}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: shieldbearer.bash_05
       rect:
         serializedVersion: 2
-        x: 2296
-        y: 8
-        width: 416
-        height: 468
+        x: 1344
+        y: 258
+        width: 208
+        height: 236
       alignment: 9
-      pivot: {x: 0.47355768, y: 0.0074786325}
+      pivot: {x: 0.47355768, y: 0.011652542}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: shieldbearer.bash_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 416
-        height: 472
+        x: 212
+        y: 258
+        width: 206
+        height: 238
       alignment: 9
-      pivot: {x: 0.47355768, y: 0.011652542}
+      pivot: {x: 0.47815534, y: 0.013655462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: shieldbearer.bash_07
       rect:
         serializedVersion: 2
-        x: 424
-        y: 4
-        width: 416
-        height: 472
+        x: 422
+        y: 258
+        width: 206
+        height: 238
       alignment: 9
-      pivot: {x: 0.47355768, y: 0.007415254}
+      pivot: {x: 0.47815534, y: 0.011554622}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: shieldbearer.bash_08
       rect:
         serializedVersion: 2
-        x: 5452
-        y: 508
-        width: 412
-        height: 476
+        x: 632
+        y: 258
+        width: 206
+        height: 238
       alignment: 9
-      pivot: {x: 0.47815534, y: 0.013655462}
+      pivot: {x: 0.47815534, y: 0.007352941}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: shieldbearer.bash_09
       rect:
         serializedVersion: 2
-        x: 5868
-        y: 508
-        width: 412
-        height: 476
+        x: 2
+        y: 258
+        width: 206
+        height: 240
       alignment: 9
-      pivot: {x: 0.47815534, y: 0.011554622}
+      pivot: {x: 0.47572815, y: 0.013541667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: shieldbearer.bash_10
       rect:
         serializedVersion: 2
-        x: 6284
-        y: 508
-        width: 412
-        height: 476
+        x: 990
+        y: 2
+        width: 202
+        height: 248
       alignment: 9
-      pivot: {x: 0.47815534, y: 0.007352941}
+      pivot: {x: 0.4108911, y: 0.011088709}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: shieldbearer.bash_11
       rect:
         serializedVersion: 2
-        x: 5036
-        y: 504
-        width: 412
-        height: 480
+        x: 1196
+        y: 2
+        width: 200
+        height: 248
       alignment: 9
-      pivot: {x: 0.47572815, y: 0.013541667}
+      pivot: {x: 0.415, y: 0.0070564514}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: shieldbearer.bash_12
       rect:
         serializedVersion: 2
-        x: 4284
-        y: 496
-        width: 384
-        height: 488
+        x: 190
+        y: 2
+        width: 200
+        height: 250
       alignment: 9
-      pivot: {x: 0.4296875, y: 0.007172131}
+      pivot: {x: 0.4125, y: 0.011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: shieldbearer.bash_13
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 488
-        width: 404
-        height: 496
+        x: 394
+        y: 2
+        width: 198
+        height: 250
       alignment: 9
-      pivot: {x: 0.4108911, y: 0.011088709}
+      pivot: {x: 0.41414142, y: 0.009}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: shieldbearer.bash_14
       rect:
         serializedVersion: 2
-        x: 2768
-        y: 488
-        width: 400
-        height: 496
+        x: 596
+        y: 2
+        width: 196
+        height: 250
       alignment: 9
-      pivot: {x: 0.415, y: 0.0070564514}
+      pivot: {x: 0.41836736, y: 0.011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,98 +458,10 @@ TextureImporter:
       name: shieldbearer.bash_15
       rect:
         serializedVersion: 2
-        x: 376
-        y: 484
-        width: 400
-        height: 500
-      alignment: 9
-      pivot: {x: 0.4125, y: 0.011}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 476639196b12a4547b459ce1bf70fb97
-      internalID: 1492510082
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.bash_16
-      rect:
-        serializedVersion: 2
-        x: 780
-        y: 484
-        width: 396
-        height: 500
-      alignment: 9
-      pivot: {x: 0.41414142, y: 0.009}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 05dc65dab8a65374d9ace8b083a03db3
-      internalID: 614030306
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.bash_17
-      rect:
-        serializedVersion: 2
-        x: 1180
-        y: 484
-        width: 396
-        height: 500
-      alignment: 9
-      pivot: {x: 0.41414142, y: 0.011}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 61e23395aa29eeb4195c68ffa810dd4b
-      internalID: -573954757
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.bash_18
-      rect:
-        serializedVersion: 2
-        x: 1580
-        y: 484
-        width: 392
-        height: 500
-      alignment: 9
-      pivot: {x: 0.41836736, y: 0.011}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4065cdae9e660914cab9bebb04c4f6ec
-      internalID: -1693334575
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.bash_19
-      rect:
-        serializedVersion: 2
-        x: 3172
-        y: 488
-        width: 392
-        height: 496
+        x: 1400
+        y: 2
+        width: 196
+        height: 248
       alignment: 9
       pivot: {x: 0.41836736, y: 0.0070564514}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc8deb8cb6201c240aa3700ff544fad1
-      internalID: 181402171
+      spriteID: 5ab0564b426ac2c49a870ce5d7b98a85
+      internalID: -1442115467
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_20
+      name: shieldbearer.bash_16
       rect:
         serializedVersion: 2
-        x: 1976
-        y: 484
-        width: 380
-        height: 500
+        x: 796
+        y: 2
+        width: 190
+        height: 250
       alignment: 9
       pivot: {x: 0.41842106, y: 0.007}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 559e6ceaa794c764698976e3badd170d
-      internalID: -241280690
+      spriteID: f87a5cd5cec611f4abc78ef7765c3610
+      internalID: -1850040478
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_21
+      name: shieldbearer.bash_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 480
-        width: 368
-        height: 504
+        x: 2
+        y: 2
+        width: 184
+        height: 252
       alignment: 9
       pivot: {x: 0.4103261, y: 0.008928572}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce0ee18af92189c4aa0ffd7d6de22e9a
-      internalID: 172695327
+      spriteID: 69c928d2ad66bd14783fcfa4c8a7530e
+      internalID: 609976923
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_22
+      name: shieldbearer.bash_18
       rect:
         serializedVersion: 2
-        x: 4672
-        y: 496
-        width: 360
-        height: 488
+        x: 1784
+        y: 2
+        width: 180
+        height: 244
       alignment: 9
       pivot: {x: 0.4027778, y: 0.007172131}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1903f94bb0d297642be0c5b738d5bc5e
-      internalID: -948923137
+      spriteID: eb342c45586c0c54782c2d206df12602
+      internalID: -62399722
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_23
+      name: shieldbearer.bash_19
       rect:
         serializedVersion: 2
-        x: 2716
-        y: 8
-        width: 356
-        height: 468
-      alignment: 9
-      pivot: {x: 0.3988764, y: 0.009615385}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b08614f45e20fff40945e7f4f9cd8a9d
-      internalID: -1052723883
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.bash_24
-      rect:
-        serializedVersion: 2
-        x: 4416
-        y: 24
-        width: 356
-        height: 452
+        x: 1802
+        y: 502
+        width: 178
+        height: 226
       alignment: 9
       pivot: {x: 0.3988764, y: 0.009955753}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 482025c36c1dd9b4b9eec44be31a16b0
-      internalID: -1535660125
+      spriteID: c8a4c61a77a3dac49bd92116cb77c62f
+      internalID: -1583087646
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_25
+      name: shieldbearer.bash_20
       rect:
         serializedVersion: 2
-        x: 4776
-        y: 24
-        width: 364
-        height: 452
+        x: 1616
+        y: 502
+        width: 182
+        height: 226
       alignment: 9
       pivot: {x: 0.42307693, y: 0.009955753}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3dacc6b5a7091e0488c91a9264424c39
-      internalID: 1985239211
+      spriteID: 948fb138ab922b1439d28a260fb2eea4
+      internalID: -1332828192
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_26
+      name: shieldbearer.bash_21
       rect:
         serializedVersion: 2
-        x: 5144
-        y: 24
-        width: 408
-        height: 452
+        x: 1408
+        y: 502
+        width: 204
+        height: 226
       alignment: 9
       pivot: {x: 0.41666666, y: 0.009955753}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 047364e6d8aed3d40a0dc35877324f25
-      internalID: -850985662
+      spriteID: 4e91fe1b31c18934ea53dd86aa5f5ba1
+      internalID: 342821979
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_27
+      name: shieldbearer.bash_22
       rect:
         serializedVersion: 2
-        x: 5556
-        y: 24
-        width: 444
-        height: 452
-      alignment: 9
-      pivot: {x: 0.40765765, y: 0.009955753}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f86bbf6b7396ce2468a063aa68598e80
-      internalID: -2057256452
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.bash_28
-      rect:
-        serializedVersion: 2
-        x: 6004
-        y: 24
-        width: 464
-        height: 452
+        x: 1172
+        y: 502
+        width: 232
+        height: 226
       alignment: 9
       pivot: {x: 0.4073276, y: 0.009955753}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de0ae04546d29ac48b923d80efe07fc5
-      internalID: -755186429
+      spriteID: 32ac90ec40b7866439784aaff49f09d4
+      internalID: -1498361429
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_29
+      name: shieldbearer.bash_23
       rect:
         serializedVersion: 2
-        x: 6472
-        y: 24
-        width: 480
-        height: 452
+        x: 928
+        y: 502
+        width: 240
+        height: 226
       alignment: 9
       pivot: {x: 0.40416667, y: 0.009955753}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ed6de729304131b4cb048f8a332a251f
-      internalID: -122395606
+      spriteID: 5d7120deca7f4ee429ef176dd16a79cd
+      internalID: -1898102574
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_30
+      name: shieldbearer.bash_24
       rect:
         serializedVersion: 2
-        x: 6956
-        y: 24
-        width: 492
-        height: 452
+        x: 678
+        y: 502
+        width: 246
+        height: 226
       alignment: 9
       pivot: {x: 0.4004065, y: 0.009955753}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68ec25ead69d20143b7f3e5c90b3ce08
-      internalID: -1202061843
+      spriteID: a1d34e24c62422747ab8efa925fa97dd
+      internalID: -846345377
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_31
+      name: shieldbearer.bash_25
       rect:
         serializedVersion: 2
-        x: 3916
-        y: 20
-        width: 496
-        height: 456
+        x: 254
+        y: 502
+        width: 248
+        height: 228
       alignment: 9
       pivot: {x: 0.38709676, y: 0.0076754387}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ca350913d6b94e4aab222d959ab5e0e
-      internalID: -556301370
+      spriteID: 7a98d52465c1e034db050efd51efe724
+      internalID: 451303281
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_32
+      name: shieldbearer.bash_26
       rect:
         serializedVersion: 2
-        x: 3076
-        y: 12
-        width: 496
-        height: 464
+        x: 2
+        y: 502
+        width: 248
+        height: 232
       alignment: 9
       pivot: {x: 0.3608871, y: 0.0075431033}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 75404b78b56d225408e27393e786c40a
-      internalID: 171610062
+      spriteID: c75017af04ae5a34bbbc25b4eaf5e84c
+      internalID: 2029199829
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: shieldbearer.bash_33
+      name: shieldbearer.bash_27
       rect:
         serializedVersion: 2
-        x: 844
-        y: 4
-        width: 496
-        height: 472
-      alignment: 9
-      pivot: {x: 0.33467743, y: 0.011652542}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5d896479880a1654d82194a007c1fec0
-      internalID: -550905832
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shieldbearer.bash_34
-      rect:
-        serializedVersion: 2
-        x: 1344
-        y: 4
-        width: 496
-        height: 472
+        x: 842
+        y: 258
+        width: 248
+        height: 236
       alignment: 9
       pivot: {x: 0.31854838, y: 0.009533898}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,8 +734,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a1f75e77adc67c44a58458c1766ae39
-      internalID: 595436549
+      spriteID: b402e8dc6d8dcf24da4644de7e3519e6
+      internalID: -468098257
       vertices: []
       indices: 
       edges: []
@@ -910,26 +769,19 @@ TextureImporter:
       shieldbearer.bash_12: -953615631
       shieldbearer.bash_13: 1705147580
       shieldbearer.bash_14: 1255786095
-      shieldbearer.bash_15: 1492510082
-      shieldbearer.bash_16: 614030306
-      shieldbearer.bash_17: -573954757
-      shieldbearer.bash_18: -1693334575
-      shieldbearer.bash_19: 181402171
-      shieldbearer.bash_20: -241280690
-      shieldbearer.bash_21: 172695327
-      shieldbearer.bash_22: -948923137
-      shieldbearer.bash_23: -1052723883
-      shieldbearer.bash_24: -1535660125
-      shieldbearer.bash_25: 1985239211
-      shieldbearer.bash_26: -850985662
-      shieldbearer.bash_27: -2057256452
-      shieldbearer.bash_28: -755186429
-      shieldbearer.bash_29: -122395606
-      shieldbearer.bash_30: -1202061843
-      shieldbearer.bash_31: -556301370
-      shieldbearer.bash_32: 171610062
-      shieldbearer.bash_33: -550905832
-      shieldbearer.bash_34: 595436549
+      shieldbearer.bash_15: -1442115467
+      shieldbearer.bash_16: -1850040478
+      shieldbearer.bash_17: 609976923
+      shieldbearer.bash_18: -62399722
+      shieldbearer.bash_19: -1583087646
+      shieldbearer.bash_20: -1332828192
+      shieldbearer.bash_21: 342821979
+      shieldbearer.bash_22: -1498361429
+      shieldbearer.bash_23: -1898102574
+      shieldbearer.bash_24: -846345377
+      shieldbearer.bash_25: 451303281
+      shieldbearer.bash_26: 2029199829
+      shieldbearer.bash_27: -468098257
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

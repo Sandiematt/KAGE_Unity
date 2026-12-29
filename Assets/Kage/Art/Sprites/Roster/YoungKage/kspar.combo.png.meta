@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kspar.combo_00
       rect:
         serializedVersion: 2
-        x: 1188
-        y: 724
-        width: 288
-        height: 392
+        x: 452
+        y: 2
+        width: 144
+        height: 196
       alignment: 9
       pivot: {x: 0.49305555, y: 0.010204081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kspar.combo_01
       rect:
         serializedVersion: 2
-        x: 1768
-        y: 728
-        width: 300
-        height: 388
+        x: 746
+        y: 2
+        width: 150
+        height: 194
       alignment: 9
       pivot: {x: 0.49, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kspar.combo_02
       rect:
         serializedVersion: 2
-        x: 2376
-        y: 740
-        width: 304
-        height: 376
+        x: 1054
+        y: 2
+        width: 152
+        height: 188
       alignment: 9
-      pivot: {x: 0.48355263, y: 0.010638298}
+      pivot: {x: 0.4901316, y: 0.015957447}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kspar.combo_03
       rect:
         serializedVersion: 2
-        x: 2684
-        y: 740
-        width: 304
-        height: 376
+        x: 1210
+        y: 2
+        width: 146
+        height: 188
       alignment: 9
-      pivot: {x: 0.4901316, y: 0.015957447}
+      pivot: {x: 0.48630136, y: 0.013297873}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kspar.combo_04
       rect:
         serializedVersion: 2
-        x: 2992
-        y: 740
-        width: 292
-        height: 376
+        x: 2
+        y: 204
+        width: 140
+        height: 184
       alignment: 9
-      pivot: {x: 0.48630136, y: 0.013297873}
+      pivot: {x: 0.51428574, y: 0.010869565}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kspar.combo_05
       rect:
         serializedVersion: 2
-        x: 3872
-        y: 748
-        width: 280
-        height: 368
+        x: 720
+        y: 392
+        width: 138
+        height: 172
       alignment: 9
-      pivot: {x: 0.51428574, y: 0.010869565}
+      pivot: {x: 0.54347825, y: 0.011627907}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kspar.combo_06
       rect:
         serializedVersion: 2
-        x: 304
-        y: 360
-        width: 268
-        height: 356
+        x: 862
+        y: 392
+        width: 138
+        height: 172
       alignment: 9
-      pivot: {x: 0.5335821, y: 0.014044944}
+      pivot: {x: 0.5507246, y: 0.017441861}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kspar.combo_07
       rect:
         serializedVersion: 2
-        x: 4264
-        y: 372
-        width: 276
-        height: 344
+        x: 290
+        y: 572
+        width: 138
+        height: 170
       alignment: 9
-      pivot: {x: 0.54347825, y: 0.011627907}
+      pivot: {x: 0.5543478, y: 0.011764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kspar.combo_08
       rect:
         serializedVersion: 2
-        x: 4544
-        y: 372
-        width: 276
-        height: 344
+        x: 1280
+        y: 392
+        width: 140
+        height: 170
       alignment: 9
-      pivot: {x: 0.5507246, y: 0.017441861}
+      pivot: {x: 0.55, y: 0.01764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kspar.combo_09
       rect:
         serializedVersion: 2
-        x: 824
-        y: 8
-        width: 276
-        height: 340
+        x: 2
+        y: 572
+        width: 140
+        height: 170
       alignment: 9
-      pivot: {x: 0.5543478, y: 0.011764706}
+      pivot: {x: 0.55, y: 0.014705882}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kspar.combo_10
       rect:
         serializedVersion: 2
-        x: 1104
-        y: 8
-        width: 280
-        height: 340
+        x: 146
+        y: 572
+        width: 140
+        height: 170
       alignment: 9
-      pivot: {x: 0.55, y: 0.01764706}
+      pivot: {x: 0.55, y: 0.014705882}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kspar.combo_11
       rect:
         serializedVersion: 2
-        x: 1388
-        y: 8
-        width: 280
-        height: 340
+        x: 866
+        y: 204
+        width: 136
+        height: 178
       alignment: 9
-      pivot: {x: 0.55, y: 0.01764706}
+      pivot: {x: 0.5330882, y: 0.014044944}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kspar.combo_12
       rect:
         serializedVersion: 2
-        x: 1672
-        y: 8
-        width: 280
-        height: 340
+        x: 286
+        y: 204
+        width: 134
+        height: 184
       alignment: 9
-      pivot: {x: 0.55, y: 0.014705882}
+      pivot: {x: 0.48507464, y: 0.008152174}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kspar.combo_13
       rect:
         serializedVersion: 2
-        x: 1956
-        y: 8
-        width: 280
-        height: 340
+        x: 146
+        y: 204
+        width: 136
+        height: 184
       alignment: 9
-      pivot: {x: 0.55, y: 0.014705882}
+      pivot: {x: 0.49632353, y: 0.013586956}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kspar.combo_14
       rect:
         serializedVersion: 2
-        x: 576
-        y: 360
-        width: 272
-        height: 356
+        x: 580
+        y: 392
+        width: 136
+        height: 174
       alignment: 9
-      pivot: {x: 0.5330882, y: 0.014044944}
+      pivot: {x: 0.5257353, y: 0.011494253}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kspar.combo_15
       rect:
         serializedVersion: 2
-        x: 4156
-        y: 748
-        width: 268
-        height: 368
+        x: 572
+        y: 572
+        width: 138
+        height: 166
       alignment: 9
-      pivot: {x: 0.48507464, y: 0.008152174}
+      pivot: {x: 0.54347825, y: 0.012048192}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kspar.combo_16
       rect:
         serializedVersion: 2
-        x: 3592
-        y: 744
-        width: 276
-        height: 372
+        x: 852
+        y: 572
+        width: 138
+        height: 160
       alignment: 9
-      pivot: {x: 0.45652175, y: 0.010752688}
+      pivot: {x: 0.5543478, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: kspar.combo_17
       rect:
         serializedVersion: 2
-        x: 4428
-        y: 748
-        width: 272
-        height: 368
+        x: 994
+        y: 572
+        width: 138
+        height: 158
       alignment: 9
-      pivot: {x: 0.49632353, y: 0.013586956}
+      pivot: {x: 0.557971, y: 0.012658228}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: kspar.combo_18
       rect:
         serializedVersion: 2
-        x: 2832
-        y: 368
-        width: 272
-        height: 348
+        x: 1136
+        y: 572
+        width: 138
+        height: 158
       alignment: 9
-      pivot: {x: 0.5257353, y: 0.011494253}
+      pivot: {x: 0.557971, y: 0.015822785}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: kspar.combo_19
       rect:
         serializedVersion: 2
-        x: 2516
-        y: 16
-        width: 276
-        height: 332
+        x: 1278
+        y: 572
+        width: 138
+        height: 156
       alignment: 9
-      pivot: {x: 0.54347825, y: 0.012048192}
+      pivot: {x: 0.557971, y: 0.01923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: kspar.combo_20
       rect:
         serializedVersion: 2
-        x: 2796
-        y: 20
-        width: 276
-        height: 328
+        x: 714
+        y: 572
+        width: 134
+        height: 164
       alignment: 9
-      pivot: {x: 0.5507246, y: 0.018292682}
+      pivot: {x: 0.51865673, y: 0.015243903}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,142 +590,10 @@ TextureImporter:
       name: kspar.combo_21
       rect:
         serializedVersion: 2
-        x: 3348
-        y: 28
-        width: 276
-        height: 320
-      alignment: 9
-      pivot: {x: 0.5543478, y: 0.009375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 60bc7415e839ad047aad69c460c37edd
-      internalID: 1362552253
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.combo_22
-      rect:
-        serializedVersion: 2
-        x: 3628
-        y: 32
-        width: 276
-        height: 316
-      alignment: 9
-      pivot: {x: 0.557971, y: 0.012658228}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b0ef9486c529f6741bb4659954b7eaf8
-      internalID: 755896331
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.combo_23
-      rect:
-        serializedVersion: 2
-        x: 3908
-        y: 32
-        width: 276
-        height: 316
-      alignment: 9
-      pivot: {x: 0.557971, y: 0.015822785}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0ed81f7c062c67845b77d337d7f27936
-      internalID: 532452044
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.combo_24
-      rect:
-        serializedVersion: 2
-        x: 4188
-        y: 36
-        width: 276
-        height: 312
-      alignment: 9
-      pivot: {x: 0.557971, y: 0.009615385}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 013611feafcac42429fe65b53bee0fb3
-      internalID: 683095363
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.combo_25
-      rect:
-        serializedVersion: 2
-        x: 4468
-        y: 36
-        width: 276
-        height: 312
-      alignment: 9
-      pivot: {x: 0.557971, y: 0.01923077}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4845dc47dc4324f44b35a366adf5b92a
-      internalID: 1960974727
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.combo_26
-      rect:
-        serializedVersion: 2
-        x: 3076
-        y: 20
-        width: 268
-        height: 328
-      alignment: 9
-      pivot: {x: 0.51865673, y: 0.015243903}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 349c5239469882040a3c08e43097c64b
-      internalID: 1403559256
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.combo_27
-      rect:
-        serializedVersion: 2
-        x: 1424
-        y: 364
-        width: 268
-        height: 352
+        x: 2
+        y: 392
+        width: 134
+        height: 176
       alignment: 9
       pivot: {x: 0.43656716, y: 0.017045455}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1619cb89ce97d0e4cb4f15301ad01b41
-      internalID: 1197848028
+      spriteID: 9a3eec63e70a9064ebfcd46ce3cbbdd2
+      internalID: -1768089949
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_28
+      name: kspar.combo_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 268
-        height: 344
+        x: 1004
+        y: 392
+        width: 134
+        height: 172
       alignment: 9
       pivot: {x: 0.42910448, y: 0.008720931}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3511fec7a45fea4fb49f391e9bec167
-      internalID: -452180332
+      spriteID: df6784168b7b4dd428ecc1ab81543a49
+      internalID: -162491845
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_29
+      name: kspar.combo_23
       rect:
         serializedVersion: 2
-        x: 276
-        y: 4
-        width: 268
-        height: 344
+        x: 1142
+        y: 392
+        width: 134
+        height: 172
       alignment: 9
       pivot: {x: 0.42537314, y: 0.008720931}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f68a601bd5ca3584faa1701bb68823a2
-      internalID: 1563700446
+      spriteID: e6d4bfbfa1a53fd4fa7b2b004807958b
+      internalID: 1899661843
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_30
+      name: kspar.combo_24
       rect:
         serializedVersion: 2
-        x: 548
-        y: 4
-        width: 272
-        height: 344
-      alignment: 9
-      pivot: {x: 0.4595588, y: 0.011627907}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e34ed3818f9c00448fefac404eedb17
-      internalID: 524837592
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.combo_31
-      rect:
-        serializedVersion: 2
-        x: 2240
-        y: 8
-        width: 272
-        height: 340
+        x: 432
+        y: 572
+        width: 136
+        height: 170
       alignment: 9
       pivot: {x: 0.4742647, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1219bce4d8c0dbb4983322528651ce9c
-      internalID: -1979784067
+      spriteID: 418cdc51f09c9ef47bc96afd6ec5e151
+      internalID: -348200770
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_32
+      name: kspar.combo_25
       rect:
         serializedVersion: 2
-        x: 1696
-        y: 364
-        width: 272
-        height: 352
+        x: 1298
+        y: 204
+        width: 136
+        height: 176
       alignment: 9
       pivot: {x: 0.5257353, y: 0.011363637}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 81b2c8808a5a13541b74ac8a3154b2a9
-      internalID: 1433943806
+      spriteID: 372f141335d0e344e9cc61bde760dabe
+      internalID: 1731742940
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_33
+      name: kspar.combo_26
       rect:
         serializedVersion: 2
-        x: 852
-        y: 360
-        width: 276
-        height: 356
+        x: 724
+        y: 204
+        width: 138
+        height: 178
       alignment: 9
       pivot: {x: 0.5652174, y: 0.016853932}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69bbeb958d1e8c14ea14f672051210f1
-      internalID: -357412368
+      spriteID: 08abb5acb5a425c42bbe4d64a64d18cc
+      internalID: -1415309405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_34
+      name: kspar.combo_27
       rect:
         serializedVersion: 2
-        x: 1972
-        y: 364
-        width: 280
-        height: 352
-      alignment: 9
-      pivot: {x: 0.56785715, y: 0.0085227275}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 08aa746f864238d4ab52b370638a8958
-      internalID: -1681754372
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.combo_35
-      rect:
-        serializedVersion: 2
-        x: 2256
-        y: 364
-        width: 284
-        height: 352
+        x: 1006
+        y: 204
+        width: 142
+        height: 176
       alignment: 9
       pivot: {x: 0.57042253, y: 0.011363637}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 36f54f5cfa37e474598aab7c5f1b7646
-      internalID: 2001611148
+      spriteID: c09ca7bcfa77a6c4cb1ada1e392a5036
+      internalID: -612192836
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_36
+      name: kspar.combo_28
       rect:
         serializedVersion: 2
-        x: 2544
-        y: 364
-        width: 284
-        height: 352
+        x: 1152
+        y: 204
+        width: 142
+        height: 176
       alignment: 9
       pivot: {x: 0.57746476, y: 0.014204546}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 22620663c2de1124f8a42e5fe696b529
-      internalID: 2122165811
+      spriteID: 10b624542cbf8e94d8defbff0731f510
+      internalID: -769836346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_37
+      name: kspar.combo_29
       rect:
         serializedVersion: 2
-        x: 3108
-        y: 368
-        width: 284
-        height: 348
+        x: 288
+        y: 392
+        width: 142
+        height: 174
       alignment: 9
       pivot: {x: 0.57746476, y: 0.00862069}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 11d21d6b38f1c464aadf906833c75435
-      internalID: -1812361521
+      spriteID: 30e667638ef295f479411f1039c10995
+      internalID: 1212993175
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_38
+      name: kspar.combo_30
       rect:
         serializedVersion: 2
-        x: 3396
-        y: 368
-        width: 284
-        height: 348
-      alignment: 9
-      pivot: {x: 0.57746476, y: 0.011494253}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 229ee38708ccca546851c06742af5bd0
-      internalID: -963326784
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.combo_39
-      rect:
-        serializedVersion: 2
-        x: 3684
-        y: 368
-        width: 288
-        height: 348
+        x: 140
+        y: 392
+        width: 144
+        height: 174
       alignment: 9
       pivot: {x: 0.5694444, y: 0.01724138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fbd880ff95c998547b56eb549194268d
-      internalID: -1581982904
+      spriteID: 4d70ffdb2cb19414182d915ad6277d79
+      internalID: 867052142
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_40
+      name: kspar.combo_31
       rect:
         serializedVersion: 2
-        x: 3976
-        y: 368
-        width: 284
-        height: 348
+        x: 434
+        y: 392
+        width: 142
+        height: 174
       alignment: 9
       pivot: {x: 0.57042253, y: 0.00862069}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95e7dd4cab61d0c44918bfb38953ee26
-      internalID: 409131107
+      spriteID: 5472ef566e348cf40b56a5cede15dfcb
+      internalID: -1427652510
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_41
+      name: kspar.combo_32
       rect:
         serializedVersion: 2
-        x: 1132
-        y: 360
-        width: 288
-        height: 356
+        x: 576
+        y: 204
+        width: 144
+        height: 178
       alignment: 9
       pivot: {x: 0.5625, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64f2c3a0eb017d5458870776fbbaa2c9
-      internalID: 1287075662
+      spriteID: 0f7d19518b7c96b4fa80c71b383e2036
+      internalID: 718105496
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_42
+      name: kspar.combo_33
       rect:
         serializedVersion: 2
-        x: 4
-        y: 352
-        width: 296
-        height: 364
+        x: 424
+        y: 204
+        width: 148
+        height: 182
       alignment: 9
       pivot: {x: 0.5472973, y: 0.008241759}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5090a0990aceb541b18d6aa46a1e083
-      internalID: 1459203625
+      spriteID: e66e8581106251e44aadd3dcb5a6bbb9
+      internalID: 1934144920
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_43
+      name: kspar.combo_34
       rect:
         serializedVersion: 2
-        x: 3288
-        y: 740
-        width: 300
-        height: 376
-      alignment: 9
-      pivot: {x: 0.5466667, y: 0.015957447}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2e29e8d7c693a144ba327fb30db4e8db
-      internalID: -512184479
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.combo_44
-      rect:
-        serializedVersion: 2
-        x: 2072
-        y: 728
-        width: 300
-        height: 388
+        x: 900
+        y: 2
+        width: 150
+        height: 194
       alignment: 9
       pivot: {x: 0.53333336, y: 0.010309278}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5f0bc02aaaa39434c9a93c79f8a4ed69
-      internalID: -610405976
+      spriteID: f6215ad4439e43f46a002f9e18cae1df
+      internalID: -1743479128
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_45
+      name: kspar.combo_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 720
-        width: 296
-        height: 396
+        x: 2
+        y: 2
+        width: 148
+        height: 198
       alignment: 9
       pivot: {x: 0.5135135, y: 0.012626262}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a9b41e608bc54c04bb5af51b397aa34b
-      internalID: -124726506
+      spriteID: d9d054e142753bc47af23d16c6626d6d
+      internalID: 1066730346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_46
+      name: kspar.combo_36
       rect:
         serializedVersion: 2
-        x: 304
-        y: 720
-        width: 292
-        height: 396
+        x: 154
+        y: 2
+        width: 146
+        height: 198
       alignment: 9
       pivot: {x: 0.50342464, y: 0.012626262}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05555cea87e911c4296df6413c12ca94
-      internalID: -28890671
+      spriteID: 827a0b1024739794abc0c29973bdf70f
+      internalID: -1197255377
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_47
+      name: kspar.combo_37
       rect:
         serializedVersion: 2
-        x: 600
-        y: 720
-        width: 292
-        height: 396
-      alignment: 9
-      pivot: {x: 0.49315068, y: 0.012626262}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1ad50b3d9a8e8cb4e8c0e5bbe9def877
-      internalID: -47527444
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.combo_48
-      rect:
-        serializedVersion: 2
-        x: 896
-        y: 720
-        width: 288
-        height: 396
+        x: 304
+        y: 2
+        width: 144
+        height: 198
       alignment: 9
       pivot: {x: 0.48958334, y: 0.015151516}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a149a55f98b4f2e499216ef8305650bd
-      internalID: -413953971
+      spriteID: 2496775347c1d294a9de9cff3ecaf16b
+      internalID: 1400091583
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.combo_49
+      name: kspar.combo_38
       rect:
         serializedVersion: 2
-        x: 1480
-        y: 724
-        width: 284
-        height: 392
+        x: 600
+        y: 2
+        width: 142
+        height: 196
       alignment: 9
       pivot: {x: 0.48943663, y: 0.010204081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,8 +976,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1452159cff1d44143a55f88522779f0d
-      internalID: -1498610505
+      spriteID: 2e1656fa206dab544ac8d2dd5c3408b0
+      internalID: 499422537
       vertices: []
       indices: 
       edges: []
@@ -1246,35 +1017,24 @@ TextureImporter:
       kspar.combo_18: -432956843
       kspar.combo_19: 26345509
       kspar.combo_20: -1738959608
-      kspar.combo_21: 1362552253
-      kspar.combo_22: 755896331
-      kspar.combo_23: 532452044
-      kspar.combo_24: 683095363
-      kspar.combo_25: 1960974727
-      kspar.combo_26: 1403559256
-      kspar.combo_27: 1197848028
-      kspar.combo_28: -452180332
-      kspar.combo_29: 1563700446
-      kspar.combo_30: 524837592
-      kspar.combo_31: -1979784067
-      kspar.combo_32: 1433943806
-      kspar.combo_33: -357412368
-      kspar.combo_34: -1681754372
-      kspar.combo_35: 2001611148
-      kspar.combo_36: 2122165811
-      kspar.combo_37: -1812361521
-      kspar.combo_38: -963326784
-      kspar.combo_39: -1581982904
-      kspar.combo_40: 409131107
-      kspar.combo_41: 1287075662
-      kspar.combo_42: 1459203625
-      kspar.combo_43: -512184479
-      kspar.combo_44: -610405976
-      kspar.combo_45: -124726506
-      kspar.combo_46: -28890671
-      kspar.combo_47: -47527444
-      kspar.combo_48: -413953971
-      kspar.combo_49: -1498610505
+      kspar.combo_21: -1768089949
+      kspar.combo_22: -162491845
+      kspar.combo_23: 1899661843
+      kspar.combo_24: -348200770
+      kspar.combo_25: 1731742940
+      kspar.combo_26: -1415309405
+      kspar.combo_27: -612192836
+      kspar.combo_28: -769836346
+      kspar.combo_29: 1212993175
+      kspar.combo_30: 867052142
+      kspar.combo_31: -1427652510
+      kspar.combo_32: 718105496
+      kspar.combo_33: 1934144920
+      kspar.combo_34: -1743479128
+      kspar.combo_35: 1066730346
+      kspar.combo_36: -1197255377
+      kspar.combo_37: 1400091583
+      kspar.combo_38: 499422537
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: bokkenCrown_00
       rect:
         serializedVersion: 2
-        x: 324
-        y: 2284
-        width: 284
-        height: 432
+        x: 2
+        y: 2
+        width: 142
+        height: 216
       alignment: 9
       pivot: {x: 0.5492958, y: 0.011574074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: bokkenCrown_01
       rect:
         serializedVersion: 2
-        x: 612
-        y: 2304
-        width: 324
-        height: 412
+        x: 324
+        y: 2
+        width: 162
+        height: 206
       alignment: 9
       pivot: {x: 0.5802469, y: 0.014563107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: bokkenCrown_02
       rect:
         serializedVersion: 2
-        x: 940
-        y: 2304
-        width: 344
-        height: 412
+        x: 148
+        y: 2
+        width: 172
+        height: 206
       alignment: 9
       pivot: {x: 0.55813956, y: 0.014563107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: bokkenCrown_03
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 2304
-        width: 344
-        height: 412
+        x: 490
+        y: 2
+        width: 172
+        height: 202
       alignment: 9
-      pivot: {x: 0.56104654, y: 0.014563107}
+      pivot: {x: 0.56686044, y: 0.014851485}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: bokkenCrown_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1868
-        width: 344
-        height: 404
+        x: 142
+        y: 222
+        width: 172
+        height: 198
       alignment: 9
-      pivot: {x: 0.56686044, y: 0.014851485}
+      pivot: {x: 0.56395346, y: 0.01010101}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: bokkenCrown_05
       rect:
         serializedVersion: 2
-        x: 628
-        y: 1876
-        width: 344
-        height: 396
+        x: 458
+        y: 222
+        width: 172
+        height: 196
       alignment: 9
-      pivot: {x: 0.56395346, y: 0.01010101}
+      pivot: {x: 0.56104654, y: 0.010204081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: bokkenCrown_06
       rect:
         serializedVersion: 2
-        x: 1252
-        y: 1880
-        width: 344
-        height: 392
+        x: 2
+        y: 426
+        width: 170
+        height: 194
       alignment: 9
-      pivot: {x: 0.56104654, y: 0.010204081}
+      pivot: {x: 0.5617647, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: bokkenCrown_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1476
-        width: 344
-        height: 388
+        x: 176
+        y: 426
+        width: 170
+        height: 194
       alignment: 9
-      pivot: {x: 0.56104654, y: 0.0077319588}
+      pivot: {x: 0.55588233, y: 0.012886598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: bokkenCrown_08
       rect:
         serializedVersion: 2
-        x: 352
-        y: 1476
-        width: 340
-        height: 388
+        x: 350
+        y: 426
+        width: 168
+        height: 194
       alignment: 9
-      pivot: {x: 0.5617647, y: 0.0154639175}
+      pivot: {x: 0.5595238, y: 0.010309278}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: bokkenCrown_09
       rect:
         serializedVersion: 2
-        x: 696
-        y: 1476
-        width: 340
-        height: 388
+        x: 522
+        y: 426
+        width: 168
+        height: 194
       alignment: 9
-      pivot: {x: 0.55588233, y: 0.012886598}
+      pivot: {x: 0.55654764, y: 0.0077319588}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: bokkenCrown_10
       rect:
         serializedVersion: 2
-        x: 1040
-        y: 1476
-        width: 336
-        height: 388
+        x: 2
+        y: 818
+        width: 186
+        height: 182
       alignment: 9
-      pivot: {x: 0.5595238, y: 0.010309278}
+      pivot: {x: 0.34946236, y: 0.010989011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: bokkenCrown_11
       rect:
         serializedVersion: 2
-        x: 1380
-        y: 1476
-        width: 336
-        height: 388
+        x: 146
+        y: 624
+        width: 184
+        height: 184
       alignment: 9
-      pivot: {x: 0.55654764, y: 0.0077319588}
+      pivot: {x: 0.33695653, y: 0.010869565}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: bokkenCrown_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2276
-        width: 316
-        height: 440
+        x: 334
+        y: 624
+        width: 178
+        height: 184
       alignment: 9
-      pivot: {x: 0.5253165, y: 0.006818182}
+      pivot: {x: 0.3483146, y: 0.013586956}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: bokkenCrown_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 716
-        width: 372
-        height: 364
+        x: 192
+        y: 818
+        width: 170
+        height: 182
       alignment: 9
-      pivot: {x: 0.34946236, y: 0.010989011}
+      pivot: {x: 0.3647059, y: 0.013736264}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: bokkenCrown_14
       rect:
         serializedVersion: 2
-        x: 568
-        y: 1104
-        width: 368
-        height: 368
+        x: 538
+        y: 818
+        width: 160
+        height: 178
       alignment: 9
-      pivot: {x: 0.33695653, y: 0.010869565}
+      pivot: {x: 0.3875, y: 0.011235955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,98 +458,10 @@ TextureImporter:
       name: bokkenCrown_15
       rect:
         serializedVersion: 2
-        x: 940
-        y: 1104
-        width: 356
-        height: 368
-      alignment: 9
-      pivot: {x: 0.3483146, y: 0.013586956}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cbe2e268677916f44a268d5cf96fbffe
-      internalID: 283481985
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenCrown_16
-      rect:
-        serializedVersion: 2
-        x: 380
-        y: 716
-        width: 340
-        height: 364
-      alignment: 9
-      pivot: {x: 0.3647059, y: 0.013736264}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1ab24808fa1f6e1428f5e95046fb99ab
-      internalID: -256546340
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenCrown_17
-      rect:
-        serializedVersion: 2
-        x: 724
-        y: 720
-        width: 328
-        height: 360
-      alignment: 9
-      pivot: {x: 0.37804878, y: 0.013888889}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b30c78f625e69e342ace562b7bae4248
-      internalID: 1123343704
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenCrown_18
-      rect:
-        serializedVersion: 2
-        x: 1056
-        y: 724
-        width: 320
-        height: 356
-      alignment: 9
-      pivot: {x: 0.3875, y: 0.011235955}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4b5b8cfeca402a4438730b83721bc894
-      internalID: -2079859768
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenCrown_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 360
-        width: 320
-        height: 352
+        x: 188
+        y: 1004
+        width: 160
+        height: 176
       alignment: 9
       pivot: {x: 0.3875, y: 0.0085227275}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9eacb616382a46945aa119210948bff4
-      internalID: -333786065
+      spriteID: 5026d25f3c2ead44b9009d74bfb4f955
+      internalID: 1027670518
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_20
+      name: bokkenCrown_16
       rect:
         serializedVersion: 2
-        x: 328
-        y: 360
-        width: 316
-        height: 352
+        x: 352
+        y: 1004
+        width: 158
+        height: 176
       alignment: 9
       pivot: {x: 0.39240506, y: 0.011363637}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 01f1e9481ee4133428e2f99cecb77337
-      internalID: 1338172733
+      spriteID: 3ea4d9286ef48c04a94d3b696f75b921
+      internalID: -571448707
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_21
+      name: bokkenCrown_17
       rect:
         serializedVersion: 2
-        x: 648
-        y: 360
-        width: 316
-        height: 352
+        x: 514
+        y: 1004
+        width: 158
+        height: 176
       alignment: 9
       pivot: {x: 0.39240506, y: 0.014204546}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ad003531538bed42934ed1db6abad65
-      internalID: 1099005632
+      spriteID: f0bb1ff7b32f06b44898a5a6c3e23eb0
+      internalID: -1126456624
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_22
+      name: bokkenCrown_18
       rect:
         serializedVersion: 2
-        x: 968
-        y: 360
-        width: 316
-        height: 352
-      alignment: 9
-      pivot: {x: 0.39240506, y: 0.017045455}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dd7f4aaf4f13cdc48a0a0ee685d35f48
-      internalID: -1853580523
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenCrown_23
-      rect:
-        serializedVersion: 2
-        x: 372
-        y: 8
-        width: 312
-        height: 348
+        x: 354
+        y: 1184
+        width: 156
+        height: 174
       alignment: 9
       pivot: {x: 0.3974359, y: 0.011494253}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92512d06e2dc2684bb3085672c370fbc
-      internalID: -70427210
+      spriteID: 11414a9076016384cad368dfa36d1471
+      internalID: 459984380
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_24
+      name: bokkenCrown_19
       rect:
         serializedVersion: 2
-        x: 688
-        y: 8
-        width: 324
-        height: 348
+        x: 188
+        y: 1184
+        width: 162
+        height: 174
       alignment: 9
       pivot: {x: 0.38271606, y: 0.01724138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62192cc1a817eb44ebb88e53d8d49835
-      internalID: -742708177
+      spriteID: 88d38409749db10499dcaf97ebaab51c
+      internalID: -799871732
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_25
+      name: bokkenCrown_20
       rect:
         serializedVersion: 2
-        x: 1384
-        y: 12
-        width: 344
-        height: 344
+        x: 514
+        y: 1184
+        width: 172
+        height: 172
       alignment: 9
       pivot: {x: 0.3604651, y: 0.008720931}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30f5cd124195e634db4f40260fcc5524
-      internalID: 1861826770
+      spriteID: 466a0f065ec369a45b80815f6a343fd5
+      internalID: -525098546
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_26
+      name: bokkenCrown_21
       rect:
         serializedVersion: 2
-        x: 1016
-        y: 8
-        width: 364
-        height: 348
+        x: 2
+        y: 1184
+        width: 182
+        height: 174
       alignment: 9
       pivot: {x: 0.33791208, y: 0.011494253}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f2e1fd2eb2933141b09251338145ebe
-      internalID: 1811637970
+      spriteID: 014b24ff1fa31f648bd45634cfbc9bb2
+      internalID: 125864173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_27
+      name: bokkenCrown_22
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 360
-        width: 368
-        height: 352
-      alignment: 9
-      pivot: {x: 0.33423913, y: 0.014204546}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 32a5bde0ecaaeb945a805b153db1752b
-      internalID: 1092504387
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenCrown_28
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 364
-        height: 352
+        x: 2
+        y: 1004
+        width: 182
+        height: 176
       alignment: 9
       pivot: {x: 0.33791208, y: 0.0085227275}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: abe0d35c8097e484d81f4a9cca055757
-      internalID: 759109023
+      spriteID: 409f56820b6b15e469eab7abf92a4ece
+      internalID: 1963524389
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_29
+      name: bokkenCrown_23
       rect:
         serializedVersion: 2
-        x: 1380
-        y: 724
-        width: 336
-        height: 356
+        x: 366
+        y: 818
+        width: 168
+        height: 178
       alignment: 9
       pivot: {x: 0.36607143, y: 0.008426966}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d891b7c51e9b6064e9aeaa4fd75a807c
-      internalID: 319929283
+      spriteID: a915190a0d562b64096168fbe8642353
+      internalID: 1617584012
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_30
+      name: bokkenCrown_24
       rect:
         serializedVersion: 2
-        x: 1300
-        y: 1104
-        width: 300
-        height: 368
+        x: 516
+        y: 624
+        width: 150
+        height: 184
       alignment: 9
       pivot: {x: 0.41, y: 0.013586956}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e4fd56bca0df5ba4f9fca0a55dadadd8
-      internalID: 1042961762
+      spriteID: 52d7370abee9dcd438bf958f488feba5
+      internalID: -1581496951
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_31
+      name: bokkenCrown_25
       rect:
         serializedVersion: 2
-        x: 284
-        y: 1092
-        width: 280
-        height: 380
+        x: 2
+        y: 624
+        width: 140
+        height: 190
       alignment: 9
       pivot: {x: 0.43571427, y: 0.007894737}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 58ffff48cd0e32140954303592644bfd
-      internalID: -177091460
+      spriteID: 151c8390a54d56547bcf0a30f1893b2e
+      internalID: -1418311133
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_32
+      name: bokkenCrown_26
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1084
-        width: 276
-        height: 388
-      alignment: 9
-      pivot: {x: 0.4456522, y: 0.010309278}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2b23f27424b3c2b4491f596e2e6bc7f2
-      internalID: 151698670
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bokkenCrown_33
-      rect:
-        serializedVersion: 2
-        x: 976
-        y: 1876
-        width: 272
-        height: 396
+        x: 318
+        y: 222
+        width: 136
+        height: 198
       alignment: 9
       pivot: {x: 0.47058824, y: 0.012626262}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ee00dbe7e6f480429a5ead66753048d
-      internalID: -1423372981
+      spriteID: 86505db1d196fe741a5f9930b33e0fd2
+      internalID: -829518965
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bokkenCrown_34
+      name: bokkenCrown_27
       rect:
         serializedVersion: 2
-        x: 352
-        y: 1872
-        width: 272
-        height: 400
+        x: 2
+        y: 222
+        width: 136
+        height: 200
       alignment: 9
       pivot: {x: 0.48897058, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,8 +734,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 16f16c65cc11503469ff3c201467e18e
-      internalID: 785008446
+      spriteID: 390a2c4f249f27e4192fc5f77a554a03
+      internalID: 381967367
       vertices: []
       indices: 
       edges: []
@@ -910,26 +769,19 @@ TextureImporter:
       bokkenCrown_12: 1626895016
       bokkenCrown_13: 840696963
       bokkenCrown_14: 1346724396
-      bokkenCrown_15: 283481985
-      bokkenCrown_16: -256546340
-      bokkenCrown_17: 1123343704
-      bokkenCrown_18: -2079859768
-      bokkenCrown_19: -333786065
-      bokkenCrown_20: 1338172733
-      bokkenCrown_21: 1099005632
-      bokkenCrown_22: -1853580523
-      bokkenCrown_23: -70427210
-      bokkenCrown_24: -742708177
-      bokkenCrown_25: 1861826770
-      bokkenCrown_26: 1811637970
-      bokkenCrown_27: 1092504387
-      bokkenCrown_28: 759109023
-      bokkenCrown_29: 319929283
-      bokkenCrown_30: 1042961762
-      bokkenCrown_31: -177091460
-      bokkenCrown_32: 151698670
-      bokkenCrown_33: -1423372981
-      bokkenCrown_34: 785008446
+      bokkenCrown_15: 1027670518
+      bokkenCrown_16: -571448707
+      bokkenCrown_17: -1126456624
+      bokkenCrown_18: 459984380
+      bokkenCrown_19: -799871732
+      bokkenCrown_20: -525098546
+      bokkenCrown_21: 125864173
+      bokkenCrown_22: 1963524389
+      bokkenCrown_23: 1617584012
+      bokkenCrown_24: -1581496951
+      bokkenCrown_25: -1418311133
+      bokkenCrown_26: -829518965
+      bokkenCrown_27: 381967367
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

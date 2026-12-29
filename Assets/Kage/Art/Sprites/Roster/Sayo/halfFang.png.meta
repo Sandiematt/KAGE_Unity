@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: halfFang_00
       rect:
         serializedVersion: 2
-        x: 2572
-        y: 2784
-        width: 376
-        height: 612
+        x: 1046
+        y: 364
+        width: 188
+        height: 306
       alignment: 9
       pivot: {x: 0.6369681, y: 0.0087418305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: halfFang_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2144
-        width: 396
-        height: 592
+        x: 2
+        y: 694
+        width: 198
+        height: 296
       alignment: 9
       pivot: {x: 0.5441919, y: 0.010726351}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: halfFang_02
       rect:
         serializedVersion: 2
-        x: 2356
-        y: 2172
-        width: 428
-        height: 564
+        x: 606
+        y: 994
+        width: 214
+        height: 276
       alignment: 9
-      pivot: {x: 0.49649534, y: 0.0059397165}
+      pivot: {x: 0.48247662, y: 0.009692029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: halfFang_03
       rect:
         serializedVersion: 2
-        x: 1188
-        y: 1588
-        width: 428
-        height: 552
+        x: 1458
+        y: 1274
+        width: 216
+        height: 270
       alignment: 9
-      pivot: {x: 0.48247662, y: 0.009692029}
+      pivot: {x: 0.47800925, y: 0.009907408}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: halfFang_04
       rect:
         serializedVersion: 2
-        x: 2968
-        y: 1040
-        width: 432
-        height: 540
+        x: 562
+        y: 1552
+        width: 220
+        height: 264
       alignment: 9
-      pivot: {x: 0.47800925, y: 0.009907408}
+      pivot: {x: 0.4875, y: 0.008238636}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: halfFang_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 500
-        width: 440
-        height: 528
+        x: 962
+        y: 1552
+        width: 222
+        height: 256
       alignment: 9
-      pivot: {x: 0.4875, y: 0.008238636}
+      pivot: {x: 0.4921171, y: 0.0065429686}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: halfFang_06
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 516
-        width: 444
-        height: 512
+        x: 1366
+        y: 1552
+        width: 224
+        height: 248
       alignment: 9
-      pivot: {x: 0.4921171, y: 0.0065429686}
+      pivot: {x: 0.49441963, y: 0.01078629}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: halfFang_07
       rect:
         serializedVersion: 2
-        x: 2780
-        y: 524
-        width: 448
-        height: 504
+        x: 1594
+        y: 1552
+        width: 222
+        height: 246
       alignment: 9
-      pivot: {x: 0.49441963, y: 0.01061508}
+      pivot: {x: 0.48986486, y: 0.010873984}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: halfFang_08
       rect:
         serializedVersion: 2
-        x: 3232
-        y: 532
-        width: 448
-        height: 496
+        x: 900
+        y: 1824
+        width: 214
+        height: 244
       alignment: 9
-      pivot: {x: 0.49441963, y: 0.01078629}
+      pivot: {x: 0.47313085, y: 0.008913934}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: halfFang_09
       rect:
         serializedVersion: 2
-        x: 3684
-        y: 536
-        width: 444
-        height: 492
+        x: 224
+        y: 1824
+        width: 214
+        height: 246
       alignment: 9
-      pivot: {x: 0.48986486, y: 0.010873984}
+      pivot: {x: 0.4661215, y: 0.012906504}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: halfFang_10
       rect:
         serializedVersion: 2
-        x: 444
-        y: 8
-        width: 436
-        height: 488
+        x: 2
+        y: 1824
+        width: 218
+        height: 246
       alignment: 9
-      pivot: {x: 0.48279816, y: 0.008913934}
+      pivot: {x: 0.47591743, y: 0.012906504}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: halfFang_11
       rect:
         serializedVersion: 2
-        x: 884
-        y: 8
-        width: 428
-        height: 488
+        x: 674
+        y: 1824
+        width: 222
+        height: 244
       alignment: 9
-      pivot: {x: 0.47313085, y: 0.008913934}
+      pivot: {x: 0.48536035, y: 0.006864754}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: halfFang_12
       rect:
         serializedVersion: 2
-        x: 4132
-        y: 536
-        width: 428
-        height: 492
+        x: 442
+        y: 1824
+        width: 228
+        height: 244
       alignment: 9
-      pivot: {x: 0.4661215, y: 0.012906504}
+      pivot: {x: 0.49671054, y: 0.013012295}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: halfFang_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 436
-        height: 492
+        x: 1118
+        y: 1824
+        width: 230
+        height: 242
       alignment: 9
-      pivot: {x: 0.47591743, y: 0.012906504}
+      pivot: {x: 0.50326085, y: 0.011053719}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: halfFang_14
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 8
-        width: 444
-        height: 488
+        x: 1352
+        y: 1824
+        width: 232
+        height: 240
       alignment: 9
-      pivot: {x: 0.48536035, y: 0.006864754}
+      pivot: {x: 0.5096983, y: 0.013229167}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: halfFang_15
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 8
-        width: 448
-        height: 488
+        x: 1588
+        y: 1824
+        width: 228
+        height: 240
       alignment: 9
-      pivot: {x: 0.4921875, y: 0.008913934}
+      pivot: {x: 0.5142544, y: 0.013229167}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: halfFang_16
       rect:
         serializedVersion: 2
-        x: 2216
-        y: 8
-        width: 456
-        height: 488
+        x: 786
+        y: 1552
+        width: 172
+        height: 260
       alignment: 9
-      pivot: {x: 0.49671054, y: 0.013012295}
+      pivot: {x: 0.4752907, y: 0.010288461}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: halfFang_17
       rect:
         serializedVersion: 2
-        x: 2676
-        y: 12
-        width: 460
-        height: 484
+        x: 1188
+        y: 1552
+        width: 174
+        height: 256
       alignment: 9
-      pivot: {x: 0.50326085, y: 0.011053719}
+      pivot: {x: 0.4841954, y: 0.012402344}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: halfFang_18
       rect:
         serializedVersion: 2
-        x: 3140
-        y: 16
-        width: 464
-        height: 480
+        x: 824
+        y: 994
+        width: 172
+        height: 276
       alignment: 9
-      pivot: {x: 0.5096983, y: 0.013229167}
+      pivot: {x: 0.54505813, y: 0.009692029}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: halfFang_19
       rect:
         serializedVersion: 2
-        x: 3608
-        y: 16
-        width: 456
-        height: 480
+        x: 314
+        y: 1274
+        width: 306
+        height: 274
       alignment: 9
-      pivot: {x: 0.5142544, y: 0.013229167}
+      pivot: {x: 0.34558824, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: halfFang_20
       rect:
         serializedVersion: 2
-        x: 4068
-        y: 24
-        width: 440
-        height: 472
+        x: 502
+        y: 694
+        width: 300
+        height: 288
       alignment: 9
-      pivot: {x: 0.52840906, y: 0.011334746}
+      pivot: {x: 0.37583333, y: 0.007552083}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: halfFang_21
       rect:
         serializedVersion: 2
-        x: 1044
-        y: 508
-        width: 344
-        height: 520
+        x: 204
+        y: 694
+        width: 294
+        height: 292
       alignment: 9
-      pivot: {x: 0.4752907, y: 0.010288461}
+      pivot: {x: 0.4005102, y: 0.009160959}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: halfFang_22
       rect:
         serializedVersion: 2
-        x: 2428
-        y: 516
-        width: 348
-        height: 512
+        x: 1420
+        y: 364
+        width: 268
+        height: 302
       alignment: 9
-      pivot: {x: 0.4841954, y: 0.012402344}
+      pivot: {x: 0.45242536, y: 0.010513245}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: halfFang_23
       rect:
         serializedVersion: 2
-        x: 1620
-        y: 1588
-        width: 344
-        height: 552
+        x: 1290
+        y: 2
+        width: 240
+        height: 334
       alignment: 9
-      pivot: {x: 0.54505813, y: 0.009692029}
+      pivot: {x: 0.521875, y: 0.00501497}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: halfFang_24
       rect:
         serializedVersion: 2
-        x: 3168
-        y: 1592
-        width: 612
-        height: 548
+        x: 2
+        y: 2
+        width: 248
+        height: 358
       alignment: 9
-      pivot: {x: 0.34558824, y: 0.0061131385}
+      pivot: {x: 0.54939514, y: 0.008868715}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: halfFang_25
       rect:
         serializedVersion: 2
-        x: 2788
-        y: 2172
-        width: 608
-        height: 564
+        x: 512
+        y: 2
+        width: 252
+        height: 344
       alignment: 9
-      pivot: {x: 0.35773027, y: 0.0059397165}
+      pivot: {x: 0.5644841, y: 0.0077761626}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: halfFang_26
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 2160
-        width: 600
-        height: 576
+        x: 1030
+        y: 2
+        width: 256
+        height: 336
       alignment: 9
-      pivot: {x: 0.37583333, y: 0.007552083}
+      pivot: {x: 0.5673828, y: 0.004985119}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,186 +722,10 @@ TextureImporter:
       name: halfFang_27
       rect:
         serializedVersion: 2
-        x: 772
-        y: 2152
-        width: 588
-        height: 584
-      alignment: 9
-      pivot: {x: 0.4005102, y: 0.009160959}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8fb8868693bb9884589edda5be8a4f9a
-      internalID: -844690717
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_28
-      rect:
-        serializedVersion: 2
-        x: 3700
-        y: 2792
-        width: 536
-        height: 604
-      alignment: 9
-      pivot: {x: 0.45242536, y: 0.010513245}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9873f0b04a37511458fa6d1a7b336804
-      internalID: 219233551
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_29
-      rect:
-        serializedVersion: 2
-        x: 3052
-        y: 3448
-        width: 480
-        height: 668
-      alignment: 9
-      pivot: {x: 0.521875, y: 0.00501497}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ece90a792e8a42246b410d6da99ccd6e
-      internalID: 84129296
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_30
-      rect:
-        serializedVersion: 2
-        x: 1016
-        y: 3408
-        width: 488
-        height: 708
-      alignment: 9
-      pivot: {x: 0.5317623, y: 0.0047316384}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 41ad7e350c3905f428c86c00a4783a34
-      internalID: 1410945204
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3400
-        width: 496
-        height: 716
-      alignment: 9
-      pivot: {x: 0.54939514, y: 0.008868715}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cdf5cd3a63287f0419c23542da62dd55
-      internalID: -290489654
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_32
-      rect:
-        serializedVersion: 2
-        x: 1508
-        y: 3428
-        width: 504
-        height: 688
-      alignment: 9
-      pivot: {x: 0.5644841, y: 0.0077761626}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ecf5cf15daed69b47bbe29e1bdd352a7
-      internalID: 1020137427
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_33
-      rect:
-        serializedVersion: 2
-        x: 2536
-        y: 3444
-        width: 512
-        height: 672
-      alignment: 9
-      pivot: {x: 0.5673828, y: 0.004985119}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1016014b4d3567c488a0f94df5f64d8f
-      internalID: 1407451382
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_34
-      rect:
-        serializedVersion: 2
-        x: 3536
-        y: 3452
-        width: 516
-        height: 664
-      alignment: 9
-      pivot: {x: 0.5707364, y: 0.009563253}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3cef81446178b0c44a1e99f058273b0d
-      internalID: -382502208
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_35
-      rect:
-        serializedVersion: 2
-        x: 4056
-        y: 3460
-        width: 520
-        height: 656
+        x: 1534
+        y: 2
+        width: 260
+        height: 328
       alignment: 9
       pivot: {x: 0.57019234, y: 0.0081554875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c347a020520485242a6fdc86d02e3a51
-      internalID: 1213179206
+      spriteID: 1a34f288629cd5e4b8ba564f72b5394e
+      internalID: -1390347757
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_36
+      name: halfFang_28
       rect:
         serializedVersion: 2
-        x: 504
-        y: 2744
-        width: 524
-        height: 652
+        x: 2
+        y: 364
+        width: 262
+        height: 326
       alignment: 9
       pivot: {x: 0.5696565, y: 0.008205522}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 673068c8ed38d53459b4b51aa0bde080
-      internalID: 916489531
+      spriteID: 24eae876f2119f946ae51e85cbdf255b
+      internalID: -846589737
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_37
+      name: halfFang_29
       rect:
         serializedVersion: 2
-        x: 2016
-        y: 3436
-        width: 516
-        height: 680
+        x: 768
+        y: 2
+        width: 258
+        height: 340
       alignment: 9
       pivot: {x: 0.5687984, y: 0.007867647}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6619b040a0b6ebf4783fe90e8f50f7ef
-      internalID: 1059643727
+      spriteID: d0bc5ca0120c3ea46b0d6b0120b2504e
+      internalID: 1744917572
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_38
+      name: halfFang_30
       rect:
         serializedVersion: 2
-        x: 504
-        y: 3404
-        width: 508
-        height: 712
+        x: 254
+        y: 2
+        width: 254
+        height: 356
       alignment: 9
       pivot: {x: 0.56200784, y: 0.00891854}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fbddbc1b131ede242b43c5a3f45bfd6b
-      internalID: 2106784455
+      spriteID: 153682e30a349de42a9bbf013fe3b640
+      internalID: 241378700
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_39
+      name: halfFang_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2740
-        width: 496
-        height: 656
-      alignment: 9
-      pivot: {x: 0.53125, y: 0.0081554875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bf1ba5b6e6412db4793d3dfa6b2a0f92
-      internalID: -265284300
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_40
-      rect:
-        serializedVersion: 2
-        x: 3784
-        y: 1592
-        width: 640
-        height: 548
+        x: 1000
+        y: 994
+        width: 320
+        height: 274
       alignment: 9
       pivot: {x: 0.38359374, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ba8e0a3934f5da74bb409c4eaf6d59a6
-      internalID: 35680097
+      spriteID: de194559537fb1a4491f419bb884ef73
+      internalID: 1177621683
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_41
+      name: halfFang_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1032
-        width: 640
-        height: 548
+        x: 1324
+        y: 994
+        width: 320
+        height: 274
       alignment: 9
       pivot: {x: 0.36640626, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ddccffa885e1c0346a662ed1b66ee94a
-      internalID: 694893604
+      spriteID: bfbcaeadd236bf54286ff6bbf5f98de3
+      internalID: 310144535
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_42
+      name: halfFang_33
       rect:
         serializedVersion: 2
-        x: 648
-        y: 1032
-        width: 636
-        height: 548
-      alignment: 9
-      pivot: {x: 0.36084905, y: 0.011587591}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: deefadea83d0d7b418a5e2c096c1b07f
-      internalID: -841741659
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_43
-      rect:
-        serializedVersion: 2
-        x: 1908
-        y: 1036
-        width: 628
-        height: 544
+        x: 624
+        y: 1274
+        width: 314
+        height: 272
       alignment: 9
       pivot: {x: 0.36066878, y: 0.009834559}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fcb8b4c3576ada54382661281e24490c
-      internalID: 2017189176
+      spriteID: 305f2c02ecdc441409f6bef4c8d7187b
+      internalID: 1257406861
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_44
+      name: halfFang_34
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 1032
-        width: 616
-        height: 548
+        x: 2
+        y: 1274
+        width: 308
+        height: 274
       alignment: 9
       pivot: {x: 0.3612013, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1957658e2b8a63342849be002da6b189
-      internalID: 952995967
+      spriteID: 9b3a98197226bf1418438e275bdbfe17
+      internalID: 664181162
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_45
+      name: halfFang_35
       rect:
         serializedVersion: 2
-        x: 1968
-        y: 1588
-        width: 608
-        height: 552
+        x: 2
+        y: 994
+        width: 304
+        height: 276
       alignment: 9
       pivot: {x: 0.36101973, y: 0.0060688406}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c501423d0e4b6164db793dc48bc2a342
-      internalID: -1292535083
+      spriteID: 2586d1520a4207a49adf7a520df8b518
+      internalID: -452450561
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_46
+      name: halfFang_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1584
-        width: 596
-        height: 556
+        x: 1506
+        y: 694
+        width: 298
+        height: 278
       alignment: 9
       pivot: {x: 0.36996645, y: 0.0060251798}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 355e6d7e0a38bb748a07e7f3b8e1c45d
-      internalID: 76043052
+      spriteID: ce811b334cb6f4642bc9359abfc041c9
+      internalID: -1127171943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_47
+      name: halfFang_37
       rect:
         serializedVersion: 2
-        x: 3400
-        y: 2176
-        width: 588
-        height: 560
+        x: 1002
+        y: 694
+        width: 294
+        height: 280
       alignment: 9
       pivot: {x: 0.3818027, y: 0.011339285}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfbd2b8bddaf15e44b64a2bff44226f0
-      internalID: 336182298
+      spriteID: b8082b3cab2ad734cb987ead1c2128e3
+      internalID: -1081143704
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_48
+      name: halfFang_38
       rect:
         serializedVersion: 2
-        x: 604
-        y: 1584
-        width: 580
-        height: 556
-      alignment: 9
-      pivot: {x: 0.39913794, y: 0.0060251798}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bb8c7c2779548ab4485c1a9eb17b5120
-      internalID: -922721465
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_49
-      rect:
-        serializedVersion: 2
-        x: 2580
-        y: 1588
-        width: 584
-        height: 552
+        x: 310
+        y: 994
+        width: 292
+        height: 276
       alignment: 9
       pivot: {x: 0.41181508, y: 0.011503623}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85196113687e7bd44803d5154ae5bae5
-      internalID: 1222594654
+      spriteID: 45572cfb1435eee4dbe57377e1b59ee3
+      internalID: 1863269970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_50
+      name: halfFang_39
       rect:
         serializedVersion: 2
-        x: 3404
-        y: 1040
-        width: 592
-        height: 540
+        x: 1158
+        y: 1274
+        width: 296
+        height: 270
       alignment: 9
       pivot: {x: 0.4197635, y: 0.009907408}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b8cd8055790dfd4da187bc0bddd825d
-      internalID: 1420261086
+      spriteID: fc2d8901fba361e4a92e4065d1ed8652
+      internalID: 177766915
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_51
+      name: halfFang_40
       rect:
         serializedVersion: 2
-        x: 448
-        y: 500
-        width: 592
-        height: 528
+        x: 262
+        y: 1552
+        width: 296
+        height: 264
       alignment: 9
       pivot: {x: 0.42989865, y: 0.010132575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,42 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 66dff52003abdae46b63bee888c68d05
-      internalID: 1780980728
+      spriteID: a55e46f80f11ca8438b578280df7508c
+      internalID: -1974381195
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_52
+      name: halfFang_41
       rect:
         serializedVersion: 2
-        x: 1392
-        y: 508
-        width: 584
-        height: 520
-      alignment: 9
-      pivot: {x: 0.44092464, y: 0.008365384}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 347617ef391b50249b6ca96234f11abc
-      internalID: -1835592838
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_53
-      rect:
-        serializedVersion: 2
-        x: 4000
-        y: 1044
-        width: 512
-        height: 536
+        x: 2
+        y: 1552
+        width: 256
+        height: 268
       alignment: 9
       pivot: {x: 0.4951172, y: 0.011847015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4431913966d3bc4787787c4f9224667
-      internalID: 1869278497
+      spriteID: c09f5475d7a184c4381f7b66a47200a9
+      internalID: -587839012
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_54
+      name: halfFang_42
       rect:
         serializedVersion: 2
-        x: 2540
-        y: 1036
-        width: 424
-        height: 544
+        x: 942
+        y: 1274
+        width: 212
+        height: 272
       alignment: 9
       pivot: {x: 0.5813679, y: 0.0061580883}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d53222b5904c6254c8754223f83ad037
-      internalID: 179341123
+      spriteID: 5c3dd7396f968a840ad0a266b5e1adec
+      internalID: 1718809844
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_55
+      name: halfFang_43
       rect:
         serializedVersion: 2
-        x: 3992
-        y: 2176
-        width: 404
-        height: 560
+        x: 1300
+        y: 694
+        width: 202
+        height: 280
       alignment: 9
       pivot: {x: 0.59529704, y: 0.007767857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f14845453edd1541b25e9565a9d823a
-      internalID: -1955478467
+      spriteID: aa81b66b0252a8e4c953881db2188ead
+      internalID: 1594089061
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_56
+      name: halfFang_44
       rect:
         serializedVersion: 2
-        x: 1968
-        y: 2164
-        width: 384
-        height: 572
+        x: 806
+        y: 694
+        width: 192
+        height: 286
       alignment: 9
       pivot: {x: 0.61328125, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 525bde6c839e9b744a240ba525d03e6a
-      internalID: -843096577
+      spriteID: 11aabf2007b770b499e7b32088a94c36
+      internalID: -1507649384
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_57
+      name: halfFang_45
       rect:
         serializedVersion: 2
-        x: 404
-        y: 2144
-        width: 364
-        height: 592
-      alignment: 9
-      pivot: {x: 0.635989, y: 0.010726351}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4d1d5812d4b74044ca595af9f5a0bae2
-      internalID: 1612011994
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_58
-      rect:
-        serializedVersion: 2
-        x: 3340
-        y: 2788
-        width: 356
-        height: 608
+        x: 1238
+        y: 364
+        width: 178
+        height: 304
       alignment: 9
       pivot: {x: 0.63904494, y: 0.010444079}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b229fe0aa74ad245af6f37ec58610d1
-      internalID: 929333277
+      spriteID: f453b46deb1fc5a4e9f56667a110245d
+      internalID: -571773759
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_59
+      name: halfFang_46
       rect:
         serializedVersion: 2
-        x: 2196
-        y: 2780
-        width: 372
-        height: 616
+        x: 660
+        y: 364
+        width: 186
+        height: 308
       alignment: 9
       pivot: {x: 0.5981183, y: 0.0086850645}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6dd15d6671f8f6849b05093a6854e439
-      internalID: 339686682
+      spriteID: 23c764af86d66f3458bd4c02fc91e2df
+      internalID: -117618244
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_60
+      name: halfFang_47
       rect:
         serializedVersion: 2
-        x: 1032
-        y: 2764
-        width: 380
-        height: 632
+        x: 466
+        y: 364
+        width: 190
+        height: 316
       alignment: 9
       pivot: {x: 0.60921055, y: 0.010047468}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0123e9fa360022d4ca4c50ac9b115eb1
-      internalID: -150537274
+      spriteID: d3b866c1a24e73d4096e008fe6bd245f
+      internalID: -1057890891
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_61
+      name: halfFang_48
       rect:
         serializedVersion: 2
-        x: 1416
-        y: 2764
-        width: 388
-        height: 632
+        x: 268
+        y: 364
+        width: 194
+        height: 316
       alignment: 9
       pivot: {x: 0.6224227, y: 0.0084651895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,42 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 229e71bb6b1f9b248819237b184ea306
-      internalID: 153483909
+      spriteID: 767011df5b324a646bf58349fedb01f3
+      internalID: 1117895919
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: halfFang_62
+      name: halfFang_49
       rect:
         serializedVersion: 2
-        x: 1808
-        y: 2772
-        width: 384
-        height: 624
-      alignment: 9
-      pivot: {x: 0.63411456, y: 0.008573718}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b7a8ec9e2fb257c48abcbed86e54aaab
-      internalID: -1416449621
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: halfFang_63
-      rect:
-        serializedVersion: 2
-        x: 2952
-        y: 2784
-        width: 384
-        height: 612
+        x: 850
+        y: 364
+        width: 192
+        height: 306
       alignment: 9
       pivot: {x: 0.63151044, y: 0.0087418305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,8 +1218,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a1bb96d9811f6f4b9c61282e7a5b6b0
-      internalID: 82429411
+      spriteID: 017ca36ded2e7864d9791829a604d8e7
+      internalID: -2098863163
       vertices: []
       indices: 
       edges: []
@@ -1560,43 +1265,29 @@ TextureImporter:
       halfFang_24: -1672948953
       halfFang_25: 566500874
       halfFang_26: 2083546655
-      halfFang_27: -844690717
-      halfFang_28: 219233551
-      halfFang_29: 84129296
-      halfFang_30: 1410945204
-      halfFang_31: -290489654
-      halfFang_32: 1020137427
-      halfFang_33: 1407451382
-      halfFang_34: -382502208
-      halfFang_35: 1213179206
-      halfFang_36: 916489531
-      halfFang_37: 1059643727
-      halfFang_38: 2106784455
-      halfFang_39: -265284300
-      halfFang_40: 35680097
-      halfFang_41: 694893604
-      halfFang_42: -841741659
-      halfFang_43: 2017189176
-      halfFang_44: 952995967
-      halfFang_45: -1292535083
-      halfFang_46: 76043052
-      halfFang_47: 336182298
-      halfFang_48: -922721465
-      halfFang_49: 1222594654
-      halfFang_50: 1420261086
-      halfFang_51: 1780980728
-      halfFang_52: -1835592838
-      halfFang_53: 1869278497
-      halfFang_54: 179341123
-      halfFang_55: -1955478467
-      halfFang_56: -843096577
-      halfFang_57: 1612011994
-      halfFang_58: 929333277
-      halfFang_59: 339686682
-      halfFang_60: -150537274
-      halfFang_61: 153483909
-      halfFang_62: -1416449621
-      halfFang_63: 82429411
+      halfFang_27: -1390347757
+      halfFang_28: -846589737
+      halfFang_29: 1744917572
+      halfFang_30: 241378700
+      halfFang_31: 1177621683
+      halfFang_32: 310144535
+      halfFang_33: 1257406861
+      halfFang_34: 664181162
+      halfFang_35: -452450561
+      halfFang_36: -1127171943
+      halfFang_37: -1081143704
+      halfFang_38: 1863269970
+      halfFang_39: 177766915
+      halfFang_40: -1974381195
+      halfFang_41: -587839012
+      halfFang_42: 1718809844
+      halfFang_43: 1594089061
+      halfFang_44: -1507649384
+      halfFang_45: -571773759
+      halfFang_46: -117618244
+      halfFang_47: -1057890891
+      halfFang_48: 1117895919
+      halfFang_49: -2098863163
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

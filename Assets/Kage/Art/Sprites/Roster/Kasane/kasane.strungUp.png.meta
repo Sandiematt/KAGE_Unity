@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kasane.strungUp_00
       rect:
         serializedVersion: 2
-        x: 1532
-        y: 1296
-        width: 480
-        height: 676
+        x: 340
+        y: 784
+        width: 240
+        height: 338
       alignment: 9
       pivot: {x: 0.5229167, y: 0.006065089}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kasane.strungUp_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 624
-        width: 468
-        height: 664
+        x: 1174
+        y: 784
+        width: 234
+        height: 332
       alignment: 9
       pivot: {x: 0.49786323, y: 0.0106927715}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: kasane.strungUp_02
       rect:
         serializedVersion: 2
-        x: 2220
-        y: 656
-        width: 512
-        height: 632
+        x: 740
+        y: 1126
+        width: 258
+        height: 306
       alignment: 9
-      pivot: {x: 0.50390625, y: 0.011234177}
+      pivot: {x: 0.498062, y: 0.0066993465}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: kasane.strungUp_03
       rect:
         serializedVersion: 2
-        x: 596
-        y: 8
-        width: 516
-        height: 612
+        x: 1832
+        y: 1126
+        width: 254
+        height: 298
       alignment: 9
-      pivot: {x: 0.498062, y: 0.0066993465}
+      pivot: {x: 0.48818898, y: 0.010234899}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kasane.strungUp_04
       rect:
         serializedVersion: 2
-        x: 3364
-        y: 24
-        width: 508
-        height: 596
+        x: 2090
+        y: 1126
+        width: 254
+        height: 298
       alignment: 9
-      pivot: {x: 0.48818898, y: 0.010234899}
+      pivot: {x: 0.492126, y: 0.008557047}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kasane.strungUp_05
       rect:
         serializedVersion: 2
-        x: 3876
-        y: 24
-        width: 508
-        height: 596
+        x: 1572
+        y: 1126
+        width: 256
+        height: 298
       alignment: 9
-      pivot: {x: 0.492126, y: 0.008557047}
+      pivot: {x: 0.49023438, y: 0.0068791946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kasane.strungUp_06
       rect:
         serializedVersion: 2
-        x: 4388
-        y: 24
-        width: 512
-        height: 596
+        x: 1290
+        y: 1126
+        width: 278
+        height: 302
       alignment: 9
-      pivot: {x: 0.49023438, y: 0.0068791946}
+      pivot: {x: 0.528777, y: 0.0067880796}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kasane.strungUp_07
       rect:
         serializedVersion: 2
-        x: 2828
-        y: 20
-        width: 532
-        height: 600
+        x: 1002
+        y: 1126
+        width: 284
+        height: 304
       alignment: 9
-      pivot: {x: 0.5131579, y: 0.0068333335}
+      pivot: {x: 0.5369718, y: 0.006743421}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kasane.strungUp_08
       rect:
         serializedVersion: 2
-        x: 2268
-        y: 16
-        width: 556
-        height: 604
+        x: 448
+        y: 1126
+        width: 288
+        height: 306
       alignment: 9
-      pivot: {x: 0.528777, y: 0.0067880796}
+      pivot: {x: 0.546875, y: 0.009967321}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: kasane.strungUp_09
       rect:
         serializedVersion: 2
-        x: 1696
-        y: 12
-        width: 568
-        height: 608
+        x: 2292
+        y: 784
+        width: 250
+        height: 312
       alignment: 9
-      pivot: {x: 0.5369718, y: 0.006743421}
+      pivot: {x: 0.478, y: 0.011378205}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: kasane.strungUp_10
       rect:
         serializedVersion: 2
-        x: 1116
-        y: 8
-        width: 576
-        height: 612
+        x: 2
+        y: 1126
+        width: 442
+        height: 310
       alignment: 9
-      pivot: {x: 0.546875, y: 0.009967321}
+      pivot: {x: 0.3280543, y: 0.0066129034}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: kasane.strungUp_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 588
-        height: 616
+        x: 1844
+        y: 784
+        width: 444
+        height: 316
       alignment: 9
-      pivot: {x: 0.5527211, y: 0.011525974}
+      pivot: {x: 0.3355856, y: 0.0080696205}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: kasane.strungUp_12
       rect:
         serializedVersion: 2
-        x: 3628
-        y: 664
-        width: 500
-        height: 624
+        x: 1412
+        y: 784
+        width: 428
+        height: 328
       alignment: 9
-      pivot: {x: 0.478, y: 0.011378205}
+      pivot: {x: 0.36915886, y: 0.010823171}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: kasane.strungUp_13
       rect:
         serializedVersion: 2
-        x: 4132
-        y: 668
-        width: 884
-        height: 620
+        x: 1076
+        y: 2
+        width: 410
+        height: 362
       alignment: 9
-      pivot: {x: 0.3280543, y: 0.0066129034}
+      pivot: {x: 0.39634147, y: 0.008425415}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: kasane.strungUp_14
       rect:
         serializedVersion: 2
-        x: 2736
-        y: 656
-        width: 888
-        height: 632
+        x: 694
+        y: 2
+        width: 378
+        height: 404
       alignment: 9
-      pivot: {x: 0.3355856, y: 0.0080696205}
+      pivot: {x: 0.44444445, y: 0.008787129}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: kasane.strungUp_15
       rect:
         serializedVersion: 2
-        x: 1336
-        y: 644
-        width: 880
-        height: 644
+        x: 2
+        y: 2
+        width: 336
+        height: 432
       alignment: 9
-      pivot: {x: 0.34886363, y: 0.007919255}
+      pivot: {x: 0.51339287, y: 0.008217593}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: kasane.strungUp_16
       rect:
         serializedVersion: 2
-        x: 476
-        y: 632
-        width: 856
-        height: 656
+        x: 342
+        y: 2
+        width: 348
+        height: 410
       alignment: 9
-      pivot: {x: 0.36915886, y: 0.010823171}
+      pivot: {x: 0.49856323, y: 0.008658537}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,120 +502,10 @@ TextureImporter:
       name: kasane.strungUp_17
       rect:
         serializedVersion: 2
-        x: 2856
-        y: 2804
-        width: 820
-        height: 724
-      alignment: 9
-      pivot: {x: 0.39634147, y: 0.008425415}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e02c138972c873e4f8b73976a701a408
-      internalID: 1518926672
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.strungUp_18
-      rect:
-        serializedVersion: 2
-        x: 1380
-        y: 2720
-        width: 756
-        height: 808
-      alignment: 9
-      pivot: {x: 0.44444445, y: 0.008787129}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f24156f47e6415d4d9493fc05d4dc91b
-      internalID: -811358528
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.strungUp_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2664
-        width: 672
-        height: 864
-      alignment: 9
-      pivot: {x: 0.51339287, y: 0.008217593}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ebec213109ce87d4484bf31f284c6bc3
-      internalID: 1692524656
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.strungUp_20
-      rect:
-        serializedVersion: 2
-        x: 680
-        y: 2708
-        width: 696
-        height: 820
-      alignment: 9
-      pivot: {x: 0.49856323, y: 0.008658537}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0353445d398c0e8408580ebf8407bc44
-      internalID: 2140072723
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.strungUp_21
-      rect:
-        serializedVersion: 2
-        x: 2140
-        y: 2756
-        width: 712
-        height: 772
-      alignment: 9
-      pivot: {x: 0.49016854, y: 0.009196891}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fc8d89251d198c347bdda97535d2a254
-      internalID: -1119759958
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.strungUp_22
-      rect:
-        serializedVersion: 2
-        x: 3680
-        y: 2804
-        width: 720
-        height: 724
+        x: 1490
+        y: 2
+        width: 360
+        height: 362
       alignment: 9
       pivot: {x: 0.4861111, y: 0.00980663}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d5e4d68df0604b438f95689a5f4ca50
-      internalID: 512817152
+      spriteID: 04ec9c34985a11940baefbaa7eedb2a8
+      internalID: -168820186
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_23
+      name: kasane.strungUp_18
       rect:
         serializedVersion: 2
-        x: 4404
-        y: 2828
-        width: 712
-        height: 700
+        x: 1854
+        y: 2
+        width: 356
+        height: 350
       alignment: 9
       pivot: {x: 0.48174158, y: 0.007285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a64910b9c61d9c4889b0259bbb1c6cc
-      internalID: 1545479841
+      spriteID: 76d0d843bf39f6e4ba52bb2826792167
+      internalID: 137555981
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_24
+      name: kasane.strungUp_19
       rect:
         serializedVersion: 2
-        x: 3120
-        y: 1980
-        width: 700
-        height: 680
-      alignment: 9
-      pivot: {x: 0.4757143, y: 0.010441177}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0daf3549b2e96ab418bf297a1b838589
-      internalID: 328131543
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.strungUp_25
-      rect:
-        serializedVersion: 2
-        x: 4044
-        y: 1300
-        width: 688
-        height: 672
+        x: 584
+        y: 784
+        width: 344
+        height: 336
       alignment: 9
       pivot: {x: 0.46947673, y: 0.009077381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 550a9fc120e65e9419a810495fc803dc
-      internalID: -959447141
+      spriteID: bb0e4d954ccba6349ab07f3e647170b9
+      internalID: -772757096
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_26
+      name: kasane.strungUp_20
       rect:
         serializedVersion: 2
-        x: 2016
-        y: 1296
-        width: 672
-        height: 676
+        x: 2198
+        y: 438
+        width: 336
+        height: 338
       alignment: 9
       pivot: {x: 0.46130952, y: 0.010502959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f74b1f13df2fce4498968d77816c43fa
-      internalID: 255513003
+      spriteID: 2b90f04721d332246ac283f6587e6a54
+      internalID: 481554819
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_27
+      name: kasane.strungUp_21
       rect:
         serializedVersion: 2
-        x: 2692
-        y: 1296
-        width: 668
-        height: 676
+        x: 2
+        y: 784
+        width: 334
+        height: 338
       alignment: 9
       pivot: {x: 0.44461077, y: 0.009023668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af0a60ab198c37749853383331499209
-      internalID: -1360618651
+      spriteID: e643295f5597a574b90e6553150f28ea
+      internalID: 1274887069
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_28
+      name: kasane.strungUp_22
       rect:
         serializedVersion: 2
-        x: 3364
-        y: 1296
-        width: 676
-        height: 676
+        x: 1856
+        y: 438
+        width: 338
+        height: 338
       alignment: 9
       pivot: {x: 0.43343195, y: 0.009023668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7209f8ee1646d17468f63145d7973652
-      internalID: 2081399481
+      spriteID: a512b4e1006210d48a47f911b19eea0a
+      internalID: 984936897
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_29
+      name: kasane.strungUp_23
       rect:
         serializedVersion: 2
-        x: 3824
-        y: 1980
-        width: 660
-        height: 680
+        x: 1026
+        y: 438
+        width: 330
+        height: 340
       alignment: 9
       pivot: {x: 0.4348485, y: 0.010441177}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 37d9fac6ee27b7144bc741fe3a247954
-      internalID: 1683853886
+      spriteID: d5b98e8c7c7ea7d4f81dd5efa80fb366
+      internalID: -1717587361
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_30
+      name: kasane.strungUp_24
       rect:
         serializedVersion: 2
-        x: 4488
-        y: 1980
-        width: 628
-        height: 680
-      alignment: 9
-      pivot: {x: 0.4442675, y: 0.0060294117}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dc421ed88e545cd4a9b90757efad122e
-      internalID: 2002563925
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.strungUp_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1976
-        width: 588
-        height: 684
+        x: 2214
+        y: 2
+        width: 294
+        height: 342
       alignment: 9
       pivot: {x: 0.45918366, y: 0.008918129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d681309c080d964dada38a8dca3d255
-      internalID: -291416968
+      spriteID: 67e1526c700c0854aacbc75a962aa8fc
+      internalID: -641301078
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_32
+      name: kasane.strungUp_25
       rect:
         serializedVersion: 2
-        x: 596
-        y: 1976
-        width: 568
-        height: 684
+        x: 2
+        y: 438
+        width: 284
+        height: 342
       alignment: 9
       pivot: {x: 0.46126762, y: 0.010380117}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1da58855d9dd81f4585b515b76b02b57
-      internalID: -956371802
+      spriteID: 296da7f52d49f1c4fb02c8994bdd645d
+      internalID: -873140593
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_33
+      name: kasane.strungUp_26
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1292
-        width: 540
-        height: 680
-      alignment: 9
-      pivot: {x: 0.47037038, y: 0.0060294117}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2ee014dd50dac144ebc7643df5cf84b0
-      internalID: 1129264182
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.strungUp_34
-      rect:
-        serializedVersion: 2
-        x: 548
-        y: 1292
-        width: 504
-        height: 680
+        x: 1360
+        y: 438
+        width: 252
+        height: 340
       alignment: 9
       pivot: {x: 0.49007937, y: 0.008970588}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b8e78b2280620194c9ca31e59a6b7f42
-      internalID: -477489614
+      spriteID: 4f41937cc16be9d4a88080fe69b40004
+      internalID: 342134780
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_35
+      name: kasane.strungUp_27
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 1976
-        width: 480
-        height: 684
+        x: 542
+        y: 438
+        width: 240
+        height: 342
       alignment: 9
       pivot: {x: 0.50416666, y: 0.010380117}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 09c17de7bc7803a4296ba4b51e6e1ee5
-      internalID: 581896456
+      spriteID: 5a345484f72a63646a347ca0f53f291e
+      internalID: -1293489793
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_36
+      name: kasane.strungUp_28
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 1976
-        width: 472
-        height: 684
+        x: 786
+        y: 438
+        width: 236
+        height: 342
       alignment: 9
       pivot: {x: 0.50635594, y: 0.00745614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e065ac9e3f5c1f4fb8241273fc6c247
-      internalID: 1471045898
+      spriteID: a164511f1985f814c92e821185ac5105
+      internalID: -1290585753
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_37
+      name: kasane.strungUp_29
       rect:
         serializedVersion: 2
-        x: 2128
-        y: 1976
-        width: 496
-        height: 684
+        x: 290
+        y: 438
+        width: 248
+        height: 342
       alignment: 9
       pivot: {x: 0.48387095, y: 0.0059941523}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bfbdfa5f570171b438bfebbb6c1140ce
-      internalID: -1628046325
+      spriteID: 745b615670021104090663e4c8f84eff
+      internalID: -1775656128
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_38
+      name: kasane.strungUp_30
       rect:
         serializedVersion: 2
-        x: 2628
-        y: 1976
-        width: 488
-        height: 684
-      alignment: 9
-      pivot: {x: 0.49795082, y: 0.008918129}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9127ee37b2d520b46869ea9f2fe8740c
-      internalID: 2096076194
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kasane.strungUp_39
-      rect:
-        serializedVersion: 2
-        x: 1056
-        y: 1292
-        width: 472
-        height: 680
+        x: 1616
+        y: 438
+        width: 236
+        height: 340
       alignment: 9
       pivot: {x: 0.5190678, y: 0.010441177}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ff384feef09a574c97441f16530f07d
-      internalID: 384667662
+      spriteID: 98e95c951eb81eb429c656aadbaccd51
+      internalID: 1007809187
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kasane.strungUp_40
+      name: kasane.strungUp_31
       rect:
         serializedVersion: 2
-        x: 4736
-        y: 1300
-        width: 476
-        height: 672
+        x: 932
+        y: 784
+        width: 238
+        height: 336
       alignment: 9
       pivot: {x: 0.52100843, y: 0.0075892857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb1977a0bba8bf84d80917f02cea9a23
-      internalID: 931632615
+      spriteID: bc5ab756b27bb7542a6daab79588a49a
+      internalID: -995972377
       vertices: []
       indices: 
       edges: []
@@ -1044,30 +859,21 @@ TextureImporter:
       kasane.strungUp_14: 201294325
       kasane.strungUp_15: -158429879
       kasane.strungUp_16: -1695757801
-      kasane.strungUp_17: 1518926672
-      kasane.strungUp_18: -811358528
-      kasane.strungUp_19: 1692524656
-      kasane.strungUp_20: 2140072723
-      kasane.strungUp_21: -1119759958
-      kasane.strungUp_22: 512817152
-      kasane.strungUp_23: 1545479841
-      kasane.strungUp_24: 328131543
-      kasane.strungUp_25: -959447141
-      kasane.strungUp_26: 255513003
-      kasane.strungUp_27: -1360618651
-      kasane.strungUp_28: 2081399481
-      kasane.strungUp_29: 1683853886
-      kasane.strungUp_30: 2002563925
-      kasane.strungUp_31: -291416968
-      kasane.strungUp_32: -956371802
-      kasane.strungUp_33: 1129264182
-      kasane.strungUp_34: -477489614
-      kasane.strungUp_35: 581896456
-      kasane.strungUp_36: 1471045898
-      kasane.strungUp_37: -1628046325
-      kasane.strungUp_38: 2096076194
-      kasane.strungUp_39: 384667662
-      kasane.strungUp_40: 931632615
+      kasane.strungUp_17: -168820186
+      kasane.strungUp_18: 137555981
+      kasane.strungUp_19: -772757096
+      kasane.strungUp_20: 481554819
+      kasane.strungUp_21: 1274887069
+      kasane.strungUp_22: 984936897
+      kasane.strungUp_23: -1717587361
+      kasane.strungUp_24: -641301078
+      kasane.strungUp_25: -873140593
+      kasane.strungUp_26: 342134780
+      kasane.strungUp_27: -1293489793
+      kasane.strungUp_28: -1290585753
+      kasane.strungUp_29: -1775656128
+      kasane.strungUp_30: 1007809187
+      kasane.strungUp_31: -995972377
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

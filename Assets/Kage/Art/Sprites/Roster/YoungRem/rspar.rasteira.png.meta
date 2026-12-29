@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: rspar.rasteira_00
       rect:
         serializedVersion: 2
-        x: 544
-        y: 1192
-        width: 216
-        height: 396
+        x: 134
+        y: 2
+        width: 108
+        height: 198
       alignment: 9
       pivot: {x: 0.49537036, y: 0.015151516}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: rspar.rasteira_01
       rect:
         serializedVersion: 2
-        x: 1344
-        y: 1228
-        width: 208
-        height: 360
+        x: 670
+        y: 2
+        width: 104
+        height: 180
       alignment: 9
       pivot: {x: 0.48076922, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: rspar.rasteira_02
       rect:
         serializedVersion: 2
-        x: 1556
-        y: 1228
-        width: 252
-        height: 360
+        x: 540
+        y: 2
+        width: 126
+        height: 180
       alignment: 9
       pivot: {x: 0.46031746, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: rspar.rasteira_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 820
-        width: 328
-        height: 352
+        x: 2
+        y: 212
+        width: 196
+        height: 166
       alignment: 9
-      pivot: {x: 0.44207317, y: 0.011363637}
+      pivot: {x: 0.4642857, y: 0.018072288}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: rspar.rasteira_04
       rect:
         serializedVersion: 2
-        x: 336
-        y: 840
-        width: 392
-        height: 332
+        x: 368
+        y: 212
+        width: 208
+        height: 150
       alignment: 9
-      pivot: {x: 0.4642857, y: 0.018072288}
+      pivot: {x: 0.53125, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: rspar.rasteira_05
       rect:
         serializedVersion: 2
-        x: 1060
-        y: 872
-        width: 416
-        height: 300
+        x: 580
+        y: 212
+        width: 210
+        height: 140
       alignment: 9
-      pivot: {x: 0.53125, y: 0.016666668}
+      pivot: {x: 0.5642857, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: rspar.rasteira_06
       rect:
         serializedVersion: 2
-        x: 1480
-        y: 892
-        width: 420
-        height: 280
+        x: 2
+        y: 660
+        width: 236
+        height: 130
       alignment: 9
-      pivot: {x: 0.5642857, y: 0.014285714}
+      pivot: {x: 0.4957627, y: 0.015384615}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: rspar.rasteira_07
       rect:
         serializedVersion: 2
-        x: 1400
-        y: 552
-        width: 472
-        height: 264
+        x: 242
+        y: 660
+        width: 234
+        height: 130
       alignment: 9
-      pivot: {x: 0.53601694, y: 0.018939395}
+      pivot: {x: 0.48290598, y: 0.015384615}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: rspar.rasteira_08
       rect:
         serializedVersion: 2
-        x: 684
-        y: 8
-        width: 472
-        height: 260
+        x: 536
+        y: 382
+        width: 228
+        height: 132
       alignment: 9
-      pivot: {x: 0.4957627, y: 0.015384615}
+      pivot: {x: 0.4758772, y: 0.018939395}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: rspar.rasteira_09
       rect:
         serializedVersion: 2
-        x: 1160
-        y: 8
-        width: 468
-        height: 260
+        x: 2
+        y: 524
+        width: 222
+        height: 132
       alignment: 9
-      pivot: {x: 0.48290598, y: 0.015384615}
+      pivot: {x: 0.4707207, y: 0.018939395}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: rspar.rasteira_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 272
-        width: 456
-        height: 264
+        x: 228
+        y: 524
+        width: 214
+        height: 132
       alignment: 9
-      pivot: {x: 0.4758772, y: 0.018939395}
+      pivot: {x: 0.47196263, y: 0.018939395}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: rspar.rasteira_11
       rect:
         serializedVersion: 2
-        x: 464
-        y: 272
-        width: 444
-        height: 264
-      alignment: 9
-      pivot: {x: 0.4707207, y: 0.018939395}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2272bf5f0288a4c469f800043756f338
-      internalID: 1114141191
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.rasteira_12
-      rect:
-        serializedVersion: 2
-        x: 912
-        y: 272
-        width: 428
-        height: 264
-      alignment: 9
-      pivot: {x: 0.47196263, y: 0.018939395}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e6c2f5e8d4661f447af432fd2afae281
-      internalID: 486468986
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.rasteira_13
-      rect:
-        serializedVersion: 2
-        x: 1344
-        y: 272
-        width: 408
-        height: 264
-      alignment: 9
-      pivot: {x: 0.4730392, y: 0.011363637}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6a82c10374a641640b9ec4aa7930f9c2
-      internalID: 961945590
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.rasteira_14
-      rect:
-        serializedVersion: 2
-        x: 344
-        y: 548
-        width: 380
-        height: 268
+        x: 174
+        y: 382
+        width: 190
+        height: 134
       alignment: 9
       pivot: {x: 0.47894737, y: 0.018656716}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b64cb9972ae94b4b959646699beda55
-      internalID: 180018806
+      spriteID: 0b60bd4a37a419241a009c22c137e540
+      internalID: 909746642
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.rasteira_15
+      name: rspar.rasteira_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 336
-        height: 264
+        x: 446
+        y: 524
+        width: 168
+        height: 132
       alignment: 9
       pivot: {x: 0.4107143, y: 0.022727273}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25d0db63e2cfa0f4a933292867278c3e
-      internalID: 1024966816
+      spriteID: 3fd9e0b690b558c48a5023b242ce21d5
+      internalID: 2114127922
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.rasteira_16
+      name: rspar.rasteira_13
       rect:
         serializedVersion: 2
-        x: 728
-        y: 548
-        width: 328
-        height: 268
+        x: 368
+        y: 382
+        width: 164
+        height: 134
       alignment: 9
       pivot: {x: 0.39939025, y: 0.01119403}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d95d64d93ca2d54794bea0949b38563
-      internalID: -1092700190
+      spriteID: c82df798f248d564cbddcef25c415070
+      internalID: -1638792982
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.rasteira_17
+      name: rspar.rasteira_14
       rect:
         serializedVersion: 2
-        x: 1060
-        y: 548
-        width: 336
-        height: 268
-      alignment: 9
-      pivot: {x: 0.42559522, y: 0.02238806}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d23df22c61567dc4cbb9855c4dfdd86b
-      internalID: 1423848183
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.rasteira_18
-      rect:
-        serializedVersion: 2
-        x: 344
-        y: 4
-        width: 336
-        height: 264
+        x: 618
+        y: 524
+        width: 168
+        height: 132
       alignment: 9
       pivot: {x: 0.42857143, y: 0.015151516}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 159304ac1ece2a04192bdea50b1cebf9
-      internalID: 250383113
+      spriteID: 39a63ddc6d772ec4b863721acc3a1a28
+      internalID: 784151458
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.rasteira_19
+      name: rspar.rasteira_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 540
-        width: 336
-        height: 276
+        x: 2
+        y: 382
+        width: 168
+        height: 138
       alignment: 9
       pivot: {x: 0.4375, y: 0.018115941}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 237238e77a7018a47ad4e9c59e1507b8
-      internalID: 404306559
+      spriteID: 39bbaff695454064a91ad675dce1a30e
+      internalID: 256067857
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.rasteira_20
+      name: rspar.rasteira_16
       rect:
         serializedVersion: 2
-        x: 732
-        y: 844
-        width: 324
-        height: 328
+        x: 202
+        y: 212
+        width: 162
+        height: 164
       alignment: 9
       pivot: {x: 0.44753087, y: 0.0121951215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a973c19ee71d3ff438217a94abd64c00
-      internalID: -205501431
+      spriteID: 22ec080be7f34434799fdc0db85f9692
+      internalID: 2003340044
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.rasteira_21
+      name: rspar.rasteira_17
       rect:
         serializedVersion: 2
-        x: 764
-        y: 1204
-        width: 284
-        height: 384
+        x: 246
+        y: 2
+        width: 142
+        height: 192
       alignment: 9
       pivot: {x: 0.50352114, y: 0.015625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e31d2573c1ee0824c9c75856f1e326c3
-      internalID: -799680375
+      spriteID: 570bb1d5e69e67545a907f25c0fc0c8e
+      internalID: -111209422
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.rasteira_22
+      name: rspar.rasteira_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1176
-        width: 256
-        height: 412
+        x: 2
+        y: 2
+        width: 128
+        height: 206
       alignment: 9
       pivot: {x: 0.5390625, y: 0.014563107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c596b3245a4749489ac917c92e249a4
-      internalID: -813981203
+      spriteID: 419f820fb9f77b24f9cca1a869be4e0d
+      internalID: 1814371338
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.rasteira_23
+      name: rspar.rasteira_19
       rect:
         serializedVersion: 2
-        x: 264
-        y: 1188
-        width: 276
-        height: 400
-      alignment: 9
-      pivot: {x: 0.48913044, y: 0.0075}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 923a4be456b09b645a2ea17c95b3c7f9
-      internalID: 223142216
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.rasteira_24
-      rect:
-        serializedVersion: 2
-        x: 1052
-        y: 1212
-        width: 288
-        height: 376
+        x: 392
+        y: 2
+        width: 144
+        height: 188
       alignment: 9
       pivot: {x: 0.45833334, y: 0.007978723}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 170f82c2366d3fb478347ceb213f9f96
-      internalID: -1816783137
+      spriteID: 0e151813458bc574c8334578d1d06432
+      internalID: -326563819
       vertices: []
       indices: 
       edges: []
@@ -686,20 +589,15 @@ TextureImporter:
       rspar.rasteira_08: -1590632242
       rspar.rasteira_09: -1470397211
       rspar.rasteira_10: -1887689633
-      rspar.rasteira_11: 1114141191
-      rspar.rasteira_12: 486468986
-      rspar.rasteira_13: 961945590
-      rspar.rasteira_14: 180018806
-      rspar.rasteira_15: 1024966816
-      rspar.rasteira_16: -1092700190
-      rspar.rasteira_17: 1423848183
-      rspar.rasteira_18: 250383113
-      rspar.rasteira_19: 404306559
-      rspar.rasteira_20: -205501431
-      rspar.rasteira_21: -799680375
-      rspar.rasteira_22: -813981203
-      rspar.rasteira_23: 223142216
-      rspar.rasteira_24: -1816783137
+      rspar.rasteira_11: 909746642
+      rspar.rasteira_12: 2114127922
+      rspar.rasteira_13: -1638792982
+      rspar.rasteira_14: 784151458
+      rspar.rasteira_15: 256067857
+      rspar.rasteira_16: 2003340044
+      rspar.rasteira_17: -111209422
+      rspar.rasteira_18: 1814371338
+      rspar.rasteira_19: -326563819
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

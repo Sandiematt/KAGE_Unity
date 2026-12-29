@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: BackStep_00
       rect:
         serializedVersion: 2
-        x: 400
-        y: 1784
-        width: 392
-        height: 360
+        x: 2
+        y: 776
+        width: 196
+        height: 180
       alignment: 9
       pivot: {x: 0.48979592, y: 0.017222222}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: BackStep_01
       rect:
         serializedVersion: 2
-        x: 384
-        y: 704
-        width: 400
-        height: 348
+        x: 2
+        y: 1142
+        width: 200
+        height: 174
       alignment: 9
       pivot: {x: 0.4775, y: 0.017816093}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: BackStep_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 348
-        width: 400
-        height: 348
+        x: 2
+        y: 960
+        width: 198
+        height: 178
       alignment: 9
-      pivot: {x: 0.4675, y: 0.0120689655}
+      pivot: {x: 0.4570707, y: 0.01741573}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: BackStep_03
       rect:
         serializedVersion: 2
-        x: 392
-        y: 1420
-        width: 396
-        height: 356
+        x: 406
+        y: 588
+        width: 196
+        height: 182
       alignment: 9
-      pivot: {x: 0.4570707, y: 0.01741573}
+      pivot: {x: 0.44642857, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: BackStep_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1780
-        width: 392
-        height: 364
+        x: 192
+        y: 396
+        width: 194
+        height: 186
       alignment: 9
-      pivot: {x: 0.44642857, y: 0.011538462}
+      pivot: {x: 0.43814433, y: 0.011290323}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: BackStep_05
       rect:
         serializedVersion: 2
-        x: 380
-        y: 2900
-        width: 388
-        height: 372
+        x: 202
+        y: 202
+        width: 194
+        height: 188
       alignment: 9
-      pivot: {x: 0.43814433, y: 0.011290323}
+      pivot: {x: 0.4329897, y: 0.008510638}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: BackStep_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3276
-        width: 388
-        height: 376
+        x: 2
+        y: 202
+        width: 196
+        height: 190
       alignment: 9
-      pivot: {x: 0.4329897, y: 0.008510638}
+      pivot: {x: 0.43367347, y: 0.011052632}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: BackStep_07
       rect:
         serializedVersion: 2
-        x: 396
-        y: 3660
-        width: 392
-        height: 380
+        x: 200
+        y: 2
+        width: 196
+        height: 194
       alignment: 9
-      pivot: {x: 0.43367347, y: 0.011052632}
+      pivot: {x: 0.4362245, y: 0.013402062}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -292,11 +305,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 400
-        y: 4048
-        width: 392
-        height: 384
+        y: 2
+        width: 194
+        height: 192
       alignment: 9
-      pivot: {x: 0.4362245, y: 0.0109375}
+      pivot: {x: 0.44329897, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: BackStep_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4044
-        width: 392
-        height: 388
+        x: 400
+        y: 202
+        width: 194
+        height: 188
       alignment: 9
-      pivot: {x: 0.4362245, y: 0.013402062}
+      pivot: {x: 0.4458763, y: 0.011170213}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: BackStep_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3656
-        width: 388
-        height: 384
+        x: 2
+        y: 2
+        width: 194
+        height: 196
       alignment: 9
-      pivot: {x: 0.44329897, y: 0.008333334}
+      pivot: {x: 0.4484536, y: 0.015816327}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: BackStep_11
       rect:
         serializedVersion: 2
-        x: 396
-        y: 3276
-        width: 388
-        height: 376
-      alignment: 9
-      pivot: {x: 0.4458763, y: 0.011170213}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e80c3007c36e80e40ad68ea81b4df714
-      internalID: 412722187
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BackStep_12
-      rect:
-        serializedVersion: 2
-        x: 392
-        y: 4440
-        width: 388
-        height: 392
-      alignment: 9
-      pivot: {x: 0.4484536, y: 0.015816327}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fb131acb9de6204468979b319912238c
-      internalID: 427588237
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BackStep_13
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4436
-        width: 384
-        height: 396
-      alignment: 9
-      pivot: {x: 0.45572916, y: 0.010606061}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ee40ca5e107147b49b8dd917dbf89b55
-      internalID: 1164936023
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BackStep_14
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2896
-        width: 372
-        height: 376
+        x: 2
+        y: 396
+        width: 186
+        height: 188
       alignment: 9
       pivot: {x: 0.45967743, y: 0.011170213}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95e23cb43207f1f468735067509ee8f7
-      internalID: -2052828339
+      spriteID: 3f255aa8414af4540a38af9f8744144a
+      internalID: -350231581
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BackStep_15
+      name: BackStep_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1056
-        width: 360
-        height: 356
+        x: 204
+        y: 960
+        width: 180
+        height: 178
       alignment: 9
       pivot: {x: 0.46388888, y: 0.01741573}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bfbcbf2f699bd334dad15b77b86970a3
-      internalID: -701165101
+      spriteID: 80d5328dc9aa4e64da00f08e8fd71ead
+      internalID: -1509733043
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BackStep_16
+      name: BackStep_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 360
-        height: 340
+        x: 206
+        y: 1142
+        width: 180
+        height: 170
       alignment: 9
       pivot: {x: 0.46944445, y: 0.012352942}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: abf9d44ba265a7944b9df442c430067f
-      internalID: -1124012272
+      spriteID: 0cc49ed12c3e39645bfdaef1f3ebfcec
+      internalID: -718595236
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BackStep_17
+      name: BackStep_14
       rect:
         serializedVersion: 2
-        x: 368
-        y: 8
-        width: 368
-        height: 336
+        x: 390
+        y: 1142
+        width: 184
+        height: 168
       alignment: 9
       pivot: {x: 0.48369566, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 614df312d37a77b41b495884c0e483ed
-      internalID: -1775769998
+      spriteID: 3dfd23ce934676243ab367090debe268
+      internalID: -79897023
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BackStep_18
+      name: BackStep_15
       rect:
         serializedVersion: 2
-        x: 408
-        y: 352
-        width: 372
-        height: 344
-      alignment: 9
-      pivot: {x: 0.48655915, y: 0.015116279}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c636f3eb0e0f7fb4282d0b22972ede32
-      internalID: -1043387921
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BackStep_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 700
-        width: 376
-        height: 352
+        x: 388
+        y: 960
+        width: 188
+        height: 176
       alignment: 9
       pivot: {x: 0.48138297, y: 0.014772727}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 090807dabded1854a80e5795322c4aaa
-      internalID: -960890398
+      spriteID: bbae46b490200f649a3d8431ed11003c
+      internalID: 1687208885
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BackStep_20
+      name: BackStep_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1416
-        width: 384
-        height: 360
+        x: 202
+        y: 776
+        width: 192
+        height: 180
       alignment: 9
       pivot: {x: 0.48697916, y: 0.008888889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dcfd3e35c9bec644abb1363af3f73f2c
-      internalID: -1424448784
+      spriteID: f1b42c61d29938943bde2288fe604a71
+      internalID: -763827970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BackStep_21
+      name: BackStep_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2148
-        width: 384
-        height: 368
+        x: 210
+        y: 588
+        width: 192
+        height: 184
       alignment: 9
       pivot: {x: 0.48958334, y: 0.014130435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a30738c7420a884da7c5bf95d9c77c2
-      internalID: -645448501
+      spriteID: 6662a89047355d546a52d5ee64c9cca4
+      internalID: 1216254946
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BackStep_22
+      name: BackStep_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2520
-        width: 388
-        height: 372
+        x: 390
+        y: 396
+        width: 194
+        height: 186
       alignment: 9
       pivot: {x: 0.48195878, y: 0.013978494}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67ac66875c9e201449c975a44ba97a7a
-      internalID: -644687141
+      spriteID: efb2fd420d9193d44b572eda7a1e5e1d
+      internalID: -7413467
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BackStep_23
+      name: BackStep_19
       rect:
         serializedVersion: 2
-        x: 396
-        y: 2520
-        width: 400
-        height: 372
-      alignment: 9
-      pivot: {x: 0.4625, y: 0.011290323}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a79e650f7925eaa45ba0800c33a2d3d7
-      internalID: -333866633
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BackStep_24
-      rect:
-        serializedVersion: 2
-        x: 392
-        y: 2148
-        width: 408
-        height: 368
+        x: 2
+        y: 588
+        width: 204
+        height: 184
       alignment: 9
       pivot: {x: 0.44852942, y: 0.016847827}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aff1e7f00ec2af2419493e53f8d6a0f6
-      internalID: -2016039056
+      spriteID: 23335432ce6b3d249afa8e1e7ba79e54
+      internalID: -1925089556
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BackStep_25
+      name: BackStep_20
       rect:
         serializedVersion: 2
-        x: 368
-        y: 1056
-        width: 412
-        height: 356
+        x: 398
+        y: 776
+        width: 206
+        height: 178
       alignment: 9
       pivot: {x: 0.44174758, y: 0.011797753}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,8 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f6e874be10d79c44bb03f8fcb1062d8
-      internalID: 551496563
+      spriteID: 5839e6ec26ba9b24abe4163bfd049eb4
+      internalID: 613573254
       vertices: []
       indices: 
       edges: []
@@ -708,21 +611,16 @@ TextureImporter:
       BackStep_08: -886198645
       BackStep_09: -1255081958
       BackStep_10: -974449129
-      BackStep_11: 412722187
-      BackStep_12: 427588237
-      BackStep_13: 1164936023
-      BackStep_14: -2052828339
-      BackStep_15: -701165101
-      BackStep_16: -1124012272
-      BackStep_17: -1775769998
-      BackStep_18: -1043387921
-      BackStep_19: -960890398
-      BackStep_20: -1424448784
-      BackStep_21: -645448501
-      BackStep_22: -644687141
-      BackStep_23: -333866633
-      BackStep_24: -2016039056
-      BackStep_25: 551496563
+      BackStep_11: -350231581
+      BackStep_12: -1509733043
+      BackStep_13: -718595236
+      BackStep_14: -79897023
+      BackStep_15: 1687208885
+      BackStep_16: -763827970
+      BackStep_17: 1216254946
+      BackStep_18: -7413467
+      BackStep_19: -1925089556
+      BackStep_20: 613573254
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

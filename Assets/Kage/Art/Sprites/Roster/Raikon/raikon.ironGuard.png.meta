@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.ironGuard_00
       rect:
         serializedVersion: 2
-        x: 2184
-        y: 12
-        width: 440
-        height: 616
+        x: 868
+        y: 336
+        width: 220
+        height: 308
       alignment: 9
       pivot: {x: 0.47727272, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.ironGuard_01
       rect:
         serializedVersion: 2
-        x: 5584
-        y: 668
-        width: 444
-        height: 624
+        x: 2
+        y: 336
+        width: 222
+        height: 312
       alignment: 9
       pivot: {x: 0.4572072, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.ironGuard_02
       rect:
         serializedVersion: 2
-        x: 6032
-        y: 668
-        width: 424
-        height: 624
+        x: 1092
+        y: 336
+        width: 202
+        height: 308
       alignment: 9
-      pivot: {x: 0.4528302, y: 0.010576923}
+      pivot: {x: 0.48019803, y: 0.005844156}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.ironGuard_03
       rect:
         serializedVersion: 2
-        x: 2628
-        y: 12
-        width: 404
-        height: 616
+        x: 1504
+        y: 336
+        width: 188
+        height: 308
       alignment: 9
-      pivot: {x: 0.48019803, y: 0.005844156}
+      pivot: {x: 0.4973404, y: 0.005844156}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.ironGuard_04
       rect:
         serializedVersion: 2
-        x: 3036
-        y: 12
-        width: 376
-        height: 616
+        x: 2270
+        y: 2
+        width: 180
+        height: 320
       alignment: 9
-      pivot: {x: 0.4973404, y: 0.005844156}
+      pivot: {x: 0.50555557, y: 0.0071875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.ironGuard_05
       rect:
         serializedVersion: 2
-        x: 5220
-        y: 652
-        width: 360
-        height: 640
+        x: 376
+        y: 2
+        width: 176
+        height: 330
       alignment: 9
-      pivot: {x: 0.50555557, y: 0.0071875}
+      pivot: {x: 0.5113636, y: 0.0054545454}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.ironGuard_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 632
-        width: 352
-        height: 660
+        x: 736
+        y: 2
+        width: 172
+        height: 330
       alignment: 9
-      pivot: {x: 0.5113636, y: 0.0054545454}
+      pivot: {x: 0.53197676, y: 0.006969697}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.ironGuard_07
       rect:
         serializedVersion: 2
-        x: 360
-        y: 632
-        width: 344
-        height: 660
+        x: 556
+        y: 2
+        width: 176
+        height: 330
       alignment: 9
-      pivot: {x: 0.51744187, y: 0.0054545454}
+      pivot: {x: 0.53977275, y: 0.006969697}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.ironGuard_08
       rect:
         serializedVersion: 2
-        x: 708
-        y: 632
-        width: 344
-        height: 660
+        x: 192
+        y: 2
+        width: 180
+        height: 330
       alignment: 9
-      pivot: {x: 0.53197676, y: 0.006969697}
+      pivot: {x: 0.55, y: 0.008484849}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.ironGuard_09
       rect:
         serializedVersion: 2
-        x: 1056
-        y: 632
-        width: 352
-        height: 660
+        x: 2
+        y: 2
+        width: 186
+        height: 330
       alignment: 9
-      pivot: {x: 0.53977275, y: 0.006969697}
+      pivot: {x: 0.5483871, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.ironGuard_10
       rect:
         serializedVersion: 2
-        x: 1412
-        y: 632
-        width: 360
-        height: 660
+        x: 1688
+        y: 2
+        width: 188
+        height: 328
       alignment: 9
-      pivot: {x: 0.55, y: 0.008484849}
+      pivot: {x: 0.54521275, y: 0.0054878048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.ironGuard_11
       rect:
         serializedVersion: 2
-        x: 1776
-        y: 632
-        width: 372
-        height: 660
+        x: 1880
+        y: 2
+        width: 188
+        height: 328
       alignment: 9
-      pivot: {x: 0.5483871, y: 0.01}
+      pivot: {x: 0.54521275, y: 0.0054878048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.ironGuard_12
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 636
-        width: 376
-        height: 656
+        x: 912
+        y: 2
+        width: 190
+        height: 328
       alignment: 9
-      pivot: {x: 0.54521275, y: 0.0054878048}
+      pivot: {x: 0.54210526, y: 0.0054878048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.ironGuard_13
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 636
-        width: 376
-        height: 656
+        x: 1106
+        y: 2
+        width: 190
+        height: 328
       alignment: 9
-      pivot: {x: 0.54521275, y: 0.0054878048}
+      pivot: {x: 0.54210526, y: 0.0054878048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.ironGuard_14
       rect:
         serializedVersion: 2
-        x: 2912
-        y: 636
-        width: 376
-        height: 656
+        x: 1300
+        y: 2
+        width: 190
+        height: 328
       alignment: 9
-      pivot: {x: 0.54521275, y: 0.0054878048}
+      pivot: {x: 0.54210526, y: 0.0054878048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,10 +458,10 @@ TextureImporter:
       name: raikon.ironGuard_15
       rect:
         serializedVersion: 2
-        x: 3292
-        y: 636
-        width: 380
-        height: 656
+        x: 1494
+        y: 2
+        width: 190
+        height: 328
       alignment: 9
       pivot: {x: 0.54210526, y: 0.0054878048}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -467,76 +480,10 @@ TextureImporter:
       name: raikon.ironGuard_16
       rect:
         serializedVersion: 2
-        x: 3676
-        y: 636
-        width: 380
-        height: 656
-      alignment: 9
-      pivot: {x: 0.54210526, y: 0.0054878048}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 21c607ac0dd5dee47ade6553aeb7fafe
-      internalID: 1019214395
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ironGuard_17
-      rect:
-        serializedVersion: 2
-        x: 4060
-        y: 636
-        width: 380
-        height: 656
-      alignment: 9
-      pivot: {x: 0.54210526, y: 0.0054878048}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 15ddb29448469e946ac52e7361bf6f27
-      internalID: -1624912239
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ironGuard_18
-      rect:
-        serializedVersion: 2
-        x: 4444
-        y: 636
-        width: 380
-        height: 656
-      alignment: 9
-      pivot: {x: 0.54210526, y: 0.0054878048}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 857df7f27dd35e54e8059d7182ca3141
-      internalID: 2012245153
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ironGuard_19
-      rect:
-        serializedVersion: 2
-        x: 4828
-        y: 648
-        width: 388
-        height: 644
+        x: 2072
+        y: 2
+        width: 194
+        height: 322
       alignment: 9
       pivot: {x: 0.52835053, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bbac25b1fb479a9449fa4aa46ca509ec
-      internalID: -341856510
+      spriteID: 7cddc31682168bd42a81f9d99176b529
+      internalID: 95846440
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ironGuard_20
+      name: raikon.ironGuard_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 384
-        height: 624
+        x: 450
+        y: 336
+        width: 192
+        height: 312
       alignment: 9
       pivot: {x: 0.5338542, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf1b0379e4c00734a8fe149cf89d5dbc
-      internalID: -1842559393
+      spriteID: 8905bf9869066f04ba25f13efc13729c
+      internalID: -1439769194
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ironGuard_21
+      name: raikon.ironGuard_18
       rect:
         serializedVersion: 2
-        x: 4648
-        y: 24
-        width: 380
-        height: 604
+        x: 2112
+        y: 336
+        width: 190
+        height: 302
       alignment: 9
       pivot: {x: 0.53157896, y: 0.009271523}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5fd0b3b7365a6154ea0c312039dcd20f
-      internalID: -1795268761
+      spriteID: 969575c7d32542f4d9626ca92b787956
+      internalID: 2004381283
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ironGuard_22
+      name: raikon.ironGuard_19
       rect:
         serializedVersion: 2
-        x: 5032
-        y: 24
-        width: 372
-        height: 604
+        x: 2306
+        y: 336
+        width: 186
+        height: 302
       alignment: 9
       pivot: {x: 0.53494626, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa267e80426fbbe4e9c0d282fa138d2e
-      internalID: 1121414079
+      spriteID: 433fc329544394e44a4a89082570571c
+      internalID: -1605895321
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ironGuard_23
+      name: raikon.ironGuard_20
       rect:
         serializedVersion: 2
-        x: 5780
-        y: 28
-        width: 364
-        height: 600
+        x: 2496
+        y: 336
+        width: 182
+        height: 300
       alignment: 9
       pivot: {x: 0.53571427, y: 0.006}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fddeadb9ac52e404f92f265a634d86ea
-      internalID: -1611565404
+      spriteID: e917825c12c358f4b9275354809fe9f3
+      internalID: -4709784
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ironGuard_24
+      name: raikon.ironGuard_21
       rect:
         serializedVersion: 2
-        x: 5408
-        y: 24
-        width: 368
-        height: 604
-      alignment: 9
-      pivot: {x: 0.51902175, y: 0.010927152}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6c4ea5e1d7965fd49b9963431746ffb2
-      internalID: 1385933415
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ironGuard_25
-      rect:
-        serializedVersion: 2
-        x: 4260
-        y: 20
-        width: 384
-        height: 608
+        x: 1916
+        y: 336
+        width: 192
+        height: 304
       alignment: 9
       pivot: {x: 0.484375, y: 0.005921053}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc3335afc3664c941a5d6261dd52f3b5
-      internalID: -1245777629
+      spriteID: 96d1a96b083e99641bb7b7e3a4673c80
+      internalID: 59867818
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ironGuard_26
+      name: raikon.ironGuard_22
       rect:
         serializedVersion: 2
-        x: 3416
-        y: 12
-        width: 404
-        height: 616
+        x: 1298
+        y: 336
+        width: 202
+        height: 308
       alignment: 9
       pivot: {x: 0.4529703, y: 0.0074675325}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8e3c6f67fd9cd8b4da611d498f1ee320
-      internalID: -1978126154
+      spriteID: 75b0f5bcc58aee142951f77a2682467a
+      internalID: 115613543
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ironGuard_27
+      name: raikon.ironGuard_23
       rect:
         serializedVersion: 2
-        x: 392
-        y: 4
-        width: 436
-        height: 624
+        x: 228
+        y: 336
+        width: 218
+        height: 312
       alignment: 9
       pivot: {x: 0.41972476, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ae0a93ff13fbba409ccfa8bd075ddb7
-      internalID: 1320541663
+      spriteID: 5cbd4c625ee7c404d8e84f7bd3c8caa2
+      internalID: -1905857416
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ironGuard_28
+      name: raikon.ironGuard_24
       rect:
         serializedVersion: 2
-        x: 832
-        y: 4
-        width: 460
-        height: 624
+        x: 2454
+        y: 2
+        width: 230
+        height: 312
       alignment: 9
       pivot: {x: 0.4326087, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e19c5168b942984384b582b7f55f70b
-      internalID: -921879289
+      spriteID: 3c4cca2af69312b408eba6add3ba0fa2
+      internalID: 1373148149
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ironGuard_29
+      name: raikon.ironGuard_25
       rect:
         serializedVersion: 2
-        x: 1296
-        y: 4
-        width: 444
-        height: 624
-      alignment: 9
-      pivot: {x: 0.43693694, y: 0.010576923}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c5819ffcd5c08084a922f2930fff759b
-      internalID: 1320268427
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.ironGuard_30
-      rect:
-        serializedVersion: 2
-        x: 1744
-        y: 8
-        width: 436
-        height: 620
+        x: 646
+        y: 336
+        width: 218
+        height: 310
       alignment: 9
       pivot: {x: 0.45183486, y: 0.010645161}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4741152e59505334db6d1815172653cd
-      internalID: 1226935281
+      spriteID: 0afeac27d7b314f498407aea2f25ff5e
+      internalID: 2141742594
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.ironGuard_31
+      name: raikon.ironGuard_26
       rect:
         serializedVersion: 2
-        x: 3824
-        y: 16
-        width: 432
-        height: 612
+        x: 1696
+        y: 336
+        width: 216
+        height: 306
       alignment: 9
       pivot: {x: 0.47453704, y: 0.005882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,8 +712,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b9deb911e33060a42a8530b677ded7bf
-      internalID: 1885371508
+      spriteID: 6cf2eb8ad4876aa46bb5e43b4d0e2b37
+      internalID: -247657655
       vertices: []
       indices: 
       edges: []
@@ -845,22 +748,17 @@ TextureImporter:
       raikon.ironGuard_13: 1272207781
       raikon.ironGuard_14: -454894853
       raikon.ironGuard_15: 1325580315
-      raikon.ironGuard_16: 1019214395
-      raikon.ironGuard_17: -1624912239
-      raikon.ironGuard_18: 2012245153
-      raikon.ironGuard_19: -341856510
-      raikon.ironGuard_20: -1842559393
-      raikon.ironGuard_21: -1795268761
-      raikon.ironGuard_22: 1121414079
-      raikon.ironGuard_23: -1611565404
-      raikon.ironGuard_24: 1385933415
-      raikon.ironGuard_25: -1245777629
-      raikon.ironGuard_26: -1978126154
-      raikon.ironGuard_27: 1320541663
-      raikon.ironGuard_28: -921879289
-      raikon.ironGuard_29: 1320268427
-      raikon.ironGuard_30: 1226935281
-      raikon.ironGuard_31: 1885371508
+      raikon.ironGuard_16: 95846440
+      raikon.ironGuard_17: -1439769194
+      raikon.ironGuard_18: 2004381283
+      raikon.ironGuard_19: -1605895321
+      raikon.ironGuard_20: -4709784
+      raikon.ironGuard_21: 59867818
+      raikon.ironGuard_22: 115613543
+      raikon.ironGuard_23: -1905857416
+      raikon.ironGuard_24: 1373148149
+      raikon.ironGuard_25: 2141742594
+      raikon.ironGuard_26: -247657655
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

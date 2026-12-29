@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.stormKindling_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1176
-        width: 432
-        height: 616
+        x: 1594
+        y: 824
+        width: 216
+        height: 308
       alignment: 9
       pivot: {x: 0.4814815, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.stormKindling_01
       rect:
         serializedVersion: 2
-        x: 1840
-        y: 1812
-        width: 508
-        height: 624
+        x: 2
+        y: 824
+        width: 254
+        height: 312
       alignment: 9
       pivot: {x: 0.3996063, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.stormKindling_02
       rect:
         serializedVersion: 2
-        x: 1244
-        y: 1804
-        width: 592
-        height: 632
+        x: 2018
+        y: 418
+        width: 260
+        height: 320
       alignment: 9
-      pivot: {x: 0.33614865, y: 0.0056962026}
+      pivot: {x: 0.39615384, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.stormKindling_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1796
-        width: 520
-        height: 640
+        x: 516
+        y: 824
+        width: 236
+        height: 310
       alignment: 9
-      pivot: {x: 0.39615384, y: 0.00875}
+      pivot: {x: 0.43855932, y: 0.0074193547}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.stormKindling_04
       rect:
         serializedVersion: 2
-        x: 2352
-        y: 1816
-        width: 472
-        height: 620
+        x: 1814
+        y: 824
+        width: 224
+        height: 306
       alignment: 9
-      pivot: {x: 0.43855932, y: 0.0074193547}
+      pivot: {x: 0.4486607, y: 0.005882353}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.stormKindling_05
       rect:
         serializedVersion: 2
-        x: 2612
-        y: 1180
-        width: 448
-        height: 612
+        x: 306
+        y: 1140
+        width: 222
+        height: 302
       alignment: 9
-      pivot: {x: 0.4486607, y: 0.005882353}
+      pivot: {x: 0.4481982, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.stormKindling_06
       rect:
         serializedVersion: 2
-        x: 448
-        y: 568
-        width: 444
-        height: 604
+        x: 956
+        y: 1140
+        width: 216
+        height: 276
       alignment: 9
-      pivot: {x: 0.4481982, y: 0.010927152}
+      pivot: {x: 0.4375, y: 0.006521739}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.stormKindling_07
       rect:
         serializedVersion: 2
-        x: 2496
-        y: 596
-        width: 436
-        height: 576
+        x: 1580
+        y: 1140
+        width: 216
+        height: 268
       alignment: 9
-      pivot: {x: 0.44266054, y: 0.00625}
+      pivot: {x: 0.4212963, y: 0.004850746}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.stormKindling_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 432
-        height: 552
+        x: 1800
+        y: 1140
+        width: 212
+        height: 266
       alignment: 9
-      pivot: {x: 0.4375, y: 0.006521739}
+      pivot: {x: 0.40801886, y: 0.008646617}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.stormKindling_09
       rect:
         serializedVersion: 2
-        x: 1240
-        y: 20
-        width: 432
-        height: 536
+        x: 2016
+        y: 1140
+        width: 200
+        height: 266
       alignment: 9
-      pivot: {x: 0.4212963, y: 0.004850746}
+      pivot: {x: 0.39, y: 0.004887218}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.stormKindling_10
       rect:
         serializedVersion: 2
-        x: 2076
-        y: 24
-        width: 424
-        height: 532
+        x: 1378
+        y: 1140
+        width: 198
+        height: 270
       alignment: 9
-      pivot: {x: 0.40801886, y: 0.008646617}
+      pivot: {x: 0.39141414, y: 0.01037037}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.stormKindling_11
       rect:
         serializedVersion: 2
-        x: 2504
-        y: 24
-        width: 400
-        height: 532
+        x: 1176
+        y: 1140
+        width: 198
+        height: 274
       alignment: 9
-      pivot: {x: 0.39, y: 0.004887218}
+      pivot: {x: 0.3888889, y: 0.006569343}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.stormKindling_12
       rect:
         serializedVersion: 2
-        x: 1676
-        y: 20
-        width: 396
-        height: 536
+        x: 754
+        y: 1140
+        width: 198
+        height: 278
       alignment: 9
-      pivot: {x: 0.39141414, y: 0.008582089}
+      pivot: {x: 0.3888889, y: 0.010071943}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.stormKindling_13
       rect:
         serializedVersion: 2
-        x: 840
-        y: 16
-        width: 396
-        height: 540
+        x: 532
+        y: 1140
+        width: 218
+        height: 292
       alignment: 9
-      pivot: {x: 0.39141414, y: 0.01037037}
+      pivot: {x: 0.34862384, y: 0.009589041}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.stormKindling_14
       rect:
         serializedVersion: 2
-        x: 440
-        y: 8
-        width: 396
-        height: 548
+        x: 260
+        y: 824
+        width: 252
+        height: 310
       alignment: 9
-      pivot: {x: 0.3888889, y: 0.006569343}
+      pivot: {x: 0.34325397, y: 0.0058064517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.stormKindling_15
       rect:
         serializedVersion: 2
-        x: 2936
-        y: 616
-        width: 396
-        height: 556
+        x: 576
+        y: 418
+        width: 228
+        height: 396
       alignment: 9
-      pivot: {x: 0.3888889, y: 0.010071943}
+      pivot: {x: 0.5548246, y: 0.0045454544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.stormKindling_16
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 588
-        width: 436
-        height: 584
+        x: 2
+        y: 2
+        width: 246
+        height: 412
       alignment: 9
-      pivot: {x: 0.34862384, y: 0.009589041}
+      pivot: {x: 0.6422764, y: 0.0067961165}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.stormKindling_17
       rect:
         serializedVersion: 2
-        x: 896
-        y: 568
-        width: 552
-        height: 604
+        x: 808
+        y: 418
+        width: 300
+        height: 392
       alignment: 9
-      pivot: {x: 0.29347825, y: 0.0059602647}
+      pivot: {x: 0.63, y: 0.008418367}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.stormKindling_18
       rect:
         serializedVersion: 2
-        x: 2828
-        y: 1816
-        width: 504
-        height: 620
+        x: 1694
+        y: 418
+        width: 320
+        height: 368
       alignment: 9
-      pivot: {x: 0.34325397, y: 0.0058064517}
+      pivot: {x: 0.6125, y: 0.0048913043}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.stormKindling_19
       rect:
         serializedVersion: 2
-        x: 2784
-        y: 3248
-        width: 456
-        height: 792
+        x: 1390
+        y: 418
+        width: 300
+        height: 382
       alignment: 9
-      pivot: {x: 0.5548246, y: 0.0045454544}
+      pivot: {x: 0.595, y: 0.008638743}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: raikon.stormKindling_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4044
-        width: 492
-        height: 824
+        x: 280
+        y: 418
+        width: 292
+        height: 396
       alignment: 9
-      pivot: {x: 0.6422764, y: 0.0067961165}
+      pivot: {x: 0.59931505, y: 0.005808081}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: raikon.stormKindling_21
       rect:
         serializedVersion: 2
-        x: 500
-        y: 4060
-        width: 548
-        height: 808
+        x: 252
+        y: 2
+        width: 276
+        height: 402
       alignment: 9
-      pivot: {x: 0.6332117, y: 0.008168316}
+      pivot: {x: 0.5905797, y: 0.008208956}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,142 +612,10 @@ TextureImporter:
       name: raikon.stormKindling_22
       rect:
         serializedVersion: 2
-        x: 592
-        y: 2448
-        width: 600
-        height: 784
-      alignment: 9
-      pivot: {x: 0.63, y: 0.008418367}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1310d8bf393d85f4a9387d6d2db0e180
-      internalID: -2006446258
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.stormKindling_23
-      rect:
-        serializedVersion: 2
-        x: 2352
-        y: 2496
-        width: 640
-        height: 736
-      alignment: 9
-      pivot: {x: 0.6125, y: 0.0048913043}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: acf1c83babf5db540ac12bbdf58623f9
-      internalID: 1896525191
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.stormKindling_24
-      rect:
-        serializedVersion: 2
-        x: 1748
-        y: 2468
-        width: 600
-        height: 764
-      alignment: 9
-      pivot: {x: 0.595, y: 0.008638743}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 355baece9eed7184e9ab8cca200fe536
-      internalID: -1970712966
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.stormKindling_25
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2440
-        width: 584
-        height: 792
-      alignment: 9
-      pivot: {x: 0.59931505, y: 0.005808081}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3f155bd8ca8ed104f899f7561d387eaf
-      internalID: 4326305
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.stormKindling_26
-      rect:
-        serializedVersion: 2
-        x: 1052
-        y: 4064
-        width: 552
-        height: 804
-      alignment: 9
-      pivot: {x: 0.5905797, y: 0.008208956}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dd4127afbaed37048a572dfcacc33ba8
-      internalID: 1614079120
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.stormKindling_27
-      rect:
-        serializedVersion: 2
-        x: 1608
-        y: 4064
-        width: 552
-        height: 804
-      alignment: 9
-      pivot: {x: 0.5905797, y: 0.008208956}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 07c51d29076d2214ebf254a9f5166c2f
-      internalID: 571099961
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.stormKindling_28
-      rect:
-        serializedVersion: 2
-        x: 2164
-        y: 4064
-        width: 552
-        height: 804
+        x: 532
+        y: 2
+        width: 276
+        height: 402
       alignment: 9
       pivot: {x: 0.5905797, y: 0.0069651743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cdf8d2bd8ae62474986b27f5e2c7ab1e
-      internalID: -23734601
+      spriteID: de56d1365fd8a0a439a1b94e7666d1f5
+      internalID: -56047948
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_29
+      name: raikon.stormKindling_23
       rect:
         serializedVersion: 2
-        x: 2720
-        y: 4064
-        width: 548
-        height: 804
+        x: 2
+        y: 418
+        width: 274
+        height: 402
       alignment: 9
       pivot: {x: 0.59489053, y: 0.0069651743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f23df7333c41bf04cb0af0d590c2016e
-      internalID: 1250068325
+      spriteID: 38b79edb142e4ff41b94c4f989680c93
+      internalID: -893788405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_30
+      name: raikon.stormKindling_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3236
-        width: 552
-        height: 804
+        x: 812
+        y: 2
+        width: 276
+        height: 402
       alignment: 9
       pivot: {x: 0.5923913, y: 0.0069651743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eedc3175a07302543ba9ee6e4776b9e7
-      internalID: 817842343
+      spriteID: ae12872d1a4e96a43a278ccae300a547
+      internalID: 344048970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_31
+      name: raikon.stormKindling_25
       rect:
         serializedVersion: 2
-        x: 560
-        y: 3236
-        width: 552
-        height: 804
+        x: 1092
+        y: 2
+        width: 276
+        height: 402
       alignment: 9
       pivot: {x: 0.5923913, y: 0.0069651743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c7807e10bbb77a648a1261d62550dc3e
-      internalID: 1744216725
+      spriteID: ff94491401e52ad47a060fb70d4ffff1
+      internalID: -37793680
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_32
+      name: raikon.stormKindling_26
       rect:
         serializedVersion: 2
-        x: 1116
-        y: 3236
-        width: 552
-        height: 804
+        x: 1372
+        y: 2
+        width: 276
+        height: 402
       alignment: 9
       pivot: {x: 0.5942029, y: 0.005721393}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3936ee006a5cf6e4fa12e603ea65c059
-      internalID: -431240156
+      spriteID: f3517f93f05982e4ab7dad0da5f831a2
+      internalID: 1419036644
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_33
+      name: raikon.stormKindling_27
       rect:
         serializedVersion: 2
-        x: 1672
-        y: 3236
-        width: 552
-        height: 804
+        x: 1652
+        y: 2
+        width: 276
+        height: 402
       alignment: 9
       pivot: {x: 0.5942029, y: 0.005721393}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6685f8113d673fa4db34c449fa812bf2
-      internalID: -1539897285
+      spriteID: f1155392b8fab5a44a790c802ff428c4
+      internalID: 375896734
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_34
+      name: raikon.stormKindling_28
       rect:
         serializedVersion: 2
-        x: 2228
-        y: 3236
-        width: 552
-        height: 804
+        x: 1932
+        y: 2
+        width: 276
+        height: 402
       alignment: 9
       pivot: {x: 0.5942029, y: 0.005721393}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e4521a879a42a584dba168fe122fa612
-      internalID: 1166155063
+      spriteID: 987f9b9f1cab97542a29f272526c2b05
+      internalID: -241944597
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_35
+      name: raikon.stormKindling_29
       rect:
         serializedVersion: 2
-        x: 1196
-        y: 2456
-        width: 548
-        height: 776
+        x: 1112
+        y: 418
+        width: 274
+        height: 388
       alignment: 9
       pivot: {x: 0.5821168, y: 0.007216495}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6f8240732ed46a488f1dfd219b5f945
-      internalID: 568103568
+      spriteID: e5a013ef6911b3b4ca6b49f90308cba5
+      internalID: 1707033532
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_36
+      name: raikon.stormKindling_30
       rect:
         serializedVersion: 2
-        x: 528
-        y: 1800
-        width: 712
-        height: 636
-      alignment: 9
-      pivot: {x: 0.44662923, y: 0.008805032}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fb4e430953c593144a6d4eec510f443a
-      internalID: 1666149879
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.stormKindling_37
-      rect:
-        serializedVersion: 2
-        x: 440
-        y: 1176
-        width: 652
-        height: 616
+        x: 756
+        y: 824
+        width: 326
+        height: 308
       alignment: 9
       pivot: {x: 0.46625766, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: db97f4f26a2de8048b32e105f148185c
-      internalID: -2013250928
+      spriteID: 2e94e4f5f6d175447941a98398f5b6b6
+      internalID: -2120467257
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_38
+      name: raikon.stormKindling_31
       rect:
         serializedVersion: 2
-        x: 1452
-        y: 568
-        width: 600
-        height: 604
+        x: 2
+        y: 1140
+        width: 300
+        height: 302
       alignment: 9
       pivot: {x: 0.47333333, y: 0.007615894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 484936833a2d9654a82125fb47705636
-      internalID: 1159172441
+      spriteID: fa35dca607ee0874b8bada5bc61cf12f
+      internalID: -1600553568
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_39
+      name: raikon.stormKindling_32
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 1176
-        width: 532
-        height: 616
+        x: 1086
+        y: 824
+        width: 266
+        height: 308
       alignment: 9
       pivot: {x: 0.53759396, y: 0.005844156}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9c4c131edf39cb74284869d836d13f7a
-      internalID: -1338624703
+      spriteID: aafec4e6afbd54f45ae4dc5fde78390f
+      internalID: -365469100
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_40
+      name: raikon.stormKindling_33
       rect:
         serializedVersion: 2
-        x: 1632
-        y: 1176
-        width: 504
-        height: 616
-      alignment: 9
-      pivot: {x: 0.5257937, y: 0.005844156}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7ea5db2d6d8bec647929b13c3f89b2ff
-      internalID: -1758634123
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.stormKindling_41
-      rect:
-        serializedVersion: 2
-        x: 2140
-        y: 1176
-        width: 468
-        height: 616
+        x: 1356
+        y: 824
+        width: 234
+        height: 308
       alignment: 9
       pivot: {x: 0.51282054, y: 0.0074675325}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b381134ca61824a4296f462c968ee390
-      internalID: -1207945010
+      spriteID: e67db318cd4a1044c8ae953e7e75102d
+      internalID: -1538101743
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.stormKindling_42
+      name: raikon.stormKindling_34
       rect:
         serializedVersion: 2
-        x: 4
-        y: 560
-        width: 440
-        height: 612
+        x: 2042
+        y: 824
+        width: 220
+        height: 306
       alignment: 9
       pivot: {x: 0.49772727, y: 0.005882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,8 +888,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c2c90141470250345858f4b6ba32f2a6
-      internalID: 158372962
+      spriteID: 91650267eb02b8e448a38f57fe21e035
+      internalID: -2146864752
       vertices: []
       indices: 
       edges: []
@@ -1093,27 +930,19 @@ TextureImporter:
       raikon.stormKindling_19: 1644953043
       raikon.stormKindling_20: 308917438
       raikon.stormKindling_21: 1659295953
-      raikon.stormKindling_22: -2006446258
-      raikon.stormKindling_23: 1896525191
-      raikon.stormKindling_24: -1970712966
-      raikon.stormKindling_25: 4326305
-      raikon.stormKindling_26: 1614079120
-      raikon.stormKindling_27: 571099961
-      raikon.stormKindling_28: -23734601
-      raikon.stormKindling_29: 1250068325
-      raikon.stormKindling_30: 817842343
-      raikon.stormKindling_31: 1744216725
-      raikon.stormKindling_32: -431240156
-      raikon.stormKindling_33: -1539897285
-      raikon.stormKindling_34: 1166155063
-      raikon.stormKindling_35: 568103568
-      raikon.stormKindling_36: 1666149879
-      raikon.stormKindling_37: -2013250928
-      raikon.stormKindling_38: 1159172441
-      raikon.stormKindling_39: -1338624703
-      raikon.stormKindling_40: -1758634123
-      raikon.stormKindling_41: -1207945010
-      raikon.stormKindling_42: 158372962
+      raikon.stormKindling_22: -56047948
+      raikon.stormKindling_23: -893788405
+      raikon.stormKindling_24: 344048970
+      raikon.stormKindling_25: -37793680
+      raikon.stormKindling_26: 1419036644
+      raikon.stormKindling_27: 375896734
+      raikon.stormKindling_28: -241944597
+      raikon.stormKindling_29: 1707033532
+      raikon.stormKindling_30: -2120467257
+      raikon.stormKindling_31: -1600553568
+      raikon.stormKindling_32: -365469100
+      raikon.stormKindling_33: -1538101743
+      raikon.stormKindling_34: -2146864752
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

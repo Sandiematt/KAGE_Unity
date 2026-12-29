@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: raikon.kabutoWari_00
       rect:
         serializedVersion: 2
-        x: 5440
-        y: 1216
-        width: 420
-        height: 620
+        x: 2046
+        y: 422
+        width: 210
+        height: 310
       alignment: 9
       pivot: {x: 0.4952381, y: 0.010645161}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: raikon.kabutoWari_01
       rect:
         serializedVersion: 2
-        x: 5024
-        y: 1212
-        width: 412
-        height: 624
+        x: 1836
+        y: 422
+        width: 206
+        height: 312
       alignment: 9
       pivot: {x: 0.50970876, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: raikon.kabutoWari_02
       rect:
         serializedVersion: 2
-        x: 3996
-        y: 1208
-        width: 404
-        height: 628
+        x: 2610
+        y: 2
+        width: 192
+        height: 346
       alignment: 9
-      pivot: {x: 0.5569307, y: 0.007324841}
+      pivot: {x: 0.5729167, y: 0.0066473987}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: raikon.kabutoWari_03
       rect:
         serializedVersion: 2
-        x: 6608
-        y: 1980
-        width: 384
-        height: 692
+        x: 2168
+        y: 2
+        width: 206
+        height: 410
       alignment: 9
-      pivot: {x: 0.5729167, y: 0.0066473987}
+      pivot: {x: 0.6092233, y: 0.00804878}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: raikon.kabutoWari_04
       rect:
         serializedVersion: 2
-        x: 1892
-        y: 1852
-        width: 412
-        height: 820
+        x: 2
+        y: 2
+        width: 224
+        height: 416
       alignment: 9
-      pivot: {x: 0.6092233, y: 0.00804878}
+      pivot: {x: 0.62946427, y: 0.0067307693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: raikon.kabutoWari_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1840
-        width: 448
-        height: 832
+        x: 476
+        y: 2
+        width: 232
+        height: 412
       alignment: 9
-      pivot: {x: 0.62946427, y: 0.0067307693}
+      pivot: {x: 0.63793105, y: 0.0067961165}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: raikon.kabutoWari_06
       rect:
         serializedVersion: 2
-        x: 456
-        y: 1848
-        width: 464
-        height: 824
+        x: 230
+        y: 2
+        width: 242
+        height: 412
       alignment: 9
-      pivot: {x: 0.63793105, y: 0.0067961165}
+      pivot: {x: 0.63842976, y: 0.0080097085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: raikon.kabutoWari_07
       rect:
         serializedVersion: 2
-        x: 924
-        y: 1848
-        width: 476
-        height: 824
+        x: 712
+        y: 2
+        width: 242
+        height: 410
       alignment: 9
-      pivot: {x: 0.6407563, y: 0.0080097085}
+      pivot: {x: 0.6404959, y: 0.004390244}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: raikon.kabutoWari_08
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 1848
-        width: 484
-        height: 824
+        x: 958
+        y: 2
+        width: 242
+        height: 410
       alignment: 9
-      pivot: {x: 0.63842976, y: 0.0080097085}
+      pivot: {x: 0.6363636, y: 0.005609756}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: raikon.kabutoWari_09
       rect:
         serializedVersion: 2
-        x: 2308
-        y: 1852
-        width: 484
-        height: 820
+        x: 1204
+        y: 2
+        width: 240
+        height: 410
       alignment: 9
-      pivot: {x: 0.6404959, y: 0.004390244}
+      pivot: {x: 0.6333333, y: 0.0068292683}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: raikon.kabutoWari_10
       rect:
         serializedVersion: 2
-        x: 2796
-        y: 1852
-        width: 484
-        height: 820
+        x: 1448
+        y: 2
+        width: 238
+        height: 410
       alignment: 9
-      pivot: {x: 0.6363636, y: 0.005609756}
+      pivot: {x: 0.6155462, y: 0.00804878}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: raikon.kabutoWari_11
       rect:
         serializedVersion: 2
-        x: 3284
-        y: 1852
-        width: 480
-        height: 820
+        x: 1690
+        y: 2
+        width: 236
+        height: 410
       alignment: 9
-      pivot: {x: 0.6333333, y: 0.0068292683}
+      pivot: {x: 0.61440676, y: 0.0068292683}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: raikon.kabutoWari_12
       rect:
         serializedVersion: 2
-        x: 3768
-        y: 1852
-        width: 476
-        height: 820
+        x: 1930
+        y: 2
+        width: 234
+        height: 410
       alignment: 9
-      pivot: {x: 0.6260504, y: 0.00804878}
+      pivot: {x: 0.61538464, y: 0.005609756}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: raikon.kabutoWari_13
       rect:
         serializedVersion: 2
-        x: 4248
-        y: 1852
-        width: 476
-        height: 820
+        x: 2378
+        y: 2
+        width: 228
+        height: 384
       alignment: 9
-      pivot: {x: 0.6155462, y: 0.00804878}
+      pivot: {x: 0.6052632, y: 0.00859375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: raikon.kabutoWari_14
       rect:
         serializedVersion: 2
-        x: 4728
-        y: 1852
-        width: 472
-        height: 820
+        x: 2
+        y: 750
+        width: 230
+        height: 306
       alignment: 9
-      pivot: {x: 0.61440676, y: 0.0068292683}
+      pivot: {x: 0.51521736, y: 0.009150327}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: raikon.kabutoWari_15
       rect:
         serializedVersion: 2
-        x: 5204
-        y: 1852
-        width: 468
-        height: 820
+        x: 236
+        y: 750
+        width: 244
+        height: 296
       alignment: 9
-      pivot: {x: 0.61538464, y: 0.005609756}
+      pivot: {x: 0.5, y: 0.011148648}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: raikon.kabutoWari_16
       rect:
         serializedVersion: 2
-        x: 5676
-        y: 1852
-        width: 468
-        height: 820
+        x: 2066
+        y: 1060
+        width: 342
+        height: 266
       alignment: 9
-      pivot: {x: 0.61538464, y: 0.005609756}
+      pivot: {x: 0.3859649, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: raikon.kabutoWari_17
       rect:
         serializedVersion: 2
-        x: 6148
-        y: 1904
-        width: 456
-        height: 768
+        x: 2412
+        y: 1060
+        width: 332
+        height: 266
       alignment: 9
-      pivot: {x: 0.6052632, y: 0.00859375}
+      pivot: {x: 0.3945783, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: raikon.kabutoWari_18
       rect:
         serializedVersion: 2
-        x: 6288
-        y: 1224
-        width: 460
-        height: 612
+        x: 1738
+        y: 1060
+        width: 324
+        height: 268
       alignment: 9
-      pivot: {x: 0.51521736, y: 0.009150327}
+      pivot: {x: 0.40432099, y: 0.010447761}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: raikon.kabutoWari_19
       rect:
         serializedVersion: 2
-        x: 1188
-        y: 592
-        width: 488
-        height: 592
+        x: 1420
+        y: 1060
+        width: 314
+        height: 274
       alignment: 9
-      pivot: {x: 0.5, y: 0.011148648}
+      pivot: {x: 0.4156051, y: 0.012043796}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: raikon.kabutoWari_20
       rect:
         serializedVersion: 2
-        x: 4072
-        y: 32
-        width: 720
-        height: 536
+        x: 1116
+        y: 1060
+        width: 300
+        height: 276
       alignment: 9
-      pivot: {x: 0.3611111, y: 0.010447761}
+      pivot: {x: 0.435, y: 0.010144928}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: raikon.kabutoWari_21
       rect:
         serializedVersion: 2
-        x: 5448
-        y: 36
-        width: 684
-        height: 532
+        x: 816
+        y: 1060
+        width: 296
+        height: 278
       alignment: 9
-      pivot: {x: 0.3859649, y: 0.010526316}
+      pivot: {x: 0.4408784, y: 0.008273382}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: raikon.kabutoWari_22
       rect:
         serializedVersion: 2
-        x: 6136
-        y: 36
-        width: 664
-        height: 532
+        x: 262
+        y: 1060
+        width: 282
+        height: 280
       alignment: 9
-      pivot: {x: 0.3945783, y: 0.010526316}
+      pivot: {x: 0.46276596, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: raikon.kabutoWari_23
       rect:
         serializedVersion: 2
-        x: 4796
-        y: 32
-        width: 648
-        height: 536
+        x: 548
+        y: 1060
+        width: 264
+        height: 280
       alignment: 9
-      pivot: {x: 0.40432099, y: 0.010447761}
+      pivot: {x: 0.4943182, y: 0.0064285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,20 +656,20 @@ TextureImporter:
       name: raikon.kabutoWari_24
       rect:
         serializedVersion: 2
-        x: 2820
-        y: 20
-        width: 628
-        height: 548
+        x: 1304
+        y: 750
+        width: 256
+        height: 282
       alignment: 9
-      pivot: {x: 0.4156051, y: 0.012043796}
+      pivot: {x: 0.5097656, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d9d496492f94304d930faf919a51720
-      internalID: 1081985546
+      spriteID: 536399231c51c7a44a10ffc6a308f0d9
+      internalID: 128780734
       vertices: []
       indices: 
       edges: []
@@ -665,20 +678,20 @@ TextureImporter:
       name: raikon.kabutoWari_25
       rect:
         serializedVersion: 2
-        x: 3452
-        y: 20
-        width: 616
-        height: 548
+        x: 1564
+        y: 750
+        width: 256
+        height: 282
       alignment: 9
-      pivot: {x: 0.4237013, y: 0.00839416}
+      pivot: {x: 0.5097656, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f6e6bf0cc6cd59747a46c9dd2002efb2
-      internalID: -457446442
+      spriteID: 589059b5c6467844487fef2dc8c28499
+      internalID: 1767206629
       vertices: []
       indices: 
       edges: []
@@ -687,20 +700,20 @@ TextureImporter:
       name: raikon.kabutoWari_26
       rect:
         serializedVersion: 2
-        x: 2216
-        y: 16
-        width: 600
-        height: 552
+        x: 1824
+        y: 750
+        width: 256
+        height: 282
       alignment: 9
-      pivot: {x: 0.435, y: 0.010144928}
+      pivot: {x: 0.5097656, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e8fcfabd00407e42870b7dbd2454aa2
-      internalID: 2056179339
+      spriteID: 17d1417ed99778e448491279eac1b9e0
+      internalID: -359131142
       vertices: []
       indices: 
       edges: []
@@ -709,20 +722,20 @@ TextureImporter:
       name: raikon.kabutoWari_27
       rect:
         serializedVersion: 2
-        x: 1620
-        y: 12
-        width: 592
-        height: 556
+        x: 2084
+        y: 750
+        width: 256
+        height: 282
       alignment: 9
-      pivot: {x: 0.4408784, y: 0.008273382}
+      pivot: {x: 0.5097656, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f06a4a35c39ef8449039be4198bffc0
-      internalID: 1359689195
+      spriteID: 58f0eba46cd7a98408a363b280907e78
+      internalID: 1302124439
       vertices: []
       indices: 
       edges: []
@@ -731,20 +744,20 @@ TextureImporter:
       name: raikon.kabutoWari_28
       rect:
         serializedVersion: 2
-        x: 520
-        y: 8
-        width: 564
-        height: 560
+        x: 2344
+        y: 750
+        width: 256
+        height: 282
       alignment: 9
-      pivot: {x: 0.46276596, y: 0.01}
+      pivot: {x: 0.5097656, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 45cfe81568f7c65488cf6b07c489b6c2
-      internalID: -1659025306
+      spriteID: 6b2d3e75d30b3a64caa33f5dc9ee89a5
+      internalID: 330257811
       vertices: []
       indices: 
       edges: []
@@ -753,20 +766,20 @@ TextureImporter:
       name: raikon.kabutoWari_29
       rect:
         serializedVersion: 2
-        x: 1088
-        y: 8
-        width: 528
-        height: 560
+        x: 2604
+        y: 750
+        width: 256
+        height: 282
       alignment: 9
-      pivot: {x: 0.4943182, y: 0.0064285714}
+      pivot: {x: 0.5097656, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c27061563c9c46f43908345a31c5600a
-      internalID: -631378829
+      spriteID: c145b345c63be534eba9ff61115bf5ac
+      internalID: -77999689
       vertices: []
       indices: 
       edges: []
@@ -775,164 +788,10 @@ TextureImporter:
       name: raikon.kabutoWari_30
       rect:
         serializedVersion: 2
-        x: 3308
-        y: 620
-        width: 516
-        height: 564
-      alignment: 9
-      pivot: {x: 0.50581396, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2d5c8d630209c164c8b9cebe079d9cef
-      internalID: 1313990214
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kabutoWari_31
-      rect:
-        serializedVersion: 2
-        x: 3828
-        y: 620
-        width: 512
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5097656, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 74f76a8d54b4f8d418866bb3cfb69b25
-      internalID: 1135240935
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kabutoWari_32
-      rect:
-        serializedVersion: 2
-        x: 4344
-        y: 620
-        width: 512
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5097656, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 58894dc32126dc045952df9b264ddb3b
-      internalID: 266855896
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kabutoWari_33
-      rect:
-        serializedVersion: 2
-        x: 4860
-        y: 620
-        width: 512
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5097656, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 04492b92cd4fbdc41af72333e2ff8d6f
-      internalID: 948755783
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kabutoWari_34
-      rect:
-        serializedVersion: 2
-        x: 5376
-        y: 620
-        width: 512
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5097656, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b4af538d5b1f70a4db1dbee048f1eaf1
-      internalID: -833169977
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kabutoWari_35
-      rect:
-        serializedVersion: 2
-        x: 5892
-        y: 620
-        width: 512
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5097656, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 890a656a268dea948a4eb9e14dbf7234
-      internalID: 1527763622
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kabutoWari_36
-      rect:
-        serializedVersion: 2
-        x: 6408
-        y: 620
-        width: 512
-        height: 564
-      alignment: 9
-      pivot: {x: 0.5097656, y: 0.011702128}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 49fb9faf10452c14ba8fcb610c473386
-      internalID: 518381602
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kabutoWari_37
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 512
-        height: 564
+        x: 2
+        y: 1060
+        width: 256
+        height: 282
       alignment: 9
       pivot: {x: 0.5097656, y: 0.009929078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50a1656be3334cd428ecd41341a8c5fc
-      internalID: -1843579223
+      spriteID: 3e8d4f6e386046a4e85b9eebd44b50c9
+      internalID: -2096209729
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_38
+      name: raikon.kabutoWari_31
       rect:
         serializedVersion: 2
-        x: 2788
-        y: 616
-        width: 516
-        height: 568
+        x: 1042
+        y: 750
+        width: 258
+        height: 284
       alignment: 9
       pivot: {x: 0.503876, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 915a1b23da1870245a440e974e2d1e7e
-      internalID: -1050686355
+      spriteID: ec8079d7c02305d4cbc3386a717ad181
+      internalID: 1781104929
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_39
+      name: raikon.kabutoWari_32
       rect:
         serializedVersion: 2
-        x: 2248
-        y: 608
-        width: 536
-        height: 576
+        x: 770
+        y: 750
+        width: 268
+        height: 288
       alignment: 9
       pivot: {x: 0.48320895, y: 0.011458334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 75f4e1cfb9bce6946accf876e4691dfd
-      internalID: 899082064
+      spriteID: b516cb7bc556aa244866eca94cd5556d
+      internalID: 832034883
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_40
+      name: raikon.kabutoWari_33
       rect:
         serializedVersion: 2
-        x: 1680
-        y: 600
-        width: 564
-        height: 584
+        x: 484
+        y: 750
+        width: 282
+        height: 292
       alignment: 9
       pivot: {x: 0.4574468, y: 0.0061643836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e7b44616dc8d32844bd472aaf5ffd884
-      internalID: -1211842304
+      spriteID: b557336e038bb2040bd782ea94b70927
+      internalID: -1990404866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_41
+      name: raikon.kabutoWari_34
       rect:
         serializedVersion: 2
-        x: 604
-        y: 584
-        width: 580
-        height: 600
-      alignment: 9
-      pivot: {x: 0.44310346, y: 0.011}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 94993b702fff28a4c8e749a5ea4a0ebf
-      internalID: 1468492293
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kabutoWari_42
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 572
-        width: 596
-        height: 612
+        x: 2474
+        y: 422
+        width: 298
+        height: 306
       alignment: 9
       pivot: {x: 0.4261745, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c5a6a24954076e74aaf42512e239ba43
-      internalID: -392664483
+      spriteID: 0cdecf32fff9acd4c878e62b639d345f
+      internalID: 485323653
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_43
+      name: raikon.kabutoWari_35
       rect:
         serializedVersion: 2
-        x: 4404
-        y: 1208
-        width: 616
-        height: 628
+        x: 1524
+        y: 422
+        width: 308
+        height: 314
       alignment: 9
       pivot: {x: 0.4042208, y: 0.007324841}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f16ea492d1e0714a9fce3010be96097
-      internalID: 983197668
+      spriteID: 97de11a0895518944acbe084175deb26
+      internalID: -551686936
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_44
+      name: raikon.kabutoWari_36
       rect:
         serializedVersion: 2
-        x: 2560
-        y: 1196
-        width: 624
-        height: 640
+        x: 1004
+        y: 422
+        width: 312
+        height: 320
       alignment: 9
       pivot: {x: 0.38621795, y: 0.0071875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14781cb7cfed0e945b03710784ed86c7
-      internalID: -1230337568
+      spriteID: 7f2d9e3614c2f0e47863c6dbdade7733
+      internalID: 562610604
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_45
+      name: raikon.kabutoWari_37
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1188
-        width: 620
-        height: 648
+        x: 2
+        y: 422
+        width: 310
+        height: 324
       alignment: 9
       pivot: {x: 0.37419355, y: 0.0055555557}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6254cf620d5fc384191f67df9f5c27c2
-      internalID: -1721281742
+      spriteID: 0f093231f8376e54e92b8d7056c2526e
+      internalID: 415757612
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_46
+      name: raikon.kabutoWari_38
       rect:
         serializedVersion: 2
-        x: 628
-        y: 1188
-        width: 564
-        height: 648
-      alignment: 9
-      pivot: {x: 0.35992908, y: 0.010185185}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 600a0c5242822c741b2268949d0ff79f
-      internalID: -581480722
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kabutoWari_47
-      rect:
-        serializedVersion: 2
-        x: 1196
-        y: 1188
-        width: 508
-        height: 648
+        x: 316
+        y: 422
+        width: 254
+        height: 324
       alignment: 9
       pivot: {x: 0.37795275, y: 0.0070987656}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6c1401079b14d84b912caf426829ea8
-      internalID: -1710429115
+      spriteID: fe27accae46a81d4d91f75b4fb4b8762
+      internalID: -362234949
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_48
+      name: raikon.kabutoWari_39
       rect:
         serializedVersion: 2
-        x: 1708
-        y: 1188
-        width: 436
-        height: 648
+        x: 574
+        y: 422
+        width: 218
+        height: 324
       alignment: 9
       pivot: {x: 0.41972476, y: 0.010185185}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ac17f049eb8207344a0de3aa847667a7
-      internalID: -657397248
+      spriteID: 090a9c74e407562499e981f8fbf90c23
+      internalID: 1046858924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_49
+      name: raikon.kabutoWari_40
       rect:
         serializedVersion: 2
-        x: 2148
-        y: 1192
-        width: 408
-        height: 644
+        x: 796
+        y: 422
+        width: 204
+        height: 322
       alignment: 9
       pivot: {x: 0.46568626, y: 0.005590062}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 66d45767f6f106a4ea26dad91d26bbc8
-      internalID: -428991146
+      spriteID: b2f38e46694c34348bebda856a1dc94e
+      internalID: -1383590881
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_50
+      name: raikon.kabutoWari_41
       rect:
         serializedVersion: 2
-        x: 3188
-        y: 1196
-        width: 400
-        height: 640
-      alignment: 9
-      pivot: {x: 0.475, y: 0.0071875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bf21650c82e0fcf4183ff1f4ddd76332
-      internalID: -45304321
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: raikon.kabutoWari_51
-      rect:
-        serializedVersion: 2
-        x: 3592
-        y: 1204
-        width: 400
-        height: 632
+        x: 1320
+        y: 422
+        width: 200
+        height: 316
       alignment: 9
       pivot: {x: 0.4975, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b1c90d69d890f343a00d651260baf27
-      internalID: 106409485
+      spriteID: da89e5d32fa8f5b44b02a6b45fcb66f7
+      internalID: -45349958
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: raikon.kabutoWari_52
+      name: raikon.kabutoWari_42
       rect:
         serializedVersion: 2
-        x: 5864
-        y: 1220
-        width: 420
-        height: 616
+        x: 2260
+        y: 422
+        width: 210
+        height: 308
       alignment: 9
       pivot: {x: 0.49285713, y: 0.005844156}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,8 +1064,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 584178ac93132f64a9005c7cdf8e3936
-      internalID: -1236861337
+      spriteID: c38f3dc66b112254ab91071efaf027a7
+      internalID: 1942384775
       vertices: []
       indices: 
       edges: []
@@ -1315,35 +1108,25 @@ TextureImporter:
       raikon.kabutoWari_21: -1153700055
       raikon.kabutoWari_22: 422140507
       raikon.kabutoWari_23: 1759524549
-      raikon.kabutoWari_24: 1081985546
-      raikon.kabutoWari_25: -457446442
-      raikon.kabutoWari_26: 2056179339
-      raikon.kabutoWari_27: 1359689195
-      raikon.kabutoWari_28: -1659025306
-      raikon.kabutoWari_29: -631378829
-      raikon.kabutoWari_30: 1313990214
-      raikon.kabutoWari_31: 1135240935
-      raikon.kabutoWari_32: 266855896
-      raikon.kabutoWari_33: 948755783
-      raikon.kabutoWari_34: -833169977
-      raikon.kabutoWari_35: 1527763622
-      raikon.kabutoWari_36: 518381602
-      raikon.kabutoWari_37: -1843579223
-      raikon.kabutoWari_38: -1050686355
-      raikon.kabutoWari_39: 899082064
-      raikon.kabutoWari_40: -1211842304
-      raikon.kabutoWari_41: 1468492293
-      raikon.kabutoWari_42: -392664483
-      raikon.kabutoWari_43: 983197668
-      raikon.kabutoWari_44: -1230337568
-      raikon.kabutoWari_45: -1721281742
-      raikon.kabutoWari_46: -581480722
-      raikon.kabutoWari_47: -1710429115
-      raikon.kabutoWari_48: -657397248
-      raikon.kabutoWari_49: -428991146
-      raikon.kabutoWari_50: -45304321
-      raikon.kabutoWari_51: 106409485
-      raikon.kabutoWari_52: -1236861337
+      raikon.kabutoWari_24: 128780734
+      raikon.kabutoWari_25: 1767206629
+      raikon.kabutoWari_26: -359131142
+      raikon.kabutoWari_27: 1302124439
+      raikon.kabutoWari_28: 330257811
+      raikon.kabutoWari_29: -77999689
+      raikon.kabutoWari_30: -2096209729
+      raikon.kabutoWari_31: 1781104929
+      raikon.kabutoWari_32: 832034883
+      raikon.kabutoWari_33: -1990404866
+      raikon.kabutoWari_34: 485323653
+      raikon.kabutoWari_35: -551686936
+      raikon.kabutoWari_36: 562610604
+      raikon.kabutoWari_37: 415757612
+      raikon.kabutoWari_38: -362234949
+      raikon.kabutoWari_39: 1046858924
+      raikon.kabutoWari_40: -1383590881
+      raikon.kabutoWari_41: -45349958
+      raikon.kabutoWari_42: 1942384775
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

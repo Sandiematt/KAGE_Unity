@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tachi.thrust_00
       rect:
         serializedVersion: 2
-        x: 1492
-        y: 2364
-        width: 464
-        height: 616
+        x: 1004
+        y: 2
+        width: 232
+        height: 308
       alignment: 9
       pivot: {x: 0.48706895, y: 0.005844156}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tachi.thrust_01
       rect:
         serializedVersion: 2
-        x: 1960
-        y: 2364
-        width: 504
-        height: 616
+        x: 500
+        y: 2
+        width: 252
+        height: 308
       alignment: 9
       pivot: {x: 0.4861111, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: tachi.thrust_02
       rect:
         serializedVersion: 2
-        x: 444
-        y: 1740
-        width: 532
-        height: 604
+        x: 1692
+        y: 2
+        width: 266
+        height: 302
       alignment: 9
       pivot: {x: 0.5206767, y: 0.0059602647}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: tachi.thrust_03
       rect:
         serializedVersion: 2
-        x: 1972
-        y: 1748
-        width: 524
-        height: 596
+        x: 2494
+        y: 2
+        width: 252
+        height: 296
       alignment: 9
-      pivot: {x: 0.5305343, y: 0.0077181207}
+      pivot: {x: 0.5436508, y: 0.011148648}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tachi.thrust_04
       rect:
         serializedVersion: 2
-        x: 2500
-        y: 1752
-        width: 504
-        height: 592
+        x: 3072
+        y: 2
+        width: 242
+        height: 294
       alignment: 9
-      pivot: {x: 0.5436508, y: 0.011148648}
+      pivot: {x: 0.54545456, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tachi.thrust_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1140
-        width: 484
-        height: 588
+        x: 3318
+        y: 2
+        width: 238
+        height: 294
       alignment: 9
-      pivot: {x: 0.54545456, y: 0.006122449}
+      pivot: {x: 0.56092435, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tachi.thrust_06
       rect:
         serializedVersion: 2
-        x: 492
-        y: 1140
-        width: 476
-        height: 588
+        x: 2
+        y: 320
+        width: 236
+        height: 294
       alignment: 9
-      pivot: {x: 0.56092435, y: 0.00952381}
+      pivot: {x: 0.5911017, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tachi.thrust_07
       rect:
         serializedVersion: 2
-        x: 972
-        y: 1140
-        width: 472
-        height: 588
+        x: 2750
+        y: 2
+        width: 318
+        height: 294
       alignment: 9
-      pivot: {x: 0.56567794, y: 0.01122449}
+      pivot: {x: 0.5, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tachi.thrust_08
       rect:
         serializedVersion: 2
-        x: 1448
-        y: 1140
-        width: 472
-        height: 588
+        x: 534
+        y: 320
+        width: 374
+        height: 288
       alignment: 9
-      pivot: {x: 0.5911017, y: 0.007823129}
+      pivot: {x: 0.4184492, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tachi.thrust_09
       rect:
         serializedVersion: 2
-        x: 1924
-        y: 1140
-        width: 636
-        height: 588
+        x: 912
+        y: 320
+        width: 378
+        height: 286
       alignment: 9
-      pivot: {x: 0.5, y: 0.00952381}
+      pivot: {x: 0.41402116, y: 0.008041958}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tachi.thrust_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 560
-        width: 748
-        height: 576
+        x: 2280
+        y: 320
+        width: 362
+        height: 272
       alignment: 9
-      pivot: {x: 0.4184492, y: 0.009722223}
+      pivot: {x: 0.36049724, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tachi.thrust_11
       rect:
         serializedVersion: 2
-        x: 756
-        y: 564
-        width: 756
-        height: 572
+        x: 2646
+        y: 320
+        width: 350
+        height: 270
       alignment: 9
-      pivot: {x: 0.41402116, y: 0.008041958}
+      pivot: {x: 0.33714285, y: 0.008518519}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: tachi.thrust_12
       rect:
         serializedVersion: 2
-        x: 2144
-        y: 576
-        width: 740
-        height: 560
+        x: 3000
+        y: 320
+        width: 342
+        height: 270
       alignment: 9
-      pivot: {x: 0.38513514, y: 0.011785714}
+      pivot: {x: 0.3230994, y: 0.008518519}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,98 +414,10 @@ TextureImporter:
       name: tachi.thrust_13
       rect:
         serializedVersion: 2
-        x: 680
-        y: 12
-        width: 724
-        height: 544
-      alignment: 9
-      pivot: {x: 0.36049724, y: 0.006617647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5c3a65a47de553747a76045c85104a96
-      internalID: -1795815555
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.thrust_14
-      rect:
-        serializedVersion: 2
-        x: 1408
-        y: 16
-        width: 700
-        height: 540
-      alignment: 9
-      pivot: {x: 0.33714285, y: 0.008518519}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 570a3126222b3074a95f5d4dc0296ede
-      internalID: -166581819
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.thrust_15
-      rect:
-        serializedVersion: 2
-        x: 2112
-        y: 16
-        width: 684
-        height: 540
-      alignment: 9
-      pivot: {x: 0.3230994, y: 0.008518519}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e82431875c7cce74a823499ae9b80201
-      internalID: -952311641
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.thrust_16
-      rect:
-        serializedVersion: 2
-        x: 2800
-        y: 16
-        width: 684
-        height: 540
-      alignment: 9
-      pivot: {x: 0.31871346, y: 0.008518519}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 56a5948855442314d90ef9bed4587ced
-      internalID: 748817256
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.thrust_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 672
-        height: 552
+        x: 1940
+        y: 320
+        width: 336
+        height: 276
       alignment: 9
       pivot: {x: 0.32291666, y: 0.011956521}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 36bfcf5d9227f1c4d94fede38d6be411
-      internalID: 1197680023
+      spriteID: 65cf5175bbd6e984bbf3130b94ca0ed4
+      internalID: -678079845
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.thrust_18
+      name: tachi.thrust_14
       rect:
         serializedVersion: 2
-        x: 2888
-        y: 576
-        width: 652
-        height: 560
+        x: 1610
+        y: 320
+        width: 326
+        height: 280
       alignment: 9
       pivot: {x: 0.32668713, y: 0.0064285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a1a20cb4f9880624eb782a2bcd0e1826
-      internalID: -809159113
+      spriteID: a3303a1301323b5419b2de6c93735522
+      internalID: 1110283606
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.thrust_19
+      name: tachi.thrust_15
       rect:
         serializedVersion: 2
-        x: 1516
-        y: 564
-        width: 624
-        height: 572
+        x: 1294
+        y: 320
+        width: 312
+        height: 286
       alignment: 9
       pivot: {x: 0.33173078, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b89b37563324d3748853ba6905538543
-      internalID: -708696220
+      spriteID: fd57ace23d34e134eaf0ad948b6f1295
+      internalID: 672647534
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.thrust_20
+      name: tachi.thrust_16
       rect:
         serializedVersion: 2
-        x: 2564
-        y: 1148
-        width: 576
-        height: 580
+        x: 242
+        y: 320
+        width: 288
+        height: 290
       alignment: 9
       pivot: {x: 0.33333334, y: 0.0062068966}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b54ea971080028c4198d86e9ca4307ec
-      internalID: -962103626
+      spriteID: 4a27992880d6b4e4ebcb62cd7c110dc8
+      internalID: -1322630355
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.thrust_21
+      name: tachi.thrust_17
       rect:
         serializedVersion: 2
-        x: 3008
-        y: 1752
-        width: 544
-        height: 592
+        x: 2218
+        y: 2
+        width: 272
+        height: 296
       alignment: 9
       pivot: {x: 0.3897059, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6970e02dc5a387a4baa4ba1643ed2ae3
-      internalID: -533508087
+      spriteID: a6c8ef43aaf01d7479c7dcb15cf065be
+      internalID: -1800722698
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.thrust_22
+      name: tachi.thrust_18
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 1744
-        width: 504
-        height: 600
+        x: 1962
+        y: 2
+        width: 252
+        height: 300
       alignment: 9
       pivot: {x: 0.46031746, y: 0.006}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 97b62396333ae3b4a80b82a1abe5db90
-      internalID: -2145880386
+      spriteID: 7bf05e307d5d56347b45159e4eaa2689
+      internalID: -2004958341
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.thrust_23
+      name: tachi.thrust_19
       rect:
         serializedVersion: 2
-        x: 980
-        y: 1740
-        width: 480
-        height: 604
-      alignment: 9
-      pivot: {x: 0.4875, y: 0.0059602647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0bc876310ed728b4bb85ad9bd4e24843
-      internalID: 2034106530
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.thrust_24
-      rect:
-        serializedVersion: 2
-        x: 2468
-        y: 2364
-        width: 488
-        height: 616
+        x: 756
+        y: 2
+        width: 244
+        height: 308
       alignment: 9
       pivot: {x: 0.4795082, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 75c0251c1f6ddeb49b5d667ae58f43bf
-      internalID: 2066975025
+      spriteID: 7d3b1f69a7cb6b5419edddb22880b694
+      internalID: -1632628514
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.thrust_25
+      name: tachi.thrust_20
       rect:
         serializedVersion: 2
-        x: 504
-        y: 2352
-        width: 500
-        height: 628
+        x: 2
+        y: 2
+        width: 250
+        height: 314
       alignment: 9
       pivot: {x: 0.478, y: 0.008917198}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1fa139e05dedbdb49ac0d02b4e4c7be0
-      internalID: 2015590921
+      spriteID: 3e004ed65ac89a64c98e219a8f8905ae
+      internalID: 1378454678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.thrust_26
+      name: tachi.thrust_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2348
-        width: 496
-        height: 632
-      alignment: 9
-      pivot: {x: 0.47580644, y: 0.010443038}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9c4ff22d5455fa74792447bf84c59b01
-      internalID: 1136907955
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.thrust_27
-      rect:
-        serializedVersion: 2
-        x: 1008
-        y: 2356
-        width: 480
-        height: 624
+        x: 256
+        y: 2
+        width: 240
+        height: 312
       alignment: 9
       pivot: {x: 0.48125, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b4f2a04cb34658640b3329023252151c
-      internalID: 566002279
+      spriteID: 6ef01ea0b82ccac4c9266b7a6954c003
+      internalID: -1376410161
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.thrust_28
+      name: tachi.thrust_22
       rect:
         serializedVersion: 2
-        x: 2960
-        y: 2364
-        width: 452
-        height: 616
+        x: 1240
+        y: 2
+        width: 226
+        height: 308
       alignment: 9
       pivot: {x: 0.48230088, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 589561a14f3353d488a40f144ca29f52
-      internalID: 1415039137
+      spriteID: 07b42d075f3fab14882bdd1ddf655844
+      internalID: 384767624
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.thrust_29
+      name: tachi.thrust_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1732
-        width: 436
-        height: 612
+        x: 1470
+        y: 2
+        width: 218
+        height: 306
       alignment: 9
       pivot: {x: 0.48623854, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,8 +646,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3dbb4962c742d841a004a618078ae08
-      internalID: -719325010
+      spriteID: 7196b1c3f8cc4314cb86b08f40ce31bf
+      internalID: 1200346188
       vertices: []
       indices: 
       edges: []
@@ -798,23 +679,17 @@ TextureImporter:
       tachi.thrust_10: 355575604
       tachi.thrust_11: 1519286806
       tachi.thrust_12: -1615509378
-      tachi.thrust_13: -1795815555
-      tachi.thrust_14: -166581819
-      tachi.thrust_15: -952311641
-      tachi.thrust_16: 748817256
-      tachi.thrust_17: 1197680023
-      tachi.thrust_18: -809159113
-      tachi.thrust_19: -708696220
-      tachi.thrust_20: -962103626
-      tachi.thrust_21: -533508087
-      tachi.thrust_22: -2145880386
-      tachi.thrust_23: 2034106530
-      tachi.thrust_24: 2066975025
-      tachi.thrust_25: 2015590921
-      tachi.thrust_26: 1136907955
-      tachi.thrust_27: 566002279
-      tachi.thrust_28: 1415039137
-      tachi.thrust_29: -719325010
+      tachi.thrust_13: -678079845
+      tachi.thrust_14: 1110283606
+      tachi.thrust_15: 672647534
+      tachi.thrust_16: -1322630355
+      tachi.thrust_17: -1800722698
+      tachi.thrust_18: -2004958341
+      tachi.thrust_19: -1632628514
+      tachi.thrust_20: 1378454678
+      tachi.thrust_21: -1376410161
+      tachi.thrust_22: 384767624
+      tachi.thrust_23: 1200346188
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

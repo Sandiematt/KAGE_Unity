@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: groundPound_00
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 28
-        width: 420
-        height: 396
+        x: 662
+        y: 2
+        width: 210
+        height: 198
       alignment: 9
       pivot: {x: 0.63095236, y: 0.008080808}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: groundPound_01
       rect:
         serializedVersion: 2
-        x: 872
-        y: 20
-        width: 436
-        height: 404
+        x: 440
+        y: 2
+        width: 218
+        height: 202
       alignment: 9
       pivot: {x: 0.6444954, y: 0.01039604}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: groundPound_02
       rect:
         serializedVersion: 2
-        x: 420
-        y: 8
-        width: 448
-        height: 416
+        x: 212
+        y: 2
+        width: 224
+        height: 208
       alignment: 9
       pivot: {x: 0.65625, y: 0.014903846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: groundPound_03
       rect:
         serializedVersion: 2
-        x: 1736
-        y: 52
-        width: 412
-        height: 372
+        x: 876
+        y: 2
+        width: 206
+        height: 186
       alignment: 9
       pivot: {x: 0.58495146, y: 0.013978494}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: groundPound_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 412
-        height: 420
+        x: 2
+        y: 2
+        width: 206
+        height: 210
       alignment: 9
       pivot: {x: 0.6262136, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}

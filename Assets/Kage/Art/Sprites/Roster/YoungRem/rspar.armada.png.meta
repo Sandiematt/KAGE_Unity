@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: rspar.armada_00
       rect:
         serializedVersion: 2
-        x: 488
-        y: 404
-        width: 260
-        height: 392
+        x: 248
+        y: 2
+        width: 130
+        height: 196
       alignment: 9
       pivot: {x: 0.44615385, y: 0.0127551025}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: rspar.armada_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 232
-        height: 376
+        x: 832
+        y: 212
+        width: 116
+        height: 188
       alignment: 9
       pivot: {x: 0.43534482, y: 0.015957447}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: rspar.armada_02
       rect:
         serializedVersion: 2
-        x: 2300
-        y: 12
-        width: 236
-        height: 368
+        x: 428
+        y: 408
+        width: 118
+        height: 184
       alignment: 9
       pivot: {x: 0.43220338, y: 0.010869565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: rspar.armada_03
       rect:
         serializedVersion: 2
-        x: 240
-        y: 4
-        width: 236
-        height: 376
+        x: 2
+        y: 408
+        width: 116
+        height: 186
       alignment: 9
-      pivot: {x: 0.5127119, y: 0.010638298}
+      pivot: {x: 0.67672414, y: 0.010752688}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: rspar.armada_04
       rect:
         serializedVersion: 2
-        x: 1468
-        y: 8
-        width: 232
-        height: 372
+        x: 708
+        y: 408
+        width: 136
+        height: 182
       alignment: 9
-      pivot: {x: 0.67672414, y: 0.010752688}
+      pivot: {x: 0.6764706, y: 0.013736264}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: rspar.armada_05
       rect:
         serializedVersion: 2
-        x: 3424
-        y: 16
-        width: 272
-        height: 364
+        x: 952
+        y: 212
+        width: 148
+        height: 186
       alignment: 9
-      pivot: {x: 0.6764706, y: 0.013736264}
+      pivot: {x: 0.6587838, y: 0.01344086}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: rspar.armada_06
       rect:
         serializedVersion: 2
-        x: 1704
-        y: 8
-        width: 296
-        height: 372
+        x: 2
+        y: 212
+        width: 158
+        height: 192
       alignment: 9
-      pivot: {x: 0.6587838, y: 0.01344086}
+      pivot: {x: 0.6170886, y: 0.013020833}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: rspar.armada_07
       rect:
         serializedVersion: 2
-        x: 752
-        y: 412
-        width: 316
-        height: 384
+        x: 550
+        y: 408
+        width: 154
+        height: 182
       alignment: 9
-      pivot: {x: 0.6170886, y: 0.013020833}
+      pivot: {x: 0.6168831, y: 0.016483517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: rspar.armada_08
       rect:
         serializedVersion: 2
-        x: 480
-        y: 4
-        width: 312
-        height: 376
+        x: 122
+        y: 408
+        width: 156
+        height: 184
       alignment: 9
-      pivot: {x: 0.59615386, y: 0.015957447}
+      pivot: {x: 0.6474359, y: 0.016304348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: rspar.armada_09
       rect:
         serializedVersion: 2
-        x: 3700
-        y: 16
-        width: 308
-        height: 364
+        x: 666
+        y: 212
+        width: 162
+        height: 188
       alignment: 9
-      pivot: {x: 0.6168831, y: 0.016483517}
+      pivot: {x: 0.654321, y: 0.010638298}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: rspar.armada_10
       rect:
         serializedVersion: 2
-        x: 2540
-        y: 12
-        width: 312
-        height: 368
+        x: 1148
+        y: 2
+        width: 182
+        height: 192
       alignment: 9
-      pivot: {x: 0.6474359, y: 0.016304348}
+      pivot: {x: 0.5879121, y: 0.015625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: rspar.armada_11
       rect:
         serializedVersion: 2
-        x: 796
-        y: 4
-        width: 324
-        height: 376
+        x: 958
+        y: 2
+        width: 186
+        height: 192
       alignment: 9
-      pivot: {x: 0.654321, y: 0.010638298}
+      pivot: {x: 0.57258064, y: 0.013020833}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: rspar.armada_12
       rect:
         serializedVersion: 2
-        x: 1072
-        y: 412
-        width: 364
-        height: 384
+        x: 382
+        y: 2
+        width: 188
+        height: 192
       alignment: 9
-      pivot: {x: 0.5879121, y: 0.015625}
+      pivot: {x: 0.56648934, y: 0.013020833}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,76 +414,10 @@ TextureImporter:
       name: rspar.armada_13
       rect:
         serializedVersion: 2
-        x: 1440
-        y: 412
-        width: 368
-        height: 384
-      alignment: 9
-      pivot: {x: 0.58152175, y: 0.013020833}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 38c8f71d549ae8247b7c107dab22a773
-      internalID: -731440173
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.armada_14
-      rect:
-        serializedVersion: 2
-        x: 1812
-        y: 412
-        width: 372
-        height: 384
-      alignment: 9
-      pivot: {x: 0.57258064, y: 0.013020833}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1dbe39ed96c283b4cbd1cfd257f2a5f4
-      internalID: -1564833779
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.armada_15
-      rect:
-        serializedVersion: 2
-        x: 2188
-        y: 412
-        width: 376
-        height: 384
-      alignment: 9
-      pivot: {x: 0.56648934, y: 0.013020833}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 97a656c6d8b68e44bbd6f056fbdce932
-      internalID: -1484357848
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.armada_16
-      rect:
-        serializedVersion: 2
-        x: 2568
-        y: 412
-        width: 376
-        height: 384
+        x: 574
+        y: 2
+        width: 188
+        height: 192
       alignment: 9
       pivot: {x: 0.5638298, y: 0.013020833}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95b27199fc9a30f4eae40fd8bf700d5b
-      internalID: -1448407289
+      spriteID: 099608c07e9f2b948a129e103046cf0d
+      internalID: -294642044
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.armada_17
+      name: rspar.armada_14
       rect:
         serializedVersion: 2
-        x: 2948
-        y: 412
-        width: 376
-        height: 384
-      alignment: 9
-      pivot: {x: 0.5611702, y: 0.013020833}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1cb63162578a2f6488462f59801c1ab9
-      internalID: 690057496
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.armada_18
-      rect:
-        serializedVersion: 2
-        x: 3328
-        y: 412
-        width: 376
-        height: 384
+        x: 766
+        y: 2
+        width: 188
+        height: 192
       alignment: 9
       pivot: {x: 0.55585104, y: 0.015625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e366fe17ffc53464c9953e8a56badd9b
-      internalID: 1476282016
+      spriteID: bfdab4721de59354ba6d876753b4760d
+      internalID: -1976657108
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.armada_19
+      name: rspar.armada_15
       rect:
         serializedVersion: 2
-        x: 4228
-        y: 416
-        width: 368
-        height: 380
+        x: 304
+        y: 212
+        width: 184
+        height: 190
       alignment: 9
       pivot: {x: 0.5597826, y: 0.007894737}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2514506132ebe4245aeebe20433bcef5
-      internalID: -124792284
+      spriteID: 64c81e64d83663f4db6888a0a60a9e80
+      internalID: -1888896712
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.armada_20
+      name: rspar.armada_16
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 4
-        width: 340
-        height: 376
+        x: 492
+        y: 212
+        width: 170
+        height: 188
       alignment: 9
       pivot: {x: 0.5764706, y: 0.013297873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fbabd8d8a245fbe488096c6d63648f38
-      internalID: -1897310881
+      spriteID: bcc294fc58b4e5c4f80a7f58acc59eb6
+      internalID: 706017955
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.armada_21
+      name: rspar.armada_17
       rect:
         serializedVersion: 2
-        x: 2004
-        y: 8
-        width: 292
-        height: 372
+        x: 1104
+        y: 212
+        width: 146
+        height: 186
       alignment: 9
       pivot: {x: 0.6335617, y: 0.008064516}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4fa93bb19d77bad4b95aa5008b44fd17
-      internalID: 1761808930
+      spriteID: 007fc12d06577b44fbefedda573134b0
+      internalID: 1572918310
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.armada_22
+      name: rspar.armada_18
       rect:
         serializedVersion: 2
-        x: 2856
-        y: 12
-        width: 284
-        height: 368
+        x: 282
+        y: 408
+        width: 142
+        height: 184
       alignment: 9
       pivot: {x: 0.59859157, y: 0.008152174}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 505f10491b9625e46bee98a4d8ebe21c
-      internalID: 1382261699
+      spriteID: d9a0d4678050f634aa0945b93fb3ace7
+      internalID: -718022952
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.armada_23
+      name: rspar.armada_19
       rect:
         serializedVersion: 2
-        x: 3144
-        y: 12
-        width: 276
-        height: 368
-      alignment: 9
-      pivot: {x: 0.5507246, y: 0.013586956}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cd30e116f3dcdaa4e9e8d758cbaa7a8b
-      internalID: -1868150807
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.armada_24
-      rect:
-        serializedVersion: 2
-        x: 4012
-        y: 16
-        width: 268
-        height: 364
+        x: 848
+        y: 408
+        width: 134
+        height: 182
       alignment: 9
       pivot: {x: 0.51865673, y: 0.013736264}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 12b5415fc8d99094e8756ce89401335e
-      internalID: -1332775666
+      spriteID: 47cb4643fc4404c43aae2eda49ade27e
+      internalID: 1974688520
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.armada_25
+      name: rspar.armada_20
       rect:
         serializedVersion: 2
-        x: 4552
-        y: 20
-        width: 264
-        height: 360
+        x: 1122
+        y: 408
+        width: 132
+        height: 180
       alignment: 9
       pivot: {x: 0.49242425, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 076239c22344ab74ab80a0ad7752968f
-      internalID: -1176203049
+      spriteID: cd0d3cbd9f8c94145a7f9277031caffc
+      internalID: 719638356
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.armada_26
+      name: rspar.armada_21
       rect:
         serializedVersion: 2
-        x: 4284
-        y: 16
-        width: 264
-        height: 364
+        x: 986
+        y: 408
+        width: 132
+        height: 182
       alignment: 9
       pivot: {x: 0.47348484, y: 0.016483517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b3e78dd011ebab643a56c8c7df989adc
-      internalID: 1349477324
+      spriteID: 3471ca94f5e33814c82c5fd9bc89c2cc
+      internalID: -1619378417
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.armada_27
+      name: rspar.armada_22
       rect:
         serializedVersion: 2
-        x: 3708
-        y: 412
-        width: 240
-        height: 384
-      alignment: 9
-      pivot: {x: 0.48333332, y: 0.013020833}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cf77e774b2de61f4193a2fcb8eddea71
-      internalID: -894748342
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rspar.armada_28
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 384
-        width: 224
-        height: 412
+        x: 132
+        y: 2
+        width: 112
+        height: 206
       alignment: 9
       pivot: {x: 0.53571427, y: 0.009708738}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9c99425fc4554c94285a2c9669543872
-      internalID: -537048723
+      spriteID: e7acff1a40aa17f449dd2de722ef3a11
+      internalID: -1708008524
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.armada_29
+      name: rspar.armada_23
       rect:
         serializedVersion: 2
-        x: 232
-        y: 384
-        width: 252
-        height: 412
+        x: 2
+        y: 2
+        width: 126
+        height: 206
       alignment: 9
       pivot: {x: 0.49603173, y: 0.0072815535}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d8389c81c65eb4b43a177931a1dea32d
-      internalID: 538228128
+      spriteID: 967a332bd3022c44aa190cb1b3e57b4b
+      internalID: -170415423
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rspar.armada_30
+      name: rspar.armada_24
       rect:
         serializedVersion: 2
-        x: 3952
-        y: 412
-        width: 272
-        height: 384
+        x: 164
+        y: 212
+        width: 136
+        height: 192
       alignment: 9
       pivot: {x: 0.4779412, y: 0.010416667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,8 +668,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ebd1bbb2b367ff344857741a54617351
-      internalID: 2023733020
+      spriteID: 97022a7e08cfb1e4e82a2770051c3390
+      internalID: 1820709363
       vertices: []
       indices: 
       edges: []
@@ -820,24 +701,18 @@ TextureImporter:
       rspar.armada_10: 2018636968
       rspar.armada_11: -1099842749
       rspar.armada_12: 1233194208
-      rspar.armada_13: -731440173
-      rspar.armada_14: -1564833779
-      rspar.armada_15: -1484357848
-      rspar.armada_16: -1448407289
-      rspar.armada_17: 690057496
-      rspar.armada_18: 1476282016
-      rspar.armada_19: -124792284
-      rspar.armada_20: -1897310881
-      rspar.armada_21: 1761808930
-      rspar.armada_22: 1382261699
-      rspar.armada_23: -1868150807
-      rspar.armada_24: -1332775666
-      rspar.armada_25: -1176203049
-      rspar.armada_26: 1349477324
-      rspar.armada_27: -894748342
-      rspar.armada_28: -537048723
-      rspar.armada_29: 538228128
-      rspar.armada_30: 2023733020
+      rspar.armada_13: -294642044
+      rspar.armada_14: -1976657108
+      rspar.armada_15: -1888896712
+      rspar.armada_16: 706017955
+      rspar.armada_17: 1572918310
+      rspar.armada_18: -718022952
+      rspar.armada_19: 1974688520
+      rspar.armada_20: 719638356
+      rspar.armada_21: -1619378417
+      rspar.armada_22: -1708008524
+      rspar.armada_23: -170415423
+      rspar.armada_24: 1820709363
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

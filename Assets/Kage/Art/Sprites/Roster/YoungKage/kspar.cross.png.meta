@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: kspar.cross_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2188
-        width: 284
-        height: 392
+        x: 2
+        y: 2
+        width: 142
+        height: 196
       alignment: 9
       pivot: {x: 0.48239437, y: 0.0127551025}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: kspar.cross_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1796
-        width: 288
-        height: 388
+        x: 440
+        y: 2
+        width: 144
+        height: 194
       alignment: 9
       pivot: {x: 0.4722222, y: 0.010309278}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: kspar.cross_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1412
-        width: 296
-        height: 380
+        x: 732
+        y: 2
+        width: 148
+        height: 190
       alignment: 9
       pivot: {x: 0.45945945, y: 0.007894737}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: kspar.cross_03
       rect:
         serializedVersion: 2
-        x: 304
-        y: 1416
-        width: 300
-        height: 376
+        x: 140
+        y: 202
+        width: 152
+        height: 184
       alignment: 9
-      pivot: {x: 0.46666667, y: 0.013297873}
+      pivot: {x: 0.46381578, y: 0.010869565}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: kspar.cross_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1040
-        width: 304
-        height: 368
+        x: 296
+        y: 202
+        width: 136
+        height: 184
       alignment: 9
-      pivot: {x: 0.46381578, y: 0.010869565}
+      pivot: {x: 0.5, y: 0.008152174}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: kspar.cross_05
       rect:
         serializedVersion: 2
-        x: 312
-        y: 1040
-        width: 272
-        height: 368
+        x: 2
+        y: 394
+        width: 150
+        height: 170
       alignment: 9
-      pivot: {x: 0.5, y: 0.008152174}
+      pivot: {x: 0.5133333, y: 0.014705882}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: kspar.cross_06
       rect:
         serializedVersion: 2
-        x: 600
-        y: 696
-        width: 300
-        height: 340
+        x: 472
+        y: 394
+        width: 152
+        height: 168
       alignment: 9
-      pivot: {x: 0.5133333, y: 0.014705882}
+      pivot: {x: 0.5131579, y: 0.011904762}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: kspar.cross_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 344
-        width: 304
-        height: 336
+        x: 628
+        y: 394
+        width: 154
+        height: 166
       alignment: 9
-      pivot: {x: 0.5131579, y: 0.011904762}
+      pivot: {x: 0.51623374, y: 0.009036144}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: kspar.cross_08
       rect:
         serializedVersion: 2
-        x: 312
-        y: 344
-        width: 304
-        height: 336
+        x: 156
+        y: 394
+        width: 154
+        height: 168
       alignment: 9
-      pivot: {x: 0.51644737, y: 0.014880952}
+      pivot: {x: 0.51623374, y: 0.017857144}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,20 +326,20 @@ TextureImporter:
       name: kspar.cross_09
       rect:
         serializedVersion: 2
-        x: 628
-        y: 8
-        width: 308
-        height: 332
+        x: 314
+        y: 394
+        width: 154
+        height: 168
       alignment: 9
-      pivot: {x: 0.51623374, y: 0.009036144}
+      pivot: {x: 0.51623374, y: 0.014880952}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d77da87cfa9b124d9dbd8ea2465bd66
-      internalID: -1852714183
+      spriteID: d8c5d7f11e5394e4ea3da1c640fc04dc
+      internalID: 856659274
       vertices: []
       indices: 
       edges: []
@@ -335,76 +348,10 @@ TextureImporter:
       name: kspar.cross_10
       rect:
         serializedVersion: 2
-        x: 620
-        y: 344
-        width: 308
-        height: 336
-      alignment: 9
-      pivot: {x: 0.51623374, y: 0.017857144}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0f124cd2dc1176c49baa0357fa5a34e8
-      internalID: -2006212401
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.cross_11
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 308
-        height: 336
-      alignment: 9
-      pivot: {x: 0.51623374, y: 0.014880952}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b955d57c92ea0d142a1ca31d9bdbe2b1
-      internalID: -188318955
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.cross_12
-      rect:
-        serializedVersion: 2
-        x: 316
-        y: 4
-        width: 308
-        height: 336
-      alignment: 9
-      pivot: {x: 0.51623374, y: 0.014880952}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 139bd71e36c69544ab76e3362e2d2c59
-      internalID: 328000366
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.cross_13
-      rect:
-        serializedVersion: 2
-        x: 292
-        y: 692
-        width: 304
-        height: 344
+        x: 720
+        y: 202
+        width: 152
+        height: 172
       alignment: 9
       pivot: {x: 0.50986844, y: 0.014534884}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fefa8435bd7b3e94c93cfb248304e35c
-      internalID: -1088481396
+      spriteID: 6360bc3bbc8ae9f4aa48564a5b62d2aa
+      internalID: -901738710
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.cross_14
+      name: kspar.cross_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 684
-        width: 284
-        height: 352
+        x: 574
+        y: 202
+        width: 142
+        height: 176
       alignment: 9
       pivot: {x: 0.5246479, y: 0.0085227275}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e76bf0464482d864ea773f074ebe0c5f
-      internalID: -1582879008
+      spriteID: 3a2bc4b9c55bbf347ade1c7e8eaa1a22
+      internalID: -1660204944
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.cross_15
+      name: kspar.cross_12
       rect:
         serializedVersion: 2
-        x: 588
-        y: 1044
-        width: 268
-        height: 364
+        x: 436
+        y: 202
+        width: 134
+        height: 182
       alignment: 9
       pivot: {x: 0.5298507, y: 0.008241759}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b81d26179cc36342b3d2cf4f41e54c2
-      internalID: 751910190
+      spriteID: 4b10a345d2818c64787feb71862b2fc7
+      internalID: -1082461022
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.cross_16
+      name: kspar.cross_13
       rect:
         serializedVersion: 2
-        x: 608
-        y: 1416
-        width: 268
-        height: 376
+        x: 2
+        y: 202
+        width: 134
+        height: 188
       alignment: 9
       pivot: {x: 0.5074627, y: 0.007978723}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c61403bea7be8da489d5eacc2935c019
-      internalID: 581290828
+      spriteID: 76a83ab9c7f0e944a9bcfe55ef7ecadf
+      internalID: 782018931
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.cross_17
+      name: kspar.cross_14
       rect:
         serializedVersion: 2
-        x: 296
-        y: 1796
-        width: 280
-        height: 388
+        x: 588
+        y: 2
+        width: 140
+        height: 194
       alignment: 9
       pivot: {x: 0.49285713, y: 0.0154639175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5fe0aff9e6b1434ba645d8a85325f9d
-      internalID: -716382755
+      spriteID: 64494eac02b70244e8e787e19471021a
+      internalID: -1000336079
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.cross_18
+      name: kspar.cross_15
       rect:
         serializedVersion: 2
-        x: 580
-        y: 1796
-        width: 284
-        height: 388
-      alignment: 9
-      pivot: {x: 0.48239437, y: 0.0077319588}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f009e3581834da043a3e709a89ebafb4
-      internalID: -728466371
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: kspar.cross_19
-      rect:
-        serializedVersion: 2
-        x: 292
-        y: 2188
-        width: 284
-        height: 392
+        x: 148
+        y: 2
+        width: 142
+        height: 196
       alignment: 9
       pivot: {x: 0.47887325, y: 0.015306123}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4caab4e0aa8f271498dd15b2c71832f2
-      internalID: 1251358975
+      spriteID: 2048ea7514f743a40b33443d7fbfe076
+      internalID: -265410924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: kspar.cross_20
+      name: kspar.cross_16
       rect:
         serializedVersion: 2
-        x: 580
-        y: 2188
-        width: 284
-        height: 392
+        x: 294
+        y: 2
+        width: 142
+        height: 196
       alignment: 9
       pivot: {x: 0.48239437, y: 0.0127551025}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,8 +492,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f0412afb7cdcd04192110f16abaf389
-      internalID: -1871516595
+      spriteID: 389dfc52947687d42bc2bae928b81850
+      internalID: 1254307670
       vertices: []
       indices: 
       edges: []
@@ -596,18 +521,14 @@ TextureImporter:
       kspar.cross_06: 816553280
       kspar.cross_07: 1619732038
       kspar.cross_08: -284878661
-      kspar.cross_09: -1852714183
-      kspar.cross_10: -2006212401
-      kspar.cross_11: -188318955
-      kspar.cross_12: 328000366
-      kspar.cross_13: -1088481396
-      kspar.cross_14: -1582879008
-      kspar.cross_15: 751910190
-      kspar.cross_16: 581290828
-      kspar.cross_17: -716382755
-      kspar.cross_18: -728466371
-      kspar.cross_19: 1251358975
-      kspar.cross_20: -1871516595
+      kspar.cross_09: 856659274
+      kspar.cross_10: -901738710
+      kspar.cross_11: -1660204944
+      kspar.cross_12: -1082461022
+      kspar.cross_13: 782018931
+      kspar.cross_14: -1000336079
+      kspar.cross_15: -265410924
+      kspar.cross_16: 1254307670
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

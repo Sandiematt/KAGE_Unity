@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: twin.lunge_00
       rect:
         serializedVersion: 2
-        x: 3884
-        y: 16
-        width: 488
-        height: 472
+        x: 828
+        y: 520
+        width: 244
+        height: 236
       alignment: 9
       pivot: {x: 0.48155737, y: 0.005720339}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: twin.lunge_01
       rect:
         serializedVersion: 2
-        x: 4376
-        y: 28
-        width: 516
-        height: 460
+        x: 1350
+        y: 520
+        width: 258
+        height: 230
       alignment: 9
       pivot: {x: 0.45348838, y: 0.005869565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: twin.lunge_02
       rect:
         serializedVersion: 2
-        x: 4896
-        y: 28
-        width: 548
-        height: 460
+        x: 1076
+        y: 520
+        width: 270
+        height: 230
       alignment: 9
-      pivot: {x: 0.4361314, y: 0.010217391}
+      pivot: {x: 0.4462963, y: 0.005869565}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: twin.lunge_03
       rect:
         serializedVersion: 2
-        x: 5448
-        y: 28
-        width: 540
-        height: 460
+        x: 570
+        y: 520
+        width: 254
+        height: 238
       alignment: 9
-      pivot: {x: 0.4462963, y: 0.005869565}
+      pivot: {x: 0.49015749, y: 0.01197479}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: twin.lunge_04
       rect:
         serializedVersion: 2
-        x: 2784
-        y: 12
-        width: 508
-        height: 476
+        x: 748
+        y: 268
+        width: 236
+        height: 242
       alignment: 9
-      pivot: {x: 0.49015749, y: 0.01197479}
+      pivot: {x: 0.55932206, y: 0.0055785123}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: twin.lunge_05
       rect:
         serializedVersion: 2
-        x: 5236
-        y: 532
-        width: 472
-        height: 484
+        x: 2
+        y: 268
+        width: 236
+        height: 248
       alignment: 9
-      pivot: {x: 0.55932206, y: 0.0055785123}
+      pivot: {x: 0.625, y: 0.0074596773}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: twin.lunge_06
       rect:
         serializedVersion: 2
-        x: 2560
+        x: 274
         y: 520
-        width: 472
-        height: 496
+        width: 292
+        height: 238
       alignment: 9
-      pivot: {x: 0.625, y: 0.0074596773}
+      pivot: {x: 0.46917808, y: 0.005672269}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: twin.lunge_07
       rect:
         serializedVersion: 2
-        x: 4640
-        y: 528
-        width: 592
-        height: 488
+        x: 988
+        y: 268
+        width: 288
+        height: 240
       alignment: 9
-      pivot: {x: 0.5608108, y: 0.0075819674}
+      pivot: {x: 0.45833334, y: 0.011875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: twin.lunge_08
       rect:
         serializedVersion: 2
-        x: 3296
-        y: 12
-        width: 584
-        height: 476
+        x: 1280
+        y: 268
+        width: 288
+        height: 240
       alignment: 9
-      pivot: {x: 0.46917808, y: 0.005672269}
+      pivot: {x: 0.45833334, y: 0.0077083334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,54 +326,10 @@ TextureImporter:
       name: twin.lunge_09
       rect:
         serializedVersion: 2
-        x: 532
-        y: 8
-        width: 576
-        height: 480
-      alignment: 9
-      pivot: {x: 0.45833334, y: 0.011875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4f453a45c8f4aba4f9b974562770f1b2
-      internalID: 1654111897
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.lunge_10
-      rect:
-        serializedVersion: 2
-        x: 1112
-        y: 8
-        width: 576
-        height: 480
-      alignment: 9
-      pivot: {x: 0.45833334, y: 0.0077083334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4dc5c12be820eda4dac978cd49050b89
-      internalID: -551716681
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.lunge_11
-      rect:
-        serializedVersion: 2
-        x: 3036
-        y: 520
-        width: 604
-        height: 496
+        x: 1032
+        y: 2
+        width: 302
+        height: 248
       alignment: 9
       pivot: {x: 0.51324505, y: 0.011491936}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d2db427e73cbad40b88384d9448ab2e
-      internalID: -2132964508
+      spriteID: 7321387203dd17d449393c8d21cf4bef
+      internalID: 2107608509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lunge_12
+      name: twin.lunge_10
       rect:
         serializedVersion: 2
-        x: 2012
-        y: 508
-        width: 544
-        height: 508
+        x: 756
+        y: 2
+        width: 272
+        height: 254
       alignment: 9
       pivot: {x: 0.5808824, y: 0.009251969}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 812fa41b3f9de934c8e105df155c5354
-      internalID: 18436278
+      spriteID: 2b1cffa30b20c3a4c8b4d3f480a4fbdd
+      internalID: 2074398702
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lunge_13
+      name: twin.lunge_11
       rect:
         serializedVersion: 2
-        x: 3644
-        y: 520
-        width: 472
-        height: 496
+        x: 242
+        y: 268
+        width: 236
+        height: 248
       alignment: 9
       pivot: {x: 0.60169494, y: 0.0074596773}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4997fb9b55f500468d82422d8b8cad3
-      internalID: -1740419020
+      spriteID: a72807c3d5526f6469c8c7554eb8fd03
+      internalID: 1960722773
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lunge_14
+      name: twin.lunge_12
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 8
-        width: 548
-        height: 480
-      alignment: 9
-      pivot: {x: 0.5218978, y: 0.005625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 592906959b85729449cfebe5b6a979d3
-      internalID: 82081287
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.lunge_15
-      rect:
-        serializedVersion: 2
-        x: 2244
-        y: 8
-        width: 536
-        height: 480
+        x: 2
+        y: 520
+        width: 268
+        height: 240
       alignment: 9
       pivot: {x: 0.5335821, y: 0.011875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1298757571962d4409b671c53db3597d
-      internalID: 202423081
+      spriteID: a79199949ce70d243bcccdfc93ef2aeb
+      internalID: -943805403
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lunge_16
+      name: twin.lunge_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 524
-        height: 484
+        x: 482
+        y: 268
+        width: 262
+        height: 242
       alignment: 9
       pivot: {x: 0.53244275, y: 0.0055785123}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 55f0bc4df59e6af4f865051e5848d9eb
-      internalID: 1618147168
+      spriteID: 6d05e39c1b9421144975b2794f46ebd7
+      internalID: 529009727
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lunge_17
+      name: twin.lunge_14
       rect:
         serializedVersion: 2
-        x: 4120
-        y: 520
-        width: 516
-        height: 496
+        x: 1338
+        y: 2
+        width: 258
+        height: 248
       alignment: 9
       pivot: {x: 0.5290698, y: 0.0054435483}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f2d2a81b6123ee949975f76cb98877c7
-      internalID: 529414867
+      spriteID: e4c2a72816d7d684a9d19e4609a64950
+      internalID: 421840621
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lunge_18
+      name: twin.lunge_15
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 504
-        width: 508
-        height: 512
-      alignment: 9
-      pivot: {x: 0.52165353, y: 0.011132812}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8f6877f1d2ceb9c4bbceed33bed2dc14
-      internalID: 26646633
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.lunge_19
-      rect:
-        serializedVersion: 2
-        x: 504
-        y: 496
-        width: 500
-        height: 520
+        x: 254
+        y: 2
+        width: 250
+        height: 260
       alignment: 9
       pivot: {x: 0.512, y: 0.009038461}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4548e15fae233a34b94d4a0954b05278
-      internalID: 1425769260
+      spriteID: 503fd7d6a96e2ba41856d7c1ee6dd15d
+      internalID: 358228968
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lunge_20
+      name: twin.lunge_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 492
-        width: 496
-        height: 524
+        x: 2
+        y: 2
+        width: 248
+        height: 262
       alignment: 9
       pivot: {x: 0.5, y: 0.010877863}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 220512a3f22128c439f28cbfa3a80a02
-      internalID: -1352752736
+      spriteID: 55dff451fe0dc8d46a685cb8b8a6f14b
+      internalID: 1666880011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lunge_21
+      name: twin.lunge_17
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 496
-        width: 488
-        height: 520
+        x: 508
+        y: 2
+        width: 244
+        height: 260
       alignment: 9
       pivot: {x: 0.49385247, y: 0.0051923078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,8 +514,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e63cf92c1c400af4c8d48e31950943c7
-      internalID: 1582801378
+      spriteID: 0eb37d0017a373f458f8755787c53b24
+      internalID: 1243243392
       vertices: []
       indices: 
       edges: []
@@ -618,19 +543,15 @@ TextureImporter:
       twin.lunge_06: -98779123
       twin.lunge_07: -2069397142
       twin.lunge_08: 751166684
-      twin.lunge_09: 1654111897
-      twin.lunge_10: -551716681
-      twin.lunge_11: -2132964508
-      twin.lunge_12: 18436278
-      twin.lunge_13: -1740419020
-      twin.lunge_14: 82081287
-      twin.lunge_15: 202423081
-      twin.lunge_16: 1618147168
-      twin.lunge_17: 529414867
-      twin.lunge_18: 26646633
-      twin.lunge_19: 1425769260
-      twin.lunge_20: -1352752736
-      twin.lunge_21: 1582801378
+      twin.lunge_09: 2107608509
+      twin.lunge_10: 2074398702
+      twin.lunge_11: 1960722773
+      twin.lunge_12: -943805403
+      twin.lunge_13: 529009727
+      twin.lunge_14: 421840621
+      twin.lunge_15: 358228968
+      twin.lunge_16: 1666880011
+      twin.lunge_17: 1243243392
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

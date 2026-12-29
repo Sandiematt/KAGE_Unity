@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: garan.tempest_00
       rect:
         serializedVersion: 2
-        x: 3680
-        y: 2728
-        width: 420
-        height: 576
+        x: 820
+        y: 606
+        width: 210
+        height: 288
       alignment: 9
       pivot: {x: 0.3297619, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: garan.tempest_01
       rect:
         serializedVersion: 2
-        x: 3128
-        y: 2156
-        width: 328
-        height: 560
+        x: 2
+        y: 900
+        width: 164
+        height: 280
       alignment: 9
       pivot: {x: 0.5289634, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: garan.tempest_02
       rect:
         serializedVersion: 2
-        x: 3552
-        y: 1588
-        width: 480
-        height: 548
+        x: 614
+        y: 1184
+        width: 292
+        height: 270
       alignment: 9
-      pivot: {x: 0.70729166, y: 0.0061131385}
+      pivot: {x: 0.7851027, y: 0.0062037036}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: garan.tempest_03
       rect:
         serializedVersion: 2
-        x: 1048
-        y: 1036
-        width: 584
-        height: 540
+        x: 2
+        y: 1184
+        width: 302
+        height: 270
       alignment: 9
-      pivot: {x: 0.7851027, y: 0.0062037036}
+      pivot: {x: 0.7955298, y: 0.0062037036}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: garan.tempest_04
       rect:
         serializedVersion: 2
-        x: 1636
-        y: 1036
-        width: 604
-        height: 540
+        x: 1958
+        y: 900
+        width: 308
+        height: 274
       alignment: 9
-      pivot: {x: 0.7955298, y: 0.0062037036}
+      pivot: {x: 0.79626626, y: 0.007937957}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: garan.tempest_05
       rect:
         serializedVersion: 2
-        x: 4036
-        y: 1588
-        width: 616
-        height: 548
+        x: 488
+        y: 900
+        width: 310
+        height: 278
       alignment: 9
-      pivot: {x: 0.79626626, y: 0.007937957}
+      pivot: {x: 0.79919356, y: 0.011420864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: garan.tempest_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1580
-        width: 620
-        height: 556
+        x: 170
+        y: 900
+        width: 314
+        height: 278
       alignment: 9
-      pivot: {x: 0.79919356, y: 0.011420864}
+      pivot: {x: 0.79538214, y: 0.009622302}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: garan.tempest_07
       rect:
         serializedVersion: 2
-        x: 628
-        y: 1580
-        width: 624
-        height: 556
+        x: 1322
+        y: 900
+        width: 314
+        height: 276
       alignment: 9
-      pivot: {x: 0.7988782, y: 0.009622302}
+      pivot: {x: 0.79697454, y: 0.007880434}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: garan.tempest_08
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 1580
-        width: 628
-        height: 556
+        x: 1640
+        y: 900
+        width: 314
+        height: 274
       alignment: 9
-      pivot: {x: 0.79538214, y: 0.009622302}
+      pivot: {x: 0.79060507, y: 0.009762773}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: garan.tempest_09
       rect:
         serializedVersion: 2
-        x: 2920
-        y: 1584
-        width: 628
-        height: 552
+        x: 910
+        y: 1184
+        width: 290
+        height: 268
       alignment: 9
-      pivot: {x: 0.79697454, y: 0.007880434}
+      pivot: {x: 0.77672416, y: 0.008115672}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: garan.tempest_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1028
-        width: 628
-        height: 548
+        x: 308
+        y: 1184
+        width: 302
+        height: 270
       alignment: 9
-      pivot: {x: 0.79060507, y: 0.009762773}
+      pivot: {x: 0.67135763, y: 0.008055556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: garan.tempest_11
       rect:
         serializedVersion: 2
-        x: 2852
-        y: 1040
-        width: 612
-        height: 536
+        x: 802
+        y: 900
+        width: 268
+        height: 278
       alignment: 9
-      pivot: {x: 0.7867647, y: 0.0099813435}
+      pivot: {x: 0.60914177, y: 0.009622302}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: garan.tempest_12
       rect:
         serializedVersion: 2
-        x: 3468
-        y: 1040
-        width: 580
-        height: 536
+        x: 2270
+        y: 900
+        width: 204
+        height: 274
       alignment: 9
-      pivot: {x: 0.77672416, y: 0.008115672}
+      pivot: {x: 0.5183824, y: 0.0061131385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: garan.tempest_13
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 1036
-        width: 604
-        height: 540
+        x: 2178
+        y: 1184
+        width: 326
+        height: 260
       alignment: 9
-      pivot: {x: 0.67135763, y: 0.008055556}
+      pivot: {x: 0.22776073, y: 0.0064423075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: garan.tempest_14
       rect:
         serializedVersion: 2
-        x: 1888
-        y: 1580
-        width: 536
-        height: 556
+        x: 1466
+        y: 1184
+        width: 352
+        height: 262
       alignment: 9
-      pivot: {x: 0.60914177, y: 0.009622302}
+      pivot: {x: 0.20667614, y: 0.008301526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: garan.tempest_15
       rect:
         serializedVersion: 2
-        x: 636
-        y: 1028
-        width: 408
-        height: 548
+        x: 1822
+        y: 1184
+        width: 352
+        height: 262
       alignment: 9
-      pivot: {x: 0.5183824, y: 0.0061131385}
+      pivot: {x: 0.1981534, y: 0.00639313}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: garan.tempest_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 500
-        width: 392
-        height: 524
+        x: 1074
+        y: 900
+        width: 244
+        height: 278
       alignment: 9
-      pivot: {x: 0.38392857, y: 0.008301526}
+      pivot: {x: 0.25922132, y: 0.009622302}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: garan.tempest_17
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 504
-        width: 652
-        height: 520
+        x: 1022
+        y: 2
+        width: 172
+        height: 296
       alignment: 9
-      pivot: {x: 0.22776073, y: 0.0064423075}
+      pivot: {x: 0.55377907, y: 0.005658784}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: garan.tempest_18
       rect:
         serializedVersion: 2
-        x: 400
-        y: 500
-        width: 704
-        height: 524
+        x: 520
+        y: 2
+        width: 224
+        height: 298
       alignment: 9
-      pivot: {x: 0.20667614, y: 0.008301526}
+      pivot: {x: 0.6417411, y: 0.00897651}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: garan.tempest_19
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 500
-        width: 704
-        height: 524
+        x: 290
+        y: 308
+        width: 260
+        height: 294
       alignment: 9
-      pivot: {x: 0.1981534, y: 0.00639313}
+      pivot: {x: 0.68365383, y: 0.0107993195}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: garan.tempest_20
       rect:
         serializedVersion: 2
-        x: 2428
-        y: 1580
-        width: 488
-        height: 556
+        x: 2
+        y: 606
+        width: 274
+        height: 290
       alignment: 9
-      pivot: {x: 0.25922132, y: 0.009622302}
+      pivot: {x: 0.71259123, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: garan.tempest_21
       rect:
         serializedVersion: 2
-        x: 592
-        y: 2724
-        width: 264
-        height: 580
+        x: 748
+        y: 2
+        width: 270
+        height: 296
       alignment: 9
-      pivot: {x: 0.40719697, y: 0.0075}
+      pivot: {x: 0.71574074, y: 0.005658784}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: garan.tempest_22
       rect:
         serializedVersion: 2
-        x: 1484
-        y: 3912
-        width: 344
-        height: 592
+        x: 248
+        y: 2
+        width: 268
+        height: 300
       alignment: 9
-      pivot: {x: 0.55377907, y: 0.005658784}
+      pivot: {x: 0.7173507, y: 0.00725}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: garan.tempest_23
       rect:
         serializedVersion: 2
-        x: 1032
-        y: 3908
-        width: 448
-        height: 596
+        x: 2
+        y: 2
+        width: 242
+        height: 302
       alignment: 9
-      pivot: {x: 0.6417411, y: 0.00897651}
+      pivot: {x: 0.6621901, y: 0.008857616}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: garan.tempest_24
       rect:
         serializedVersion: 2
-        x: 2376
-        y: 3916
-        width: 520
-        height: 588
+        x: 566
+        y: 1458
+        width: 340
+        height: 246
       alignment: 9
-      pivot: {x: 0.68365383, y: 0.0107993195}
+      pivot: {x: 0.25808823, y: 0.006808943}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: garan.tempest_25
       rect:
         serializedVersion: 2
-        x: 860
-        y: 2724
-        width: 548
-        height: 580
+        x: 2118
+        y: 1458
+        width: 340
+        height: 230
       alignment: 9
-      pivot: {x: 0.71259123, y: 0.009224138}
+      pivot: {x: 0.26838234, y: 0.009456522}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: garan.tempest_26
       rect:
         serializedVersion: 2
-        x: 2900
-        y: 3916
-        width: 540
-        height: 588
+        x: 1802
+        y: 1458
+        width: 312
+        height: 234
       alignment: 9
-      pivot: {x: 0.71944445, y: 0.00909864}
+      pivot: {x: 0.28285256, y: 0.011431624}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,164 +722,10 @@ TextureImporter:
       name: garan.tempest_27
       rect:
         serializedVersion: 2
-        x: 1832
-        y: 3912
-        width: 540
-        height: 592
-      alignment: 9
-      pivot: {x: 0.71574074, y: 0.005658784}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 904b8763a1968bd458b1795309c09725
-      internalID: 1690696574
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_28
-      rect:
-        serializedVersion: 2
-        x: 492
-        y: 3904
-        width: 536
-        height: 600
-      alignment: 9
-      pivot: {x: 0.7173507, y: 0.00725}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e6c3549ac2cb4847bd8ae40687b6c7e
-      internalID: -1976645926
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_29
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3900
-        width: 484
-        height: 604
-      alignment: 9
-      pivot: {x: 0.6621901, y: 0.008857616}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 38766bfab013c6544b128dab2a29f18f
-      internalID: -1926120886
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_30
-      rect:
-        serializedVersion: 2
-        x: 2248
-        y: 2152
-        width: 348
-        height: 564
-      alignment: 9
-      pivot: {x: 0.52442527, y: 0.009485816}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 872f591db28f99e4884530202d23babb
-      internalID: -904639679
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_31
-      rect:
-        serializedVersion: 2
-        x: 3592
-        y: 532
-        width: 680
-        height: 492
-      alignment: 9
-      pivot: {x: 0.25808823, y: 0.006808943}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c20ca64310c8c0042943368dca5bac58
-      internalID: -622170461
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_32
-      rect:
-        serializedVersion: 2
-        x: 3572
-        y: 36
-        width: 680
-        height: 460
-      alignment: 9
-      pivot: {x: 0.26838234, y: 0.009456522}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bc0dc634090a9ff4a9cf0ee3b44a5a4d
-      internalID: 1746700542
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_33
-      rect:
-        serializedVersion: 2
-        x: 2944
-        y: 28
-        width: 624
-        height: 468
-      alignment: 9
-      pivot: {x: 0.28285256, y: 0.011431624}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 437b474cf45455548960801469011a46
-      internalID: -1871760483
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_34
-      rect:
-        serializedVersion: 2
-        x: 2340
-        y: 20
-        width: 600
-        height: 476
+        x: 1498
+        y: 1458
+        width: 300
+        height: 238
       alignment: 9
       pivot: {x: 0.29083332, y: 0.009138656}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e19be0aa1358a14eb9ff3e44ae2b786
-      internalID: 996850515
+      spriteID: 72b0ad30afd87a144a8c6d204d0213f8
+      internalID: 1209904321
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_35
+      name: garan.tempest_28
       rect:
         serializedVersion: 2
-        x: 1748
-        y: 12
-        width: 588
-        height: 484
-      alignment: 9
-      pivot: {x: 0.29506803, y: 0.0131198345}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f5fddb3834a007e4c816456289ee3365
-      internalID: 2113769780
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_36
-      rect:
-        serializedVersion: 2
-        x: 1160
-        y: 8
-        width: 584
-        height: 488
+        x: 1202
+        y: 1458
+        width: 292
+        height: 244
       alignment: 9
       pivot: {x: 0.29708904, y: 0.010963115}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3adc5eac3e8bbb5478a01d99fb1904ac
-      internalID: 1726882568
+      spriteID: fc1093f11bd616947b2d77193fd9da2d
+      internalID: -55146518
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_37
+      name: garan.tempest_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 576
-        height: 492
+        x: 910
+        y: 1458
+        width: 288
+        height: 246
       alignment: 9
       pivot: {x: 0.3012153, y: 0.012906504}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 49feb658e3d9b144588079a9dc8103a6
-      internalID: 1837989062
+      spriteID: de137af39bc7ba94980afe2186d20684
+      internalID: -951789235
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_38
+      name: garan.tempest_30
       rect:
         serializedVersion: 2
-        x: 584
-        y: 4
-        width: 572
-        height: 492
-      alignment: 9
-      pivot: {x: 0.3033217, y: 0.006808943}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5409d7084f8d7764190a3314ed5f2620
-      internalID: -1289340098
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_39
-      rect:
-        serializedVersion: 2
-        x: 3024
-        y: 524
-        width: 564
-        height: 500
+        x: 280
+        y: 1458
+        width: 282
+        height: 250
       alignment: 9
       pivot: {x: 0.30585107, y: 0.0127}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30094bf3d3b2dcf41baaae0701c89f0e
-      internalID: 409494679
+      spriteID: f0fbcfe91fc108641a7dd710650ab498
+      internalID: 937446009
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_40
+      name: garan.tempest_31
       rect:
         serializedVersion: 2
-        x: 2472
-        y: 508
-        width: 548
-        height: 516
+        x: 2
+        y: 1458
+        width: 274
+        height: 258
       alignment: 9
       pivot: {x: 0.30565694, y: 0.012306201}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 444d77a6bed7cb8499879a112f731000
-      internalID: -583122320
+      spriteID: 298dd0b6acba74744bc50a0da24b759b
+      internalID: -849539410
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_41
+      name: garan.tempest_32
       rect:
         serializedVersion: 2
-        x: 4052
-        y: 1040
-        width: 516
-        height: 536
+        x: 1204
+        y: 1184
+        width: 258
+        height: 268
       alignment: 9
       pivot: {x: 0.29360464, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc78f2642262889428d6abd54b0cf711
-      internalID: -2022514467
+      spriteID: 8a24a07a44015dd4bb8c596baaa3c4c5
+      internalID: -927980911
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_42
+      name: garan.tempest_33
       rect:
         serializedVersion: 2
-        x: 3460
-        y: 2156
-        width: 520
-        height: 560
+        x: 2178
+        y: 606
+        width: 260
+        height: 280
       alignment: 9
       pivot: {x: 0.3221154, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c70131443808c04e8c1741f0dd7913f
-      internalID: -1920429991
+      spriteID: 7522a0a42f120da42b0248343cf5728c
+      internalID: 524292168
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_43
+      name: garan.tempest_34
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 2148
-        width: 524
-        height: 568
+        x: 1604
+        y: 606
+        width: 262
+        height: 284
       alignment: 9
       pivot: {x: 0.33874047, y: 0.011179578}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 790f92f2fa4741848ac10d027ac45037
-      internalID: -1615471157
+      spriteID: 2f2fad7be15829043a2bf7380feea3ef
+      internalID: 1586115787
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_44
+      name: garan.tempest_35
       rect:
         serializedVersion: 2
-        x: 2600
-        y: 2152
-        width: 524
-        height: 564
-      alignment: 9
-      pivot: {x: 0.34446564, y: 0.011258866}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6264231af44d1fd4788d41c02aa1d289
-      internalID: -1464778624
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_45
-      rect:
-        serializedVersion: 2
-        x: 588
-        y: 2144
-        width: 528
-        height: 572
+        x: 1336
+        y: 606
+        width: 264
+        height: 286
       alignment: 9
       pivot: {x: 0.3342803, y: 0.0058566434}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9535cba86944e343ab6f305c5a928fa
-      internalID: -1082704976
+      spriteID: e80be254224cb944d8926b715f85d6e2
+      internalID: 768209536
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_46
+      name: garan.tempest_36
       rect:
         serializedVersion: 2
-        x: 4104
-        y: 2728
-        width: 532
-        height: 576
+        x: 550
+        y: 606
+        width: 266
+        height: 288
       alignment: 9
       pivot: {x: 0.28477442, y: 0.005815972}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f86ecf02f742f1419ff9689b8e9154b
-      internalID: -509319362
+      spriteID: 6be03f36222ec8845ba8a80e992bf1dd
+      internalID: -1966296804
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_47
+      name: garan.tempest_37
       rect:
         serializedVersion: 2
-        x: 1412
-        y: 2724
-        width: 532
-        height: 580
+        x: 280
+        y: 606
+        width: 266
+        height: 290
       alignment: 9
       pivot: {x: 0.24342105, y: 0.005775862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 694dd3b14c2b3d74da02102393fbdc76
-      internalID: -891756150
+      spriteID: f3325d36aa07ed04299fb3f5ddea2c0a
+      internalID: 1481338678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_48
+      name: garan.tempest_38
       rect:
         serializedVersion: 2
-        x: 2940
-        y: 3312
-        width: 536
-        height: 584
+        x: 1148
+        y: 308
+        width: 268
+        height: 292
       alignment: 9
       pivot: {x: 0.2136194, y: 0.00744863}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 09bd6d2942236cf48a53dfbaa29a142e
-      internalID: -1059434762
+      spriteID: 3d461c79342b4254faa0ff7ca26ac07c
+      internalID: -2135742363
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_49
+      name: garan.tempest_39
       rect:
         serializedVersion: 2
-        x: 3444
-        y: 3916
-        width: 552
-        height: 588
-      alignment: 9
-      pivot: {x: 0.20561594, y: 0.0107993195}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: faaa88782b61e764e999d1fbab350d4f
-      internalID: -72521059
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_50
-      rect:
-        serializedVersion: 2
-        x: 4000
-        y: 3916
-        width: 568
-        height: 588
+        x: 2
+        y: 308
+        width: 284
+        height: 294
       alignment: 9
       pivot: {x: 0.19806337, y: 0.00909864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e883a1d2d56c6142ae048a58b9dc8ef
-      internalID: -887273042
+      spriteID: 2204561caebeb074a9ce363d6d006607
+      internalID: -452731436
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_51
+      name: garan.tempest_40
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3308
-        width: 576
-        height: 588
+        x: 2088
+        y: 2
+        width: 288
+        height: 294
       alignment: 9
       pivot: {x: 0.1935764, y: 0.007397959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 09084319ebd3d354193a224ab46cdc23
-      internalID: -381010160
+      spriteID: a687cce023cea0a4880dbd4ace3e68c5
+      internalID: 790656084
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_52
+      name: garan.tempest_41
       rect:
         serializedVersion: 2
-        x: 584
-        y: 3308
-        width: 580
-        height: 588
+        x: 1794
+        y: 2
+        width: 290
+        height: 294
       alignment: 9
       pivot: {x: 0.19051725, y: 0.007397959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,42 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d76b79756bea37e428640fb54d3bdb33
-      internalID: 348753785
+      spriteID: a63beda31f4af4b498cacf6416d557ce
+      internalID: -1211529209
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_53
+      name: garan.tempest_42
       rect:
         serializedVersion: 2
-        x: 1168
-        y: 3308
-        width: 584
-        height: 588
-      alignment: 9
-      pivot: {x: 0.1875, y: 0.00909864}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a160e43a5bf7f50428f4ca00cd4bbfa1
-      internalID: 549230137
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_54
-      rect:
-        serializedVersion: 2
-        x: 1756
-        y: 3308
-        width: 588
-        height: 588
+        x: 1198
+        y: 2
+        width: 294
+        height: 294
       alignment: 9
       pivot: {x: 0.1845238, y: 0.00909864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f59b61f58d377e14fb613dc50dd5781b
-      internalID: 1931683744
+      spriteID: 0b2c9b2ff097d6b4f8713ea79918060f
+      internalID: -1274603947
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_55
+      name: garan.tempest_43
       rect:
         serializedVersion: 2
-        x: 2348
-        y: 3308
-        width: 588
-        height: 588
+        x: 1496
+        y: 2
+        width: 294
+        height: 294
       alignment: 9
       pivot: {x: 0.1845238, y: 0.0107993195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f06cbdf0e2296324a92e0e8293e5655a
-      internalID: 2125455310
+      spriteID: fe17d143ac08e11439299fdcee2ff24e
+      internalID: -125639328
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_56
+      name: garan.tempest_44
       rect:
         serializedVersion: 2
-        x: 3480
-        y: 3312
-        width: 588
-        height: 584
+        x: 554
+        y: 308
+        width: 294
+        height: 292
       alignment: 9
       pivot: {x: 0.18282314, y: 0.005736301}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,42 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e3de6f6ddb10154db85d44cdc2ce55d
-      internalID: -347763133
+      spriteID: 5bd89a2b7c5c04646a4972811d3e03f8
+      internalID: -842003031
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_57
+      name: garan.tempest_45
       rect:
         serializedVersion: 2
-        x: 4072
-        y: 3312
-        width: 588
-        height: 584
-      alignment: 9
-      pivot: {x: 0.18112245, y: 0.009160959}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c7532bc81592af143b3271fed978a3f5
-      internalID: -929576353
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_58
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2720
-        width: 584
-        height: 584
+        x: 852
+        y: 308
+        width: 292
+        height: 292
       alignment: 9
       pivot: {x: 0.18236302, y: 0.010873288}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44a2b8b8aef83524baaaba2a311de1d6
-      internalID: 85189210
+      spriteID: ba5699e7fba8d794a8c4694f1e465f51
+      internalID: 418516467
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_59
+      name: garan.tempest_46
       rect:
         serializedVersion: 2
-        x: 1948
-        y: 2724
-        width: 580
-        height: 580
+        x: 1420
+        y: 308
+        width: 290
+        height: 290
       alignment: 9
       pivot: {x: 0.18189655, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 523f5ec396f72434b8904e0af3f088b5
-      internalID: 720650552
+      spriteID: ec5fb81ea6737d8428de07eb6e929d4a
+      internalID: 984009200
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_60
+      name: garan.tempest_47
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 2724
-        width: 572
-        height: 580
+        x: 1714
+        y: 308
+        width: 286
+        height: 290
       alignment: 9
       pivot: {x: 0.18444055, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93a4526479e9c564b9b1c82b6264193a
-      internalID: 665645627
+      spriteID: a302188120418884db7d64b4c8d702e0
+      internalID: 1579778341
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_61
+      name: garan.tempest_48
       rect:
         serializedVersion: 2
-        x: 3108
-        y: 2724
-        width: 568
-        height: 580
+        x: 2004
+        y: 308
+        width: 284
+        height: 290
       alignment: 9
       pivot: {x: 0.18397887, y: 0.009224138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,42 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b13bfa5051dac7e45a037a81190ea365
-      internalID: -1620193110
+      spriteID: e4852b3238fac684d9f268140ea03b65
+      internalID: -1850023396
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_62
+      name: garan.tempest_49
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2140
-        width: 580
-        height: 576
-      alignment: 9
-      pivot: {x: 0.20775862, y: 0.005815972}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bc258b7e3cf40254d94387a224f968a9
-      internalID: 691236303
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: garan.tempest_63
-      rect:
-        serializedVersion: 2
-        x: 1120
-        y: 2144
-        width: 596
-        height: 572
+        x: 1034
+        y: 606
+        width: 298
+        height: 286
       alignment: 9
       pivot: {x: 0.24580537, y: 0.011101399}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4be4e3e34e0f220498bf63e30d4b941e
-      internalID: -1123769627
+      spriteID: 15db6a5f3df62584c8c9f6bacbfec48d
+      internalID: -1603361394
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: garan.tempest_64
+      name: garan.tempest_50
       rect:
         serializedVersion: 2
-        x: 3984
-        y: 2156
-        width: 608
-        height: 560
+        x: 1870
+        y: 606
+        width: 304
+        height: 280
       alignment: 9
       pivot: {x: 0.27384868, y: 0.005982143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1535,8 +1240,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57f7814350ec44b43a63c308c8746ea4
-      internalID: -999907689
+      spriteID: 88f803ada2065cb439310b94b69b1c6f
+      internalID: 1063493214
       vertices: []
       indices: 
       edges: []
@@ -1582,44 +1287,30 @@ TextureImporter:
       garan.tempest_24: -2019988221
       garan.tempest_25: -1281325622
       garan.tempest_26: -1397651877
-      garan.tempest_27: 1690696574
-      garan.tempest_28: -1976645926
-      garan.tempest_29: -1926120886
-      garan.tempest_30: -904639679
-      garan.tempest_31: -622170461
-      garan.tempest_32: 1746700542
-      garan.tempest_33: -1871760483
-      garan.tempest_34: 996850515
-      garan.tempest_35: 2113769780
-      garan.tempest_36: 1726882568
-      garan.tempest_37: 1837989062
-      garan.tempest_38: -1289340098
-      garan.tempest_39: 409494679
-      garan.tempest_40: -583122320
-      garan.tempest_41: -2022514467
-      garan.tempest_42: -1920429991
-      garan.tempest_43: -1615471157
-      garan.tempest_44: -1464778624
-      garan.tempest_45: -1082704976
-      garan.tempest_46: -509319362
-      garan.tempest_47: -891756150
-      garan.tempest_48: -1059434762
-      garan.tempest_49: -72521059
-      garan.tempest_50: -887273042
-      garan.tempest_51: -381010160
-      garan.tempest_52: 348753785
-      garan.tempest_53: 549230137
-      garan.tempest_54: 1931683744
-      garan.tempest_55: 2125455310
-      garan.tempest_56: -347763133
-      garan.tempest_57: -929576353
-      garan.tempest_58: 85189210
-      garan.tempest_59: 720650552
-      garan.tempest_60: 665645627
-      garan.tempest_61: -1620193110
-      garan.tempest_62: 691236303
-      garan.tempest_63: -1123769627
-      garan.tempest_64: -999907689
+      garan.tempest_27: 1209904321
+      garan.tempest_28: -55146518
+      garan.tempest_29: -951789235
+      garan.tempest_30: 937446009
+      garan.tempest_31: -849539410
+      garan.tempest_32: -927980911
+      garan.tempest_33: 524292168
+      garan.tempest_34: 1586115787
+      garan.tempest_35: 768209536
+      garan.tempest_36: -1966296804
+      garan.tempest_37: 1481338678
+      garan.tempest_38: -2135742363
+      garan.tempest_39: -452731436
+      garan.tempest_40: 790656084
+      garan.tempest_41: -1211529209
+      garan.tempest_42: -1274603947
+      garan.tempest_43: -125639328
+      garan.tempest_44: -842003031
+      garan.tempest_45: 418516467
+      garan.tempest_46: 984009200
+      garan.tempest_47: 1579778341
+      garan.tempest_48: -1850023396
+      garan.tempest_49: -1603361394
+      garan.tempest_50: 1063493214
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
