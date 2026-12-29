@@ -33,7 +33,7 @@ namespace Kage.Tests
             var ring = new SpriteTimingExport.Ring(id, sprites: true);
             if (ring.him.Sprites != null) return ring;
             ring.Dispose();
-            throw new AssertionException($"{id} is not drawn from sprites: no Resources/{SpriteRoster.Folder}{id}.asset, or SpriteRoster leaves him to his part set");
+            throw new AssertionException($"{id} is not drawn from sprites: no {AddressableSprites.Folder}{id}.asset, or SpriteRoster leaves him to his part set");
         }
 
         /// <summary>For every clip a move or his steps play: the fight frames each exposure stays on show, at the slowest any of them plays it.</summary>

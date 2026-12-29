@@ -11,7 +11,7 @@ A sheet has no bones. Hits, hurtboxes, pushing, parry contact, clashes, throws a
 
 ## Decision
 
-A **sprite set** replaces only the drawing. The fighter still builds its rig. The rig is hidden, is posed as before, and still decides every hit. A bridge reads the fighter's state and its move's clock, and picks the picture.
+A **sprite set** replaces only the drawing. The fighter still builds its rig: the bones, and since 2026-12-29 not the parts on them, unless its part set has to draw it after all (`FighterRig.PartsDeferred`). The rig is hidden, is posed as before, and still decides every hit. A bridge reads the fighter's state and its move's clock, and picks the picture.
 
 - A sprite set is a runtime resource found by character id when the fighter is built. No scene lists them.
 - A move's own frames time its clip: windup before the hit window, strike during it, recovery after. The picture never changes a move's timing.

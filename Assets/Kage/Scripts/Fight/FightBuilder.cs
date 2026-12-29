@@ -76,7 +76,7 @@ namespace Kage
         public void AddGround() => ArenaBuilder.BuildPhysics(_root);
 
         /// <summary>
-        /// Spawns a fighter from character data under the root, in tick order: its part set draws it, and
+        /// Spawns a fighter from character data under the root, in tick order: its part set draws it (or its sprites, on the same skeleton), and
         /// its mass, body scale, health (JS health × healthMul × the health scale), multipliers and flags are
         /// set, and its weapon (<see cref="CharacterDef.weaponId"/> at <see cref="CharacterDef.weaponLevel"/>) picks
         /// its family's move set, grip and blade (ADR-0006). Ids get "#n" from the second copy on. Place it with <see cref="Fighter.ResetForRound"/>
@@ -95,7 +95,10 @@ namespace Kage
             go.transform.SetParent(_root, false);
             var f = go.AddComponent<Fighter>();
             f.ctx = Context;
-            f.Setup(def, rigDef, team == 0 ? PlayerSortOrder : FoeSortOrder);
+            // A fighter his sprites draw gets the skeleton without the hidden drawing on it. EquipWeapon below looks for the set, and has the parts built
+            // after all when there is none (Fighter.DrawFrom). Akari has no set and keeps hers from the start.
+            bool drawnBySprites = Context.SpriteFighters && SpriteRoster.SetId(def.id) != null;
+            f.Setup(def, rigDef, team == 0 ? PlayerSortOrder : FoeSortOrder, deferParts: drawnBySprites);
             ArmorAura.AttachIfLegendary(f, def.armor);
             if (def.bodyScale != 1f) go.transform.localScale = new Vector3(def.bodyScale, def.bodyScale, 1f);
             f.input = input;

@@ -12,7 +12,7 @@ namespace KageEditor.SfxSynth
     /// </summary>
     public static class SfxBaker
     {
-        const string Root = "Assets/Kage/Resources/Audio/SFX";
+        const string Root = "Assets/Kage/Resources/Audio/SFX", MenuRoot = Kage.CoreContent.Root + "Audio/SFX";
         const string Takes = "Tools/sfx/combat/takes";
 
         [MenuItem("Kage/Audio/Legacy/Bake Arena Combat Sounds")]
@@ -23,7 +23,7 @@ namespace KageEditor.SfxSynth
                 Debug.LogWarning("Leave Play mode before baking the combat sounds.");
                 return;
             }
-            CombatBake.Run(Path.GetFullPath(Root), Path.GetFullPath(Takes), Debug.Log);
+            CombatBake.Run(Path.GetFullPath(Root), Path.GetFullPath(Takes), Debug.Log, Path.GetFullPath(MenuRoot));
             AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
         }
     }

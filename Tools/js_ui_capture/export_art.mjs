@@ -2,7 +2,7 @@
 // (UIManager.paintIcon), the helmet and armour icons, the big weapon illustration of the preview (startPreview) and the ghost warrior
 // behind it. The JS draws these in code on a canvas; Unity shows the same pictures, so a tile shows the item the way the JS does.
 //
-//   node Tools/js_ui_capture/export_art.mjs --js E:/PROJECTS/KAGE/KAGE --out Assets/Kage/Resources/UI/Img
+//   node Tools/js_ui_capture/export_art.mjs --js E:/PROJECTS/KAGE/KAGE --out Assets/Kage/Content/CoreUI/UI/Img
 //
 // Files: icon_w_<weapon>.png (only weapons without a JS render in ui_w_*), icon_h_<helmet>.png, icon_a_<armour>.png,
 // big_w_<weapon>.png (the preview illustration, unrotated, origin at 350/600 x 300/600 of a 1200 x 600 canvas),
@@ -14,7 +14,7 @@ import { buildGame, launch, sleep } from './cdp.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 && process.argv[i + 1] != null ? process.argv[i + 1] : d; };
 const jsRoot = arg('js', 'E:/PROJECTS/KAGE/KAGE');
-const out = path.resolve(arg('out', 'Assets/Kage/Resources/UI/Img'));
+const out = path.resolve(arg('out', 'Assets/Kage/Content/CoreUI/UI/Img'));
 const tmp = path.join(process.env.TEMP || '/tmp', 'kage-js-ui-export');
 fs.mkdirSync(out, { recursive: true });
 

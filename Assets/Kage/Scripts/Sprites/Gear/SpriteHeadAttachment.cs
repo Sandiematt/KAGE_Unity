@@ -131,11 +131,11 @@ namespace Kage
             }
             _feet = feet;
 
-            // A tenth of a pixel of a sheet is not worth another picture.
+            // A quarter of a pixel of a sheet is not worth another picture.
             float part = Mathf.Clamp01(_owed / Tick);
             bool moved = false;
             for (int i = 0; i < _locks.Length && !moved; i++)
-                moved = ((Vector4)Vector2.LerpUnclamped(_locks[i].was, _locks[i].now, part) - Drifts[i]).sqrMagnitude > .0004f;
+                moved = ((Vector4)Vector2.LerpUnclamped(_locks[i].was, _locks[i].now, part) - Drifts[i]).sqrMagnitude > GearSpace.Unseen;
             if (moved)
                 for (int i = 0; i < _locks.Length; i++) Drifts[i] = Vector2.LerpUnclamped(_locks[i].was, _locks[i].now, part);
             return moved;

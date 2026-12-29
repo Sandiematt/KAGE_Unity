@@ -25,6 +25,8 @@ HERE = Path(__file__).resolve().parent
 RAW = Path(os.environ.get("SFX_RAW", r"C:\Users\sande\AppData\Local\Temp\claude\8ec766b165f136a9\0f203d86-748e-4526-b9de-590c7c57ec78\scratchpad\raw\takes"))
 SHEETS = RAW.parent / "sheets"
 GAME = HERE.parent.parent / "Assets" / "Kage" / "Resources" / "Audio" / "SFX"
+# the menus' sounds ship in the CoreUI Addressables group (docs/adr/0017)
+MENU = HERE.parent.parent / "Assets" / "Kage" / "Content" / "CoreUI" / "Audio" / "SFX"
 RATE = 44100
 LOOP_SECONDS = 10.0     # amb_wind_taiko_loop's generated length
 QUIET_DB = -24         # a take this far under full scale came out thin: it gets a retake
@@ -143,7 +145,7 @@ def main():
     if not only:
         # the game folder holds exactly the kept takes: anything else (a dropped take, an old name) goes, with its .meta
         keep = {p.name for p in takes}
-        for old in GAME.rglob("*.wav"):
+        for old in [*GAME.rglob("*.wav"), *MENU.rglob("*.wav")]:
             if old.parent.name in SYNTH_FOLDERS or key_of(old.stem) in SYNTH_KEYS:
                 continue
             if old.name not in keep:
@@ -168,7 +170,7 @@ def main():
         if y is None or raw_peak < 10 ** (-60 / 20):
             print("EMPTY", p.name)
             continue
-        write(GAME / FOLDER[k] / p.name, y)
+        write((MENU if FOLDER[k] == "UI" else GAME) / FOLDER[k] / p.name, y)
         st = stats(y, raw_peak)
         rows.append((p.stem, y, st))
         table.append((p.stem, st))

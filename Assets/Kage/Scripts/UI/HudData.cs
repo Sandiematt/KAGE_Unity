@@ -93,7 +93,7 @@ namespace Kage
     public sealed class HudBossInfo
     {
         public string Id, Name, Title;
-        /// <summary>The art card's UI image id (<c>Resources/UI/Img</c>), null = no card (the JS bosses without painted art have none).</summary>
+        /// <summary>The art card's UI image id (<c>Content/CoreUI/UI/Img</c>), null = no card (the JS bosses without painted art have none).</summary>
         public string ArtId;
         /// <summary>The boss's accent colour (JS <c>accent</c>): the card's aura and corner diamond.</summary>
         public Color Accent = new Color(0.784f, 0.137f, 0.184f);

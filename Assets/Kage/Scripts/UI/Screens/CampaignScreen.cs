@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 using Kage.Rules;
@@ -46,10 +48,16 @@ namespace Kage
         string openCard;
         bool CardShown { get { return openCard != null && openCard == C.SelectedStage; } }
 
-        // the open sub-boss card's foe, drawn live in its portrait (put away when the map shows no sub-boss card)
+        // the open sub-boss card's foe, a picture taken in a studio of his own (which rests when the map shows no sub-boss card)
         ProfileKage foe;
-        // the open stage card's location, drawn live in the card's top (put away when no stage card shows)
+        // the same for the open stage card's location, in the card's top
         ProfileKage place;
+
+        // The parts that opening a card changes, so that it need not build the map again: the card's column, the key hints, and each node's gold.
+        RectTransform cardColumn, keysHolder;
+        readonly List<(string id, Action<bool> select)> nodes = new List<(string, Action<bool>)>();
+        // what the map was built from besides the selected stage
+        string builtFor;
 
         public CampaignScreen(GameFlow flow, RectTransform stage) : base(flow, stage, "Campaign") { }
 
@@ -66,7 +74,7 @@ namespace Kage
             if (cmd == MenuCommand.Back && CardShown)       // Esc first closes the open card, then leaves the map
             {
                 openCard = null;
-                Rebuild("node:" + C.SelectedStage);
+                if (!Reselect("node:" + C.SelectedStage)) Rebuild("node:" + C.SelectedStage);
                 return true;
             }
             if (cmd == MenuCommand.Prev || cmd == MenuCommand.Next)
@@ -88,6 +96,39 @@ namespace Kage
             Nav.SetFocus("chapter:" + id);
         }
 
+        /// <summary>Everything the map shows of the save, but for which stage is selected.</summary>
+        static string Contents(CampaignView v, SaveData save)
+        {
+            var s = new StringBuilder(v.Chapter.Id);
+            s.Append('|').Append(save.coins).Append('|').Append(save.gems);
+            foreach (var c in v.Chapters) s.Append('|').Append(c.State).Append(c.Done).Append('/').Append(c.Total);
+            foreach (var st in v.Stages) s.Append('|').Append(st.Id).Append(st.State).Append(st.IsNext);
+            return s.ToString();
+        }
+
+        protected override bool TryUpdate() { return Reselect(Nav.Focus != null ? Nav.Focus.key : null); }
+
+        /// <summary>
+        /// Another stage of the same chapter is selected, or the card was closed: moves the gold on the map and builds the card's column alone. False when the
+        /// map itself has to change. The focus ends on <paramref name="focusKey"/>, as after a <see cref="FlowPanel.Rebuild"/>.
+        /// </summary>
+        bool Reselect(string focusKey)
+        {
+            if (builtFor == null || cardColumn == null) return false;
+            string chId = ChapterOfSelected();
+            if (chId != builtChapter) return false;
+            var view = CampaignView.Build(C.Save, chId, C.SelectedStage);
+            if (Contents(view, C.Save) != builtFor) return false;
+            enterAll = enterMap = false;
+            foreach (var node in nodes) node.select(CardShown && node.id == C.SelectedStage);
+            Empty(keysHolder);
+            Keys(view);
+            Empty(cardColumn);
+            CardColumn(view);
+            if (Nav.Focus == null || Nav.Focus.key != focusKey) Nav.SetFocus(focusKey);
+            return true;
+        }
+
         protected override void Build()
         {
             var save = C.Save;
@@ -95,12 +136,12 @@ namespace Kage
             var view = CampaignView.Build(save, chId, C.SelectedStage);
             var ch = view.Chapter;
             if (Fresh) openCard = null;                     // a map that opens shows no card until a tile is clicked
-            bool cardShown = CardShown;
-            string shownStage = cardShown ? C.SelectedStage : null;
             enterAll = Fresh;
             enterMap = Fresh || builtChapter != chId;
-            enterCard = Fresh || builtStage != shownStage;
-            builtChapter = chId; builtStage = shownStage;
+            if (Fresh) builtStage = null;
+            builtChapter = chId;
+            builtFor = Contents(view, save);
+            nodes.Clear();
             chapterIndex = 0;
 
             bool sakura = IsSakura(chId);
@@ -132,18 +173,37 @@ namespace Kage
 
             // ---- chapter rail ----
             for (int i = 0; i < view.Chapters.Length; i++) ChapterRow(view.Chapters[i], RailX, RailY + i * RailStep);
-            UiParts.Keys(Root, actTwo ? 28 : 40, actTwo ? 835 : 812, new[] { "ENTER", cardShown && view.Card.CanStart ? view.Card.Action : "Select" }, new[] { "ESC", "Back" }, new[] { "Q / E", "Chapter" });
+            keysHolder = Ui.Node(Root, "KeyHints", 0, 0, 1600, 900);
+            Keys(view);
 
             // ---- the map ----
             MapPanel(view, save, sakura);
 
-            // ---- the card column ----
-            // a sub-boss's card shows the foe himself, live; a Coming soon boss shows her painted record; any other card puts the foe studio away
+            cardColumn = Ui.Node(Root, "CardColumn", 0, 0, 1600, 900);
+            CardColumn(view);
+
+            // Act II: a few petals drift over the panels too, faint, and never take a click
+            if (sakura) SakuraFront(Root);
+        }
+
+        void Keys(CampaignView view)
+        {
+            UiParts.Keys(keysHolder, actTwo ? 28 : 40, actTwo ? 835 : 812, new[] { "ENTER", CardShown && view.Card.CanStart ? view.Card.Action : "Select" }, new[] { "ESC", "Back" }, new[] { "Q / E", "Chapter" });
+        }
+
+        /// <summary>The card of the selected stage, once its tile was clicked. It rises in when it is another stage's than the last one shown.</summary>
+        void CardColumn(CampaignView view)
+        {
+            bool cardShown = CardShown;
+            string shownStage = cardShown ? C.SelectedStage : null;
+            enterCard = builtStage != shownStage;
+            builtStage = shownStage;
+            // a sub-boss's card shows the foe himself; a Coming soon boss shows her painted record; with any other card the foe studio rests
             bool subCard = cardShown && view.Card.PortraitFoe != null && CharacterCatalog.Get(view.Card.PortraitFoe) != null;
-            if (!subCard && foe != null) { Object.Destroy(foe.gameObject); foe = null; }
+            if (!subCard && foe != null) foe.Rest();
             bool comingSoonCard = cardShown && view.Card.ComingSoon;
             bool placeCard = cardShown && !subCard && !comingSoonCard && Screenplay.TryLocationOf(view.Card.StageId, out _);
-            if (!placeCard && place != null) { Object.Destroy(place.gameObject); place = null; }
+            if (!placeCard && place != null) place.Rest();
             if (subCard) SubBossCardPanel(view);
             else if (comingSoonCard) ComingSoonBossCardPanel(view);
             else if (cardShown)
@@ -151,9 +211,6 @@ namespace Kage
                 bool withBoss = view.Card.BossArt != null && Ui.Tex("reveal_" + view.Card.BossArt) != null;
                 StageCardPanel(view, withBoss);
             }
-
-            // Act II: a few petals drift over the panels too, faint, and never take a click
-            if (sakura) SakuraFront(Root);
         }
 
         // ---------------- backdrop ----------------
@@ -392,8 +449,8 @@ namespace Kage
             float head = above ? block + space : 0f;
             var rt = Ui.Node(map, "Node_" + st.Id, p.x - 70, p.y - box / 2 - head, 140, box + block + space);
             float cx = 70, cy = head + box / 2;
-            bool selected = st.Selected && CardShown;
             RectTransform scaleTarget;
+            GameObject chosenLook, plainLook = null;        // what shows on the selected node alone, and what it takes the place of
             if (paintedSlot)
             {
                 // Akari's painted boss card on the map (SAN-161): a framed portrait where the boss diamond sits
@@ -408,7 +465,11 @@ namespace Kage
                 var pic = Ui.Pic(clip, st.CardArt, 0, 0, cw, ch);
                 Ui.CoverUv(pic, cw, ch, 0.5f, 1f);
                 Ui.Grad(clip, 0, ch - 26f, cw, 26f, Ui.PanelA(0f), Ui.PanelA(0.75f));
-                Ui.Frame(cardNode, 0, 0, cw, ch, selected ? 2f : 1.5f, selected ? Ui.Gold : Ui.GoldDim);
+                var plain = Ui.Node(cardNode, "Edge", 0, 0, cw, ch);
+                Ui.Frame(plain, 0, 0, cw, ch, 1.5f, Ui.GoldDim);
+                var chosen = Ui.Node(cardNode, "ChosenEdge", 0, 0, cw, ch);
+                Ui.Frame(chosen, 0, 0, cw, ch, 2f, Ui.Gold);
+                (chosenLook, plainLook) = (chosen.gameObject, plain.gameObject);
                 scaleTarget = cardNode;
             }
             else
@@ -444,7 +505,7 @@ namespace Kage
                 // the current node's ring breathes (cpHalo: 2.4 s, scale 1.3 to 1.45, opacity 1 to .45)
                 if (st.IsNext) UiFx.Loop(Ui.Diamond(rt, cx, cy, 56f, Color.clear, Ui.GoldHair, 1f, true).transform, UiAnims.CpHalo());
                 var dia = Ui.Diamond(rt, cx, cy, ds, fill, edge, bw, true);
-                if (selected && !st.IsNext) Ui.Diamond(rt, cx, cy, ds * 1.32f, Color.clear, Ui.Gold, 1.5f, true);
+                chosenLook = st.IsNext ? null : Ui.Diamond(rt, cx, cy, ds * 1.32f, Color.clear, Ui.Gold, 1.5f, true).gameObject;
 
                 // the glyph
                 if (locked && !big && st.Kind != "boss" && !(actTwo && st.Kind == "subboss")) LockIcon(rt, cx, cy - 2, Ui.Muted);
@@ -461,7 +522,7 @@ namespace Kage
             }
 
             // name and type under (or over) the diamond (with tight dark shadow so map paths never muddy the text)
-            Color nameC = selected || st.IsNext ? Ui.Gold : paintedSlot ? Ui.Bone : actTwo ? Ui.A(Ui.Hex("#f4e2dc"), locked ? 0.7f : 1f) : locked ? Ui.Muted : Ui.Bone;
+            Color nameC = st.IsNext ? Ui.Gold : paintedSlot ? Ui.Bone : actTwo ? Ui.A(Ui.Hex("#f4e2dc"), locked ? 0.7f : 1f) : locked ? Ui.Muted : Ui.Bone;
             float nameY = above ? 0f : box + space;
             var nm = Ui.Label(rt, st.Label, UiFont.Title, nameSize, nameC, (140 - NameW) / 2f, nameY, NameW, nh, TextAnchor.UpperCenter, 0, true, 0.9f);
             var nmSh = nm.gameObject.AddComponent<Shadow>();
@@ -480,6 +541,14 @@ namespace Kage
             }
 
             string id = st.Id;
+            void Select(bool on)
+            {
+                if (chosenLook != null) chosenLook.SetActive(on);
+                if (plainLook != null) plainLook.SetActive(!on);
+                nm.color = on ? Ui.Gold : nameC;
+            }
+            Select(st.Selected && CardShown);
+            nodes.Add((id, Select));
             // the whole node is the target
             // JS: a node pops in from 60% (cpPop, .45 s, 40 ms apart), and hovering one grows its diamond 10% in .2 s
             if (enterMap) UiFx.In(rt, UiAnims.NodePop(index * 0.04f));
@@ -502,7 +571,7 @@ namespace Kage
             var card = view.Card;
             float x = 1120, y = 124, w = 440;
             float cardH = withBoss ? 425f : 736f;
-            var rt = Ui.Node(Root, "StageCard", x, y, w, cardH);
+            var rt = Ui.Node(cardColumn, "StageCard", x, y, w, cardH);
             if (enterCard) UiFx.In(rt, UiAnims.WRise(.45f));
             Ui.Box(rt, 0, 0, w, cardH, Ui.PanelA(0.985f));      // nearly solid: the backdrop's sun showed through behind the text
 
@@ -555,7 +624,7 @@ namespace Kage
             if (withBoss)
             {
                 float ry = 124 + cardH + 18;
-                var reveal = Ui.Node(Root, "BossReveal", x, ry, 440, 293);
+                var reveal = Ui.Node(cardColumn, "BossReveal", x, ry, 440, 293);
                 Ui.Pic(reveal, "reveal_" + card.BossArt, 0, 0, 440, 293);
                 var sheen = ButtonSheen.Add(reveal, 440, 293);
                 Ui.Frame(reveal, 0, 0, 440, 293, 1.5f, Ui.Gold);
@@ -572,7 +641,7 @@ namespace Kage
         void ComingSoonBossCardPanel(CampaignView view)
         {
             var card = view.Card;
-            var rt = Ui.Node(Root, "StageCard", CardX, CardY, CardW, CardH);
+            var rt = Ui.Node(cardColumn, "StageCard", CardX, CardY, CardW, CardH);
             if (enterCard) UiFx.In(rt, UiAnims.WRise(.45f));
             Ui.Box(rt, 0, 0, CardW, CardH, Ui.PanelA(0.985f));
             Ui.Grad(rt, 0, 0, CardW, CardH, Ui.A(Ui.Acc, 0.10f), Ui.A(Ui.Acc, 0f));
@@ -630,14 +699,14 @@ namespace Kage
         const float CardX = 1120, CardY = 124, CardW = 440, CardH = 736, PortPad = 16, SpoilH = 52;
 
         /// <summary>
-        /// A sub-boss's card: the foe himself, live, on the screen at the top (his name and title on a nameplate, a seal over him while
+        /// A sub-boss's card: the foe himself on the screen at the top (his name and title on a nameplate, a seal over him while
         /// the stage is locked and a defeat stamp once he is beaten), then his taunt, the threat and the pay, the gear he gives up and
         /// the Fight button.
         /// </summary>
         void SubBossCardPanel(CampaignView view)
         {
             var card = view.Card;
-            var rt = Ui.Node(Root, "StageCard", CardX, CardY, CardW, CardH);
+            var rt = Ui.Node(cardColumn, "StageCard", CardX, CardY, CardW, CardH);
             if (enterCard) UiFx.In(rt, UiAnims.WRise(.45f));
             Ui.Box(rt, 0, 0, CardW, CardH, Ui.PanelA(0.985f));
             Ui.Grad(rt, 0, 0, CardW, CardH, Ui.A(Ui.Acc, 0.10f), Ui.A(Ui.Acc, 0f));
@@ -686,7 +755,7 @@ namespace Kage
             UiParts.Brush(rt, Nav, "fight", tx, cy, tw, 66, card.CanStart ? "戦" : "", card.Action.ToUpperInvariant(), 26, 28, 8.84f, !card.CanStart, () => C.BeginLoadout());
         }
 
-        /// <summary>The screen: the foe live in front of the red sun, framed like a scroll painting, his name on a plate at the foot.</summary>
+        /// <summary>The screen: the foe where he is fought, framed like a scroll painting, his name on a plate at the foot.</summary>
         void Portrait(RectTransform card, StageCard c, float x, float y, float w, float h)
         {
             var port = Ui.Node(card, "Portrait", x, y, w, h);
@@ -805,8 +874,8 @@ namespace Kage
         }
 
         /// <summary>
-        /// The top of a stage card: the stage's location, live (<see cref="ProfileKage.EnsurePlace"/>: the same backdrop, weather and
-        /// motion the stage is fought in), its name on a tag, fading into the card's body.
+        /// The top of a stage card: a picture of the stage's location (<see cref="ProfileKage.EnsurePlace"/>: the same backdrop and weather
+        /// the stage is fought in), its name on a tag, fading into the card's body.
         /// </summary>
         void PlaceStrip(Transform card, Location location, float w, float h)
         {

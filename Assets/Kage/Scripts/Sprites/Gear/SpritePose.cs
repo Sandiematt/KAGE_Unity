@@ -15,7 +15,7 @@ namespace Kage
         readonly Dictionary<string, (int from, int images)> _clips = new();
         readonly short[] _data;
 
-        SpritePose(byte[] file)
+        internal SpritePose(byte[] file)
         {
             int at = 0;
             int Int() { int v = BitConverter.ToInt32(file, at); at += 4; return v; }
@@ -52,6 +52,25 @@ namespace Kage
                 return null;
             }
         }
+
+#if UNITY_EDITOR
+        // Copy one clip losslessly without retaining the full pose asset in the preview.
+        public byte[] Extract(string clip)
+        {
+            var (from, images) = _clips[clip];
+            using var stream = new System.IO.MemoryStream();
+            using var writer = new System.IO.BinaryWriter(stream);
+            writer.Write(Encoding.ASCII.GetBytes("KPOS"));
+            writer.Write(1);
+            writer.Write(GearSpace.Bones);
+            writer.Write(1);
+            writer.Write(checked((byte)clip.Length));
+            writer.Write(Encoding.ASCII.GetBytes(clip));
+            writer.Write(images);
+            for (int i = 0; i < images * GearSpace.Bones * Numbers; i++) writer.Write(_data[from + i]);
+            return stream.ToArray();
+        }
+#endif
 
         public bool Has(string clip) => _clips.ContainsKey(clip);
 

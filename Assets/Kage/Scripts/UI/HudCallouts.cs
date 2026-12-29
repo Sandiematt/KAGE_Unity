@@ -35,7 +35,7 @@ namespace Kage
 
     /// <summary>
     /// Visual and timing spec for one <see cref="CombatCalloutKind"/>: ALL-CAPS English word, hand-brushed
-    /// sprite key under <c>Resources/UI/Img/</c>, compact display height (1280x720 stage px), timing-dot pattern
+    /// sprite key under <c>Content/CoreUI/UI/Img/</c>, compact display height (1280x720 stage px), timing-dot pattern
     /// shown beneath defensive/evasive callouts, and animation durations matching the Combat Callout UI design.
     /// </summary>
     public readonly struct CombatCalloutSpec

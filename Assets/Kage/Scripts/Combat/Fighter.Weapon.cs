@@ -210,7 +210,7 @@ namespace Kage
             SetBlade();
             _strikeReach.Clear();
             _strikeExtent.Clear();
-            fam.visual?.Attach(rig, weaponId);
+            AttachVisual();
             if (CharacterId == KageCharacter.Id) Ink?.Clear();
             var palette = CharacterId == KageCharacter.Id ? WeaponLook.For(weaponId) : Style?.look;
             if (_trailBlade is MotionTrail bladeTrail) bladeTrail.SetWeaponLook(palette, fxMain, fxCore);

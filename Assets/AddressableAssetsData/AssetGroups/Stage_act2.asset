@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Stage_act2
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Stage_act2
+  m_GUID: 09bc6bc9a7cb01f44bf8b967260878ce
+  m_SerializeEntries:
+  - m_GUID: c1c54bd2094f45b41868f95485fcbaf5
+    m_Address: Sprites/hollow_ward
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e3242058b5f95184cb9cdb4099f9fe03
+    m_Address: Sprites/hollow_mimic
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 240bbd3d3141fbe46aff71cf780e1ca2, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: dab4660725235224eafa51df52b602ec, type: 2}
+    - {fileID: 11400000, guid: 7af73e5c982a52a4a8a824e24a66328c, type: 2}
+    - {fileID: 11400000, guid: a7ae8ffe10458e349a410309d215206e, type: 2}

@@ -9,7 +9,7 @@ namespace Kage
     /// </summary>
     public static class HudReader
     {
-        /// <summary>Boss ids with a painted card in the JS game (<c>src/img/boss_*.webp</c>, converted to <c>Resources/UI/Img</c>).</summary>
+        /// <summary>Boss ids with a painted card in the JS game (<c>src/img/boss_*.webp</c>, converted to <c>Content/CoreUI/UI/Img</c>).</summary>
         static readonly HashSet<string> PaintedCards = new() { "raikon", "akari", "takashi", "witness" };
 
         /// <summary>A fighter's panel values. <paramref name="name"/> replaces the character's display name when not empty (the group fight's "× 4").</summary>

@@ -266,6 +266,9 @@ The words the tickets, code, tests and docs use. Use these terms. Don't drift to
 - **Entrance**: an animation that plays when a screen or card opens (`FlowPanel.Fresh`), not on every redraw. **Ambient loop**: one that never ends (the breathing moon, drifting clouds and petals).
 - **Wipe** (`ScreenWipe`): the JS ink brush stroke that slides over a change of screen. **Ghost**: the copy of the old screen that stays under the stroke until it covers the screen.
 - **Splash** (`SplashPanel`): the opening, the JS boot screen (K-A-G-E written stroke by stroke). It is also the game's only loading screen. *Avoid:* intro, boot (in UI text).
+- **On-demand set** (ADR-0017): a sprite set the game fetches from the store or the CDN when a stage or a weapon needs it: every weapon but the plain katana, every boss, every road foe. **Core** (`CoreUI`, `KageCore`): what ships with the game. *Avoid:* DLC, streaming asset.
+- **Hold** (`SpriteLoad`): one holder's claim on a sprite set. The sheets go when the last hold on them is given back. *Avoid:* handle (that is Addressables' own), pin (a pinned set is one the budget may not evict).
+- **Idle preview** (`Art/IdlePreviews`): a fighter's Idle alone, for the menus, so a card never brings in a whole set.
 - **Preload** (`GamePreload`): the game's one load, run behind the splash: every asset is read, and every look, foe, stage and menu is built once so the next build is quick. *Avoid:* a loading screen anywhere after the splash.
 - **Toast** (`ToastLayer`): the small card at the top centre that announces a purchase, an unlock or a level-up.
 - **Tile art** (`GearArt`, `TileArt`): the drawn picture of an item on an Armory tile, a results chip or the profile: the sword, hairstyle portrait or armor. **Weapon illustration**: the big JS drawing of the blade on the Weapons tab's preview.

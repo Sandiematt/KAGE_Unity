@@ -14,6 +14,7 @@ namespace Kage
         const float LongestStep = .1f;      // seconds of cloth and hair in one picture at most
         const float Forgotten = .25f;       // seconds out of sight after which they hang at rest again
         const float Standing = .03f;        // metres over the floor at which he still stands on it
+        const float SameDeck = .1f;         // millimetres the floor may move in the drawing and still cut his gear at the same pixel
 
         KageDresser _dresser;               // Kage's alone; null for everybody else
         Vector3[] _place;                   // the 18 joints of the drawing on show, in cell space
@@ -148,7 +149,7 @@ namespace Kage
             if (count == 0) return false;
             // the floor in the drawing: under his feet, and as far below them as he is over it
             float deck = -Mathf.Max(0f, _feet.y - rig.groundY - Standing) * on.metre;
-            moved |= deck != _drawnDeck && Mathf.Max(deck, _drawnDeck) > -GearSpace.CellMm / 2f;       // it may stop something it did not reach before
+            moved |= Mathf.Abs(deck - _drawnDeck) > SameDeck && Mathf.Max(deck, _drawnDeck) > -GearSpace.CellMm / 2f;       // it may stop something it did not reach before
             if (!moved) return true;
             if (!_dresser.Draw(_clip, image, depth, _layers, count, deck)) return false;
             (_drawnClip, _drawnImage, _drawnDeck, _changed) = (_clip, image, deck, false);

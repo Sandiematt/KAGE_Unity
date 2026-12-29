@@ -80,7 +80,7 @@ namespace Kage
         {
             I = this;
             Time.timeScale = 1f;
-            Application.targetFrameRate = 120;
+            Application.targetFrameRate = PlatformQuality.TargetFrameRate;
             transform.position = Vector3.zero;
             // the fight: context, loop (60 Hz step), physics rules; fighters are added below
             var fight = new FightBuilder(transform, fixedSeed != 0 ? fixedSeed : System.Environment.TickCount, manualClock: false);
@@ -203,7 +203,7 @@ namespace Kage
             if (data != null)
             {
                 data.renderPostProcessing = true;
-                data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+                PlatformQuality.ApplyAntialiasing(data);
             }
             Cam = _camera.GetComponent<CameraRig>();
             if (Cam == null) Cam = _camera.gameObject.AddComponent<CameraRig>();
@@ -232,9 +232,12 @@ namespace Kage
             ca.saturation.Override(6f);
             _ca = p.Add<ChromaticAberration>(true);
             _ca.intensity.Override(0f);
-            var grain = p.Add<FilmGrain>(true);
-            grain.type.Override(FilmGrainLookup.Thin1);
-            grain.intensity.Override(0.22f);
+            if (PlatformQuality.FilmGrain)
+            {
+                var grain = p.Add<FilmGrain>(true);
+                grain.type.Override(FilmGrainLookup.Thin1);
+                grain.intensity.Override(0.22f);
+            }
             _volume.sharedProfile = p;
         }
 
@@ -590,6 +593,9 @@ namespace Kage
         {
             if (I == this) I = null;
             Time.timeScale = 1f;
+            // the holds on his sets go with the arena, but for the road's that is run again from the top
+            if (Fight?.StageSprites is { } sprites && sprites != _retrySprites) sprites.Clear();
+            AddressableSprites.ReleaseLoose();
         }
     }
 }

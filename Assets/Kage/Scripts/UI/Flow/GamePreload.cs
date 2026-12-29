@@ -12,6 +12,8 @@ namespace Kage
     /// card, its shaders compile); what it leaves in the caches makes the next one quick enough to happen under the ink wipe, so no
     /// later screen needs a loading screen. Kage's sheets are too large to stay: the Armory's one set is read here so that his armour and hair
     /// are drawn on him once, and is let go again. The Armory reads it anew in the background (<see cref="StudioSprites"/>).
+    /// On a phone or in a browser (<see cref="PlatformQuality.PreloadWorlds"/> off) it reads the pictures, the sounds and the shaders and builds the menus:
+    /// the looks, fighters and stages would hold the splash for longer than they save, and their caches take memory the game has better use for there.
     /// </summary>
     public static class GamePreload
     {
@@ -34,6 +36,8 @@ namespace Kage
         /// <summary>
         /// The sprite sets every session needs right from startup: Kage's equipped weapon, his plain katana set (lender for
         /// non-katana weapons and bare hands), and his bare set (used by Armory armor/headwear previews, fists and sword breaks).
+        /// Everywhere, a phone and a browser included: the two of his own ship with the game (the KageCore group), and his weapon's is the one download the
+        /// splash waits for. Every other set comes when it is needed.
         /// </summary>
         public static List<string> StartupSets(SaveData save)
         {
@@ -64,26 +68,28 @@ namespace Kage
                 new("voices", 170f, () => { Hold(Resources.LoadAll<AudioClip>("Audio/Voice")); return null; }),
                 new("effects", 60f, () => { AkariAttackEffects.Load(); KageInk.Load(); WeaponAccents.Load(); _ = KageDresser.Ready; return Shaders(parent); }),
             };
+            if (PlatformQuality.PreloadWorlds) AddWorlds(steps, parent, save, sessionSprites);
+            if (panels != null)
+                foreach (var p in panels)
+                    steps.Add(new Step(p.Root.name, 40f, () => { p.Show(); return p.Hide; }));
+            return steps;
+        }
+
+        /// <summary>Every look of Kage, every fighter and every stage, each built once.</summary>
+        static void AddWorlds(List<Step> steps, Transform parent, SaveData save, StageSprites sessionSprites)
+        {
             // what Kage can wear and carry, so the loadout and the Armory put it on at once; a few to a step, since each step waits for a frame
             var looks = new List<(ArmoryTab tab, string id)>();
             foreach (var a in JsTables.Armors) looks.Add((ArmoryTab.Armor, a.Id));
             foreach (string id in Hairstyles.Ids) looks.Add((ArmoryTab.Hairstyles, id));
             foreach (var w in JsTables.AllWeapons)
                 if (WeaponFamilies.FamilyIdOf(w.Id) != null) looks.Add((ArmoryTab.Weapons, w.Id));
-            StudioSprites studio = null;
+            StageSprites studio = null;
             StageSprites armoryBank = sessionSprites;
             steps.Add(new Step("armory", 250f, () =>
             {
-                if (armoryBank == null)
-                {
-                    studio = new StudioSprites();
-                    armoryBank = studio.Held;
-                    armoryBank.Get(SpriteRoster.KageBare);
-                }
-                else
-                {
-                    armoryBank.EnsureLoaded(SpriteRoster.KageBare);
-                }
+                if (armoryBank == null) studio = armoryBank = new StageSprites();
+                armoryBank.EnsureLoaded(SpriteRoster.KageBare);
                 return null;
             }));
             for (int i = 0; i < looks.Count; i += LooksPerStep)
@@ -99,7 +105,7 @@ namespace Kage
                 }));
             }
             // after the last of them is put away (only unload when no session cache keeps kage_bare resident)
-            steps.Add(new Step("armory-away", 5f, () => { studio?.Close(); return null; }));
+            steps.Add(new Step("armory-away", 5f, () => { studio?.Clear(); return null; }));
             // Warm the rigs for every wave. Only the chosen stage should bring in sheets.
             foreach (string id in CharacterCatalog.Ids)
             {
@@ -112,10 +118,6 @@ namespace Kage
                 string id = st.Id;
                 steps.Add(new Step(id, 80f, () => World(parent, id, save)));
             }
-            if (panels != null)
-                foreach (var p in panels)
-                    steps.Add(new Step(p.Root.name, 40f, () => { p.Show(); return p.Hide; }));
-            return steps;
         }
 
         const int LooksPerStep = 8;

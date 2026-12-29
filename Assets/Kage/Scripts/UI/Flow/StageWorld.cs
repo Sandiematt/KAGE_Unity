@@ -119,6 +119,8 @@ namespace Kage
         Transform _shadowP, _shadowE;
         bool _paused, _koHandled, _controlWas, _tutorialHold, _roadBegun, _bossBegun, _afterAsked;
         SaveData _save;
+        /// <summary>The sets of a world made without a flow to supply them: they go with it.</summary>
+        StageSprites _ownSprites;
         StoryPortraits _portraits;
         /// <summary>The road's non-fighters (the Survivor, the wounded): gone from the picture whenever a gate closes.</summary>
         RoadBystanders _bystanders = new();
@@ -144,7 +146,9 @@ namespace Kage
         {
             var sprites = new StageSprites();
             sprites.Prepare(stageId, save);
-            return Create(parent, stageId, save, sprites);
+            var world = Create(parent, stageId, save, sprites);
+            world._ownSprites = sprites;
+            return world;
         }
 
         /// <summary>The flow supplies the prepared sets. Null uses the standalone fighter lookup when sprites are enabled.</summary>
@@ -766,7 +770,7 @@ namespace Kage
             if (data != null)
             {
                 data.renderPostProcessing = true;
-                data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+                PlatformQuality.ApplyAntialiasing(data);
             }
             Cam = _camera.GetComponent<CameraRig>();
             if (Cam == null) Cam = _camera.gameObject.AddComponent<CameraRig>();
@@ -813,9 +817,12 @@ namespace Kage
             ca.saturation.Override(6f);
             _ca = p.Add<ChromaticAberration>(true);
             _ca.intensity.Override(0f);
-            var grain = p.Add<FilmGrain>(true);
-            grain.type.Override(FilmGrainLookup.Thin1);
-            grain.intensity.Override(0.22f);
+            if (PlatformQuality.FilmGrain)
+            {
+                var grain = p.Add<FilmGrain>(true);
+                grain.type.Override(FilmGrainLookup.Thin1);
+                grain.intensity.Override(0.22f);
+            }
             _volume.sharedProfile = p;
         }
 
@@ -883,6 +890,7 @@ namespace Kage
         void OnDestroy()
         {
             if (Foe?.Phases != null) Foe.Phases.OnPhaseDeferred = null;
+            _ownSprites?.Clear();
             Story?.Dispose();
             Lines?.Dispose();
             _portraits?.Dispose();

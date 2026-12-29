@@ -14,6 +14,8 @@ else:
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2] / "Assets/Kage/Resources/Audio/SFX"
+# the menus' sounds ship in the CoreUI Addressables group (docs/adr/0017)
+MENU = HERE.parents[2] / "Assets/Kage/Content/CoreUI/Audio/SFX"
 RATE = 48000
 MS = RATE // 1000
 
@@ -565,10 +567,12 @@ def build(root, check=False, arts_only=False):
         cue("Ambience", "amb_wind_taiko_loop", 1, -15)
     rage_arts.register(cue, layer)
     files = 0
+    game = root.resolve() == ROOT.resolve()
+    menu = MENU if game else root
     for key, (folder, count, db, layers) in BANK.items():
         for i in range(count):
             name = key if count == 1 else f"{key}_{i + 1:02d}"
-            path = root / folder / (name + ".wav")
+            path = (menu if folder == "UI" else root) / folder / (name + ".wav")
             path.parent.mkdir(exist_ok=True, parents=True)
             pcm = courtyard() if key == "amb_wind_taiko_loop" else render(layers, db, i, int.from_bytes(key.encode(), "little"))
             if layers:
@@ -588,7 +592,7 @@ def build(root, check=False, arts_only=False):
     if check and not arts_only:
         # SAN-261 restored these original 44.1 kHz masters separately. Validate
         # them in the game bank, but never render over them or require them in --out.
-        if root.resolve() == ROOT.resolve():
+        if game:
             for stem in (
                 "Defence/def_rage_countered", "HUD/hud_rage_ready", "RageArts/art_cutin_freeze",
                 "RageArts/art_earth_rise", "RageArts/art_earth_smash", "RageArts/art_earth_wave_01",
@@ -600,7 +604,7 @@ def build(root, check=False, arts_only=False):
                 if rate != 44100 or pcm.dtype != np.int16 or pcm.ndim != 1 or not pcm.any():
                     raise ValueError(f"Invalid original master: {path}")
                 expected.add(path)
-        extra = set(root.rglob("*.wav")) - expected
+        extra = (set(root.rglob("*.wav")) | set(menu.rglob("*.wav"))) - expected
         if extra:
             raise ValueError(f"Unmanaged WAVs: {extra}")
     print(f"{len(BANK)} keys, {files} mono PCM clips in {root}")

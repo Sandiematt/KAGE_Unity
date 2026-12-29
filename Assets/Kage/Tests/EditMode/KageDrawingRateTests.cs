@@ -23,7 +23,7 @@ namespace Kage.Tests
         static readonly string[] Weapons = new[] { "mumei", "shinsen", "mugen_no_ha", "kagetsu", "shizuka", "fists" }.Concat(SpriteRoster.KageWeapons.Keys).Distinct().ToArray();
 
         /// <summary>The sets he can be drawn from.</summary>
-        public static IEnumerable<string> SetIds() => Resources.LoadAll<SpriteFighterSet>("Sprites").Select(s => s.name).Where(SpriteRoster.IsKages);
+        public static IEnumerable<string> SetIds() => SpriteSheetMemory.Sets().Select(s => s.name).Where(SpriteRoster.IsKages);
 
         /// <summary>Kage alone with a Footman who stands still, on an empty floor.</summary>
         sealed class Ring : System.IDisposable

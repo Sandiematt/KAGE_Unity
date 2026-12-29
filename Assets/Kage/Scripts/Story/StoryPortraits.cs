@@ -192,11 +192,20 @@ namespace Kage
                     var fight = new FightBuilder(root.transform, 3, manualClock: false);
                     fight.Context.SpriteFighters = false;
                     fight.Context.Bounds.Set(StudioX - StageBounds.DefaultHalf, StudioX + StageBounds.DefaultHalf);
-                    var f = fight.Spawn(def, 0, HeldInput.Instance);
-                    bool isKage = def.id == KageCharacter.Id;
-                    if (isKage || SpriteRoster.SetId(def.id) != null)
+                    bool isKage = def.id == KageCharacter.Id, drawn = isKage || SpriteRoster.SetId(def.id) != null;
+                    bool other = isKage && weapon != null && weapon != def.weaponId;
+                    // drawn from his set from the start, so nothing of his hidden rig is built for one picture; with another weapon he is spawned plain, or
+                    // his own weapon's sheets would be read for nothing
+                    if (drawn && !other)
                     {
-                        if (isKage && weapon != null && weapon != def.weaponId) f.EquipWeapon(weapon, 1);
+                        string own = isKage ? (SpriteRoster.KageSet(def.weaponId ?? WeaponFamilies.Get(def.family)?.referenceWeapon) ?? SpriteRoster.KageBare) : SpriteRoster.SetId(def.id);
+                        if (sprites != null && sprites.Get(own) != null) fight.Context.StageSprites = sprites;
+                        fight.Context.SpriteFighters = true;
+                    }
+                    var f = fight.Spawn(def, 0, HeldInput.Instance);
+                    if (drawn && other)
+                    {
+                        f.EquipWeapon(weapon, 1);
                         string setId = isKage ? (SpriteRoster.KageSet(f.WeaponId) ?? SpriteRoster.KageBare) : SpriteRoster.SetId(def.id);
                         if (sprites != null && setId != null && sprites.Get(setId) != null) fight.Context.StageSprites = sprites;
                         fight.Context.SpriteFighters = true;

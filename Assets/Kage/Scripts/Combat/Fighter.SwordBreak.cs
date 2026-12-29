@@ -35,7 +35,7 @@ namespace Kage
             if (HandsOnly) { EquipWeapon(WeaponId, WeaponLevel); return; }       // the bokken off the floor, and the form that goes with it
             _strikeReach.Clear();
             rig.SetSwordVisible(true);
-            Family?.visual?.Attach(rig, WeaponId);     // the family's own drawing (bare hands hide the sword again)
+            AttachVisual();                            // the family's own drawing (bare hands hide the sword again)
             RefreshSprites();
         }
 

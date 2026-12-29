@@ -127,7 +127,7 @@ namespace Kage.Tests
         static Dictionary<string, List<AudioClip>> Bank()
         {
             var bank = new Dictionary<string, List<AudioClip>>();
-            foreach (var c in Resources.LoadAll<AudioClip>("Audio/SFX"))
+            foreach (var c in KageAudio.Clips())
             {
                 string k = KageAudio.KeyOf(c.name);
                 if (!bank.TryGetValue(k, out var list)) bank[k] = list = new List<AudioClip>();

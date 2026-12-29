@@ -18,7 +18,7 @@ namespace Kage
 
         static Font _font;
 
-        static Font Face => _font != null ? _font : (_font = Resources.Load<Font>(FontPath) ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"));
+        static Font Face => _font != null ? _font : (_font = CoreContent.Load<Font>(FontPath) is { } face ? face : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"));
 
         /// <summary>
         /// Paints <paramref name="text"/> (newlines for stacked lines) centred on <paramref name="at"/> in <paramref name="layer"/>, each line

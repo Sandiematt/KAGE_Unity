@@ -20,7 +20,7 @@ namespace KageEditor
         /// <summary>True while this class makes its build. Sentis comes with Unity's assistant, the game never calls it, and its shaders took longer than all others.</summary>
         internal static bool LeavesSentisOut;
 
-        static readonly string[] Scenes = { "Assets/Scenes/KageCampaign.unity", "Assets/Scenes/KageArena.unity" };
+        internal static readonly string[] Scenes = { "Assets/Scenes/KageCampaign.unity", "Assets/Scenes/KageArena.unity" };
 
         [MenuItem("KAGE/Build Windows Game")]
         public static void Build()

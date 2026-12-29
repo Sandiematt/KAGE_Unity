@@ -1,4 +1,4 @@
-"""Paints the RAGE COUNTERED combat callout (Resources/UI/Img/callout_rage_countered.png).
+"""Paints the RAGE COUNTERED combat callout (Content/CoreUI/UI/Img/callout_rage_countered.png).
 
 The other callouts are hand-brushed wordmarks; this one matches the red ones (PARRIED, GUARD BROKEN): a coral-to-blood gradient
 fill with dry-brush streaks, a thin deep red rim, ragged brush edges, an italic lean, a tapered brush swoosh under the word and a

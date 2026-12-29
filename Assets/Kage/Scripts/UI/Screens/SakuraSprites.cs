@@ -6,7 +6,7 @@ namespace Kage
 {
     /// <summary>
     /// The menus' cherry blossoms (the owner, 2026-12-29: "use tripo MCP to design the cherry blossom in the UI and place them there"): a flowering branch, single blossoms and a tumbling petal,
-    /// modelled in Tripo and inked flat by Tools/tripo_ink (docs/raikon-sakura-tripo-ledger.md). They are textures under Resources/UI/Sakura. Where one is missing the screen keeps what it drew before.
+    /// modelled in Tripo and inked flat by Tools/tripo_ink (docs/raikon-sakura-tripo-ledger.md). They are textures under Content/CoreUI/UI/Sakura. Where one is missing the screen keeps what it drew before.
     /// Nothing here takes a click or the focus, and all of it is put on a screen behind its text and buttons.
     /// </summary>
     public static class SakuraSprites
@@ -25,11 +25,11 @@ namespace Kage
 
         static readonly Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
 
-        /// <summary>A picture under Resources/UI/Sakura, or null while it is not there.</summary>
+        /// <summary>A picture under Content/CoreUI/UI/Sakura, or null while it is not there.</summary>
         public static Texture2D Tex(string name)
         {
             if (textures.TryGetValue(name, out var t) && t != null) return t;
-            t = Resources.Load<Texture2D>("UI/Sakura/" + name);
+            t = CoreContent.Load<Texture2D>("UI/Sakura/" + name);
             textures[name] = t;
             return t;
         }

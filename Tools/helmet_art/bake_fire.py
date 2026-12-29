@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image
 
 RESOURCES = Path(__file__).resolve().parents[2] / "Assets/Kage/Resources"
+MENUS = Path(__file__).resolve().parents[2] / "Assets/Kage/Content/CoreUI"
 # Same portrait-space rectangle for the Armory and the head-bone quad.
 LEFT, TOP, WIDTH, HEIGHT = 64, 16, 384, 336
 CELL = (256, 224)
@@ -49,7 +50,7 @@ def smooth(low, high, value):
 
 class HelmetSurface:
     def __init__(self, item):
-        portrait = Image.open(RESOURCES / f"UI/Img/hair_{item}.png").convert("RGBA")
+        portrait = Image.open(MENUS / f"UI/Img/hair_{item}.png").convert("RGBA")
         crop = portrait.crop((LEFT, TOP, LEFT + WIDTH, TOP + HEIGHT))
         rgba = np.asarray(crop, dtype=np.float32) / 255
         r, g, b, alpha = rgba.transpose(2, 0, 1)

@@ -1,6 +1,6 @@
 # Weapon Art Pipeline (`Tools/weapon_art`)
 
-Generates the 27 weapon UI images in `Assets/Kage/Resources/UI/Img/` (`big_w_*`, `ui_w_*`, `icon_w_*`) for all nine listed Armory weapons directly from their real in-game Blender models in `Tools/kage_combat/` (cel-shaded and inked, orthographic, transparent RGBA):
+Generates the 27 weapon UI images in `Assets/Kage/Content/CoreUI/UI/Img/` (`big_w_*`, `ui_w_*`, `icon_w_*`) for all nine listed Armory weapons directly from their real in-game Blender models in `Tools/kage_combat/` (cel-shaded and inked, orthographic, transparent RGBA):
 
 - `mumei` — `look.drawn_katana`
 - `kagetsu` — `characters.kage_blades_parts.Kagetsu` (+ crimson pommel cords)

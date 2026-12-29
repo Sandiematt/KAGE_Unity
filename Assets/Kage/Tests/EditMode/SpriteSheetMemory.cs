@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Kage.CombatLab;
 using UnityEditor;
 using UnityEngine;
 
@@ -9,7 +10,11 @@ namespace Kage.Tests
     /// <summary>Read the import dependencies without asking a sprite for its texture, which loads it in the Editor.</summary>
     static class SpriteSheetMemory
     {
-        const string Folder = "Assets/Kage/Resources/Sprites";
+        static readonly string Folder = AddressableSprites.Folder.TrimEnd('/');
+
+        /// <summary>Every set of the game, read from the project.</summary>
+        public static IEnumerable<SpriteFighterSet> Sets() => AssetDatabase.FindAssets("t:SpriteFighterSet", new[] { Folder }).Select(AssetDatabase.GUIDToAssetPath)
+            .OrderBy(path => path, System.StringComparer.Ordinal).Select(AssetDatabase.LoadAssetAtPath<SpriteFighterSet>);
 
         public static HashSet<string> Sheets(string id) =>
             AssetDatabase.GetDependencies($"{Folder}/{id}.asset", false)

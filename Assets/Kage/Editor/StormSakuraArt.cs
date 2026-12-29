@@ -10,7 +10,7 @@ namespace KageEditor
     /// </summary>
     public static class StormSakuraArt
     {
-        const string Storm = "Assets/Kage/Resources/Kage/Storm/", Sakura = "Assets/Kage/Resources/UI/Sakura/";
+        const string Storm = "Assets/Kage/Resources/Kage/Storm/", Sakura = "Assets/Kage/Content/CoreUI/UI/Sakura/";
 
         [MenuItem("KAGE/Import Storm Clouds and Cherry Blossoms")]
         public static void Import()

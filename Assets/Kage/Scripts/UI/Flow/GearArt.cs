@@ -17,7 +17,7 @@ namespace Kage
         ArmorIcon,
     }
 
-    /// <summary>The picture a tile, chip or card shows for an item: where it comes from and the image's name under Resources/UI/Img.</summary>
+    /// <summary>The picture a tile, chip or card shows for an item: where it comes from and the image's name under Content/CoreUI/UI/Img.</summary>
     public sealed class TileArt
     {
         public ArtSource Source;

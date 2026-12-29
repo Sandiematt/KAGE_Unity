@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using KageEditor;
 using UnityEditor;
+using UnityEditor.AddressableAssets;
+using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
@@ -24,7 +26,7 @@ namespace Kage.CombatLab.Editor
         /// <summary>Seven of his clips as they were before his sheets went bald, for the sets that stay as they were made (<see cref="SpriteLent"/>).</summary>
         const string LentSheets = Art + "KageLent/";
 
-        const string Game = "Assets/Kage/Resources/" + SpriteRoster.Folder;
+        const string Game = AddressableSprites.Folder;
 
         /// <summary>The sheets of Kage with his other weapons, "kage_onikiri" in KageOnikiri/, and the set each belongs to. Only the ones there are.</summary>
         public static IEnumerable<(string folder, string id)> KageWeaponSheets => SpriteRoster.KageSets
@@ -41,8 +43,8 @@ namespace Kage.CombatLab.Editor
             var importer = (TextureImporter)assetImporter;
             if (IsDepth(assetPath)) { PrepareDepth(importer); return; }
             string id = Path.GetFileNameWithoutExtension(assetPath);
-            importer.maxTextureSize = 8192; // pack.py keeps every sheet inside this.
-            importer.textureCompression = TextureImporterCompression.CompressedHQ; // BC7 on desktop
+            Platforms(importer, false);
+            importer.isReadable = false;
             importer.mipmapEnabled = false;
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.wrapMode = TextureWrapMode.Clamp;
@@ -84,7 +86,7 @@ namespace Kage.CombatLab.Editor
 
         static bool IsDepth(string path) => Path.GetFileName(Path.GetDirectoryName(path)) == DepthFolder;
 
-        /// <summary>One channel in blocks of half a byte a pixel, read by the shader texel for texel. A sheet whose sides don't divide by 4 takes a whole byte.</summary>
+        /// <summary>Linear red depth, BC4 on desktop and R8 on mobile and WebGL.</summary>
         static void PrepareDepth(TextureImporter importer)
         {
             var settings = new TextureImporterSettings();
@@ -98,12 +100,26 @@ namespace Kage.CombatLab.Editor
             settings.wrapMode = TextureWrapMode.Clamp;
             settings.filterMode = FilterMode.Bilinear;
             importer.SetTextureSettings(settings);
-            importer.maxTextureSize = 8192;
+            Platforms(importer, true);
+        }
+
+        static void Platforms(TextureImporter importer, bool depth)
+        {
+            importer.maxTextureSize = 4096;
             importer.textureCompression = TextureImporterCompression.CompressedHQ;
-            importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings
+            void Override(string platform, TextureImporterFormat format)
             {
-                name = "Standalone", overridden = true, maxTextureSize = 8192, format = TextureImporterFormat.BC4, textureCompression = TextureImporterCompression.CompressedHQ,
-            });
+                importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings
+                {
+                    name = platform, overridden = true, maxTextureSize = 4096, format = format,
+                    textureCompression = TextureImporterCompression.CompressedHQ,
+                });
+            }
+            Override("Standalone", depth ? TextureImporterFormat.BC4 : TextureImporterFormat.BC7);
+            // Keep the exact depth code for gear occlusion. ASTC colour includes alpha.
+            var mobile = depth ? TextureImporterFormat.R8 : TextureImporterFormat.ASTC_6x6;
+            Override("Android", mobile);
+            Override("WebGL", mobile);
         }
 
         static Rect Area(SpriteDrawing image) => new(image.rect[0], image.rect[1], image.rect[2], image.rect[3]);
@@ -168,6 +184,14 @@ namespace Kage.CombatLab.Editor
         [MenuItem("Kage/Sprites/Build Roster")]
         public static void BuildRoster()
         {
+            // Older strips beside the exported clips have hand-authored slices and no
+            // manifest entry. Apply the cap to these without changing their slice data.
+            foreach (string file in Directory.GetFiles(KageSheets, "*.png"))
+            {
+                string path = file.Replace('\\', '/');
+                if (AssetImporter.GetAtPath(path) is TextureImporter { maxTextureSize: > 4096 })
+                    AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+            }
             foreach (string folder in Directory.GetDirectories(Roster).Append(KageSheets))
             {
                 string at = folder.Replace('\\', '/').TrimEnd('/') + "/", id = Library(at)?.character;
@@ -185,6 +209,11 @@ namespace Kage.CombatLab.Editor
                 var set = Build(folder, Game + id + ".asset");
                 Debug.Log($"Sprite set {id}: {set.Clips.Count} clips, {set.sprites.Length} sprites");
             }
+            // The sandbox holds separate assets pointing at the same re-sliced sheets.
+            Build(KageSheets, "Assets/Kage/CombatLab/KageCombat.asset");
+            Build(Roster + "OrderIronclad/", "Assets/Kage/CombatLab/OrderIronclad.asset");
+            AssetDatabase.SaveAssets();
+            ContentGroups.Sync();
         }
 
         /// <summary>
@@ -204,6 +233,7 @@ namespace Kage.CombatLab.Editor
                 catch (Exception e) { faults.Add($"{name}: {e.Message}"); Debug.LogException(e); }
                 EditorUtility.UnloadUnusedAssetsImmediate();        // a sub-boss's sheets take half a gigabyte
             }
+            if (built.Count > 0) ContentGroups.Sync();
             string report = built.Count > 0 ? string.Join("\n", built) : "no set was built";
             return faults.Count == 0 ? report : throw new InvalidDataException($"NOT BUILT, their assets are as they were:\n{string.Join("\n", faults)}\nBuilt: {report}");
         });
@@ -217,7 +247,6 @@ namespace Kage.CombatLab.Editor
             foreach (var (at, his) in KageFolders)
                 if (string.Equals(Path.GetFileName(at.TrimEnd('/')), name, StringComparison.OrdinalIgnoreCase))
                 {
-                    if (SpriteRoster.WithHair.Contains(Path.GetFileName(at.TrimEnd('/')))) return $"{Game}{his}.asset: left as it is, like its sheets";
                     var kage = Build(at, Game + his + ".asset");
                     int bald = kage.Library.clips.Count(SpriteFighterSet.Bald);
                     double depth = kage.depths.Sum(d => (long)d.width * d.height) / 2.0 / (1 << 20);
@@ -267,11 +296,12 @@ namespace Kage.CombatLab.Editor
             string manifest = Manifest(folder) ?? throw new FileNotFoundException("No *_anims.json in " + folder);
             AssetDatabase.ImportAsset(manifest);
             var library = Library(folder);
-            // Raiko no Tachi's and the yari's stay as they were made, to the byte.
-            if (SpriteRoster.WithHair.Contains(library.id) && AssetDatabase.LoadAssetAtPath<SpriteFighterSet>(path) is { } made && made) return made;
             var own = library.clips;
             // Clips of another set come with that set's own slices: the sheets are not copied.
             string from = string.IsNullOrEmpty(library.lender) ? null : Art + library.lender + "/";
+            // Bake the old hair-on drawings directly. Loading these weapons should never
+            // pull in the bald versions just to replace them with SpriteLent at runtime.
+            if (SpriteRoster.WithHair.Contains(library.id)) from = LentSheets;
             var lent = from == null ? new SpriteClip[0] : SpriteClips.Borrowed(library, Library(from));
             library.clips = own.Concat(lent).ToArray();
             // Every fighter keeps the clip contract, Kage too.
@@ -297,6 +327,7 @@ namespace Kage.CombatLab.Editor
             var set = AssetDatabase.LoadAssetAtPath<SpriteFighterSet>(path);
             bool isNew = !set;
             if (isNew) set = ScriptableObject.CreateInstance<SpriteFighterSet>();
+            set.baked = library;
             set.timing = timing;
             set.lender = from == null ? null : AssetDatabase.LoadAssetAtPath<TextAsset>(Manifest(from));
             set.sprites = sprites;
@@ -309,7 +340,77 @@ namespace Kage.CombatLab.Editor
             }
             EditorUtility.SetDirty(set);
             AssetDatabase.SaveAssetIfDirty(set);
+            if (path.StartsWith(Game, StringComparison.Ordinal))
+                BuildPreview(Path.GetFileNameWithoutExtension(path), set);
             return set;
+        }
+
+        static void BuildPreview(string id, SpriteFighterSet combat)
+        {
+            var idle = combat.Clips[SpriteClips.Idle];
+            var library = combat.Library;
+            string path = SpriteFighterSet.PreviewFolder + id + ".asset";
+            if (!AssetDatabase.IsValidFolder(SpriteFighterSet.PreviewFolder.TrimEnd('/')))
+                AssetDatabase.CreateFolder("Assets/Kage/Art", "IdlePreviews");
+            var preview = AssetDatabase.LoadAssetAtPath<SpriteFighterSet>(path);
+            bool create = !preview;
+            if (create) preview = ScriptableObject.CreateInstance<SpriteFighterSet>();
+            preview.Forget();
+            preview.idleOnly = true;
+            preview.baked = new SpriteManifest
+            {
+                id = library.id, character = library.character, size = library.size, subBoss = library.subBoss,
+                clips = new[] { idle }
+            };
+            preview.sprites = idle.sprites;
+            preview.depths = combat.depths.Where(d => d.name == idle.id).ToArray();
+            preview.idlePose = SpriteFighterSet.Bald(idle)
+                ? SpritePose.Read(combat.pose).Extract(idle.id) : Array.Empty<byte>();
+            if (create) AssetDatabase.CreateAsset(preview, path);
+            EditorUtility.SetDirty(preview);
+            AssetDatabase.SaveAssetIfDirty(preview);
+            // Its address and group come from KageEditor.ContentGroups.
+        }
+
+        /// <summary>Run in a fresh batch process to check the serialized roster and preview dependencies.</summary>
+        [MenuItem("Kage/Sprites/Verify Roster")]
+        public static void VerifyRoster()
+        {
+            var settings = AddressableAssetSettingsDefaultObject.Settings;
+            int fighters = 0, drawings = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:SpriteFighterSet", new[] { Game.TrimEnd('/') }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var set = AssetDatabase.LoadAssetAtPath<SpriteFighterSet>(path);
+                if (set.baked?.clips is not { Length: > 0 } || set.idleOnly || set.sprites.Any(s => !s))
+                    throw new InvalidDataException(path + ": missing baked clips or sprites");
+                foreach (var clip in set.Library.clips)
+                {
+                    for (int i = 0; i < clip.images.Length; i++)
+                        if (clip.sprites[i].name != $"{clip.id}_{i:D2}" || clip.sprites[i].rect != Area(clip.images[i]))
+                            throw new InvalidDataException($"{path}: incorrect slice {clip.id} {i}");
+                    if (clip.drawings.Any(i => i < 0 || i >= clip.images.Length))
+                        throw new InvalidDataException($"{path}: invalid drawing index in {clip.id}");
+                    drawings += clip.images.Length;
+                }
+                var borrowed = new HashSet<string>((set.Library.borrowed ?? Array.Empty<SpriteLoan>()).Select(b => b.id));
+                foreach (var part in set.Library.clips.GroupBy(c => borrowed.Contains(c.id)))
+                    foreach (string issue in Undressed(part.ToArray(), part.Key ? set.lentPose : set.pose, set.depths, set.sprites))
+                        throw new InvalidDataException($"{path}: {issue}");
+
+                string previewPath = SpriteFighterSet.PreviewFolder + set.name + ".asset";
+                var preview = AssetDatabase.LoadAssetAtPath<SpriteFighterSet>(previewPath);
+                var idle = set.Clips[SpriteClips.Idle];
+                if (!preview || !preview.idleOnly || preview.Clips.Count != 1 || !preview.sprites.SequenceEqual(idle.sprites)
+                    || preview.timing || preview.lender || preview.pose || preview.lentPose
+                    || !preview.depths.SequenceEqual(set.depths.Where(d => d.name == idle.id))
+                    || (SpriteFighterSet.Bald(idle) && !preview.idlePose.SequenceEqual(SpritePose.Read(set.pose).Extract(idle.id)))
+                    || settings.FindAssetEntry(AssetDatabase.AssetPathToGUID(previewPath))?.address != SpriteFighterSet.PreviewAddress + set.name)
+                    throw new InvalidDataException(previewPath + ": incomplete or mismatched Idle preview");
+                fighters++;
+            }
+            if (fighters == 0) throw new InvalidDataException("No roster assets found");
+            Debug.Log($"Verified {fighters} baked sets and Idle previews, {drawings} sprite references including loans.");
         }
 
         static Sprite[] Slices(string folder, SpriteClip clip)
@@ -318,7 +419,7 @@ namespace Kage.CombatLab.Editor
             var found = Load(path);
             // A sheet imported before its manifest changed is imported once more.
             if (AssetImporter.GetAtPath(path) is TextureImporter importer &&
-                (importer.textureCompression != TextureImporterCompression.CompressedHQ || Wrong(found, clip) != null))
+                (importer.maxTextureSize != 4096 || importer.textureCompression != TextureImporterCompression.CompressedHQ || Wrong(found, clip) != null))
             {
                 AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
                 found = Load(path);
@@ -332,11 +433,16 @@ namespace Kage.CombatLab.Editor
 
         static string Wrong(Dictionary<string, Sprite> found, SpriteClip clip)
         {
+            if (found.Count != clip.images.Length) return $"expected {clip.images.Length} slices, found {found.Count}";
             for (int i = 0; i < clip.images.Length; i++)
             {
                 string name = $"{clip.id}_{i:D2}";
                 if (!found.TryGetValue(name, out var sprite)) return "missing slice " + name;
                 if (sprite.rect != Area(clip.images[i])) return $"{name} covers {sprite.rect}, the manifest says {Area(clip.images[i])}";
+                if (!Mathf.Approximately(sprite.pixelsPerUnit, 100f * clip.cellHeight / 512)) return $"{name} has stale pixels per unit";
+                var anchor = clip.images[i].anchor;
+                if (Vector2.Distance(sprite.pivot, Vector2.Scale(sprite.rect.size, new Vector2(anchor[0], anchor[1]))) > .001f)
+                    return $"{name} has a stale pivot";
             }
             return null;
         }

@@ -22,7 +22,9 @@ namespace Kage
         /// <summary>Draws the fighter from <paramref name="set"/>, or by his part set when it is null.</summary>
         public void DrawFrom(SpriteFighterSet set)
         {
-            if (rig == null || (Sprites == null && set == null)) return;
+            if (rig == null) return;
+            if (set == null) BuildHiddenParts();
+            if (Sprites == null && set == null) return;
             if (set == null)
             {
                 Sprites.Remove();
@@ -38,6 +40,31 @@ namespace Kage
             rig.DrawAs(Sprites?.Body);      // again for the same set: a new weapon brings parts of its own to hide
             if (Sprites != null && SpriteRoster.WeaponInHand(this)) Ink ??= new KageInk(this);
             else { Ink?.Remove(); Ink = null; }
+        }
+
+        /// <summary>
+        /// The weapon family's own drawing on the rig. A rig whose parts nobody sees gets none (<see cref="BuildHiddenParts"/> draws it if that changes), but
+        /// its sword still shows and hides as the family has it, which the fight reads.
+        /// </summary>
+        void AttachVisual()
+        {
+            var visual = Family?.visual;
+            if (!rig.PartsDeferred) { visual?.Attach(rig, WeaponId); return; }
+            rig.ClearFamilyParts();
+            if (visual is FistsVisual) rig.SetSwordVisible(false);
+            else if (visual is KatanaVisual) rig.SetSwordVisible(true);
+        }
+
+        /// <summary>His part set draws him after all (a set that isn't built, a weapon without drawings): the meshes his spawn left out, and his weapon's.</summary>
+        void BuildHiddenParts()
+        {
+            if (!rig.PartsDeferred) return;
+            bool sword = rig.SwordVisible, sheathed = rig.Sheathed;
+            rig.BuildDeferredParts();
+            Family?.visual?.Attach(rig, WeaponId);
+            if (rig.SwordVisible != sword) rig.SetSwordVisible(sword);
+            if (sheathed) rig.SetSheathed(true);
+            ArmorAura.HidePaintedHalo(this);
         }
 
         /// <summary>Draws a sprite fighter as he is now, <paramref name="dt"/> seconds of his own time and <paramref name="real"/> real ones after the last call.</summary>

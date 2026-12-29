@@ -154,7 +154,7 @@ namespace Kage.Tests
         static void Draw(Arguments a)
         {
             Directory.CreateDirectory(a.options.folder);
-            _kage = Resources.Load<SpriteFighterSet>(SpriteRoster.Folder + KageCharacter.Id);
+            _kage = SpriteRoster.Get(KageCharacter.Id);
             if (a.what.Contains("lineup")) Try("the lineup", () => Lineup(a));
             var kinds = a.what.Where(k => k is not ("lineup" or "roads" or "wave" or "index")).ToList();
             if (kinds.Count > 0)

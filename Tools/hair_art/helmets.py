@@ -3,7 +3,7 @@
   python Tools/hair_art/preview.py rain_bell        the kit asks style('rain_bell')
 
 The drawings are the ones the Armory shows and Tools/helmet_art/bake_headwear.py bakes for the old rig: the portraits
-Resources/UI/Img/hair_<id>.png. The baked regions (HelmetProfiles.txt) break up into blotches at the size of the sheets, so
+Content/CoreUI/UI/Img/hair_<id>.png. The baked regions (HelmetProfiles.txt) break up into blotches at the size of the sheets, so
 every helmet is traced over its portrait plate by plate, in the same shapes, places and colours. Here a tracing is laid on
 the drawn head of Tools/kage_combat/head.py.
 

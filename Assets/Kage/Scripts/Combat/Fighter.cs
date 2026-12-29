@@ -176,12 +176,13 @@ namespace Kage
         /// Health is jsHealth × healthMul × the health scale. Body scale is the caller's (FightBuilder.Spawn), and so
         /// is the weapon (<see cref="EquipWeapon"/>), which sets the move set.
         /// </summary>
-        public void Setup(CharacterDef c, RigDef d, int sortBase)
+        /// <param name="deferParts">His sprites draw him: his rig gets its bones and no meshes until it needs them (<see cref="FighterRig.PartsDeferred"/>).</param>
+        public void Setup(CharacterDef c, RigDef d, int sortBase, bool deferParts = false)
         {
             Character = c;
             // Contact radii are world metres. Bone transforms already scale their centres and reach.
             _contactScale = c.scaleContactRadii ? c.bodyScale : 1f;
-            Setup(c.displayName, d, sortBase, c.colors.main, c.colors.core, c.colors.dark);
+            Setup(c.displayName, d, sortBase, c.colors.main, c.colors.core, c.colors.dark, deferParts);
             Mass = c.mass;
             isPlayer = c.IsPlayer;
             Flags = c.flags;
@@ -197,7 +198,7 @@ namespace Kage
             maxHealth = health = c.MaxHealth();
         }
 
-        void Setup(string displayName, RigDef d, int sortBase, Color main, Color core, Color dark)
+        void Setup(string displayName, RigDef d, int sortBase, Color main, Color core, Color dark, bool deferParts)
         {
             InitPoses();
             fighterName = displayName;
@@ -221,7 +222,7 @@ namespace Kage
             vis.transform.SetParent(transform, false);
             rig = vis.AddComponent<FighterRig>();
             rig.gpuFlow = PresentsCombat;
-            rig.Build(d, sortBase);
+            rig.Build(d, sortBase, deferParts);
             BuildHurtboxes();
 
             Look = CombatLook.For(Character?.id);

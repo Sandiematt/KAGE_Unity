@@ -11,8 +11,7 @@ namespace Kage
     /// The live Kages in the Armory galleries (weapons, hairstyles, helmets and armor): built as a stage builds him and drawn from his sprites in his
     /// gear, so what the player buys is what he fights in. The hairstyle, helmet and armor tabs share his empty-handed set (<see cref="SpriteRoster.KageBare"/>)
     /// so no arm or blade crosses the breastplate. The Weapons tab shows him holding the previewed weapon from that weapon's own sprite set in Idle.
-    /// Only one sprite set is held at a time: switching releases the old set before reading the next in the background (<see cref="StudioSprites"/>),
-    /// and everything is let go when the Armory closes.
+    /// The previous preview stays visible until the next Idle arrives. Closing the Armory releases both handles.
     /// The screen's backdrop is a camera-space canvas (<see cref="BackRoot"/>) that sorts behind the fighters; the foreground
     /// panels are the flow's overlay canvas, so the fighters stand between the two.
     /// </summary>
@@ -48,8 +47,7 @@ namespace Kage
         bool snap = true;
         // which of the row's fighters stand inside the cards' window (null: all of them); the others are hidden
         List<bool> rowShown;
-        StageSprites sharedSprites;
-        string activeSetId;
+        StudioSprites displayed;
         StudioSprites sheets;
         // what is to stand on the stage once his sheets are read, and how solid those who came late are by now
         System.Action waiting;
@@ -58,12 +56,11 @@ namespace Kage
         float solid = 1f;
         Wind hairWind;
 
-        public static ArmoryWorld Create(Transform parent, StageSprites sharedSprites = null)
+        public static ArmoryWorld Create(Transform parent)
         {
             var go = new GameObject("ArmoryWorld");
             go.transform.SetParent(parent, false);
             var w = go.AddComponent<ArmoryWorld>();
-            w.sharedSprites = sharedSprites;
             w.Build();
             return w;
         }
@@ -120,7 +117,7 @@ namespace Kage
             if (data != null)
             {
                 data.renderPostProcessing = false;
-                data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+                PlatformQuality.ApplyAntialiasing(data);
             }
             // a stage world left its follow camera on the camera: it must not move it while this screen frames the fighters
             rig = cam.GetComponent<CameraRig>();
@@ -140,7 +137,7 @@ namespace Kage
 
         /// <summary>
         /// Shows the live sprite Kage holding the previewed weapon in his equipped armor and headwear (Weapons tab, 2026-12-29).
-        /// Releases any previous sprite set before loading this weapon's set in the background so only one set is held at a time.
+        /// Swaps the displayed preview once this weapon's Idle is ready.
         /// </summary>
         public void ShowWeapon(SaveData save)
         {
@@ -195,35 +192,22 @@ namespace Kage
             if (Signature == key) fighters[0].rig.wind = previewWind;
         }
 
-        /// <summary>
-        /// Ensures <paramref name="want"/> is loaded or loading. With the shared session cache, previous weapons stay resident
-        /// under the LRU budget and the current Kage stays visible until the new weapon's Idle sheet is ready.
-        /// </summary>
+        // Keep the displayed handle alive until the replacement has been drawn.
         void EnsureSet(string want)
         {
-            if (sharedSprites != null)
-            {
-                if (activeSetId == want) return;
-                activeSetId = want;
-                waiting = null;
-                waitingFor = null;
-                if (string.IsNullOrEmpty(want))
-                {
-                    if (Signature != null || fighters.Count > 0) Clear();
-                    return;
-                }
-                if (!sharedSprites.HasIdleReady(want))
-                    sharedSprites.RequestAsync(want, priority: true);
-                return;
-            }
-            if (sheets != null && sheets.SetId == want) return;
+            if (sheets?.SetId == want && want != null) return;
             waiting = null;
             waitingFor = null;
-            if (Signature != null || fighters.Count > 0) Clear();
-            sheets?.Close();
+            if (sheets != displayed) sheets?.Close();
             sheets = null;
-            if (string.IsNullOrEmpty(want)) return;
-            sheets = new StudioSprites();
+            if (string.IsNullOrEmpty(want))
+            {
+                Clear();
+                displayed?.Close();
+                displayed = null;
+                return;
+            }
+            sheets = displayed?.SetId == want ? displayed : new StudioSprites();
             sheets.Begin(want);
         }
 
@@ -239,16 +223,14 @@ namespace Kage
         {
             if (sig == Signature) { waiting = null; waitingFor = null; return; }
             swapStart = TransitionTiming.Now;
-            bool ready = sharedSprites != null
-                ? (string.IsNullOrEmpty(activeSetId) || sharedSprites.StepIdle(activeSetId, 0.008))
-                : (sheets == null || sheets.Ready);
+            bool ready = sheets == null || sheets.Ready;
             if (ready)
             {
                 waiting = null;
                 waitingFor = null;
                 solid = 1f;
                 build();
-                TransitionTiming.Log("Armory preview (resident)", swapStart, activeSetId ?? sig);
+                TransitionTiming.Log("Armory preview (resident)", swapStart, sheets?.SetId ?? sig);
                 return;
             }
             if (sig == waitingFor) return;
@@ -262,9 +244,7 @@ namespace Kage
         void Update()
         {
             if (waiting == null) return;
-            bool ready = sharedSprites != null
-                ? (string.IsNullOrEmpty(activeSetId) || sharedSprites.StepIdle(activeSetId, 0.012))
-                : (sheets == null || sheets.Ready);
+            bool ready = sheets == null || sheets.Ready;
             if (!ready) return;
             var build = waiting;
             waiting = null;
@@ -272,7 +252,7 @@ namespace Kage
             // If an old weapon Kage stayed on screen while Idle streamed in, swap crisply without dipping to alpha 0.
             solid = fighters.Count > 0 ? 1f : 0f;
             build();
-            TransitionTiming.Log("Armory preview (async Idle)", swapStart, activeSetId ?? Signature);
+            TransitionTiming.Log("Armory preview (async Idle)", swapStart, sheets?.SetId ?? Signature);
         }
 
         /// <summary>Kage in what the save has him wear, his sword in its scabbard: the one set of drawings every gallery shares.</summary>
@@ -291,14 +271,17 @@ namespace Kage
         internal static Wind Draught(int seed) => Wind.Blowing(new Vector2(-0.14f, 0.04f), gust: 0.22f, seed: seed, gustRate: 0.35f);
 
         /// <param name="density">2 draws his gear twice as fine as his sheets, for the one gallery that shows him larger than a fight does.</param>
+        /// <remarks>A phone or a browser draws it at 1 all the same (<see cref="PlatformQuality.MostGearDensity"/>).</remarks>
         void BuildFighters(List<SaveData> saves, List<float> xs, string sig, int density = 1, bool unarmed = true)
         {
             Clear();
+            if (displayed != sheets) displayed?.Close();
+            displayed = sheets;
             studio = new GameObject("Studio");
             studio.transform.SetParent(transform, false);
             var fight = new FightBuilder(studio.transform, 7, manualClock: false);
             fight.Context.SpriteFighters = true;
-            fight.Context.StageSprites = sharedSprites ?? sheets?.Held;
+            fight.Context.StageSprites = sheets?.Held;
             // Cards can extend well past the combat arena. Give the mannequins a continuous
             // studio floor and matching movement limits across the entire scrollable row.
             float left = 0f, right = 0f;
@@ -478,7 +461,8 @@ namespace Kage
         {
             waiting = null;
             Clear();
-            sheets?.Close();                        // after the last drawing of them is gone
+            if (displayed != sheets) displayed?.Close();
+            sheets?.Close();
             if (rig != null) rig.enabled = rigWas;
         }
     }
@@ -489,55 +473,58 @@ namespace Kage
     /// </summary>
     internal sealed class StudioSprites
     {
-        const double ReadSeconds = .004;            // a frame's share of sheets that are still on disk (only in the Editor)
+        SpriteLoad load;
+        SpriteFighterSet preview;
+        bool ready;
+        public string SetId { get; private set; }
+        public StageSprites Held { get; }
 
-        ResourceRequest reading;
-        string id;
-        bool closed;
+        // A studio never falls through to the loader of the whole sets.
+        public StudioSprites() => Held = new StageSprites(id => id == SetId ? preview : null);
 
-        /// <summary>The sprite set id this studio is loading or holding.</summary>
-        public string SetId => id;
-
-        /// <summary>What the studio's fight draws from (<see cref="FightContext.StageSprites"/>).</summary>
-        public StageSprites Held { get; } = new() { AnyHands = true };
-
-        /// <summary>Starts to read a set. Outside Play mode it is read when it is asked for.</summary>
         public void Begin(string set)
         {
-            if (string.IsNullOrEmpty(set) || set == id) return;
-            id = set;
-            if (!Application.isPlaying) return;
-            reading = Resources.LoadAsync<SpriteFighterSet>(SpriteRoster.Folder + set);
-            // closed before it arrived: nobody shows it, so it goes at once. One that another took the place of goes with the studio.
-            reading.completed += _ =>
+            if (string.IsNullOrEmpty(set) || set == SetId) return;
+            SetId = set;
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
             {
-                if (closed || id != set) Held.Get(set);
-                if (closed) Held.Prepare(null);
-            };
+                preview = UnityEditor.AssetDatabase.LoadAssetAtPath<SpriteFighterSet>(SpriteFighterSet.PreviewFolder + set + ".asset");
+                return;
+            }
+#endif
+            load = new SpriteLoad(set, preview: true);
         }
 
-        /// <summary>True once the set's Idle colour and depth sheets are in memory, or known not to exist. Ask again each frame until then.</summary>
+        /// <summary>
+        /// The preview is in, or there is none and he is drawn by his parts. While it can't be fetched this stays false, and it is asked for again now and then.
+        /// </summary>
         public bool Ready
         {
             get
             {
-                if (reading == null) return true;
-                if (!reading.isDone) return false;
-                double until = Time.realtimeSinceStartupAsDouble + ReadSeconds;
-                if (reading.asset is SpriteFighterSet set)
-                    while (set.ReadNextIdleSheet())
-                        if (Time.realtimeSinceStartupAsDouble >= until && !set.IdleSheetsRead) return false;
-                Held.Get(id);
-                reading = null;
-                return true;
+                if (ready) return true;
+                if (load != null)
+                {
+                    if (!load.IsDone) return false;
+                    preview = load.Asset;
+                }
+                if (preview == null || !preview.idleOnly)
+                {
+                    Debug.LogError($"Missing Idle preview for {SetId}. Rebuild the sprite roster (Kage/Sprites/Build Roster).");
+                    preview = null;
+                }
+                Held.EnsureLoaded(SetId);
+                return ready = true;
             }
         }
 
-        /// <summary>Call it when the last fighter drawn from it is destroyed.</summary>
         public void Close()
         {
-            closed = true;
-            Held.Prepare(null);
+            Held.Clear();
+            load?.Release();
+            load = null;
+            preview = null;
         }
     }
 }

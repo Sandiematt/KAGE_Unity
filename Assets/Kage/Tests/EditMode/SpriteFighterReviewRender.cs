@@ -20,7 +20,7 @@ namespace Kage.Tests
         const int W = 960, H = 540, Columns = 3;
         const float Apart = 2.2f;
 
-        static IEnumerable<string> Characters() => Resources.LoadAll<SpriteFighterSet>("Sprites").Select(s => s.name).Where(id => !SpriteRoster.IsKages(id));
+        static IEnumerable<string> Characters() => SpriteSheetMemory.Sets().Select(s => s.name).Where(id => !SpriteRoster.IsKages(id));
 
         /// <summary>His weapons with a set of their own: the two katanas of another design, and those that are no katanas.</summary>
         static IEnumerable<string> KageWeapons() => new[] { "kagetsu", "shizuka" }.Concat(SpriteRoster.KageWeapons.Keys).Where(w => SpriteRoster.Get(SetOf(w)) != null);

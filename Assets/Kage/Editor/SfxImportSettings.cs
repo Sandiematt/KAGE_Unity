@@ -14,7 +14,7 @@ namespace KageEditor
         /// <summary>Bumped when these settings change, so Unity reimports every clip with them.</summary>
         public override uint GetVersion() => 3;
 
-        const string Folder = "Assets/Kage/Resources/Audio/SFX/";
+        const string Folder = "Assets/Kage/Resources/Audio/SFX/", MenuFolder = Kage.CoreContent.Root + "Audio/SFX/";
         /// <summary>The voiced story and fight lines (StoryVoice.cs, Tools/voice/finish.py): mono Vorbis, kept compressed in memory.</summary>
         const string VoiceFolder = "Assets/Kage/Resources/Audio/Voice/";
         /// <summary>The bosses' adaptive scores (BossMusic.cs, Tools/music): stereo Vorbis, kept compressed in memory and loaded in the background.</summary>
@@ -25,7 +25,7 @@ namespace KageEditor
             string path = assetPath.Replace('\\', '/');
             if (path.StartsWith(VoiceFolder)) { Voice((AudioImporter)assetImporter); return; }
             if (path.StartsWith(MusicFolder)) { Music((AudioImporter)assetImporter); return; }
-            if (!path.StartsWith(Folder)) return;
+            if (!path.StartsWith(Folder) && !path.StartsWith(MenuFolder)) return;
             var importer = (AudioImporter)assetImporter;
             importer.forceToMono = true;
             importer.loadInBackground = false;

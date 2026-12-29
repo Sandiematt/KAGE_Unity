@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Stage_interlude
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Stage_interlude
+  m_GUID: cf6e0fa96db66d64db19e55a0994c950
+  m_SerializeEntries:
+  - m_GUID: 3b110a718d0e9974aaf3596ed7e3865e
+    m_Address: Sprites/young_rem
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50fcd0b8301773d45b06427d9532af2b
+    m_Address: Sprites/young_kage
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 240bbd3d3141fbe46aff71cf780e1ca2, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: a21a72405c7189b49a54d0ea8c42299c, type: 2}
+    - {fileID: 11400000, guid: 557619919f8dae04f892db9e269dd7f2, type: 2}
+    - {fileID: 11400000, guid: 5666fb5e68c1c744dae2b9b01a571ad9, type: 2}

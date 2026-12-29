@@ -13,7 +13,7 @@ namespace Kage
     public enum SfxCategory { Parry, Attack, Dodge, Movement, Hud, Ui, Ambient, Swing, Tell, Splash }
 
     /// <summary>
-    /// The game's mix, in one place (Resources/Audio/AudioMix.asset, read by <see cref="KageAudio"/> on every sound so a change made in the
+    /// The game's mix, in one place (Content/CoreUI/Audio/AudioMix.asset, read by <see cref="KageAudio"/> on every sound so a change made in the
     /// Inspector during Play mode is heard at once). Each <see cref="SfxCategory"/> has its level, its voice priority (lower wins a channel),
     /// its pitch and volume jitter, a cooldown between two of its sounds, and whether a parry ducks it. A parry or blade clash ducks the
     /// ducked categories (movement, ambience) by <see cref="duckDepth"/> for <see cref="duckHold"/>, then they come back over
@@ -74,14 +74,14 @@ namespace Kage
 
         static AudioMix _current;
 
-        /// <summary>The mix in use: Resources/Audio/AudioMix, or these defaults when the asset is missing (a bare test).</summary>
+        /// <summary>The mix in use: Content/CoreUI/Audio/AudioMix, or these defaults when the asset is missing (a bare test).</summary>
         public static AudioMix Current
         {
             get
             {
                 if (_current == null)
                 {
-                    _current = Resources.Load<AudioMix>("Audio/AudioMix");
+                    _current = CoreContent.Load<AudioMix>("Audio/AudioMix");
                     if (_current == null)
                     {
                         _current = CreateInstance<AudioMix>();

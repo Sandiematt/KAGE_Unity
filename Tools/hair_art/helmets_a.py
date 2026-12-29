@@ -1,6 +1,6 @@
 """How the first seven helmets sit on the sprite Kage: the drawings of the Armory traced plate by plate over their portraits.
 
-Portrait pixels (Resources/UI/Img/hair_<id>.png, the eye at (341,248)); the keys are explained in helmets.py. In flow() and
+Portrait pixels (Content/CoreUI/UI/Img/hair_<id>.png, the eye at (341,248)); the keys are explained in helmets.py. In flow() and
 ribbon() a tuple is a point on a smooth curve and a list a corner.
 """
 from helmets import disc, flow, part, ribbon

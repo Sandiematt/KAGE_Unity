@@ -20,13 +20,15 @@ namespace Kage
     /// <summary>
     /// Puts gear on a drawing of the sprite Kage (ADR-0016). Into a texture at the sheet's own density go the gear, with its depth, and then the drawing with
     /// the depth of its sheet: what of him is in front covers the gear, sample for sample, and what is behind does not. The picture is shown by one quad in the
-    /// sprite's place and order. The gear is drawn four samples a pixel in a buffer that is only borrowed; the drawing is copied texel for texel, so it does
+    /// sprite's place and order. The gear is drawn with two samples a pixel (one on a phone, <see cref="PlatformQuality.GearSamples"/>) in a buffer that is only borrowed; the drawing is copied texel for texel, so it does
     /// not change where there is no gear. An armour that is a whole outfit has his old clothes left out of the drawing (<see cref="KageUndress"/>).
     /// <para>It draws at once, outside any camera, in play mode and in edit mode.</para>
     /// </summary>
     public sealed class KageDresser : IDisposable
     {
-        const int Samples = 4, Step = 64, Most = 2048;
+        const int Step = 64, Most = 2048;
+        /// <summary>A change of <see cref="Light"/> too small to see: under half a step of an 8 bit colour, even on a facet twice as bright as its paint.</summary>
+        const float Unlit = 1f / 512f;
         const int InkPass = 0, FillPass = 1, ClothInkPass = 2, ClothFillPass = 3;
 
         static readonly int Turn = Shader.PropertyToID("_GearTurn"), Place = Shader.PropertyToID("_GearPlace"), Drift = Shader.PropertyToID("_GearDrift"),
@@ -51,7 +53,7 @@ namespace Kage
         public float Light { get; set; } = 1f;
         /// <summary>
         /// Picture pixels for each pixel of the sheet, 1 or 2. At 2 the gear stays crisp where a screen shows him twice as large as a fight does, and his
-        /// drawing is as soft there as the sheet makes it.
+        /// drawing is as soft there as the sheet makes it. A phone or a browser draws 1 whatever is asked for.
         /// </summary>
         public int Density { get; set; } = 1;
         /// <summary>Called when he is taken down, for what else has to go with him.</summary>
@@ -63,7 +65,7 @@ namespace Kage
         internal bool Whole => _texture != null && _texture.IsCreated();
         float _lit = float.NaN;
         /// <summary>True when the picture has to be drawn again though nothing of him has moved: it is lost, or <see cref="Light"/> has changed.</summary>
-        internal bool Stale => !Whole || _lit != Light;
+        internal bool Stale => !Whole || !(Mathf.Abs(_lit - Light) < Unlit);      // so written that NaN, no picture yet, is stale
 
         internal KageDresser(SpriteRenderer body)
         {
@@ -152,7 +154,7 @@ namespace Kage
 
             // Everything is counted in the picture's pixels from his foot pivot. The drawing's own corner lies a part of a pixel off, and the texture starts
             // whole pixels from it, so that texel falls on texel.
-            int fine = Mathf.Clamp(Density, 1, 2);
+            int fine = Mathf.Clamp(Density, 1, PlatformQuality.MostGearDensity);
             float density = fine * clip.cellHeight / GearSpace.CellMm;
             int w = drawing.rect[2] * fine, h = drawing.rect[3] * fine;
             var corner = new Vector2(-drawing.anchor[0] * w, -drawing.anchor[1] * h);
@@ -279,7 +281,8 @@ namespace Kage
             var d = new RenderTextureDescriptor(w, h, linear ? GraphicsFormat.R8G8B8A8_SRGB : GraphicsFormat.R8G8B8A8_UNorm,
                 buffer ? SystemInfo.GetGraphicsFormat(DefaultFormat.DepthStencil) : GraphicsFormat.None, 1) { msaaSamples = 1, useMipMap = false, autoGenerateMips = false };
             if (!buffer) return d;
-            d.msaaSamples = Samples;
+            d.msaaSamples = PlatformQuality.GearSamples;
+            if (d.msaaSamples == 1) return d;
             d.msaaSamples = Mathf.Max(1, SystemInfo.GetRenderTextureSupportedMSAASampleCount(d));
             d.bindMS = d.msaaSamples > 1 && SystemInfo.supportsMultisampledTextures != 0;
             return d;

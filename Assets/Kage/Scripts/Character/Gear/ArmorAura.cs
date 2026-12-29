@@ -92,9 +92,7 @@ namespace Kage
             if (aura.Kind != kind)
             {
                 aura.Hide();
-                // Standalone rigs and portraits use the painted arc. On a fighter the animated halo replaces it.
-                var wire = f.rig?.Bone(B.Head).Find($"Armor_{design.look}_HaloFrame");
-                if (wire != null) wire.gameObject.SetActive(false);
+                HideWire(f, design);
                 aura.Rest();
                 aura.parries = f.ParriesMade;
             }
@@ -102,6 +100,19 @@ namespace Kage
             aura.Kind = kind;
             aura.enabled = true;
             return aura;
+        }
+
+        // Standalone rigs and portraits use the painted arc. On a fighter the animated halo replaces it.
+        static void HideWire(Fighter f, ArmorDesign design)
+        {
+            var wire = f.rig?.Bone(B.Head).Find($"Armor_{design.look}_HaloFrame");
+            if (wire != null) wire.gameObject.SetActive(false);
+        }
+
+        /// <summary>Puts out the painted arc of an armour whose light is on, on a rig that got its parts after the light.</summary>
+        internal static void HidePaintedHalo(Fighter f)
+        {
+            if (f.TryGetComponent<ArmorAura>(out var aura) && aura.Kind != ArmorAuraKind.None && ArmorDesigns.Get(f.Character?.armor) is { } design) HideWire(f, design);
         }
 
         void Rest()

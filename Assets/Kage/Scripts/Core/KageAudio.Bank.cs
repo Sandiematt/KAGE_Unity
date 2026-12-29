@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// The sound-effect clips: every clip under Resources/Audio/SFX, banked by key. The fight's (Defence, Unarmed, Weapons, RageArts, Locomotion,
+    /// The sound-effect clips: every clip under Resources/Audio/SFX, and the menus' under Content/CoreUI/Audio/SFX, banked by key. The fight's (Defence, Unarmed, Weapons, RageArts, Locomotion,
     /// Boss, Core) are edited from plates by Tools/sfx/foley/bake.py. A clip named
     /// <c>key_01</c>, <c>key_02</c> ... is one variant of <c>key</c>; a clip named <c>key</c> is its only one. A key plays its variants as a
     /// shuffle that never repeats the last one, with a little pitch and level jitter. A key with no clip plays its <see cref="SfxKind"/>
@@ -32,10 +32,17 @@ namespace Kage
             "kind_ko", "kind_gong", "kind_counter", "kind_perfectchime",
         };
 
+        /// <summary>The fight's sounds, and the menus' (<see cref="CoreContent"/>).</summary>
+        public static IEnumerable<AudioClip> Clips()
+        {
+            foreach (var clip in Resources.LoadAll<AudioClip>("Audio/SFX")) yield return clip;
+            foreach (var clip in CoreContent.LoadAll<AudioClip>("Audio/SFX")) yield return clip;
+        }
+
         void LoadBank()
         {
             var groups = new Dictionary<string, List<AudioClip>>();
-            foreach (var clip in Resources.LoadAll<AudioClip>("Audio/SFX"))
+            foreach (var clip in Clips())
             {
                 string key = KeyOf(clip.name);
                 if (!groups.TryGetValue(key, out var list)) groups[key] = list = new List<AudioClip>();

@@ -42,6 +42,15 @@ sysinfo.txt
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
+# Addressables content builds: the CDN's files, and what the Android asset packs are made from
+/ServerData/
+/[Aa]ssets/PlayAssetDelivery/Build/
+/[Aa]ssets/PlayAssetDelivery/Build.meta
+/[Aa]ssets/AddressableAssetsData/link.xml*
+/[Aa]ssets/AddressableAssetsData/Windows*
+/[Aa]ssets/AddressableAssetsData/WebGL*
+/[Aa]ssets/AddressableAssetsData/Android*
+
 # OS files
 .DS_Store
 Thumbs.db

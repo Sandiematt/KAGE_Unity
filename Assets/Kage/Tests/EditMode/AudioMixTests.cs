@@ -7,15 +7,15 @@ using UnityEngine;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The mix (AudioMix.cs, Resources/Audio/AudioMix.asset): parry loudest, attacks just under, dodges in the middle, movement low; a parry
+    /// The mix (AudioMix.cs, Content/CoreUI/Audio/AudioMix.asset): parry loudest, attacks just under, dodges in the middle, movement low; a parry
     /// ducks movement and ambience; movement is jittered and rate-limited and never outranks combat for a voice; no call site sets its own volume.
     /// </summary>
     public class AudioMixTests
     {
         static AudioMix Asset()
         {
-            var m = Resources.Load<AudioMix>("Audio/AudioMix");
-            Assert.IsNotNull(m, "Resources/Audio/AudioMix.asset is missing");
+            var m = CoreContent.Load<AudioMix>("Audio/AudioMix");
+            Assert.IsNotNull(m, "Content/CoreUI/Audio/AudioMix.asset is missing");
             return m;
         }
 

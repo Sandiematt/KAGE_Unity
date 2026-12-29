@@ -71,7 +71,7 @@ namespace Kage.Tests
         public void Gallery()
         {
             var cast = Cast();
-            var drawn = Resources.LoadAll<SpriteFighterSet>(SpriteRoster.Folder.TrimEnd('/')).Select(s => s.name);
+            var drawn = SpriteSheetMemory.Sets().Select(s => s.name);
             CollectionAssert.IsSubsetOf(drawn.Where(id => !SpriteRoster.IsKages(id)).Except(ActTwos), cast.Select(c => c.id), "a sprite set nobody meets in the campaign");
             var bare = CharacterCatalog.Get(KageCharacter.Id);
             bare.weaponId = bare.family = WeaponFamilies.Fists;

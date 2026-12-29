@@ -23,7 +23,7 @@ namespace Kage.Tests
             {
                 Assert.IsNotNull(t.Art, t.Id);
                 Assert.IsTrue(t.Art.Source == ArtSource.WeaponRender || t.Art.Source == ArtSource.WeaponIcon, t.Id);
-                Assert.IsNotNull(t.Art.Texture, "the picture of " + t.Id + " (" + t.Art.Key + ") is in Resources/UI/Img");
+                Assert.IsNotNull(t.Art.Texture, "the picture of " + t.Id + " (" + t.Art.Key + ") is in Content/CoreUI/UI/Img");
             }
         }
 

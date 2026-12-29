@@ -82,7 +82,7 @@ namespace Kage
         public string SelectedId;
         public string TierId, TierLine, Name, Lore, Desc;
         public ArmoryPreview Preview;
-        /// <summary>The image under Resources/UI/Img of the weapon illustration (Weapons tab only, else null).</summary>
+        /// <summary>The image under Content/CoreUI/UI/Img of the weapon illustration (Weapons tab only, else null).</summary>
         public string PreviewKey;
         /// <summary>The big watermark kanji at the top left (the weapon's name in kanji, 髪 for hair, 鎧 for armour).</summary>
         public string Kanji;

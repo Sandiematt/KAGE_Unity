@@ -1,6 +1,6 @@
 """Bake KAGE's helmet portraits into rigid, cel-shaded head meshes.
 
-The ImageGen portrait cutouts in Resources/UI/Img are the art masters.
+The ImageGen portrait cutouts in Content/CoreUI/UI/Img are the art masters.
 Run with Python, Pillow, NumPy, OpenCV and Shapely 2.1+ from any working directory.
 """
 from pathlib import Path
@@ -70,7 +70,7 @@ def outlines(mask):
 
 
 def trace(item, palette):
-    picture = ROOT / f"Assets/Kage/Resources/UI/Img/hair_{item}.png"
+    picture = ROOT / f"Assets/Kage/Content/CoreUI/UI/Img/hair_{item}.png"
     pixels = np.array(Image.open(picture).convert("RGBA"))
     height, width = pixels.shape[:2]
     x, y = np.meshgrid(np.arange(width), np.arange(height))

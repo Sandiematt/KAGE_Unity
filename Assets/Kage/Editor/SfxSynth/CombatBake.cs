@@ -15,16 +15,18 @@ namespace KageEditor.SfxSynth
     {
         const int Rate = WebAudio.Rate;
 
-        public static int Run(string sfxRoot, string takesDir, Action<string> log = null)
+        /// <param name="menuRoot">Where the menus' folder (UI) lies: it ships in the CoreUI group, apart from the rest. Null for the same root.</param>
+        public static int Run(string sfxRoot, string takesDir, Action<string> log = null, string menuRoot = null)
         {
+            string RootOf(string folder) => folder == "UI" && menuRoot != null ? menuRoot : sfxRoot;
             foreach (var folder in CombatBank.Folders)
             {
-                string dir = Path.Combine(sfxRoot, folder);
+                string dir = Path.Combine(RootOf(folder), folder);
                 if (!Directory.Exists(dir)) continue;
                 foreach (var f in Directory.GetFiles(dir, "*.wav")) Delete(f);
             }
             foreach (var key in CombatBank.UiKeys)
-                foreach (var f in Directory.GetFiles(Path.Combine(sfxRoot, "UI"), key + "*.wav"))
+                foreach (var f in Directory.GetFiles(Path.Combine(RootOf("UI"), "UI"), key + "*.wav"))
                     if (KeyOf(Path.GetFileNameWithoutExtension(f)) == key) Delete(f);
 
             int count = 0;
@@ -37,7 +39,7 @@ namespace KageEditor.SfxSynth
                 {
                     string name = d.variants > 1 ? $"{d.key}_{v + 1:00}" : d.key;
                     var clip = Render(d, v, takes);
-                    Wav.Write(Path.Combine(sfxRoot, d.folder, name + ".wav"), clip, (int)(Hash(name) & 0x7fffffff));
+                    Wav.Write(Path.Combine(RootOf(d.folder), d.folder, name + ".wav"), clip, (int)(Hash(name) & 0x7fffffff));
                     count++;
                 }
             }

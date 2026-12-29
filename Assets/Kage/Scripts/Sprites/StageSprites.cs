@@ -35,24 +35,25 @@ namespace Kage
     /// A missing set is an answer too. With <see cref="BudgetBytes"/> == 0 (the default for tests and the dev arena), only the
     /// active stage's sets are kept; with <see cref="BudgetBytes"/> &gt; 0 (the campaign flow), sets remain resident across screens
     /// and evict least-recently-used unpinned entries only when the budget requires room.
+    /// <para>The sets come from Addressables (<see cref="AddressableSprites"/>). For each one this holds a <see cref="SpriteLoad"/> of its own and gives it back once the
+    /// set has left and nothing draws it any more. Addressables frees a sheet when the last hold on it is gone, also of a set that only borrows it.</para>
     /// </summary>
     public sealed class StageSprites
     {
-        /// <summary>
-        /// Default resident VRAM budget for the campaign session (1,650 MiB): fits the heaviest stage (Raikon 999 MiB + Kage 496 MiB
-        /// + KageBare 109 MiB = 1,604 MiB) or Kage + KageBare + 3-4 Armory weapons while staying comfortably inside a 4 GB GPU.
-        /// </summary>
-        public const long DefaultBudgetBytes = 1650L * 1024L * 1024L;
+        /// <summary>Default resident VRAM budget for the campaign session: 1,650 MiB, or 256 MiB on mobile and WebGL (<see cref="PlatformQuality.SpriteBudgetBytes"/>).</summary>
+        public static long DefaultBudgetBytes => PlatformQuality.SpriteBudgetBytes;
 
         readonly Dictionary<string, SpriteFighterSet> _sets = new();
         readonly Func<string, SpriteFighterSet> _load;
-        readonly HashSet<SpriteFighterSet> _departing = new();
+        readonly Dictionary<string, SpriteLoad> _holds = new();
         readonly Dictionary<string, long> _lastUsed = new();
         readonly HashSet<string> _pinned = new();
-        readonly Dictionary<string, ResourceRequest> _inflight = new();
+        readonly Dictionary<string, SpriteLoad> _inflight = new();
         readonly List<string> _bgQueue = new();
         readonly HashSet<string> _bgWanted = new();
         string _bgActive;
+        // Nothing in the queue is left to warm and nothing more fits: don't add up the whole cache again every frame until something changes.
+        bool _bgSettled;
         long _lruTick;
         // Keeps the previous weapon drawn during a non-blocking Loadout weapon swap until the new set's Idle is ready.
         string _deferredSetId;
@@ -85,12 +86,15 @@ namespace Kage
         // A second world can hold sheets for a wave that has no renderer yet.
         static readonly List<WeakReference<StageSprites>> Owners = new();
         static readonly List<(Renderer renderer, SpriteFighterSet set)> Drawings = new();
+        // Sets that left a stage, with that stage's hold on them, until their last drawing is gone. A ghost can outlive the stage itself.
+        static readonly List<(SpriteFighterSet set, SpriteLoad hold)> Departing = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatic()
         {
             Owners.Clear();
             Drawings.Clear();
+            Departing.Clear();
         }
 
         /// <summary>An in-memory roster can supply its sets immediately, even during prefetch.</summary>
@@ -138,7 +142,7 @@ namespace Kage
             if (id == _deferredSetId && _deferredFallback != null) return _deferredFallback;
             if (!AnyHands || !SpriteRoster.IsKages(id)) return null;
             Read(id);
-            return _sets[id];
+            return _sets.TryGetValue(id, out set) ? set : null;
         }
 
         /// <summary>
@@ -202,7 +206,7 @@ namespace Kage
         }
 
         /// <summary>Foe sprite set ids for <paramref name="stageId"/> alone (without Kage), for predictive stage preloading.</summary>
-        internal static List<string> FoeSetsOf(string stageId)
+        public static List<string> FoeSetsOf(string stageId)
         {
             var list = new List<string>();
             if (stageId == null) return list;
@@ -226,20 +230,18 @@ namespace Kage
 
         void Hold(string id, SpriteFighterSet set)
         {
-            _inflight.Remove(id);
+            _inflight.Remove(id, out var load);
             if (_bgActive == id) _bgActive = null;
+            _bgSettled = false;
             if (id == _deferredSetId) { _deferredSetId = null; _deferredFallback = null; }
-            if (_sets.TryGetValue(id, out var existing))
+            if (_sets.ContainsKey(id))
             {
-                if (existing != null) _departing.Remove(existing);
+                load?.Release();
                 Touch(id);
                 return;
             }
-            if (set != null)
-            {
-                _departing.Remove(set);
-                _ = set.Clips;     // parse the manifest here, not when the wave arrives
-            }
+            if (set != null) _ = set.Clips;     // parse the manifest here, not when the wave arrives
+            if (load != null) _holds[id] = load;
             _sets[id] = set;
             Touch(id);
         }
@@ -247,39 +249,46 @@ namespace Kage
         // ---------------- memory accounting & LRU eviction ----------------
 
         /// <summary>Deduplicated VRAM estimate (bytes) across all currently cached sets.</summary>
-        public long ResidentBytes
+        public long ResidentBytes => BytesOf(null);
+
+        /// <summary>The same for the cached sets that <paramref name="counts"/> lets in; null for all.</summary>
+        long BytesOf(Func<string, SpriteFighterSet, bool> counts)
         {
-            get
+            if (EstimateBytesOverride != null)
             {
-                if (EstimateBytesOverride != null)
-                {
-                    long sum = 0;
-                    foreach (var kv in _sets)
-                        if (kv.Value != null) sum += EstimateBytesOverride(kv.Key);
-                    return sum;
-                }
-                bool kageHeld = _sets.TryGetValue(KageCharacter.Id, out var kageSet) && kageSet != null;
-                var seen = new HashSet<Texture2D>();
-                long total = 0;
+                long sum = 0;
                 foreach (var kv in _sets)
-                {
-                    var set = kv.Value;
-                    if (set == null) continue;
-                    if (set.AllSheetsRead && set.Sheets.Count > 0)
-                    {
-                        foreach (var tex in set.Sheets)
-                            if (tex != null && seen.Add(tex)) total += SpriteFighterSet.TextureBytes(tex);
-                    }
-                    else
-                    {
-                        // In a standalone build LoadAsync brings all textures into VRAM before ReadNextSheet walks them;
-                        // count the conservative measured set size until every sheet is enumerated.
-                        total += SpriteRoster.EstimatedBytes(kv.Key, kageHeld && kv.Key != KageCharacter.Id);
-                    }
-                }
-                return total;
+                    if (kv.Value != null && (counts == null || counts(kv.Key, kv.Value))) sum += EstimateBytesOverride(kv.Key);
+                return sum;
             }
+            bool kageHeld = _sets.TryGetValue(KageCharacter.Id, out var kageSet) && kageSet != null && (counts == null || counts(KageCharacter.Id, kageSet));
+            var seen = new HashSet<Texture2D>();
+            long total = 0;
+            foreach (var kv in _sets)
+            {
+                var set = kv.Value;
+                if (set == null || (counts != null && !counts(kv.Key, set))) continue;
+                if (set.AllSheetsRead && set.Sheets.Count > 0)
+                {
+                    foreach (var tex in set.Sheets)
+                        if (tex != null && seen.Add(tex)) total += SpriteFighterSet.TextureBytes(tex);
+                }
+                else
+                {
+                    // In a standalone build LoadAsync brings all textures into VRAM before ReadNextSheet walks them;
+                    // count the conservative measured set size until every sheet is enumerated.
+                    total += SpriteRoster.EstimatedBytes(kv.Key, kageHeld && kv.Key != KageCharacter.Id);
+                }
+            }
+            return total;
         }
+
+        bool Evictable(string id, SpriteFighterSet set, HashSet<string> protect) =>
+            !_pinned.Contains(id) && (protect == null || !protect.Contains(id)) && (set == null || !IsDrawn(set));
+
+        /// <summary>True when <paramref name="incomingBytes"/> would fit once everything that may go is gone.</summary>
+        bool CouldFit(long incomingBytes, HashSet<string> protect) =>
+            incomingBytes <= BudgetBytes && BytesOf((id, set) => !Evictable(id, set, protect)) + incomingBytes <= BudgetBytes;
 
         long EstimateIncomingBytes(string id, bool kageCounted)
         {
@@ -321,7 +330,7 @@ namespace Kage
                 }
                 else if (_inflight.TryGetValue(id, out var req))
                 {
-                    float left = Mathf.Clamp01(1f - req.progress);
+                    float left = Mathf.Clamp01(1f - req.Progress);
                     sum += (long)(EstimateSetTotal(id, kageCounted) * left);
                 }
                 else
@@ -348,9 +357,7 @@ namespace Kage
             foreach (var kv in _sets)
             {
                 string id = kv.Key;
-                if (_pinned.Contains(id)) continue;
-                if (protect != null && protect.Contains(id)) continue;
-                if (kv.Value != null && IsDrawn(kv.Value)) continue;
+                if (!Evictable(id, kv.Value, protect)) continue;
                 long tick = _lastUsed.TryGetValue(id, out long t) ? t : 0;
                 candidates.Add((id, tick));
             }
@@ -361,17 +368,21 @@ namespace Kage
             for (int i = 0; i < candidates.Count && ResidentBytes + incomingBytes > BudgetBytes; i++)
             {
                 string id = candidates[i].id;
-                var set = _sets[id];
-                _sets.Remove(id);
-                _lastUsed.Remove(id);
-                if (set != null)
-                {
-                    evicted = true;
-                    if (_load == null) _departing.Add(set);
-                }
+                evicted |= LetGo(id);
             }
             if (evicted) ReleaseUnused();
             return evicted;
+        }
+
+        /// <summary>Takes a set off the roster and leaves its hold to <see cref="ReleaseUnused"/>. True when there was one.</summary>
+        bool LetGo(string id)
+        {
+            _sets.Remove(id, out var set);
+            _lastUsed.Remove(id);
+            _holds.Remove(id, out var hold);
+            if (set == null) { hold?.Release(); return false; }
+            if (_load == null) Departing.Add((set, hold));     // a roster in memory (a test's, a studio's) is its maker's to put away
+            return true;
         }
 
         // ---------------- foreground prefetch & prepare ----------------
@@ -391,7 +402,63 @@ namespace Kage
             return false;
         }
 
-        /// <summary>Start all reads as the ink closes. The outgoing world still owns its drawings.</summary>
+        // ---------------- downloads ----------------
+
+        /// <summary>Every set this stage needs has come in from where it is kept. What is left to do is read its sheets.</summary>
+        public bool Arrived(string stageId, SaveData save = null)
+        {
+            foreach (string id in Needed(stageId, save))
+                if (!_sets.ContainsKey(id) && !(_inflight.TryGetValue(id, out var load) && load.IsDone)) return false;
+            return true;
+        }
+
+        /// <summary>A set was asked for and did not come, three times over. It is still being asked for, now and then.</summary>
+        public bool Failed(string setId) => setId != null && _inflight.TryGetValue(setId, out var load) && load.Failed;
+
+        /// <summary>A set this stage can't do without failed to come (<see cref="Failed(string)"/>): time to ask the player.</summary>
+        public bool StageFailed(string stageId, SaveData save = null)
+        {
+            foreach (string id in Needed(stageId, save)) if (Failed(id)) return true;
+            return false;
+        }
+
+        /// <summary>Asks again at once for everything that failed.</summary>
+        public void RetryFailed()
+        {
+            foreach (var load in _inflight.Values) load.Retry();
+        }
+
+        /// <summary>Gives up on everything that failed. The next one who needs it starts anew.</summary>
+        public void DropFailed()
+        {
+            foreach (string id in new List<string>(_inflight.Keys)) if (Failed(id)) Drop(id);
+        }
+
+        void Drop(string id)
+        {
+            if (_inflight.Remove(id, out var load)) load.Release();
+            if (_bgActive == id) _bgActive = null;
+        }
+
+        /// <summary>Bytes that have come over the network, and that are to come, for the sets on their way. Nothing for those on the disk.</summary>
+        public (long have, long all) Download
+        {
+            get
+            {
+                (long have, long all) sum = (0, 0);
+                foreach (var load in _inflight.Values)
+                {
+                    var (have, all) = load.Download;
+                    sum = (sum.have + have, sum.all + all);
+                }
+                return sum;
+            }
+        }
+
+        /// <summary>
+        /// Start all reads as the ink closes. The outgoing world still owns its drawings. A set that can't be fetched keeps this going: look at
+        /// <see cref="StageFailed"/> between the steps.
+        /// </summary>
         /// <param name="save">Whose loadout Kage fights with: fists bring his empty-handed set.</param>
         public IEnumerator Prefetch(string stageId, SaveData save = null)
         {
@@ -402,14 +469,12 @@ namespace Kage
                 _pinned.UnionWith(needed);
                 EvictToFit(EstimateIncomingBytes(needed), needed);
             }
-            var pending = new Dictionary<string, ResourceRequest>();
+            var pending = new Dictionary<string, SpriteLoad>();
             foreach (string id in needed)
             {
                 if (_sets.ContainsKey(id)) { Touch(id); continue; }
-                if (_load != null) continue;
-                if (!_inflight.TryGetValue(id, out var req))
-                    _inflight[id] = req = Resources.LoadAsync<SpriteFighterSet>(SpriteRoster.Folder + id);
-                pending[id] = req;
+                if (_load != null || !Application.isPlaying) continue;
+                pending[id] = Ask(id);
             }
 
             int batch = 0;
@@ -417,7 +482,7 @@ namespace Kage
             foreach (string id in needed)
             {
                 if (pending.TryGetValue(id, out var request))
-                    while (!request.isDone)
+                    while (!_sets.ContainsKey(id) && !request.IsDone)
                     {
                         yield return null;
                         batch = 0;
@@ -425,7 +490,7 @@ namespace Kage
                     }
                 if (!_sets.TryGetValue(id, out var set))
                 {
-                    set = _load != null ? _load(id) : request.asset as SpriteFighterSet;
+                    if (!TryRead(id, out set)) continue;
                     Hold(id, set);
                     if (set != null && Time.realtimeSinceStartupAsDouble >= until)
                     {
@@ -455,13 +520,10 @@ namespace Kage
                 bool evicted = EvictToFit(EstimateIncomingBytes(needed), needed);
                 foreach (string id in needed) Read(id);
                 evicted |= EvictToFit(0, needed);
-                DropSuperseded();
                 return evicted;
             }
             foreach (string id in needed) Read(id);
-            bool released = Release(needed);
-            DropSuperseded();
-            return released;
+            return Release(needed);
         }
 
         /// <summary>
@@ -483,8 +545,7 @@ namespace Kage
             _bgActive = null;
             _deferredSetId = null;
             _deferredFallback = null;
-            // Any still-running async requests are forgotten from tracking; Unity finishes them harmlessly.
-            _inflight.Clear();
+            foreach (string id in new List<string>(_inflight.Keys)) Drop(id);
             Release(new HashSet<string>());
         }
 
@@ -517,8 +578,29 @@ namespace Kage
                 if (priority) EvictToFit(need, protect);
                 else if (ResidentBytes + need > BudgetBytes && !EvictToFit(need, protect)) return;
             }
-            if (Application.isPlaying)
-                _inflight[setId] = Resources.LoadAsync<SpriteFighterSet>(SpriteRoster.Folder + setId);
+            if (Application.isPlaying) Ask(setId);
+        }
+
+        SpriteLoad Ask(string id)
+        {
+            if (!_inflight.TryGetValue(id, out var load)) _inflight[id] = load = new SpriteLoad(id);
+            return load;
+        }
+
+        /// <summary>
+        /// The answer for a set that is not held yet, now: the game waits for the file where it can (<see cref="AddressableSprites.CanWait"/>). False when there is none
+        /// yet. Then it is on its way, or failed.
+        /// </summary>
+        bool TryRead(string id, out SpriteFighterSet set)
+        {
+            set = null;
+            if (_load != null) { set = _load(id); return true; }
+            if (!Application.isPlaying) { set = AddressableSprites.Get(id); return true; }
+            var load = Ask(id);
+            load.Wait();
+            if (!load.IsDone) return false;
+            set = load.Asset;
+            return true;
         }
 
         /// <summary>
@@ -532,14 +614,14 @@ namespace Kage
             {
                 if (_inflight.TryGetValue(setId, out var req))
                 {
-                    if (!req.isDone) return false;
-                    Hold(setId, req.asset as SpriteFighterSet);
-                    DropSuperseded();
+                    if (!req.IsDone) return false;
+                    Hold(setId, req.Asset);
                     set = _sets[setId];
                 }
                 else if (_load != null || !Application.isPlaying)
                 {
-                    Hold(setId, _load != null ? _load(setId) : SpriteRoster.Get(setId));
+                    TryRead(setId, out set);
+                    Hold(setId, set);
                     set = _sets[setId];
                 }
                 else
@@ -588,7 +670,7 @@ namespace Kage
                 }
                 else if (_inflight.TryGetValue(id, out var req))
                 {
-                    sum += Mathf.Clamp01(req.progress) * 0.45f;
+                    sum += Mathf.Clamp01(req.Progress) * 0.45f;
                 }
             }
             return sum / ids.Count;
@@ -607,6 +689,7 @@ namespace Kage
 
             _bgQueue.Clear();
             _bgWanted.Clear();
+            _bgSettled = false;
             if (speculativeIds != null)
             {
                 for (int i = 0; i < speculativeIds.Count; i++)
@@ -621,7 +704,7 @@ namespace Kage
         /// <summary>
         /// Performs at most <paramref name="maxSeconds"/> of speculative background preloading: finishes any completed
         /// in-flight request, warms Idle sheets first and then remaining sheets of wanted sets, and starts at most one
-        /// speculative <see cref="Resources.LoadAsync"/> at a time within <see cref="BudgetBytes"/>.
+        /// speculative <see cref="SpriteLoad"/> at a time within <see cref="BudgetBytes"/>. One that can't be fetched is left out until the next plan.
         /// Returns true if more background work remains.
         /// </summary>
         public bool TickBackground(double maxSeconds = 0.004)
@@ -631,22 +714,16 @@ namespace Kage
             // 1. Harvest any finished speculative request first.
             if (_bgActive != null && _inflight.TryGetValue(_bgActive, out var activeReq))
             {
-                if (!activeReq.isDone) return true;
                 string doneId = _bgActive;
-                _bgActive = null;
-                _inflight.Remove(doneId);
-                var asset = activeReq.asset as SpriteFighterSet;
-                if (_bgWanted.Contains(doneId) || _pinned.Contains(doneId))
+                if (!activeReq.IsDone)
                 {
-                    Hold(doneId, asset);
-                    DropSuperseded();
+                    if (!activeReq.Failed || _pinned.Contains(doneId)) return true;
+                    Drop(doneId);
+                    _bgQueue.Remove(doneId);
+                    return true;
                 }
-                else if (asset != null && _load == null && !Held().Contains(asset))
-                {
-                    // Cancelled before it finished: drop without keeping it in VRAM.
-                    _departing.Add(asset);
-                    ReleaseUnused();
-                }
+                if (_bgWanted.Contains(doneId) || _pinned.Contains(doneId)) Hold(doneId, activeReq.Asset);
+                else Drop(doneId);      // no longer wanted: gone without a stay in VRAM
                 if (Time.realtimeSinceStartupAsDouble >= until) return true;
             }
             else if (_bgActive != null && !_inflight.ContainsKey(_bgActive))
@@ -654,7 +731,7 @@ namespace Kage
                 _bgActive = null;
             }
 
-            if (_bgQueue.Count == 0) return false;
+            if (_bgQueue.Count == 0 || _bgSettled) return false;
 
             // 2. Warm Idle sheets first for any already-loaded wanted set.
             for (int i = 0; i < _bgQueue.Count; i++)
@@ -686,9 +763,8 @@ namespace Kage
                 // Not loaded yet: check if already in-flight from another caller.
                 if (_inflight.TryGetValue(id, out var req))
                 {
-                    if (!req.isDone) { _bgActive = id; return true; }
-                    Hold(id, req.asset as SpriteFighterSet);
-                    DropSuperseded();
+                    if (!req.IsDone) { _bgActive = id; return true; }
+                    Hold(id, req.Asset);
                     return true;
                 }
 
@@ -697,8 +773,11 @@ namespace Kage
                 long need = EstimateIncomingBytes(id, kageHeld);
                 if (BudgetBytes > 0 && ResidentBytes + need > BudgetBytes)
                 {
+                    // doesn't fit without evicting higher-priority sets: leave what is here alone, or a set too large for the budget would push out
+                    // a smaller one that is read again next frame, for ever
+                    if (!CouldFit(need, protect)) continue;
                     EvictToFit(need, protect);
-                    if (ResidentBytes + need > BudgetBytes) continue;     // doesn't fit without evicting higher-priority sets
+                    if (ResidentBytes + need > BudgetBytes) continue;
                 }
 
                 if (_load != null)
@@ -708,35 +787,12 @@ namespace Kage
                 }
                 if (!Application.isPlaying) return false;
 
-                _inflight[id] = Resources.LoadAsync<SpriteFighterSet>(SpriteRoster.Folder + id);
+                Ask(id);
                 _bgActive = id;
                 return true;
             }
+            _bgSettled = true;
             return false;
-        }
-
-        /// <summary>
-        /// A set that shows old drawings in place of borrowed ones (<see cref="SpriteLent"/>) still names the borrowed slices in its asset, and in a build their
-        /// sheets come into memory with it. They go again here, once everything the stage needs is held, unless another set draws with them.
-        /// </summary>
-        static void DropSuperseded()
-        {
-            if (Application.isEditor) return;       // there a slice brings its sheet when it is asked for it, and nobody asks
-            var held = Held();
-            var slices = new HashSet<Sprite>();
-            foreach (var set in held) if (set.Superseded != null) slices.UnionWith(set.Superseded);
-            if (slices.Count == 0) return;
-            foreach (var set in held) slices.ExceptWith(set.Slices);
-            var sheets = new HashSet<Texture2D>();
-            foreach (var sprite in slices) if (sprite != null) sheets.Add(sprite.texture);
-            foreach (var set in held)
-            {
-                sheets.ExceptWith(set.Sheets);
-                set.Superseded = null;
-            }
-            // as in Unload: the slices too, so that a set that draws with them later reads both again
-            foreach (var sheet in sheets) if (sheet != null) Resources.UnloadAsset(sheet);
-            foreach (var sprite in slices) if (sprite != null) Resources.UnloadAsset(sprite);
         }
 
         /// <summary>Every set that a stage holds or something still shows.</summary>
@@ -747,20 +803,21 @@ namespace Kage
                 if (owner.TryGetTarget(out var stage))
                     foreach (var set in stage._sets.Values)
                         if (set != null) held.Add(set);
+            AddressableSprites.AddLoose(held);
             foreach (var drawing in Drawings) if (drawing.set != null) held.Add(drawing.set);
             return held;
         }
 
-        /// <summary>Ensures <paramref name="id"/> is in the cache with Idle sheets resident, loading synchronously only if not already loaded.</summary>
+        /// <summary>
+        /// Ensures <paramref name="id"/> is in the cache with Idle sheets resident, loading synchronously only if not already loaded. Null when there is no such set, and
+        /// where the game can't wait for one that has not come yet.
+        /// </summary>
         internal SpriteFighterSet EnsureLoaded(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
             if (!_sets.ContainsKey(id))
             {
-                SpriteFighterSet set = null;
-                if (_load != null) set = _load(id);
-                else if (_inflight.TryGetValue(id, out var req) && req.isDone) set = req.asset as SpriteFighterSet;
-                else set = SpriteRoster.Get(id);
+                if (!TryRead(id, out var set)) return null;
                 Hold(id, set);
             }
             else Touch(id);
@@ -773,16 +830,22 @@ namespace Kage
         {
             if (!_sets.ContainsKey(id))
             {
-                SpriteFighterSet set = null;
-                if (_load != null) set = _load(id);
-                else if (_inflight.TryGetValue(id, out var req) && req.isDone) set = req.asset as SpriteFighterSet;
-                else set = SpriteRoster.Get(id);
+                if (!TryRead(id, out var set))
+                {
+                    Debug.LogWarning($"{id} was needed before it was fetched. Its fighter is drawn by his parts until he is drawn anew.");
+                    return;
+                }
                 Hold(id, set);
             }
             else Touch(id);
-            // Direct builds and interrupted prefetches finish at the same point.
+            // Direct builds and interrupted prefetches finish at the same point. The campaign's screens have read everything by now, under the
+            // ink stroke (GameFlow.BuildUnderStroke): one that has not stands still here, and the log says so.
             var loaded = _sets[id];
-            while (loaded != null && loaded.ReadNextSheet()) { }
+            if (loaded == null || loaded.AllSheetsRead) return;
+            double start = TransitionTiming.Now;
+            int sheets = 0;
+            while (loaded.ReadNextSheet()) sheets++;
+            if (sheets > 0 && BudgetBytes > 0 && Application.isPlaying) TransitionTiming.Log("Sheets read on the main thread", start, $"{id}, {sheets} sheets");
         }
 
         /// <summary>
@@ -804,56 +867,71 @@ namespace Kage
 
         bool Release(HashSet<string> needed)
         {
+            _bgSettled = false;
             bool released = false;
             foreach (string id in new List<string>(_sets.Keys))
             {
                 if (needed.Contains(id)) continue;
-                var set = _sets[id];
-                if (set != null)
-                {
-                    released = true;
-                    if (_load == null) _departing.Add(set);     // only unload assets we read from Resources
-                }
-                _sets.Remove(id);
-                _lastUsed.Remove(id);
+                released |= LetGo(id);
             }
             ReleaseUnused();
             return released;
         }
 
-        /// <summary>A ghost can outlive its world. Retry just the departing sets once it disappears.</summary>
-        public void ReleaseUnused()
+        /// <summary>A hold that belongs to no stage goes the same way as a stage's.</summary>
+        internal static void Retire(SpriteLoad hold)
         {
-            if (_departing.Count == 0) return;
-            Drawings.RemoveAll(d => d.renderer == null);
-            // Waiting for the last drawing costs no allocations or work on the sheets.
-            HashSet<SpriteFighterSet> ready = null;
-            foreach (var set in _departing)
-            {
-                bool drawn = false;
-                foreach (var drawing in Drawings)
-                    if (drawing.set == set) { drawn = true; break; }
-                if (!drawn) (ready ??= new()).Add(set);
-            }
-            if (ready == null) return;
-            _departing.ExceptWith(ready);
-            var held = Held();
-            ready.ExceptWith(held);
-            if (ready.Count > 0) Unload(ready, held);
+            if (hold.IsDone && hold.Asset != null) Departing.Add((hold.Asset, hold));
+            else hold.Release();
+            Sweep();
         }
 
-        static void Unload(HashSet<SpriteFighterSet> departing, HashSet<SpriteFighterSet> held)
+        /// <summary>A ghost can outlive its world. Retry just the departing sets once it disappears.</summary>
+        public void ReleaseUnused() => Sweep();
+
+        static void Sweep()
+        {
+            if (Departing.Count == 0) return;
+            // Waiting for the last drawing costs no allocations or work on the sheets.
+            HashSet<SpriteFighterSet> ready = null;
+            List<SpriteLoad> holds = null;
+            for (int i = Departing.Count - 1; i >= 0; i--)
+            {
+                var (set, hold) = Departing[i];
+                if (IsDrawn(set)) continue;
+                Departing.RemoveAt(i);
+                (ready ??= new()).Add(set);
+                if (hold != null) (holds ??= new()).Add(hold);
+            }
+            if (ready == null) return;
+            var held = Held();
+            ready.ExceptWith(held);     // another stage has it too, by a hold of its own
+            if (ready.Count > 0) Forget(ready, held);
+            // Last: the hold may be all that keeps the set alive. Addressables counts them, and unloads the files whose count is down to nothing.
+            if (holds != null) foreach (var hold in holds) hold.Release();
+        }
+
+        static void Forget(HashSet<SpriteFighterSet> departing, HashSet<SpriteFighterSet> held)
+        {
+#if UNITY_EDITOR
+            // The Editor reads the project's own assets, and for those a hold given back frees nothing.
+            UnloadFromProject(departing, held);
+#else
+            foreach (var set in departing) if (set != null) set.Forget();
+#endif
+        }
+
+#if UNITY_EDITOR
+        static void UnloadFromProject(HashSet<SpriteFighterSet> departing, HashSet<SpriteFighterSet> held)
         {
             var sheets = new HashSet<Texture2D>();
             var slices = new HashSet<Sprite>();
-            var lent = new HashSet<SpriteLent>();
             foreach (var set in departing)
             {
                 if (set == null) continue;
                 // Asking a departing slice for its texture can bring a cold sheet back into memory.
                 sheets.UnionWith(set.Sheets);
                 slices.UnionWith(set.Slices);
-                if (set.Lent != null) lent.Add(set.Lent);
                 set.Forget();
             }
             foreach (var set in held)
@@ -866,13 +944,12 @@ namespace Kage
                     if (slices.Remove(sprite)) sheets.Remove(sprite.texture);
                 }
                 if (set.depths != null) sheets.ExceptWith(set.depths);
-                lent.Remove(set.Lent);
             }
             // Reload the slices and their serialized references together with the sheets next time.
             foreach (var sheet in sheets) if (sheet != null) Resources.UnloadAsset(sheet);
             foreach (var sprite in slices) if (sprite != null) Resources.UnloadAsset(sprite);
             foreach (var set in departing) if (set != null) Resources.UnloadAsset(set);
-            foreach (var asset in lent) Resources.UnloadAsset(asset);
         }
+#endif
     }
 }

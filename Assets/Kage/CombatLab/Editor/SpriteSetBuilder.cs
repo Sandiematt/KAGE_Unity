@@ -29,7 +29,7 @@ namespace Kage.CombatLab.Editor
         {
             foreach (string name in new[] { "Kuroe", "Garan", "Hisame", "Shiden" })
             {
-                var set = SpriteSheetImport.Build(SpriteSheetImport.Roster + name + "/", "Assets/Kage/Resources/" + SpriteRoster.Folder + name.ToLowerInvariant() + ".asset");
+                var set = SpriteSheetImport.Build(SpriteSheetImport.Roster + name + "/", AddressableSprites.Folder + name.ToLowerInvariant() + ".asset");
                 Debug.Log($"{name}: {set.Clips.Count} clips, {set.sprites.Length} sprites");
                 CollectionAssert.IsSubsetOf(set.Library.clips.Select(c => c.id), set.Clips.Keys);        // and the splices beside them
             }
@@ -39,7 +39,7 @@ namespace Kage.CombatLab.Editor
         [Test]
         public void RaikonSet()
         {
-            var set = SpriteSheetImport.Build(SpriteSheetImport.Roster + "Raikon/", "Assets/Kage/Resources/" + SpriteRoster.Folder + Raikon.Id + ".asset");
+            var set = SpriteSheetImport.Build(SpriteSheetImport.Roster + "Raikon/", AddressableSprites.Folder + Raikon.Id + ".asset");
             Debug.Log($"Raikon: {set.Clips.Count} clips, {set.sprites.Length} sprites");
             CollectionAssert.IsSubsetOf(set.Library.clips.Select(c => c.id), set.Clips.Keys);        // and the splices beside them
         }
@@ -50,7 +50,7 @@ namespace Kage.CombatLab.Editor
         [Test]
         public void KageSets()
         {
-            const string game = "Assets/Kage/Resources/" + SpriteRoster.Folder;
+            const string game = AddressableSprites.Folder;
             foreach (var (folder, path) in new[]
             {
                 (SpriteSheetImport.KageSheets, game + KageCharacter.Id + ".asset"),

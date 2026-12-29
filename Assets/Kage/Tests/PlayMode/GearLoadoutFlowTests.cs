@@ -56,8 +56,8 @@ namespace Kage.Tests
 
         const float JsHealth = 256f, Defence = 0.096f;
 
-        static Renderer[] Drawn(Fighter f, string prefix) =>
-            f.rig.GetComponentsInChildren<Renderer>(true).Where(r => r.name.StartsWith(prefix) && !r.name.EndsWith("_Rim")).ToArray();
+        // what his part set describes: a sprite Kage's rig has no meshes for it (FighterRig.PartsDeferred)
+        static string[] Drawn(Fighter f, string prefix) => f.rig.def.parts.Select(p => p.name).Where(n => n.StartsWith(prefix)).ToArray();
 
         static void AssertBuiltFrom(Fighter k, string weapon, int weaponLevel)
         {

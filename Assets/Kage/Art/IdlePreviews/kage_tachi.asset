@@ -1,0 +1,800 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5be568b71193184089b7df98880f4ab, type: 3}
+  m_Name: kage_tachi
+  m_EditorClassIdentifier: Kage.Runtime::Kage.CombatLab.SpriteFighterSet
+  baked:
+    id: KageTachi
+    character: kage
+    subBoss: 0
+    size: 1.07
+    clips:
+    - id: Idle
+      fileName: Idle.png
+      attackType: none
+      weapon: drawn
+      cellWidth: 384
+      cellHeight: 384
+      frameCount: 6
+      fps: 10
+      activeStartFrame: -1
+      activeEndFrame: -1
+      cancelFrame: 0
+      strikes: 
+      loop: 1
+      pivotNormalized:
+      - 0.5
+      - 0.15
+      frames:
+      - Blade_Hilt:
+        - 0.601791
+        - 0.490823
+        Blade_Tip:
+        - 0.82917
+        - 0.900238
+        contact:
+        - 0.82917
+        - 0.900238
+        pivot:
+        - 0.5
+        - 0.429587
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+      - Blade_Hilt:
+        - 0.601036
+        - 0.492726
+        Blade_Tip:
+        - 0.820354
+        - 0.906516
+        contact:
+        - 0.820354
+        - 0.906516
+        pivot:
+        - 0.5
+        - 0.43067
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+      - Blade_Hilt:
+        - 0.599802
+        - 0.492758
+        Blade_Tip:
+        - 0.812754
+        - 0.909859
+        contact:
+        - 0.812754
+        - 0.909859
+        pivot:
+        - 0.5
+        - 0.430331
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+      - Blade_Hilt:
+        - 0.599273
+        - 0.491826
+        Blade_Tip:
+        - 0.812226
+        - 0.908927
+        contact:
+        - 0.812226
+        - 0.908927
+        pivot:
+        - 0.5
+        - 0.429605
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+      - Blade_Hilt:
+        - 0.599705
+        - 0.492138
+        Blade_Tip:
+        - 0.812658
+        - 0.90924
+        contact:
+        - 0.812658
+        - 0.90924
+        pivot:
+        - 0.5
+        - 0.429951
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+      - Blade_Hilt:
+        - 0.601254
+        - 0.491317
+        Blade_Tip:
+        - 0.822333
+        - 0.904167
+        contact:
+        - 0.822333
+        - 0.904167
+        pivot:
+        - 0.5
+        - 0.429625
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+      travel:
+      - 0
+      - -0.0003
+      - -0.0009
+      - -0.0023
+      - -0.0041
+      - -0.0062
+      - -0.0085
+      - -0.011
+      - -0.0135
+      - -0.0162
+      - -0.0188
+      - -0.021
+      - -0.0225
+      - -0.0233
+      - -0.0229
+      - -0.0217
+      - -0.0197
+      - -0.0173
+      - -0.0148
+      - -0.0123
+      - -0.0099
+      - -0.0077
+      - -0.0056
+      - -0.0042
+      - -0.0032
+      - -0.0022
+      - -0.0012
+      stride: -0.0002
+      moves: []
+      drawings: 0000000000000000010000000200000003000000030000000400000004000000050000000600000006000000070000000800000008000000090000000a0000000a0000000b0000000b0000000c0000000d0000000e0000000f0000000f000000100000001000000011000000i
+      starts: 
+      images:
+      - Blade_Hilt:
+        - 0.601791
+        - 0.490823
+        Blade_Tip:
+        - 0.82917
+        - 0.900238
+        contact:
+        - 0.82917
+        - 0.900238
+        pivot:
+        - 0.5
+        - 0.429587
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: fa0200005e0200000001000026010000i
+        anchor:
+        - 0.49414062
+        - 0.007823129
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.601664
+        - 0.491395
+        Blade_Tip:
+        - 0.826845
+        - 0.902024
+        contact:
+        - 0.826845
+        - 0.902024
+        pivot:
+        - 0.5
+        - 0.429932
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: f203000030010000fe00000028010000i
+        anchor:
+        - 0.496063
+        - 0.011148648
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.601477
+        - 0.49184
+        Blade_Tip:
+        - 0.82461
+        - 0.903585
+        contact:
+        - 0.82461
+        - 0.903585
+        pivot:
+        - 0.5
+        - 0.430176
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: f404000030010000fc00000028010000i
+        anchor:
+        - 0.49801588
+        - 0.009459459
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.601268
+        - 0.492341
+        Blade_Tip:
+        - 0.822347
+        - 0.905192
+        contact:
+        - 0.822347
+        - 0.905192
+        pivot:
+        - 0.5
+        - 0.430464
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: 020000005e020000fc00000028010000i
+        anchor:
+        - 0.49603173
+        - 0.00777027
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.600709
+        - 0.492912
+        Blade_Tip:
+        - 0.817964
+        - 0.907789
+        contact:
+        - 0.817964
+        - 0.907789
+        pivot:
+        - 0.5
+        - 0.430731
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: 0200000002000000fa0000002a010000i
+        anchor:
+        - 0.502
+        - 0.011073826
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.600048
+        - 0.492937
+        Blade_Tip:
+        - 0.813639
+        - 0.909712
+        contact:
+        - 0.813639
+        - 0.909712
+        pivot:
+        - 0.5
+        - 0.430554
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: 0001000002000000fa0000002a010000i
+        anchor:
+        - 0.508
+        - 0.009395973
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.599802
+        - 0.492758
+        Blade_Tip:
+        - 0.812754
+        - 0.909859
+        contact:
+        - 0.812754
+        - 0.909859
+        pivot:
+        - 0.5
+        - 0.430331
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: f804000002000000f80000002a010000i
+        anchor:
+        - 0.51008064
+        - 0.009395973
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.599507
+        - 0.492303
+        Blade_Tip:
+        - 0.81246
+        - 0.909405
+        contact:
+        - 0.81246
+        - 0.909405
+        pivot:
+        - 0.5
+        - 0.429922
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: 0200000030010000f80000002a010000i
+        anchor:
+        - 0.50403225
+        - 0.009395973
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.59936
+        - 0.492024
+        Blade_Tip:
+        - 0.812312
+        - 0.909125
+        contact:
+        - 0.812312
+        - 0.909125
+        pivot:
+        - 0.5
+        - 0.429693
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: fe00000030010000f80000002a010000i
+        anchor:
+        - 0.50403225
+        - 0.009395973
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.599273
+        - 0.491826
+        Blade_Tip:
+        - 0.812226
+        - 0.908927
+        contact:
+        - 0.812226
+        - 0.908927
+        pivot:
+        - 0.5
+        - 0.429605
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: fa01000030010000f80000002a010000i
+        anchor:
+        - 0.5080645
+        - 0.009395973
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.599263
+        - 0.491866
+        Blade_Tip:
+        - 0.812216
+        - 0.908968
+        contact:
+        - 0.812216
+        - 0.908968
+        pivot:
+        - 0.5
+        - 0.429701
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: fe01000002000000fa0000002a010000i
+        anchor:
+        - 0.508
+        - 0.009395973
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.599488
+        - 0.492062
+        Blade_Tip:
+        - 0.812441
+        - 0.909164
+        contact:
+        - 0.812441
+        - 0.909164
+        pivot:
+        - 0.5
+        - 0.42989
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: fc02000002000000fa0000002a010000i
+        anchor:
+        - 0.51
+        - 0.009395973
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.599984
+        - 0.492153
+        Blade_Tip:
+        - 0.813576
+        - 0.908928
+        contact:
+        - 0.813576
+        - 0.908928
+        pivot:
+        - 0.5
+        - 0.429976
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: fa03000002000000fa0000002a010000i
+        anchor:
+        - 0.506
+        - 0.009395973
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.600322
+        - 0.492077
+        Blade_Tip:
+        - 0.815508
+        - 0.90803
+        contact:
+        - 0.815508
+        - 0.90803
+        pivot:
+        - 0.5
+        - 0.429953
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: f602000030010000f80000002a010000i
+        anchor:
+        - 0.5060484
+        - 0.011073826
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.600693
+        - 0.491851
+        Blade_Tip:
+        - 0.817948
+        - 0.906727
+        contact:
+        - 0.817948
+        - 0.906727
+        pivot:
+        - 0.5
+        - 0.429835
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: 020100005e020000f800000028010000i
+        anchor:
+        - 0.5020161
+        - 0.006081081
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.601046
+        - 0.491548
+        Blade_Tip:
+        - 0.820364
+        - 0.905338
+        contact:
+        - 0.820364
+        - 0.905338
+        pivot:
+        - 0.5
+        - 0.429702
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: fe0100005e020000f800000028010000i
+        anchor:
+        - 0.49798387
+        - 0.00777027
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.60157
+        - 0.49104
+        Blade_Tip:
+        - 0.82675
+        - 0.901667
+        contact:
+        - 0.82675
+        - 0.901667
+        pivot:
+        - 0.5
+        - 0.429606
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: fe0300005e020000fe00000026010000i
+        anchor:
+        - 0.4940945
+        - 0.006122449
+        neck: []
+        head: []
+        heels: []
+      - Blade_Hilt:
+        - 0.601704
+        - 0.490916
+        Blade_Tip:
+        - 0.828455
+        - 0.900678
+        contact:
+        - 0.828455
+        - 0.900678
+        pivot:
+        - 0.5
+        - 0.429596
+        Off_Hilt: []
+        Off_Tip: []
+        eyes: []
+        hands: []
+        feet: []
+        knees: []
+        elbows: []
+        guard: []
+        scabbard: []
+        chest: []
+        hips: []
+        headAnchor: []
+        rect: 000500005e020000fe00000026010000i
+        anchor:
+        - 0.496063
+        - 0.006122449
+        neck: []
+        head: []
+        heels: []
+    lender: 
+    borrowed: []
+  idleOnly: 1
+  idlePose: 
+  timing: {fileID: 0}
+  lender: {fileID: 0}
+  sprites:
+  - {fileID: 526437883, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: 1819239414, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: 209672290, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: 328382195, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: 922092382, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: 2097331011, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: -406705700, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: -1913011165, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: -170142034, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: -1380955680, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: -1171749707, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: -816640562, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: 538962665, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: -1472161725, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: -1192166772, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: -293011936, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: -1312938049, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  - {fileID: -1736385896, guid: 105ab4dcd4b5ec8439f6e426bfa0ea01, type: 3}
+  pose: {fileID: 0}
+  lentPose: {fileID: 0}
+  depths: []

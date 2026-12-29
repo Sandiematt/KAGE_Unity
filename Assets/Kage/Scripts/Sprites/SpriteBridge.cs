@@ -123,7 +123,8 @@ namespace Kage
                 Vector2 at = _f.transform.position;
                 float moved = (at.x - _lastX) * Facing;
                 _lastX = at.x;
-                if (_fall.On && !_f.Kneeling && !_f.Impaled) (_clip, Exposure, at) = _fall.Picture(Set, size);
+                if (Set.idleOnly) (_clip, Exposure) = Once(Set.Clips[SpriteClips.Idle], _clock);
+                else if (_fall.On && !_f.Kneeling && !_f.Impaled) (_clip, Exposure, at) = _fall.Picture(Set, size);
                 else (_clip, Exposure) = Pick(moved);
                 if (Kage && _clip.id == "Jump" && _f.state != FState.Land)
                 {

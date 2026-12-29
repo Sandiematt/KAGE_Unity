@@ -200,7 +200,7 @@ namespace Kage.Tests
             f.onHit += OnHit;
             Try("the weapon trails", () => Call(f, "BuildTrails", f.rig.baseOrder, f.fxMain, f.fxCore));
             // A set that is built already is shown, whether or not the game lets it in yet (SpriteRoster.SetId).
-            if (f.Sprites == null) _sets[f] = Resources.Load<SpriteFighterSet>(SpriteRoster.Folder + f.CharacterId);
+            if (f.Sprites == null) _sets[f] = SpriteRoster.Get(f.CharacterId);
             Dress(f);
         }
 

@@ -24,7 +24,7 @@ Three STL exports (branch, tower, shelf) count as zero. The two cloud pictures T
 | In the game | From | How much is Tripo's |
 |---|---|---|
 | `Resources/Kage/Storm/storm_clouds.png`, five forms | Tower from three sides and shelf from two, four of them hung upside down so the billows hang | The outline and where the billows are, how large and how near. The tones, the round heads and the ink are drawn over them by `clouds2d.py` |
-| `Resources/UI/Sakura/sakura_branch.png` | The branch | All of the form; `branch2d.py` colours and inks it |
+| `Content/CoreUI/UI/Sakura/sakura_branch.png` | The branch | All of the form; `branch2d.py` colours and inks it |
 | `sakura_blossom.png`, four sides | One blossom cut out of the branch (`cut.py`, `trim.py`) | All of the form |
 | `sakura_petal.png`, 24 steps of a turn | That blossom's lowest petal | Its proportions and curl. The sheet is built clean by `petal.py`, because the cut one was torn at the foot |
 
@@ -41,12 +41,12 @@ python T/clouds2d.py S Assets/Kage/Resources/Kage/Storm towerFH:900,shelfFH:1150
 
 B T/sort.py -- Sakura_Branch.stl S/branch.blend
 B T/passes.py -- S/branch.blend S branch 2400 999999 0,0,-90:F
-python T/branch2d.py S Assets/Kage/Resources/UI/Sakura
+python T/branch2d.py S Assets/Kage/Content/CoreUI/UI/Sakura
 
 B T/passes.py -- Sakura_Blossom.stl S blossom 700 999999 0,0,0:0 13,30,10:1 10,105,16:2 4,-20,15:3
-python T/flowers2d.py S Assets/Kage/Resources/UI/Sakura blossom
+python T/flowers2d.py S Assets/Kage/Content/CoreUI/UI/Sakura blossom
 B T/passes.py -- Sakura_Petal.stl S petal 400 999999 <24 turns: rx = -10 + 24 sin(i/24 turn + 0.6), ry = 9 sin(2i/24 turn), rz = 15 i, tag 00 to 23>
-python T/flowers2d.py S Assets/Kage/Resources/UI/Sakura petal
+python T/flowers2d.py S Assets/Kage/Content/CoreUI/UI/Sakura petal
 ```
 
 Then in Unity **KAGE -> Import Storm Clouds and Cherry Blossoms** (`-executeMethod KageEditor.StormSakuraArt.Import`). The clouds' picture holds numbers, not colours: without this step it is read as sRGB and its tones are wrong.

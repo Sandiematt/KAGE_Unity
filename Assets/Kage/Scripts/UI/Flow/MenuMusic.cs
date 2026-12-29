@@ -33,7 +33,7 @@ namespace Kage
             source.spatialBlend = 0f;
             source.volume = 0f;
             source.ignoreListenerPause = true;
-            source.clip = Resources.Load<AudioClip>(ClipPath);
+            source.clip = CoreContent.Load<AudioClip>(ClipPath);
         }
 
         /// <summary>The level the menu theme plays at on a screen: full on the title, act select, settings and Armory, low on the loadout, 0 elsewhere.</summary>

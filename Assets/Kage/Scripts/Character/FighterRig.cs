@@ -100,6 +100,7 @@ namespace Kage
             public Quaternion localRotation, worldRotation;
         }
         readonly List<PaintedPose> _impactParts = new();
+        bool _impact;                       // a shake is on; without parts of his own (PartsDeferred) only his picture takes it
         Vector2 _impactAxis;
         float _impactStart, _impactDuration, _vibration;
         bool _holdPainting, _paintOffset;
@@ -107,7 +108,7 @@ namespace Kage
 
         public void HitShake(Vector2 dir, float amplitude, float duration, bool holdPose = false)
         {
-            if (duration <= 0f || (_impactParts.Count > 0 && Time.unscaledTime < _impactStart + _impactDuration &&
+            if (duration <= 0f || (_impact && Time.unscaledTime < _impactStart + _impactDuration &&
                 (_holdPainting || _vibration > amplitude))) return;
             ClearImpactPose();
             _holdPainting = holdPose;
@@ -126,6 +127,7 @@ namespace Kage
                 var t = scarf.transform;
                 _impactParts.Add(new PaintedPose { mesh = t, world = t.position, worldRotation = t.rotation });
             }
+            _impact = _impactParts.Count > 0 || (PartsDeferred && (def.parts.Count > 0 || def.scarf));
         }
 
         internal void RestorePainting()
@@ -139,7 +141,7 @@ namespace Kage
 
         internal void DrawImpactPose()
         {
-            if (_impactParts.Count == 0) return;
+            if (!_impact) return;
             float age = Time.unscaledTime - _impactStart;
             if (age >= _impactDuration || (!_holdPainting && !GameFeel.InHitstop))
             {
@@ -167,6 +169,7 @@ namespace Kage
         {
             RestorePainting();
             _impactParts.Clear();
+            _impact = false;
         }
 
         public Transform Bone(B b) => bones[(int)b];
@@ -218,7 +221,14 @@ namespace Kage
         /// <summary>True while an impact holds the drawing still where it was struck, though the body has moved on.</summary>
         internal bool PaintingHeld => _paintOffset && _holdPainting;
 
-        public void Build(RigDef d, int order)
+        /// <summary>
+        /// True while the parts of a sprite fighter are described (<see cref="RigDef.parts"/>) but not built: nobody would see them. His bones, and all that
+        /// the fight reads from them, are there. <see cref="BuildDeferredParts"/> makes the meshes when his part set has to draw him after all.
+        /// </summary>
+        public bool PartsDeferred { get; private set; }
+
+        /// <param name="deferParts">Builds the skeleton alone: for a fighter his sprites draw (<see cref="PartsDeferred"/>).</param>
+        public void Build(RigDef d, int order, bool deferParts = false)
         {
             def = d;
             baseOrder = order;
@@ -239,6 +249,28 @@ namespace Kage
             }
 
             _baseScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, 1f);
+            PartsDeferred = deferParts;
+            if (!deferParts) BuildParts();
+            _prevHips = Bone(B.Hips).position;
+        }
+
+        /// <summary>Builds what <see cref="Build"/> left out, hanging at rest from the pose he is in. Returns false when there was nothing to do.</summary>
+        internal bool BuildDeferredParts()
+        {
+            if (!PartsDeferred) return false;
+            PartsDeferred = false;
+            BuildParts();
+            if (_picture != null) HideParts(true);
+            ApplyTint();
+            if (scarf != null) scarf.alpha = _alpha;
+            if (!_visible) SetVisible(false);
+            ResetSoft();
+            return true;
+        }
+
+        void BuildParts()
+        {
+            var d = def;
             _painting = d.createPainting?.Invoke(this);
             _rigidPose = _painting ?? d.createRigidPose?.Invoke(this);
             foreach (var p in d.parts)
@@ -352,7 +384,6 @@ namespace Kage
                 scarf = sgo.AddComponent<ScarfRibbon>();
                 scarf.Init(this, d);
             }
-            _prevHips = Bone(B.Hips).position;
         }
 
         void Glow(MeshRenderer r, float g)

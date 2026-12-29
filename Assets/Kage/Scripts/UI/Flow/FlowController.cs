@@ -152,6 +152,17 @@ namespace Kage
             return true;
         }
 
+        /// <summary>The fighters of a stage could not be fetched and the player gave up on it: back to the map. Nothing is cleared or lost.</summary>
+        public void LeaveUnloadedStage()
+        {
+            if (StageId == null || Screen is not (FlowScreen.Loadout or FlowScreen.Stage or FlowScreen.Results)) return;
+            Paused = false;
+            SelectedStage = StageId;
+            StageId = null;
+            Screen = FlowScreen.Campaign;
+            Raise();
+        }
+
         /// <summary>The loadout's Fight button: the stage begins.</summary>
         public bool StartStage()
         {

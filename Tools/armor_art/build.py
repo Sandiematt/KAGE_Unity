@@ -3,7 +3,7 @@
   python Tools/armor_art/build.py check                     verify every outline & detail polygon triangulates cleanly
   python Tools/armor_art/build.py preview <out dir> [ids]   render full-body & torso closeup preview sheets
   python Tools/armor_art/build.py export                    write Assets/Kage/Scripts/Character/Gear/ArmorDesigns.g.cs
-  python Tools/armor_art/build.py icons [ids]               write icon_a_<id>.png portraits to Resources/UI/Img
+  python Tools/armor_art/build.py icons [ids]               write icon_a_<id>.png portraits to Content/CoreUI/UI/Img
 
 The eight armours the game draws on the sprite Kage are models in Tools/armor_art/gear, and gear/icons.py cuts their icons from his drawings. The outlines here
 are the old cut-out's, which the trophy armours still have.

@@ -9,7 +9,7 @@ namespace Kage.CombatLab
     /// </summary>
     public sealed class SpriteLent : ScriptableObject
     {
-        /// <summary>Its name under Resources/Sprites.</summary>
+        /// <summary>Its name under Content/Sprites, and in its address.</summary>
         public const string Asset = "kage_lent";
         /// <summary>The manifest of the old sheets, and their slices.</summary>
         public TextAsset timing;

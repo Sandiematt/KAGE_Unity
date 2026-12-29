@@ -44,7 +44,7 @@ namespace KageEditor
     }
 
     /// <summary>
-    /// The JS images in Resources/UI/Img are UI pictures: no mipmaps, no compression, bilinear, original size, so they stay as
+    /// The JS images in Content/CoreUI/UI/Img are UI pictures: no mipmaps, no compression, bilinear, original size, so they stay as
     /// sharp as the JS art (a plain texture import would blur them when the screen scales).
     /// </summary>
     public sealed class UiTexturePostprocessor : AssetPostprocessor
@@ -54,7 +54,7 @@ namespace KageEditor
         void OnPreprocessTexture()
         {
             string path = assetPath.Replace('\\', '/');
-            if (!path.Contains("/Resources/UI/Img/")) return;
+            if (!path.StartsWith(CoreContent.Root + "UI/Img/")) return;
             // The two 512px illustrations shrink to roughly 78px inside the HUD.
             // Prefilter those lines while preserving the original JS textures.
             bool sparPortrait = path.EndsWith("/young_kage_hud_portrait.png") || path.EndsWith("/young_rem_hud_portrait.png");

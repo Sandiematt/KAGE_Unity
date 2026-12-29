@@ -48,7 +48,7 @@ namespace Kage.Tests
         /// Every character with a set, and Kage once with each weapon he is drawn with: "kage+shizuka". His bare set is Kage with his fists. What only his
         /// own style plays (Rock Smash, Sun Wheel) is in KageWeaponSpriteTests, because here he stands in the foe's place.
         /// </summary>
-        static IEnumerable<string> SpriteCharacters() => Resources.LoadAll<SpriteFighterSet>("Sprites").SelectMany(s => SpriteRoster.KageKatanas.Values.Contains(s.name)
+        static IEnumerable<string> SpriteCharacters() => SpriteSheetMemory.Sets().SelectMany(s => SpriteRoster.KageKatanas.Values.Contains(s.name)
             ? SpriteRoster.KageKatanas.Where(w => w.Value == s.name).Select(w => KageCharacter.Id + "+" + w.Key)
             : new[] { s.name == SpriteRoster.KageBare ? KageCharacter.Id + "+fists"
                 : SpriteRoster.KageWeapons.FirstOrDefault(w => w.Value == s.name).Key is string weapon ? KageCharacter.Id + "+" + weapon : s.name });

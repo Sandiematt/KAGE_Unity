@@ -706,8 +706,8 @@ namespace Kage
                     moved = Mathf.Max(moved, (p[i] - line.seen[i]).sqrMagnitude);
                 }
             }
-            // Under a tenth of a pixel it is the same picture. The places drawn last stay the measure, or a slow breath would never add up to one.
-            if (moved < .0004f && Mathf.Abs(Quaternion.Dot(turn, _bent)) > .99999f) return false;
+            // Under a quarter of a pixel it is the same picture. The places drawn last stay the measure, or a slow breath would never add up to one.
+            if (moved < GearSpace.Unseen && Mathf.Abs(Quaternion.Dot(turn, _bent)) > .99999f) return false;
             foreach (var line in _lines) Array.Copy(line.guide, line.seen, line.links + 1);
             _bent = turn;
             Bend(turn);

@@ -6,11 +6,12 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Which fighters are drawn from sprites (ADR-0015). A set saved as Resources/Sprites/(character id) is all it takes: no scene or
+    /// Which fighters are drawn from sprites (ADR-0015). A set saved as Content/Sprites/(character id) is all it takes: no scene or
     /// character data names it. Nothing here holds a set, so its sheets can be unloaded once no fighter shows them.
     /// </summary>
     public static class SpriteRoster
     {
+        /// <summary>What the address of every set begins with (<see cref="AddressableSprites"/>).</summary>
         public const string Folder = "Sprites/";
 
         /// <summary>
@@ -41,7 +42,7 @@ namespace Kage
         };
 
         /// <summary>
-        /// The sets drawn with his hair on, spiked as it always was: Raiko no Tachi's and Shiden's yari's. Their sheets and assets stay as they are. Gear needs
+        /// The sets drawn with his hair on, spiked as it always was: Raiko no Tachi's and Shiden's yari's. Gear needs
         /// his bald drawings, so he wears none with these weapons, and the clips they borrow are the old drawings too (<see cref="SpriteLent"/>).
         /// </summary>
         public static readonly IReadOnlyCollection<string> WithHair = new HashSet<string> { "KageTachi", "KageYari" };
@@ -85,9 +86,12 @@ namespace Kage
         /// </summary>
         internal static bool IsActTwos(string id) => id is Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or HollowWard.Id or HollowMimic.Id;
 
-        /// <summary>The set of a character, or null when he is drawn by his part set.</summary>
+        /// <summary>
+        /// The set of a character, or null when he is drawn by his part set, for a caller without a <see cref="StageSprites"/>. Where the game can't wait for a file
+        /// it is null too until the set has come in.
+        /// </summary>
         public static SpriteFighterSet Get(string characterId) =>
-            SetId(characterId) is { Length: > 0 } id ? Resources.Load<SpriteFighterSet>(Folder + id) : null;
+            SetId(characterId) is { Length: > 0 } id ? AddressableSprites.Get(id) : null;
 
         /// <summary>
         /// The set that draws a fighter as he is armed now. <see cref="Fighter.RefreshSprites"/> asks again each time he takes up a weapon,
@@ -116,47 +120,73 @@ namespace Kage
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatic() => Missed.Clear();
 
-        // Measured resident VRAM per set (MiB): BC7 colour (1 B/px) + BC4 depth (0.5 B/px, half-res), own sheets only.
-        // Sets that borrow clips from KageCombat (kage) add BorrowedFromKageMiB when kage is not already resident.
+        // Rounded up per set, no mipmaps. Desktop uses BC7/BC4, Android and WebGL use
+        // ASTC 6x6 (16 bytes per block) and R8. Hair-on sets include their old KageLent clips.
         const long MiB = 1024L * 1024L;
-        static readonly Dictionary<string, int> OwnSizeMiB = new()
+        static readonly Dictionary<string, (int desktop, int mobile)> OwnSizeMiB = new()
         {
-            [KageCharacter.Id] = 496, [KageBare] = 109,
-            ["kage_kagetsu"] = 463, ["kage_shizuka"] = 484, ["kage_tsubame"] = 191, ["kage_onikiri"] = 206,
-            ["kage_mizuchi"] = 356, ["kage_nichirin"] = 335, ["kage_yamigama"] = 392, ["kage_iwakudaki"] = 390,
-            ["kage_tachi"] = 353, ["kage_yari"] = 386,
-            ["hollow_shade"] = 149, ["hollow_flicker"] = 91, ["hollow_husk"] = 140,
-            ["hollow_mimic"] = 185, ["hollow_ward"] = 311,
-            ["order_footman"] = 88, ["order_runner"] = 76, ["order_chainthrower"] = 70,
-            ["order_shieldbearer"] = 138, ["order_ironclad"] = 122,
-            ["kuroe"] = 394, ["garan"] = 704, ["hisame"] = 321, ["shiden"] = 569, ["raikon"] = 999,
-            ["tsugumi"] = 659, ["sayo"] = 632, ["utsushi"] = 579, ["kasane"] = 827,
-            ["young_kage"] = 206, ["young_rem"] = 200,
+            [KageBare] = (21, 13),
+            [KageCharacter.Id] = (99, 62),
+            ["kage_iwakudaki"] = (83, 52),
+            ["kage_kagetsu"] = (93, 57),
+            ["kage_mizuchi"] = (71, 44),
+            ["kage_nichirin"] = (67, 42),
+            ["kage_onikiri"] = (41, 26),
+            ["kage_shizuka"] = (97, 60),
+            ["kage_tachi"] = (70, 32),
+            ["kage_tsubame"] = (39, 24),
+            ["kage_yamigama"] = (80, 50),
+            ["kage_yari"] = (77, 34),
+            ["garan"] = (141, 63),
+            ["hisame"] = (64, 29),
+            ["hollow_flicker"] = (18, 9),
+            ["hollow_husk"] = (27, 12),
+            ["hollow_mimic"] = (37, 17),
+            ["hollow_shade"] = (31, 14),
+            ["hollow_ward"] = (61, 28),
+            ["kasane"] = (162, 73),
+            ["kuroe"] = (79, 36),
+            ["order_chainthrower"] = (14, 7),
+            ["order_footman"] = (18, 8),
+            ["order_ironclad"] = (23, 11),
+            ["order_runner"] = (15, 7),
+            ["order_shieldbearer"] = (27, 12),
+            ["raikon"] = (203, 91),
+            ["sayo"] = (126, 56),
+            ["shiden"] = (114, 51),
+            ["tsugumi"] = (131, 59),
+            ["utsushi"] = (116, 52),
+            ["young_kage"] = (42, 19),
+            ["young_rem"] = (41, 19),
         };
 
-        static readonly Dictionary<string, int> BorrowedFromKageMiB = new()
+        static readonly Dictionary<string, (int desktop, int mobile)> BorrowedFromKageMiB = new()
         {
-            [KageBare] = 201,
-            ["kage_tsubame"] = 86, ["kage_onikiri"] = 86, ["kage_mizuchi"] = 86,
-            ["kage_nichirin"] = 86, ["kage_yamigama"] = 86, ["kage_iwakudaki"] = 86,
+            [KageBare] = (42, 26),
+            ["kage_iwakudaki"] = (18, 11),
+            ["kage_mizuchi"] = (18, 11),
+            ["kage_nichirin"] = (18, 11),
+            ["kage_onikiri"] = (18, 11),
+            ["kage_tsubame"] = (18, 11),
+            ["kage_yamigama"] = (18, 11),
         };
 
-        /// <summary>Estimated VRAM bytes that loading <paramref name="setId"/> adds, given whether Kage's plain set is already resident.</summary>
+        /// <summary>Additional texture bytes before the cache can inspect actual resident formats.</summary>
         internal static long EstimatedBytes(string setId, bool kageResident = false)
         {
             if (string.IsNullOrEmpty(setId)) return 0;
-            int own = OwnSizeMiB.TryGetValue(setId, out int mb) ? mb : 350;
-            int extra = !kageResident && BorrowedFromKageMiB.TryGetValue(setId, out int bor) ? bor : 0;
-            return (own + extra) * MiB;
+            if (!OwnSizeMiB.TryGetValue(setId, out var own)) return 350 * MiB;
+            var extra = !kageResident && BorrowedFromKageMiB.TryGetValue(setId, out var loan) ? loan : default;
+            return (PlatformQuality.Constrained ? own.mobile + extra.mobile : own.desktop + extra.desktop) * MiB;
         }
 
         /// <summary>A fighter whose set is not built is drawn by his part set, and the log says so once. Raikon's draws nothing.</summary>
         static void Missing(string id, Fighter f)
         {
             if (id == Raikon.Id)
-                Debug.LogError($"Missing sprite set Resources/{Folder}{id}.asset. Raikon has no drawn parts and will fight unseen.", f);
+                Debug.LogError($"Missing sprite set {AddressableSprites.Folder}{id}.asset. Raikon has no drawn parts and will fight unseen.", f);
             else if (SetId(id) != null && Missed.Add(id))
-                Debug.LogWarning($"No sprite set for {f.CharacterId} (Resources/{Folder}{id}.asset is not built, or this stage did not read it): the old cut-out is shown.", f);
+                Debug.LogWarning($"No sprite set for {f.CharacterId} ({AddressableSprites.Folder}{id}.asset is not built, or this stage did not read it): the old cut-out is shown.", f);
         }
 
         /// <summary>Kage with nothing in his hands: the fists, one of his weapons broken, or left in the foe he finished with it.</summary>

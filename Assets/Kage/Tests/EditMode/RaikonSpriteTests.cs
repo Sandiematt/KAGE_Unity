@@ -218,7 +218,7 @@ namespace Kage.Tests
             b.Context.SpriteFighters = true;
             b.Context.StageSprites = new StageSprites(_ => null);
             b.AddGround();
-            LogAssert.Expect(LogType.Error, new Regex("^Missing sprite set Resources/Sprites/raikon\\.asset"));
+            LogAssert.Expect(LogType.Error, new Regex("^Missing sprite set Assets/Kage/Content/Sprites/raikon\\.asset"));
             _kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new ScriptedInput());
             _raikon = b.Spawn(CharacterCatalog.Get(Raikon.Id), 1, new ScriptedInput());
             b.Build().Begin();

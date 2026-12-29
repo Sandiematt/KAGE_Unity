@@ -52,13 +52,13 @@ namespace Kage.Tests
         [Test]
         public void EverySetWithSplices_BuildsThem()
         {
-            foreach (string path in SpriteRosterAssets())
+            foreach (string id in SpriteRosterAssets())
             {
-                var set = Resources.Load<SpriteFighterSet>(path);
+                var set = SpriteRoster.Get(id);
                 foreach (var splice in SpriteSplices.Of(set.Library.id))
                 {
-                    Assert.IsTrue(set.Clips.TryGetValue(splice.id, out var clip) && clip.sources != null, $"{path}: {splice.id}");
-                    if (SpriteClips.IsAttack(splice.id)) Assert.IsNotEmpty(clip.strikes, $"{path}: {splice.id} is a blow without a strike");
+                    Assert.IsTrue(set.Clips.TryGetValue(splice.id, out var clip) && clip.sources != null, $"{id}: {splice.id}");
+                    if (SpriteClips.IsAttack(splice.id)) Assert.IsNotEmpty(clip.strikes, $"{id}: {splice.id} is a blow without a strike");
                 }
                 set.Forget();
             }
@@ -67,6 +67,6 @@ namespace Kage.Tests
         static IEnumerable<string> SpriteRosterAssets() =>
             new[] { "kage", "kage_bare", "kage_kagetsu", "kage_shizuka", "kage_tsubame", "kage_onikiri", "kage_mizuchi", "kage_yamigama", "kage_nichirin", "kage_iwakudaki",
                     "kuroe", "garan", "hisame", "shiden", "tsugumi", "sayo", "utsushi", "kasane", "order_ironclad", "order_shieldbearer", "order_chainthrower",
-                    "hollow_shade", "hollow_flicker", "hollow_husk", "hollow_mimic", "hollow_ward" }.Select(id => SpriteRoster.Folder + id);
+                    "hollow_shade", "hollow_flicker", "hollow_husk", "hollow_mimic", "hollow_ward" };
     }
 }

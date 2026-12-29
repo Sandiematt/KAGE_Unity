@@ -94,6 +94,13 @@ namespace Kage
 
         public void Add(NavItem item) { items.Add(item); }
 
+        /// <summary>Forgets the items under <paramref name="root"/>, which is about to go. Nothing has the focus if it was on one of them.</summary>
+        public void RemoveUnder(Transform root)
+        {
+            if (focus != null && focus.transform.IsChildOf(root)) focus = null;
+            items.RemoveAll(i => i == null || i.transform.IsChildOf(root));
+        }
+
         /// <summary>Moves focus to the item with this key; the first usable item when no key matches.</summary>
         public void SetFocus(string key)
         {

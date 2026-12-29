@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace Kage
 {
-    /// <summary>The JS game's menu type (src/fonts, converted to TTF under Resources/UI/Fonts).</summary>
+    /// <summary>The JS game's menu type (src/fonts, converted to TTF under Content/CoreUI/UI/Fonts).</summary>
     public enum UiFont
     {
         /// <summary>Cinzel 700: titles, labels, numbers (JS --f-title).</summary>
@@ -86,7 +86,7 @@ namespace Kage
                 UiFont.Kanji => "yuji_kanji",
                 _ => "rajdhani_700",
             };
-            font = Resources.Load<Font>("UI/Fonts/" + file);
+            font = CoreContent.Load<Font>("UI/Fonts/" + file);
             if (font == null)
             {
                 if (fallback == null) fallback = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -100,14 +100,14 @@ namespace Kage
         public static void LoadAll()
         {
             foreach (UiFont f in System.Enum.GetValues(typeof(UiFont))) FontOf(f);
-            foreach (var t in Resources.LoadAll<Texture2D>("UI/Img")) textures[t.name] = t;
+            foreach (var t in CoreContent.LoadAll<Texture2D>("UI/Img")) textures[t.name] = t;
         }
 
-        /// <summary>A JS image converted to PNG under Resources/UI/Img (name without extension), or null.</summary>
+        /// <summary>A JS image converted to PNG under Content/CoreUI/UI/Img (name without extension), or null.</summary>
         public static Texture2D Tex(string name)
         {
             if (textures.TryGetValue(name, out var t) && t != null) return t;
-            t = Resources.Load<Texture2D>("UI/Img/" + name);
+            t = CoreContent.Load<Texture2D>("UI/Img/" + name);
             textures[name] = t;
             return t;
         }

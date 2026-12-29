@@ -6,7 +6,7 @@ namespace Kage
     /// <summary>
     /// World-anchored Japanese brush-calligraphy HUD callouts (PARRY, PERFECT PARRY, DODGE, COUNTER,
     /// IAI COUNTER, CLASH, PUNISH, GUARD BREAK, PARRIED, GUARD BROKEN) matching KAGE's Combat Callout UI design.
-    /// Renders hand-brushed RGBA wordmark textures (<c>Resources/UI/Img/callout_*</c>) right above the blade
+    /// Renders hand-brushed RGBA wordmark textures (<c>Content/CoreUI/UI/Img/callout_*</c>) right above the blade
     /// contact / clash / dodge point with minimal 3-dot timing indicators beneath defensive/evasive callouts
     /// and a crisp 3-phase animation (Pop-in 0.08–0.12 s → Hold 0.24–0.30 s → Fade-out 0.46–0.52 s).
     /// </summary>

@@ -19,6 +19,11 @@ namespace Kage
         public const int Bones = 18, MostBones = 32, MostLocks = 16;
         /// <summary>A cell, 5.12 sprite units, at Kage's size.</summary>
         public const float CellMm = 172f / 1.07f;
+        /// <summary>
+        /// Millimetres squared (.06 mm, a quarter of a pixel of his sheets at most) that cloth or hair may be off the picture on show before it is worth another
+        /// one. Counted from what was drawn last, so a slow breath adds up and is drawn.
+        /// </summary>
+        public const float Unseen = .0036f;
         /// <summary>Sprite units in a millimetre.</summary>
         public const float Unit = 5.12f / CellMm;
 

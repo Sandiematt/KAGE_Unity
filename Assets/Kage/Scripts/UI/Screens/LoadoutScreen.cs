@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
@@ -16,9 +17,13 @@ namespace Kage
     {
         const float RowX = 98f, RowW = 980f, CardW = 136f, CardGap = 10f;
 
-        float scroll;
+        float scroll, maxScroll;
         RectTransform content;
         int cellIndex;
+        ScrollArrow left, right;
+        readonly List<(string id, Action<bool> select)> cards = new List<(string, Action<bool>)>();
+        // what the screen was built from besides the weapon in his hands: while it stays the same, another weapon only moves the gold frame
+        string builtFor;
 
         static readonly Dictionary<string, string> WeaponKanji = new Dictionary<string, string>
         {
@@ -30,9 +35,31 @@ namespace Kage
 
         protected override string DefaultFocus { get { return "fight"; } }
 
+        /// <summary>Everything on the screen that is worked out from the save and the stage, but for the weapon.</summary>
+        string Contents()
+        {
+            var s = C.Save;
+            var stage = GameRules.Stage(C.StageId);
+            if (stage == null) return null;
+            var ids = new StringBuilder();
+            foreach (var w in OwnedWeapons(s)) ids.Append(w.Id).Append(',');
+            return string.Join("|", stage.Id, s.level, GameRules.PlayerMaxHp(s), s.equipped.hairstyle, s.equipped.armor, s.coins, s.gems,
+                GameRules.StageRewardPreview(s, stage.Id).Coins, ids);
+        }
+
+        protected override bool TryUpdate()
+        {
+            if (builtFor == null || builtFor != Contents()) return false;
+            foreach (var card in cards) card.select(card.id == C.Save.equipped.weapon);
+            return true;
+        }
+
         protected override void Build()
         {
             var save = C.Save;
+            cards.Clear();
+            left = right = null;
+            builtFor = Contents();
             var stage = GameRules.Stage(C.StageId);
             if (stage == null) return;
             var ch = GameRules.Chapter(stage.Chapter);
@@ -198,57 +225,82 @@ namespace Kage
 
             float rowY = 812f;
             float contentW = owned.Count * (CardW + CardGap) - CardGap + 4;
-            float maxScroll = Mathf.Max(0f, contentW - RowW);
+            maxScroll = Mathf.Max(0f, contentW - RowW);
             scroll = Mathf.Clamp(scroll, 0f, maxScroll);
             // arrows only when there is something to scroll to
             bool scrolls = maxScroll > 0f;
-            var left = scrolls ? Arrow(56, rowY, false, scroll > 2f) : null;
+            left = scrolls ? Arrow(56, rowY, false, () => ScrollBy(-RowW * 0.7f)) : null;
             var viewport = Ui.Node(Root, "Weapons", scrolls ? RowX : 54f, rowY - 6, RowW, 82);
             viewport.gameObject.AddComponent<RectMask2D>();
             content = Ui.Node(viewport, "Content", 0, 0, owned.Count * (CardW + CardGap), 82);
-            var right = scrolls ? Arrow(RowX + RowW + 8, rowY, true, scroll < maxScroll - 2f) : null;
-            content.anchoredPosition = new Vector2(-scroll, 0);
-            for (int i = 0; i < owned.Count; i++) Card(content, owned[i], 2 + i * (CardW + CardGap), 6, save.equipped.weapon == owned[i].Id, maxScroll);
-
-            if (scrolls)
-            {
-                left.onSubmit = () => ScrollBy(-RowW * 0.7f, maxScroll);
-                right.onSubmit = () => ScrollBy(RowW * 0.7f, maxScroll);
-            }
+            right = scrolls ? Arrow(RowX + RowW + 8, rowY, true, () => ScrollBy(RowW * 0.7f)) : null;
+            for (int i = 0; i < owned.Count; i++) Card(content, owned[i], 2 + i * (CardW + CardGap), 6, save.equipped.weapon == owned[i].Id);
+            ShowScroll();
 
             UiParts.Brush(Root, Nav, "fight", 1204, 801, 340, 78, "戦", "FIGHT", 30, 34, 10.2f, false, () => C.StartStage());
         }
 
-        void ScrollBy(float dx, float maxScroll)
+        void ScrollBy(float dx)
         {
             scroll = Mathf.Clamp(scroll + dx, 0f, maxScroll);
-            Rebuild();
+            ShowScroll();
         }
 
-        NavItem Arrow(float x, float y, bool rightSide, bool enabled)
+        /// <summary>Puts the row where <see cref="scroll"/> says, and lights the arrows that still have somewhere to go.</summary>
+        void ShowScroll()
+        {
+            if (content != null) content.anchoredPosition = new Vector2(-scroll, 0);
+            if (left == null || right == null) return;
+            left.Set(scroll > 2f);
+            right.Set(scroll < maxScroll - 2f);
+            // the arrow just pressed has reached its end: the focus goes to the one that leads back
+            if (Nav.Focus == left.Item && !left.Item.interactable) Nav.SetFocus(right.Item.key);
+            else if (Nav.Focus == right.Item && !right.Item.interactable) Nav.SetFocus(left.Item.key);
+        }
+
+        /// <summary>One end of the weapon row, lit while the row goes on that way.</summary>
+        sealed class ScrollArrow
+        {
+            public NavItem Item;
+            public Image Plate;
+            public Image[] Edge;
+            public PolyLine Chevron;
+
+            public void Set(bool on)
+            {
+                Item.interactable = on;
+                Plate.color = Ui.PanelA(on ? 0.90f : 0.55f);
+                foreach (var side in Edge) side.color = on ? Ui.GoldDim : Ui.Hair;
+                Chevron.color = on ? Ui.Gold : Ui.A(Ui.Muted, 0.35f);
+            }
+        }
+
+        ScrollArrow Arrow(float x, float y, bool rightSide, Action onSubmit)
         {
             var rt = Ui.Node(Root, rightSide ? "ArrowR" : "ArrowL", x, y, 34, 70);
-            Ui.Box(rt, 0, 0, 34, 70, Ui.PanelA(enabled ? 0.90f : 0.55f));
+            var plate = Ui.Box(rt, 0, 0, 34, 70, Ui.PanelA(0.90f));
             var hl = Ui.Box(rt, 0, 0, 34, 70, Color.clear, "Focus");
-            Ui.Frame(rt, 0, 0, 34, 70, 1, enabled ? Ui.GoldDim : Ui.Hair);
+            var edge = Ui.Node(rt, "Edge", 0, 0, 34, 70);
+            Ui.Frame(edge, 0, 0, 34, 70, 1, Ui.GoldDim);
             float s = rightSide ? -1f : 1f;
-            var chev = Ui.Line(rt, new[] { new Vector2(17 + 4 * s, 28), new Vector2(17 - 4 * s, 35), new Vector2(17 + 4 * s, 42) }, 2f, enabled ? Ui.Gold : Ui.A(Ui.Muted, 0.35f));
+            var chev = Ui.Line(rt, new[] { new Vector2(17 + 4 * s, 28), new Vector2(17 - 4 * s, 35), new Vector2(17 + 4 * s, 42) }, 2f, Ui.Gold);
             chev.rectTransform.sizeDelta = new Vector2(34, 70);
-            return UiParts.Make(rt, Nav, rightSide ? "arrow-r" : "arrow-l", null, f => hl.color = f && enabled ? Ui.A(Ui.Gold, 0.14f) : Color.clear, enabled);
+            var item = UiParts.Make(rt, Nav, rightSide ? "arrow-r" : "arrow-l", onSubmit, f => hl.color = f ? Ui.A(Ui.Gold, 0.14f) : Color.clear);
+            return new ScrollArrow { Item = item, Plate = plate, Edge = edge.GetComponentsInChildren<Image>(), Chevron = chev };
         }
 
-        void Card(Transform parent, JsWeapon w, float x, float y, bool selected, float maxScroll)
+        void Card(Transform parent, JsWeapon w, float x, float y, bool selected)
         {
             var rt = Ui.Node(parent, "Weapon_" + w.Id, x, y, CardW, 70);
             rt.gameObject.AddComponent<RectMask2D>();
             Ui.Box(rt, 0, 0, CardW, 70, Ui.PanelA(0.92f));
-            if (selected)
-            {
-                Ui.Grad(rt, 0, 0, CardW, 70, Ui.A(Ui.Acc, 0.26f), Ui.PanelA(0.94f), false);
-                Ui.Diamond(rt, CardW - 11f, 11f, 7f, Ui.Gold, Ui.Gold, 0f);
-                Ui.Frame(rt, 0, 0, CardW, 70, 1.5f, Ui.Gold);
-            }
-            else Ui.Frame(rt, 0, 0, CardW, 70, 1, Ui.A(Ui.GoldDim, 0.8f));
+            // both looks are there, and one of them shows: equipping another weapon swaps them
+            var chosen = Ui.Node(rt, "Chosen", 0, 0, CardW, 70);
+            Ui.Grad(chosen, 0, 0, CardW, 70, Ui.A(Ui.Acc, 0.26f), Ui.PanelA(0.94f), false);
+            Ui.Diamond(chosen, CardW - 11f, 11f, 7f, Ui.Gold, Ui.Gold, 0f);
+            Ui.Frame(chosen, 0, 0, CardW, 70, 1.5f, Ui.Gold);
+            var plain = Ui.Node(rt, "Plain", 0, 0, CardW, 70);
+            Ui.Frame(plain, 0, 0, CardW, 70, 1, Ui.A(Ui.GoldDim, 0.8f));
             var wash = Ui.Box(rt, 0, 0, CardW, 70, Color.clear, "Focus");
             // the Armory's own picture of the weapon: its render, or the JS drawing for the weapons without one (Shinsen, Raikō no Tachi, ...)
             string tex = GearArt.For(GearKind.Weapons, w.Id).Key;
@@ -263,9 +315,18 @@ namespace Kage
                 if (!WeaponKanji.TryGetValue(w.Id, out k)) k = w.Name.Length > 0 ? w.Name.Substring(0, 1) : "?";
                 Ui.Label(rt, k, k.Length > 0 && k[0] > 0x2E80 ? UiFont.Mincho : UiFont.Title, 26, Ui.Gold, 0, 2, CardW, 44, TextAnchor.MiddleCenter);
             }
-            Ui.Box(rt, 10, 45, CardW - 20, 1, selected ? Ui.GoldDim : Ui.Hair);
-            Ui.Label(rt, Clean(w.Name).ToUpperInvariant(), UiFont.Title, 13, selected ? Ui.Gold : Ui.Bone, 4, 48, CardW - 8, 18, TextAnchor.MiddleCenter, 0.78f);
+            var rule = Ui.Box(rt, 10, 45, CardW - 20, 1, Ui.Hair);
+            var name = Ui.Label(rt, Clean(w.Name).ToUpperInvariant(), UiFont.Title, 13, Ui.Bone, 4, 48, CardW - 8, 18, TextAnchor.MiddleCenter, 0.78f);
+            void Select(bool on)
+            {
+                chosen.gameObject.SetActive(on);
+                plain.gameObject.SetActive(!on);
+                rule.color = on ? Ui.GoldDim : Ui.Hair;
+                name.color = on ? Ui.Gold : Ui.Bone;
+            }
+            Select(selected);
             string id = w.Id;
+            cards.Add((id, Select));
             float cardX = x;
             var lift = UiFocusTween.On(rt, .16f, v =>
             {
@@ -275,18 +336,18 @@ namespace Kage
             UiParts.Make(rt, Nav, "weapon:" + id, () => C.EquipWeapon(id), f =>
             {
                 lift.Set(f);
-                if (f) KeepVisible(cardX, maxScroll);
+                if (f) KeepVisible(cardX);
             });
         }
 
         // the row scrolls so the focused card is always inside the window
-        void KeepVisible(float cardX, float maxScroll)
+        void KeepVisible(float cardX)
         {
             if (content == null) return;
             float lo = cardX - 24f, hi = cardX + CardW + 24f;
             if (lo < scroll) scroll = Mathf.Clamp(lo, 0f, maxScroll);
             else if (hi > scroll + RowW) scroll = Mathf.Clamp(hi - RowW, 0f, maxScroll);
-            content.anchoredPosition = new Vector2(-scroll, 0);
+            ShowScroll();
         }
 
         static void Fit(RawImage pic, float w, float h)

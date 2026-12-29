@@ -150,7 +150,7 @@ Several people can work on one fighter as well. `raikon.py` and Act II's sub-bos
    - `GetUp` must start on the last pose of `Death`, with the same `heel_drop` and `blade`, and settles into Idle.
 7. **Draft.** Unity empties `Temp` when it starts, so set `KAGE_OUT` to a folder elsewhere if you test in between. Render a few clips with `--character <Id> --draft <Clips>`, pack them and look at `Temp/<out>/proof.png` and `proof-faces.png`. Check his stance beside Kage, the silhouette, the grip, the far shoulder, grounded feet, and gaps or plates that cut through each other. Repeat until every clip is right.
 8. **Render** without `--draft`, a few clips at a time, pack, look again, then pack with `--export`. It prints INCOMPLETE and still exports when only `Launched`, `GetUp` or `Kneel` is missing. It stops when the set is broken.
-9. **Put him in the game.** No scene and no character data names a sprite set. The game loads `Assets/Kage/Resources/Sprites/<game id>.asset`, so a character is a sprite fighter as soon as that asset exists.
+9. **Put him in the game.** No scene and no character data names a sprite set. The game loads `Assets/Kage/Content/Sprites/<game id>.asset` through Addressables ([ADR-0017](../../docs/adr/0017-content-delivery-with-addressables.md)), so a character is a sprite fighter as soon as that asset exists.
    - `python Tools/kage_test.py . SpriteSetBuilder build` imports the sheets and writes the asset of every folder under `Art/Sprites/Roster` whose manifest has a `character` (the `game` field). With the Editor open, Kage > Sprites > Build Roster does the same. `-executeMethod Kage.CombatLab.Editor.SpriteSheetImport.BuildSome -sets <Id>` builds the sets it names alone, without the test runner ([the commands](#a-foes-drawings)).
    - `SpriteRoster` holds the exceptions: the characters who keep their part sets, the tutorial Hollow who borrows the Shade's set, and the weapons Kage is drawn with. `StageSprites` loads the sets a stage needs. Neither needs a line for an ordinary foe.
    - Run `SpriteContractTests|SpriteFighterTests|StageSpritesTests`. They pick up every set by themselves, and check that each blow is drawn during its hit window and within .45 m of its hit point.
@@ -523,7 +523,7 @@ All three write one file that the game finds by the id he has equipped. No sheet
 
 1. Write `Tools/hair_art/styles/<style id>.py`: flat ink shapes in profile, the locks that swing and the tails that hang. The [kit's README](../hair_art/README.md) explains the layers.
 2. `python Tools/hair_art/preview.py <style id> --close` saves `Gear/Head/<style id>.bytes` and draws it.
-3. A new id also needs a line in the catalog of `Assets/Kage/Rules/Hairstyles.cs` and a portrait `Resources/UI/Img/hair_<style id>.png`.
+3. A new id also needs a line in the catalog of `Assets/Kage/Rules/Hairstyles.cs` and a portrait `Content/CoreUI/UI/Img/hair_<style id>.png`.
 
 **A helmet.** The same, but its shapes are traced over its Armory portrait. They are an entry of `FIT` in `Tools/hair_art/helmets_a.py` or `helmets_b.py`, and `helmets.py` explains the fields.
 

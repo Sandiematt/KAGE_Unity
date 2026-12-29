@@ -1,23 +1,14 @@
-using System.Collections;
 using Kage.CombatLab;
 using Kage.Rules;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 namespace Kage
 {
-    /// <summary>
-    /// The Kage in the Profile card (JS openLoadout draws him in a canvas there): the same Kage the pre-fight screen shows, built the
-    /// same way (<see cref="FightBuilder"/> from <see cref="KageCharacter.Def(SaveData)"/>, so he wears exactly what the fights put on
-    /// him, and holds what he fights with) and drawn the same way: his sprites in his gear, read in the background while the card opens
-    /// (<see cref="StudioSprites"/>) and let go with it, and a camera like the stage world's (SMAA, post-processing with the stage's bloom, vignette, contrast
-    /// and grain), at the card's own size in screen pixels, so his edges are as clean as on the pre-fight screen. He stands in a studio
-    /// far off the stage (nothing else is ever there) in front of the red sun, which is drawn in the studio too: the post-processing
-    /// writes no alpha, so the picture is opaque. It lives while the card's root is on show and puts itself away after.
-    /// The campaign map's sub-boss card draws its foe the same way (<see cref="EnsureFoe"/>), in a studio of its own, standing in his stage's
-    /// location; the stage card draws the location alone (<see cref="EnsurePlace"/>): the same backdrop the stage is fought in.
-    /// </summary>
+    /// <summary>Cached loadout, opponent and location snapshots. Redraw only when the
+    /// framing, location or dressed Idle changes. Each fighter owns one preview handle.
+    /// Once its picture is taken a studio sleeps: no fight steps, no weather falls and no camera draws in it. A card that closes leaves it
+    /// asleep (<see cref="Rest"/>), so the next card takes the same camera and the same card again takes the same picture.</summary>
     public sealed class ProfileKage : MonoBehaviour
     {
         /// <summary>Where the studio stands: far off every stage and the Armory, so no other camera sees him and no other body touches him.</summary>
@@ -31,9 +22,6 @@ namespace Kage
         /// further is framed wider (<see cref="FrameHim"/>).
         /// </summary>
         public const float HalfHeight = 1.45f, CentreY = 1.1f;
-        /// <summary>The layer of the studio's post-processing volume: only this camera reads it, the main camera never does.</summary>
-        public const int VolumeLayer = 30;
-
         public RenderTexture Texture { get; private set; }
         public Fighter Fighter { get; private set; }
         public string Signature { get; private set; }
@@ -46,23 +34,19 @@ namespace Kage
         // where this studio stands and what its camera frames (a bigger foe is framed wider)
         float studioX = StudioX, halfHeight = HalfHeight, centreY = CentreY;
         bool framed;
-        // his sheets, the fighter who waits for them, and how solid he is drawn by now
         StudioSprites sheets;
-        (string sig, CharacterDef def, string setId)? waiting;
-        // a foe portrait's own sheets (when standalone; under GameFlow, shares its session cache)
-        static readonly SaveData FoeOnlySave = new() { equipped = new Equipped { weapon = "" } };
-        StageSprites foeSheets;
-        IEnumerator foePrefetch;
-        string foeLoadedStage;
-        (string sig, CharacterDef def, float minHalf, string setId)? waitingFoe;
-        float solid = 1f;
-        const float FadeIn = 0.18f, Room = 0.07f;       // seconds, and metres between his picture and the frame
+        (string sig, CharacterDef def, float face, float minHalf)? waiting;
+        bool dirty, asleep, resting;
+        // Frames drawn for one picture: petals, rain and the light of an armour appear with their first updates.
+        const int Shots = 3;
+        const float LightAt = 1.4f;         // seconds into the light of a Legendary armour that are shown, as in the story portraits
+        int shots;
+        const float Room = 0.07f;
         // the location painted behind (null: the red sun), and what the painted backdrop was built for
         Location? place;
         bool hideForeground;
         string builtBackdrop;
 
-        StageSprites SharedSprites => GetComponentInParent<GameFlow>()?.Sprites;
 
         /// <summary>
         /// The Kage for <paramref name="save"/>, drawn for a box of <paramref name="w"/> x <paramref name="h"/> stage px, kept while
@@ -73,6 +57,7 @@ namespace Kage
             if (existing == null) existing = Create(parent, "ProfileKage", StudioX);
             existing.owner = ownerRoot;
             existing.stageW = w; existing.stageH = h;
+            existing.resting = false;
             existing.Resize();
             existing.Show(save);
             existing.FrameHim();
@@ -92,11 +77,13 @@ namespace Kage
             if (existing == null) existing = Create(parent, "FoePortrait", FoeStudioX);
             existing.owner = ownerRoot;
             existing.stageW = w; existing.stageH = h;
+            existing.resting = false;
             existing.place = location;
             existing.hideForeground = true;     // the location's front occluders would cover his feet in a frame this tight
             float s = Mathf.Max(1f, def.bodyScale);
             float minHalf = HalfHeight * s;
-            existing.Frame(minHalf, CentreY * s);
+            // the one who stands there already keeps the frame he was fitted in, and with it his picture
+            if (existing.Fighter == null || existing.Signature != "foe:" + enemyId) existing.Frame(minHalf, CentreY * s);
             existing.Resize();
             existing.BuildBackdrop();
             existing.ShowFoe(enemyId, def, stageId, minHalf);
@@ -113,6 +100,7 @@ namespace Kage
             if (existing == null) existing = Create(parent, "PlacePortrait", PlaceStudioX);
             existing.owner = ownerRoot;
             existing.stageW = w; existing.stageH = h;
+            existing.resting = false;
             existing.place = location;
             existing.hideForeground = false;
             // the fight camera's framing (CameraRig: centre at 0.64 of the size above the floor), wide enough for about 8 m of the road
@@ -158,56 +146,28 @@ namespace Kage
             cam.nearClipPlane = 0.1f;
             cam.farClipPlane = 50f;
             cam.transform.position = new Vector3(studioX, centreY, -10f);
-            // the stage world's camera: post-processing and SMAA (StageWorld.Begin)
+            cam.enabled = cam.allowMSAA = cam.allowHDR = false;
             var data = cam.GetUniversalAdditionalCameraData();
             if (data != null)
             {
-                data.renderPostProcessing = true;
-                data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
-                data.antialiasingQuality = AntialiasingQuality.High;
+                data.renderPostProcessing = false;
+                data.antialiasing = AntialiasingMode.None;
                 data.renderShadows = false;
-                data.volumeLayerMask = 1 << VolumeLayer;
-                data.volumeTrigger = cam.transform;
             }
-            BuildVolume();
         }
 
-        /// <summary>The stage world's look (StageWorld.BuildVolume), on a layer only this camera reads.</summary>
-        void BuildVolume()
-        {
-            var go = new GameObject("ProfilePostFX") { layer = VolumeLayer };
-            go.transform.SetParent(transform, false);
-            var vol = go.AddComponent<Volume>();
-            vol.isGlobal = true;
-            vol.priority = 10f;
-            var p = ScriptableObject.CreateInstance<VolumeProfile>();
-            var bloom = p.Add<Bloom>(true);
-            bloom.threshold.Override(0.92f);
-            bloom.intensity.Override(1.15f);
-            bloom.scatter.Override(0.68f);
-            bloom.tint.Override(new Color(1f, 0.86f, 0.82f));
-            var vig = p.Add<Vignette>(true);
-            vig.intensity.Override(0.3f);
-            vig.smoothness.Override(0.45f);
-            vig.color.Override(Color.black);
-            var ca = p.Add<ColorAdjustments>(true);
-            ca.contrast.Override(14f);
-            ca.saturation.Override(6f);
-            var grain = p.Add<FilmGrain>(true);
-            grain.type.Override(FilmGrainLookup.Thin1);
-            grain.intensity.Override(0.22f);
-            vol.sharedProfile = p;
-        }
-
-        /// <summary>The picture is as many pixels as the box covers on screen (the canvas scales the 1600 x 900 stage to fit): no resampling, no jagged edges.</summary>
         void Resize()
         {
-            float scale = Mathf.Max(0.25f, Mathf.Min(Screen.width / 1600f, Screen.height / 900f));
-            int w = Mathf.Clamp(Mathf.RoundToInt(stageW * scale), 16, 2048), h = Mathf.Clamp(Mathf.RoundToInt(stageH * scale), 16, 2048);
+            float scale = Mathf.Min(512f / Mathf.Max(1f, stageW, stageH),
+                Mathf.Max(0.25f, Mathf.Min(Screen.width / 1600f, Screen.height / 900f)));
+            int w = Mathf.Max(1, Mathf.RoundToInt(stageW * scale)), h = Mathf.Max(1, Mathf.RoundToInt(stageH * scale));
             if (Texture != null && Texture.width == w && Texture.height == h) return;
             if (Texture != null) { cam.targetTexture = null; Texture.Release(); Destroy(Texture); }
-            Texture = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32) { name = "ProfileKage", antiAliasing = 4, filterMode = FilterMode.Bilinear };
+            // no alpha where the card can have it so: nothing writes a solid one without post-processing, and the card would show through every soft edge
+            var format = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.RGB111110Float) ? RenderTextureFormat.RGB111110Float : RenderTextureFormat.ARGB32;
+            Texture = new RenderTexture(w, h, 24, format) { name = "ProfileKage", antiAliasing = 1, filterMode = FilterMode.Bilinear };
             Texture.Create();
+            dirty = true;
             cam.targetTexture = Texture;
             cam.aspect = w / (float)h;
             BuildBackdrop();
@@ -220,6 +180,7 @@ namespace Kage
             string sig = (place.HasValue ? place.Value.ToString() : "sun") + "|" + halfHeight + "|" + centreY + "|" + cam.aspect + "|" + hideForeground;
             if (sig == builtBackdrop && backdrop != null) return;
             builtBackdrop = sig;
+            dirty = true;
             if (backdrop != null) Destroy(backdrop);
             if (place.HasValue) { backdrop = BuildPlace(place.Value); return; }
             backdrop = new GameObject("ProfileBackdrop");
@@ -264,114 +225,34 @@ namespace Kage
 
         void Show(SaveData save)
         {
-            string sig = KageCharacter.LoadoutKey(save);
-            if (sig == Signature && Fighter != null) { waiting = null; return; }
-            if (waiting?.sig == sig) return;
             var def = KageCharacter.Def(save);
-            string wantSet = SpriteRoster.KageSet(def.weaponId) ?? SpriteRoster.KageBare;
-            if (SharedSprites is { } shared)
+            ShowIdle(KageCharacter.LoadoutKey(save), def, SpriteRoster.KageSet(def.weaponId) ?? SpriteRoster.KageBare, 1f, HalfHeight);
+        }
+
+        void ShowFoe(string enemyId, CharacterDef def, string stageId, float minHalf) =>
+            ShowIdle("foe:" + enemyId, def, SpriteRoster.SetId(enemyId), -1f, minHalf);
+
+        void ShowIdle(string sig, CharacterDef def, string id, float face, float minHalf)
+        {
+            if (sig == Signature && Fighter != null) { FrameHim(minHalf); return; }
+            if (waiting?.sig == sig) return;
+            Clear();
+            if (sheets?.SetId != id)
             {
-                if (shared.StepIdle(wantSet, 0.008))
-                {
-                    solid = 1f;
-                    Spawn(sig, def, 1f, useSprites: true, spriteBank: shared);
-                }
-                else
-                {
-                    shared.RequestAsync(wantSet, priority: true);
-                    waiting = (sig, def, wantSet);
-                }
-                return;
-            }
-            if (sheets == null || sheets.SetId != wantSet)
-            {
-                Clear();
                 sheets?.Close();
-                sheets = new StudioSprites();
-                sheets.Begin(wantSet);
+                sheets = id == null ? null : new StudioSprites();
+                sheets?.Begin(id);
             }
-            if (sheets.Ready) { solid = 1f; Spawn(sig, def, 1f, useSprites: true, spriteBank: sheets.Held); }
-            else waiting = (sig, def, wantSet);
+            waiting = (sig, def, face, minHalf);
+            TrySpawn();
         }
 
-        void ShowFoe(string enemyId, CharacterDef def, string stageId, float minHalf)
+        void TrySpawn()
         {
-            string sig = "foe:" + enemyId;
-            if (sig == Signature && Fighter != null) { waitingFoe = null; return; }
-            if (waitingFoe?.sig == sig) return;
-            string setId = SpriteRoster.SetId(enemyId);
-            if (setId == null)
-            {
-                CloseFoeSprites();
-                solid = 1f;
-                Spawn(sig, def, -1f, useSprites: false, spriteBank: null);
-                return;
-            }
-            if (!Application.isPlaying)
-            {
-                solid = 1f;
-                Spawn(sig, def, -1f, useSprites: true, spriteBank: null);
-                FrameHim(minHalf);
-                return;
-            }
-            // Under GameFlow, share the session LRU cache and show the portrait as soon as Idle is ready (leaving the set warm for Fight).
-            if (SharedSprites is { } shared)
-            {
-                if (shared.StepIdle(setId, 0.008))
-                {
-                    solid = 1f;
-                    Spawn(sig, def, -1f, useSprites: true, spriteBank: shared);
-                    FrameHim(minHalf);
-                }
-                else
-                {
-                    shared.RequestAsync(setId, priority: true);
-                    waitingFoe = (sig, def, minHalf, setId);
-                }
-                return;
-            }
-            string foeStage = stageId ?? FindFoeStage(enemyId);
-            if (foeStage != null)
-            {
-                if (foeSheets == null || foeLoadedStage != foeStage)
-                {
-                    Clear();
-                    CloseFoeSprites();
-                    foeSheets = new StageSprites();
-                    foeLoadedStage = foeStage;
-                    foePrefetch = foeSheets.Prefetch(foeStage, FoeOnlySave);
-                }
-                if (foePrefetch != null && foePrefetch.MoveNext())
-                {
-                    waitingFoe = (sig, def, minHalf, setId);
-                    return;
-                }
-                foePrefetch = null;
-                solid = 1f;
-                Spawn(sig, def, -1f, useSprites: true, spriteBank: foeSheets);
-                FrameHim(minHalf);
-                return;
-            }
-            solid = 1f;
-            Spawn(sig, def, -1f, useSprites: true, spriteBank: null);
-            FrameHim(minHalf);
-        }
-
-        static string FindFoeStage(string enemyId)
-        {
-            foreach (var st in GameRules.Stages)
-                if (!st.ComingSoon && st.Kind != StageKind.Stretch && st.Kind != StageKind.Spar && st.Enemy == enemyId)
-                    return st.Id;
-            return null;
-        }
-
-        void CloseFoeSprites()
-        {
-            waitingFoe = null;
-            foePrefetch = null;
-            foeLoadedStage = null;
-            foeSheets?.Prepare(null);
-            foeSheets = null;
+            if (waiting is not { } w || (sheets != null && !sheets.Ready)) return;
+            Spawn(w.sig, w.def, w.face, sheets != null, sheets?.Held);
+            FrameHim(w.minHalf);
+            dirty = true;
         }
 
         /// <summary>Frames the fighter by its drawings: scarf, blade and all are in the picture whatever it carries. At least <paramref name="minHalf"/>.</summary>
@@ -406,7 +287,6 @@ namespace Kage
             if (sig == Signature && Fighter != null) return;
             Clear();
             waiting = null;
-            waitingFoe = null;
             studio = new GameObject("ProfileStudio");
             studio.transform.SetParent(transform, false);
             studio.transform.position = new Vector3(studioX, 0f, 0f);
@@ -429,7 +309,6 @@ namespace Kage
             if (Fighter.rig != null)
             {
                 if (def.id == KageCharacter.Id) Fighter.rig.wind = ArmoryWorld.Draught(101);
-                if (useSprites) Fighter.rig.SetAlpha(solid);
             }
             shadow = new GameObject("KageShadow").transform;
             shadow.SetParent(studio.transform, false);
@@ -437,50 +316,48 @@ namespace Kage
             Signature = sig;
         }
 
+        /// <summary>His card is gone but the screen is not: he sleeps until a card wants him, or another, in this studio.</summary>
+        public void Rest()
+        {
+            resting = true;
+            shots = 0;
+            dirty |= waiting != null || !asleep;        // the picture was not finished
+            cam.enabled = false;
+            Sleep(true);
+        }
+
+        void Sleep(bool on)
+        {
+            asleep = on;
+            if (studio != null) studio.SetActive(!on);
+            if (backdrop != null) backdrop.SetActive(!on);
+        }
+
         void LateUpdate()
         {
             // the card was closed (or rebuilt without him): put the studio away
             if (owner == null || !owner.gameObject.activeInHierarchy) { Destroy(gameObject); return; }
-            var shared = SharedSprites;
-            if (waiting is { } him)
+            if (resting) return;
+            TrySpawn();
+            if (!Texture.IsCreated()) { Texture.Create(); dirty = true; }
+            if (dirty)
             {
-                if (shared != null && shared.StepIdle(him.setId, 0.010))
-                {
-                    solid = 0f;
-                    Spawn(him.sig, him.def, 1f, useSprites: true, spriteBank: shared);
-                    FrameHim();
-                }
-                else if (shared == null && sheets != null && sheets.Ready)
-                {
-                    solid = 0f;                         // the card has been open without him: he fades in
-                    Spawn(him.sig, him.def, 1f, useSprites: true, spriteBank: sheets.Held);
-                    FrameHim();
-                }
+                dirty = false;
+                shots = Shots;
+                Sleep(false);
             }
-            if (waitingFoe is { } wf)
+            cam.enabled = shots > 0;
+            if (shots == 0)
             {
-                if (shared != null && shared.StepIdle(wf.setId, 0.012))
-                {
-                    solid = 0f;
-                    Spawn(wf.sig, wf.def, -1f, useSprites: true, spriteBank: shared);
-                    FrameHim(wf.minHalf);
-                }
-                else if (shared == null && foePrefetch != null && !foePrefetch.MoveNext())
-                {
-                    foePrefetch = null;
-                    solid = 0f;
-                    Spawn(wf.sig, wf.def, -1f, useSprites: true, spriteBank: foeSheets);
-                    FrameHim(wf.minHalf);
-                }
+                if (!asleep) Sleep(true);           // drawn for the last time in the frame before
+                return;
             }
-            if (Fighter == null || Fighter.rig == null || shadow == null) return;
-            if (solid < 1f)
-            {
-                solid = Mathf.MoveTowards(solid, 1f, Time.unscaledDeltaTime / FadeIn);
-                Fighter.rig.SetAlpha(solid);
-                shadow.localScale = new Vector3(solid, solid, 1f);
-            }
-            shadow.position = new Vector3(Fighter.SeenHips.x, 0.01f, 0f);
+            shots--;
+            if (Fighter == null) return;
+            if (shadow != null) shadow.position = new Vector3(Fighter.SeenHips.x, 0.01f, 0f);
+            if (Fighter.Sprites == null || Fighter.CharacterId != KageCharacter.Id) return;
+            if (Fighter.TryGetComponent<ArmorAura>(out var light) && light.Kind != ArmorAuraKind.None) light.Still(LightAt);
+            LegendaryHelmetFire.Still(Fighter);
         }
 
         void Clear()
@@ -498,7 +375,6 @@ namespace Kage
             waiting = null;
             Clear();
             sheets?.Close();
-            CloseFoeSprites();
             if (cam != null) cam.targetTexture = null;
             if (Texture != null) { Texture.Release(); Destroy(Texture); Texture = null; }
         }
