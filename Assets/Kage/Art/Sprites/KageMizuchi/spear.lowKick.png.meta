@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: spear.lowKick_00
       rect:
         serializedVersion: 2
-        x: 3048
-        y: 896
-        width: 460
-        height: 512
+        x: 246
+        y: 274
+        width: 230
+        height: 256
       alignment: 9
       pivot: {x: 0.5782609, y: 0.010351563}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: spear.lowKick_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 872
-        width: 436
-        height: 536
+        x: 2
+        y: 2
+        width: 218
+        height: 268
       alignment: 9
       pivot: {x: 0.5642202, y: 0.0061567165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: spear.lowKick_02
       rect:
         serializedVersion: 2
-        x: 444
-        y: 872
-        width: 432
-        height: 536
+        x: 224
+        y: 2
+        width: 216
+        height: 268
       alignment: 9
       pivot: {x: 0.5532407, y: 0.008022388}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: spear.lowKick_03
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 884
-        width: 424
-        height: 524
+        x: 480
+        y: 274
+        width: 210
+        height: 256
       alignment: 9
-      pivot: {x: 0.5542453, y: 0.008206107}
+      pivot: {x: 0.54761904, y: 0.012304688}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: spear.lowKick_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 356
-        width: 420
-        height: 512
+        x: 934
+        y: 274
+        width: 208
+        height: 234
       alignment: 9
-      pivot: {x: 0.54761904, y: 0.012304688}
+      pivot: {x: 0.53846157, y: 0.009188035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: spear.lowKick_05
       rect:
         serializedVersion: 2
-        x: 2308
-        y: 400
-        width: 416
-        height: 468
+        x: 522
+        y: 534
+        width: 256
+        height: 168
       alignment: 9
-      pivot: {x: 0.53846157, y: 0.009188035}
+      pivot: {x: 0.453125, y: 0.012797619}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: spear.lowKick_06
       rect:
         serializedVersion: 2
-        x: 1036
-        y: 16
-        width: 512
-        height: 336
+        x: 1050
+        y: 534
+        width: 262
+        height: 166
       alignment: 9
-      pivot: {x: 0.453125, y: 0.012797619}
+      pivot: {x: 0.47137403, y: 0.015963856}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: spear.lowKick_07
       rect:
         serializedVersion: 2
-        x: 1552
-        y: 20
-        width: 520
-        height: 332
+        x: 782
+        y: 534
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.46346155, y: 0.015963856}
+      pivot: {x: 0.47916666, y: 0.009939759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: spear.lowKick_08
       rect:
         serializedVersion: 2
-        x: 2076
-        y: 20
-        width: 524
-        height: 332
+        x: 256
+        y: 534
+        width: 262
+        height: 170
       alignment: 9
-      pivot: {x: 0.47137403, y: 0.015963856}
+      pivot: {x: 0.48282441, y: 0.018529411}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,54 +326,10 @@ TextureImporter:
       name: spear.lowKick_09
       rect:
         serializedVersion: 2
-        x: 2604
-        y: 20
-        width: 528
-        height: 332
-      alignment: 9
-      pivot: {x: 0.47916666, y: 0.009939759}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 021a72c58ab4ae4409d15a6f62865118
-      internalID: 381479102
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.lowKick_10
-      rect:
-        serializedVersion: 2
-        x: 508
-        y: 12
-        width: 524
-        height: 340
-      alignment: 9
-      pivot: {x: 0.48282441, y: 0.018529411}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fa6634e716bc8794cacd07cfeed39300
-      internalID: 1882287824
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.lowKick_11
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 500
-        height: 348
+        x: 2
+        y: 534
+        width: 250
+        height: 174
       alignment: 9
       pivot: {x: 0.506, y: 0.0152298855}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ab350ca0efa76349af6a5a93e2f609b
-      internalID: 2004251760
+      spriteID: f30b5a9083a933e4083d29f031d5ff6c
+      internalID: 1006163280
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lowKick_12
+      name: spear.lowKick_10
       rect:
         serializedVersion: 2
-        x: 2728
-        y: 460
-        width: 464
-        height: 408
+        x: 1146
+        y: 274
+        width: 232
+        height: 204
       alignment: 9
       pivot: {x: 0.54310346, y: 0.012990196}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,42 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4118eb3fe6d5827428afcabd6a248976
-      internalID: 831551686
+      spriteID: c0622c08f76884041b449e4cd0a9cbb6
+      internalID: -854530509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lowKick_13
+      name: spear.lowKick_11
       rect:
         serializedVersion: 2
-        x: 1864
-        y: 384
-        width: 440
-        height: 484
-      alignment: 9
-      pivot: {x: 0.5590909, y: 0.006818182}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fb6a0dee6201bc447b62524bb4fd6709
-      internalID: 1367719333
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.lowKick_14
-      rect:
-        serializedVersion: 2
-        x: 1740
-        y: 884
-        width: 428
-        height: 524
+        x: 662
+        y: 2
+        width: 214
+        height: 262
       alignment: 9
       pivot: {x: 0.55140185, y: 0.010114504}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d415df90b2581a48b8c2a53bb8500f5
-      internalID: 2023115526
+      spriteID: 0a07e15901adf90498999f60dd941547
+      internalID: 519070456
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lowKick_15
+      name: spear.lowKick_12
       rect:
         serializedVersion: 2
-        x: 2172
-        y: 884
-        width: 420
-        height: 524
+        x: 880
+        y: 2
+        width: 210
+        height: 262
       alignment: 9
       pivot: {x: 0.54285717, y: 0.008206107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e71473e5b8a19d4e8124c49d322af83
-      internalID: -1371841399
+      spriteID: efaacd41453d64c4f9edcdff77c870e2
+      internalID: 1927429478
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lowKick_16
+      name: spear.lowKick_13
       rect:
         serializedVersion: 2
-        x: 880
-        y: 872
-        width: 428
-        height: 536
+        x: 444
+        y: 2
+        width: 214
+        height: 268
       alignment: 9
       pivot: {x: 0.55607474, y: 0.008022388}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c56cb53e37d9f442b5ae638269f5fef
-      internalID: 1199088012
+      spriteID: 71d6a7195d55ee94aa067e0c455cf8f2
+      internalID: 1795186952
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lowKick_17
+      name: spear.lowKick_14
       rect:
         serializedVersion: 2
-        x: 2596
-        y: 892
-        width: 448
-        height: 516
+        x: 1094
+        y: 2
+        width: 224
+        height: 258
       alignment: 9
       pivot: {x: 0.58035713, y: 0.012209303}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f61f89be030a588408e243ce82226ab5
-      internalID: -1592497885
+      spriteID: e69cf52c31d97a64da22f1e23544cde5
+      internalID: 1611213743
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lowKick_18
+      name: spear.lowKick_15
       rect:
         serializedVersion: 2
-        x: 1388
-        y: 372
-        width: 472
-        height: 496
-      alignment: 9
-      pivot: {x: 0.5635593, y: 0.010685484}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 97c3782ff3b9e9c4d87b02fe70928560
-      internalID: 1126659412
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.lowKick_19
-      rect:
-        serializedVersion: 2
-        x: 912
-        y: 360
-        width: 472
-        height: 508
+        x: 694
+        y: 274
+        width: 236
+        height: 254
       alignment: 9
       pivot: {x: 0.56991524, y: 0.008464567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dcab060b37b208d47b4a17ca2c988282
-      internalID: -1609538717
+      spriteID: ccb3cd6ad7c53034592496f77488d217
+      internalID: 471650591
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lowKick_20
+      name: spear.lowKick_16
       rect:
         serializedVersion: 2
-        x: 428
-        y: 356
-        width: 480
-        height: 512
+        x: 2
+        y: 274
+        width: 240
+        height: 256
       alignment: 9
       pivot: {x: 0.56875, y: 0.0064453124}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,8 +492,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 17675fcbb2eebb3428e27010de614bf3
-      internalID: 1736538625
+      spriteID: bd836cdcd50b6b847943d2cdf39ebe50
+      internalID: 789529430
       vertices: []
       indices: 
       edges: []
@@ -596,18 +521,14 @@ TextureImporter:
       spear.lowKick_06: -734754693
       spear.lowKick_07: 1412867877
       spear.lowKick_08: 1190775510
-      spear.lowKick_09: 381479102
-      spear.lowKick_10: 1882287824
-      spear.lowKick_11: 2004251760
-      spear.lowKick_12: 831551686
-      spear.lowKick_13: 1367719333
-      spear.lowKick_14: 2023115526
-      spear.lowKick_15: -1371841399
-      spear.lowKick_16: 1199088012
-      spear.lowKick_17: -1592497885
-      spear.lowKick_18: 1126659412
-      spear.lowKick_19: -1609538717
-      spear.lowKick_20: 1736538625
+      spear.lowKick_09: 1006163280
+      spear.lowKick_10: -854530509
+      spear.lowKick_11: 519070456
+      spear.lowKick_12: 1927429478
+      spear.lowKick_13: 1795186952
+      spear.lowKick_14: 1611213743
+      spear.lowKick_15: 471650591
+      spear.lowKick_16: 789529430
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

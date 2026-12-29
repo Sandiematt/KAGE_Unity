@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.crouchJab_00
       rect:
         serializedVersion: 2
-        x: 436
-        y: 2616
-        width: 424
-        height: 464
+        x: 220
+        y: 262
+        width: 212
+        height: 232
       alignment: 9
       pivot: {x: 0.5566038, y: 0.009267242}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.crouchJab_01
       rect:
         serializedVersion: 2
-        x: 420
-        y: 1708
-        width: 424
-        height: 428
+        x: 2
+        y: 738
+        width: 212
+        height: 214
       alignment: 9
       pivot: {x: 0.5471698, y: 0.010046729}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.crouchJab_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1272
-        width: 424
-        height: 428
+        x: 218
+        y: 738
+        width: 212
+        height: 214
       alignment: 9
       pivot: {x: 0.5471698, y: 0.014719626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: chain.crouchJab_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 844
-        width: 424
-        height: 424
+        x: 202
+        y: 1388
+        width: 198
+        height: 202
       alignment: 9
-      pivot: {x: 0.5471698, y: 0.01014151}
+      pivot: {x: 0.5277778, y: 0.010643564}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: chain.crouchJab_04
       rect:
         serializedVersion: 2
-        x: 400
-        y: 12
-        width: 396
-        height: 404
+        x: 2
+        y: 1388
+        width: 196
+        height: 206
       alignment: 9
-      pivot: {x: 0.5277778, y: 0.010643564}
+      pivot: {x: 0.5229592, y: 0.015291262}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: chain.crouchJab_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 392
-        height: 412
+        x: 202
+        y: 1174
+        width: 196
+        height: 208
       alignment: 9
-      pivot: {x: 0.5229592, y: 0.015291262}
+      pivot: {x: 0.51785713, y: 0.012740385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: chain.crouchJab_06
       rect:
         serializedVersion: 2
-        x: 400
-        y: 424
-        width: 392
-        height: 416
+        x: 2
+        y: 1174
+        width: 196
+        height: 210
       alignment: 9
-      pivot: {x: 0.51785713, y: 0.012740385}
+      pivot: {x: 0.51785713, y: 0.010238095}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,32 +282,10 @@ TextureImporter:
       name: chain.crouchJab_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 420
-        width: 392
-        height: 420
-      alignment: 9
-      pivot: {x: 0.51785713, y: 0.010238095}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9e426d1a7cbd1cd47abd88c9a80e5aad
-      internalID: 518089827
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.crouchJab_08
-      rect:
-        serializedVersion: 2
-        x: 432
-        y: 844
-        width: 396
-        height: 424
+        x: 206
+        y: 956
+        width: 198
+        height: 212
       alignment: 9
       pivot: {x: 0.5151515, y: 0.01014151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,20 +294,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a1095ad6794ae64b8611c24642f2a45
-      internalID: -675157764
+      spriteID: 897e2146fb4e8a4468ab7a82be497f0d
+      internalID: 2062009042
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crouchJab_09
+      name: chain.crouchJab_08
       rect:
         serializedVersion: 2
-        x: 432
-        y: 1272
-        width: 400
-        height: 428
+        x: 2
+        y: 956
+        width: 200
+        height: 214
       alignment: 9
       pivot: {x: 0.5125, y: 0.010046729}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,20 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 081392da8e932d247bc8a4bae1c245aa
-      internalID: 2912877
+      spriteID: 6109d99571bd7e7439b8a6917aa27da4
+      internalID: 359307657
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crouchJab_10
+      name: chain.crouchJab_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1704
-        width: 412
-        height: 432
+        x: 216
+        y: 504
+        width: 206
+        height: 216
       alignment: 9
       pivot: {x: 0.50242716, y: 0.009953704}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,42 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9d05f8963c620646869749902c52932
-      internalID: 311905118
+      spriteID: 4eeecfcc26f86e84fb0a8cf7b667db83
+      internalID: 1419684390
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crouchJab_11
+      name: chain.crouchJab_10
       rect:
         serializedVersion: 2
-        x: 428
-        y: 2156
-        width: 428
-        height: 444
-      alignment: 9
-      pivot: {x: 0.49532712, y: 0.0119369365}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 048f0005f1d4721478814a79cdaa9e9f
-      internalID: -1017358568
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.crouchJab_12
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2140
-        width: 420
-        height: 460
+        x: 2
+        y: 504
+        width: 210
+        height: 230
       alignment: 9
       pivot: {x: 0.52619046, y: 0.013695653}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2c3a5a9c678d8a4fa3c4d41be5529f1
-      internalID: -468614190
+      spriteID: beb9a2c872142494080e59573d01f24f
+      internalID: -442496037
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crouchJab_13
+      name: chain.crouchJab_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2604
-        width: 428
-        height: 476
+        x: 2
+        y: 262
+        width: 214
+        height: 238
       alignment: 9
       pivot: {x: 0.5630841, y: 0.013235294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c8b3d967f3daf894da4e71e9865d9a49
-      internalID: 1918698634
+      spriteID: e03a3525f0b723c4f8cb7699455b8a8a
+      internalID: -1739182026
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crouchJab_14
+      name: chain.crouchJab_12
       rect:
         serializedVersion: 2
-        x: 428
-        y: 3104
-        width: 432
-        height: 492
+        x: 216
+        y: 2
+        width: 216
+        height: 246
       alignment: 9
       pivot: {x: 0.5810185, y: 0.006707317}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: efdf0d6a30a741c4ca7a44267e5bd1ff
-      internalID: 978572110
+      spriteID: e8c6e39cc0bb6db44a8a3db1807b0257
+      internalID: -173729194
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crouchJab_15
+      name: chain.crouchJab_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3084
-        width: 420
-        height: 512
+        x: 2
+        y: 2
+        width: 210
+        height: 256
       alignment: 9
       pivot: {x: 0.58809525, y: 0.010351563}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,8 +426,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5634439228febc48b2ada687d0ee83e
-      internalID: 7192684
+      spriteID: 9e2b25c59296bb441a5ec28083e5a470
+      internalID: -461953871
       vertices: []
       indices: 
       edges: []
@@ -484,15 +453,13 @@ TextureImporter:
       chain.crouchJab_04: 2056649810
       chain.crouchJab_05: 1586104352
       chain.crouchJab_06: -33885925
-      chain.crouchJab_07: 518089827
-      chain.crouchJab_08: -675157764
-      chain.crouchJab_09: 2912877
-      chain.crouchJab_10: 311905118
-      chain.crouchJab_11: -1017358568
-      chain.crouchJab_12: -468614190
-      chain.crouchJab_13: 1918698634
-      chain.crouchJab_14: 978572110
-      chain.crouchJab_15: 7192684
+      chain.crouchJab_07: 2062009042
+      chain.crouchJab_08: 359307657
+      chain.crouchJab_09: 1419684390
+      chain.crouchJab_10: -442496037
+      chain.crouchJab_11: -1739182026
+      chain.crouchJab_12: -173729194
+      chain.crouchJab_13: -461953871
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

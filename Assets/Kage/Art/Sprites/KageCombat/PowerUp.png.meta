@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: PowerUp_00
       rect:
         serializedVersion: 2
-        x: 548
-        y: 920
-        width: 444
-        height: 472
+        x: 528
+        y: 260
+        width: 222
+        height: 236
       alignment: 9
       pivot: {x: 0.5292793, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: PowerUp_01
       rect:
         serializedVersion: 2
-        x: 996
-        y: 920
-        width: 496
-        height: 472
+        x: 276
+        y: 260
+        width: 248
+        height: 236
       alignment: 9
       pivot: {x: 0.4858871, y: 0.006779661}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: PowerUp_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 916
-        width: 540
-        height: 476
+        x: 2
+        y: 260
+        width: 270
+        height: 238
       alignment: 9
       pivot: {x: 0.47037038, y: 0.006722689}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: PowerUp_03
       rect:
         serializedVersion: 2
-        x: 1560
-        y: 1416
-        width: 544
-        height: 484
+        x: 1826
+        y: 2
+        width: 272
+        height: 242
       alignment: 9
       pivot: {x: 0.47610295, y: 0.0066115703}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: PowerUp_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1396
-        width: 532
-        height: 504
+        x: 1042
+        y: 2
+        width: 266
+        height: 252
       alignment: 9
       pivot: {x: 0.4830827, y: 0.0123015875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: PowerUp_05
       rect:
         serializedVersion: 2
-        x: 540
-        y: 1396
-        width: 508
-        height: 504
+        x: 1312
+        y: 2
+        width: 254
+        height: 252
       alignment: 9
       pivot: {x: 0.48622048, y: 0.010317461}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: PowerUp_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1904
-        width: 504
-        height: 508
+        x: 786
+        y: 2
+        width: 252
+        height: 254
       alignment: 9
       pivot: {x: 0.4920635, y: 0.012204724}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: PowerUp_07
       rect:
         serializedVersion: 2
-        x: 512
-        y: 1904
-        width: 512
-        height: 508
+        x: 266
+        y: 2
+        width: 256
+        height: 254
       alignment: 9
       pivot: {x: 0.49414062, y: 0.012204724}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +304,10 @@ TextureImporter:
       name: PowerUp_08
       rect:
         serializedVersion: 2
-        x: 1028
-        y: 1904
-        width: 512
-        height: 508
+        x: 526
+        y: 2
+        width: 256
+        height: 254
       alignment: 9
       pivot: {x: 0.5, y: 0.01023622}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,10 +326,10 @@ TextureImporter:
       name: PowerUp_09
       rect:
         serializedVersion: 2
-        x: 1544
-        y: 1904
-        width: 520
-        height: 508
+        x: 2
+        y: 2
+        width: 260
+        height: 254
       alignment: 9
       pivot: {x: 0.51346153, y: 0.01023622}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,10 +348,10 @@ TextureImporter:
       name: PowerUp_10
       rect:
         serializedVersion: 2
-        x: 1052
-        y: 1404
-        width: 504
-        height: 496
+        x: 1570
+        y: 2
+        width: 252
+        height: 248
       alignment: 9
       pivot: {x: 0.56150794, y: 0.008467742}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -357,10 +370,10 @@ TextureImporter:
       name: PowerUp_11
       rect:
         serializedVersion: 2
-        x: 384
-        y: 456
-        width: 432
-        height: 456
+        x: 1140
+        y: 260
+        width: 216
+        height: 228
       alignment: 9
       pivot: {x: 0.6759259, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,8 +382,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb59710811b3f0c4489eb9298baf012f
-      internalID: -1230086190
+      spriteID: 6189eb57d0b5b9644895ea252a678ae3
+      internalID: -1460684427
       vertices: []
       indices: 
       edges: []
@@ -379,10 +392,10 @@ TextureImporter:
       name: PowerUp_12
       rect:
         serializedVersion: 2
-        x: 820
-        y: 460
-        width: 384
-        height: 452
+        x: 1560
+        y: 260
+        width: 192
+        height: 226
       alignment: 9
       pivot: {x: 0.7421875, y: 0.013716814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,8 +404,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8354013229208fa43a39ba7db9ff6d88
-      internalID: 928373238
+      spriteID: b3a629d0ecc4f9c48adaa5b244ab0d37
+      internalID: 1885273621
       vertices: []
       indices: 
       edges: []
@@ -401,10 +414,10 @@ TextureImporter:
       name: PowerUp_13
       rect:
         serializedVersion: 2
-        x: 1208
-        y: 460
-        width: 384
-        height: 452
+        x: 1756
+        y: 260
+        width: 192
+        height: 226
       alignment: 9
       pivot: {x: 0.7395833, y: 0.013716814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,8 +426,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85856598a3350f74696f73b34cd08262
-      internalID: 1600431768
+      spriteID: 70e30139b82a1a04e9c0c49817b0b8d9
+      internalID: 264877383
       vertices: []
       indices: 
       edges: []
@@ -423,10 +436,10 @@ TextureImporter:
       name: PowerUp_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 392
-        height: 440
+        x: 1952
+        y: 260
+        width: 196
+        height: 220
       alignment: 9
       pivot: {x: 0.6964286, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,8 +448,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31cc6711ccb05c94db81e25406fded15
-      internalID: -1205476806
+      spriteID: 78fb2d78a44f8cb429ac215072eb7c4b
+      internalID: 2035515172
       vertices: []
       indices: 
       edges: []
@@ -445,10 +458,10 @@ TextureImporter:
       name: PowerUp_15
       rect:
         serializedVersion: 2
-        x: 1596
-        y: 460
-        width: 392
-        height: 452
+        x: 1360
+        y: 260
+        width: 196
+        height: 226
       alignment: 9
       pivot: {x: 0.65816325, y: 0.007079646}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,8 +470,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a1dafdd5bf4a82d42a4c4fb8a79ffcbd
-      internalID: -1093604431
+      spriteID: a683b7916fb2bcf4784495c36b595840
+      internalID: 2100239633
       vertices: []
       indices: 
       edges: []
@@ -467,10 +480,10 @@ TextureImporter:
       name: PowerUp_16
       rect:
         serializedVersion: 2
-        x: 1496
-        y: 928
-        width: 380
-        height: 464
+        x: 754
+        y: 260
+        width: 190
+        height: 232
       alignment: 9
       pivot: {x: 0.6289474, y: 0.0068965517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,8 +492,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6dbd7ec334ea3a47a1f4a4d8c8fb0fa
-      internalID: 131024954
+      spriteID: b525aa47d13952f46b048e2365990098
+      internalID: -1240290070
       vertices: []
       indices: 
       edges: []
@@ -489,10 +502,10 @@ TextureImporter:
       name: PowerUp_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 448
-        width: 376
-        height: 464
+        x: 948
+        y: 260
+        width: 188
+        height: 232
       alignment: 9
       pivot: {x: 0.62765956, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,8 +514,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf4049ebd3a0c4d4d920fb236f7c9355
-      internalID: 212872022
+      spriteID: d0ae1b6ee020da345a23d7c4fbbb8d6e
+      internalID: 1500019193
       vertices: []
       indices: 
       edges: []
@@ -532,13 +545,13 @@ TextureImporter:
       PowerUp_08: 929412216
       PowerUp_09: -1128596865
       PowerUp_10: -1201072416
-      PowerUp_11: -1230086190
-      PowerUp_12: 928373238
-      PowerUp_13: 1600431768
-      PowerUp_14: -1205476806
-      PowerUp_15: -1093604431
-      PowerUp_16: 131024954
-      PowerUp_17: 212872022
+      PowerUp_11: -1460684427
+      PowerUp_12: 1885273621
+      PowerUp_13: 264877383
+      PowerUp_14: 2035515172
+      PowerUp_15: 2100239633
+      PowerUp_16: -1240290070
+      PowerUp_17: 1500019193
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

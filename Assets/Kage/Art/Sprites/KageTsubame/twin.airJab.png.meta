@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: twin.airJab_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 412
-        height: 392
+        x: 204
+        y: 1258
+        width: 206
+        height: 196
       alignment: 9
       pivot: {x: 0.5934466, y: 0.008801021}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: twin.airJab_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1280
-        width: 428
-        height: 468
+        x: 2
+        y: 1020
+        width: 214
+        height: 234
       alignment: 9
       pivot: {x: 0.67172897, y: 0.007371795}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: twin.airJab_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 6200
-        width: 444
-        height: 540
+        x: 2
+        y: 2
+        width: 222
+        height: 270
       alignment: 9
       pivot: {x: 0.6745495, y: 0.0063888887}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: twin.airJab_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5680
-        width: 444
-        height: 516
+        x: 228
+        y: 2
+        width: 210
+        height: 244
       alignment: 9
-      pivot: {x: 0.643018, y: 0.0125}
+      pivot: {x: 0.60119045, y: 0.009118852}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: twin.airJab_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5188
-        width: 420
-        height: 488
+        x: 2
+        y: 276
+        width: 208
+        height: 244
       alignment: 9
-      pivot: {x: 0.60119045, y: 0.009118852}
+      pivot: {x: 0.5925481, y: 0.011168033}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: twin.airJab_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4696
-        width: 416
-        height: 488
+        x: 214
+        y: 276
+        width: 208
+        height: 244
       alignment: 9
-      pivot: {x: 0.5925481, y: 0.011168033}
+      pivot: {x: 0.58774036, y: 0.011168033}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,32 +260,10 @@ TextureImporter:
       name: twin.airJab_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4204
-        width: 416
-        height: 488
-      alignment: 9
-      pivot: {x: 0.58774036, y: 0.011168033}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9026638d3662c92468ac6fb20162d63f
-      internalID: 1219812904
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airJab_07
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3712
-        width: 412
-        height: 488
+        x: 2
+        y: 524
+        width: 206
+        height: 244
       alignment: 9
       pivot: {x: 0.5910194, y: 0.013217214}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,20 +272,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d8b0567f25e46d4b91f57830a1f2494
-      internalID: -826669936
+      spriteID: c53d9ccebefd13848a76206230d6581b
+      internalID: 1811840404
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airJab_08
+      name: twin.airJab_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3220
-        width: 408
-        height: 488
+        x: 212
+        y: 524
+        width: 204
+        height: 244
       alignment: 9
       pivot: {x: 0.59681374, y: 0.011168033}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,20 +294,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e4e441238290e2747bbd1afbae7f3e1c
-      internalID: 1254058583
+      spriteID: 8fc13babfbb395f4bab17af927530dcc
+      internalID: -1246954526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airJab_09
+      name: twin.airJab_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2728
-        width: 408
-        height: 488
+        x: 2
+        y: 772
+        width: 204
+        height: 244
       alignment: 9
       pivot: {x: 0.59436274, y: 0.011168033}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,42 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7353050157ec3e24f9c0bd0b686d0ce1
-      internalID: 1773503587
+      spriteID: d99ded8846b4b1845a174a65d52d4ac5
+      internalID: -1510618383
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airJab_10
+      name: twin.airJab_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2236
-        width: 412
-        height: 488
-      alignment: 9
-      pivot: {x: 0.5861651, y: 0.007069672}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b593795cbb1b06449b87d4140b5c31db
-      internalID: -222483143
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airJab_11
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1752
-        width: 344
-        height: 480
+        x: 210
+        y: 772
+        width: 172
+        height: 240
       alignment: 9
       pivot: {x: 0.5915698, y: 0.0071875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 097148436edfb3744b69046b918e00ee
-      internalID: 1372521755
+      spriteID: 3f4fe164ddff1a544bcb4446b7102fb7
+      internalID: -1347996475
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airJab_12
+      name: twin.airJab_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 400
-        width: 396
-        height: 424
+        x: 2
+        y: 1258
+        width: 198
+        height: 212
       alignment: 9
       pivot: {x: 0.5719697, y: 0.012853773}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de24f9ecfcac7b14b961afbd56e03fb9
-      internalID: -545722380
+      spriteID: 87267c1d35dabe844a211271107c4706
+      internalID: -31531922
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airJab_13
+      name: twin.airJab_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 828
-        width: 424
-        height: 448
+        x: 220
+        y: 1020
+        width: 212
+        height: 224
       alignment: 9
       pivot: {x: 0.5554245, y: 0.012165179}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,8 +382,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 972d26dfce709824e857aacf862ea907
-      internalID: 1525695895
+      spriteID: 5324dd17f9b093f4babe820759460df9
+      internalID: 1789045836
       vertices: []
       indices: 
       edges: []
@@ -439,14 +408,12 @@ TextureImporter:
       twin.airJab_03: 790285187
       twin.airJab_04: 130376559
       twin.airJab_05: -1932187560
-      twin.airJab_06: 1219812904
-      twin.airJab_07: -826669936
-      twin.airJab_08: 1254058583
-      twin.airJab_09: 1773503587
-      twin.airJab_10: -222483143
-      twin.airJab_11: 1372521755
-      twin.airJab_12: -545722380
-      twin.airJab_13: 1525695895
+      twin.airJab_06: 1811840404
+      twin.airJab_07: -1246954526
+      twin.airJab_08: -1510618383
+      twin.airJab_09: -1347996475
+      twin.airJab_10: -31531922
+      twin.airJab_11: 1789045836
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

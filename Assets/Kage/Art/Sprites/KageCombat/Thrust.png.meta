@@ -75,7 +75,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -98,7 +98,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -111,27 +111,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -142,10 +155,10 @@ TextureImporter:
       name: Thrust_00
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 452
-        width: 416
-        height: 460
+        x: 636
+        y: 2
+        width: 208
+        height: 230
       alignment: 9
       pivot: {x: 0.62740386, y: 0.011304348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -164,10 +177,10 @@ TextureImporter:
       name: Thrust_01
       rect:
         serializedVersion: 2
-        x: 2968
-        y: 464
-        width: 408
-        height: 448
+        x: 210
+        y: 246
+        width: 204
+        height: 224
       alignment: 9
       pivot: {x: 0.64215684, y: 0.013839286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -186,12 +199,12 @@ TextureImporter:
       name: Thrust_02
       rect:
         serializedVersion: 2
-        x: 2524
-        y: 460
-        width: 440
-        height: 452
+        x: 234
+        y: 1126
+        width: 296
+        height: 202
       alignment: 9
-      pivot: {x: 0.6045455, y: 0.013716814}
+      pivot: {x: 0.4341216, y: 0.012871287}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -208,12 +221,12 @@ TextureImporter:
       name: Thrust_03
       rect:
         serializedVersion: 2
-        x: 4792
-        y: 24
-        width: 592
-        height: 404
+        x: 534
+        y: 1126
+        width: 296
+        height: 202
       alignment: 9
-      pivot: {x: 0.4341216, y: 0.012871287}
+      pivot: {x: 0.42905405, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -230,12 +243,12 @@ TextureImporter:
       name: Thrust_04
       rect:
         serializedVersion: 2
-        x: 5388
-        y: 24
-        width: 592
-        height: 404
+        x: 284
+        y: 914
+        width: 288
+        height: 206
       alignment: 9
-      pivot: {x: 0.42905405, y: 0.007920792}
+      pivot: {x: 0.42708334, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -252,12 +265,12 @@ TextureImporter:
       name: Thrust_05
       rect:
         serializedVersion: 2
-        x: 3268
-        y: 16
-        width: 576
-        height: 412
+        x: 2
+        y: 914
+        width: 278
+        height: 208
       alignment: 9
-      pivot: {x: 0.42708334, y: 0.015048544}
+      pivot: {x: 0.4352518, y: 0.014903846}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -274,12 +287,12 @@ TextureImporter:
       name: Thrust_06
       rect:
         serializedVersion: 2
-        x: 2156
-        y: 12
-        width: 556
-        height: 416
+        x: 536
+        y: 698
+        width: 270
+        height: 210
       alignment: 9
-      pivot: {x: 0.4352518, y: 0.014903846}
+      pivot: {x: 0.44444445, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -296,12 +309,12 @@ TextureImporter:
       name: Thrust_07
       rect:
         serializedVersion: 2
-        x: 2716
-        y: 12
-        width: 548
-        height: 416
+        x: 2
+        y: 698
+        width: 264
+        height: 212
       alignment: 9
-      pivot: {x: 0.4379562, y: 0.0076923077}
+      pivot: {x: 0.4526515, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -318,12 +331,12 @@ TextureImporter:
       name: Thrust_08
       rect:
         serializedVersion: 2
-        x: 1064
-        y: 8
-        width: 540
-        height: 420
+        x: 2
+        y: 1126
+        width: 228
+        height: 206
       alignment: 9
-      pivot: {x: 0.44444445, y: 0.012380952}
+      pivot: {x: 0.55921054, y: 0.010194175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -340,12 +353,12 @@ TextureImporter:
       name: Thrust_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 528
-        height: 424
+        x: 2
+        y: 478
+        width: 230
+        height: 216
       alignment: 9
-      pivot: {x: 0.4526515, y: 0.014622642}
+      pivot: {x: 0.53913045, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -362,12 +375,12 @@ TextureImporter:
       name: Thrust_10
       rect:
         serializedVersion: 2
-        x: 3848
-        y: 16
-        width: 456
-        height: 412
+        x: 576
+        y: 914
+        width: 240
+        height: 206
       alignment: 9
-      pivot: {x: 0.55921054, y: 0.010194175}
+      pivot: {x: 0.5625, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -384,76 +397,10 @@ TextureImporter:
       name: Thrust_11
       rect:
         serializedVersion: 2
-        x: 4656
-        y: 480
-        width: 460
-        height: 432
-      alignment: 9
-      pivot: {x: 0.53913045, y: 0.009722223}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 69815efede1b7d340a6c10e978a90970
-      internalID: 980561548
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Thrust_12
-      rect:
-        serializedVersion: 2
-        x: 4308
-        y: 16
-        width: 480
-        height: 412
-      alignment: 9
-      pivot: {x: 0.5625, y: 0.0077669905}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 91a331dabcd75214da814b54e0fa9d28
-      internalID: 770199761
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Thrust_13
-      rect:
-        serializedVersion: 2
-        x: 1608
-        y: 8
-        width: 544
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5, y: 0.01}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f462c2cd4d49d9a41a945db0d1119a13
-      internalID: -987807521
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Thrust_14
-      rect:
-        serializedVersion: 2
-        x: 536
-        y: 4
-        width: 524
-        height: 424
+        x: 270
+        y: 698
+        width: 262
+        height: 212
       alignment: 9
       pivot: {x: 0.50763357, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -462,20 +409,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e077585cd393e746aeea15c83234da9
-      internalID: 1572403780
+      spriteID: 53bb471b95df98b48b5b3220799c6090
+      internalID: 1962210727
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Thrust_15
+      name: Thrust_12
       rect:
         serializedVersion: 2
-        x: 5580
-        y: 484
-        width: 488
-        height: 428
+        x: 468
+        y: 478
+        width: 244
+        height: 214
       alignment: 9
       pivot: {x: 0.522541, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -484,20 +431,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f38aad253678dcd44935e3e6c7385ca3
-      internalID: 1820202568
+      spriteID: 2f483cafb2ac74b48815093245573228
+      internalID: 707885173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Thrust_16
+      name: Thrust_13
       rect:
         serializedVersion: 2
-        x: 5120
-        y: 480
-        width: 456
-        height: 432
+        x: 236
+        y: 478
+        width: 228
+        height: 216
       alignment: 9
       pivot: {x: 0.54385966, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -506,42 +453,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cb886a9ecc2affb4895e53d8a6a0ffdd
-      internalID: -1997943406
+      spriteID: 5f7a476692253f644b0c09dda8b951ed
+      internalID: 1163097174
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Thrust_17
+      name: Thrust_14
       rect:
         serializedVersion: 2
-        x: 3796
-        y: 476
-        width: 432
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5717593, y: 0.011926605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 093c9650ac384dd4fa7bafb7c6c743aa
-      internalID: 1645462965
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Thrust_18
-      rect:
-        serializedVersion: 2
-        x: 4232
-        y: 476
-        width: 420
-        height: 436
+        x: 628
+        y: 246
+        width: 210
+        height: 218
       alignment: 9
       pivot: {x: 0.5904762, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -550,20 +475,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a5afaa334f802b4eab7450343f645af
-      internalID: 1524970657
+      spriteID: b6b35f5acacf8694ea7853fb9a4a1991
+      internalID: -989737572
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Thrust_19
+      name: Thrust_15
       rect:
         serializedVersion: 2
-        x: 3380
-        y: 472
-        width: 412
-        height: 440
+        x: 418
+        y: 246
+        width: 206
+        height: 220
       alignment: 9
       pivot: {x: 0.60679615, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -572,20 +497,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f771e5dfcc4646b4ca2e00f72e417fe6
-      internalID: -2113237263
+      spriteID: 55c1d8fe009ef9842b5b600f5b704f29
+      internalID: -161182250
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Thrust_20
+      name: Thrust_16
       rect:
         serializedVersion: 2
-        x: 2112
-        y: 456
-        width: 408
-        height: 456
+        x: 2
+        y: 246
+        width: 204
+        height: 228
       alignment: 9
       pivot: {x: 0.62009805, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -594,20 +519,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 96b48e9e60c26564aac6eb768a4c8ba6
-      internalID: 1197779921
+      spriteID: 13208509af5ac6c4c9881cf385b52cae
+      internalID: -1590324413
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Thrust_21
+      name: Thrust_17
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 440
-        width: 396
-        height: 472
+        x: 434
+        y: 2
+        width: 198
+        height: 236
       alignment: 9
       pivot: {x: 0.6515151, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -616,20 +541,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: efde0338c55defe4cbd113e8609eabf3
-      internalID: 1813857392
+      spriteID: 57b29aa136710c04cb0adce9902d3e71
+      internalID: 1638071639
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Thrust_22
+      name: Thrust_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 432
-        width: 404
-        height: 480
+        x: 2
+        y: 2
+        width: 202
+        height: 240
       alignment: 9
       pivot: {x: 0.65346533, y: 0.012916666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -638,42 +563,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 89fa30f3a72f0a3448433f70cd24914f
-      internalID: -2047021286
+      spriteID: 9270362c26f2a274f8ed77bd5ec22310
+      internalID: -1494921647
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Thrust_23
+      name: Thrust_19
       rect:
         serializedVersion: 2
-        x: 412
-        y: 432
-        width: 428
-        height: 480
-      alignment: 9
-      pivot: {x: 0.6285047, y: 0.012916666}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b354ab409dc028a4298fd6f1c20b88e6
-      internalID: 436956128
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Thrust_24
-      rect:
-        serializedVersion: 2
-        x: 844
-        y: 436
-        width: 444
-        height: 476
+        x: 208
+        y: 2
+        width: 222
+        height: 238
       alignment: 9
       pivot: {x: 0.6148649, y: 0.01302521}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -682,8 +585,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 03cfb175c5d4b6144b5c7e7390dcdb8d
-      internalID: 2116193761
+      spriteID: 7448f068b415e0a42995a45adf6fe003
+      internalID: -1750188697
       vertices: []
       indices: 
       edges: []
@@ -713,20 +616,15 @@ TextureImporter:
       Thrust_08: -1087243051
       Thrust_09: 1331127924
       Thrust_10: -2056626355
-      Thrust_11: 980561548
-      Thrust_12: 770199761
-      Thrust_13: -987807521
-      Thrust_14: 1572403780
-      Thrust_15: 1820202568
-      Thrust_16: -1997943406
-      Thrust_17: 1645462965
-      Thrust_18: 1524970657
-      Thrust_19: -2113237263
-      Thrust_20: 1197779921
-      Thrust_21: 1813857392
-      Thrust_22: -2047021286
-      Thrust_23: 436956128
-      Thrust_24: 2116193761
+      Thrust_11: 1962210727
+      Thrust_12: 707885173
+      Thrust_13: 1163097174
+      Thrust_14: -989737572
+      Thrust_15: -161182250
+      Thrust_16: -1590324413
+      Thrust_17: 1638071639
+      Thrust_18: -1494921647
+      Thrust_19: -1750188697
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

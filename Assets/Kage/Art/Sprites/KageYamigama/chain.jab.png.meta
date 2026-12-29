@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.jab_00
       rect:
         serializedVersion: 2
-        x: 3792
-        y: 16
-        width: 432
-        height: 500
+        x: 2
+        y: 1540
+        width: 216
+        height: 250
       alignment: 9
       pivot: {x: 0.5740741, y: 0.0066}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.jab_01
       rect:
         serializedVersion: 2
-        x: 4228
-        y: 16
-        width: 432
-        height: 500
+        x: 222
+        y: 1540
+        width: 216
+        height: 250
       alignment: 9
       pivot: {x: 0.5787037, y: 0.0066}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.jab_02
       rect:
         serializedVersion: 2
-        x: 4664
-        y: 16
-        width: 440
-        height: 500
+        x: 206
+        y: 1030
+        width: 220
+        height: 250
       alignment: 9
       pivot: {x: 0.57954544, y: 0.0066}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: chain.jab_03
       rect:
         serializedVersion: 2
-        x: 5108
-        y: 16
-        width: 440
-        height: 500
+        x: 2
+        y: 1286
+        width: 220
+        height: 250
       alignment: 9
       pivot: {x: 0.5863636, y: 0.0086}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: chain.jab_04
       rect:
         serializedVersion: 2
-        x: 844
-        y: 12
-        width: 440
-        height: 504
+        x: 2
+        y: 262
+        width: 220
+        height: 252
       alignment: 9
       pivot: {x: 0.5863636, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: chain.jab_05
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 12
-        width: 432
-        height: 504
+        x: 226
+        y: 262
+        width: 216
+        height: 252
       alignment: 9
       pivot: {x: 0.5787037, y: 0.006547619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: chain.jab_06
       rect:
         serializedVersion: 2
-        x: 424
-        y: 8
-        width: 416
-        height: 508
+        x: 214
+        y: 2
+        width: 208
+        height: 254
       alignment: 9
       pivot: {x: 0.5576923, y: 0.012401575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: chain.jab_07
       rect:
         serializedVersion: 2
-        x: 1724
-        y: 12
-        width: 404
-        height: 504
+        x: 2
+        y: 774
+        width: 202
+        height: 252
       alignment: 9
       pivot: {x: 0.5470297, y: 0.006547619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +304,10 @@ TextureImporter:
       name: chain.jab_08
       rect:
         serializedVersion: 2
-        x: 2132
-        y: 12
-        width: 400
-        height: 504
+        x: 208
+        y: 774
+        width: 200
+        height: 252
       alignment: 9
       pivot: {x: 0.54, y: 0.006547619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,10 +326,10 @@ TextureImporter:
       name: chain.jab_09
       rect:
         serializedVersion: 2
-        x: 2536
-        y: 12
-        width: 400
-        height: 504
+        x: 2
+        y: 1030
+        width: 200
+        height: 252
       alignment: 9
       pivot: {x: 0.5375, y: 0.006547619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,10 +348,10 @@ TextureImporter:
       name: chain.jab_10
       rect:
         serializedVersion: 2
-        x: 2940
-        y: 12
-        width: 416
-        height: 504
+        x: 220
+        y: 518
+        width: 208
+        height: 252
       alignment: 9
       pivot: {x: 0.52403843, y: 0.006547619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,8 +360,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: efa07cc633a64854baefa8478210dab2
-      internalID: 1806612890
+      spriteID: 4b7f94ee1e67a0f428d1864637a2ce9c
+      internalID: -1710528812
       vertices: []
       indices: 
       edges: []
@@ -357,10 +370,10 @@ TextureImporter:
       name: chain.jab_11
       rect:
         serializedVersion: 2
-        x: 5552
-        y: 16
-        width: 440
-        height: 500
+        x: 226
+        y: 1286
+        width: 220
+        height: 250
       alignment: 9
       pivot: {x: 0.525, y: 0.0066}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,8 +382,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3afaa85a09149d342911aff49a9dbc7c
-      internalID: 61500684
+      spriteID: c8f495ff7ed99b74588e7de777f6635d
+      internalID: -924877563
       vertices: []
       indices: 
       edges: []
@@ -379,10 +392,10 @@ TextureImporter:
       name: chain.jab_12
       rect:
         serializedVersion: 2
-        x: 5996
-        y: 20
-        width: 424
-        height: 496
+        x: 2
+        y: 2046
+        width: 212
+        height: 248
       alignment: 9
       pivot: {x: 0.5660377, y: 0.006653226}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,8 +404,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f8bc12999abd434397940568c4b96d5
-      internalID: -744066554
+      spriteID: e80bf3ca91ac21f4dae22dcbe3c44e9e
+      internalID: 2125110472
       vertices: []
       indices: 
       edges: []
@@ -401,10 +414,10 @@ TextureImporter:
       name: chain.jab_13
       rect:
         serializedVersion: 2
-        x: 6424
-        y: 20
-        width: 432
-        height: 496
+        x: 226
+        y: 1794
+        width: 216
+        height: 248
       alignment: 9
       pivot: {x: 0.5740741, y: 0.010685484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,8 +426,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 26fc10a54affea74799fa1b4cc780beb
-      internalID: 1162267473
+      spriteID: a789d793205d89d4b82c70da14e234a6
+      internalID: 1887904638
       vertices: []
       indices: 
       edges: []
@@ -423,10 +436,10 @@ TextureImporter:
       name: chain.jab_14
       rect:
         serializedVersion: 2
-        x: 7304
-        y: 24
-        width: 440
-        height: 492
+        x: 218
+        y: 2046
+        width: 220
+        height: 246
       alignment: 9
       pivot: {x: 0.5840909, y: 0.006707317}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,8 +448,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 36f3b516b28647741bf350494b64e185
-      internalID: -1970845795
+      spriteID: 729eb528fe397184987079f5e7786734
+      internalID: 997927767
       vertices: []
       indices: 
       edges: []
@@ -445,10 +458,10 @@ TextureImporter:
       name: chain.jab_15
       rect:
         serializedVersion: 2
-        x: 6860
-        y: 20
-        width: 440
-        height: 496
+        x: 2
+        y: 1794
+        width: 220
+        height: 248
       alignment: 9
       pivot: {x: 0.58863634, y: 0.008669355}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,8 +470,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2fd309867147de248be3d8e9ba2d4e58
-      internalID: 1745897638
+      spriteID: f9da5dd86ff3015428cc3a9c827525f3
+      internalID: -1356918417
       vertices: []
       indices: 
       edges: []
@@ -467,10 +480,10 @@ TextureImporter:
       name: chain.jab_16
       rect:
         serializedVersion: 2
-        x: 3360
-        y: 12
-        width: 428
-        height: 504
+        x: 2
+        y: 518
+        width: 214
+        height: 252
       alignment: 9
       pivot: {x: 0.5911215, y: 0.008531746}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,8 +492,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a73fb776dd150d94eb9625ed7637eb0f
-      internalID: -1312256610
+      spriteID: 83eb161d57a1b8049b9523ef6a0950e1
+      internalID: -356389994
       vertices: []
       indices: 
       edges: []
@@ -489,10 +502,10 @@ TextureImporter:
       name: chain.jab_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 416
-        height: 512
+        x: 2
+        y: 2
+        width: 208
+        height: 256
       alignment: 9
       pivot: {x: 0.59615386, y: 0.010351563}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,8 +514,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a1f740b0e917be847abf38bdab6a7484
-      internalID: 25002117
+      spriteID: ff0a61adc8caa0540b6f4131920dca8f
+      internalID: 1771155022
       vertices: []
       indices: 
       edges: []
@@ -531,14 +544,14 @@ TextureImporter:
       chain.jab_07: -1304684962
       chain.jab_08: 381115893
       chain.jab_09: -241215843
-      chain.jab_10: 1806612890
-      chain.jab_11: 61500684
-      chain.jab_12: -744066554
-      chain.jab_13: 1162267473
-      chain.jab_14: -1970845795
-      chain.jab_15: 1745897638
-      chain.jab_16: -1312256610
-      chain.jab_17: 25002117
+      chain.jab_10: -1710528812
+      chain.jab_11: -924877563
+      chain.jab_12: 2125110472
+      chain.jab_13: 1887904638
+      chain.jab_14: 997927767
+      chain.jab_15: -1356918417
+      chain.jab_16: -356389994
+      chain.jab_17: 1771155022
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

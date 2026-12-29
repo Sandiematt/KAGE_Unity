@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: PalmStrike1_00
       rect:
         serializedVersion: 2
-        x: 452
-        y: 440
-        width: 452
-        height: 468
+        x: 228
+        y: 2
+        width: 226
+        height: 234
       alignment: 9
       pivot: {x: 0.61283183, y: 0.006837607}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: PalmStrike1_01
       rect:
         serializedVersion: 2
-        x: 1772
-        y: 456
-        width: 444
-        height: 452
+        x: 680
+        y: 2
+        width: 222
+        height: 226
       alignment: 9
       pivot: {x: 0.6306306, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: PalmStrike1_02
       rect:
         serializedVersion: 2
-        x: 4344
-        y: 480
-        width: 440
-        height: 428
+        x: 430
+        y: 242
+        width: 220
+        height: 214
       alignment: 9
       pivot: {x: 0.6340909, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: PalmStrike1_03
       rect:
         serializedVersion: 2
-        x: 3844
-        y: 8
-        width: 444
-        height: 424
+        x: 654
+        y: 242
+        width: 218
+        height: 214
       alignment: 9
-      pivot: {x: 0.6441441, y: 0.00754717}
+      pivot: {x: 0.6444954, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: PalmStrike1_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 436
-        height: 428
+        x: 860
+        y: 464
+        width: 206
+        height: 214
       alignment: 9
-      pivot: {x: 0.6444954, y: 0.009813084}
+      pivot: {x: 0.6359223, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: PalmStrike1_05
       rect:
         serializedVersion: 2
-        x: 444
-        y: 4
-        width: 412
-        height: 428
+        x: 648
+        y: 464
+        width: 208
+        height: 214
       alignment: 9
-      pivot: {x: 0.6359223, y: 0.009813084}
+      pivot: {x: 0.60096157, y: 0.012149532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: PalmStrike1_06
       rect:
         serializedVersion: 2
-        x: 860
-        y: 4
-        width: 416
-        height: 428
+        x: 434
+        y: 464
+        width: 210
+        height: 214
       alignment: 9
-      pivot: {x: 0.60096157, y: 0.012149532}
+      pivot: {x: 0.5904762, y: 0.012149532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: PalmStrike1_07
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 4
-        width: 420
-        height: 428
+        x: 876
+        y: 242
+        width: 212
+        height: 214
       alignment: 9
-      pivot: {x: 0.5904762, y: 0.012149532}
+      pivot: {x: 0.5778302, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: PalmStrike1_08
       rect:
         serializedVersion: 2
-        x: 1704
-        y: 4
-        width: 424
-        height: 428
+        x: 1092
+        y: 242
+        width: 212
+        height: 214
       alignment: 9
-      pivot: {x: 0.5825472, y: 0.012149532}
+      pivot: {x: 0.5778302, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,54 +326,10 @@ TextureImporter:
       name: PalmStrike1_09
       rect:
         serializedVersion: 2
-        x: 2132
-        y: 4
-        width: 424
-        height: 428
-      alignment: 9
-      pivot: {x: 0.5778302, y: 0.009813084}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e8ced5a64a3d56e46811cc5dd743954d
-      internalID: 1502542209
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PalmStrike1_10
-      rect:
-        serializedVersion: 2
-        x: 2560
-        y: 4
-        width: 424
-        height: 428
-      alignment: 9
-      pivot: {x: 0.5778302, y: 0.009813084}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4de8e74aadf2fb24da2bc0888192f5b2
-      internalID: 1675873975
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PalmStrike1_11
-      rect:
-        serializedVersion: 2
-        x: 2988
-        y: 4
-        width: 424
-        height: 428
+        x: 2
+        y: 464
+        width: 212
+        height: 214
       alignment: 9
       pivot: {x: 0.5754717, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6077f9139efb98646ba6cef7df3a0051
-      internalID: 168932756
+      spriteID: 79cd5e7bd8e8bd441a21c7e224bf1d61
+      internalID: 455052097
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PalmStrike1_12
+      name: PalmStrike1_10
       rect:
         serializedVersion: 2
-        x: 3416
-        y: 4
-        width: 424
-        height: 428
+        x: 218
+        y: 464
+        width: 212
+        height: 214
       alignment: 9
       pivot: {x: 0.5731132, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f4960d3c5e13ec4c82a9cb199e7e654
-      internalID: -681630174
+      spriteID: b781bbf566b97fc4d8b6d246d98f0622
+      internalID: 1187606261
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PalmStrike1_13
+      name: PalmStrike1_11
       rect:
         serializedVersion: 2
-        x: 4292
-        y: 12
-        width: 420
-        height: 420
+        x: 1070
+        y: 464
+        width: 210
+        height: 210
       alignment: 9
       pivot: {x: 0.54761904, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c29427043257b04781bec0cff3dc946
-      internalID: 1552593808
+      spriteID: 636686368b88aba4388464807f84c03a
+      internalID: -1350421730
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PalmStrike1_14
+      name: PalmStrike1_12
       rect:
         serializedVersion: 2
-        x: 3912
-        y: 476
-        width: 428
-        height: 432
-      alignment: 9
-      pivot: {x: 0.567757, y: 0.012037037}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6b9afb802aea2ba41b8fd47753d5045b
-      internalID: -64847092
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PalmStrike1_15
-      rect:
-        serializedVersion: 2
-        x: 3064
-        y: 472
-        width: 416
-        height: 436
+        x: 218
+        y: 242
+        width: 208
+        height: 218
       alignment: 9
       pivot: {x: 0.62259614, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92e818f56420d9e44adcbb575cc89ed3
-      internalID: 1459059250
+      spriteID: 2c51f446e312c224a8b952a4ffe11108
+      internalID: -1406987655
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PalmStrike1_16
+      name: PalmStrike1_13
       rect:
         serializedVersion: 2
-        x: 3484
-        y: 472
-        width: 424
-        height: 436
+        x: 2
+        y: 242
+        width: 212
+        height: 218
       alignment: 9
       pivot: {x: 0.6226415, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7156f33c192407541aa44990c606c192
-      internalID: -2042041893
+      spriteID: 12f126d581286564bb384a654c090ff5
+      internalID: -1646606394
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PalmStrike1_17
+      name: PalmStrike1_14
       rect:
         serializedVersion: 2
-        x: 2640
-        y: 468
-        width: 420
-        height: 440
+        x: 1118
+        y: 2
+        width: 210
+        height: 220
       alignment: 9
       pivot: {x: 0.62142855, y: 0.009545455}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b787a7fb2b65f047a8c7204d07041e9
-      internalID: 2099000848
+      spriteID: d39d64fb9298153468ef5061dbd5ff8f
+      internalID: 2015203139
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PalmStrike1_18
+      name: PalmStrike1_15
       rect:
         serializedVersion: 2
-        x: 2220
-        y: 460
-        width: 416
-        height: 448
+        x: 906
+        y: 2
+        width: 208
+        height: 224
       alignment: 9
       pivot: {x: 0.625, y: 0.013839286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5572bce6d298de34183cdc7b4b244957
-      internalID: 1823695837
+      spriteID: 4558d51226c81a648b0f0c9410c6ec47
+      internalID: -1162771873
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PalmStrike1_19
+      name: PalmStrike1_16
       rect:
         serializedVersion: 2
-        x: 1348
-        y: 448
-        width: 420
-        height: 460
-      alignment: 9
-      pivot: {x: 0.62857145, y: 0.009130435}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6e779b4a3a66fc24685dfd25af113d11
-      internalID: -1296651623
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PalmStrike1_20
-      rect:
-        serializedVersion: 2
-        x: 908
-        y: 440
-        width: 436
-        height: 468
+        x: 458
+        y: 2
+        width: 218
+        height: 234
       alignment: 9
       pivot: {x: 0.6169725, y: 0.006837607}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4950205d63e75b245811cd30b4d98806
-      internalID: -442479736
+      spriteID: e4ca14ec116d3e343a0849ea24c819d4
+      internalID: -1463400454
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PalmStrike1_21
+      name: PalmStrike1_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 436
-        width: 444
-        height: 472
+        x: 2
+        y: 2
+        width: 222
+        height: 236
       alignment: 9
       pivot: {x: 0.6126126, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,8 +514,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 86fc169dda3b5a741b530e8a728b14da
-      internalID: -1402870153
+      spriteID: 830903ae624e7304cad1b1a517b97ae3
+      internalID: -549862477
       vertices: []
       indices: 
       edges: []
@@ -618,19 +543,15 @@ TextureImporter:
       PalmStrike1_06: 610262514
       PalmStrike1_07: 1854001867
       PalmStrike1_08: 416085244
-      PalmStrike1_09: 1502542209
-      PalmStrike1_10: 1675873975
-      PalmStrike1_11: 168932756
-      PalmStrike1_12: -681630174
-      PalmStrike1_13: 1552593808
-      PalmStrike1_14: -64847092
-      PalmStrike1_15: 1459059250
-      PalmStrike1_16: -2042041893
-      PalmStrike1_17: 2099000848
-      PalmStrike1_18: 1823695837
-      PalmStrike1_19: -1296651623
-      PalmStrike1_20: -442479736
-      PalmStrike1_21: -1402870153
+      PalmStrike1_09: 455052097
+      PalmStrike1_10: 1187606261
+      PalmStrike1_11: -1350421730
+      PalmStrike1_12: -1406987655
+      PalmStrike1_13: -1646606394
+      PalmStrike1_14: 2015203139
+      PalmStrike1_15: -1162771873
+      PalmStrike1_16: -1463400454
+      PalmStrike1_17: -549862477
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

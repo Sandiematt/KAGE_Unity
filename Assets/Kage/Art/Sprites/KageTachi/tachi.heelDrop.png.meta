@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tachi.heelDrop_00
       rect:
         serializedVersion: 2
-        x: 488
-        y: 952
-        width: 452
-        height: 616
+        x: 246
+        y: 2
+        width: 226
+        height: 308
       alignment: 9
       pivot: {x: 0.58849555, y: 0.0074675325}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tachi.heelDrop_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 940
-        width: 480
-        height: 628
+        x: 2
+        y: 2
+        width: 240
+        height: 314
       alignment: 9
       pivot: {x: 0.6145833, y: 0.007324841}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: tachi.heelDrop_02
       rect:
         serializedVersion: 2
-        x: 3236
-        y: 1012
-        width: 512
-        height: 556
+        x: 890
+        y: 320
+        width: 268
+        height: 234
       alignment: 9
-      pivot: {x: 0.640625, y: 0.008273382}
+      pivot: {x: 0.6529851, y: 0.00982906}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: tachi.heelDrop_03
       rect:
         serializedVersion: 2
-        x: 1700
-        y: 468
-        width: 536
-        height: 468
+        x: 612
+        y: 320
+        width: 274
+        height: 234
       alignment: 9
-      pivot: {x: 0.6529851, y: 0.00982906}
+      pivot: {x: 0.6332117, y: 0.014102564}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tachi.heelDrop_04
       rect:
         serializedVersion: 2
-        x: 2240
-        y: 468
-        width: 548
-        height: 468
+        x: 316
+        y: 320
+        width: 292
+        height: 236
       alignment: 9
-      pivot: {x: 0.6332117, y: 0.014102564}
+      pivot: {x: 0.62157536, y: 0.013983051}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tachi.heelDrop_05
       rect:
         serializedVersion: 2
-        x: 488
-        y: 464
-        width: 584
-        height: 472
+        x: 2
+        y: 320
+        width: 310
+        height: 236
       alignment: 9
-      pivot: {x: 0.62157536, y: 0.013983051}
+      pivot: {x: 0.62903225, y: 0.011864407}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tachi.heelDrop_06
       rect:
         serializedVersion: 2
-        x: 1076
-        y: 464
-        width: 620
-        height: 472
+        x: 1732
+        y: 320
+        width: 320
+        height: 228
       alignment: 9
-      pivot: {x: 0.62903225, y: 0.011864407}
+      pivot: {x: 0.6453125, y: 0.010087719}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tachi.heelDrop_07
       rect:
         serializedVersion: 2
-        x: 2792
-        y: 476
-        width: 640
-        height: 460
+        x: 1162
+        y: 320
+        width: 316
+        height: 230
       alignment: 9
-      pivot: {x: 0.6390625, y: 0.007826087}
+      pivot: {x: 0.6503165, y: 0.007826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tachi.heelDrop_08
       rect:
         serializedVersion: 2
-        x: 4568
-        y: 480
-        width: 640
-        height: 456
+        x: 246
+        y: 560
+        width: 312
+        height: 220
       alignment: 9
-      pivot: {x: 0.6453125, y: 0.010087719}
+      pivot: {x: 0.661859, y: 0.012727273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tachi.heelDrop_09
       rect:
         serializedVersion: 2
-        x: 3436
-        y: 476
-        width: 632
-        height: 460
+        x: 824
+        y: 560
+        width: 304
+        height: 214
       alignment: 9
-      pivot: {x: 0.6503165, y: 0.007826087}
+      pivot: {x: 0.6825658, y: 0.008411215}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tachi.heelDrop_10
       rect:
         serializedVersion: 2
-        x: 488
-        y: 16
-        width: 624
-        height: 440
+        x: 1132
+        y: 560
+        width: 298
+        height: 214
       alignment: 9
-      pivot: {x: 0.661859, y: 0.012727273}
+      pivot: {x: 0.6979866, y: 0.008411215}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tachi.heelDrop_11
       rect:
         serializedVersion: 2
-        x: 1636
-        y: 28
-        width: 608
-        height: 428
+        x: 1434
+        y: 560
+        width: 296
+        height: 214
       alignment: 9
-      pivot: {x: 0.6825658, y: 0.008411215}
+      pivot: {x: 0.7027027, y: 0.010747664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: tachi.heelDrop_12
       rect:
         serializedVersion: 2
-        x: 2248
-        y: 28
-        width: 600
-        height: 428
-      alignment: 9
-      pivot: {x: 0.69166666, y: 0.008411215}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8567a2c226bab604fb6322b56750f8ab
-      internalID: -1833955329
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.heelDrop_13
-      rect:
-        serializedVersion: 2
-        x: 2852
-        y: 28
-        width: 596
-        height: 428
-      alignment: 9
-      pivot: {x: 0.6979866, y: 0.008411215}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 72e315d958c8ced49bad9217a0983010
-      internalID: 1427774809
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.heelDrop_14
-      rect:
-        serializedVersion: 2
-        x: 3452
-        y: 28
-        width: 592
-        height: 428
-      alignment: 9
-      pivot: {x: 0.7027027, y: 0.010747664}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 89e1da767e6c47d4ca05994d194f196e
-      internalID: 1725281762
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.heelDrop_15
-      rect:
-        serializedVersion: 2
-        x: 4048
-        y: 28
-        width: 580
-        height: 428
+        x: 1734
+        y: 560
+        width: 290
+        height: 214
       alignment: 9
       pivot: {x: 0.712069, y: 0.010747664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,42 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c23e1f159ae5384e81b6cb57ff8d9ea
-      internalID: -1489884694
+      spriteID: 50b4ada969274e446a7cd88718c3b1d6
+      internalID: 1144900840
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.heelDrop_16
+      name: tachi.heelDrop_13
       rect:
         serializedVersion: 2
-        x: 4632
-        y: 28
-        width: 548
-        height: 428
-      alignment: 9
-      pivot: {x: 0.72627735, y: 0.008411215}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5dfbe8b4efbf70943bf5b9ca02dc6d29
-      internalID: -2066280016
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.heelDrop_17
-      rect:
-        serializedVersion: 2
-        x: 1116
-        y: 20
-        width: 516
-        height: 436
+        x: 562
+        y: 560
+        width: 258
+        height: 218
       alignment: 9
       pivot: {x: 0.70542634, y: 0.008256881}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6fda75d2146be124ea936610d3b3042a
-      internalID: -227536956
+      spriteID: 5198423440a1fb544b468ed9d479c5f9
+      internalID: -638459220
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.heelDrop_18
+      name: tachi.heelDrop_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 480
-        height: 452
+        x: 2
+        y: 560
+        width: 240
+        height: 226
       alignment: 9
       pivot: {x: 0.65833336, y: 0.01460177}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80c75a3bcd0e6ad41bf02457141653a6
-      internalID: 10593872
+      spriteID: 564926186399e9a449834b292824ea7b
+      internalID: -1982631503
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.heelDrop_19
+      name: tachi.heelDrop_15
       rect:
         serializedVersion: 2
-        x: 4144
-        y: 1064
-        width: 460
-        height: 504
+        x: 1584
+        y: 2
+        width: 230
+        height: 252
       alignment: 9
       pivot: {x: 0.62391305, y: 0.013095238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e71052588f06d1840ad4f54ee1220d40
-      internalID: -2105201808
+      spriteID: 15bf6b521ca55d748bd56ef942cde7e4
+      internalID: 2018070560
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.heelDrop_20
+      name: tachi.heelDrop_16
       rect:
         serializedVersion: 2
-        x: 3752
-        y: 1032
-        width: 388
-        height: 536
+        x: 1386
+        y: 2
+        width: 194
+        height: 268
       alignment: 9
       pivot: {x: 0.6443299, y: 0.008582089}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e2501373b5099e40bf7a2ee33b7c6e1
-      internalID: 387939509
+      spriteID: be1bfbd25a9fc1845ab4f69c23119148
+      internalID: 1456984329
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.heelDrop_21
+      name: tachi.heelDrop_17
       rect:
         serializedVersion: 2
-        x: 4072
-        y: 476
-        width: 492
-        height: 460
+        x: 1482
+        y: 320
+        width: 246
+        height: 230
       alignment: 9
       pivot: {x: 0.49796748, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80cbb626cce28dc4da79f564dfa60e02
-      internalID: 1707400152
+      spriteID: 8733ef45631b68349933b3edd2a3f879
+      internalID: 121929518
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.heelDrop_22
+      name: tachi.heelDrop_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 460
-        width: 480
-        height: 476
-      alignment: 9
-      pivot: {x: 0.5104167, y: 0.011764706}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2123f0cc5df667b409d643e080aceb41
-      internalID: 1271424591
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.heelDrop_23
-      rect:
-        serializedVersion: 2
-        x: 4608
-        y: 1068
-        width: 452
-        height: 500
+        x: 1818
+        y: 2
+        width: 226
+        height: 250
       alignment: 9
       pivot: {x: 0.53097343, y: 0.0092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ffedbcb3128801640b6ab58bfb5d2e91
-      internalID: -646414995
+      spriteID: 4c286189e86af4548bda846f5bf3aca6
+      internalID: 969998519
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.heelDrop_24
+      name: tachi.heelDrop_19
       rect:
         serializedVersion: 2
-        x: 2832
-        y: 1008
-        width: 400
-        height: 560
+        x: 1182
+        y: 2
+        width: 200
+        height: 280
       alignment: 9
       pivot: {x: 0.605, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec39472a6fd147f4690f6074a8173638
-      internalID: 503517844
+      spriteID: a9022042417ddb740aec243f42d50e35
+      internalID: 299947762
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.heelDrop_25
+      name: tachi.heelDrop_20
       rect:
         serializedVersion: 2
-        x: 2404
-        y: 984
-        width: 424
-        height: 584
+        x: 966
+        y: 2
+        width: 212
+        height: 292
       alignment: 9
       pivot: {x: 0.5778302, y: 0.007876712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0ddac6c186b1c24489839a46de9c72c
-      internalID: 300043221
+      spriteID: 781b8db2664557645a5802220243b619
+      internalID: -2126267860
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.heelDrop_26
+      name: tachi.heelDrop_21
       rect:
         serializedVersion: 2
-        x: 1432
-        y: 968
-        width: 460
-        height: 600
+        x: 476
+        y: 2
+        width: 230
+        height: 300
       alignment: 9
       pivot: {x: 0.54130435, y: 0.006}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6f08f0068bd65604da2a2f6aaad5440d
-      internalID: -323652499
+      spriteID: d1eb8effa5c57f94b8ce4d6799014b7d
+      internalID: 618834757
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.heelDrop_27
+      name: tachi.heelDrop_22
       rect:
         serializedVersion: 2
-        x: 944
-        y: 964
-        width: 484
-        height: 604
-      alignment: 9
-      pivot: {x: 0.51859504, y: 0.009271523}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9ad1bd7af2fe93344a21ce862df896a9
-      internalID: -731673716
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.heelDrop_28
-      rect:
-        serializedVersion: 2
-        x: 1896
-        y: 972
-        width: 504
-        height: 596
+        x: 710
+        y: 2
+        width: 252
+        height: 298
       alignment: 9
       pivot: {x: 0.5019841, y: 0.011073826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ef7f5e5573db5947ad52d18702a7709
-      internalID: 1559695374
+      spriteID: 77bc30549f469a2458a6a106ef5834c2
+      internalID: -1555319171
       vertices: []
       indices: 
       edges: []
@@ -775,23 +656,17 @@ TextureImporter:
       tachi.heelDrop_09: 1842673713
       tachi.heelDrop_10: 693929175
       tachi.heelDrop_11: 1335881409
-      tachi.heelDrop_12: -1833955329
-      tachi.heelDrop_13: 1427774809
-      tachi.heelDrop_14: 1725281762
-      tachi.heelDrop_15: -1489884694
-      tachi.heelDrop_16: -2066280016
-      tachi.heelDrop_17: -227536956
-      tachi.heelDrop_18: 10593872
-      tachi.heelDrop_19: -2105201808
-      tachi.heelDrop_20: 387939509
-      tachi.heelDrop_21: 1707400152
-      tachi.heelDrop_22: 1271424591
-      tachi.heelDrop_23: -646414995
-      tachi.heelDrop_24: 503517844
-      tachi.heelDrop_25: 300043221
-      tachi.heelDrop_26: -323652499
-      tachi.heelDrop_27: -731673716
-      tachi.heelDrop_28: 1559695374
+      tachi.heelDrop_12: 1144900840
+      tachi.heelDrop_13: -638459220
+      tachi.heelDrop_14: -1982631503
+      tachi.heelDrop_15: 2018070560
+      tachi.heelDrop_16: 1456984329
+      tachi.heelDrop_17: 121929518
+      tachi.heelDrop_18: 969998519
+      tachi.heelDrop_19: 299947762
+      tachi.heelDrop_20: -2126267860
+      tachi.heelDrop_21: 618834757
+      tachi.heelDrop_22: -1555319171
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

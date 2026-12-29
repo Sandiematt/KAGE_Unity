@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.lash_00
       rect:
         serializedVersion: 2
-        x: 424
-        y: 2724
-        width: 400
-        height: 492
+        x: 632
+        y: 278
+        width: 200
+        height: 246
       alignment: 9
       pivot: {x: 0.59, y: 0.010772358}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.lash_01
       rect:
         serializedVersion: 2
-        x: 868
-        y: 2248
-        width: 408
-        height: 468
+        x: 652
+        y: 540
+        width: 204
+        height: 234
       alignment: 9
       pivot: {x: 0.5857843, y: 0.013461539}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.lash_02
       rect:
         serializedVersion: 2
-        x: 572
-        y: 3764
-        width: 460
-        height: 544
+        x: 2
+        y: 2
+        width: 230
+        height: 272
       alignment: 9
       pivot: {x: 0.6369565, y: 0.007904412}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: chain.lash_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3740
-        width: 564
-        height: 568
+        x: 236
+        y: 2
+        width: 296
+        height: 270
       alignment: 9
-      pivot: {x: 0.6648936, y: 0.0075704227}
+      pivot: {x: 0.6689189, y: 0.007962963}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: chain.lash_04
       rect:
         serializedVersion: 2
-        x: 1036
-        y: 3768
-        width: 592
-        height: 540
+        x: 360
+        y: 1022
+        width: 406
+        height: 184
       alignment: 9
-      pivot: {x: 0.6689189, y: 0.007962963}
+      pivot: {x: 0.34852216, y: 0.011684783}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: chain.lash_05
       rect:
         serializedVersion: 2
-        x: 716
-        y: 1400
-        width: 812
-        height: 368
+        x: 2
+        y: 1212
+        width: 406
+        height: 178
       alignment: 9
-      pivot: {x: 0.34852216, y: 0.011684783}
+      pivot: {x: 0.33620688, y: 0.012078651}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: chain.lash_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1036
-        width: 812
-        height: 356
+        x: 412
+        y: 1212
+        width: 412
+        height: 170
       alignment: 9
-      pivot: {x: 0.33620688, y: 0.012078651}
+      pivot: {x: 0.32524273, y: 0.018529411}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: chain.lash_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 688
-        width: 820
-        height: 344
+        x: 402
+        y: 1394
+        width: 414
+        height: 168
       alignment: 9
-      pivot: {x: 0.32682925, y: 0.0125}
+      pivot: {x: 0.3164251, y: 0.009821429}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: chain.lash_08
       rect:
         serializedVersion: 2
-        x: 828
-        y: 692
-        width: 824
-        height: 340
+        x: 2
+        y: 1568
+        width: 414
+        height: 168
       alignment: 9
-      pivot: {x: 0.32524273, y: 0.018529411}
+      pivot: {x: 0.3115942, y: 0.009821429}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: chain.lash_09
       rect:
         serializedVersion: 2
-        x: 800
-        y: 348
-        width: 828
-        height: 336
+        x: 420
+        y: 1568
+        width: 412
+        height: 168
       alignment: 9
-      pivot: {x: 0.3164251, y: 0.009821429}
+      pivot: {x: 0.30582523, y: 0.012797619}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: chain.lash_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 828
-        height: 336
+        x: 2
+        y: 1394
+        width: 396
+        height: 170
       alignment: 9
-      pivot: {x: 0.3115942, y: 0.009821429}
+      pivot: {x: 0.31691918, y: 0.018529411}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: chain.lash_11
       rect:
         serializedVersion: 2
-        x: 836
-        y: 4
-        width: 824
-        height: 336
-      alignment: 9
-      pivot: {x: 0.30582523, y: 0.012797619}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2947c3c2139033d4e9667e7e7fe51ce9
-      internalID: -1892673286
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.lash_12
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 344
-        width: 792
-        height: 340
-      alignment: 9
-      pivot: {x: 0.31691918, y: 0.018529411}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 71d7dd2a952f4a94394aeb6ad03726ad
-      internalID: 79607432
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.lash_13
-      rect:
-        serializedVersion: 2
-        x: 820
-        y: 1044
-        width: 752
-        height: 348
-      alignment: 9
-      pivot: {x: 0.32978722, y: 0.0152298855}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5d3f3514b11de6b448bfe6a19cbfd623
-      internalID: -2098034105
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.lash_14
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1396
-        width: 708
-        height: 372
+        x: 2
+        y: 1022
+        width: 354
+        height: 186
       alignment: 9
       pivot: {x: 0.34463277, y: 0.016935484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a7d78aeef66a7eb478c3e9eafd423272
-      internalID: 1052972665
+      spriteID: cdd265ddea33fca409e8dca958084e89
+      internalID: 506002183
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.lash_15
+      name: chain.lash_12
       rect:
         serializedVersion: 2
-        x: 1012
-        y: 1840
-        width: 660
-        height: 392
+        x: 510
+        y: 788
+        width: 330
+        height: 196
       alignment: 9
       pivot: {x: 0.36060607, y: 0.01607143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08663ebe0e5d0de43800ae102540b4aa
-      internalID: 1265296085
+      spriteID: a8bf44b633a1c8848b02156b5e71341a
+      internalID: 96556772
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.lash_16
+      name: chain.lash_13
       rect:
         serializedVersion: 2
-        x: 460
-        y: 1804
-        width: 548
-        height: 428
+        x: 232
+        y: 788
+        width: 274
+        height: 214
       alignment: 9
       pivot: {x: 0.41970804, y: 0.010046729}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98cda8d02e0d61842bb291854821f324
-      internalID: 639736001
+      spriteID: 6d8a8465d38061143b1a8659dff3a199
+      internalID: 705422041
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.lash_17
+      name: chain.lash_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1772
-        width: 452
-        height: 460
+        x: 2
+        y: 788
+        width: 226
+        height: 230
       alignment: 9
       pivot: {x: 0.5022124, y: 0.009347826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b2afa0a4b561ebf4991e64f0978e1aa6
-      internalID: 1341911328
+      spriteID: ef146677e25124e419a3fe675e46e2b1
+      internalID: 1525415168
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.lash_18
+      name: chain.lash_15
       rect:
         serializedVersion: 2
-        x: 428
-        y: 2244
-        width: 436
-        height: 472
+        x: 430
+        y: 540
+        width: 218
+        height: 236
       alignment: 9
       pivot: {x: 0.5344037, y: 0.013347457}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b5b0697f48148448b1680cc9c7e16e4
-      internalID: 250031394
+      spriteID: a3c0a7087d66d8b45ba19395c7eb2aa2
+      internalID: 834720952
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.lash_19
+      name: chain.lash_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2236
-        width: 420
-        height: 480
-      alignment: 9
-      pivot: {x: 0.56904763, y: 0.008958333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f6c0fff57e47b374ca8eab3362f7fe58
-      internalID: -1042300834
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.lash_20
-      rect:
-        serializedVersion: 2
-        x: 828
-        y: 2728
-        width: 420
-        height: 488
+        x: 2
+        y: 540
+        width: 210
+        height: 244
       alignment: 9
       pivot: {x: 0.5738095, y: 0.012909836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d54f3dcf17f1e4249ad5ea30294248aa
-      internalID: -1349776353
+      spriteID: dc63ca3ca4eb6d444b0fd606163c0e64
+      internalID: -1158145994
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.lash_21
+      name: chain.lash_17
       rect:
         serializedVersion: 2
-        x: 1252
-        y: 2728
-        width: 420
-        height: 488
+        x: 216
+        y: 540
+        width: 210
+        height: 244
       alignment: 9
       pivot: {x: 0.57857144, y: 0.006762295}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0a47fc51164973429a269b1ad3901b1
-      internalID: 196280335
+      spriteID: 6239254b53ba1f3438869a8fcf0c12f8
+      internalID: 1670927504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.lash_22
+      name: chain.lash_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2720
-        width: 416
-        height: 496
+        x: 420
+        y: 278
+        width: 208
+        height: 248
       alignment: 9
       pivot: {x: 0.5889423, y: 0.010685484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3613302b1565a5146be67b8c19dba356
-      internalID: -1131216935
+      spriteID: e9ba9b5f3ec391948afafcb2450404c5
+      internalID: -419416031
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.lash_23
+      name: chain.lash_19
       rect:
         serializedVersion: 2
-        x: 1248
-        y: 3236
-        width: 408
-        height: 500
+        x: 212
+        y: 278
+        width: 204
+        height: 250
       alignment: 9
       pivot: {x: 0.5980392, y: 0.0066}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c226c83ec474e3848bbedff5d4ba8007
-      internalID: -2045945307
+      spriteID: 59ef78706c86a334e999b17bcdc66108
+      internalID: 1563830829
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.lash_24
+      name: chain.lash_20
       rect:
         serializedVersion: 2
-        x: 836
-        y: 3224
-        width: 408
-        height: 512
-      alignment: 9
-      pivot: {x: 0.5980392, y: 0.010351563}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8870b0b4badaf694182f968e083e383e
-      internalID: -2086908754
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.lash_25
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3220
-        width: 412
-        height: 516
+        x: 536
+        y: 2
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.5946602, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 556642e0cefe9534094202314042065a
-      internalID: -1945294351
+      spriteID: 57882bcc97ba556419af23400695825c
+      internalID: -630674619
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.lash_26
+      name: chain.lash_21
       rect:
         serializedVersion: 2
-        x: 420
-        y: 3220
-        width: 412
-        height: 516
+        x: 2
+        y: 278
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.5970874, y: 0.010271318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,8 +602,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 47e893ae5f450e7429ae8216e11894b8
-      internalID: -1958066403
+      spriteID: ab40c2b86604aef429e0aaaffc818821
+      internalID: 1338288465
       vertices: []
       indices: 
       edges: []
@@ -730,22 +633,17 @@ TextureImporter:
       chain.lash_08: 221842575
       chain.lash_09: -1157894468
       chain.lash_10: -755911371
-      chain.lash_11: -1892673286
-      chain.lash_12: 79607432
-      chain.lash_13: -2098034105
-      chain.lash_14: 1052972665
-      chain.lash_15: 1265296085
-      chain.lash_16: 639736001
-      chain.lash_17: 1341911328
-      chain.lash_18: 250031394
-      chain.lash_19: -1042300834
-      chain.lash_20: -1349776353
-      chain.lash_21: 196280335
-      chain.lash_22: -1131216935
-      chain.lash_23: -2045945307
-      chain.lash_24: -2086908754
-      chain.lash_25: -1945294351
-      chain.lash_26: -1958066403
+      chain.lash_11: 506002183
+      chain.lash_12: 96556772
+      chain.lash_13: 705422041
+      chain.lash_14: 1525415168
+      chain.lash_15: 834720952
+      chain.lash_16: -1158145994
+      chain.lash_17: 1670927504
+      chain.lash_18: -419416031
+      chain.lash_19: 1563830829
+      chain.lash_20: -630674619
+      chain.lash_21: 1338288465
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

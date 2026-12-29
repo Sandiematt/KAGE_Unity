@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tachi.sweep_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2252
-        width: 508
-        height: 604
+        x: 2
+        y: 2
+        width: 254
+        height: 302
       alignment: 9
       pivot: {x: 0.47047246, y: 0.009271523}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tachi.sweep_01
       rect:
         serializedVersion: 2
-        x: 516
-        y: 2268
-        width: 432
-        height: 588
+        x: 522
+        y: 2
+        width: 216
+        height: 294
       alignment: 9
       pivot: {x: 0.5717593, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: tachi.sweep_02
       rect:
         serializedVersion: 2
-        x: 2536
-        y: 2280
-        width: 528
-        height: 576
+        x: 2
+        y: 308
+        width: 270
+        height: 262
       alignment: 9
-      pivot: {x: 0.5890151, y: 0.007986112}
+      pivot: {x: 0.6074074, y: 0.004961832}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: tachi.sweep_03
       rect:
         serializedVersion: 2
-        x: 1676
-        y: 1724
-        width: 540
-        height: 524
+        x: 814
+        y: 574
+        width: 268
+        height: 206
       alignment: 9
-      pivot: {x: 0.6074074, y: 0.004961832}
+      pivot: {x: 0.6175373, y: 0.0038834952}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tachi.sweep_04
       rect:
         serializedVersion: 2
-        x: 932
-        y: 800
-        width: 536
-        height: 412
+        x: 1478
+        y: 786
+        width: 272
+        height: 172
       alignment: 9
-      pivot: {x: 0.6175373, y: 0.0038834952}
+      pivot: {x: 0.64889705, y: 0.0075581395}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tachi.sweep_05
       rect:
         serializedVersion: 2
-        x: 2228
-        y: 48
-        width: 544
-        height: 344
+        x: 1754
+        y: 786
+        width: 270
+        height: 168
       alignment: 9
-      pivot: {x: 0.64889705, y: 0.0075581395}
+      pivot: {x: 0.6537037, y: 0.004761905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tachi.sweep_06
       rect:
         serializedVersion: 2
-        x: 2776
-        y: 56
-        width: 540
-        height: 336
+        x: 1086
+        y: 574
+        width: 268
+        height: 204
       alignment: 9
-      pivot: {x: 0.6537037, y: 0.004761905}
+      pivot: {x: 0.66977614, y: -0.0009803922}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tachi.sweep_07
       rect:
         serializedVersion: 2
-        x: 2628
-        y: 404
-        width: 524
-        height: 388
+        x: 2
+        y: 574
+        width: 244
+        height: 208
       alignment: 9
-      pivot: {x: 0.6832061, y: -0.037113402}
+      pivot: {x: 0.6331967, y: 0.011057693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tachi.sweep_08
       rect:
         serializedVersion: 2
-        x: 2156
-        y: 804
-        width: 536
-        height: 408
+        x: 250
+        y: 574
+        width: 216
+        height: 208
       alignment: 9
-      pivot: {x: 0.66977614, y: -0.0009803922}
+      pivot: {x: 0.5462963, y: 0.008653847}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tachi.sweep_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 796
-        width: 488
-        height: 416
+        x: 360
+        y: 786
+        width: 374
+        height: 194
       alignment: 9
-      pivot: {x: 0.6331967, y: 0.011057693}
+      pivot: {x: 0.3409091, y: 0.01443299}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tachi.sweep_10
       rect:
         serializedVersion: 2
-        x: 496
-        y: 796
-        width: 432
-        height: 416
+        x: 738
+        y: 786
+        width: 370
+        height: 194
       alignment: 9
-      pivot: {x: 0.5462963, y: 0.008653847}
+      pivot: {x: 0.3472973, y: 0.01443299}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tachi.sweep_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 396
-        width: 520
-        height: 396
+        x: 1112
+        y: 786
+        width: 362
+        height: 194
       alignment: 9
-      pivot: {x: 0.46153846, y: 0.0065656565}
+      pivot: {x: 0.35359117, y: 0.0092783505}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: tachi.sweep_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 748
-        height: 388
+        x: 2
+        y: 786
+        width: 354
+        height: 196
       alignment: 9
-      pivot: {x: 0.3409091, y: 0.01443299}
+      pivot: {x: 0.3601695, y: 0.011734694}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: tachi.sweep_13
       rect:
         serializedVersion: 2
-        x: 756
-        y: 4
-        width: 740
-        height: 388
+        x: 1696
+        y: 574
+        width: 348
+        height: 198
       alignment: 9
-      pivot: {x: 0.3472973, y: 0.01443299}
+      pivot: {x: 0.36494252, y: 0.014141414}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,98 +436,10 @@ TextureImporter:
       name: tachi.sweep_14
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 4
-        width: 724
-        height: 388
-      alignment: 9
-      pivot: {x: 0.35359117, y: 0.0092783505}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6d4b725ed29c37b458f646b974e692a0
-      internalID: 34314861
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.sweep_15
-      rect:
-        serializedVersion: 2
-        x: 1916
-        y: 400
-        width: 708
-        height: 392
-      alignment: 9
-      pivot: {x: 0.3601695, y: 0.011734694}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d90b7dcc7d8aac44eb56819dbf88559a
-      internalID: -136474957
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.sweep_16
-      rect:
-        serializedVersion: 2
-        x: 528
-        y: 396
-        width: 696
-        height: 396
-      alignment: 9
-      pivot: {x: 0.36494252, y: 0.014141414}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6441d545925ff7c41bdd526b7674fccc
-      internalID: 1490501541
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.sweep_17
-      rect:
-        serializedVersion: 2
-        x: 1228
-        y: 396
-        width: 684
-        height: 396
-      alignment: 9
-      pivot: {x: 0.36988303, y: 0.011616162}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5dc696c57a8d23043b93675b781ab6b3
-      internalID: -1565028754
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.sweep_18
-      rect:
-        serializedVersion: 2
-        x: 2696
-        y: 812
-        width: 668
-        height: 400
+        x: 1358
+        y: 574
+        width: 334
+        height: 200
       alignment: 9
       pivot: {x: 0.37574852, y: 0.0165}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c89a7e23bf71e2c4e8db74df85d1ecf6
-      internalID: -1282421783
+      spriteID: 7b02fc78c0fd93e4199caa343a438ccb
+      internalID: 1979328545
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.sweep_19
+      name: tachi.sweep_15
       rect:
         serializedVersion: 2
-        x: 1472
-        y: 800
-        width: 680
-        height: 412
+        x: 470
+        y: 574
+        width: 340
+        height: 206
       alignment: 9
       pivot: {x: 0.3632353, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5be8c7f2ad1120048b29d2f34a2d64aa
-      internalID: -561956273
+      spriteID: 2cbdbeec94346b84dbbe395d049a4d3a
+      internalID: 508148610
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.sweep_20
+      name: tachi.sweep_16
       rect:
         serializedVersion: 2
-        x: 2736
-        y: 1232
-        width: 700
-        height: 440
+        x: 1606
+        y: 308
+        width: 350
+        height: 220
       alignment: 9
       pivot: {x: 0.34571427, y: 0.012727273}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bef1fd3f231edec49bfa6eb7205a1288
-      internalID: 1798606466
+      spriteID: 7e94a89df67aa224bad1b33dadad4810
+      internalID: -610684039
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.sweep_21
+      name: tachi.sweep_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1216
-        width: 708
-        height: 456
-      alignment: 9
-      pivot: {x: 0.34039548, y: 0.012280702}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9cee983d32059b849a182a008fd22e8d
-      internalID: -405792589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.sweep_22
-      rect:
-        serializedVersion: 2
-        x: 716
-        y: 1220
-        width: 688
-        height: 452
+        x: 590
+        y: 308
+        width: 344
+        height: 226
       alignment: 9
       pivot: {x: 0.35319766, y: 0.0123893805}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76523e45af152eb4e96a6595918b7c0a
-      internalID: -474102866
+      spriteID: c4b433ffe7427264399011a8407ef9f6
+      internalID: -1075128559
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.sweep_23
+      name: tachi.sweep_18
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 1224
-        width: 668
-        height: 448
+        x: 938
+        y: 308
+        width: 334
+        height: 224
       alignment: 9
       pivot: {x: 0.36826348, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d142b048383865b47a843497719feee7
-      internalID: -803972602
+      spriteID: d02e0b6c08c9a1a4bb19617def981fe8
+      internalID: 1080357672
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.sweep_24
+      name: tachi.sweep_19
       rect:
         serializedVersion: 2
-        x: 2080
-        y: 1224
-        width: 652
-        height: 448
+        x: 1276
+        y: 308
+        width: 326
+        height: 224
       alignment: 9
       pivot: {x: 0.37269938, y: 0.010267857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da92532411436254188cc74bc55e937c
-      internalID: -1855128967
+      spriteID: 557413eff88ef454caa53c938ef187a9
+      internalID: -1198855542
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.sweep_25
+      name: tachi.sweep_20
       rect:
         serializedVersion: 2
-        x: 2816
-        y: 1768
-        width: 620
-        height: 480
+        x: 276
+        y: 308
+        width: 310
+        height: 240
       alignment: 9
       pivot: {x: 0.38709676, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2786bdde3095e541b54d927616d6904
-      internalID: -1811339601
+      spriteID: e720f01b5643eb044b2762e44548a0e6
+      internalID: -893958109
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.sweep_26
+      name: tachi.sweep_21
       rect:
         serializedVersion: 2
-        x: 2220
-        y: 1728
-        width: 592
-        height: 520
-      alignment: 9
-      pivot: {x: 0.4037162, y: 0.0069230767}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 37fdb1d17af7c944fbfd3270007d5621
-      internalID: 149018051
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.sweep_27
-      rect:
-        serializedVersion: 2
-        x: 1108
-        y: 1700
-        width: 564
-        height: 548
+        x: 1568
+        y: 2
+        width: 282
+        height: 274
       alignment: 9
       pivot: {x: 0.4219858, y: 0.010218978}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b21a9c7b688ef0c43800d3addbb147c9
-      internalID: -1608683613
+      spriteID: e0d6bc862ce7bab4da8596002de7d68f
+      internalID: -596558105
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.sweep_28
+      name: tachi.sweep_22
       rect:
         serializedVersion: 2
-        x: 552
-        y: 1684
-        width: 552
-        height: 564
+        x: 1288
+        y: 2
+        width: 276
+        height: 282
       alignment: 9
       pivot: {x: 0.432971, y: 0.011702128}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31a973cd66e08df4cba4564b1e67dcbd
-      internalID: -74009844
+      spriteID: fbc095dc8069272469d7ba158f62d8d3
+      internalID: -1714870355
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.sweep_29
+      name: tachi.sweep_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1676
-        width: 544
-        height: 572
+        x: 1012
+        y: 2
+        width: 272
+        height: 286
       alignment: 9
       pivot: {x: 0.44485295, y: 0.006293706}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 96b01c3fb863528469dc99b606c1f9a1
-      internalID: -357059216
+      spriteID: ad4db0a43bc47e240b1e67b94de0271f
+      internalID: -1049984979
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.sweep_30
+      name: tachi.sweep_24
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 2272
-        width: 532
-        height: 584
+        x: 742
+        y: 2
+        width: 266
+        height: 292
       alignment: 9
       pivot: {x: 0.462406, y: 0.009589041}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1640cc8d9b362cb4ab15aff51a8c7f9a
-      internalID: 1144756167
+      spriteID: b59fff6ad967f754580caaaa42bd35d0
+      internalID: 19518007
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.sweep_31
+      name: tachi.sweep_25
       rect:
         serializedVersion: 2
-        x: 952
-        y: 2268
-        width: 524
-        height: 588
-      alignment: 9
-      pivot: {x: 0.47709924, y: 0.007823129}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 88a79c1e293bd1c4594090130e6b90c3
-      internalID: -1546606565
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.sweep_32
-      rect:
-        serializedVersion: 2
-        x: 1480
-        y: 2268
-        width: 516
-        height: 588
+        x: 260
+        y: 2
+        width: 258
+        height: 294
       alignment: 9
       pivot: {x: 0.49031007, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,8 +690,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53ae1f47ed1f8d143a5ceae45b5204d7
-      internalID: -856712267
+      spriteID: 21178ca3674fb2543b23c00db34f8c06
+      internalID: -195112344
       vertices: []
       indices: 
       edges: []
@@ -865,25 +724,18 @@ TextureImporter:
       tachi.sweep_11: -1942844242
       tachi.sweep_12: 933753371
       tachi.sweep_13: 1936112359
-      tachi.sweep_14: 34314861
-      tachi.sweep_15: -136474957
-      tachi.sweep_16: 1490501541
-      tachi.sweep_17: -1565028754
-      tachi.sweep_18: -1282421783
-      tachi.sweep_19: -561956273
-      tachi.sweep_20: 1798606466
-      tachi.sweep_21: -405792589
-      tachi.sweep_22: -474102866
-      tachi.sweep_23: -803972602
-      tachi.sweep_24: -1855128967
-      tachi.sweep_25: -1811339601
-      tachi.sweep_26: 149018051
-      tachi.sweep_27: -1608683613
-      tachi.sweep_28: -74009844
-      tachi.sweep_29: -357059216
-      tachi.sweep_30: 1144756167
-      tachi.sweep_31: -1546606565
-      tachi.sweep_32: -856712267
+      tachi.sweep_14: 1979328545
+      tachi.sweep_15: 508148610
+      tachi.sweep_16: -610684039
+      tachi.sweep_17: -1075128559
+      tachi.sweep_18: 1080357672
+      tachi.sweep_19: -1198855542
+      tachi.sweep_20: -893958109
+      tachi.sweep_21: -596558105
+      tachi.sweep_22: -1714870355
+      tachi.sweep_23: -1049984979
+      tachi.sweep_24: 19518007
+      tachi.sweep_25: -195112344
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

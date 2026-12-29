@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: iwakudaki.ironRam_00
       rect:
         serializedVersion: 2
-        x: 876
-        y: 440
-        width: 420
-        height: 444
+        x: 672
+        y: 2
+        width: 210
+        height: 222
       alignment: 9
       pivot: {x: 0.54761904, y: 0.013063063}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: iwakudaki.ironRam_01
       rect:
         serializedVersion: 2
-        x: 1300
-        y: 440
-        width: 412
-        height: 444
+        x: 1098
+        y: 2
+        width: 206
+        height: 222
       alignment: 9
       pivot: {x: 0.5752427, y: 0.0063063065}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: iwakudaki.ironRam_02
       rect:
         serializedVersion: 2
-        x: 3028
-        y: 444
-        width: 396
-        height: 440
+        x: 1946
+        y: 2
+        width: 196
+        height: 218
       alignment: 9
-      pivot: {x: 0.6111111, y: 0.013181818}
+      pivot: {x: 0.63265306, y: 0.013302753}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: iwakudaki.ironRam_03
       rect:
         serializedVersion: 2
-        x: 4660
-        y: 448
-        width: 392
-        height: 436
+        x: 2
+        y: 230
+        width: 188
+        height: 218
       alignment: 9
-      pivot: {x: 0.63265306, y: 0.013302753}
+      pivot: {x: 0.6569149, y: 0.008715596}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: iwakudaki.ironRam_04
       rect:
         serializedVersion: 2
-        x: 5056
-        y: 448
-        width: 376
-        height: 436
+        x: 194
+        y: 230
+        width: 188
+        height: 218
       alignment: 9
-      pivot: {x: 0.6569149, y: 0.008715596}
+      pivot: {x: 0.65425533, y: 0.006422018}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: iwakudaki.ironRam_05
       rect:
         serializedVersion: 2
-        x: 5436
-        y: 448
-        width: 376
-        height: 436
+        x: 1526
+        y: 2
+        width: 196
+        height: 220
       alignment: 9
-      pivot: {x: 0.65425533, y: 0.006422018}
+      pivot: {x: 0.625, y: 0.010909091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: iwakudaki.ironRam_06
       rect:
         serializedVersion: 2
-        x: 3428
-        y: 444
-        width: 392
-        height: 440
+        x: 886
+        y: 2
+        width: 208
+        height: 222
       alignment: 9
-      pivot: {x: 0.625, y: 0.010909091}
+      pivot: {x: 0.59375, y: 0.013063063}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: iwakudaki.ironRam_07
       rect:
         serializedVersion: 2
-        x: 3824
-        y: 444
-        width: 400
-        height: 440
+        x: 452
+        y: 2
+        width: 216
+        height: 222
       alignment: 9
-      pivot: {x: 0.615, y: 0.0063636363}
+      pivot: {x: 0.5763889, y: 0.008558558}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: iwakudaki.ironRam_08
       rect:
         serializedVersion: 2
-        x: 1716
-        y: 440
-        width: 416
-        height: 444
+        x: 222
+        y: 2
+        width: 226
+        height: 222
       alignment: 9
-      pivot: {x: 0.59375, y: 0.013063063}
+      pivot: {x: 0.5553097, y: 0.008558558}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: iwakudaki.ironRam_09
       rect:
         serializedVersion: 2
-        x: 2136
-        y: 440
-        width: 432
-        height: 444
+        x: 386
+        y: 230
+        width: 274
+        height: 216
       alignment: 9
-      pivot: {x: 0.5763889, y: 0.008558558}
+      pivot: {x: 0.46350366, y: 0.013425926}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: iwakudaki.ironRam_10
       rect:
         serializedVersion: 2
-        x: 2572
-        y: 440
-        width: 452
-        height: 444
+        x: 1820
+        y: 452
+        width: 290
+        height: 202
       alignment: 9
-      pivot: {x: 0.5553097, y: 0.008558558}
+      pivot: {x: 0.37413794, y: 0.006930693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: iwakudaki.ironRam_11
       rect:
         serializedVersion: 2
-        x: 6252
+        x: 1540
         y: 452
-        width: 548
-        height: 432
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.46350366, y: 0.013425926}
+      pivot: {x: 0.38768116, y: 0.011650485}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: iwakudaki.ironRam_12
       rect:
         serializedVersion: 2
-        x: 7464
-        y: 36
-        width: 616
-        height: 396
+        x: 1266
+        y: 452
+        width: 270
+        height: 208
       alignment: 9
-      pivot: {x: 0.37987012, y: 0.009595959}
+      pivot: {x: 0.39444444, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: iwakudaki.ironRam_13
       rect:
         serializedVersion: 2
-        x: 6880
-        y: 28
-        width: 580
-        height: 404
+        x: 232
+        y: 452
+        width: 260
+        height: 210
       alignment: 9
-      pivot: {x: 0.37413794, y: 0.006930693}
+      pivot: {x: 0.4076923, y: 0.013809524}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,98 +436,10 @@ TextureImporter:
       name: iwakudaki.ironRam_14
       rect:
         serializedVersion: 2
-        x: 6324
-        y: 20
-        width: 552
-        height: 412
-      alignment: 9
-      pivot: {x: 0.38768116, y: 0.011650485}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a3b56ae519bc43c4cbac2b1e01c2fe39
-      internalID: -379838097
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.ironRam_15
-      rect:
-        serializedVersion: 2
-        x: 5780
-        y: 16
-        width: 540
-        height: 416
-      alignment: 9
-      pivot: {x: 0.39444444, y: 0.011538462}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9bc7d6affb140c748b53e25f6ec484b2
-      internalID: -1982936892
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.ironRam_16
-      rect:
-        serializedVersion: 2
-        x: 3212
-        y: 12
-        width: 520
-        height: 420
-      alignment: 9
-      pivot: {x: 0.4076923, y: 0.013809524}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 248ac61b0ebc37f41ad6b4763d2d0bb3
-      internalID: 582062564
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.ironRam_17
-      rect:
-        serializedVersion: 2
-        x: 3736
-        y: 12
-        width: 512
-        height: 420
-      alignment: 9
-      pivot: {x: 0.41796875, y: 0.011428571}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b24f3a548f0adf741857654b391ad796
-      internalID: 1528623345
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.ironRam_18
-      rect:
-        serializedVersion: 2
-        x: 4252
-        y: 12
-        width: 504
-        height: 420
+        x: 760
+        y: 452
+        width: 252
+        height: 210
       alignment: 9
       pivot: {x: 0.4265873, y: 0.011428571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3933d892c4b2c3e4cb8cb661543cc01d
-      internalID: -106223966
+      spriteID: 8b0f753969139434e8ae575405e379a8
+      internalID: -1588997176
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_19
+      name: iwakudaki.ironRam_15
       rect:
         serializedVersion: 2
-        x: 4760
-        y: 12
-        width: 492
-        height: 420
+        x: 1016
+        y: 452
+        width: 246
+        height: 210
       alignment: 9
       pivot: {x: 0.44715446, y: 0.013809524}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2fb2b8bb4054ffa48ad3300265eecc24
-      internalID: 1606911376
+      spriteID: f5ef91711b645ff4b99e916abc5153a1
+      internalID: -974593754
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_20
+      name: iwakudaki.ironRam_16
       rect:
         serializedVersion: 2
-        x: 1708
-        y: 8
-        width: 504
-        height: 424
+        x: 1820
+        y: 230
+        width: 252
+        height: 212
       alignment: 9
       pivot: {x: 0.44642857, y: 0.0136792455}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 823bd91a56321374fb0926688b7cb254
-      internalID: -1602739578
+      spriteID: 46cd5bbaa131f634c94350f7d16d9be5
+      internalID: 1964907583
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_21
+      name: iwakudaki.ironRam_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 532
-        height: 428
+        x: 882
+        y: 230
+        width: 266
+        height: 214
       alignment: 9
       pivot: {x: 0.43609023, y: 0.006542056}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b4c9f786d782f2a43b446f9af46f1206
-      internalID: -1475599574
+      spriteID: 8afd0692ff7ac5545a41f309d3f5e93d
+      internalID: 1733938283
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_22
+      name: iwakudaki.ironRam_18
       rect:
         serializedVersion: 2
-        x: 6804
-        y: 452
-        width: 548
-        height: 432
-      alignment: 9
-      pivot: {x: 0.43248177, y: 0.013425926}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 182526b622d5cf643b98ae2e64774013
-      internalID: 933445974
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.ironRam_23
-      rect:
-        serializedVersion: 2
-        x: 2216
-        y: 8
-        width: 536
-        height: 424
+        x: 1548
+        y: 230
+        width: 268
+        height: 212
       alignment: 9
       pivot: {x: 0.44402984, y: 0.0066037737}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5205ed75e697c124387eb54abb5f0e35
-      internalID: 1535507579
+      spriteID: 0d60c2f869cda9a47a82849cb688fb02
+      internalID: -718546370
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_24
+      name: iwakudaki.ironRam_19
       rect:
         serializedVersion: 2
-        x: 5256
-        y: 12
-        width: 520
-        height: 420
+        x: 496
+        y: 452
+        width: 260
+        height: 210
       alignment: 9
       pivot: {x: 0.45576924, y: 0.009047619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3f27d3dd9d939e4db7e270c3a310ac8
-      internalID: -1181420039
+      spriteID: 1266ed0b49f57e144954eef03960f092
+      internalID: 2092907182
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_25
+      name: iwakudaki.ironRam_20
       rect:
         serializedVersion: 2
-        x: 2756
-        y: 8
-        width: 452
-        height: 424
+        x: 2
+        y: 452
+        width: 226
+        height: 212
       alignment: 9
       pivot: {x: 0.51106197, y: 0.008962264}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f39f0721f58f7704baa736ad59e00861
-      internalID: 854889854
+      spriteID: 75a03c53f800a014bb643c46a2c9eab0
+      internalID: -1956410295
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_26
+      name: iwakudaki.ironRam_21
       rect:
         serializedVersion: 2
-        x: 540
-        y: 4
-        width: 356
-        height: 428
+        x: 1366
+        y: 230
+        width: 178
+        height: 214
       alignment: 9
       pivot: {x: 0.64325845, y: 0.006542056}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 777c61d3f43551b4791a14fe6d3dfff6
-      internalID: -1750262703
+      spriteID: b9b9a03826df36942b63306827f2eb7a
+      internalID: 745744349
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_27
+      name: iwakudaki.ironRam_22
       rect:
         serializedVersion: 2
-        x: 900
-        y: 4
-        width: 380
-        height: 428
-      alignment: 9
-      pivot: {x: 0.6052632, y: 0.011214953}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5b4d5675e56da4646b3505e20e71fa17
-      internalID: -1538519951
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.ironRam_28
-      rect:
-        serializedVersion: 2
-        x: 1284
-        y: 4
-        width: 420
-        height: 428
+        x: 1152
+        y: 230
+        width: 210
+        height: 214
       alignment: 9
       pivot: {x: 0.54761904, y: 0.011214953}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a4f6d38d9abbe3f4d80873b3573a8497
-      internalID: -772475505
+      spriteID: 4789f280846ea1544a66c5e8f9849e8c
+      internalID: 320028327
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_29
+      name: iwakudaki.ironRam_23
       rect:
         serializedVersion: 2
-        x: 7356
-        y: 452
-        width: 428
-        height: 432
+        x: 664
+        y: 230
+        width: 214
+        height: 216
       alignment: 9
       pivot: {x: 0.5373832, y: 0.013425926}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98c32cc3b16557347b248287ed186274
-      internalID: 999642355
+      spriteID: ee53ca472323cce43ba03b98d6ed1e03
+      internalID: 2100139734
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_30
+      name: iwakudaki.ironRam_24
       rect:
         serializedVersion: 2
-        x: 5816
-        y: 448
-        width: 432
-        height: 436
+        x: 1726
+        y: 2
+        width: 216
+        height: 218
       alignment: 9
       pivot: {x: 0.5300926, y: 0.008715596}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 638d0debc548f7043a0bd615fefb036d
-      internalID: -1111960982
+      spriteID: 8e4af73ff7f57aa45887f9ce6812ce99
+      internalID: 1457898096
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_31
+      name: iwakudaki.ironRam_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 436
-        width: 432
-        height: 448
+        x: 2
+        y: 2
+        width: 216
+        height: 224
       alignment: 9
       pivot: {x: 0.5277778, y: 0.012946429}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ff737b9dfadf94449afaa644dc77c7d
-      internalID: 1996696711
+      spriteID: 8601d813ed5693842b1bfc336d86bff6
+      internalID: -6941206
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.ironRam_32
+      name: iwakudaki.ironRam_26
       rect:
         serializedVersion: 2
-        x: 440
-        y: 436
-        width: 432
-        height: 448
-      alignment: 9
-      pivot: {x: 0.525463, y: 0.012946429}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d3752423337a08c4cb9ba55332300423
-      internalID: -545291867
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.ironRam_33
-      rect:
-        serializedVersion: 2
-        x: 4228
-        y: 444
-        width: 428
-        height: 440
+        x: 1308
+        y: 2
+        width: 214
+        height: 220
       alignment: 9
       pivot: {x: 0.5303738, y: 0.008636364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,8 +712,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b2604b5c6e05074183fd56b0ea63847
-      internalID: -10359319
+      spriteID: 6bbbac184636c2941a897115d145c912
+      internalID: 1086776330
       vertices: []
       indices: 
       edges: []
@@ -887,26 +746,19 @@ TextureImporter:
       iwakudaki.ironRam_11: 661045961
       iwakudaki.ironRam_12: 774364995
       iwakudaki.ironRam_13: 1785286055
-      iwakudaki.ironRam_14: -379838097
-      iwakudaki.ironRam_15: -1982936892
-      iwakudaki.ironRam_16: 582062564
-      iwakudaki.ironRam_17: 1528623345
-      iwakudaki.ironRam_18: -106223966
-      iwakudaki.ironRam_19: 1606911376
-      iwakudaki.ironRam_20: -1602739578
-      iwakudaki.ironRam_21: -1475599574
-      iwakudaki.ironRam_22: 933445974
-      iwakudaki.ironRam_23: 1535507579
-      iwakudaki.ironRam_24: -1181420039
-      iwakudaki.ironRam_25: 854889854
-      iwakudaki.ironRam_26: -1750262703
-      iwakudaki.ironRam_27: -1538519951
-      iwakudaki.ironRam_28: -772475505
-      iwakudaki.ironRam_29: 999642355
-      iwakudaki.ironRam_30: -1111960982
-      iwakudaki.ironRam_31: 1996696711
-      iwakudaki.ironRam_32: -545291867
-      iwakudaki.ironRam_33: -10359319
+      iwakudaki.ironRam_14: -1588997176
+      iwakudaki.ironRam_15: -974593754
+      iwakudaki.ironRam_16: 1964907583
+      iwakudaki.ironRam_17: 1733938283
+      iwakudaki.ironRam_18: -718546370
+      iwakudaki.ironRam_19: 2092907182
+      iwakudaki.ironRam_20: -1956410295
+      iwakudaki.ironRam_21: 745744349
+      iwakudaki.ironRam_22: 320028327
+      iwakudaki.ironRam_23: 2100139734
+      iwakudaki.ironRam_24: 1457898096
+      iwakudaki.ironRam_25: -6941206
+      iwakudaki.ironRam_26: 1086776330
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

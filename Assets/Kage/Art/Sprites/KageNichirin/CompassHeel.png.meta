@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: CompassHeel_00
       rect:
         serializedVersion: 2
-        x: 404
-        y: 1864
-        width: 436
-        height: 600
+        x: 204
+        y: 2
+        width: 218
+        height: 300
       alignment: 9
       pivot: {x: 0.60779816, y: 0.008833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: CompassHeel_01
       rect:
         serializedVersion: 2
-        x: 904
-        y: 824
-        width: 468
-        height: 488
+        x: 694
+        y: 308
+        width: 234
+        height: 244
       alignment: 9
       pivot: {x: 0.6388889, y: 0.008811476}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: CompassHeel_02
       rect:
         serializedVersion: 2
-        x: 2460
-        y: 1924
-        width: 456
-        height: 540
+        x: 1036
+        y: 2
+        width: 226
+        height: 270
       alignment: 9
-      pivot: {x: 0.69078946, y: 0.007962963}
+      pivot: {x: 0.7256637, y: 0.011666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: CompassHeel_03
       rect:
         serializedVersion: 2
-        x: 2920
-        y: 1924
-        width: 452
-        height: 540
+        x: 1684
+        y: 2
+        width: 230
+        height: 262
       alignment: 9
-      pivot: {x: 0.7256637, y: 0.011666667}
+      pivot: {x: 0.7478261, y: 0.010114504}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: CompassHeel_04
       rect:
         serializedVersion: 2
-        x: 832
-        y: 1332
-        width: 460
-        height: 524
+        x: 932
+        y: 308
+        width: 246
+        height: 242
       alignment: 9
-      pivot: {x: 0.7478261, y: 0.010114504}
+      pivot: {x: 0.77642274, y: 0.008884298}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: CompassHeel_05
       rect:
         serializedVersion: 2
-        x: 1376
-        y: 828
-        width: 492
-        height: 484
+        x: 1666
+        y: 308
+        width: 258
+        height: 222
       alignment: 9
-      pivot: {x: 0.77642274, y: 0.008884298}
+      pivot: {x: 0.74418604, y: 0.0074324324}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: CompassHeel_06
       rect:
         serializedVersion: 2
-        x: 2832
-        y: 868
-        width: 516
-        height: 444
+        x: 2
+        y: 566
+        width: 282
+        height: 200
       alignment: 9
-      pivot: {x: 0.74418604, y: 0.0074324324}
+      pivot: {x: 0.66312057, y: 0.01325}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: CompassHeel_07
       rect:
         serializedVersion: 2
-        x: 540
-        y: 392
-        width: 564
-        height: 420
+        x: 288
+        y: 566
+        width: 272
+        height: 194
       alignment: 9
-      pivot: {x: 0.69148934, y: 0.012619047}
+      pivot: {x: 0.6378676, y: 0.011082474}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: CompassHeel_08
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 412
-        width: 564
-        height: 400
+        x: 852
+        y: 566
+        width: 272
+        height: 190
       alignment: 9
-      pivot: {x: 0.66312057, y: 0.01325}
+      pivot: {x: 0.5955882, y: 0.0086842105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: CompassHeel_09
       rect:
         serializedVersion: 2
-        x: 2236
-        y: 424
-        width: 544
-        height: 388
+        x: 1418
+        y: 566
+        width: 290
+        height: 186
       alignment: 9
-      pivot: {x: 0.6378676, y: 0.011082474}
+      pivot: {x: 0.5241379, y: 0.01155914}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: CompassHeel_10
       rect:
         serializedVersion: 2
-        x: 2784
-        y: 432
-        width: 544
-        height: 380
+        x: 1712
+        y: 566
+        width: 288
+        height: 186
       alignment: 9
-      pivot: {x: 0.5955882, y: 0.0086842105}
+      pivot: {x: 0.5225694, y: 0.008870968}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: CompassHeel_11
       rect:
         serializedVersion: 2
-        x: 576
-        y: 8
-        width: 572
-        height: 376
+        x: 1128
+        y: 566
+        width: 286
+        height: 188
       alignment: 9
-      pivot: {x: 0.548951, y: 0.008776596}
+      pivot: {x: 0.5192308, y: 0.014095745}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: CompassHeel_12
       rect:
         serializedVersion: 2
-        x: 1728
-        y: 12
-        width: 580
-        height: 372
+        x: 564
+        y: 566
+        width: 284
+        height: 190
       alignment: 9
-      pivot: {x: 0.5241379, y: 0.01155914}
+      pivot: {x: 0.51584506, y: 0.0086842105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: CompassHeel_13
       rect:
         serializedVersion: 2
-        x: 2312
-        y: 12
-        width: 576
-        height: 372
+        x: 1928
+        y: 308
+        width: 266
+        height: 212
       alignment: 9
-      pivot: {x: 0.5225694, y: 0.008870968}
+      pivot: {x: 0.5056391, y: 0.014858491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,98 +436,10 @@ TextureImporter:
       name: CompassHeel_14
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 8
-        width: 572
-        height: 376
-      alignment: 9
-      pivot: {x: 0.5192308, y: 0.014095745}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c67984aa1ebac8840ad623078b7db38d
-      internalID: -199846339
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CompassHeel_15
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 568
-        height: 380
-      alignment: 9
-      pivot: {x: 0.51584506, y: 0.0086842105}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2caa81165689fe04491da0df357e1d23
-      internalID: 1834945192
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CompassHeel_16
-      rect:
-        serializedVersion: 2
-        x: 1676
-        y: 416
-        width: 556
-        height: 396
-      alignment: 9
-      pivot: {x: 0.51258993, y: 0.010858586}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2d03964eb77dc614aa746d0a77dea8dc
-      internalID: 201928124
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CompassHeel_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 388
-        width: 532
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5056391, y: 0.014858491}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ad6dfd02743642b4f9b3156b6b065ec4
-      internalID: -311204544
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CompassHeel_18
-      rect:
-        serializedVersion: 2
-        x: 2320
-        y: 856
-        width: 508
-        height: 456
+        x: 1408
+        y: 308
+        width: 254
+        height: 228
       alignment: 9
       pivot: {x: 0.515748, y: 0.009429825}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 21c9525d31408f545a3c041189a96c8f
-      internalID: -1273351656
+      spriteID: 0b177bbe3db8fab45b4e96f0c27cce43
+      internalID: 1997754470
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CompassHeel_19
+      name: CompassHeel_15
       rect:
         serializedVersion: 2
-        x: 2608
-        y: 1360
-        width: 464
-        height: 496
+        x: 230
+        y: 308
+        width: 232
+        height: 248
       alignment: 9
       pivot: {x: 0.5344828, y: 0.008669355}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 232605b637b8af24d855ff9311a79a7f
-      internalID: -549852775
+      spriteID: ba4accc2d624c194792e1fda531b6feb
+      internalID: -963301924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CompassHeel_20
+      name: CompassHeel_16
       rect:
         serializedVersion: 2
-        x: 2156
-        y: 1348
-        width: 448
-        height: 508
+        x: 2
+        y: 308
+        width: 224
+        height: 254
       alignment: 9
       pivot: {x: 0.4799107, y: 0.012401575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5facbaf9223a84e4e89e663bafba4b10
-      internalID: -560047841
+      spriteID: 04a432565059c59449df80d246ea786f
+      internalID: 1548417909
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CompassHeel_21
+      name: CompassHeel_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 816
-        width: 444
-        height: 496
-      alignment: 9
-      pivot: {x: 0.4436937, y: 0.008669355}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 844438233927d1748b13e79b2d0a60bd
-      internalID: 494242121
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CompassHeel_22
-      rect:
-        serializedVersion: 2
-        x: 1872
-        y: 828
-        width: 444
-        height: 484
+        x: 1182
+        y: 308
+        width: 222
+        height: 242
       alignment: 9
       pivot: {x: 0.4189189, y: 0.006818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a741250a84d6354e9c943ee1244ab81
-      internalID: 587877916
+      spriteID: 2b1118f060c9a014ab485e71152ef3ac
+      internalID: 364097471
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CompassHeel_23
+      name: CompassHeel_18
       rect:
         serializedVersion: 2
-        x: 452
-        y: 816
-        width: 448
-        height: 496
+        x: 466
+        y: 308
+        width: 224
+        height: 248
       alignment: 9
       pivot: {x: 0.42410713, y: 0.008669355}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5b7a2e2f4f53ed4fb9673dd53e541ba
-      internalID: -1871945349
+      spriteID: e7948b36ebdafb449865f1df85ce206a
+      internalID: 1918830693
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CompassHeel_24
+      name: CompassHeel_19
       rect:
         serializedVersion: 2
-        x: 1724
-        y: 1344
-        width: 428
-        height: 512
+        x: 1918
+        y: 2
+        width: 214
+        height: 256
       alignment: 9
       pivot: {x: 0.41588786, y: 0.008398438}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b3b4da953db24a449881fd9312a542c
-      internalID: 597516839
+      spriteID: 13c5450cfdfd1524685b66f51860a5b5
+      internalID: -769534835
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CompassHeel_25
+      name: CompassHeel_20
       rect:
         serializedVersion: 2
-        x: 1296
-        y: 1332
-        width: 424
-        height: 524
-      alignment: 9
-      pivot: {x: 0.4504717, y: 0.0120229}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 07f0da6318d9a234fa778536614f4803
-      internalID: -288804292
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CompassHeel_26
-      rect:
-        serializedVersion: 2
-        x: 412
-        y: 1320
-        width: 416
-        height: 536
+        x: 1472
+        y: 2
+        width: 208
+        height: 268
       alignment: 9
       pivot: {x: 0.49519232, y: 0.008022388}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d51ec8d5b585574686ca267ac058377
-      internalID: -1267178060
+      spriteID: ebebeca70558e044ebfb771ac271519f
+      internalID: 747521516
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CompassHeel_27
+      name: CompassHeel_21
       rect:
         serializedVersion: 2
-        x: 1656
-        y: 1916
-        width: 396
-        height: 548
+        x: 834
+        y: 2
+        width: 198
+        height: 274
       alignment: 9
       pivot: {x: 0.540404, y: 0.01149635}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 667d92ca188d0c745b423d6ca6c0eed5
-      internalID: -1634811980
+      spriteID: 843d5174389c8784189797f1f9fd7572
+      internalID: 1485532361
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CompassHeel_28
+      name: CompassHeel_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1316
-        width: 404
-        height: 540
+        x: 1266
+        y: 2
+        width: 202
+        height: 270
       alignment: 9
       pivot: {x: 0.5371287, y: 0.007962963}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f223bff4b7be7c149a79dbd2cb86ea25
-      internalID: -2022973983
+      spriteID: 54fb808e27f0bc948b59c0e344d16e97
+      internalID: -14427673
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CompassHeel_29
+      name: CompassHeel_23
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 1916
-        width: 400
-        height: 548
+        x: 630
+        y: 2
+        width: 200
+        height: 274
       alignment: 9
       pivot: {x: 0.5425, y: 0.006021898}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6febab417d3344d4791f90ff3fd18edf
-      internalID: 628316521
+      spriteID: 2c0f78e8d059fcc47bbe7dd6716793a8
+      internalID: -1812931525
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CompassHeel_30
+      name: CompassHeel_24
       rect:
         serializedVersion: 2
-        x: 1248
-        y: 1884
-        width: 404
-        height: 580
-      alignment: 9
-      pivot: {x: 0.5569307, y: 0.009137931}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1f8cf60abe90b0d4c80a59a3faf83c89
-      internalID: -1880697595
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CompassHeel_31
-      rect:
-        serializedVersion: 2
-        x: 844
-        y: 1864
-        width: 400
-        height: 600
+        x: 426
+        y: 2
+        width: 200
+        height: 300
       alignment: 9
       pivot: {x: 0.59, y: 0.008833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e0ce57cd4452274ba8fe8dd2f47e74c
-      internalID: -2122288376
+      spriteID: 58f81990b49bbe04b85fe4bb66995383
+      internalID: -1771364717
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CompassHeel_32
+      name: CompassHeel_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1860
-        width: 396
-        height: 604
+        x: 2
+        y: 2
+        width: 198
+        height: 302
       alignment: 9
       pivot: {x: 0.6212121, y: 0.005463576}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,8 +690,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06b6636c2f83b774882fc16f6b3a5643
-      internalID: 1620638796
+      spriteID: 03c00ebac22ee19469f5c34e88d317cf
+      internalID: -169283718
       vertices: []
       indices: 
       edges: []
@@ -865,25 +724,18 @@ TextureImporter:
       CompassHeel_11: 1036082829
       CompassHeel_12: 917470783
       CompassHeel_13: -710049135
-      CompassHeel_14: -199846339
-      CompassHeel_15: 1834945192
-      CompassHeel_16: 201928124
-      CompassHeel_17: -311204544
-      CompassHeel_18: -1273351656
-      CompassHeel_19: -549852775
-      CompassHeel_20: -560047841
-      CompassHeel_21: 494242121
-      CompassHeel_22: 587877916
-      CompassHeel_23: -1871945349
-      CompassHeel_24: 597516839
-      CompassHeel_25: -288804292
-      CompassHeel_26: -1267178060
-      CompassHeel_27: -1634811980
-      CompassHeel_28: -2022973983
-      CompassHeel_29: 628316521
-      CompassHeel_30: -1880697595
-      CompassHeel_31: -2122288376
-      CompassHeel_32: 1620638796
+      CompassHeel_14: 1997754470
+      CompassHeel_15: -963301924
+      CompassHeel_16: 1548417909
+      CompassHeel_17: 364097471
+      CompassHeel_18: 1918830693
+      CompassHeel_19: -769534835
+      CompassHeel_20: 747521516
+      CompassHeel_21: 1485532361
+      CompassHeel_22: -14427673
+      CompassHeel_23: -1812931525
+      CompassHeel_24: -1771364717
+      CompassHeel_25: -169283718
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

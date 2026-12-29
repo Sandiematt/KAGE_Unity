@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.tether_00
       rect:
         serializedVersion: 2
-        x: 3008
-        y: 2416
-        width: 412
-        height: 516
+        x: 2
+        y: 680
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.5946602, y: 0.006395349}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.tether_01
       rect:
         serializedVersion: 2
-        x: 428
-        y: 1868
-        width: 416
-        height: 508
+        x: 1074
+        y: 680
+        width: 208
+        height: 254
       alignment: 9
       pivot: {x: 0.6057692, y: 0.012401575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.tether_02
       rect:
         serializedVersion: 2
-        x: 3424
-        y: 2420
-        width: 412
-        height: 512
+        x: 642
+        y: 680
+        width: 206
+        height: 256
       alignment: 9
       pivot: {x: 0.61650485, y: 0.010351563}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: chain.tether_03
       rect:
         serializedVersion: 2
-        x: 3840
-        y: 2420
-        width: 424
-        height: 512
+        x: 212
+        y: 680
+        width: 212
+        height: 256
       alignment: 9
       pivot: {x: 0.6367925, y: 0.012304688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: chain.tether_04
       rect:
         serializedVersion: 2
-        x: 2060
-        y: 3056
-        width: 436
-        height: 624
+        x: 766
+        y: 2
+        width: 218
+        height: 312
       alignment: 9
       pivot: {x: 0.63990825, y: 0.010096154}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: chain.tether_05
       rect:
         serializedVersion: 2
-        x: 1004
-        y: 2976
-        width: 444
-        height: 704
+        x: 234
+        y: 2
+        width: 222
+        height: 352
       alignment: 9
       pivot: {x: 0.6486486, y: 0.006107955}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: chain.tether_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2936
-        width: 456
-        height: 744
+        x: 2
+        y: 2
+        width: 228
+        height: 372
       alignment: 9
       pivot: {x: 0.64912283, y: 0.00577957}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,12 +282,12 @@ TextureImporter:
       name: chain.tether_07
       rect:
         serializedVersion: 2
-        x: 464
-        y: 2952
-        width: 536
-        height: 728
+        x: 2
+        y: 1638
+        width: 412
+        height: 194
       alignment: 9
-      pivot: {x: 0.5597015, y: 0.0059065935}
+      pivot: {x: 0.34101942, y: 0.008505154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: chain.tether_08
       rect:
         serializedVersion: 2
-        x: 1996
-        y: 996
-        width: 824
-        height: 388
+        x: 2
+        y: 1836
+        width: 420
+        height: 166
       alignment: 9
-      pivot: {x: 0.34101942, y: 0.008505154}
+      pivot: {x: 0.35238096, y: 0.018975904}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: chain.tether_09
       rect:
         serializedVersion: 2
-        x: 504
-        y: 636
-        width: 840
-        height: 332
+        x: 878
+        y: 1836
+        width: 422
+        height: 160
       alignment: 9
-      pivot: {x: 0.35238096, y: 0.018975904}
+      pivot: {x: 0.35545024, y: 0.0259375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: chain.tether_10
       rect:
         serializedVersion: 2
-        x: 2248
-        y: 648
-        width: 844
-        height: 320
+        x: 442
+        y: 2006
+        width: 426
+        height: 146
       alignment: 9
-      pivot: {x: 0.35545024, y: 0.0259375}
+      pivot: {x: 0.35798123, y: 0.018150685}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: chain.tether_11
       rect:
         serializedVersion: 2
-        x: 3096
-        y: 664
-        width: 848
-        height: 304
+        x: 2
+        y: 2162
+        width: 426
+        height: 142
       alignment: 9
-      pivot: {x: 0.3573113, y: 0.017434211}
+      pivot: {x: 0.36150235, y: 0.022183098}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: chain.tether_12
       rect:
         serializedVersion: 2
-        x: 2264
-        y: 300
-        width: 852
-        height: 292
+        x: 2
+        y: 2006
+        width: 436
+        height: 152
       alignment: 9
-      pivot: {x: 0.35798123, y: 0.018150685}
+      pivot: {x: 0.3738532, y: 0.020723684}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: chain.tether_13
       rect:
         serializedVersion: 2
-        x: 3588
-        y: 308
-        width: 852
-        height: 284
+        x: 426
+        y: 1836
+        width: 448
+        height: 164
       alignment: 9
-      pivot: {x: 0.36150235, y: 0.022183098}
+      pivot: {x: 0.38950893, y: 0.016158536}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: chain.tether_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 288
-        width: 872
-        height: 304
+        x: 432
+        y: 2162
+        width: 418
+        height: 140
       alignment: 9
-      pivot: {x: 0.3738532, y: 0.020723684}
+      pivot: {x: 0.34688994, y: 0.0225}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: chain.tether_15
       rect:
         serializedVersion: 2
-        x: 1348
-        y: 640
-        width: 896
-        height: 328
+        x: 654
+        y: 1638
+        width: 412
+        height: 188
       alignment: 9
-      pivot: {x: 0.38950893, y: 0.016158536}
+      pivot: {x: 0.36286408, y: 0.05930851}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: chain.tether_16
       rect:
         serializedVersion: 2
-        x: 880
-        y: 288
-        width: 856
-        height: 304
+        x: 832
+        y: 1424
+        width: 404
+        height: 198
       alignment: 9
-      pivot: {x: 0.36448598, y: 0.024013158}
+      pivot: {x: 0.37623763, y: 0.01590909}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: chain.tether_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 836
-        height: 280
+        x: 504
+        y: 942
+        width: 394
+        height: 238
       alignment: 9
-      pivot: {x: 0.34688994, y: 0.0225}
+      pivot: {x: 0.38451776, y: 0.011134454}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: chain.tether_18
       rect:
         serializedVersion: 2
-        x: 3292
-        y: 1008
-        width: 824
-        height: 376
+        x: 306
+        y: 378
+        width: 338
+        height: 284
       alignment: 9
-      pivot: {x: 0.36286408, y: 0.05930851}
+      pivot: {x: 0.35798818, y: 0.009330986}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: chain.tether_19
       rect:
         serializedVersion: 2
-        x: 1184
-        y: 988
-        width: 808
-        height: 396
+        x: 988
+        y: 2
+        width: 320
+        height: 304
       alignment: 9
-      pivot: {x: 0.37623763, y: 0.01590909}
+      pivot: {x: 0.35625, y: 0.010361842}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: chain.tether_20
       rect:
         serializedVersion: 2
-        x: 2736
-        y: 1900
-        width: 788
-        height: 476
+        x: 460
+        y: 2
+        width: 302
+        height: 318
       alignment: 9
-      pivot: {x: 0.38451776, y: 0.011134454}
+      pivot: {x: 0.4321192, y: 0.013050314}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: chain.tether_21
       rect:
         serializedVersion: 2
-        x: 2268
-        y: 2408
-        width: 736
-        height: 524
+        x: 2
+        y: 942
+        width: 268
+        height: 242
       alignment: 9
-      pivot: {x: 0.3763587, y: 0.015839694}
+      pivot: {x: 0.4067164, y: 0.004752066}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: chain.tether_22
       rect:
         serializedVersion: 2
-        x: 3748
-        y: 3112
-        width: 676
-        height: 568
+        x: 918
+        y: 378
+        width: 264
+        height: 274
       alignment: 9
-      pivot: {x: 0.35798818, y: 0.009330986}
+      pivot: {x: 0.5719697, y: 0.0023722628}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: chain.tether_23
       rect:
         serializedVersion: 2
-        x: 2500
-        y: 3072
-        width: 640
-        height: 608
+        x: 648
+        y: 378
+        width: 266
+        height: 276
       alignment: 9
-      pivot: {x: 0.35625, y: 0.010361842}
+      pivot: {x: 0.80075186, y: 0.0059782607}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: chain.tether_24
       rect:
         serializedVersion: 2
-        x: 1452
-        y: 3044
-        width: 604
-        height: 636
+        x: 812
+        y: 1188
+        width: 254
+        height: 218
       alignment: 9
-      pivot: {x: 0.4321192, y: 0.013050314}
+      pivot: {x: 0.7519685, y: -0.178211}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: chain.tether_25
       rect:
         serializedVersion: 2
-        x: 540
-        y: 2384
-        width: 548
-        height: 548
+        x: 2
+        y: 378
+        width: 300
+        height: 298
       alignment: 9
-      pivot: {x: 0.4689781, y: 0.007846715}
+      pivot: {x: 0.66333336, y: -0.10352349}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,142 +700,10 @@ TextureImporter:
       name: chain.tether_26
       rect:
         serializedVersion: 2
-        x: 1740
-        y: 1892
-        width: 536
-        height: 484
-      alignment: 9
-      pivot: {x: 0.4067164, y: 0.004752066}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 31840f212877f904cb1d7a69488aeaa3
-      internalID: 1260524525
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.tether_27
-      rect:
-        serializedVersion: 2
-        x: 1092
-        y: 2384
-        width: 528
-        height: 548
-      alignment: 9
-      pivot: {x: 0.5719697, y: 0.0023722628}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d9daf0753af746458b0d6929ab5fac1
-      internalID: 1613089213
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.tether_28
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2380
-        width: 532
-        height: 552
-      alignment: 9
-      pivot: {x: 0.80075186, y: 0.0059782607}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 03958c9eb2f541748a7e77d1332cf396
-      internalID: -596750344
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.tether_29
-      rect:
-        serializedVersion: 2
-        x: 2660
-        y: 1424
-        width: 508
-        height: 436
-      alignment: 9
-      pivot: {x: 0.7519685, y: -0.178211}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 760e53e347d3bda438f40bc873445f4b
-      internalID: -915583305
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.tether_30
-      rect:
-        serializedVersion: 2
-        x: 3144
-        y: 3084
-        width: 600
-        height: 596
-      alignment: 9
-      pivot: {x: 0.66333336, y: -0.10352349}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 203d72f078e798c4ebaf60317ef4cafc
-      internalID: 1603003004
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.tether_31
-      rect:
-        serializedVersion: 2
-        x: 1624
-        y: 2392
-        width: 640
-        height: 540
-      alignment: 9
-      pivot: {x: 0.6703125, y: -0.12351852}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e443ee3a4013c454ebdd49f141b8617c
-      internalID: 200833136
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.tether_32
-      rect:
-        serializedVersion: 2
-        x: 1392
-        y: 1412
-        width: 680
-        height: 448
+        x: 468
+        y: 1188
+        width: 340
+        height: 224
       alignment: 9
       pivot: {x: 0.62058824, y: -0.17120536}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46919bbe63901d148ad4185b8391776c
-      internalID: 1012242130
+      spriteID: 895e32d456c2de141a0deb9a8cea7943
+      internalID: -952713744
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_33
+      name: chain.tether_27
       rect:
         serializedVersion: 2
-        x: 552
-        y: 980
-        width: 628
-        height: 404
+        x: 514
+        y: 1424
+        width: 314
+        height: 202
       alignment: 9
       pivot: {x: 0.6194267, y: 0.020544555}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38b8baf4bab1fba4888c5c22ac929120
-      internalID: -1898294706
+      spriteID: 7a1bd9844893b4f45a7c464773d6677a
+      internalID: 1192622953
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_34
+      name: chain.tether_28
       rect:
         serializedVersion: 2
-        x: 2076
-        y: 1420
-        width: 580
-        height: 440
-      alignment: 9
-      pivot: {x: 0.5672414, y: 0.055227272}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3ca3794cd488c424cb7e4531cef9e53e
-      internalID: -1368599318
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.tether_35
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 972
-        width: 544
-        height: 412
+        x: 238
+        y: 1424
+        width: 272
+        height: 206
       alignment: 9
       pivot: {x: 0.48161766, y: 0.012864077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 366dd212d1484614fbd06f36e8bc9d9c
-      internalID: 934222471
+      spriteID: 5b622573ae755644f843ae6586e0e545
+      internalID: 510421816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_36
+      name: chain.tether_29
       rect:
         serializedVersion: 2
-        x: 3628
-        y: 1440
-        width: 464
-        height: 420
+        x: 2
+        y: 1424
+        width: 232
+        height: 210
       alignment: 9
       pivot: {x: 0.38577586, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ba83f6dc4c8062242bd6ed92bfe36f42
-      internalID: -977130430
+      spriteID: ba6c7f1da4ce1cc4eaf35648d36684bc
+      internalID: -1738551938
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_37
+      name: chain.tether_30
       rect:
         serializedVersion: 2
-        x: 2824
-        y: 1000
-        width: 464
-        height: 384
+        x: 418
+        y: 1638
+        width: 232
+        height: 192
       alignment: 9
       pivot: {x: 0.38793105, y: 0.011197916}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 423b810204144fd4f9076df04cd2670d
-      internalID: 513149979
+      spriteID: 2f6d0a5df107abd41a59164cee546012
+      internalID: 255242078
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_38
+      name: chain.tether_31
       rect:
         serializedVersion: 2
-        x: 3120
-        y: 300
-        width: 464
-        height: 292
+        x: 872
+        y: 2006
+        width: 232
+        height: 146
       alignment: 9
       pivot: {x: 0.3922414, y: 0.018150685}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 218899fd09d42bc42bc5ce4e204b8e7e
-      internalID: -1231626878
+      spriteID: 3bc94ea3a9a96114cab337cad7fa4f65
+      internalID: 1004722492
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_39
+      name: chain.tether_32
       rect:
         serializedVersion: 2
-        x: 3340
-        y: 68
-        width: 464
-        height: 216
+        x: 978
+        y: 2308
+        width: 232
+        height: 108
       alignment: 9
       pivot: {x: 0.40086207, y: 0.015277778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7cb5280422197764b875aec07918f5d1
-      internalID: -332559359
+      spriteID: 0def3e6bacaf32a4c8949453a00b566a
+      internalID: -710423924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_40
+      name: chain.tether_33
       rect:
         serializedVersion: 2
-        x: 2388
-        y: 64
-        width: 472
-        height: 220
+        x: 256
+        y: 2308
+        width: 236
+        height: 110
       alignment: 9
       pivot: {x: 0.41525424, y: 0.024090908}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f2dd270d170e214a9849fd74d4ba4d2
-      internalID: -1702524832
+      spriteID: 32f10abec31361f45a49de0356daa05e
+      internalID: -464703689
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_41
+      name: chain.tether_34
       rect:
         serializedVersion: 2
-        x: 3808
-        y: 68
-        width: 476
-        height: 216
+        x: 736
+        y: 2308
+        width: 238
+        height: 108
       alignment: 9
       pivot: {x: 0.4369748, y: 0.015277778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 243d0bf54fe28ec48889a6f67cf44edb
-      internalID: -161426943
+      spriteID: 4b07e65c42e760b41a32c4ddf9cb2133
+      internalID: -137708750
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_42
+      name: chain.tether_35
       rect:
         serializedVersion: 2
-        x: 2864
-        y: 64
-        width: 472
-        height: 220
+        x: 496
+        y: 2308
+        width: 236
+        height: 110
       alignment: 9
       pivot: {x: 0.43432203, y: 0.019545455}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 90e3650868f60c244b0a73c7cc1f40ab
-      internalID: -765347893
+      spriteID: 56e0276a90c56d84fb7ac8d922aed8fb
+      internalID: 2066261097
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_43
+      name: chain.tether_36
       rect:
         serializedVersion: 2
-        x: 1884
-        y: 48
-        width: 500
-        height: 236
+        x: 2
+        y: 2308
+        width: 250
+        height: 118
       alignment: 9
       pivot: {x: 0.442, y: 0.018220339}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e48ff5511328ccb48a2e09047bce5d25
-      internalID: -157648992
+      spriteID: 24cb348a006c74044829471cb28ffe1d
+      internalID: -1602960587
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_44
+      name: chain.tether_37
       rect:
         serializedVersion: 2
-        x: 1368
-        y: 36
-        width: 512
-        height: 248
+        x: 1118
+        y: 2162
+        width: 256
+        height: 124
       alignment: 9
       pivot: {x: 0.44726562, y: 0.021370968}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f7ae64520fd4744b94e69299b85353b
-      internalID: 1365537839
+      spriteID: 57cf667d45c90744ebd5ba7565da46a3
+      internalID: -2113220219
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_45
+      name: chain.tether_38
       rect:
         serializedVersion: 2
-        x: 844
-        y: 24
-        width: 520
-        height: 260
+        x: 854
+        y: 2162
+        width: 260
+        height: 130
       alignment: 9
       pivot: {x: 0.4576923, y: 0.016538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,42 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3d8a67c1ee0a0a4f9ac7e1f4c3f4cee
-      internalID: -286952208
+      spriteID: 54a2235ca0a53c549a678f1ffc2ba134
+      internalID: -1016909407
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_46
+      name: chain.tether_39
       rect:
         serializedVersion: 2
-        x: 1740
-        y: 288
-        width: 520
-        height: 304
-      alignment: 9
-      pivot: {x: 0.475, y: 0.010855263}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c49289a0a7c25d441bffe226e383de9e
-      internalID: -808381971
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.tether_47
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 596
-        width: 496
-        height: 372
+        x: 1070
+        y: 1638
+        width: 248
+        height: 186
       alignment: 9
       pivot: {x: 0.5201613, y: 0.01155914}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7610e96120872bc44916de140960d8f6
-      internalID: -1062186835
+      spriteID: 2c4a9ee8df674f04cb336ec703eaf565
+      internalID: 1993017259
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_48
+      name: chain.tether_40
       rect:
         serializedVersion: 2
-        x: 3172
-        y: 1428
-        width: 452
-        height: 432
+        x: 1070
+        y: 1188
+        width: 226
+        height: 216
       alignment: 9
       pivot: {x: 0.59292036, y: 0.014583333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8eddc027d1dcee94b85b8ffc97e5da6c
-      internalID: -1841504661
+      spriteID: 47c695dfa4b42174fa5db47b2a4c913e
+      internalID: 2117524231
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_49
+      name: chain.tether_41
       rect:
         serializedVersion: 2
-        x: 468
-        y: 1396
-        width: 452
-        height: 464
+        x: 238
+        y: 1188
+        width: 226
+        height: 232
       alignment: 9
       pivot: {x: 0.61504424, y: 0.015732758}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 198276c40bc092a45944c3f0fdd20560
-      internalID: -983385293
+      spriteID: 01dfe5e2ad1662e498a785273a6b8113
+      internalID: 1557087404
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_50
+      name: chain.tether_42
       rect:
         serializedVersion: 2
-        x: 3528
-        y: 1904
-        width: 460
-        height: 472
+        x: 902
+        y: 942
+        width: 230
+        height: 236
       alignment: 9
       pivot: {x: 0.62173915, y: 0.011228814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a13f924f705e69742a122aeb57e9dcfe
-      internalID: 286361634
+      spriteID: a91dd6614a0074c4f99dddc852fe421c
+      internalID: -1997542072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_51
+      name: chain.tether_43
       rect:
         serializedVersion: 2
-        x: 3992
-        y: 1904
-        width: 464
-        height: 472
-      alignment: 9
-      pivot: {x: 0.625, y: 0.011228814}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cc7ebc08f2b1bea4ea1f4a6a30532597
-      internalID: -259104730
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.tether_52
-      rect:
-        serializedVersion: 2
-        x: 924
-        y: 1396
-        width: 464
-        height: 464
+        x: 2
+        y: 1188
+        width: 232
+        height: 232
       alignment: 9
       pivot: {x: 0.6271552, y: 0.009267242}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d5f0ffacc98d3f4999ec15620542a2f
-      internalID: 1998782398
+      spriteID: 55850a10195ba2b459880dc55d73d865
+      internalID: -853454716
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_53
+      name: chain.tether_44
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1388
-        width: 460
-        height: 472
+        x: 1136
+        y: 942
+        width: 230
+        height: 236
       alignment: 9
       pivot: {x: 0.6195652, y: 0.0069915256}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76805daaffa414640a6d8876f4e47dd3
-      internalID: -1980353909
+      spriteID: 5e5d487855cbaed42a36febd264c3a58
+      internalID: -2074853140
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_54
+      name: chain.tether_45
       rect:
         serializedVersion: 2
-        x: 2280
-        y: 1896
-        width: 452
-        height: 480
+        x: 274
+        y: 942
+        width: 226
+        height: 240
       alignment: 9
       pivot: {x: 0.61725664, y: 0.011041666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,42 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 55ced1bda88d6ab4d96140c5c69035e6
-      internalID: -1620392202
+      spriteID: 09c0427725b4ef147ae70933c7f95e3a
+      internalID: 1817039205
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_55
+      name: chain.tether_46
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 1884
-        width: 448
-        height: 492
-      alignment: 9
-      pivot: {x: 0.60491073, y: 0.010772358}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b143a65ea50fb5e4188482af6e1696ab
-      internalID: -1235260122
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.tether_56
-      rect:
-        serializedVersion: 2
-        x: 848
-        y: 1868
-        width: 436
-        height: 508
+        x: 852
+        y: 680
+        width: 218
+        height: 254
       alignment: 9
       pivot: {x: 0.5963303, y: 0.012401575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5845b42acecfb114eb8e58680d045cfe
-      internalID: 1639023067
+      spriteID: cd8f376f7509636428152436d5634e3b
+      internalID: 820075204
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.tether_57
+      name: chain.tether_47
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1864
-        width: 420
-        height: 512
+        x: 428
+        y: 680
+        width: 210
+        height: 256
       alignment: 9
       pivot: {x: 0.5952381, y: 0.0064453124}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,8 +1174,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f17be47f703ff7a4c8f1f533628a8b24
-      internalID: -839048498
+      spriteID: f005b10c3f0ddba498fefffce1c7e73f
+      internalID: -1981389893
       vertices: []
       indices: 
       edges: []
@@ -1427,38 +1220,28 @@ TextureImporter:
       chain.tether_23: -135742469
       chain.tether_24: -1519010274
       chain.tether_25: -256125643
-      chain.tether_26: 1260524525
-      chain.tether_27: 1613089213
-      chain.tether_28: -596750344
-      chain.tether_29: -915583305
-      chain.tether_30: 1603003004
-      chain.tether_31: 200833136
-      chain.tether_32: 1012242130
-      chain.tether_33: -1898294706
-      chain.tether_34: -1368599318
-      chain.tether_35: 934222471
-      chain.tether_36: -977130430
-      chain.tether_37: 513149979
-      chain.tether_38: -1231626878
-      chain.tether_39: -332559359
-      chain.tether_40: -1702524832
-      chain.tether_41: -161426943
-      chain.tether_42: -765347893
-      chain.tether_43: -157648992
-      chain.tether_44: 1365537839
-      chain.tether_45: -286952208
-      chain.tether_46: -808381971
-      chain.tether_47: -1062186835
-      chain.tether_48: -1841504661
-      chain.tether_49: -983385293
-      chain.tether_50: 286361634
-      chain.tether_51: -259104730
-      chain.tether_52: 1998782398
-      chain.tether_53: -1980353909
-      chain.tether_54: -1620392202
-      chain.tether_55: -1235260122
-      chain.tether_56: 1639023067
-      chain.tether_57: -839048498
+      chain.tether_26: -952713744
+      chain.tether_27: 1192622953
+      chain.tether_28: 510421816
+      chain.tether_29: -1738551938
+      chain.tether_30: 255242078
+      chain.tether_31: 1004722492
+      chain.tether_32: -710423924
+      chain.tether_33: -464703689
+      chain.tether_34: -137708750
+      chain.tether_35: 2066261097
+      chain.tether_36: -1602960587
+      chain.tether_37: -2113220219
+      chain.tether_38: -1016909407
+      chain.tether_39: 1993017259
+      chain.tether_40: 2117524231
+      chain.tether_41: 1557087404
+      chain.tether_42: -1997542072
+      chain.tether_43: -853454716
+      chain.tether_44: -2074853140
+      chain.tether_45: 1817039205
+      chain.tether_46: 820075204
+      chain.tether_47: -1981389893
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

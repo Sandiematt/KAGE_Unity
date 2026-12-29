@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: nichirin.orbit_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1508
-        width: 536
-        height: 556
+        x: 1046
+        y: 2
+        width: 268
+        height: 278
       alignment: 9
       pivot: {x: 0.49067163, y: 0.0059352517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: nichirin.orbit_01
       rect:
         serializedVersion: 2
-        x: 1960
-        y: 1636
-        width: 532
-        height: 428
+        x: 484
+        y: 306
+        width: 266
+        height: 214
       alignment: 9
       pivot: {x: 0.55451125, y: 0.0077102804}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: nichirin.orbit_02
       rect:
         serializedVersion: 2
-        x: 536
-        y: 1096
-        width: 384
-        height: 408
+        x: 2
+        y: 566
+        width: 202
+        height: 198
       alignment: 9
-      pivot: {x: 0.8385417, y: 0.008088236}
+      pivot: {x: 0.8193069, y: 0.010858586}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: nichirin.orbit_03
       rect:
         serializedVersion: 2
-        x: 1476
-        y: 1108
-        width: 404
-        height: 396
+        x: 208
+        y: 566
+        width: 224
+        height: 194
       alignment: 9
-      pivot: {x: 0.8193069, y: 0.010858586}
+      pivot: {x: 0.796875, y: 0.016237114}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: nichirin.orbit_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 692
-        width: 448
-        height: 388
+        x: 436
+        y: 566
+        width: 250
+        height: 192
       alignment: 9
-      pivot: {x: 0.796875, y: 0.016237114}
+      pivot: {x: 0.802, y: 0.01640625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: nichirin.orbit_05
       rect:
         serializedVersion: 2
-        x: 456
-        y: 696
-        width: 500
-        height: 384
+        x: 690
+        y: 566
+        width: 276
+        height: 188
       alignment: 9
-      pivot: {x: 0.802, y: 0.01640625}
+      pivot: {x: 0.80253625, y: 0.008776596}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: nichirin.orbit_06
       rect:
         serializedVersion: 2
-        x: 960
-        y: 704
-        width: 552
-        height: 376
+        x: 974
+        y: 768
+        width: 344
+        height: 164
       alignment: 9
-      pivot: {x: 0.80253625, y: 0.008776596}
+      pivot: {x: 0.25436047, y: 0.016158536}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: nichirin.orbit_07
       rect:
         serializedVersion: 2
-        x: 1516
-        y: 708
-        width: 424
-        height: 372
+        x: 2
+        y: 948
+        width: 342
+        height: 162
       alignment: 9
-      pivot: {x: 0.6674528, y: 0.008870968}
+      pivot: {x: 0.23538011, y: 0.016358025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: nichirin.orbit_08
       rect:
         serializedVersion: 2
-        x: 1936
-        y: 360
-        width: 688
-        height: 328
+        x: 348
+        y: 948
+        width: 336
+        height: 162
       alignment: 9
-      pivot: {x: 0.25436047, y: 0.016158536}
+      pivot: {x: 0.23065476, y: 0.016358025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: nichirin.orbit_09
       rect:
         serializedVersion: 2
-        x: 660
-        y: 8
-        width: 684
-        height: 324
+        x: 688
+        y: 948
+        width: 330
+        height: 162
       alignment: 9
-      pivot: {x: 0.23538011, y: 0.016358025}
+      pivot: {x: 0.22878788, y: 0.013271605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: nichirin.orbit_10
       rect:
         serializedVersion: 2
-        x: 1348
-        y: 8
-        width: 672
-        height: 324
+        x: 646
+        y: 768
+        width: 324
+        height: 166
       alignment: 9
-      pivot: {x: 0.23065476, y: 0.016358025}
+      pivot: {x: 0.2345679, y: 0.018975904}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: nichirin.orbit_11
       rect:
         serializedVersion: 2
-        x: 2024
-        y: 8
-        width: 660
-        height: 324
+        x: 322
+        y: 768
+        width: 320
+        height: 168
       alignment: 9
-      pivot: {x: 0.22878788, y: 0.013271605}
+      pivot: {x: 0.2421875, y: 0.01577381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: nichirin.orbit_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 652
-        height: 328
-      alignment: 9
-      pivot: {x: 0.23312883, y: 0.016158536}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e31d76b338e8a154da8cf749d1a7bc8e
-      internalID: -1249607231
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.orbit_13
-      rect:
-        serializedVersion: 2
-        x: 1284
-        y: 356
-        width: 648
-        height: 332
-      alignment: 9
-      pivot: {x: 0.2345679, y: 0.018975904}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2e1b0979605f2cf49b754757501dfb95
-      internalID: 1506580980
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.orbit_14
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 352
-        width: 640
-        height: 336
-      alignment: 9
-      pivot: {x: 0.2421875, y: 0.01577381}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d4e706dcfa2ee434ca803a781777153c
-      internalID: -146053557
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.orbit_15
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 336
-        width: 632
-        height: 352
+        x: 2
+        y: 768
+        width: 316
+        height: 176
       alignment: 9
       pivot: {x: 0.26107594, y: 0.017897727}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f42342ad335e6eb4fbff9d7be09be664
-      internalID: -2121978483
+      spriteID: 2af2fb57739a2c2489d34aba18826bb2
+      internalID: -1508350724
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.orbit_16
+      name: nichirin.orbit_13
       rect:
         serializedVersion: 2
-        x: 1944
-        y: 708
-        width: 608
-        height: 372
+        x: 970
+        y: 566
+        width: 304
+        height: 186
       alignment: 9
       pivot: {x: 0.30427632, y: 0.014247312}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f75feee9f3b4078409bd6d4ebbe24db7
-      internalID: -1754378265
+      spriteID: 0eb59907ce28da042976711e32f723b2
+      internalID: 1264616725
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.orbit_17
+      name: nichirin.orbit_14
       rect:
         serializedVersion: 2
-        x: 1884
-        y: 1112
-        width: 556
-        height: 392
-      alignment: 9
-      pivot: {x: 0.3705036, y: 0.008418367}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 66bfdcc2020a7ec4087f931ceea90531
-      internalID: 389710416
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.orbit_18
-      rect:
-        serializedVersion: 2
-        x: 924
-        y: 1100
-        width: 548
-        height: 404
+        x: 1022
+        y: 306
+        width: 274
+        height: 202
       alignment: 9
       pivot: {x: 0.39781022, y: 0.008168316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 485152949eb35ff46be0ad6d3500029e
-      internalID: 13159824
+      spriteID: 0c5fed6371bac414d9dd7e9d31088dac
+      internalID: -1476745107
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.orbit_19
+      name: nichirin.orbit_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1084
-        width: 528
-        height: 420
+        x: 754
+        y: 306
+        width: 264
+        height: 210
       alignment: 9
       pivot: {x: 0.43560606, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ea27bbc6d8776ec4a88aa87b73b1782c
-      internalID: 1924379430
+      spriteID: 421ed4cd8eb601a4c8f21bfc28ea8ad7
+      internalID: -834771198
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.orbit_20
+      name: nichirin.orbit_16
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 1596
-        width: 492
-        height: 468
+        x: 234
+        y: 306
+        width: 246
+        height: 234
       alignment: 9
       pivot: {x: 0.4715447, y: 0.009188035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98cfcb8c6150a574f89396ca46109cb1
-      internalID: 484110860
+      spriteID: 5c9fd42863a3db74680df9fefaf8d5b0
+      internalID: 2044534214
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.orbit_21
+      name: nichirin.orbit_17
       rect:
         serializedVersion: 2
-        x: 1004
-        y: 1552
-        width: 456
-        height: 512
+        x: 2
+        y: 306
+        width: 228
+        height: 256
       alignment: 9
       pivot: {x: 0.5219298, y: 0.008398438}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 42974b36bc79c894890e7266baf05582
-      internalID: 1036412196
+      spriteID: 4ef85db9de543f24990593175350ffcf
+      internalID: 1823109177
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.orbit_22
+      name: nichirin.orbit_18
       rect:
         serializedVersion: 2
-        x: 544
-        y: 1512
-        width: 456
-        height: 552
-      alignment: 9
-      pivot: {x: 0.5548246, y: 0.00960145}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 49b019acccd619d4daac522b17816209
-      internalID: 1415738800
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.orbit_23
-      rect:
-        serializedVersion: 2
-        x: 1640
-        y: 2100
-        width: 420
-        height: 568
+        x: 618
+        y: 2
+        width: 210
+        height: 284
       alignment: 9
       pivot: {x: 0.62142855, y: 0.011091549}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e6e5b15ca91c3d4d81ae862247dbead
-      internalID: -1065509174
+      spriteID: fbf1a87d6f4935744ac5348e4c721017
+      internalID: 1422673573
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.orbit_24
+      name: nichirin.orbit_19
       rect:
         serializedVersion: 2
-        x: 1228
-        y: 2096
-        width: 408
-        height: 572
+        x: 410
+        y: 2
+        width: 204
+        height: 286
       alignment: 9
       pivot: {x: 0.62009805, y: 0.011013986}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 749008a32f5d9dc4bad41e914da1d533
-      internalID: 1811575090
+      spriteID: ddd2975da23a6294a9c5569ebbd6ba5d
+      internalID: 2069736882
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.orbit_25
+      name: nichirin.orbit_20
       rect:
         serializedVersion: 2
-        x: 2064
-        y: 2100
-        width: 420
-        height: 568
+        x: 832
+        y: 2
+        width: 210
+        height: 284
       alignment: 9
       pivot: {x: 0.5904762, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84e58719ee6b9b74baac7a8ec2e09b43
-      internalID: -988663731
+      spriteID: 48a7a1c396af42344b01687227aef831
+      internalID: 366021723
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.orbit_26
+      name: nichirin.orbit_21
       rect:
         serializedVersion: 2
-        x: 812
-        y: 2092
-        width: 412
-        height: 576
-      alignment: 9
-      pivot: {x: 0.6043689, y: 0.0109375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c97729c810a85c345b498afcd386dc11
-      internalID: 2008902193
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.orbit_27
-      rect:
-        serializedVersion: 2
-        x: 404
-        y: 2084
-        width: 404
-        height: 584
+        x: 204
+        y: 2
+        width: 202
+        height: 292
       alignment: 9
       pivot: {x: 0.6188119, y: 0.0056506847}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a0cf0d2eb1f0d8468e9c2470e585c64
-      internalID: 1526476199
+      spriteID: ddf30d1567f81b14e9a88f0dfc3e92ee
+      internalID: -1892689994
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.orbit_28
+      name: nichirin.orbit_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2068
-        width: 396
-        height: 600
+        x: 2
+        y: 2
+        width: 198
+        height: 300
       alignment: 9
       pivot: {x: 0.63131315, y: 0.0105}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44b262d1afffc5a40a521bed3e742b5b
-      internalID: 338244989
+      spriteID: e27087f2635824e4bad3127113d34d2e
+      internalID: -513457282
       vertices: []
       indices: 
       edges: []
@@ -775,23 +656,17 @@ TextureImporter:
       nichirin.orbit_09: -404593811
       nichirin.orbit_10: 319503787
       nichirin.orbit_11: 1953397923
-      nichirin.orbit_12: -1249607231
-      nichirin.orbit_13: 1506580980
-      nichirin.orbit_14: -146053557
-      nichirin.orbit_15: -2121978483
-      nichirin.orbit_16: -1754378265
-      nichirin.orbit_17: 389710416
-      nichirin.orbit_18: 13159824
-      nichirin.orbit_19: 1924379430
-      nichirin.orbit_20: 484110860
-      nichirin.orbit_21: 1036412196
-      nichirin.orbit_22: 1415738800
-      nichirin.orbit_23: -1065509174
-      nichirin.orbit_24: 1811575090
-      nichirin.orbit_25: -988663731
-      nichirin.orbit_26: 2008902193
-      nichirin.orbit_27: 1526476199
-      nichirin.orbit_28: 338244989
+      nichirin.orbit_12: -1508350724
+      nichirin.orbit_13: 1264616725
+      nichirin.orbit_14: -1476745107
+      nichirin.orbit_15: -834771198
+      nichirin.orbit_16: 2044534214
+      nichirin.orbit_17: 1823109177
+      nichirin.orbit_18: 1422673573
+      nichirin.orbit_19: 2069736882
+      nichirin.orbit_20: 366021723
+      nichirin.orbit_21: -1892689994
+      nichirin.orbit_22: -513457282
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

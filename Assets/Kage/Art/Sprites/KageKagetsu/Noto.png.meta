@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Noto_00
       rect:
         serializedVersion: 2
-        x: 452
-        y: 1728
-        width: 444
-        height: 468
+        x: 228
+        y: 2
+        width: 222
+        height: 234
       alignment: 9
       pivot: {x: 0.6081081, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Noto_01
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 1276
-        width: 448
-        height: 444
+        x: 658
+        y: 480
+        width: 224
+        height: 222
       alignment: 9
       pivot: {x: 0.62723213, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: Noto_02
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 384
-        width: 532
-        height: 428
+        x: 242
+        y: 1386
+        width: 298
+        height: 200
       alignment: 9
-      pivot: {x: 0.5263158, y: 0.012149532}
+      pivot: {x: 0.4748322, y: 0.0105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: Noto_03
       rect:
         serializedVersion: 2
-        x: 2736
-        y: 412
-        width: 596
-        height: 400
+        x: 2
+        y: 1608
+        width: 308
+        height: 180
       alignment: 9
-      pivot: {x: 0.4748322, y: 0.0105}
+      pivot: {x: 0.4448052, y: 0.008888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: Noto_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 616
-        height: 360
+        x: 314
+        y: 1608
+        width: 298
+        height: 178
       alignment: 9
-      pivot: {x: 0.4448052, y: 0.008888889}
+      pivot: {x: 0.4395973, y: 0.014606741}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Noto_05
       rect:
         serializedVersion: 2
-        x: 624
-        y: 8
-        width: 596
-        height: 356
+        x: 616
+        y: 1608
+        width: 268
+        height: 176
       alignment: 9
-      pivot: {x: 0.4395973, y: 0.014606741}
+      pivot: {x: 0.44402984, y: 0.017613636}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: Noto_06
       rect:
         serializedVersion: 2
-        x: 1224
-        y: 12
-        width: 568
-        height: 352
+        x: 2
+        y: 1792
+        width: 264
+        height: 174
       alignment: 9
-      pivot: {x: 0.44014084, y: 0.009090909}
+      pivot: {x: 0.4375, y: 0.017816093}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: Noto_07
       rect:
         serializedVersion: 2
-        x: 1796
-        y: 12
-        width: 536
-        height: 352
+        x: 270
+        y: 1792
+        width: 268
+        height: 172
       alignment: 9
-      pivot: {x: 0.44402984, y: 0.017613636}
+      pivot: {x: 0.4197761, y: 0.009302326}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: Noto_08
       rect:
         serializedVersion: 2
-        x: 2336
-        y: 16
-        width: 528
-        height: 348
+        x: 542
+        y: 1792
+        width: 268
+        height: 172
       alignment: 9
-      pivot: {x: 0.4375, y: 0.017816093}
+      pivot: {x: 0.41231343, y: 0.009302326}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: Noto_09
       rect:
         serializedVersion: 2
-        x: 2868
-        y: 20
-        width: 536
-        height: 344
+        x: 544
+        y: 1386
+        width: 254
+        height: 192
       alignment: 9
-      pivot: {x: 0.4197761, y: 0.009302326}
+      pivot: {x: 0.4448819, y: 0.016145833}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: Noto_10
       rect:
         serializedVersion: 2
-        x: 3408
-        y: 20
-        width: 536
-        height: 344
+        x: 2
+        y: 1386
+        width: 236
+        height: 218
       alignment: 9
-      pivot: {x: 0.41231343, y: 0.009302326}
+      pivot: {x: 0.4915254, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: Noto_11
       rect:
         serializedVersion: 2
-        x: 3336
-        y: 428
-        width: 508
-        height: 384
+        x: 2
+        y: 480
+        width: 230
+        height: 224
       alignment: 9
-      pivot: {x: 0.4448819, y: 0.016145833}
+      pivot: {x: 0.49130434, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: Noto_12
       rect:
         serializedVersion: 2
-        x: 2256
-        y: 396
-        width: 476
-        height: 416
+        x: 584
+        y: 242
+        width: 194
+        height: 228
       alignment: 9
-      pivot: {x: 0.46848738, y: 0.014903846}
+      pivot: {x: 0.55927837, y: 0.007017544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: Noto_13
       rect:
         serializedVersion: 2
-        x: 1244
-        y: 376
-        width: 472
-        height: 436
+        x: 390
+        y: 242
+        width: 190
+        height: 232
       alignment: 9
-      pivot: {x: 0.4915254, y: 0.0073394496}
+      pivot: {x: 0.55263156, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: Noto_14
       rect:
         serializedVersion: 2
-        x: 852
-        y: 1272
-        width: 460
-        height: 448
+        x: 674
+        y: 2
+        width: 186
+        height: 234
       alignment: 9
-      pivot: {x: 0.49130434, y: 0.007142857}
+      pivot: {x: 0.54569894, y: 0.013247863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: Noto_15
       rect:
         serializedVersion: 2
-        x: 432
-        y: 1268
-        width: 416
-        height: 452
+        x: 2
+        y: 242
+        width: 184
+        height: 234
       alignment: 9
-      pivot: {x: 0.53125, y: 0.011504425}
+      pivot: {x: 0.5407609, y: 0.013247863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: Noto_16
       rect:
         serializedVersion: 2
-        x: 3288
-        y: 1740
-        width: 388
-        height: 456
+        x: 190
+        y: 242
+        width: 196
+        height: 232
       alignment: 9
-      pivot: {x: 0.55927837, y: 0.007017544}
+      pivot: {x: 0.54591835, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: Noto_17
       rect:
         serializedVersion: 2
-        x: 2084
-        y: 1732
-        width: 380
-        height: 464
+        x: 236
+        y: 480
+        width: 210
+        height: 224
       alignment: 9
-      pivot: {x: 0.55263156, y: 0.009051724}
+      pivot: {x: 0.5761905, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,120 +524,10 @@ TextureImporter:
       name: Noto_18
       rect:
         serializedVersion: 2
-        x: 900
-        y: 1728
-        width: 372
-        height: 468
-      alignment: 9
-      pivot: {x: 0.54569894, y: 0.013247863}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a53bd8eb49a027e44a1b13beadbbc229
-      internalID: 1463497016
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Noto_19
-      rect:
-        serializedVersion: 2
-        x: 1276
-        y: 1728
-        width: 368
-        height: 468
-      alignment: 9
-      pivot: {x: 0.5407609, y: 0.013247863}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d53385ecccbd8847aee2e898567e43e
-      internalID: 164983383
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Noto_20
-      rect:
-        serializedVersion: 2
-        x: 2468
-        y: 1732
-        width: 392
-        height: 464
-      alignment: 9
-      pivot: {x: 0.54591835, y: 0.011206897}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f769eac059e4cdb459adff72715a52ed
-      internalID: 595625192
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Noto_21
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1264
-        width: 424
-        height: 456
-      alignment: 9
-      pivot: {x: 0.5424528, y: 0.007017544}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c4ab7a8de551c6a4bb6341034a3a2c2b
-      internalID: -114935927
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Noto_22
-      rect:
-        serializedVersion: 2
-        x: 1316
-        y: 1272
-        width: 420
-        height: 448
-      alignment: 9
-      pivot: {x: 0.5761905, y: 0.009375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3e44696bed3c5754fbaa492f236ca1d9
-      internalID: 1162358976
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Noto_23
-      rect:
-        serializedVersion: 2
-        x: 2604
-        y: 1276
-        width: 420
-        height: 444
+        x: 2
+        y: 1160
+        width: 210
+        height: 222
       alignment: 9
       pivot: {x: 0.59761906, y: 0.0072072074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d64b7cb54dbbdef48bf03e6a9b2bf7e5
-      internalID: -416640460
+      spriteID: efbac62e0f0de694dafca1f98011b8c2
+      internalID: -136517729
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_24
+      name: Noto_19
       rect:
         serializedVersion: 2
-        x: 3028
-        y: 1276
-        width: 424
-        height: 444
+        x: 2
+        y: 934
+        width: 212
+        height: 222
       alignment: 9
       pivot: {x: 0.5966981, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c567c9d38c5f01148beb46dd932d2d65
-      internalID: -1056497019
+      spriteID: 7ebb8654defb1f6459373c446585c371
+      internalID: 583635481
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_25
+      name: Noto_20
       rect:
         serializedVersion: 2
-        x: 3456
-        y: 1276
-        width: 424
-        height: 444
+        x: 218
+        y: 934
+        width: 212
+        height: 222
       alignment: 9
       pivot: {x: 0.6014151, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd789659b38d00847a52f70562ea76aa
-      internalID: 2019382257
+      spriteID: a2d5dcd994c70674eaf159146f1e07f3
+      internalID: 117276987
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_26
+      name: Noto_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 816
-        width: 424
-        height: 444
-      alignment: 9
-      pivot: {x: 0.6014151, y: 0.013963964}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dfa070a2f5259b5499b33c2796acb4ee
-      internalID: 1891136770
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Noto_27
-      rect:
-        serializedVersion: 2
-        x: 432
-        y: 816
-        width: 424
-        height: 444
+        x: 434
+        y: 934
+        width: 212
+        height: 222
       alignment: 9
       pivot: {x: 0.6037736, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 970e8f9afa347c44b8be5cb61b520e77
-      internalID: -2116441020
+      spriteID: d91c1857818d4f84d93870ce76421b37
+      internalID: -1453819561
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_28
+      name: Noto_22
       rect:
         serializedVersion: 2
-        x: 860
-        y: 816
-        width: 428
-        height: 444
+        x: 2
+        y: 708
+        width: 214
+        height: 222
       alignment: 9
       pivot: {x: 0.60046726, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a37b9ae83bd8a940b4c92c6f2d987bb
-      internalID: -79207352
+      spriteID: 2fecb541deb723447bd57f49171c7095
+      internalID: -649195603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_29
+      name: Noto_23
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 816
-        width: 428
-        height: 444
+        x: 220
+        y: 708
+        width: 214
+        height: 222
       alignment: 9
       pivot: {x: 0.60280377, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b8f1bc3ad44160438004632c67e9765
-      internalID: -1997859468
+      spriteID: c0b72ebede562cc4988cf0475fe112aa
+      internalID: 1058662609
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_30
+      name: Noto_24
       rect:
         serializedVersion: 2
-        x: 1724
-        y: 816
-        width: 428
-        height: 444
+        x: 438
+        y: 708
+        width: 214
+        height: 222
       alignment: 9
       pivot: {x: 0.6051402, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ef5b7c40c0ae5e14a9ddb4ed0cec0ce9
-      internalID: -625607720
+      spriteID: d5eeac09a7bcd5f4ca202c65df7bda47
+      internalID: 1646758322
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_31
+      name: Noto_25
       rect:
         serializedVersion: 2
-        x: 2156
-        y: 816
-        width: 428
-        height: 444
-      alignment: 9
-      pivot: {x: 0.6051402, y: 0.013963964}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dad24ccf3df5a7148bf9234fe2782cda
-      internalID: 4341836
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Noto_32
-      rect:
-        serializedVersion: 2
-        x: 2588
-        y: 816
-        width: 428
-        height: 444
+        x: 656
+        y: 708
+        width: 214
+        height: 222
       alignment: 9
       pivot: {x: 0.60046726, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a143033e9249bd54e8a121b17577691e
-      internalID: 266399914
+      spriteID: 14020ec967fb6a447be2a6cb11339f7a
+      internalID: 665196217
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_33
+      name: Noto_26
       rect:
         serializedVersion: 2
-        x: 3020
-        y: 816
-        width: 424
-        height: 444
+        x: 650
+        y: 934
+        width: 212
+        height: 222
       alignment: 9
       pivot: {x: 0.5966981, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8cf9254da6085bd4895b7be112f3294f
-      internalID: -1372537349
+      spriteID: dca7086afb0e9774c88aa83e822eb9bd
+      internalID: -1993848958
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_34
+      name: Noto_27
       rect:
         serializedVersion: 2
-        x: 3448
-        y: 816
-        width: 416
-        height: 444
-      alignment: 9
-      pivot: {x: 0.59615386, y: 0.009459459}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 71426da4efbbb484f90eeca891e70875
-      internalID: 1307760111
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Noto_35
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 368
-        width: 412
-        height: 444
+        x: 216
+        y: 1160
+        width: 206
+        height: 222
       alignment: 9
       pivot: {x: 0.58980584, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a61335349d466543ba1d1e53730b99b
-      internalID: -1956960936
+      spriteID: d0012ec1633b43c4eade4ac7c1a45950
+      internalID: 328132869
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_36
+      name: Noto_28
       rect:
         serializedVersion: 2
-        x: 420
-        y: 368
-        width: 408
-        height: 444
+        x: 426
+        y: 1160
+        width: 204
+        height: 222
       alignment: 9
       pivot: {x: 0.5882353, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 87cae94995d823d4f9aa20fa543bce30
-      internalID: 191416175
+      spriteID: 247da717ec1ea5148ae8e6d821b23014
+      internalID: 1563346990
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_37
+      name: Noto_29
       rect:
         serializedVersion: 2
-        x: 832
-        y: 368
-        width: 408
-        height: 444
+        x: 634
+        y: 1160
+        width: 204
+        height: 222
       alignment: 9
       pivot: {x: 0.5857843, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee5362ea8c5a8e749b4f6f50183e7766
-      internalID: -573127182
+      spriteID: 81769e7bece97ce4fbd536e21fb4762b
+      internalID: 857250492
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_38
+      name: Noto_30
       rect:
         serializedVersion: 2
-        x: 1740
-        y: 1272
-        width: 408
-        height: 448
+        x: 450
+        y: 480
+        width: 204
+        height: 224
       alignment: 9
       pivot: {x: 0.59313726, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af371a45ebb0a904bb4341aad058df16
-      internalID: -10903946
+      spriteID: 5116ffba7785567438788df1952d8999
+      internalID: -2030559856
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_39
+      name: Noto_31
       rect:
         serializedVersion: 2
-        x: 2864
-        y: 1736
-        width: 420
-        height: 460
-      alignment: 9
-      pivot: {x: 0.5928571, y: 0.0134782605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e9be73270fad504fb8e617ba2ac7a79
-      internalID: 366678547
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Noto_40
-      rect:
-        serializedVersion: 2
-        x: 1648
-        y: 1728
-        width: 432
-        height: 468
+        x: 454
+        y: 2
+        width: 216
+        height: 234
       alignment: 9
       pivot: {x: 0.599537, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aac34ffea0b0efa4ab6708fede58533e
-      internalID: -330790297
+      spriteID: 1e13982ea2213bc428fc93e526bc0e1d
+      internalID: -756692569
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Noto_41
+      name: Noto_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1724
-        width: 444
-        height: 472
+        x: 2
+        y: 2
+        width: 222
+        height: 236
       alignment: 9
       pivot: {x: 0.6058559, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,8 +844,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ab8a49e363ce514dbfa9bdb0cddeae0
-      internalID: -2081738600
+      spriteID: 3f9f5aee1eed46341a6ca01fb0cda033
+      internalID: 2039095320
       vertices: []
       indices: 
       edges: []
@@ -1067,30 +882,21 @@ TextureImporter:
       Noto_15: -1514344564
       Noto_16: -1727921729
       Noto_17: -928499284
-      Noto_18: 1463497016
-      Noto_19: 164983383
-      Noto_20: 595625192
-      Noto_21: -114935927
-      Noto_22: 1162358976
-      Noto_23: -416640460
-      Noto_24: -1056497019
-      Noto_25: 2019382257
-      Noto_26: 1891136770
-      Noto_27: -2116441020
-      Noto_28: -79207352
-      Noto_29: -1997859468
-      Noto_30: -625607720
-      Noto_31: 4341836
-      Noto_32: 266399914
-      Noto_33: -1372537349
-      Noto_34: 1307760111
-      Noto_35: -1956960936
-      Noto_36: 191416175
-      Noto_37: -573127182
-      Noto_38: -10903946
-      Noto_39: 366678547
-      Noto_40: -330790297
-      Noto_41: -2081738600
+      Noto_18: -136517729
+      Noto_19: 583635481
+      Noto_20: 117276987
+      Noto_21: -1453819561
+      Noto_22: -649195603
+      Noto_23: 1058662609
+      Noto_24: 1646758322
+      Noto_25: 665196217
+      Noto_26: -1993848958
+      Noto_27: 328132869
+      Noto_28: 1563346990
+      Noto_29: 857250492
+      Noto_30: -2030559856
+      Noto_31: -756692569
+      Noto_32: 2039095320
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.hilt_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2252
-        width: 416
-        height: 520
+        x: 2
+        y: 2
+        width: 208
+        height: 260
       alignment: 9
       pivot: {x: 0.6081731, y: 0.012115384}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.hilt_01
       rect:
         serializedVersion: 2
-        x: 860
-        y: 1760
-        width: 424
-        height: 488
+        x: 434
+        y: 266
+        width: 212
+        height: 244
       alignment: 9
       pivot: {x: 0.6179245, y: 0.008811476}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.hilt_02
       rect:
         serializedVersion: 2
-        x: 452
-        y: 1296
-        width: 444
-        height: 444
+        x: 228
+        y: 522
+        width: 222
+        height: 222
       alignment: 9
       pivot: {x: 0.6509009, y: 0.014189189}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: chain.hilt_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 824
-        width: 448
-        height: 436
+        x: 2
+        y: 764
+        width: 224
+        height: 218
       alignment: 9
       pivot: {x: 0.6629464, y: 0.014449541}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: chain.hilt_04
       rect:
         serializedVersion: 2
-        x: 456
-        y: 832
-        width: 444
-        height: 428
+        x: 230
+        y: 764
+        width: 222
+        height: 214
       alignment: 9
       pivot: {x: 0.6689189, y: 0.014719626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: chain.hilt_05
       rect:
         serializedVersion: 2
-        x: 904
-        y: 848
-        width: 448
-        height: 412
+        x: 456
+        y: 764
+        width: 224
+        height: 206
       alignment: 9
       pivot: {x: 0.63616073, y: 0.010436893}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: chain.hilt_06
       rect:
         serializedVersion: 2
-        x: 396
-        y: 420
-        width: 464
-        height: 400
+        x: 200
+        y: 986
+        width: 232
+        height: 200
       alignment: 9
       pivot: {x: 0.5883621, y: 0.00825}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: chain.hilt_07
       rect:
         serializedVersion: 2
-        x: 864
-        y: 420
-        width: 456
-        height: 400
+        x: 436
+        y: 986
+        width: 228
+        height: 200
       alignment: 9
       pivot: {x: 0.5767544, y: 0.01075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +304,10 @@ TextureImporter:
       name: chain.hilt_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 448
-        height: 400
+        x: 2
+        y: 1196
+        width: 224
+        height: 200
       alignment: 9
       pivot: {x: 0.56696427, y: 0.01325}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,10 +326,10 @@ TextureImporter:
       name: chain.hilt_09
       rect:
         serializedVersion: 2
-        x: 456
-        y: 4
-        width: 444
-        height: 400
+        x: 230
+        y: 1196
+        width: 222
+        height: 200
       alignment: 9
       pivot: {x: 0.5653153, y: 0.01325}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,8 +338,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f19fc70dc9c7503419c3a86161d88ce3
-      internalID: -613222340
+      spriteID: 5c30245eb679c8744b5bcf25fd819632
+      internalID: 1763173761
       vertices: []
       indices: 
       edges: []
@@ -335,10 +348,10 @@ TextureImporter:
       name: chain.hilt_10
       rect:
         serializedVersion: 2
-        x: 904
-        y: 4
-        width: 436
-        height: 400
+        x: 456
+        y: 1196
+        width: 218
+        height: 200
       alignment: 9
       pivot: {x: 0.559633, y: 0.01075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,8 +360,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d949abc7abc4ea44096e007c1bb7c2a1
-      internalID: -1179929158
+      spriteID: fd83df468631f484ca6dbb92b03bcd19
+      internalID: 585636540
       vertices: []
       indices: 
       edges: []
@@ -357,10 +370,10 @@ TextureImporter:
       name: chain.hilt_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 408
-        width: 388
-        height: 412
+        x: 2
+        y: 986
+        width: 194
+        height: 206
       alignment: 9
       pivot: {x: 0.62886596, y: 0.015291262}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,8 +382,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d8462042901c46e4594ec8b15b526ea1
-      internalID: -811405820
+      spriteID: d1caa6b0defe0ae468c1c06094a1c0c4
+      internalID: 566980051
       vertices: []
       indices: 
       edges: []
@@ -379,10 +392,10 @@ TextureImporter:
       name: chain.hilt_12
       rect:
         serializedVersion: 2
-        x: 900
-        y: 1296
-        width: 428
-        height: 444
+        x: 454
+        y: 522
+        width: 214
+        height: 222
       alignment: 9
       pivot: {x: 0.6168224, y: 0.0074324324}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,8 +404,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6fc9c1c04203b814f8f6bd57ee486d2a
-      internalID: 357178135
+      spriteID: 950f707df0a548947a38fd53efaa982b
+      internalID: -623468641
       vertices: []
       indices: 
       edges: []
@@ -401,10 +414,10 @@ TextureImporter:
       name: chain.hilt_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1264
-        width: 444
-        height: 476
+        x: 2
+        y: 522
+        width: 222
+        height: 238
       alignment: 9
       pivot: {x: 0.6013514, y: 0.011134454}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,8 +426,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d651d505a638c641b1d17e74e419ef8
-      internalID: 854324149
+      spriteID: 68696d8b4eedd93428c543132671bc2b
+      internalID: -804275390
       vertices: []
       indices: 
       edges: []
@@ -423,10 +436,10 @@ TextureImporter:
       name: chain.hilt_14
       rect:
         serializedVersion: 2
-        x: 420
-        y: 1756
-        width: 436
-        height: 492
+        x: 212
+        y: 266
+        width: 218
+        height: 246
       alignment: 9
       pivot: {x: 0.5963303, y: 0.010772358}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,8 +448,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 413105555281b25489e042a5ffc80745
-      internalID: 1244028750
+      spriteID: cdfbb2ca0b6a8d142957db2b380d0107
+      internalID: -265314843
       vertices: []
       indices: 
       edges: []
@@ -445,10 +458,10 @@ TextureImporter:
       name: chain.hilt_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1744
-        width: 412
-        height: 504
+        x: 2
+        y: 266
+        width: 206
+        height: 252
       alignment: 9
       pivot: {x: 0.6092233, y: 0.010515873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,8 +470,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fcd54ae1df1d5714a9158734b8a9da43
-      internalID: -997617721
+      spriteID: c98fd25c62526d54091362cdc7e19477
+      internalID: 386344918
       vertices: []
       indices: 
       edges: []
@@ -467,10 +480,10 @@ TextureImporter:
       name: chain.hilt_16
       rect:
         serializedVersion: 2
-        x: 424
-        y: 2256
-        width: 416
-        height: 516
+        x: 214
+        y: 2
+        width: 208
+        height: 258
       alignment: 9
       pivot: {x: 0.5985577, y: 0.010271318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,8 +492,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d584506ecb70b844b380d9b12493e65
-      internalID: 891699742
+      spriteID: b5a1604dac7a90a46847b2c28f218d7f
+      internalID: -1648592493
       vertices: []
       indices: 
       edges: []
@@ -489,10 +502,10 @@ TextureImporter:
       name: chain.hilt_17
       rect:
         serializedVersion: 2
-        x: 844
-        y: 2256
-        width: 412
-        height: 516
+        x: 426
+        y: 2
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.59951454, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,8 +514,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd36d03e1065d93478eb968277b843b7
-      internalID: -160279106
+      spriteID: d4056f164de88cf4b93c98472f4da97f
+      internalID: 1539021416
       vertices: []
       indices: 
       edges: []
@@ -530,15 +543,15 @@ TextureImporter:
       chain.hilt_06: -1843388576
       chain.hilt_07: 1594594327
       chain.hilt_08: -2132749500
-      chain.hilt_09: -613222340
-      chain.hilt_10: -1179929158
-      chain.hilt_11: -811405820
-      chain.hilt_12: 357178135
-      chain.hilt_13: 854324149
-      chain.hilt_14: 1244028750
-      chain.hilt_15: -997617721
-      chain.hilt_16: 891699742
-      chain.hilt_17: -160279106
+      chain.hilt_09: 1763173761
+      chain.hilt_10: 585636540
+      chain.hilt_11: 566980051
+      chain.hilt_12: -623468641
+      chain.hilt_13: -804275390
+      chain.hilt_14: -265314843
+      chain.hilt_15: 386344918
+      chain.hilt_16: -1648592493
+      chain.hilt_17: 1539021416
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

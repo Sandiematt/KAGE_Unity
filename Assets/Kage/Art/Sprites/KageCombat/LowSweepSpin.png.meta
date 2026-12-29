@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: LowSweepSpin_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1304
-        width: 388
-        height: 484
+        x: 2
+        y: 2
+        width: 194
+        height: 242
       alignment: 9
       pivot: {x: 0.62371135, y: 0.008677686}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: LowSweepSpin_01
       rect:
         serializedVersion: 2
-        x: 2564
-        y: 1328
-        width: 328
-        height: 460
+        x: 1308
+        y: 2
+        width: 164
+        height: 230
       alignment: 9
       pivot: {x: 0.6371951, y: 0.009130435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: LowSweepSpin_02
       rect:
         serializedVersion: 2
-        x: 1284
-        y: 848
-        width: 328
-        height: 452
+        x: 1896
+        y: 2
+        width: 164
+        height: 226
       alignment: 9
       pivot: {x: 0.625, y: 0.011504425}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: LowSweepSpin_03
       rect:
         serializedVersion: 2
-        x: 2504
-        y: 860
-        width: 336
-        height: 440
+        x: 376
+        y: 248
+        width: 158
+        height: 214
       alignment: 9
-      pivot: {x: 0.625, y: 0.009545455}
+      pivot: {x: 0.62341774, y: 0.012149532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: LowSweepSpin_04
       rect:
         serializedVersion: 2
-        x: 388
-        y: 408
-        width: 316
-        height: 428
+        x: 196
+        y: 248
+        width: 176
+        height: 214
       alignment: 9
-      pivot: {x: 0.62341774, y: 0.012149532}
+      pivot: {x: 0.625, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: LowSweepSpin_05
       rect:
         serializedVersion: 2
-        x: 708
-        y: 408
-        width: 352
-        height: 428
+        x: 538
+        y: 248
+        width: 228
+        height: 212
       alignment: 9
-      pivot: {x: 0.625, y: 0.0074766357}
+      pivot: {x: 0.5219298, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: LowSweepSpin_06
       rect:
         serializedVersion: 2
-        x: 1064
-        y: 412
-        width: 456
-        height: 424
+        x: 770
+        y: 248
+        width: 272
+        height: 204
       alignment: 9
-      pivot: {x: 0.5219298, y: 0.014622642}
+      pivot: {x: 0.4283088, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: LowSweepSpin_07
       rect:
         serializedVersion: 2
-        x: 1524
-        y: 428
-        width: 544
-        height: 408
+        x: 1046
+        y: 248
+        width: 262
+        height: 196
       alignment: 9
-      pivot: {x: 0.4283088, y: 0.012745098}
+      pivot: {x: 0.40458015, y: 0.013265306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: LowSweepSpin_08
       rect:
         serializedVersion: 2
-        x: 2072
-        y: 436
-        width: 544
-        height: 400
+        x: 1512
+        y: 248
+        width: 254
+        height: 192
       alignment: 9
-      pivot: {x: 0.40808824, y: 0.013}
+      pivot: {x: 0.3996063, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: LowSweepSpin_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 524
-        height: 392
+        x: 1770
+        y: 248
+        width: 246
+        height: 192
       alignment: 9
-      pivot: {x: 0.40458015, y: 0.013265306}
+      pivot: {x: 0.4004065, y: 0.016145833}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: LowSweepSpin_10
       rect:
         serializedVersion: 2
-        x: 928
-        y: 12
-        width: 508
-        height: 384
+        x: 2020
+        y: 248
+        width: 226
+        height: 190
       alignment: 9
-      pivot: {x: 0.3996063, y: 0.0109375}
+      pivot: {x: 0.40929204, y: 0.01368421}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: LowSweepSpin_11
       rect:
         serializedVersion: 2
-        x: 1440
-        y: 12
-        width: 492
-        height: 384
-      alignment: 9
-      pivot: {x: 0.4004065, y: 0.016145833}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1f725f573607bc04b9cec1dd1ff19492
-      internalID: -1627593400
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LowSweepSpin_12
-      rect:
-        serializedVersion: 2
-        x: 1936
-        y: 16
-        width: 476
-        height: 380
-      alignment: 9
-      pivot: {x: 0.40336135, y: 0.011052632}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 45cbf2967cb916e44bae8e78652954b7
-      internalID: -51891295
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LowSweepSpin_13
-      rect:
-        serializedVersion: 2
-        x: 2416
-        y: 16
-        width: 452
-        height: 380
-      alignment: 9
-      pivot: {x: 0.40929204, y: 0.01368421}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 857fae7843a28a948b3b14c8fecb2f90
-      internalID: 1804094715
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LowSweepSpin_14
-      rect:
-        serializedVersion: 2
-        x: 532
-        y: 4
-        width: 392
-        height: 392
+        x: 1312
+        y: 248
+        width: 196
+        height: 196
       alignment: 9
       pivot: {x: 0.4387755, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 37c6d1d2eb235e5428ce689f951e28c5
-      internalID: 1019564850
+      spriteID: 4825f860ad627bd42909db7d6d8bb895
+      internalID: 938938594
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LowSweepSpin_15
+      name: LowSweepSpin_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 400
-        width: 380
-        height: 436
+        x: 2
+        y: 248
+        width: 190
+        height: 218
       alignment: 9
       pivot: {x: 0.55, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bbb77196639f965429c8ef79f968f4ca
-      internalID: -1974310172
+      spriteID: 1f1c866772e9fd4478ce7450403e288e
+      internalID: -765566251
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LowSweepSpin_16
+      name: LowSweepSpin_13
       rect:
         serializedVersion: 2
-        x: 452
-        y: 844
-        width: 396
-        height: 456
+        x: 1694
+        y: 2
+        width: 198
+        height: 228
       alignment: 9
       pivot: {x: 0.6111111, y: 0.013596491}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c3192e06f27add4bbc945c94e868992
-      internalID: 1880366117
+      spriteID: 7d0f5bfdb90082a449239e5ad173baf1
+      internalID: 465487433
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LowSweepSpin_17
+      name: LowSweepSpin_14
       rect:
         serializedVersion: 2
-        x: 1716
-        y: 1324
-        width: 404
-        height: 464
+        x: 876
+        y: 2
+        width: 202
+        height: 232
       alignment: 9
       pivot: {x: 0.61633664, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 353704756b820de4788297bc1ba145c3
-      internalID: -1966169805
+      spriteID: 5f6d151a6b206594aaf886f2c2e30ddc
+      internalID: 1636897361
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LowSweepSpin_18
+      name: LowSweepSpin_15
       rect:
         serializedVersion: 2
-        x: 1296
-        y: 1320
-        width: 416
-        height: 468
-      alignment: 9
-      pivot: {x: 0.61778843, y: 0.013247863}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8c3af0fed62252d499e68172f0a461b4
-      internalID: 664121783
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LowSweepSpin_19
-      rect:
-        serializedVersion: 2
-        x: 2124
-        y: 1324
-        width: 436
-        height: 464
+        x: 654
+        y: 2
+        width: 218
+        height: 232
       alignment: 9
       pivot: {x: 0.6353211, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2908e357c15835d4a9e261011850ad47
-      internalID: 695626645
+      spriteID: 1720cc3eeb7e19044b09fe2b4e0eec59
+      internalID: 1467908115
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LowSweepSpin_20
+      name: LowSweepSpin_16
       rect:
         serializedVersion: 2
-        x: 852
-        y: 844
-        width: 428
-        height: 456
+        x: 1476
+        y: 2
+        width: 214
+        height: 228
       alignment: 9
       pivot: {x: 0.635514, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98e2c0c89c0244d4c81c7dd684f134b0
-      internalID: 1536494408
+      spriteID: 5f7f8599fccdb1b45b42ee15c6af5746
+      internalID: -1779614821
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LowSweepSpin_21
+      name: LowSweepSpin_17
       rect:
         serializedVersion: 2
-        x: 2060
-        y: 856
-        width: 440
-        height: 444
+        x: 2064
+        y: 2
+        width: 220
+        height: 222
       alignment: 9
       pivot: {x: 0.60227275, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 26c31c96c0dd93e4baefccb3f7d6b41a
-      internalID: 82980398
+      spriteID: d7f82a0e009db0c49820a0459bc9c6e0
+      internalID: 2073902373
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LowSweepSpin_22
+      name: LowSweepSpin_18
       rect:
         serializedVersion: 2
-        x: 1616
-        y: 852
-        width: 440
-        height: 448
-      alignment: 9
-      pivot: {x: 0.6, y: 0.013839286}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9beadb5da8539c944b03e94fc1c480d1
-      internalID: -905718985
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LowSweepSpin_23
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 840
-        width: 444
-        height: 460
+        x: 1082
+        y: 2
+        width: 222
+        height: 230
       alignment: 9
       pivot: {x: 0.6013514, y: 0.006956522}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85eb200d95697b8418a993a3c045cb87
-      internalID: 870921136
+      spriteID: 49064f0e9ed168f4c83ccea09ef6a6e0
+      internalID: -922441816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LowSweepSpin_24
+      name: LowSweepSpin_19
       rect:
         serializedVersion: 2
-        x: 396
-        y: 1316
-        width: 444
-        height: 472
+        x: 428
+        y: 2
+        width: 222
+        height: 236
       alignment: 9
       pivot: {x: 0.6081081, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8727c7d1de4b6ee45a046884ae72a199
-      internalID: 2111805102
+      spriteID: 85a237966f1068049a6116365d920ca4
+      internalID: -1070938554
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LowSweepSpin_25
+      name: LowSweepSpin_20
       rect:
         serializedVersion: 2
-        x: 844
-        y: 1316
-        width: 448
-        height: 472
+        x: 200
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.609375, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,8 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0995727f88d92c44fa936f7c8061c289
-      internalID: -2134188317
+      spriteID: 942cfc5f173dc5d4c8586c56f1cc4c64
+      internalID: -1156507513
       vertices: []
       indices: 
       edges: []
@@ -708,21 +611,16 @@ TextureImporter:
       LowSweepSpin_08: -1924069456
       LowSweepSpin_09: 1887862072
       LowSweepSpin_10: -1464620199
-      LowSweepSpin_11: -1627593400
-      LowSweepSpin_12: -51891295
-      LowSweepSpin_13: 1804094715
-      LowSweepSpin_14: 1019564850
-      LowSweepSpin_15: -1974310172
-      LowSweepSpin_16: 1880366117
-      LowSweepSpin_17: -1966169805
-      LowSweepSpin_18: 664121783
-      LowSweepSpin_19: 695626645
-      LowSweepSpin_20: 1536494408
-      LowSweepSpin_21: 82980398
-      LowSweepSpin_22: -905718985
-      LowSweepSpin_23: 870921136
-      LowSweepSpin_24: 2111805102
-      LowSweepSpin_25: -2134188317
+      LowSweepSpin_11: 938938594
+      LowSweepSpin_12: -765566251
+      LowSweepSpin_13: 465487433
+      LowSweepSpin_14: 1636897361
+      LowSweepSpin_15: 1467908115
+      LowSweepSpin_16: -1779614821
+      LowSweepSpin_17: 2073902373
+      LowSweepSpin_18: -922441816
+      LowSweepSpin_19: -1070938554
+      LowSweepSpin_20: -1156507513
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: LightCut1_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 428
-        width: 440
-        height: 472
+        x: 230
+        y: 2
+        width: 220
+        height: 236
       alignment: 9
       pivot: {x: 0.61136365, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: LightCut1_01
       rect:
         serializedVersion: 2
-        x: 2256
-        y: 444
-        width: 428
-        height: 456
+        x: 910
+        y: 2
+        width: 214
+        height: 228
       alignment: 9
       pivot: {x: 0.60747665, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: LightCut1_02
       rect:
         serializedVersion: 2
-        x: 4540
-        y: 468
-        width: 464
-        height: 432
+        x: 2064
+        y: 2
+        width: 232
+        height: 216
       alignment: 9
       pivot: {x: 0.64008623, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: LightCut1_03
       rect:
         serializedVersion: 2
-        x: 5512
-        y: 472
-        width: 468
-        height: 428
+        x: 248
+        y: 242
+        width: 214
+        height: 210
       alignment: 9
-      pivot: {x: 0.6474359, y: 0.012149532}
+      pivot: {x: 0.63084114, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: LightCut1_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 428
-        height: 420
+        x: 2
+        y: 242
+        width: 242
+        height: 210
       alignment: 9
-      pivot: {x: 0.63084114, y: 0.012380952}
+      pivot: {x: 0.57438016, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: LightCut1_05
       rect:
         serializedVersion: 2
-        x: 436
-        y: 4
-        width: 484
-        height: 420
+        x: 466
+        y: 242
+        width: 302
+        height: 208
       alignment: 9
-      pivot: {x: 0.57438016, y: 0.0076190475}
+      pivot: {x: 0.43377483, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: LightCut1_06
       rect:
         serializedVersion: 2
-        x: 924
-        y: 8
-        width: 604
-        height: 416
+        x: 772
+        y: 242
+        width: 284
+        height: 206
       alignment: 9
-      pivot: {x: 0.43377483, y: 0.0076923077}
+      pivot: {x: 0.45422536, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: LightCut1_07
       rect:
         serializedVersion: 2
-        x: 1532
-        y: 8
-        width: 588
-        height: 416
+        x: 1060
+        y: 242
+        width: 274
+        height: 206
       alignment: 9
-      pivot: {x: 0.44217688, y: 0.0125}
+      pivot: {x: 0.4689781, y: 0.012621359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: LightCut1_08
       rect:
         serializedVersion: 2
-        x: 2124
-        y: 12
-        width: 568
-        height: 412
+        x: 1338
+        y: 242
+        width: 262
+        height: 206
       alignment: 9
-      pivot: {x: 0.45422536, y: 0.0077669905}
+      pivot: {x: 0.48473284, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: LightCut1_09
       rect:
         serializedVersion: 2
-        x: 2696
-        y: 12
-        width: 548
-        height: 412
+        x: 1826
+        y: 242
+        width: 248
+        height: 204
       alignment: 9
-      pivot: {x: 0.4689781, y: 0.012621359}
+      pivot: {x: 0.50403225, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: LightCut1_10
       rect:
         serializedVersion: 2
-        x: 3248
-        y: 12
-        width: 524
-        height: 412
+        x: 2078
+        y: 242
+        width: 226
+        height: 202
       alignment: 9
-      pivot: {x: 0.48473284, y: 0.015048544}
+      pivot: {x: 0.539823, y: 0.012871287}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: LightCut1_11
       rect:
         serializedVersion: 2
-        x: 4216
-        y: 16
-        width: 496
-        height: 408
-      alignment: 9
-      pivot: {x: 0.50403225, y: 0.010294118}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f5cb65c2e386cb14b8c2f1d79b115a82
-      internalID: -213708765
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LightCut1_12
-      rect:
-        serializedVersion: 2
-        x: 4716
-        y: 20
-        width: 452
-        height: 404
-      alignment: 9
-      pivot: {x: 0.539823, y: 0.012871287}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9408bb625f8e29a4292de87db3c97ce5
-      internalID: 915281681
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LightCut1_13
-      rect:
-        serializedVersion: 2
-        x: 5548
-        y: 28
-        width: 376
-        height: 396
-      alignment: 9
-      pivot: {x: 0.5824468, y: 0.008080808}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1cd5f3e83b7c4054ea0f2d95c7d6ac77
-      internalID: -1791040812
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LightCut1_14
-      rect:
-        serializedVersion: 2
-        x: 5172
-        y: 20
-        width: 372
-        height: 404
+        x: 2308
+        y: 242
+        width: 186
+        height: 202
       alignment: 9
       pivot: {x: 0.5967742, y: 0.01039604}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fb26b4c4cefcf624596d38ee8b44d4f4
-      internalID: -692825034
+      spriteID: 811389890a48eba4daa56b9281bba587
+      internalID: -897287031
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LightCut1_15
+      name: LightCut1_12
       rect:
         serializedVersion: 2
-        x: 3776
-        y: 12
-        width: 436
-        height: 412
+        x: 1604
+        y: 242
+        width: 218
+        height: 206
       alignment: 9
       pivot: {x: 0.56880736, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77897d34f8a761e489e8626d73caa796
-      internalID: 499577995
+      spriteID: 32b5ec2d1d889834aac37fe208be4d48
+      internalID: 1813848612
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LightCut1_16
+      name: LightCut1_13
       rect:
         serializedVersion: 2
-        x: 5008
-        y: 468
-        width: 500
-        height: 432
+        x: 1810
+        y: 2
+        width: 250
+        height: 216
       alignment: 9
       pivot: {x: 0.53, y: 0.014351852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a445f1cf73e3fea41901fa696a696059
-      internalID: -37651130
+      spriteID: 29a9e573bda9e9140a7db6437d509ee2
+      internalID: 1811713134
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LightCut1_17
+      name: LightCut1_14
       rect:
         serializedVersion: 2
-        x: 3584
-        y: 460
-        width: 496
-        height: 440
-      alignment: 9
-      pivot: {x: 0.55040324, y: 0.009545455}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8b673c0dda72f214c9b576b38ed49d64
-      internalID: 1353947361
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LightCut1_18
-      rect:
-        serializedVersion: 2
-        x: 4084
-        y: 460
-        width: 452
-        height: 440
+        x: 1580
+        y: 2
+        width: 226
+        height: 220
       alignment: 9
       pivot: {x: 0.5995575, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c06e463cde24f8b4db0b29313369e177
-      internalID: 1686338995
+      spriteID: 4d5227dbac0f7544685d8f7d722ff39a
+      internalID: -1457930409
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LightCut1_19
+      name: LightCut1_15
       rect:
         serializedVersion: 2
-        x: 3136
-        y: 456
-        width: 444
-        height: 444
+        x: 1354
+        y: 2
+        width: 222
+        height: 222
       alignment: 9
       pivot: {x: 0.5855856, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91c3d637fcf470c468a85449eda90736
-      internalID: -2097702166
+      spriteID: 98d724aff0da90249b334b087710e648
+      internalID: -380629768
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LightCut1_20
+      name: LightCut1_16
       rect:
         serializedVersion: 2
-        x: 2688
-        y: 452
-        width: 444
-        height: 448
+        x: 1128
+        y: 2
+        width: 222
+        height: 224
       alignment: 9
       pivot: {x: 0.5833333, y: 0.011607143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aacc3b2c02304154daeab01d78b47126
-      internalID: 1908833228
+      spriteID: 0cab2a3fcd8ca5942b418c7e999b6b8b
+      internalID: -246845473
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LightCut1_21
+      name: LightCut1_17
       rect:
         serializedVersion: 2
-        x: 1804
-        y: 440
-        width: 448
-        height: 460
+        x: 682
+        y: 2
+        width: 224
+        height: 230
       alignment: 9
       pivot: {x: 0.5848214, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 834b08be6838ac9458c75b7505e41cc8
-      internalID: -1053890633
+      spriteID: 9f455de2bc0481d45a1410489e1ae894
+      internalID: -695281026
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LightCut1_22
+      name: LightCut1_18
       rect:
         serializedVersion: 2
-        x: 1352
-        y: 432
-        width: 448
-        height: 468
+        x: 454
+        y: 2
+        width: 224
+        height: 234
       alignment: 9
       pivot: {x: 0.59375, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ee846ae9ab40ce41bea03e4ef28fdb6
-      internalID: -1350536912
+      spriteID: 685594ce517ae354789f1fda691812c3
+      internalID: -238415442
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LightCut1_23
+      name: LightCut1_19
       rect:
         serializedVersion: 2
-        x: 448
-        y: 428
-        width: 448
-        height: 472
-      alignment: 9
-      pivot: {x: 0.6026786, y: 0.006779661}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 21b433d1ec53fce4e831a6e0556e6b58
-      internalID: 1648375495
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LightCut1_24
-      rect:
-        serializedVersion: 2
-        x: 900
-        y: 428
-        width: 448
-        height: 472
+        x: 2
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.609375, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8259047c18e96dd4a8a6ca2782c904ed
-      internalID: 981104219
+      spriteID: 411447993d1f4eb4b8fd3dc6c7783603
+      internalID: 1093674780
       vertices: []
       indices: 
       edges: []
@@ -686,20 +589,15 @@ TextureImporter:
       LightCut1_08: -1577117702
       LightCut1_09: -2105206323
       LightCut1_10: -359723409
-      LightCut1_11: -213708765
-      LightCut1_12: 915281681
-      LightCut1_13: -1791040812
-      LightCut1_14: -692825034
-      LightCut1_15: 499577995
-      LightCut1_16: -37651130
-      LightCut1_17: 1353947361
-      LightCut1_18: 1686338995
-      LightCut1_19: -2097702166
-      LightCut1_20: 1908833228
-      LightCut1_21: -1053890633
-      LightCut1_22: -1350536912
-      LightCut1_23: 1648375495
-      LightCut1_24: 981104219
+      LightCut1_11: -897287031
+      LightCut1_12: 1813848612
+      LightCut1_13: 1811713134
+      LightCut1_14: -1457930409
+      LightCut1_15: -380629768
+      LightCut1_16: -246845473
+      LightCut1_17: -695281026
+      LightCut1_18: -238415442
+      LightCut1_19: 1093674780
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

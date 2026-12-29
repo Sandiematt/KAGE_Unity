@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Quake_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3764
-        width: 448
-        height: 472
+        x: 232
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.6026786, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Quake_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3312
-        width: 448
-        height: 448
+        x: 460
+        y: 2
+        width: 224
+        height: 224
       alignment: 9
       pivot: {x: 0.58258927, y: 0.011607143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: Quake_02
       rect:
         serializedVersion: 2
-        x: 840
-        y: 2036
-        width: 440
-        height: 400
+        x: 216
+        y: 462
+        width: 222
+        height: 192
       alignment: 9
-      pivot: {x: 0.57045454, y: 0.008}
+      pivot: {x: 0.5653153, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: Quake_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1628
-        width: 444
-        height: 384
+        x: 638
+        y: 462
+        width: 214
+        height: 180
       alignment: 9
-      pivot: {x: 0.5653153, y: 0.0109375}
+      pivot: {x: 0.5607477, y: 0.008888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: Quake_04
       rect:
         serializedVersion: 2
-        x: 840
-        y: 1652
-        width: 428
-        height: 360
+        x: 856
+        y: 462
+        width: 210
+        height: 172
       alignment: 9
-      pivot: {x: 0.5607477, y: 0.008888889}
+      pivot: {x: 0.552381, y: 0.018023256}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Quake_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1280
-        width: 420
-        height: 344
+        x: 796
+        y: 848
+        width: 188
+        height: 148
       alignment: 9
-      pivot: {x: 0.552381, y: 0.018023256}
+      pivot: {x: 0.50797874, y: 0.017567568}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: Quake_06
       rect:
         serializedVersion: 2
-        x: 780
-        y: 1304
-        width: 400
-        height: 320
+        x: 988
+        y: 848
+        width: 172
+        height: 148
       alignment: 9
-      pivot: {x: 0.5225, y: 0.01625}
+      pivot: {x: 0.4651163, y: 0.014189189}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: Quake_07
       rect:
         serializedVersion: 2
-        x: 640
-        y: 12
-        width: 376
-        height: 296
+        x: 630
+        y: 848
+        width: 162
+        height: 150
       alignment: 9
-      pivot: {x: 0.50797874, y: 0.017567568}
+      pivot: {x: 0.41975307, y: 0.017333332}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: Quake_08
       rect:
         serializedVersion: 2
-        x: 1020
-        y: 12
-        width: 344
-        height: 296
+        x: 474
+        y: 848
+        width: 152
+        height: 152
       alignment: 9
-      pivot: {x: 0.4651163, y: 0.014189189}
+      pivot: {x: 0.39144737, y: 0.020394737}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: Quake_09
       rect:
         serializedVersion: 2
-        x: 312
-        y: 8
-        width: 324
-        height: 300
+        x: 318
+        y: 848
+        width: 152
+        height: 154
       alignment: 9
-      pivot: {x: 0.41975307, y: 0.017333332}
+      pivot: {x: 0.39144737, y: 0.02012987}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: Quake_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 304
-        height: 304
+        x: 160
+        y: 848
+        width: 154
+        height: 156
       alignment: 9
-      pivot: {x: 0.39144737, y: 0.020394737}
+      pivot: {x: 0.38961038, y: 0.013461539}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: Quake_11
       rect:
         serializedVersion: 2
-        x: 636
-        y: 320
-        width: 304
-        height: 308
+        x: 2
+        y: 848
+        width: 154
+        height: 158
       alignment: 9
-      pivot: {x: 0.39144737, y: 0.02012987}
+      pivot: {x: 0.38961038, y: 0.016455697}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: Quake_12
       rect:
         serializedVersion: 2
-        x: 944
-        y: 320
-        width: 308
-        height: 308
+        x: 1012
+        y: 676
+        width: 158
+        height: 158
       alignment: 9
-      pivot: {x: 0.38961038, y: 0.01038961}
+      pivot: {x: 0.39873418, y: 0.010126582}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: Quake_13
       rect:
         serializedVersion: 2
-        x: 324
-        y: 316
-        width: 308
-        height: 312
+        x: 348
+        y: 676
+        width: 162
+        height: 160
       alignment: 9
-      pivot: {x: 0.38961038, y: 0.013461539}
+      pivot: {x: 0.41049382, y: 0.019375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: Quake_14
       rect:
         serializedVersion: 2
-        x: 996
-        y: 636
-        width: 308
-        height: 316
+        x: 514
+        y: 676
+        width: 162
+        height: 160
       alignment: 9
-      pivot: {x: 0.38961038, y: 0.016455697}
+      pivot: {x: 0.41358024, y: 0.019375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: Quake_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 312
-        width: 316
-        height: 316
+        x: 680
+        y: 676
+        width: 162
+        height: 160
       alignment: 9
-      pivot: {x: 0.39873418, y: 0.010126582}
+      pivot: {x: 0.41666666, y: 0.01625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,98 +480,10 @@ TextureImporter:
       name: Quake_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 956
-        width: 320
-        height: 320
-      alignment: 9
-      pivot: {x: 0.409375, y: 0.019375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a20e1068dd9aa884a80b0dc4a36d03dd
-      internalID: 1692712735
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Quake_17
-      rect:
-        serializedVersion: 2
-        x: 328
-        y: 956
-        width: 324
-        height: 320
-      alignment: 9
-      pivot: {x: 0.41049382, y: 0.019375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4816fb91bd145034c94cebd384b45458
-      internalID: -1544723589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Quake_18
-      rect:
-        serializedVersion: 2
-        x: 656
-        y: 956
-        width: 324
-        height: 320
-      alignment: 9
-      pivot: {x: 0.41358024, y: 0.019375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5efd216642bc1ba47aa49aa3aa1b1fdc
-      internalID: 951284100
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Quake_19
-      rect:
-        serializedVersion: 2
-        x: 984
-        y: 956
-        width: 324
-        height: 320
-      alignment: 9
-      pivot: {x: 0.41666666, y: 0.01625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5188315d87785204a997300b126d3946
-      internalID: -964574174
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Quake_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 632
-        width: 324
-        height: 320
+        x: 846
+        y: 676
+        width: 162
+        height: 160
       alignment: 9
       pivot: {x: 0.41975307, y: 0.01625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ed337cbed164bf742a51103d8426cf59
-      internalID: 357503569
+      spriteID: fdb476f9da181164096211164f02a215
+      internalID: 322618250
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_21
+      name: Quake_17
       rect:
         serializedVersion: 2
-        x: 332
-        y: 632
-        width: 328
-        height: 320
-      alignment: 9
-      pivot: {x: 0.4207317, y: 0.01625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2e19786cac4199e479a085d38b88a871
-      internalID: -1618392061
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Quake_22
-      rect:
-        serializedVersion: 2
-        x: 664
-        y: 632
-        width: 328
-        height: 320
+        x: 180
+        y: 676
+        width: 164
+        height: 160
       alignment: 9
       pivot: {x: 0.4237805, y: 0.013125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c728c0dee7f8acc44990a75be470b00e
-      internalID: -1237492024
+      spriteID: 5243cef7db23c054c932bd343b4ac01d
+      internalID: -1332737213
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_23
+      name: Quake_18
       rect:
         serializedVersion: 2
-        x: 428
-        y: 1288
-        width: 348
-        height: 336
+        x: 2
+        y: 676
+        width: 174
+        height: 168
       alignment: 9
       pivot: {x: 0.45114943, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3461b5bbdb67eee4182ea7ae9aa004a7
-      internalID: 2020906974
+      spriteID: f4041ab8853ad3e4087bad73800804bb
+      internalID: 368972571
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_24
+      name: Quake_19
       rect:
         serializedVersion: 2
-        x: 452
-        y: 1632
-        width: 384
-        height: 380
+        x: 442
+        y: 462
+        width: 192
+        height: 190
       alignment: 9
       pivot: {x: 0.49739584, y: 0.01631579}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 35b39ab5ce236024a8788ffde9007067
-      internalID: -1687313265
+      spriteID: e7ca5b0bdb7324e48b857157d0515c3d
+      internalID: 638522998
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_25
+      name: Quake_20
       rect:
         serializedVersion: 2
-        x: 428
-        y: 2028
-        width: 408
-        height: 408
-      alignment: 9
-      pivot: {x: 0.5392157, y: 0.012745098}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b3c13167b46d3164e98b244e7d4fd5f8
-      internalID: 573316645
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Quake_26
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2016
-        width: 420
-        height: 420
+        x: 2
+        y: 462
+        width: 210
+        height: 210
       alignment: 9
       pivot: {x: 0.55, y: 0.014761905}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2991508e1dbbe484ab9077c5254bc25d
-      internalID: -1518687405
+      spriteID: 54d1dfefe8079284b8924d22857196fa
+      internalID: -151158544
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_27
+      name: Quake_21
       rect:
         serializedVersion: 2
-        x: 900
-        y: 2448
-        width: 428
-        height: 424
+        x: 906
+        y: 242
+        width: 214
+        height: 212
       alignment: 9
       pivot: {x: 0.55841124, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7692c10f0cf39894ab29ea156c3a052f
-      internalID: -303040249
+      spriteID: 27ecd2d1b1d8d4d4eb73436f30637755
+      internalID: 1096500932
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_28
+      name: Quake_22
       rect:
         serializedVersion: 2
-        x: 460
-        y: 2444
-        width: 436
-        height: 428
+        x: 684
+        y: 242
+        width: 218
+        height: 214
       alignment: 9
       pivot: {x: 0.5665138, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3bd0b8e91a12d27499016b0f503aa7d3
-      internalID: 1096063358
+      spriteID: 2030a3be08aa0224a8ea911035013c8a
+      internalID: -1203906517
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_29
+      name: Quake_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2876
-        width: 440
-        height: 432
+        x: 460
+        y: 242
+        width: 220
+        height: 216
       alignment: 9
       pivot: {x: 0.5772727, y: 0.012037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18607ac71e9229e45ab772a23b2b9e52
-      internalID: 441129910
+      spriteID: 68bb8c0b728ae2f4cbed1d4e5f7404e3
+      internalID: 1294784928
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_30
+      name: Quake_24
       rect:
         serializedVersion: 2
-        x: 448
-        y: 2876
-        width: 444
-        height: 432
-      alignment: 9
-      pivot: {x: 0.5833333, y: 0.0074074073}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 53b1e4836417b29468b4e1c9b4db7909
-      internalID: 1762006626
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Quake_31
-      rect:
-        serializedVersion: 2
-        x: 896
-        y: 2876
-        width: 448
-        height: 432
+        x: 232
+        y: 242
+        width: 224
+        height: 216
       alignment: 9
       pivot: {x: 0.58928573, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28706f5445e231447be9666e8db9a68b
-      internalID: -1523096171
+      spriteID: 0cbbdeb6320681c4d9368e7cd058196b
+      internalID: 1106139359
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_32
+      name: Quake_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2440
-        width: 452
-        height: 432
+        x: 2
+        y: 242
+        width: 226
+        height: 216
       alignment: 9
       pivot: {x: 0.58849555, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4742d20dab105214ab0cce131ab6ca1b
-      internalID: 724777197
+      spriteID: 745a93a941f988743a782eb05cc0f6d8
+      internalID: -139921499
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_33
+      name: Quake_26
       rect:
         serializedVersion: 2
-        x: 912
-        y: 3324
-        width: 452
-        height: 436
+        x: 918
+        y: 2
+        width: 226
+        height: 218
       alignment: 9
       pivot: {x: 0.5862832, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3d2625e68e43644aa555ac7363f64c3
-      internalID: -2026022507
+      spriteID: 990de6bfdcc862543a72ba9f10a0bd45
+      internalID: -779749810
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_34
+      name: Quake_27
       rect:
         serializedVersion: 2
-        x: 456
-        y: 3316
-        width: 452
-        height: 444
+        x: 688
+        y: 2
+        width: 226
+        height: 222
       alignment: 9
       pivot: {x: 0.58849555, y: 0.0072072074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de7ff4e581f424541abbe9f7f58a2889
-      internalID: 1110231571
+      spriteID: 2a0f9a17de803224ca9b855c045fcded
+      internalID: 580258011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Quake_35
+      name: Quake_28
       rect:
         serializedVersion: 2
-        x: 912
-        y: 3772
-        width: 452
-        height: 464
-      alignment: 9
-      pivot: {x: 0.59513277, y: 0.013362069}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 65581010cf55d87408c8895df46996d9
-      internalID: -1539370947
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Quake_36
-      rect:
-        serializedVersion: 2
-        x: 456
-        y: 3764
-        width: 452
-        height: 472
+        x: 2
+        y: 2
+        width: 226
+        height: 236
       alignment: 9
       pivot: {x: 0.6039823, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,8 +756,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 37f885846f44a204fa5002235d5f627c
-      internalID: -420073521
+      spriteID: 404ba5fec308e624494d6fdf5bcdab71
+      internalID: -38247303
       vertices: []
       indices: 
       edges: []
@@ -955,27 +792,19 @@ TextureImporter:
       Quake_13: -1882543378
       Quake_14: 2128845176
       Quake_15: -1067458637
-      Quake_16: 1692712735
-      Quake_17: -1544723589
-      Quake_18: 951284100
-      Quake_19: -964574174
-      Quake_20: 357503569
-      Quake_21: -1618392061
-      Quake_22: -1237492024
-      Quake_23: 2020906974
-      Quake_24: -1687313265
-      Quake_25: 573316645
-      Quake_26: -1518687405
-      Quake_27: -303040249
-      Quake_28: 1096063358
-      Quake_29: 441129910
-      Quake_30: 1762006626
-      Quake_31: -1523096171
-      Quake_32: 724777197
-      Quake_33: -2026022507
-      Quake_34: 1110231571
-      Quake_35: -1539370947
-      Quake_36: -420073521
+      Quake_16: 322618250
+      Quake_17: -1332737213
+      Quake_18: 368972571
+      Quake_19: 638522998
+      Quake_20: -151158544
+      Quake_21: 1096500932
+      Quake_22: -1203906517
+      Quake_23: 1294784928
+      Quake_24: 1106139359
+      Quake_25: -139921499
+      Quake_26: -779749810
+      Quake_27: 580258011
+      Quake_28: -38247303
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

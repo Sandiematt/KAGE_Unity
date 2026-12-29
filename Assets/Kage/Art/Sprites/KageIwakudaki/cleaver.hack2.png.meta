@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: cleaver.hack2_00
       rect:
         serializedVersion: 2
-        x: 5112
-        y: 524
-        width: 444
-        height: 460
+        x: 2
+        y: 500
+        width: 222
+        height: 230
       alignment: 9
       pivot: {x: 0.48873875, y: 0.010434783}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: cleaver.hack2_01
       rect:
         serializedVersion: 2
-        x: 5560
-        y: 524
-        width: 448
-        height: 460
+        x: 1466
+        y: 264
+        width: 224
+        height: 230
       alignment: 9
       pivot: {x: 0.4888393, y: 0.010434783}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: cleaver.hack2_02
       rect:
         serializedVersion: 2
-        x: 6012
-        y: 524
-        width: 452
-        height: 460
+        x: 1236
+        y: 264
+        width: 226
+        height: 230
       alignment: 9
       pivot: {x: 0.48893806, y: 0.008260869}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: cleaver.hack2_03
       rect:
         serializedVersion: 2
-        x: 3532
-        y: 520
-        width: 452
-        height: 464
+        x: 2
+        y: 264
+        width: 228
+        height: 232
       alignment: 9
-      pivot: {x: 0.49115044, y: 0.0125}
+      pivot: {x: 0.49342105, y: 0.0060344827}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: cleaver.hack2_04
       rect:
         serializedVersion: 2
-        x: 3988
-        y: 520
-        width: 456
-        height: 464
+        x: 1264
+        y: 2
+        width: 228
+        height: 234
       alignment: 9
-      pivot: {x: 0.49342105, y: 0.0060344827}
+      pivot: {x: 0.49780703, y: 0.008119659}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: cleaver.hack2_05
       rect:
         serializedVersion: 2
-        x: 1856
-        y: 516
-        width: 456
-        height: 468
+        x: 704
+        y: 2
+        width: 228
+        height: 236
       alignment: 9
-      pivot: {x: 0.49780703, y: 0.008119659}
+      pivot: {x: 0.51096493, y: 0.010169491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: cleaver.hack2_06
       rect:
         serializedVersion: 2
-        x: 1396
-        y: 512
-        width: 456
-        height: 472
+        x: 482
+        y: 2
+        width: 218
+        height: 238
       alignment: 9
-      pivot: {x: 0.51096493, y: 0.010169491}
+      pivot: {x: 0.5665138, y: 0.012184874}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: cleaver.hack2_07
       rect:
         serializedVersion: 2
-        x: 956
-        y: 508
-        width: 436
-        height: 476
+        x: 234
+        y: 264
+        width: 332
+        height: 230
       alignment: 9
-      pivot: {x: 0.5665138, y: 0.012184874}
+      pivot: {x: 0.4051205, y: 0.008260869}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: cleaver.hack2_08
       rect:
         serializedVersion: 2
-        x: 2316
-        y: 516
-        width: 560
-        height: 468
+        x: 570
+        y: 264
+        width: 330
+        height: 230
       alignment: 9
-      pivot: {x: 0.475, y: 0.012393163}
+      pivot: {x: 0.3939394, y: 0.0060869567}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: cleaver.hack2_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 664
-        height: 460
+        x: 1496
+        y: 2
+        width: 330
+        height: 232
       alignment: 9
-      pivot: {x: 0.4051205, y: 0.008260869}
+      pivot: {x: 0.38787878, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,54 +348,10 @@ TextureImporter:
       name: cleaver.hack2_10
       rect:
         serializedVersion: 2
-        x: 672
-        y: 4
-        width: 660
-        height: 460
-      alignment: 9
-      pivot: {x: 0.3939394, y: 0.0060869567}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 70be00a904299cb49b5dc6cf6d5f1328
-      internalID: -1264544904
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.hack2_11
-      rect:
-        serializedVersion: 2
-        x: 4448
-        y: 520
-        width: 660
-        height: 464
-      alignment: 9
-      pivot: {x: 0.38787878, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7ed5f4f7ae28c70468c797eca0ac2d0c
-      internalID: -1132824747
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.hack2_12
-      rect:
-        serializedVersion: 2
-        x: 1336
-        y: 4
-        width: 656
-        height: 460
+        x: 904
+        y: 264
+        width: 328
+        height: 230
       alignment: 9
       pivot: {x: 0.39481708, y: 0.012608696}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee28092263e7cb740a2723acc6608579
-      internalID: 1602524780
+      spriteID: 7ca66803ab19a484d9d168557a04cf79
+      internalID: 425772887
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.hack2_13
+      name: cleaver.hack2_11
       rect:
         serializedVersion: 2
-        x: 3376
-        y: 12
-        width: 652
-        height: 452
+        x: 692
+        y: 500
+        width: 326
+        height: 226
       alignment: 9
       pivot: {x: 0.40337422, y: 0.0061946902}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b3354c79ff199f542b7f9ec4d1531a83
-      internalID: -1266701673
+      spriteID: 36c1788e48472f141a7349f2468210dd
+      internalID: -103141590
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.hack2_14
+      name: cleaver.hack2_12
       rect:
         serializedVersion: 2
-        x: 4032
-        y: 16
-        width: 652
-        height: 448
+        x: 1022
+        y: 500
+        width: 326
+        height: 224
       alignment: 9
       pivot: {x: 0.40797547, y: 0.008482143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,42 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b86eec5084437964297e1456077968e7
-      internalID: 215874693
+      spriteID: f7d0ac17a3e934140a59acdf82ab2916
+      internalID: -657635911
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.hack2_15
+      name: cleaver.hack2_13
       rect:
         serializedVersion: 2
-        x: 4688
-        y: 16
-        width: 648
-        height: 448
-      alignment: 9
-      pivot: {x: 0.41975307, y: 0.00625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 895dee2fdde407543852b6cfb40641f4
-      internalID: 1713208305
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.hack2_16
-      rect:
-        serializedVersion: 2
-        x: 2880
-        y: 516
-        width: 648
-        height: 468
+        x: 936
+        y: 2
+        width: 324
+        height: 234
       alignment: 9
       pivot: {x: 0.41666666, y: 0.005982906}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b0329e38a3de984d8dc27c6bf7efa3a
-      internalID: -1199317649
+      spriteID: ab09c63cf2374914c8265e41d4a6314f
+      internalID: -88112132
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.hack2_17
+      name: cleaver.hack2_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 468
-        width: 536
-        height: 516
+        x: 2
+        y: 2
+        width: 268
+        height: 258
       alignment: 9
       pivot: {x: 0.4794776, y: 0.009302326}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a4a41c2ca1ec4ab468d3d713f94dc4db
-      internalID: -1782609671
+      spriteID: da31f4879a4e7794fb8a6a9d54f4a513
+      internalID: -352931690
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.hack2_18
+      name: cleaver.hack2_15
       rect:
         serializedVersion: 2
-        x: 544
-        y: 500
-        width: 408
-        height: 484
+        x: 274
+        y: 2
+        width: 204
+        height: 242
       alignment: 9
       pivot: {x: 0.5857843, y: 0.009917355}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41908008bec570b429c79ff6684195dd
-      internalID: 902851963
+      spriteID: f689718ffbbe7f646821f1f7b903cb75
+      internalID: -2062343431
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.hack2_19
+      name: cleaver.hack2_16
       rect:
         serializedVersion: 2
-        x: 5776
-        y: 28
-        width: 472
-        height: 436
+        x: 1572
+        y: 500
+        width: 236
+        height: 218
       alignment: 9
       pivot: {x: 0.4915254, y: 0.013302753}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 242e637024a19e440b580cfa7405424c
-      internalID: 1233628335
+      spriteID: 71a0893db03168f4bbab1b3dec4770f2
+      internalID: -1931970415
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.hack2_20
+      name: cleaver.hack2_17
       rect:
         serializedVersion: 2
-        x: 1996
-        y: 8
-        width: 468
-        height: 456
+        x: 228
+        y: 500
+        width: 234
+        height: 228
       alignment: 9
       pivot: {x: 0.5, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5cd418df178693547999c5f69f10468a
-      internalID: 1322351618
+      spriteID: f6f5fd8086d1d2b4f99ba7773bff35e4
+      internalID: -2002726365
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.hack2_21
+      name: cleaver.hack2_18
       rect:
         serializedVersion: 2
-        x: 2468
-        y: 8
-        width: 456
-        height: 456
-      alignment: 9
-      pivot: {x: 0.5197368, y: 0.006140351}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d812d082f7ef2214d99740e6e43030cf
-      internalID: 1910202281
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.hack2_22
-      rect:
-        serializedVersion: 2
-        x: 2928
-        y: 8
-        width: 444
-        height: 456
+        x: 466
+        y: 500
+        width: 222
+        height: 228
       alignment: 9
       pivot: {x: 0.5225225, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 689620de83ca2c34aa14139ffb24209b
-      internalID: -251732357
+      spriteID: 2044411a0fbd86f42b819bb7382d4507
+      internalID: -2012188525
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.hack2_23
+      name: cleaver.hack2_19
       rect:
         serializedVersion: 2
-        x: 5340
-        y: 20
-        width: 432
-        height: 444
+        x: 1352
+        y: 500
+        width: 216
+        height: 222
       alignment: 9
       pivot: {x: 0.5300926, y: 0.008558558}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f44f52bfc3527241a8894ea6fbf22ac
-      internalID: 1590330816
+      spriteID: a457e8e1d102db544b3648336442400c
+      internalID: 1492534013
       vertices: []
       indices: 
       edges: []
@@ -663,20 +588,16 @@ TextureImporter:
       cleaver.hack2_07: 397478100
       cleaver.hack2_08: 892559431
       cleaver.hack2_09: -1295411229
-      cleaver.hack2_10: -1264544904
-      cleaver.hack2_11: -1132824747
-      cleaver.hack2_12: 1602524780
-      cleaver.hack2_13: -1266701673
-      cleaver.hack2_14: 215874693
-      cleaver.hack2_15: 1713208305
-      cleaver.hack2_16: -1199317649
-      cleaver.hack2_17: -1782609671
-      cleaver.hack2_18: 902851963
-      cleaver.hack2_19: 1233628335
-      cleaver.hack2_20: 1322351618
-      cleaver.hack2_21: 1910202281
-      cleaver.hack2_22: -251732357
-      cleaver.hack2_23: 1590330816
+      cleaver.hack2_10: 425772887
+      cleaver.hack2_11: -103141590
+      cleaver.hack2_12: -657635911
+      cleaver.hack2_13: -88112132
+      cleaver.hack2_14: -352931690
+      cleaver.hack2_15: -2062343431
+      cleaver.hack2_16: -1931970415
+      cleaver.hack2_17: -2002726365
+      cleaver.hack2_18: -2012188525
+      cleaver.hack2_19: 1492534013
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

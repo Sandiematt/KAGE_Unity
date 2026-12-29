@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: spear.vault_00
       rect:
         serializedVersion: 2
-        x: 440
-        y: 24
-        width: 548
-        height: 416
+        x: 2
+        y: 1084
+        width: 274
+        height: 208
       alignment: 9
       pivot: {x: 0.44708028, y: 0.012740385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: spear.vault_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 432
-        height: 436
+        x: 1140
+        y: 778
+        width: 216
+        height: 218
       alignment: 9
       pivot: {x: 0.5509259, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: spear.vault_02
       rect:
         serializedVersion: 2
-        x: 1544
-        y: 32
-        width: 452
-        height: 408
+        x: 558
+        y: 1084
+        width: 226
+        height: 204
       alignment: 9
       pivot: {x: 0.579646, y: 0.008088236}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: spear.vault_03
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 44
-        width: 476
-        height: 396
+        x: 788
+        y: 1084
+        width: 246
+        height: 198
       alignment: 9
-      pivot: {x: 0.60714287, y: 0.013383838}
+      pivot: {x: 0.6280488, y: 0.01590909}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: spear.vault_04
       rect:
         serializedVersion: 2
-        x: 2480
-        y: 44
-        width: 492
-        height: 396
+        x: 280
+        y: 1084
+        width: 274
+        height: 208
       alignment: 9
-      pivot: {x: 0.6280488, y: 0.01590909}
+      pivot: {x: 0.43430656, y: 0.012740385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: spear.vault_05
       rect:
         serializedVersion: 2
-        x: 992
-        y: 24
-        width: 548
-        height: 416
+        x: 448
+        y: 396
+        width: 292
+        height: 362
       alignment: 9
-      pivot: {x: 0.43430656, y: 0.012740385}
+      pivot: {x: 0.43835616, y: 0.008701658}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: spear.vault_06
       rect:
         serializedVersion: 2
-        x: 1392
-        y: 1100
-        width: 584
-        height: 724
+        x: 1172
+        y: 2
+        width: 250
+        height: 384
       alignment: 9
-      pivot: {x: 0.43835616, y: 0.008701658}
+      pivot: {x: 0.548, y: 0.005598958}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: spear.vault_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1056
-        width: 500
-        height: 768
+        x: 708
+        y: 2
+        width: 232
+        height: 388
       alignment: 9
-      pivot: {x: 0.548, y: 0.005598958}
+      pivot: {x: 0.6336207, y: 0.004252577}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: spear.vault_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1828
-        width: 460
-        height: 780
+        x: 2
+        y: 2
+        width: 232
+        height: 390
       alignment: 9
-      pivot: {x: 0.62826085, y: 0.0042307694}
+      pivot: {x: 0.6336207, y: 0.0067948718}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: spear.vault_09
       rect:
         serializedVersion: 2
-        x: 1868
-        y: 1832
-        width: 464
-        height: 776
+        x: 238
+        y: 2
+        width: 232
+        height: 390
       alignment: 9
-      pivot: {x: 0.6336207, y: 0.004252577}
+      pivot: {x: 0.6336207, y: 0.0055128206}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: spear.vault_10
       rect:
         serializedVersion: 2
-        x: 468
-        y: 1828
-        width: 464
-        height: 780
+        x: 474
+        y: 2
+        width: 230
+        height: 390
       alignment: 9
-      pivot: {x: 0.6336207, y: 0.0067948718}
+      pivot: {x: 0.6347826, y: 0.0055128206}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: spear.vault_11
       rect:
         serializedVersion: 2
-        x: 936
-        y: 1828
-        width: 464
-        height: 780
+        x: 944
+        y: 2
+        width: 224
+        height: 386
       alignment: 9
-      pivot: {x: 0.6336207, y: 0.0055128206}
+      pivot: {x: 0.6316964, y: 0.008160622}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: spear.vault_12
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 1828
-        width: 460
-        height: 780
-      alignment: 9
-      pivot: {x: 0.6347826, y: 0.0055128206}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a6f5fbb85ebb8684a9d84885ed39daea
-      internalID: 368531603
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.vault_13
-      rect:
-        serializedVersion: 2
-        x: 2336
-        y: 1832
-        width: 456
-        height: 776
-      alignment: 9
-      pivot: {x: 0.6315789, y: 0.004252577}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 226f9ac39b7f80943a349fa028725334
-      internalID: -61492298
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.vault_14
-      rect:
-        serializedVersion: 2
-        x: 2796
-        y: 1836
-        width: 448
-        height: 772
-      alignment: 9
-      pivot: {x: 0.6316964, y: 0.008160622}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5fd8a57b6ce7bc244b340164a9f33e63
-      internalID: 447275241
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.vault_15
-      rect:
-        serializedVersion: 2
-        x: 508
-        y: 1068
-        width: 440
-        height: 756
+        x: 2
+        y: 396
+        width: 220
+        height: 378
       alignment: 9
       pivot: {x: 0.6363636, y: 0.0056878305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07cb2419ed2cf9d4eb52be5198fa15e8
-      internalID: -221235839
+      spriteID: 3d99d4b81094dc74b9034d8fc696b6ac
+      internalID: -1129864179
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.vault_16
+      name: spear.vault_13
       rect:
         serializedVersion: 2
-        x: 952
-        y: 1088
-        width: 436
-        height: 736
+        x: 226
+        y: 396
+        width: 218
+        height: 368
       alignment: 9
       pivot: {x: 0.63990825, y: 0.0072010867}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a00d0debb6035784e81fdc00cadd6fc3
-      internalID: -1935986381
+      spriteID: 52bee2e34dfdc9c41af2b80ddd544725
+      internalID: 894005517
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.vault_17
+      name: spear.vault_14
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 1112
-        width: 432
-        height: 712
+        x: 744
+        y: 396
+        width: 216
+        height: 356
       alignment: 9
       pivot: {x: 0.6412037, y: 0.00744382}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2aa7677afebc8cf48a4a1b9c6e92c5cf
-      internalID: -529266749
+      spriteID: 1274732d24e54cb43bde07d9c88e5a1c
+      internalID: 601773276
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.vault_18
+      name: spear.vault_15
       rect:
         serializedVersion: 2
-        x: 2416
-        y: 1152
-        width: 424
-        height: 672
+        x: 964
+        y: 396
+        width: 212
+        height: 336
       alignment: 9
       pivot: {x: 0.6367925, y: 0.0063988096}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b791aa80c6cdf143aaf03cca513721e
-      internalID: 608454236
+      spriteID: e69ca7f24ed57114bba043ebb999f829
+      internalID: 1769862822
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.vault_19
+      name: spear.vault_16
       rect:
         serializedVersion: 2
-        x: 2844
-        y: 1192
-        width: 404
-        height: 632
+        x: 1180
+        y: 396
+        width: 202
+        height: 316
       alignment: 9
       pivot: {x: 0.6361386, y: 0.0083860755}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: debb5a7517fe9fc4284afeb99c49a88a
-      internalID: 1621240219
+      spriteID: d2a6ca7b0f13a1b4f898711d8d62ed2f
+      internalID: 808549178
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.vault_20
+      name: spear.vault_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 444
-        width: 376
-        height: 608
-      alignment: 9
-      pivot: {x: 0.64361703, y: 0.010361842}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0efec1c8f156ada47bfb41e7c589df17
-      internalID: -543306456
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.vault_21
-      rect:
-        serializedVersion: 2
-        x: 776
-        y: 456
-        width: 360
-        height: 596
+        x: 396
+        y: 778
+        width: 180
+        height: 298
       alignment: 9
       pivot: {x: 0.6388889, y: 0.007214765}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f7a77fa213c41724bb60084997a2e4e8
-      internalID: -369859564
+      spriteID: c900f0d619c4c624d8d4116e5713fb37
+      internalID: 303078449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.vault_22
+      name: spear.vault_18
       rect:
         serializedVersion: 2
-        x: 1528
-        y: 460
-        width: 356
-        height: 592
+        x: 580
+        y: 778
+        width: 178
+        height: 296
       alignment: 9
       pivot: {x: 0.6376405, y: 0.0072635133}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f13a38b461b5cfb4e8fca2881da28f15
-      internalID: -1461306286
+      spriteID: 905fa8c1262487e45bf08c2be29ef51e
+      internalID: -1931840728
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.vault_23
+      name: spear.vault_19
       rect:
         serializedVersion: 2
-        x: 1888
-        y: 464
-        width: 360
-        height: 588
+        x: 956
+        y: 778
+        width: 180
+        height: 294
       alignment: 9
       pivot: {x: 0.6388889, y: 0.005612245}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0c20284e4a731140b1dd80fe11c3114
-      internalID: -1637367476
+      spriteID: 781564dfdc460c84d9637c3edbad05ca
+      internalID: 1257073178
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.vault_24
+      name: spear.vault_20
       rect:
         serializedVersion: 2
-        x: 2252
-        y: 464
-        width: 368
-        height: 588
-      alignment: 9
-      pivot: {x: 0.63858694, y: 0.009013605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4434a39a0901a5b448925d7d2a5888d8
-      internalID: 936936818
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.vault_25
-      rect:
-        serializedVersion: 2
-        x: 2624
-        y: 464
-        width: 380
-        height: 588
+        x: 762
+        y: 778
+        width: 190
+        height: 294
       alignment: 9
       pivot: {x: 0.6342105, y: 0.005612245}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c7530b4b69152114eb129dc79d13ce71
-      internalID: 738062437
+      spriteID: ad2885f5b6b75d947ac32ca751ec2c09
+      internalID: -1937777905
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.vault_26
+      name: spear.vault_21
       rect:
         serializedVersion: 2
-        x: 1140
-        y: 456
-        width: 384
-        height: 596
+        x: 200
+        y: 778
+        width: 192
+        height: 298
       alignment: 9
       pivot: {x: 0.6380208, y: 0.008892617}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be90c3e954a5ff34290f5e2d36573372
-      internalID: 1644098963
+      spriteID: 60745333a0eb8814d8428290b4d9c69b
+      internalID: -866711442
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.vault_27
+      name: spear.vault_22
       rect:
         serializedVersion: 2
-        x: 384
-        y: 448
-        width: 388
-        height: 604
+        x: 2
+        y: 778
+        width: 194
+        height: 302
       alignment: 9
       pivot: {x: 0.6417526, y: 0.010430464}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 63bdbfcb849de58439320357642042be
-      internalID: 894218447
+      spriteID: d4d802285425f074299f5cb6ff1f9615
+      internalID: -721819351
       vertices: []
       indices: 
       edges: []
@@ -753,22 +656,17 @@ TextureImporter:
       spear.vault_09: 1207041805
       spear.vault_10: -328804116
       spear.vault_11: -1903463271
-      spear.vault_12: 368531603
-      spear.vault_13: -61492298
-      spear.vault_14: 447275241
-      spear.vault_15: -221235839
-      spear.vault_16: -1935986381
-      spear.vault_17: -529266749
-      spear.vault_18: 608454236
-      spear.vault_19: 1621240219
-      spear.vault_20: -543306456
-      spear.vault_21: -369859564
-      spear.vault_22: -1461306286
-      spear.vault_23: -1637367476
-      spear.vault_24: 936936818
-      spear.vault_25: 738062437
-      spear.vault_26: 1644098963
-      spear.vault_27: 894218447
+      spear.vault_12: -1129864179
+      spear.vault_13: 894005517
+      spear.vault_14: 601773276
+      spear.vault_15: 1769862822
+      spear.vault_16: 808549178
+      spear.vault_17: 303078449
+      spear.vault_18: -1931840728
+      spear.vault_19: 1257073178
+      spear.vault_20: -1937777905
+      spear.vault_21: -866711442
+      spear.vault_22: -721819351
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

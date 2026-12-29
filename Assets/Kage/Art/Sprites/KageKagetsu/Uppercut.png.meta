@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Uppercut_00
       rect:
         serializedVersion: 2
-        x: 1344
-        y: 908
-        width: 444
-        height: 472
+        x: 678
+        y: 2
+        width: 222
+        height: 236
       alignment: 9
       pivot: {x: 0.6103604, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Uppercut_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 436
-        width: 432
-        height: 460
+        x: 1546
+        y: 2
+        width: 216
+        height: 230
       alignment: 9
       pivot: {x: 0.6180556, y: 0.009130435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Uppercut_02
       rect:
         serializedVersion: 2
-        x: 2840
-        y: 460
-        width: 440
-        height: 436
+        x: 506
+        y: 246
+        width: 220
+        height: 218
       alignment: 9
       pivot: {x: 0.6181818, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: Uppercut_03
       rect:
         serializedVersion: 2
-        x: 364
-        y: 8
-        width: 436
-        height: 424
+        x: 912
+        y: 246
+        width: 214
+        height: 212
       alignment: 9
-      pivot: {x: 0.6353211, y: 0.00754717}
+      pivot: {x: 0.6635514, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: Uppercut_04
       rect:
         serializedVersion: 2
-        x: 804
-        y: 8
-        width: 428
-        height: 424
+        x: 1130
+        y: 246
+        width: 208
+        height: 212
       alignment: 9
-      pivot: {x: 0.6635514, y: 0.0099056605}
+      pivot: {x: 0.6682692, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Uppercut_05
       rect:
         serializedVersion: 2
-        x: 1236
-        y: 8
-        width: 416
-        height: 424
+        x: 1342
+        y: 246
+        width: 194
+        height: 212
       alignment: 9
-      pivot: {x: 0.6682692, y: 0.0099056605}
+      pivot: {x: 0.6958763, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: Uppercut_06
       rect:
         serializedVersion: 2
-        x: 1656
-        y: 8
-        width: 388
-        height: 424
+        x: 1540
+        y: 246
+        width: 192
+        height: 210
       alignment: 9
-      pivot: {x: 0.6958763, y: 0.014622642}
+      pivot: {x: 0.6953125, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: Uppercut_07
       rect:
         serializedVersion: 2
-        x: 2048
-        y: 12
-        width: 384
-        height: 420
+        x: 1736
+        y: 246
+        width: 190
+        height: 210
       alignment: 9
-      pivot: {x: 0.6953125, y: 0.0076190475}
+      pivot: {x: 0.69210523, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: Uppercut_08
       rect:
         serializedVersion: 2
-        x: 2436
-        y: 12
-        width: 384
-        height: 420
+        x: 1930
+        y: 246
+        width: 186
+        height: 210
       alignment: 9
-      pivot: {x: 0.6901042, y: 0.01}
+      pivot: {x: 0.68817204, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: Uppercut_09
       rect:
         serializedVersion: 2
-        x: 2824
-        y: 12
-        width: 380
-        height: 420
+        x: 730
+        y: 246
+        width: 178
+        height: 214
       alignment: 9
-      pivot: {x: 0.69210523, y: 0.01}
+      pivot: {x: 0.6853933, y: 0.012149532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: Uppercut_10
       rect:
         serializedVersion: 2
-        x: 3208
-        y: 12
-        width: 372
-        height: 420
+        x: 332
+        y: 246
+        width: 170
+        height: 220
       alignment: 9
-      pivot: {x: 0.68817204, y: 0.0076190475}
+      pivot: {x: 0.6764706, y: 0.011818182}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: Uppercut_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 356
-        height: 428
-      alignment: 9
-      pivot: {x: 0.6853933, y: 0.012149532}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 95bb832ee8a9ab0479fd7d49cb2cb9aa
-      internalID: 869122180
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Uppercut_12
-      rect:
-        serializedVersion: 2
-        x: 2496
-        y: 456
-        width: 340
-        height: 440
-      alignment: 9
-      pivot: {x: 0.6764706, y: 0.011818182}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1dbe46b0b4bbbb240a02a7836b55bd46
-      internalID: 254289744
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Uppercut_13
-      rect:
-        serializedVersion: 2
-        x: 2168
-        y: 448
-        width: 324
-        height: 448
-      alignment: 9
-      pivot: {x: 0.6759259, y: 0.009375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9a75054339179764c8914542d4851c3c
-      internalID: 272342039
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Uppercut_14
-      rect:
-        serializedVersion: 2
-        x: 1156
-        y: 440
-        width: 316
-        height: 456
+        x: 170
+        y: 246
+        width: 158
+        height: 228
       alignment: 9
       pivot: {x: 0.6708861, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5671c2a437f3fa54b974f6e02e577bbe
-      internalID: -638392289
+      spriteID: 98389488140e59c418aae2c0f7cca19b
+      internalID: -1354385890
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Uppercut_15
+      name: Uppercut_12
       rect:
         serializedVersion: 2
-        x: 440
-        y: 436
-        width: 320
-        height: 460
+        x: 1766
+        y: 2
+        width: 160
+        height: 230
       alignment: 9
       pivot: {x: 0.665625, y: 0.011304348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c4507666208cbf4d9207a58bd70dfa7
-      internalID: -732453306
+      spriteID: 1531b1a7072758748b399aefcb7858fa
+      internalID: -1755011519
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Uppercut_16
+      name: Uppercut_13
       rect:
         serializedVersion: 2
-        x: 1476
-        y: 440
-        width: 328
-        height: 456
+        x: 2
+        y: 246
+        width: 164
+        height: 228
       alignment: 9
       pivot: {x: 0.6707317, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8eefaa58fa77ab4499f8b5b444fa4983
-      internalID: -2091522
+      spriteID: 7b061350359cd774381e62f9b8d583c1
+      internalID: 1634239220
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Uppercut_17
+      name: Uppercut_14
       rect:
         serializedVersion: 2
-        x: 1808
-        y: 440
-        width: 356
-        height: 456
+        x: 1930
+        y: 2
+        width: 178
+        height: 228
       alignment: 9
       pivot: {x: 0.6573034, y: 0.007017544}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 71d4e2c86a30a1a4f99e7ec03182426d
-      internalID: 1692428333
+      spriteID: f012235aa7ded114683891a5e11f05a1
+      internalID: -344619239
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Uppercut_18
+      name: Uppercut_15
       rect:
         serializedVersion: 2
-        x: 764
-        y: 436
-        width: 388
-        height: 460
-      alignment: 9
-      pivot: {x: 0.63917524, y: 0.006956522}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 20e2db243e127434c9cd5a6ec70697a9
-      internalID: -585249639
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Uppercut_19
-      rect:
-        serializedVersion: 2
-        x: 1792
-        y: 908
-        width: 408
-        height: 472
+        x: 1120
+        y: 2
+        width: 204
+        height: 236
       alignment: 9
       pivot: {x: 0.64705884, y: 0.006779661}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6554092a50341947b0ad382e5b3bf92
-      internalID: -1575280591
+      spriteID: ffcd04441c5632142917f4e0b707ac57
+      internalID: 1532206787
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Uppercut_20
+      name: Uppercut_16
       rect:
         serializedVersion: 2
-        x: 2204
-        y: 908
-        width: 424
-        height: 472
+        x: 904
+        y: 2
+        width: 212
+        height: 236
       alignment: 9
       pivot: {x: 0.6391509, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3965d666c47b5f45acfdd795c248842
-      internalID: 767932228
+      spriteID: d9faca38fccbcd143881909ebaf12352
+      internalID: 601794226
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Uppercut_21
+      name: Uppercut_17
       rect:
         serializedVersion: 2
-        x: 2632
-        y: 912
-        width: 428
-        height: 468
+        x: 1328
+        y: 2
+        width: 214
+        height: 234
       alignment: 9
       pivot: {x: 0.63785046, y: 0.013247863}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e219521d6e3b244cba8e8902f897185
-      internalID: -1620514124
+      spriteID: 2c528861262fbc34892cdec516e82270
+      internalID: -2115609183
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Uppercut_22
+      name: Uppercut_18
       rect:
         serializedVersion: 2
-        x: 3064
-        y: 912
-        width: 428
-        height: 468
-      alignment: 9
-      pivot: {x: 0.635514, y: 0.008974359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d40722ae14a1a444ead5f1961b6ad9ab
-      internalID: -164649505
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Uppercut_23
-      rect:
-        serializedVersion: 2
-        x: 452
-        y: 904
-        width: 436
-        height: 476
+        x: 456
+        y: 2
+        width: 218
+        height: 238
       alignment: 9
       pivot: {x: 0.6238532, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 23dea45c497a48e41a463c9dca627ee3
-      internalID: 2000247255
+      spriteID: 9ca3260d6489b8b42a8b48f51becd364
+      internalID: -871575360
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Uppercut_24
+      name: Uppercut_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 900
-        width: 444
-        height: 480
+        x: 2
+        y: 2
+        width: 222
+        height: 240
       alignment: 9
       pivot: {x: 0.6148649, y: 0.012916666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b4d07bf2265a984e8ccc18b71eec903
-      internalID: -462037139
+      spriteID: d926190e0c6e1604a9f86abf4a10f86b
+      internalID: 1248132951
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Uppercut_25
+      name: Uppercut_20
       rect:
         serializedVersion: 2
-        x: 892
-        y: 904
-        width: 448
-        height: 476
+        x: 228
+        y: 2
+        width: 224
+        height: 238
       alignment: 9
       pivot: {x: 0.61160713, y: 0.01302521}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,8 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 881d4c5d35f75144486fc670020f9872
-      internalID: -824514145
+      spriteID: 0f1e99c47ae38b94ea0850eb9a2c4d62
+      internalID: 2113349096
       vertices: []
       indices: 
       edges: []
@@ -708,21 +611,16 @@ TextureImporter:
       Uppercut_08: 2103263157
       Uppercut_09: -334880470
       Uppercut_10: -667389683
-      Uppercut_11: 869122180
-      Uppercut_12: 254289744
-      Uppercut_13: 272342039
-      Uppercut_14: -638392289
-      Uppercut_15: -732453306
-      Uppercut_16: -2091522
-      Uppercut_17: 1692428333
-      Uppercut_18: -585249639
-      Uppercut_19: -1575280591
-      Uppercut_20: 767932228
-      Uppercut_21: -1620514124
-      Uppercut_22: -164649505
-      Uppercut_23: 2000247255
-      Uppercut_24: -462037139
-      Uppercut_25: -824514145
+      Uppercut_11: -1354385890
+      Uppercut_12: -1755011519
+      Uppercut_13: 1634239220
+      Uppercut_14: -344619239
+      Uppercut_15: 1532206787
+      Uppercut_16: 601794226
+      Uppercut_17: -2115609183
+      Uppercut_18: -871575360
+      Uppercut_19: 1248132951
+      Uppercut_20: 2113349096
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

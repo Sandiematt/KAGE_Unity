@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Sweep_00
       rect:
         serializedVersion: 2
-        x: 444
-        y: 1212
-        width: 448
-        height: 472
+        x: 224
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.60491073, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Sweep_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1208
-        width: 436
-        height: 476
+        x: 2
+        y: 2
+        width: 218
+        height: 238
       alignment: 9
       pivot: {x: 0.5986239, y: 0.01092437}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Sweep_02
       rect:
         serializedVersion: 2
-        x: 1348
-        y: 1216
-        width: 412
-        height: 468
+        x: 906
+        y: 2
+        width: 206
+        height: 234
       alignment: 9
       pivot: {x: 0.5946602, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: Sweep_03
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 784
-        width: 384
-        height: 420
+        x: 2
+        y: 474
+        width: 184
+        height: 198
       alignment: 9
-      pivot: {x: 0.6067708, y: 0.0076190475}
+      pivot: {x: 0.6413044, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: Sweep_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 364
-        width: 368
-        height: 396
+        x: 190
+        y: 474
+        width: 190
+        height: 196
       alignment: 9
-      pivot: {x: 0.6413044, y: 0.010606061}
+      pivot: {x: 0.6, y: 0.015816327}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Sweep_05
       rect:
         serializedVersion: 2
-        x: 376
-        y: 368
-        width: 380
-        height: 392
+        x: 564
+        y: 474
+        width: 196
+        height: 188
       alignment: 9
-      pivot: {x: 0.6, y: 0.015816327}
+      pivot: {x: 0.55867344, y: 0.008510638}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: Sweep_06
       rect:
         serializedVersion: 2
-        x: 1488
-        y: 384
-        width: 392
-        height: 376
+        x: 172
+        y: 676
+        width: 202
+        height: 172
       alignment: 9
-      pivot: {x: 0.55867344, y: 0.008510638}
+      pivot: {x: 0.490099, y: 0.018023256}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: Sweep_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 400
-        height: 356
+        x: 378
+        y: 676
+        width: 204
+        height: 170
       alignment: 9
-      pivot: {x: 0.52, y: 0.011797753}
+      pivot: {x: 0.44607842, y: 0.009411764}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: Sweep_08
       rect:
         serializedVersion: 2
-        x: 1088
-        y: 16
-        width: 404
-        height: 344
+        x: 586
+        y: 676
+        width: 194
+        height: 170
       alignment: 9
-      pivot: {x: 0.490099, y: 0.018023256}
+      pivot: {x: 0.43814433, y: 0.012352942}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: Sweep_09
       rect:
         serializedVersion: 2
-        x: 1496
-        y: 20
-        width: 408
-        height: 340
+        x: 784
+        y: 676
+        width: 174
+        height: 170
       alignment: 9
-      pivot: {x: 0.44607842, y: 0.009411764}
+      pivot: {x: 0.46551725, y: 0.012352942}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: Sweep_10
       rect:
         serializedVersion: 2
-        x: 1908
-        y: 20
-        width: 388
-        height: 340
+        x: 2
+        y: 676
+        width: 166
+        height: 178
       alignment: 9
-      pivot: {x: 0.43814433, y: 0.012352942}
+      pivot: {x: 0.46385542, y: 0.011797753}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: Sweep_11
       rect:
         serializedVersion: 2
-        x: 2300
-        y: 20
-        width: 348
-        height: 340
-      alignment: 9
-      pivot: {x: 0.46551725, y: 0.012352942}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 49a4b62470241054aab99f1c8c59521c
-      internalID: 1897263201
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sweep_12
-      rect:
-        serializedVersion: 2
-        x: 744
-        y: 12
-        width: 340
-        height: 348
-      alignment: 9
-      pivot: {x: 0.45882353, y: 0.0120689655}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5888aaf2998420147833e209633f23d4
-      internalID: -3052347
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sweep_13
-      rect:
-        serializedVersion: 2
-        x: 408
-        y: 4
-        width: 332
-        height: 356
-      alignment: 9
-      pivot: {x: 0.46385542, y: 0.011797753}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 315f94b5bc747b848a5d7f4026870d12
-      internalID: 2046138550
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sweep_14
-      rect:
-        serializedVersion: 2
-        x: 2228
-        y: 396
-        width: 328
-        height: 364
+        x: 938
+        y: 474
+        width: 164
+        height: 182
       alignment: 9
       pivot: {x: 0.47865853, y: 0.017032968}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5441846394d60e04495dad36952c5bb1
-      internalID: -145306795
+      spriteID: 8a5571ed2f7aee54db4d03f4758588af
+      internalID: -159396716
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sweep_15
+      name: Sweep_12
       rect:
         serializedVersion: 2
-        x: 1884
-        y: 384
-        width: 340
-        height: 376
+        x: 764
+        y: 474
+        width: 170
+        height: 188
       alignment: 9
       pivot: {x: 0.48235294, y: 0.016489362}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aee425d816f3a5143a972f6dcbe1bcbe
-      internalID: -1555851000
+      spriteID: bcfcece0f517c734c9923bb90b833c62
+      internalID: -1515479316
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sweep_16
+      name: Sweep_13
       rect:
         serializedVersion: 2
-        x: 760
-        y: 372
-        width: 352
-        height: 388
+        x: 384
+        y: 474
+        width: 176
+        height: 194
       alignment: 9
       pivot: {x: 0.48863637, y: 0.010824743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e79d0e65cc3af444a53ecf25ada40c4
-      internalID: 400129472
+      spriteID: 9d475be1fe99e7e4b8a817b0d457be28
+      internalID: 2017022232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sweep_17
+      name: Sweep_14
       rect:
         serializedVersion: 2
-        x: 1116
-        y: 372
-        width: 368
-        height: 388
-      alignment: 9
-      pivot: {x: 0.4972826, y: 0.008247423}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ca0c13e5aad46de47ba3dde5e614f557
-      internalID: 1266245755
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sweep_18
-      rect:
-        serializedVersion: 2
-        x: 2052
-        y: 784
-        width: 380
-        height: 420
+        x: 844
+        y: 244
+        width: 190
+        height: 210
       alignment: 9
       pivot: {x: 0.50789475, y: 0.014761905}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46aa780f7b4f035408bd52e9c8022284
-      internalID: 465891479
+      spriteID: d711b567eb103db4ea11e196b4fa8f17
+      internalID: 1084442842
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sweep_19
+      name: Sweep_15
       rect:
         serializedVersion: 2
-        x: 440
-        y: 768
-        width: 392
-        height: 436
+        x: 438
+        y: 244
+        width: 196
+        height: 218
       alignment: 9
       pivot: {x: 0.51785713, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f20a6aa1c3df71a43a0ebd564b8b9a38
-      internalID: -1038805244
+      spriteID: ff926bcd067d8fd42a6afef90c14b2e9
+      internalID: 656785809
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sweep_20
+      name: Sweep_16
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 780
-        width: 404
-        height: 424
+        x: 638
+        y: 244
+        width: 202
+        height: 212
       alignment: 9
       pivot: {x: 0.52970296, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5efca9dec7ca32c4eb34ade30240f3c4
-      internalID: 999860859
+      spriteID: f3de82714e606e2439120127fd4f8d17
+      internalID: -1211861561
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sweep_21
+      name: Sweep_17
       rect:
         serializedVersion: 2
-        x: 836
-        y: 768
-        width: 416
-        height: 436
+        x: 226
+        y: 244
+        width: 208
+        height: 218
       alignment: 9
       pivot: {x: 0.5504808, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a75c3b8b777e46f44b748e200984acbe
-      internalID: 1670621985
+      spriteID: fcf48943750e3f64f88621b7105b0855
+      internalID: -490482226
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sweep_22
+      name: Sweep_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 764
-        width: 432
-        height: 440
-      alignment: 9
-      pivot: {x: 0.5671296, y: 0.014090909}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 53a7f02dcb7697441ad0a4742175f713
-      internalID: -426877062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sweep_23
-      rect:
-        serializedVersion: 2
-        x: 2212
-        y: 1232
-        width: 440
-        height: 452
+        x: 2
+        y: 244
+        width: 220
+        height: 226
       alignment: 9
       pivot: {x: 0.57954544, y: 0.013716814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8b0385f327d246545806037e445f34a5
-      internalID: 1042971327
+      spriteID: 8bb3a03ec557ee845b530e4bb54aa9d4
+      internalID: 2005596758
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sweep_24
+      name: Sweep_19
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 1216
-        width: 444
-        height: 468
+        x: 680
+        y: 2
+        width: 222
+        height: 234
       alignment: 9
       pivot: {x: 0.5923423, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b8cd48c313926e4a8c3061f566d1c9d
-      internalID: 235644876
+      spriteID: 1f7fb5b09a01c3b488c3371c67743b2e
+      internalID: 2120341354
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sweep_25
+      name: Sweep_20
       rect:
         serializedVersion: 2
-        x: 896
-        y: 1212
-        width: 448
-        height: 472
+        x: 452
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.60491073, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,8 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c3bf70f92bd44cd478dac057ca770bc8
-      internalID: -1741537663
+      spriteID: 1cda347bec2db514dba317f98c11f6ef
+      internalID: -563706854
       vertices: []
       indices: 
       edges: []
@@ -708,21 +611,16 @@ TextureImporter:
       Sweep_08: 920467789
       Sweep_09: -1158511732
       Sweep_10: -1861396854
-      Sweep_11: 1897263201
-      Sweep_12: -3052347
-      Sweep_13: 2046138550
-      Sweep_14: -145306795
-      Sweep_15: -1555851000
-      Sweep_16: 400129472
-      Sweep_17: 1266245755
-      Sweep_18: 465891479
-      Sweep_19: -1038805244
-      Sweep_20: 999860859
-      Sweep_21: 1670621985
-      Sweep_22: -426877062
-      Sweep_23: 1042971327
-      Sweep_24: 235644876
-      Sweep_25: -1741537663
+      Sweep_11: -159396716
+      Sweep_12: -1515479316
+      Sweep_13: 2017022232
+      Sweep_14: 1084442842
+      Sweep_15: 656785809
+      Sweep_16: -1211861561
+      Sweep_17: -490482226
+      Sweep_18: 2005596758
+      Sweep_19: 2120341354
+      Sweep_20: -563706854
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

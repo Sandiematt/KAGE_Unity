@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: SpinKick_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 460
-        width: 448
-        height: 472
+        x: 2
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.5870536, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: SpinKick_01
       rect:
         serializedVersion: 2
-        x: 4100
-        y: 16
-        width: 388
-        height: 440
+        x: 1864
+        y: 242
+        width: 194
+        height: 220
       alignment: 9
       pivot: {x: 0.6494845, y: 0.009545455}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: SpinKick_02
       rect:
         serializedVersion: 2
-        x: 4892
-        y: 32
-        width: 372
-        height: 424
+        x: 2062
+        y: 242
+        width: 186
+        height: 212
       alignment: 9
       pivot: {x: 0.53494626, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: SpinKick_03
       rect:
         serializedVersion: 2
-        x: 4492
-        y: 24
-        width: 396
-        height: 432
+        x: 1652
+        y: 242
+        width: 208
+        height: 222
       alignment: 9
-      pivot: {x: 0.5681818, y: 0.0074074073}
+      pivot: {x: 0.62259614, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: SpinKick_04
       rect:
         serializedVersion: 2
-        x: 3236
-        y: 12
-        width: 416
-        height: 444
+        x: 726
+        y: 242
+        width: 254
+        height: 224
       alignment: 9
-      pivot: {x: 0.62259614, y: 0.013963964}
+      pivot: {x: 0.5807087, y: 0.011607143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: SpinKick_05
       rect:
         serializedVersion: 2
-        x: 1436
-        y: 8
-        width: 508
-        height: 448
+        x: 2
+        y: 242
+        width: 284
+        height: 226
       alignment: 9
-      pivot: {x: 0.5807087, y: 0.011607143}
+      pivot: {x: 0.54049295, y: 0.013716814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: SpinKick_06
       rect:
         serializedVersion: 2
-        x: 3896
-        y: 480
-        width: 568
-        height: 452
+        x: 1736
+        y: 2
+        width: 288
+        height: 226
       alignment: 9
-      pivot: {x: 0.54049295, y: 0.013716814}
+      pivot: {x: 0.5295139, y: 0.011504425}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: SpinKick_07
       rect:
         serializedVersion: 2
-        x: 4468
-        y: 480
-        width: 576
-        height: 452
+        x: 1200
+        y: 2
+        width: 274
+        height: 228
       alignment: 9
-      pivot: {x: 0.5295139, y: 0.011504425}
+      pivot: {x: 0.50364965, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: SpinKick_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 564
-        height: 452
+        x: 934
+        y: 2
+        width: 262
+        height: 230
       alignment: 9
-      pivot: {x: 0.51241136, y: 0.009292035}
+      pivot: {x: 0.4923664, y: 0.006956522}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,54 +326,10 @@ TextureImporter:
       name: SpinKick_09
       rect:
         serializedVersion: 2
-        x: 2832
-        y: 476
-        width: 548
-        height: 456
-      alignment: 9
-      pivot: {x: 0.50364965, y: 0.0114035085}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 69d24056aac469e439d7c663803ca215
-      internalID: -499393981
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpinKick_10
-      rect:
-        serializedVersion: 2
-        x: 2304
-        y: 472
-        width: 524
-        height: 460
-      alignment: 9
-      pivot: {x: 0.4923664, y: 0.006956522}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 66f64246acc8cc747acc774303adb935
-      internalID: -523548889
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpinKick_11
-      rect:
-        serializedVersion: 2
-        x: 1360
-        y: 468
-        width: 488
-        height: 464
+        x: 686
+        y: 2
+        width: 244
+        height: 232
       alignment: 9
       pivot: {x: 0.47131148, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 944b6ddf490ea344e820d49e5c26766e
-      internalID: -262005630
+      spriteID: bae1da41690a4ad4b85c6542c81c57c4
+      internalID: -1733992678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinKick_12
+      name: SpinKick_10
       rect:
         serializedVersion: 2
-        x: 3384
-        y: 476
-        width: 508
-        height: 456
+        x: 1478
+        y: 2
+        width: 254
+        height: 228
       alignment: 9
       pivot: {x: 0.49015749, y: 0.007017544}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9250fa4473987be459367f04f5951f7f
-      internalID: -2022842564
+      spriteID: 153963f7c3dc386419f0359037dec84a
+      internalID: -35940481
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinKick_13
+      name: SpinKick_11
       rect:
         serializedVersion: 2
-        x: 572
-        y: 4
-        width: 416
-        height: 452
+        x: 514
+        y: 242
+        width: 208
+        height: 226
       alignment: 9
       pivot: {x: 0.65625, y: 0.011504425}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ace03f05029c05c4e8e51742ba990741
-      internalID: -943338673
+      spriteID: 219ad85d1b529dd4ab5a46fb5babf2b1
+      internalID: 97403988
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinKick_14
+      name: SpinKick_12
       rect:
         serializedVersion: 2
-        x: 1948
-        y: 8
-        width: 404
-        height: 448
-      alignment: 9
-      pivot: {x: 0.6509901, y: 0.007142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a4fa616a61c54954ba9aca3961d7fdbf
-      internalID: 702729525
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpinKick_15
-      rect:
-        serializedVersion: 2
-        x: 2356
-        y: 8
-        width: 424
-        height: 448
+        x: 1212
+        y: 242
+        width: 212
+        height: 224
       alignment: 9
       pivot: {x: 0.629717, y: 0.011607143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9dc446c57742a714fbb240e0398aab1b
-      internalID: -1739884702
+      spriteID: edb2b6f1cdc6e0f42a26a0aa94065149
+      internalID: 1246527737
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinKick_16
+      name: SpinKick_13
       rect:
         serializedVersion: 2
-        x: 3656
-        y: 12
-        width: 440
-        height: 444
+        x: 1428
+        y: 242
+        width: 220
+        height: 222
       alignment: 9
       pivot: {x: 0.62954545, y: 0.0072072074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 320f42cbd36ebd34fb2b39af206bb2f4
-      internalID: -1584649301
+      spriteID: b75bb0b47ff22474d8685765f2f4436b
+      internalID: -1290043058
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinKick_17
+      name: SpinKick_14
       rect:
         serializedVersion: 2
-        x: 992
-        y: 4
-        width: 440
-        height: 452
+        x: 290
+        y: 242
+        width: 220
+        height: 226
       alignment: 9
       pivot: {x: 0.6045455, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76e6c0ea29d64a643997ecbc2a7ef8c0
-      internalID: -1031563028
+      spriteID: c0fdde74f6ab7fc4e9687c3304e7b471
+      internalID: 918201461
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinKick_18
+      name: SpinKick_15
       rect:
         serializedVersion: 2
-        x: 2784
-        y: 8
-        width: 448
-        height: 448
+        x: 984
+        y: 242
+        width: 224
+        height: 224
       alignment: 9
       pivot: {x: 0.59151787, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 94c4bf3e2adaeaf449255fb6dfa32602
-      internalID: 1157520078
+      spriteID: c5f205152622c2f4fb7e0029617485fb
+      internalID: 993907619
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinKick_19
+      name: SpinKick_16
       rect:
         serializedVersion: 2
-        x: 1852
-        y: 468
-        width: 448
-        height: 464
-      alignment: 9
-      pivot: {x: 0.59821427, y: 0.013362069}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 321d4130c93f4e946b7915e57e5ad579
-      internalID: -492276110
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpinKick_20
-      rect:
-        serializedVersion: 2
-        x: 456
-        y: 460
-        width: 448
-        height: 472
+        x: 230
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.60491073, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76469d9ff998853439f0250a11d28586
-      internalID: -394039030
+      spriteID: 95cfd4f3332854843966563092c0c4b4
+      internalID: -183595296
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinKick_21
+      name: SpinKick_17
       rect:
         serializedVersion: 2
-        x: 908
-        y: 460
-        width: 448
-        height: 472
+        x: 458
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.609375, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,8 +514,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15daa2145e1026c4d969c7ff2e15b426
-      internalID: 896754851
+      spriteID: 62509807c2645574e8a0b0e06e26f92b
+      internalID: -1795922014
       vertices: []
       indices: 
       edges: []
@@ -618,19 +543,15 @@ TextureImporter:
       SpinKick_06: -1333346599
       SpinKick_07: 1804655719
       SpinKick_08: 1153675810
-      SpinKick_09: -499393981
-      SpinKick_10: -523548889
-      SpinKick_11: -262005630
-      SpinKick_12: -2022842564
-      SpinKick_13: -943338673
-      SpinKick_14: 702729525
-      SpinKick_15: -1739884702
-      SpinKick_16: -1584649301
-      SpinKick_17: -1031563028
-      SpinKick_18: 1157520078
-      SpinKick_19: -492276110
-      SpinKick_20: -394039030
-      SpinKick_21: 896754851
+      SpinKick_09: -1733992678
+      SpinKick_10: -35940481
+      SpinKick_11: 97403988
+      SpinKick_12: 1246527737
+      SpinKick_13: -1290043058
+      SpinKick_14: 918201461
+      SpinKick_15: 993907619
+      SpinKick_16: -183595296
+      SpinKick_17: -1795922014
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

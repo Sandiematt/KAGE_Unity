@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: HeavyOverhead_00
       rect:
         serializedVersion: 2
-        x: 3116
-        y: 1464
-        width: 448
-        height: 472
+        x: 232
+        y: 282
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.61383927, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: HeavyOverhead_01
       rect:
         serializedVersion: 2
-        x: 3568
-        y: 1464
-        width: 452
-        height: 472
+        x: 2
+        y: 282
+        width: 226
+        height: 236
       alignment: 9
       pivot: {x: 0.61504424, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: HeavyOverhead_02
       rect:
         serializedVersion: 2
-        x: 456
-        y: 908
-        width: 452
-        height: 468
+        x: 894
+        y: 2
+        width: 226
+        height: 240
       alignment: 9
-      pivot: {x: 0.6238938, y: 0.008974359}
+      pivot: {x: 0.63274336, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: HeavyOverhead_03
       rect:
         serializedVersion: 2
-        x: 2204
-        y: 1456
-        width: 452
-        height: 480
+        x: 216
+        y: 2
+        width: 226
+        height: 258
       alignment: 9
-      pivot: {x: 0.63274336, y: 0.00875}
+      pivot: {x: 0.6415929, y: 0.010077519}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: HeavyOverhead_04
       rect:
         serializedVersion: 2
-        x: 860
-        y: 1420
-        width: 452
-        height: 516
+        x: 446
+        y: 2
+        width: 224
+        height: 250
       alignment: 9
-      pivot: {x: 0.6415929, y: 0.010077519}
+      pivot: {x: 0.6473214, y: 0.0084}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: HeavyOverhead_05
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 1436
-        width: 448
-        height: 500
+        x: 688
+        y: 282
+        width: 222
+        height: 236
       alignment: 9
-      pivot: {x: 0.6473214, y: 0.0084}
+      pivot: {x: 0.6463964, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: HeavyOverhead_06
       rect:
         serializedVersion: 2
-        x: 4024
-        y: 1464
-        width: 444
-        height: 472
+        x: 1146
+        y: 282
+        width: 222
+        height: 232
       alignment: 9
-      pivot: {x: 0.6463964, y: 0.011016949}
+      pivot: {x: 0.6486486, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: HeavyOverhead_07
       rect:
         serializedVersion: 2
-        x: 1372
-        y: 912
-        width: 448
-        height: 464
+        x: 2
+        y: 522
+        width: 222
+        height: 232
       alignment: 9
-      pivot: {x: 0.6473214, y: 0.013362069}
+      pivot: {x: 0.6441441, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: HeavyOverhead_08
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 912
-        width: 444
-        height: 464
+        x: 228
+        y: 522
+        width: 222
+        height: 232
       alignment: 9
-      pivot: {x: 0.6486486, y: 0.011206897}
+      pivot: {x: 0.6418919, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: HeavyOverhead_09
       rect:
         serializedVersion: 2
-        x: 2272
-        y: 912
-        width: 444
-        height: 464
+        x: 454
+        y: 522
+        width: 220
+        height: 232
       alignment: 9
-      pivot: {x: 0.6441441, y: 0.011206897}
+      pivot: {x: 0.6409091, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: HeavyOverhead_10
       rect:
         serializedVersion: 2
-        x: 2720
-        y: 912
-        width: 444
-        height: 464
+        x: 678
+        y: 522
+        width: 220
+        height: 232
       alignment: 9
-      pivot: {x: 0.6418919, y: 0.009051724}
+      pivot: {x: 0.6363636, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: HeavyOverhead_11
       rect:
         serializedVersion: 2
-        x: 3168
-        y: 912
-        width: 440
-        height: 464
+        x: 902
+        y: 522
+        width: 218
+        height: 232
       alignment: 9
-      pivot: {x: 0.6431818, y: 0.009051724}
+      pivot: {x: 0.6353211, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: HeavyOverhead_12
       rect:
         serializedVersion: 2
-        x: 3612
-        y: 912
-        width: 440
-        height: 464
+        x: 674
+        y: 2
+        width: 216
+        height: 248
       alignment: 9
-      pivot: {x: 0.6409091, y: 0.009051724}
+      pivot: {x: 0.6296296, y: 0.008467742}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: HeavyOverhead_13
       rect:
         serializedVersion: 2
-        x: 4056
-        y: 912
-        width: 440
-        height: 464
+        x: 2
+        y: 2
+        width: 210
+        height: 276
       alignment: 9
-      pivot: {x: 0.6363636, y: 0.009051724}
+      pivot: {x: 0.6047619, y: 0.0057971017}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: HeavyOverhead_14
       rect:
         serializedVersion: 2
-        x: 4500
-        y: 912
-        width: 436
-        height: 464
+        x: 2
+        y: 758
+        width: 266
+        height: 226
       alignment: 9
-      pivot: {x: 0.6353211, y: 0.009051724}
+      pivot: {x: 0.46616542, y: 0.013716814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: HeavyOverhead_15
       rect:
         serializedVersion: 2
-        x: 1768
-        y: 1440
-        width: 432
-        height: 496
+        x: 234
+        y: 988
+        width: 292
+        height: 218
       alignment: 9
-      pivot: {x: 0.6296296, y: 0.008467742}
+      pivot: {x: 0.41952056, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: HeavyOverhead_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1380
-        width: 428
-        height: 556
+        x: 530
+        y: 988
+        width: 290
+        height: 218
       alignment: 9
-      pivot: {x: 0.614486, y: 0.0057553956}
+      pivot: {x: 0.42068964, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: HeavyOverhead_17
       rect:
         serializedVersion: 2
-        x: 436
-        y: 1384
-        width: 420
-        height: 552
+        x: 824
+        y: 988
+        width: 268
+        height: 216
       alignment: 9
-      pivot: {x: 0.6047619, y: 0.0057971017}
+      pivot: {x: 0.4533582, y: 0.012037037}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,120 +524,10 @@ TextureImporter:
       name: HeavyOverhead_18
       rect:
         serializedVersion: 2
-        x: 464
-        y: 448
-        width: 532
-        height: 452
-      alignment: 9
-      pivot: {x: 0.46616542, y: 0.013716814}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a757cf3cb284dcc47a8b6d43f1dad0be
-      internalID: 1718894309
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HeavyOverhead_19
-      rect:
-        serializedVersion: 2
-        x: 4396
-        y: 464
-        width: 584
-        height: 436
-      alignment: 9
-      pivot: {x: 0.41952056, y: 0.0073394496}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f35161af8cb71c34fa5b81f562d2a01d
-      internalID: -1781150730
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HeavyOverhead_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 580
-        height: 436
-      alignment: 9
-      pivot: {x: 0.42068964, y: 0.009633028}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 04c095190991b624dbe665a79972b1ce
-      internalID: 858483792
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HeavyOverhead_21
-      rect:
-        serializedVersion: 2
-        x: 588
-        y: 4
-        width: 564
-        height: 436
-      alignment: 9
-      pivot: {x: 0.4326241, y: 0.014220184}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6d8793046631fb846ad31e40c410e4e7
-      internalID: -1210337110
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HeavyOverhead_22
-      rect:
-        serializedVersion: 2
-        x: 1156
-        y: 8
-        width: 536
-        height: 432
-      alignment: 9
-      pivot: {x: 0.4533582, y: 0.012037037}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8564c2da67827f04abc9047a42baa668
-      internalID: 1297852088
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HeavyOverhead_23
-      rect:
-        serializedVersion: 2
-        x: 1696
-        y: 12
-        width: 516
-        height: 428
+        x: 1096
+        y: 988
+        width: 258
+        height: 214
       alignment: 9
       pivot: {x: 0.46899223, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5238316414079e44cb52c51780eef44b
-      internalID: -1955327644
+      spriteID: 9b6bb382f3ee3484b829877cc004b5ea
+      internalID: -1881070775
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_24
+      name: HeavyOverhead_19
       rect:
         serializedVersion: 2
-        x: 2216
-        y: 12
-        width: 500
-        height: 428
+        x: 2
+        y: 1216
+        width: 250
+        height: 214
       alignment: 9
       pivot: {x: 0.478, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f56784c801a262248afd40fc124a4f26
-      internalID: -361563230
+      spriteID: 2f59626400bad75429437115e6f096fc
+      internalID: 1523329662
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_25
+      name: HeavyOverhead_20
       rect:
         serializedVersion: 2
-        x: 2720
-        y: 12
-        width: 484
-        height: 428
-      alignment: 9
-      pivot: {x: 0.4876033, y: 0.012149532}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8c215fefd9b70fa4da1d7a67ca1facd8
-      internalID: 1364273344
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HeavyOverhead_26
-      rect:
-        serializedVersion: 2
-        x: 3208
-        y: 16
-        width: 464
-        height: 424
+        x: 256
+        y: 1216
+        width: 232
+        height: 212
       alignment: 9
       pivot: {x: 0.49784482, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 219c3ef40f5b0f54580c336c9d4832f3
-      internalID: -585120078
+      spriteID: 85268512fee537d4d8a27ead164ff1f2
+      internalID: 776993039
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_27
+      name: HeavyOverhead_21
       rect:
         serializedVersion: 2
-        x: 4124
-        y: 20
-        width: 428
-        height: 420
+        x: 718
+        y: 1216
+        width: 214
+        height: 210
       alignment: 9
       pivot: {x: 0.48831776, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 325c2d89939b9d24c9347c1f010fa6b4
-      internalID: -1374911070
+      spriteID: 080eca286cf16c741a0e51e49bfef233
+      internalID: -705385894
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_28
+      name: HeavyOverhead_22
       rect:
         serializedVersion: 2
-        x: 4556
-        y: 24
-        width: 416
-        height: 416
+        x: 936
+        y: 1216
+        width: 208
+        height: 208
       alignment: 9
       pivot: {x: 0.48317307, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e259abe2d3891ef4681b103f79ef986f
-      internalID: 2079955010
+      spriteID: 5262fdd534460ab49b4cce5628618081
+      internalID: -703872731
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_29
+      name: HeavyOverhead_23
       rect:
         serializedVersion: 2
-        x: 3676
-        y: 16
-        width: 444
-        height: 424
+        x: 492
+        y: 1216
+        width: 222
+        height: 212
       alignment: 9
       pivot: {x: 0.49324325, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 21f528f5f7423534cadefb2de055dd3d
-      internalID: 1850067991
+      spriteID: e0bf0d3a9338b1a458488713c71c24c0
+      internalID: 516557298
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_30
+      name: HeavyOverhead_24
       rect:
         serializedVersion: 2
-        x: 3892
-        y: 460
-        width: 500
-        height: 440
-      alignment: 9
-      pivot: {x: 0.488, y: 0.009545455}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 343d792c5f937a340bb46e8ee57ed2dc
-      internalID: 481764300
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HeavyOverhead_31
-      rect:
-        serializedVersion: 2
-        x: 1000
-        y: 452
-        width: 520
-        height: 448
+        x: 272
+        y: 758
+        width: 260
+        height: 224
       alignment: 9
       pivot: {x: 0.48653847, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b087bfb2d02b13e4bb8adf22391ac04f
-      internalID: 1196923454
+      spriteID: 93768dd28e784f84aa78774255682673
+      internalID: 981667826
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_32
+      name: HeavyOverhead_25
       rect:
         serializedVersion: 2
-        x: 1524
-        y: 452
-        width: 500
-        height: 448
+        x: 536
+        y: 758
+        width: 250
+        height: 224
       alignment: 9
       pivot: {x: 0.512, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a0d0caf668cd4f34aa51ba6332284dce
-      internalID: -164611547
+      spriteID: ee918832adb7e174aace8be3c04c33e0
+      internalID: 673412722
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_33
+      name: HeavyOverhead_26
       rect:
         serializedVersion: 2
-        x: 2028
-        y: 452
-        width: 472
-        height: 448
+        x: 790
+        y: 758
+        width: 236
+        height: 224
       alignment: 9
       pivot: {x: 0.5529661, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: def9c36f04bb84d4882f91bde82796ee
-      internalID: -1560607209
+      spriteID: 2a0844d5963463d4eb28b3811d1bc07e
+      internalID: 1247653412
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_34
+      name: HeavyOverhead_27
       rect:
         serializedVersion: 2
-        x: 2504
-        y: 452
-        width: 456
-        height: 448
+        x: 2
+        y: 988
+        width: 228
+        height: 224
       alignment: 9
       pivot: {x: 0.5833333, y: 0.013839286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ccaf38de794b584cb7a318be592bf79
-      internalID: 1583921090
+      spriteID: 0b975bda62cf758408b86b02dc33d0e8
+      internalID: 2142671627
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_35
+      name: HeavyOverhead_28
       rect:
         serializedVersion: 2
-        x: 3428
-        y: 456
-        width: 460
-        height: 444
-      alignment: 9
-      pivot: {x: 0.5826087, y: 0.0072072074}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7df625eabf2218e479415a7dbb5d2e74
-      internalID: 303036448
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HeavyOverhead_36
-      rect:
-        serializedVersion: 2
-        x: 2964
-        y: 452
-        width: 460
-        height: 448
+        x: 1030
+        y: 758
+        width: 230
+        height: 224
       alignment: 9
       pivot: {x: 0.5826087, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb6faf7060f1adf428cf787b83dca18f
-      internalID: -1807145533
+      spriteID: 1bca6f8b8d6418941a49f2c5c08aba44
+      internalID: -1357049268
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_37
+      name: HeavyOverhead_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 444
-        width: 456
-        height: 456
+        x: 1124
+        y: 522
+        width: 228
+        height: 228
       alignment: 9
       pivot: {x: 0.5899123, y: 0.007017544}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cdf3441995462144094f0e90726e2059
-      internalID: -1394263094
+      spriteID: f1804ce33dbe68d41bd653799fb40145
+      internalID: -1534823484
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_38
+      name: HeavyOverhead_30
       rect:
         serializedVersion: 2
-        x: 912
-        y: 908
-        width: 456
-        height: 468
+        x: 914
+        y: 282
+        width: 228
+        height: 234
       alignment: 9
       pivot: {x: 0.59210527, y: 0.013247863}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f8735b8a4ea00841b06f2d6c865b402
-      internalID: -1676420866
+      spriteID: c09c5e769ecb0ba4e925a657ccd94d82
+      internalID: 1662123375
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_39
+      name: HeavyOverhead_31
       rect:
         serializedVersion: 2
-        x: 4472
-        y: 1464
-        width: 456
-        height: 472
+        x: 1124
+        y: 2
+        width: 228
+        height: 236
       alignment: 9
       pivot: {x: 0.5964912, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d11e7d8472508d44a9c21cc15600c01
-      internalID: -376476151
+      spriteID: e335fb708e8a83a41965002a162e9cb5
+      internalID: -269232038
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyOverhead_40
+      name: HeavyOverhead_32
       rect:
         serializedVersion: 2
-        x: 2660
-        y: 1460
-        width: 452
-        height: 476
-      alignment: 9
-      pivot: {x: 0.6039823, y: 0.01302521}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3db3019610c7e274abaf74f86e4012cb
-      internalID: -602161710
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HeavyOverhead_41
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 904
-        width: 448
-        height: 472
+        x: 460
+        y: 282
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.61160713, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,8 +844,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9144ab9a5ceeb4345891244b2bdabee1
-      internalID: -692221197
+      spriteID: 42419447e3825a94a86fedddce86091f
+      internalID: -495639388
       vertices: []
       indices: 
       edges: []
@@ -1067,30 +882,21 @@ TextureImporter:
       HeavyOverhead_15: -1877618785
       HeavyOverhead_16: -1393333771
       HeavyOverhead_17: 1946414476
-      HeavyOverhead_18: 1718894309
-      HeavyOverhead_19: -1781150730
-      HeavyOverhead_20: 858483792
-      HeavyOverhead_21: -1210337110
-      HeavyOverhead_22: 1297852088
-      HeavyOverhead_23: -1955327644
-      HeavyOverhead_24: -361563230
-      HeavyOverhead_25: 1364273344
-      HeavyOverhead_26: -585120078
-      HeavyOverhead_27: -1374911070
-      HeavyOverhead_28: 2079955010
-      HeavyOverhead_29: 1850067991
-      HeavyOverhead_30: 481764300
-      HeavyOverhead_31: 1196923454
-      HeavyOverhead_32: -164611547
-      HeavyOverhead_33: -1560607209
-      HeavyOverhead_34: 1583921090
-      HeavyOverhead_35: 303036448
-      HeavyOverhead_36: -1807145533
-      HeavyOverhead_37: -1394263094
-      HeavyOverhead_38: -1676420866
-      HeavyOverhead_39: -376476151
-      HeavyOverhead_40: -602161710
-      HeavyOverhead_41: -692221197
+      HeavyOverhead_18: -1881070775
+      HeavyOverhead_19: 1523329662
+      HeavyOverhead_20: 776993039
+      HeavyOverhead_21: -705385894
+      HeavyOverhead_22: -703872731
+      HeavyOverhead_23: 516557298
+      HeavyOverhead_24: 981667826
+      HeavyOverhead_25: 673412722
+      HeavyOverhead_26: 1247653412
+      HeavyOverhead_27: 2142671627
+      HeavyOverhead_28: -1357049268
+      HeavyOverhead_29: -1534823484
+      HeavyOverhead_30: 1662123375
+      HeavyOverhead_31: -269232038
+      HeavyOverhead_32: -495639388
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

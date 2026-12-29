@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: nichirin.reverse_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 836
-        width: 540
-        height: 496
+        x: 218
+        y: 1448
+        width: 270
+        height: 248
       alignment: 9
       pivot: {x: 0.48703703, y: 0.008669355}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: nichirin.reverse_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 420
-        width: 576
-        height: 412
+        x: 2
+        y: 1738
+        width: 276
+        height: 206
       alignment: 9
-      pivot: {x: 0.5347222, y: 0.012864077}
+      pivot: {x: 0.60688406, y: 0.015291262}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: nichirin.reverse_02
       rect:
         serializedVersion: 2
-        x: 584
-        y: 420
-        width: 552
-        height: 412
+        x: 282
+        y: 1738
+        width: 266
+        height: 206
       alignment: 9
-      pivot: {x: 0.60688406, y: 0.015291262}
+      pivot: {x: 0.63533837, y: 0.010436893}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: nichirin.reverse_03
       rect:
         serializedVersion: 2
-        x: 1140
-        y: 420
-        width: 544
-        height: 412
+        x: 2
+        y: 1948
+        width: 398
+        height: 200
       alignment: 9
-      pivot: {x: 0.6194853, y: 0.012864077}
+      pivot: {x: 0.38316584, y: 0.01075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: nichirin.reverse_04
       rect:
         serializedVersion: 2
-        x: 1688
-        y: 420
-        width: 540
-        height: 412
+        x: 2
+        y: 1142
+        width: 360
+        height: 302
       alignment: 9
-      pivot: {x: 0.6240741, y: 0.010436893}
+      pivot: {x: 0.41111112, y: 0.010430464}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: nichirin.reverse_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 536
-        height: 412
+        x: 2
+        y: 2
+        width: 278
+        height: 394
       alignment: 9
-      pivot: {x: 0.62873137, y: 0.010436893}
+      pivot: {x: 0.5089928, y: 0.0054568527}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: nichirin.reverse_06
       rect:
         serializedVersion: 2
-        x: 544
-        y: 4
-        width: 532
-        height: 412
+        x: 284
+        y: 2
+        width: 276
+        height: 394
       alignment: 9
-      pivot: {x: 0.63533837, y: 0.010436893}
+      pivot: {x: 0.4981884, y: 0.004187817}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: nichirin.reverse_07
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 916
-        width: 660
-        height: 416
+        x: 2
+        y: 400
+        width: 274
+        height: 394
       alignment: 9
-      pivot: {x: 0.4939394, y: 0.012740385}
+      pivot: {x: 0.47262773, y: 0.0054568527}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: nichirin.reverse_08
       rect:
         serializedVersion: 2
-        x: 1080
-        y: 16
-        width: 796
-        height: 400
+        x: 280
+        y: 400
+        width: 256
+        height: 388
       alignment: 9
-      pivot: {x: 0.38316584, y: 0.01075}
+      pivot: {x: 0.40625, y: 0.006829897}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: nichirin.reverse_09
       rect:
         serializedVersion: 2
-        x: 548
-        y: 836
-        width: 772
-        height: 496
+        x: 2
+        y: 798
+        width: 230
+        height: 340
       alignment: 9
-      pivot: {x: 0.38860103, y: 0.012701613}
+      pivot: {x: 0.46086955, y: 0.0048529413}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: nichirin.reverse_10
       rect:
         serializedVersion: 2
-        x: 860
-        y: 1980
-        width: 720
-        height: 604
+        x: 236
+        y: 798
+        width: 210
+        height: 308
       alignment: 9
-      pivot: {x: 0.41111112, y: 0.010430464}
+      pivot: {x: 0.64761907, y: 0.008603896}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: nichirin.reverse_11
       rect:
         serializedVersion: 2
-        x: 968
-        y: 2624
-        width: 652
-        height: 700
+        x: 2
+        y: 1448
+        width: 212
+        height: 286
       alignment: 9
-      pivot: {x: 0.446319, y: 0.0075714285}
+      pivot: {x: 0.6108491, y: 0.0075174826}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,406 +392,10 @@ TextureImporter:
       name: nichirin.reverse_12
       rect:
         serializedVersion: 2
-        x: 1628
-        y: 3356
-        width: 588
-        height: 760
-      alignment: 9
-      pivot: {x: 0.48809522, y: 0.0056578945}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e3dccebad0511b7418728bdfadb9084a
-      internalID: -2053609588
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_13
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4120
-        width: 556
-        height: 788
-      alignment: 9
-      pivot: {x: 0.5089928, y: 0.0054568527}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4660526b8d8d4fd4fb3a1e374ef3a809
-      internalID: 141561315
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_14
-      rect:
-        serializedVersion: 2
-        x: 564
-        y: 4120
-        width: 552
-        height: 788
-      alignment: 9
-      pivot: {x: 0.5036232, y: 0.004187817}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ef7059caad573d34ba08417cc4fa0783
-      internalID: 2105433015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_15
-      rect:
-        serializedVersion: 2
-        x: 1120
-        y: 4120
-        width: 552
-        height: 788
-      alignment: 9
-      pivot: {x: 0.4981884, y: 0.004187817}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e643043d23f003d428f13ba6d07647e8
-      internalID: -1283233581
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_16
-      rect:
-        serializedVersion: 2
-        x: 1676
-        y: 4120
-        width: 552
-        height: 788
-      alignment: 9
-      pivot: {x: 0.49275362, y: 0.004187817}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0509bd039158277459c7f07a09ab7c4c
-      internalID: -1195573136
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3328
-        width: 552
-        height: 788
-      alignment: 9
-      pivot: {x: 0.48369566, y: 0.004187817}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0218176705f0ba540a689757ff386cb7
-      internalID: -1898485329
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_18
-      rect:
-        serializedVersion: 2
-        x: 560
-        y: 3328
-        width: 548
-        height: 788
-      alignment: 9
-      pivot: {x: 0.47262773, y: 0.0054568527}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8a24a153547c3b540a4a94dafcca533d
-      internalID: -1500122118
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_19
-      rect:
-        serializedVersion: 2
-        x: 1112
-        y: 3340
-        width: 512
-        height: 776
-      alignment: 9
-      pivot: {x: 0.40625, y: 0.006829897}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 32eb0a0e60a9fac429d5afe708b4f655
-      internalID: 1172422099
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2588
-        width: 480
-        height: 736
-      alignment: 9
-      pivot: {x: 0.4, y: 0.0058423914}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6835327cbce188e498ad1d52a4269d7b
-      internalID: -1718193438
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_21
-      rect:
-        serializedVersion: 2
-        x: 488
-        y: 2604
-        width: 476
-        height: 720
-      alignment: 9
-      pivot: {x: 0.42857143, y: 0.00875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2294e0f584a6aff428088144f4c94899
-      internalID: -1703567257
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_22
-      rect:
-        serializedVersion: 2
-        x: 1624
-        y: 2644
-        width: 460
-        height: 680
-      alignment: 9
-      pivot: {x: 0.46086955, y: 0.0048529413}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cae5794c5cc12a145949aa0cc72fd892
-      internalID: -1846508788
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_23
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1924
-        width: 428
-        height: 660
-      alignment: 9
-      pivot: {x: 0.5420561, y: 0.008030303}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 46e6a80d9dd37b3479d0883041d8b304
-      internalID: 854133362
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_24
-      rect:
-        serializedVersion: 2
-        x: 436
-        y: 1968
-        width: 420
-        height: 616
-      alignment: 9
-      pivot: {x: 0.64761907, y: 0.008603896}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 822435e1d4559384bb299eb4e9074b17
-      internalID: -523804948
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_25
-      rect:
-        serializedVersion: 2
-        x: 412
-        y: 1344
-        width: 400
-        height: 576
-      alignment: 9
-      pivot: {x: 0.68, y: 0.005729167}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ae3bc569ac2e9db4f915d968779c39bd
-      internalID: -1114560676
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_26
-      rect:
-        serializedVersion: 2
-        x: 816
-        y: 1348
-        width: 424
-        height: 572
-      alignment: 9
-      pivot: {x: 0.629717, y: 0.005769231}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2b09dfc7a509e64418b116fe8853f663
-      internalID: 1070934613
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_27
-      rect:
-        serializedVersion: 2
-        x: 1244
-        y: 1348
-        width: 424
-        height: 572
-      alignment: 9
-      pivot: {x: 0.6108491, y: 0.0075174826}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bfbfab4113456224f9ef54eb0251b8f8
-      internalID: -1201960011
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_28
-      rect:
-        serializedVersion: 2
-        x: 1672
-        y: 1348
-        width: 416
-        height: 572
-      alignment: 9
-      pivot: {x: 0.61778843, y: 0.005769231}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a133db0e78431f94cbfac943ac5bd000
-      internalID: 356538435
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_29
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1336
-        width: 404
-        height: 584
-      alignment: 9
-      pivot: {x: 0.6287129, y: 0.009075343}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a327403c11305e6498ff0cec766bc847
-      internalID: -1812989615
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.reverse_30
-      rect:
-        serializedVersion: 2
-        x: 1584
-        y: 1988
-        width: 396
-        height: 596
+        x: 366
+        y: 1142
+        width: 198
+        height: 298
       alignment: 9
       pivot: {x: 0.6363636, y: 0.005536913}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,8 +404,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d13e5032c053c1945a343fd92581ac62
-      internalID: 70032406
+      spriteID: e3dccebad0511b7418728bdfadb9084a
+      internalID: -2053609588
       vertices: []
       indices: 
       edges: []
@@ -820,24 +437,6 @@ TextureImporter:
       nichirin.reverse_10: -837542834
       nichirin.reverse_11: 278397593
       nichirin.reverse_12: -2053609588
-      nichirin.reverse_13: 141561315
-      nichirin.reverse_14: 2105433015
-      nichirin.reverse_15: -1283233581
-      nichirin.reverse_16: -1195573136
-      nichirin.reverse_17: -1898485329
-      nichirin.reverse_18: -1500122118
-      nichirin.reverse_19: 1172422099
-      nichirin.reverse_20: -1718193438
-      nichirin.reverse_21: -1703567257
-      nichirin.reverse_22: -1846508788
-      nichirin.reverse_23: 854133362
-      nichirin.reverse_24: -523804948
-      nichirin.reverse_25: -1114560676
-      nichirin.reverse_26: 1070934613
-      nichirin.reverse_27: -1201960011
-      nichirin.reverse_28: 356538435
-      nichirin.reverse_29: -1812989615
-      nichirin.reverse_30: 70032406
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

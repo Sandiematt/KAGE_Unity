@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: FinisherBladeCut_00
       rect:
         serializedVersion: 2
-        x: 6828
-        y: 5360
-        width: 452
-        height: 472
+        x: 2640
+        y: 2
+        width: 226
+        height: 236
       alignment: 9
       pivot: {x: 0.6084071, y: 0.005720339}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: FinisherBladeCut_01
       rect:
         serializedVersion: 2
-        x: 4808
-        y: 4868
-        width: 456
-        height: 468
+        x: 1414
+        y: 248
+        width: 228
+        height: 234
       alignment: 9
       pivot: {x: 0.6096491, y: 0.010042735}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: FinisherBladeCut_02
       rect:
         serializedVersion: 2
-        x: 1756
-        y: 3472
-        width: 448
-        height: 452
+        x: 2870
+        y: 724
+        width: 222
+        height: 226
       alignment: 9
-      pivot: {x: 0.6183036, y: 0.0059734513}
+      pivot: {x: 0.6261261, y: 0.01261062}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: FinisherBladeCut_03
       rect:
         serializedVersion: 2
-        x: 2208
-        y: 3472
-        width: 444
-        height: 452
+        x: 216
+        y: 958
+        width: 220
+        height: 224
       alignment: 9
-      pivot: {x: 0.6261261, y: 0.01261062}
+      pivot: {x: 0.62954545, y: 0.006026786}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: FinisherBladeCut_04
       rect:
         serializedVersion: 2
-        x: 4448
-        y: 3476
-        width: 440
-        height: 448
+        x: 440
+        y: 958
+        width: 218
+        height: 224
       alignment: 9
-      pivot: {x: 0.62954545, y: 0.006026786}
+      pivot: {x: 0.63073397, y: 0.008258929}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: FinisherBladeCut_05
       rect:
         serializedVersion: 2
-        x: 4892
-        y: 3476
-        width: 440
-        height: 448
+        x: 662
+        y: 958
+        width: 216
+        height: 224
       alignment: 9
-      pivot: {x: 0.6272727, y: 0.008258929}
+      pivot: {x: 0.6296296, y: 0.010491071}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: FinisherBladeCut_06
       rect:
         serializedVersion: 2
-        x: 5336
-        y: 3476
-        width: 436
-        height: 448
+        x: 882
+        y: 958
+        width: 214
+        height: 224
       alignment: 9
-      pivot: {x: 0.63073397, y: 0.008258929}
+      pivot: {x: 0.6285047, y: 0.010491071}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: FinisherBladeCut_07
       rect:
         serializedVersion: 2
-        x: 5776
-        y: 3476
-        width: 432
-        height: 448
+        x: 1100
+        y: 958
+        width: 212
+        height: 224
       alignment: 9
-      pivot: {x: 0.6296296, y: 0.010491071}
+      pivot: {x: 0.6273585, y: 0.008258929}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: FinisherBladeCut_08
       rect:
         serializedVersion: 2
-        x: 6212
-        y: 3476
-        width: 428
-        height: 448
+        x: 1316
+        y: 958
+        width: 212
+        height: 224
       alignment: 9
-      pivot: {x: 0.6285047, y: 0.010491071}
+      pivot: {x: 0.6226415, y: 0.006026786}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: FinisherBladeCut_09
       rect:
         serializedVersion: 2
-        x: 6644
-        y: 3476
-        width: 424
-        height: 448
+        x: 3096
+        y: 724
+        width: 210
+        height: 226
       alignment: 9
-      pivot: {x: 0.6273585, y: 0.008258929}
+      pivot: {x: 0.62142855, y: 0.0103982305}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: FinisherBladeCut_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3016
-        width: 424
-        height: 448
+        x: 2180
+        y: 724
+        width: 210
+        height: 228
       alignment: 9
-      pivot: {x: 0.6226415, y: 0.006026786}
+      pivot: {x: 0.6261905, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: FinisherBladeCut_11
       rect:
         serializedVersion: 2
-        x: 432
-        y: 3016
-        width: 420
-        height: 448
+        x: 2
+        y: 724
+        width: 212
+        height: 230
       alignment: 9
-      pivot: {x: 0.6238095, y: 0.006026786}
+      pivot: {x: 0.634434, y: 0.010217391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: FinisherBladeCut_12
       rect:
         serializedVersion: 2
-        x: 2656
-        y: 3472
-        width: 420
-        height: 452
+        x: 218
+        y: 724
+        width: 212
+        height: 230
       alignment: 9
-      pivot: {x: 0.62142855, y: 0.0103982305}
+      pivot: {x: 0.6391509, y: 0.005869565}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: FinisherBladeCut_13
       rect:
         serializedVersion: 2
-        x: 5216
-        y: 3932
-        width: 420
-        height: 456
+        x: 1964
+        y: 488
+        width: 210
+        height: 232
       alignment: 9
-      pivot: {x: 0.6261905, y: 0.0125}
+      pivot: {x: 0.6452381, y: 0.01012931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: FinisherBladeCut_14
       rect:
         serializedVersion: 2
-        x: 5640
-        y: 3932
-        width: 420
-        height: 456
+        x: 2178
+        y: 488
+        width: 210
+        height: 232
       alignment: 9
-      pivot: {x: 0.6333333, y: 0.008114035}
+      pivot: {x: 0.6452381, y: 0.01012931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: FinisherBladeCut_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3928
-        width: 424
-        height: 460
+        x: 1872
+        y: 248
+        width: 210
+        height: 234
       alignment: 9
-      pivot: {x: 0.634434, y: 0.010217391}
+      pivot: {x: 0.63809526, y: 0.012179487}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: FinisherBladeCut_16
       rect:
         serializedVersion: 2
-        x: 432
-        y: 3928
-        width: 424
-        height: 460
+        x: 2300
+        y: 248
+        width: 208
+        height: 234
       alignment: 9
-      pivot: {x: 0.6391509, y: 0.005869565}
+      pivot: {x: 0.6418269, y: 0.007905983}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: FinisherBladeCut_17
       rect:
         serializedVersion: 2
-        x: 1240
-        y: 4396
-        width: 420
-        height: 464
+        x: 2086
+        y: 248
+        width: 210
+        height: 234
       alignment: 9
-      pivot: {x: 0.6452381, y: 0.01012931}
+      pivot: {x: 0.63809526, y: 0.005769231}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: FinisherBladeCut_18
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 4396
-        width: 420
-        height: 464
+        x: 442
+        y: 488
+        width: 214
+        height: 232
       alignment: 9
-      pivot: {x: 0.6452381, y: 0.01012931}
+      pivot: {x: 0.6401869, y: 0.007974138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: FinisherBladeCut_19
       rect:
         serializedVersion: 2
-        x: 2088
-        y: 4396
-        width: 420
-        height: 464
+        x: 2
+        y: 488
+        width: 216
+        height: 232
       alignment: 9
-      pivot: {x: 0.64285713, y: 0.0058189654}
+      pivot: {x: 0.6412037, y: 0.012284483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: FinisherBladeCut_20
       rect:
         serializedVersion: 2
-        x: 5268
-        y: 4868
-        width: 420
-        height: 468
+        x: 1526
+        y: 724
+        width: 216
+        height: 228
       alignment: 9
-      pivot: {x: 0.63809526, y: 0.012179487}
+      pivot: {x: 0.6412037, y: 0.008114035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: FinisherBladeCut_21
       rect:
         serializedVersion: 2
-        x: 5692
-        y: 4868
-        width: 416
-        height: 468
+        x: 1746
+        y: 724
+        width: 214
+        height: 228
       alignment: 9
-      pivot: {x: 0.6418269, y: 0.007905983}
+      pivot: {x: 0.6401869, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: FinisherBladeCut_22
       rect:
         serializedVersion: 2
-        x: 6112
-        y: 4868
-        width: 420
-        height: 468
+        x: 1964
+        y: 724
+        width: 212
+        height: 228
       alignment: 9
-      pivot: {x: 0.63809526, y: 0.005769231}
+      pivot: {x: 0.6367925, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: FinisherBladeCut_23
       rect:
         serializedVersion: 2
-        x: 6536
-        y: 4868
-        width: 424
-        height: 468
+        x: 2
+        y: 958
+        width: 210
+        height: 226
       alignment: 9
-      pivot: {x: 0.6391509, y: 0.010042735}
+      pivot: {x: 0.6333333, y: 0.0059734513}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: FinisherBladeCut_24
       rect:
         serializedVersion: 2
-        x: 2512
-        y: 4396
-        width: 428
-        height: 464
+        x: 434
+        y: 724
+        width: 212
+        height: 230
       alignment: 9
-      pivot: {x: 0.6401869, y: 0.007974138}
+      pivot: {x: 0.629717, y: 0.010217391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: FinisherBladeCut_25
       rect:
         serializedVersion: 2
-        x: 2944
-        y: 4396
-        width: 432
-        height: 464
+        x: 650
+        y: 724
+        width: 212
+        height: 230
       alignment: 9
-      pivot: {x: 0.6412037, y: 0.012284483}
+      pivot: {x: 0.6320755, y: 0.010217391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: FinisherBladeCut_26
       rect:
         serializedVersion: 2
-        x: 860
-        y: 3928
-        width: 432
-        height: 460
+        x: 3068
+        y: 488
+        width: 214
+        height: 230
       alignment: 9
-      pivot: {x: 0.6435185, y: 0.010217391}
+      pivot: {x: 0.6331776, y: 0.010217391}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: FinisherBladeCut_27
       rect:
         serializedVersion: 2
-        x: 6064
-        y: 3932
-        width: 432
-        height: 456
+        x: 660
+        y: 488
+        width: 214
+        height: 232
       alignment: 9
-      pivot: {x: 0.6412037, y: 0.008114035}
+      pivot: {x: 0.63785046, y: 0.012284483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: FinisherBladeCut_28
       rect:
         serializedVersion: 2
-        x: 6500
-        y: 3932
-        width: 428
-        height: 456
+        x: 878
+        y: 488
+        width: 214
+        height: 232
       alignment: 9
-      pivot: {x: 0.6401869, y: 0.0125}
+      pivot: {x: 0.635514, y: 0.012284483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: FinisherBladeCut_29
       rect:
         serializedVersion: 2
-        x: 6932
-        y: 3932
-        width: 424
-        height: 456
+        x: 1096
+        y: 488
+        width: 214
+        height: 232
       alignment: 9
-      pivot: {x: 0.6367925, y: 0.0125}
+      pivot: {x: 0.63084114, y: 0.012284483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: FinisherBladeCut_30
       rect:
         serializedVersion: 2
-        x: 3080
-        y: 3472
-        width: 420
-        height: 452
+        x: 1532
+        y: 488
+        width: 212
+        height: 232
       alignment: 9
-      pivot: {x: 0.6333333, y: 0.0059734513}
+      pivot: {x: 0.6320755, y: 0.01012931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +810,12 @@ TextureImporter:
       name: FinisherBladeCut_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3468
-        width: 420
-        height: 456
+        x: 1314
+        y: 488
+        width: 214
+        height: 232
       alignment: 9
-      pivot: {x: 0.63095236, y: 0.008114035}
+      pivot: {x: 0.62383175, y: 0.01012931}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +832,12 @@ TextureImporter:
       name: FinisherBladeCut_32
       rect:
         serializedVersion: 2
-        x: 1296
-        y: 3928
-        width: 424
-        height: 460
+        x: 222
+        y: 488
+        width: 216
+        height: 232
       alignment: 9
-      pivot: {x: 0.629717, y: 0.010217391}
+      pivot: {x: 0.6180556, y: 0.007974138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -841,12 +854,12 @@ TextureImporter:
       name: FinisherBladeCut_33
       rect:
         serializedVersion: 2
-        x: 1724
-        y: 3928
-        width: 424
-        height: 460
+        x: 1748
+        y: 488
+        width: 212
+        height: 232
       alignment: 9
-      pivot: {x: 0.6320755, y: 0.010217391}
+      pivot: {x: 0.6273585, y: 0.012284483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -863,12 +876,12 @@ TextureImporter:
       name: FinisherBladeCut_34
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 3928
-        width: 428
-        height: 460
+        x: 2880
+        y: 1606
+        width: 210
+        height: 190
       alignment: 9
-      pivot: {x: 0.6331776, y: 0.010217391}
+      pivot: {x: 0.64047617, y: 0.0097368425}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -885,12 +898,12 @@ TextureImporter:
       name: FinisherBladeCut_35
       rect:
         serializedVersion: 2
-        x: 2584
-        y: 3928
-        width: 428
-        height: 460
+        x: 184
+        y: 1810
+        width: 218
+        height: 188
       alignment: 9
-      pivot: {x: 0.635514, y: 0.008043478}
+      pivot: {x: 0.61926603, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -907,12 +920,12 @@ TextureImporter:
       name: FinisherBladeCut_36
       rect:
         serializedVersion: 2
-        x: 3380
-        y: 4396
-        width: 428
-        height: 464
+        x: 972
+        y: 1810
+        width: 224
+        height: 186
       alignment: 9
-      pivot: {x: 0.63785046, y: 0.012284483}
+      pivot: {x: 0.609375, y: 0.015322581}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -929,12 +942,12 @@ TextureImporter:
       name: FinisherBladeCut_37
       rect:
         serializedVersion: 2
-        x: 3812
-        y: 4396
-        width: 428
-        height: 464
+        x: 2888
+        y: 1810
+        width: 228
+        height: 180
       alignment: 9
-      pivot: {x: 0.635514, y: 0.012284483}
+      pivot: {x: 0.6315789, y: 0.010277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -951,12 +964,12 @@ TextureImporter:
       name: FinisherBladeCut_38
       rect:
         serializedVersion: 2
-        x: 4244
-        y: 4396
-        width: 428
-        height: 464
+        x: 2
+        y: 2004
+        width: 232
+        height: 178
       alignment: 9
-      pivot: {x: 0.63084114, y: 0.012284483}
+      pivot: {x: 0.64439654, y: 0.016011236}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -973,12 +986,12 @@ TextureImporter:
       name: FinisherBladeCut_39
       rect:
         serializedVersion: 2
-        x: 4676
-        y: 4396
-        width: 424
-        height: 464
+        x: 772
+        y: 2004
+        width: 234
+        height: 176
       alignment: 9
-      pivot: {x: 0.6320755, y: 0.01012931}
+      pivot: {x: 0.6645299, y: 0.013352273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -995,12 +1008,12 @@ TextureImporter:
       name: FinisherBladeCut_40
       rect:
         serializedVersion: 2
-        x: 5104
-        y: 4396
-        width: 428
-        height: 464
+        x: 2100
+        y: 2004
+        width: 236
+        height: 174
       alignment: 9
-      pivot: {x: 0.62616825, y: 0.012284483}
+      pivot: {x: 0.6822034, y: 0.010632184}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1017,12 +1030,12 @@ TextureImporter:
       name: FinisherBladeCut_41
       rect:
         serializedVersion: 2
-        x: 5536
-        y: 4396
-        width: 428
-        height: 464
+        x: 2
+        y: 2186
+        width: 234
+        height: 170
       alignment: 9
-      pivot: {x: 0.62383175, y: 0.01012931}
+      pivot: {x: 0.72863245, y: 0.016764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1039,12 +1052,12 @@ TextureImporter:
       name: FinisherBladeCut_42
       rect:
         serializedVersion: 2
-        x: 5968
-        y: 4396
-        width: 432
-        height: 464
+        x: 1946
+        y: 2186
+        width: 238
+        height: 166
       alignment: 9
-      pivot: {x: 0.6180556, y: 0.007974138}
+      pivot: {x: 0.7394958, y: 0.011144578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1061,12 +1074,12 @@ TextureImporter:
       name: FinisherBladeCut_43
       rect:
         serializedVersion: 2
-        x: 6404
-        y: 4396
-        width: 424
-        height: 464
+        x: 2840
+        y: 2186
+        width: 240
+        height: 164
       alignment: 9
-      pivot: {x: 0.6273585, y: 0.012284483}
+      pivot: {x: 0.7583333, y: 0.017378049}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1083,12 +1096,12 @@ TextureImporter:
       name: FinisherBladeCut_44
       rect:
         serializedVersion: 2
-        x: 2204
-        y: 3032
-        width: 420
-        height: 432
+        x: 178
+        y: 2360
+        width: 244
+        height: 162
       alignment: 9
-      pivot: {x: 0.6357143, y: 0.013194445}
+      pivot: {x: 0.79303277, y: 0.017592592}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1105,12 +1118,12 @@ TextureImporter:
       name: FinisherBladeCut_45
       rect:
         serializedVersion: 2
-        x: 1908
-        y: 1404
-        width: 420
-        height: 380
+        x: 2592
+        y: 2186
+        width: 244
+        height: 164
       alignment: 9
-      pivot: {x: 0.64047617, y: 0.0097368425}
+      pivot: {x: 0.8032787, y: 0.008231707}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1127,12 +1140,12 @@ TextureImporter:
       name: FinisherBladeCut_46
       rect:
         serializedVersion: 2
-        x: 3940
-        y: 1408
-        width: 436
-        height: 376
+        x: 856
+        y: 2186
+        width: 242
+        height: 168
       alignment: 9
-      pivot: {x: 0.61926603, y: 0.0125}
+      pivot: {x: 0.8057851, y: 0.011011905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1149,12 +1162,12 @@ TextureImporter:
       name: FinisherBladeCut_47
       rect:
         serializedVersion: 2
-        x: 5500
-        y: 1412
-        width: 448
-        height: 372
+        x: 2602
+        y: 2004
+        width: 254
+        height: 172
       alignment: 9
-      pivot: {x: 0.609375, y: 0.015322581}
+      pivot: {x: 0.70669293, y: 0.007848837}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1171,12 +1184,12 @@ TextureImporter:
       name: FinisherBladeCut_48
       rect:
         serializedVersion: 2
-        x: 484
-        y: 1032
-        width: 452
-        height: 364
+        x: 1834
+        y: 2004
+        width: 262
+        height: 174
       alignment: 9
-      pivot: {x: 0.61504424, y: 0.0101648355}
+      pivot: {x: 0.64122134, y: 0.010632184}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1193,12 +1206,12 @@ TextureImporter:
       name: FinisherBladeCut_49
       rect:
         serializedVersion: 2
-        x: 1936
-        y: 1036
-        width: 456
-        height: 360
+        x: 2340
+        y: 2004
+        width: 258
+        height: 172
       alignment: 9
-      pivot: {x: 0.6315789, y: 0.010277778}
+      pivot: {x: 0.54844964, y: 0.013662791}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1215,12 +1228,12 @@ TextureImporter:
       name: FinisherBladeCut_50
       rect:
         serializedVersion: 2
-        x: 4228
-        y: 1040
-        width: 464
-        height: 356
+        x: 596
+        y: 2186
+        width: 256
+        height: 168
       alignment: 9
-      pivot: {x: 0.64439654, y: 0.016011236}
+      pivot: {x: 0.51171875, y: 0.013988095}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1237,12 +1250,12 @@ TextureImporter:
       name: FinisherBladeCut_51
       rect:
         serializedVersion: 2
-        x: 5752
-        y: 1044
-        width: 468
-        height: 352
+        x: 1692
+        y: 2186
+        width: 250
+        height: 166
       alignment: 9
-      pivot: {x: 0.6645299, y: 0.013352273}
+      pivot: {x: 0.492, y: 0.011144578}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1259,12 +1272,12 @@ TextureImporter:
       name: FinisherBladeCut_52
       rect:
         serializedVersion: 2
-        x: 1156
-        y: 676
-        width: 472
-        height: 348
+        x: 1010
+        y: 2004
+        width: 218
+        height: 176
       alignment: 9
-      pivot: {x: 0.6822034, y: 0.010632184}
+      pivot: {x: 0.51834863, y: 0.0076704547}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1281,12 +1294,12 @@ TextureImporter:
       name: FinisherBladeCut_53
       rect:
         serializedVersion: 2
-        x: 3160
-        y: 680
-        width: 468
-        height: 344
+        x: 240
+        y: 2186
+        width: 198
+        height: 170
       alignment: 9
-      pivot: {x: 0.70726496, y: 0.016569767}
+      pivot: {x: 0.56565654, y: 0.007941176}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1303,12 +1316,12 @@ TextureImporter:
       name: FinisherBladeCut_54
       rect:
         serializedVersion: 2
-        x: 6068
-        y: 684
-        width: 468
-        height: 340
+        x: 1042
+        y: 2360
+        width: 170
+        height: 162
       alignment: 9
-      pivot: {x: 0.72863245, y: 0.016764706}
+      pivot: {x: 0.65588236, y: 0.017592592}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1325,12 +1338,12 @@ TextureImporter:
       name: FinisherBladeCut_55
       rect:
         serializedVersion: 2
-        x: 2176
-        y: 336
-        width: 476
-        height: 332
+        x: 2202
+        y: 2360
+        width: 176
+        height: 156
       alignment: 9
-      pivot: {x: 0.7394958, y: 0.011144578}
+      pivot: {x: 0.63352275, y: 0.011858975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1347,12 +1360,12 @@ TextureImporter:
       name: FinisherBladeCut_56
       rect:
         serializedVersion: 2
-        x: 4744
-        y: 340
-        width: 480
-        height: 328
+        x: 2014
+        y: 2360
+        width: 184
+        height: 156
       alignment: 9
-      pivot: {x: 0.7583333, y: 0.017378049}
+      pivot: {x: 0.6032609, y: 0.015064103}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1369,12 +1382,12 @@ TextureImporter:
       name: FinisherBladeCut_57
       rect:
         serializedVersion: 2
-        x: 3528
-        y: 12
-        width: 480
-        height: 316
+        x: 2584
+        y: 2360
+        width: 188
+        height: 154
       alignment: 9
-      pivot: {x: 0.78333336, y: 0.011708861}
+      pivot: {x: 0.57978725, y: 0.012012987}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1391,12 +1404,12 @@ TextureImporter:
       name: FinisherBladeCut_58
       rect:
         serializedVersion: 2
-        x: 6796
-        y: 344
-        width: 488
-        height: 324
+        x: 1330
+        y: 2186
+        width: 198
+        height: 168
       alignment: 9
-      pivot: {x: 0.79303277, y: 0.017592592}
+      pivot: {x: 0.56313133, y: 0.016964287}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1413,12 +1426,12 @@ TextureImporter:
       name: FinisherBladeCut_59
       rect:
         serializedVersion: 2
-        x: 5228
-        y: 340
-        width: 488
-        height: 328
+        x: 1644
+        y: 1810
+        width: 196
+        height: 184
       alignment: 9
-      pivot: {x: 0.8032787, y: 0.008231707}
+      pivot: {x: 0.60459185, y: 0.012771739}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1435,12 +1448,12 @@ TextureImporter:
       name: FinisherBladeCut_60
       rect:
         serializedVersion: 2
-        x: 4
-        y: 332
-        width: 484
-        height: 336
+        x: 1956
+        y: 1606
+        width: 162
+        height: 194
       alignment: 9
-      pivot: {x: 0.8057851, y: 0.011011905}
+      pivot: {x: 0.5740741, y: 0.014690721}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1457,12 +1470,12 @@ TextureImporter:
       name: FinisherBladeCut_61
       rect:
         serializedVersion: 2
-        x: 3632
-        y: 680
-        width: 476
-        height: 344
+        x: 2520
+        y: 1606
+        width: 178
+        height: 192
       alignment: 9
-      pivot: {x: 0.7941176, y: 0.016569767}
+      pivot: {x: 0.58707863, y: 0.012239584}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1479,12 +1492,12 @@ TextureImporter:
       name: FinisherBladeCut_62
       rect:
         serializedVersion: 2
-        x: 4112
-        y: 680
-        width: 508
-        height: 344
+        x: 406
+        y: 1810
+        width: 194
+        height: 188
       alignment: 9
-      pivot: {x: 0.70669293, y: 0.007848837}
+      pivot: {x: 0.6185567, y: 0.007180851}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1501,12 +1514,12 @@ TextureImporter:
       name: FinisherBladeCut_63
       rect:
         serializedVersion: 2
-        x: 1632
-        y: 676
-        width: 524
-        height: 348
+        x: 2122
+        y: 1606
+        width: 196
+        height: 192
       alignment: 9
-      pivot: {x: 0.64122134, y: 0.010632184}
+      pivot: {x: 0.70153064, y: 0.012239584}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1523,12 +1536,12 @@ TextureImporter:
       name: FinisherBladeCut_64
       rect:
         serializedVersion: 2
-        x: 2160
-        y: 676
-        width: 524
-        height: 348
+        x: 2322
+        y: 1606
+        width: 194
+        height: 192
       alignment: 9
-      pivot: {x: 0.59160304, y: 0.013505748}
+      pivot: {x: 0.71391755, y: 0.01484375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1545,12 +1558,12 @@ TextureImporter:
       name: FinisherBladeCut_65
       rect:
         serializedVersion: 2
-        x: 4624
-        y: 680
-        width: 516
-        height: 344
+        x: 3094
+        y: 1606
+        width: 210
+        height: 190
       alignment: 9
-      pivot: {x: 0.54844964, y: 0.013662791}
+      pivot: {x: 0.64047617, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1567,12 +1580,12 @@ TextureImporter:
       name: FinisherBladeCut_66
       rect:
         serializedVersion: 2
-        x: 492
-        y: 332
-        width: 512
-        height: 336
+        x: 1558
+        y: 1606
+        width: 202
+        height: 194
       alignment: 9
-      pivot: {x: 0.51171875, y: 0.013988095}
+      pivot: {x: 0.64356434, y: 0.014690721}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1589,12 +1602,12 @@ TextureImporter:
       name: FinisherBladeCut_67
       rect:
         serializedVersion: 2
-        x: 2656
-        y: 336
-        width: 500
-        height: 332
+        x: 1168
+        y: 1606
+        width: 204
+        height: 198
       alignment: 9
-      pivot: {x: 0.492, y: 0.011144578}
+      pivot: {x: 0.64460784, y: 0.006818182}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1611,12 +1624,12 @@ TextureImporter:
       name: FinisherBladeCut_68
       rect:
         serializedVersion: 2
-        x: 5144
-        y: 680
-        width: 472
-        height: 344
+        x: 1224
+        y: 1400
+        width: 208
+        height: 202
       alignment: 9
-      pivot: {x: 0.4957627, y: 0.013662791}
+      pivot: {x: 0.6610577, y: 0.009158416}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1633,12 +1646,12 @@ TextureImporter:
       name: FinisherBladeCut_69
       rect:
         serializedVersion: 2
-        x: 6224
-        y: 1044
-        width: 436
-        height: 352
+        x: 764
+        y: 1400
+        width: 228
+        height: 202
       alignment: 9
-      pivot: {x: 0.51834863, y: 0.0076704547}
+      pivot: {x: 0.69298244, y: 0.009158416}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1655,12 +1668,12 @@ TextureImporter:
       name: FinisherBladeCut_70
       rect:
         serializedVersion: 2
-        x: 6540
-        y: 684
-        width: 396
-        height: 340
+        x: 252
+        y: 1606
+        width: 238
+        height: 200
       alignment: 9
-      pivot: {x: 0.56565654, y: 0.007941176}
+      pivot: {x: 0.71428573, y: 0.01425}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1677,12 +1690,12 @@ TextureImporter:
       name: FinisherBladeCut_71
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 340
-        height: 324
+        x: 916
+        y: 1606
+        width: 248
+        height: 198
       alignment: 9
-      pivot: {x: 0.65588236, y: 0.017592592}
+      pivot: {x: 0.7298387, y: 0.01439394}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1699,12 +1712,12 @@ TextureImporter:
       name: FinisherBladeCut_72
       rect:
         serializedVersion: 2
-        x: 4012
-        y: 16
-        width: 352
-        height: 312
+        x: 2540
+        y: 1400
+        width: 256
+        height: 200
       alignment: 9
-      pivot: {x: 0.63352275, y: 0.011858975}
+      pivot: {x: 0.73828125, y: 0.01425}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1721,12 +1734,12 @@ TextureImporter:
       name: FinisherBladeCut_73
       rect:
         serializedVersion: 2
-        x: 4368
-        y: 16
-        width: 360
-        height: 312
+        x: 1948
+        y: 1188
+        width: 272
+        height: 204
       alignment: 9
-      pivot: {x: 0.61944443, y: 0.011858975}
+      pivot: {x: 0.71139705, y: 0.011519608}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1743,12 +1756,12 @@ TextureImporter:
       name: FinisherBladeCut_74
       rect:
         serializedVersion: 2
-        x: 4732
-        y: 16
-        width: 368
-        height: 312
+        x: 1664
+        y: 1188
+        width: 280
+        height: 204
       alignment: 9
-      pivot: {x: 0.6032609, y: 0.015064103}
+      pivot: {x: 0.675, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1765,12 +1778,12 @@ TextureImporter:
       name: FinisherBladeCut_75
       rect:
         serializedVersion: 2
-        x: 5104
-        y: 20
-        width: 376
-        height: 308
+        x: 784
+        y: 1188
+        width: 290
+        height: 204
       alignment: 9
-      pivot: {x: 0.57978725, y: 0.012012987}
+      pivot: {x: 0.6103448, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1787,12 +1800,12 @@ TextureImporter:
       name: FinisherBladeCut_76
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 332
-        width: 396
-        height: 336
+        x: 1078
+        y: 1188
+        width: 290
+        height: 204
       alignment: 9
-      pivot: {x: 0.56313133, y: 0.016964287}
+      pivot: {x: 0.59310347, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1809,12 +1822,12 @@ TextureImporter:
       name: FinisherBladeCut_77
       rect:
         serializedVersion: 2
-        x: 6500
-        y: 1416
-        width: 392
-        height: 368
+        x: 1372
+        y: 1188
+        width: 288
+        height: 204
       alignment: 9
-      pivot: {x: 0.60459185, y: 0.012771739}
+      pivot: {x: 0.5815972, y: 0.009068628}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1831,12 +1844,12 @@ TextureImporter:
       name: FinisherBladeCut_78
       rect:
         serializedVersion: 2
-        x: 5084
-        y: 1796
-        width: 308
-        height: 392
+        x: 2688
+        y: 1188
+        width: 286
+        height: 202
       alignment: 9
-      pivot: {x: 0.5584416, y: 0.011989796}
+      pivot: {x: 0.5751748, y: 0.009158416}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1853,12 +1866,12 @@ TextureImporter:
       name: FinisherBladeCut_79
       rect:
         serializedVersion: 2
-        x: 5756
-        y: 1800
-        width: 324
-        height: 388
+        x: 1436
+        y: 1400
+        width: 284
+        height: 200
       alignment: 9
-      pivot: {x: 0.5740741, y: 0.014690721}
+      pivot: {x: 0.5669014, y: 0.00675}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1875,12 +1888,12 @@ TextureImporter:
       name: FinisherBladeCut_80
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1400
-        width: 356
-        height: 384
+        x: 2720
+        y: 958
+        width: 278
+        height: 208
       alignment: 9
-      pivot: {x: 0.58707863, y: 0.012239584}
+      pivot: {x: 0.573741, y: 0.011298077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1897,12 +1910,12 @@ TextureImporter:
       name: FinisherBladeCut_81
       rect:
         serializedVersion: 2
-        x: 4380
-        y: 1408
-        width: 388
-        height: 376
+        x: 1986
+        y: 958
+        width: 240
+        height: 214
       alignment: 9
-      pivot: {x: 0.6185567, y: 0.007180851}
+      pivot: {x: 0.64375, y: 0.0063084112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1919,12 +1932,12 @@ TextureImporter:
       name: FinisherBladeCut_82
       rect:
         serializedVersion: 2
-        x: 2332
-        y: 1404
-        width: 404
-        height: 380
+        x: 996
+        y: 1400
+        width: 224
+        height: 202
       alignment: 9
-      pivot: {x: 0.6509901, y: 0.0097368425}
+      pivot: {x: 0.67633927, y: 0.014108911}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1941,12 +1954,12 @@ TextureImporter:
       name: FinisherBladeCut_83
       rect:
         serializedVersion: 2
-        x: 364
-        y: 1400
-        width: 392
-        height: 384
+        x: 3002
+        y: 958
+        width: 256
+        height: 208
       alignment: 9
-      pivot: {x: 0.70153064, y: 0.012239584}
+      pivot: {x: 0.5703125, y: 0.0064903847}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1963,12 +1976,12 @@ TextureImporter:
       name: FinisherBladeCut_84
       rect:
         serializedVersion: 2
-        x: 760
-        y: 1400
-        width: 388
-        height: 384
+        x: 2
+        y: 1188
+        width: 254
+        height: 208
       alignment: 9
-      pivot: {x: 0.71391755, y: 0.01484375}
+      pivot: {x: 0.53543305, y: 0.0064903847}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1985,12 +1998,12 @@ TextureImporter:
       name: FinisherBladeCut_85
       rect:
         serializedVersion: 2
-        x: 2740
-        y: 1404
-        width: 420
-        height: 380
+        x: 1764
+        y: 1606
+        width: 188
+        height: 194
       alignment: 9
-      pivot: {x: 0.64047617, y: 0.015}
+      pivot: {x: 0.5930851, y: 0.014690721}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2007,12 +2020,12 @@ TextureImporter:
       name: FinisherBladeCut_86
       rect:
         serializedVersion: 2
-        x: 3164
-        y: 1404
-        width: 412
-        height: 380
+        x: 1376
+        y: 1606
+        width: 178
+        height: 196
       alignment: 9
-      pivot: {x: 0.6359223, y: 0.0097368425}
+      pivot: {x: 0.58426964, y: 0.0094387755}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2029,12 +2042,12 @@ TextureImporter:
       name: FinisherBladeCut_87
       rect:
         serializedVersion: 2
-        x: 6084
-        y: 1800
-        width: 404
-        height: 388
+        x: 2702
+        y: 1606
+        width: 174
+        height: 192
       alignment: 9
-      pivot: {x: 0.64356434, y: 0.014690721}
+      pivot: {x: 0.59770113, y: 0.01484375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2051,12 +2064,12 @@ TextureImporter:
       name: FinisherBladeCut_88
       rect:
         serializedVersion: 2
-        x: 3132
-        y: 1792
-        width: 408
-        height: 396
+        x: 2
+        y: 1810
+        width: 178
+        height: 190
       alignment: 9
-      pivot: {x: 0.64460784, y: 0.006818182}
+      pivot: {x: 0.6179775, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2073,12 +2086,12 @@ TextureImporter:
       name: FinisherBladeCut_89
       rect:
         serializedVersion: 2
-        x: 6360
-        y: 2608
-        width: 416
-        height: 404
+        x: 604
+        y: 1810
+        width: 184
+        height: 188
       alignment: 9
-      pivot: {x: 0.6610577, y: 0.009158416}
+      pivot: {x: 0.64402175, y: 0.015159574}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2095,12 +2108,12 @@ TextureImporter:
       name: FinisherBladeCut_90
       rect:
         serializedVersion: 2
-        x: 972
-        y: 2604
-        width: 432
-        height: 408
+        x: 1442
+        y: 1810
+        width: 198
+        height: 184
       alignment: 9
-      pivot: {x: 0.6759259, y: 0.009068628}
+      pivot: {x: 0.6515151, y: 0.0073369564}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2117,12 +2130,12 @@ TextureImporter:
       name: FinisherBladeCut_91
       rect:
         serializedVersion: 2
-        x: 6780
-        y: 2608
-        width: 456
-        height: 404
+        x: 1454
+        y: 2004
+        width: 216
+        height: 176
       alignment: 9
-      pivot: {x: 0.69298244, y: 0.009158416}
+      pivot: {x: 0.6944444, y: 0.013352273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2139,12 +2152,12 @@ TextureImporter:
       name: FinisherBladeCut_92
       rect:
         serializedVersion: 2
-        x: 4656
-        y: 2196
-        width: 476
-        height: 400
+        x: 1232
+        y: 2004
+        width: 218
+        height: 176
       alignment: 9
-      pivot: {x: 0.71428573, y: 0.01425}
+      pivot: {x: 0.7201835, y: 0.016193181}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2161,12 +2174,12 @@ TextureImporter:
       name: FinisherBladeCut_93
       rect:
         serializedVersion: 2
-        x: 3544
-        y: 1792
-        width: 496
-        height: 396
+        x: 2860
+        y: 2004
+        width: 222
+        height: 172
       alignment: 9
-      pivot: {x: 0.7298387, y: 0.01439394}
+      pivot: {x: 0.7274775, y: 0.013662791}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2183,12 +2196,12 @@ TextureImporter:
       name: FinisherBladeCut_94
       rect:
         serializedVersion: 2
-        x: 5136
-        y: 2196
-        width: 512
-        height: 400
+        x: 1102
+        y: 2186
+        width: 224
+        height: 168
       alignment: 9
-      pivot: {x: 0.73828125, y: 0.01425}
+      pivot: {x: 0.73660713, y: 0.011011905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2205,12 +2218,12 @@ TextureImporter:
       name: FinisherBladeCut_95
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2192
-        width: 516
-        height: 404
+        x: 426
+        y: 2360
+        width: 226
+        height: 162
       alignment: 9
-      pivot: {x: 0.748062, y: 0.011633663}
+      pivot: {x: 0.7632743, y: 0.017592592}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2227,12 +2240,12 @@ TextureImporter:
       name: FinisherBladeCut_96
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 2604
-        width: 544
-        height: 408
+        x: 1216
+        y: 2360
+        width: 224
+        height: 160
       alignment: 9
-      pivot: {x: 0.71139705, y: 0.011519608}
+      pivot: {x: 0.7901786, y: 0.0178125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2249,12 +2262,12 @@ TextureImporter:
       name: FinisherBladeCut_97
       rect:
         serializedVersion: 2
-        x: 1956
-        y: 2604
-        width: 560
-        height: 408
+        x: 2188
+        y: 2186
+        width: 230
+        height: 166
       alignment: 9
-      pivot: {x: 0.675, y: 0.006617647}
+      pivot: {x: 0.8, y: 0.014156627}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2271,692 +2284,10 @@ TextureImporter:
       name: FinisherBladeCut_98
       rect:
         serializedVersion: 2
-        x: 6720
-        y: 3052
-        width: 572
-        height: 412
-      alignment: 9
-      pivot: {x: 0.6416084, y: 0.013834951}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 515642a32ce4e614b8105936c409cc14
-      internalID: 250554176
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_99
-      rect:
-        serializedVersion: 2
-        x: 2520
-        y: 2604
-        width: 580
-        height: 408
-      alignment: 9
-      pivot: {x: 0.6103448, y: 0.006617647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51564a9594560e647aa74b25d6467e1b
-      internalID: -638980290
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_100
-      rect:
-        serializedVersion: 2
-        x: 3104
-        y: 2604
-        width: 580
-        height: 408
-      alignment: 9
-      pivot: {x: 0.59310347, y: 0.006617647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 77c0b9cc6f41aa148b127e1980d59150
-      internalID: 1915251557
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_101
-      rect:
-        serializedVersion: 2
-        x: 3688
-        y: 2604
-        width: 576
-        height: 408
-      alignment: 9
-      pivot: {x: 0.5815972, y: 0.009068628}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2e126749e34760446936e2d87a91b0f9
-      internalID: -1245869859
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_102
-      rect:
-        serializedVersion: 2
-        x: 524
-        y: 2192
-        width: 572
-        height: 404
-      alignment: 9
-      pivot: {x: 0.5751748, y: 0.009158416}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b4dca141def0148428999c2c7289c21a
-      internalID: 1598304639
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_103
-      rect:
-        serializedVersion: 2
-        x: 5652
-        y: 2196
-        width: 568
-        height: 400
-      alignment: 9
-      pivot: {x: 0.5721831, y: 0.01175}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bddb5319ff7ffee4da3a91631a880f27
-      internalID: -85389368
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_104
-      rect:
-        serializedVersion: 2
-        x: 6224
-        y: 2196
-        width: 568
-        height: 400
-      alignment: 9
-      pivot: {x: 0.5669014, y: 0.00675}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 92c27edcc933c694ca814bb066659d26
-      internalID: 49251683
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_105
-      rect:
-        serializedVersion: 2
-        x: 4620
-        y: 3048
-        width: 556
-        height: 416
-      alignment: 9
-      pivot: {x: 0.573741, y: 0.011298077}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d0a7a53cabf466644831ab3040f5b33b
-      internalID: 1278991955
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_106
-      rect:
-        serializedVersion: 2
-        x: 2628
-        y: 3036
-        width: 532
-        height: 428
-      alignment: 9
-      pivot: {x: 0.5902256, y: 0.010981308}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 16a37a78ec7706c45a9f3cd4ac3df7b8
-      internalID: -13572560
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_107
-      rect:
-        serializedVersion: 2
-        x: 3164
-        y: 3036
-        width: 480
-        height: 428
-      alignment: 9
-      pivot: {x: 0.64375, y: 0.0063084112}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c01cffa9d04917644a73d06f0ce90f91
-      internalID: -1730941595
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_108
-      rect:
-        serializedVersion: 2
-        x: 1100
-        y: 2192
-        width: 448
-        height: 404
-      alignment: 9
-      pivot: {x: 0.67633927, y: 0.014108911}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 00e0141fa4e7e984d8bc94a9deb216b0
-      internalID: -601080722
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_109
-      rect:
-        serializedVersion: 2
-        x: 5180
-        y: 3048
-        width: 512
-        height: 416
-      alignment: 9
-      pivot: {x: 0.5703125, y: 0.0064903847}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c855210d667d0144ea437f9fadc58daa
-      internalID: 1628927798
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_110
-      rect:
-        serializedVersion: 2
-        x: 5696
-        y: 3048
-        width: 508
-        height: 416
-      alignment: 9
-      pivot: {x: 0.53543305, y: 0.0064903847}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9794244f80be0b846bdaa856bc279330
-      internalID: 835480504
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_111
-      rect:
-        serializedVersion: 2
-        x: 1152
-        y: 1400
-        width: 400
-        height: 384
-      alignment: 9
-      pivot: {x: 0.6175, y: 0.01484375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 762da95d38e1f9444bd71a4c8ba88998
-      internalID: 1339832772
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_112
-      rect:
-        serializedVersion: 2
-        x: 6492
-        y: 1800
-        width: 376
-        height: 388
-      alignment: 9
-      pivot: {x: 0.5930851, y: 0.014690721}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6e6c3940874193a48b89b72e8bdf9d15
-      internalID: 612267670
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_113
-      rect:
-        serializedVersion: 2
-        x: 5396
-        y: 1796
-        width: 356
-        height: 392
-      alignment: 9
-      pivot: {x: 0.58426964, y: 0.0094387755}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bd63d1b9608f760429d56de3d1d41363
-      internalID: 1341599094
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_114
-      rect:
-        serializedVersion: 2
-        x: 6872
-        y: 1800
-        width: 344
-        height: 388
-      alignment: 9
-      pivot: {x: 0.57848835, y: 0.012113402}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3788fc03619457d45b0920f00f07e384
-      internalID: -611075608
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_115
-      rect:
-        serializedVersion: 2
-        x: 1556
-        y: 1400
-        width: 348
-        height: 384
-      alignment: 9
-      pivot: {x: 0.59770113, y: 0.01484375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0850cf1e9b698b4439785705b51b27bd
-      internalID: 1092924965
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_116
-      rect:
-        serializedVersion: 2
-        x: 3580
-        y: 1404
-        width: 356
-        height: 380
-      alignment: 9
-      pivot: {x: 0.6179775, y: 0.015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b3575db10725e7c41be79542898fa54a
-      internalID: -813431086
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_117
-      rect:
-        serializedVersion: 2
-        x: 4772
-        y: 1408
-        width: 368
-        height: 376
-      alignment: 9
-      pivot: {x: 0.64402175, y: 0.015159574}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1ef68c653ddf28b41a080da0b7ac5fed
-      internalID: 1965541664
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_118
-      rect:
-        serializedVersion: 2
-        x: 6896
-        y: 1416
-        width: 396
-        height: 368
-      alignment: 9
-      pivot: {x: 0.6515151, y: 0.0073369564}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 24d3d79534693ac4492efce6622e8ee8
-      internalID: -963338053
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_119
-      rect:
-        serializedVersion: 2
-        x: 940
-        y: 1032
-        width: 420
-        height: 364
-      alignment: 9
-      pivot: {x: 0.6642857, y: 0.015659342}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0aac6241e93de0142a966d3615fbd872
-      internalID: 1507610469
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_120
-      rect:
-        serializedVersion: 2
-        x: 6664
-        y: 1044
-        width: 432
-        height: 352
-      alignment: 9
-      pivot: {x: 0.6944444, y: 0.013352273}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a05dde986158a2f41bbc3f79886283a3
-      internalID: -230154823
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_121
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 672
-        width: 436
-        height: 352
-      alignment: 9
-      pivot: {x: 0.7201835, y: 0.016193181}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b1037b3279414fb469790963084cf1b5
-      internalID: 457828262
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_122
-      rect:
-        serializedVersion: 2
-        x: 5620
-        y: 680
-        width: 444
-        height: 344
-      alignment: 9
-      pivot: {x: 0.7274775, y: 0.013662791}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b138834780b81a644bb82b8c745e81f8
-      internalID: 1775628692
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_123
-      rect:
-        serializedVersion: 2
-        x: 1408
-        y: 332
-        width: 448
-        height: 336
-      alignment: 9
-      pivot: {x: 0.73660713, y: 0.011011905}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 33582574271e74146906d66bd2b31999
-      internalID: -2106392218
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_124
-      rect:
-        serializedVersion: 2
-        x: 3160
-        y: 336
-        width: 452
-        height: 332
-      alignment: 9
-      pivot: {x: 0.74336284, y: 0.017168675}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f9473dd16163e949a69796a2ed052aa
-      internalID: -1650229669
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_125
-      rect:
-        serializedVersion: 2
-        x: 348
-        y: 4
-        width: 452
-        height: 324
-      alignment: 9
-      pivot: {x: 0.7632743, y: 0.017592592}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eef054f7230ebbf41b516aa49e256025
-      internalID: 1090216008
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_126
-      rect:
-        serializedVersion: 2
-        x: 1948
-        y: 8
-        width: 448
-        height: 320
-      alignment: 9
-      pivot: {x: 0.7901786, y: 0.0178125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e8f1d6197c4081645a5bf6da58520431
-      internalID: -1842419779
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_127
-      rect:
-        serializedVersion: 2
-        x: 3616
-        y: 336
-        width: 460
-        height: 332
-      alignment: 9
-      pivot: {x: 0.8, y: 0.014156627}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a69ec01eb6e769649b749a80127472fb
-      internalID: 512827389
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_128
-      rect:
-        serializedVersion: 2
-        x: 2688
-        y: 676
-        width: 468
-        height: 348
-      alignment: 9
-      pivot: {x: 0.8055556, y: 0.013505748}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3ae770cfccaf7b44b9091a23b642ebeb
-      internalID: -469053713
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_129
-      rect:
-        serializedVersion: 2
-        x: 2396
-        y: 1036
-        width: 472
-        height: 360
+        x: 2648
+        y: 1810
+        width: 236
+        height: 180
       alignment: 9
       pivot: {x: 0.8072034, y: 0.0130555555}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2965,20 +2296,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d1310a1fe6476e458ae1ad72bbd7723
-      internalID: 1722106545
+      spriteID: 424798f25661efb46b7283a4a817c6d6
+      internalID: -555165883
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_130
+      name: FinisherBladeCut_99
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1028
-        width: 476
-        height: 368
+        x: 1200
+        y: 1810
+        width: 238
+        height: 184
       alignment: 9
       pivot: {x: 0.7773109, y: 0.010054348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2987,42 +2318,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 97146e3cafd25b441aae25e0b0c2a780
-      internalID: -92778175
+      spriteID: 0bccc974fa1662d40976e4ffb0f556ba
+      internalID: 511480428
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_131
+      name: FinisherBladeCut_100
       rect:
         serializedVersion: 2
-        x: 5952
-        y: 1412
-        width: 544
-        height: 372
-      alignment: 9
-      pivot: {x: 0.6360294, y: 0.012634409}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 33f26b57623d00d46889786d150b1ad0
-      internalID: 755658478
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_132
-      rect:
-        serializedVersion: 2
-        x: 1364
-        y: 1032
-        width: 568
-        height: 364
+        x: 1844
+        y: 1810
+        width: 284
+        height: 182
       alignment: 9
       pivot: {x: 0.54577464, y: 0.0101648355}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3031,20 +2340,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 501b95ee119e4744e839368c82e6a9f1
-      internalID: -924628818
+      spriteID: 295e1071ebcade848b295c1afb292ca3
+      internalID: 570210291
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_133
+      name: FinisherBladeCut_101
       rect:
         serializedVersion: 2
-        x: 2872
-        y: 1036
-        width: 528
-        height: 360
+        x: 2132
+        y: 1810
+        width: 264
+        height: 180
       alignment: 9
       pivot: {x: 0.5, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3053,20 +2362,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d2ab3712ae4ab448b4089d12a37e8a4
-      internalID: 1409065413
+      spriteID: f32efbe91acf7fb4abc284aa1ff181e4
+      internalID: 599978465
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_134
+      name: FinisherBladeCut_102
       rect:
         serializedVersion: 2
-        x: 3404
-        y: 1036
-        width: 488
-        height: 360
+        x: 2400
+        y: 1810
+        width: 244
+        height: 180
       alignment: 9
       pivot: {x: 0.46106556, y: 0.0130555555}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3075,20 +2384,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d80e578f52f9a1f43a2d1ffa7f2c077f
-      internalID: 604287684
+      spriteID: 884ebb1c3b6fafd4ea07205a2ac68989
+      internalID: -645842977
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_135
+      name: FinisherBladeCut_103
       rect:
         serializedVersion: 2
-        x: 4696
-        y: 1040
-        width: 444
-        height: 356
+        x: 238
+        y: 2004
+        width: 222
+        height: 178
       alignment: 9
       pivot: {x: 0.4301802, y: 0.013202247}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3097,42 +2406,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6374756b729e79442a29242439a0278e
-      internalID: -1146654040
+      spriteID: e849d997660a117489d05924ef46900e
+      internalID: 1391766294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_136
+      name: FinisherBladeCut_104
       rect:
         serializedVersion: 2
-        x: 444
-        y: 672
-        width: 392
-        height: 352
-      alignment: 9
-      pivot: {x: 0.44132653, y: 0.013352273}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f56bbb5aced6fb740834c1fdc3dcfdf0
-      internalID: -1804997205
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_137
-      rect:
-        serializedVersion: 2
-        x: 3896
-        y: 1036
-        width: 328
-        height: 360
+        x: 3120
+        y: 1810
+        width: 164
+        height: 180
       alignment: 9
       pivot: {x: 0.49695122, y: 0.015833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3141,20 +2428,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 99bb20a54cfdac843ac95ee8b8b5ed11
-      internalID: -1230065827
+      spriteID: a2fef9a4aa9b61e408f067fd23e11751
+      internalID: -383923334
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_138
+      name: FinisherBladeCut_105
       rect:
         serializedVersion: 2
-        x: 5144
-        y: 1040
-        width: 292
-        height: 356
+        x: 622
+        y: 2004
+        width: 146
+        height: 178
       alignment: 9
       pivot: {x: 0.54452056, y: 0.016011236}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3163,20 +2450,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 226dd143c88c48e4490d28055f53c4f0
-      internalID: -648165417
+      spriteID: 31ad2b074e8dcb74f867fc1b5831a1cc
+      internalID: -123313763
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_139
+      name: FinisherBladeCut_106
       rect:
         serializedVersion: 2
-        x: 6940
-        y: 684
-        width: 300
-        height: 340
+        x: 442
+        y: 2186
+        width: 150
+        height: 170
       alignment: 9
       pivot: {x: 0.54, y: 0.007941176}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3185,20 +2472,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0fe4f044ad771c4d8c4c41510bc67c0
-      internalID: 1891361978
+      spriteID: 29f01f29f48150948af1a83a282ac24c
+      internalID: 1199538743
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_140
+      name: FinisherBladeCut_107
       rect:
         serializedVersion: 2
-        x: 1860
-        y: 332
-        width: 312
-        height: 336
+        x: 1532
+        y: 2186
+        width: 156
+        height: 168
       alignment: 9
       pivot: {x: 0.5352564, y: 0.008035715}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3207,42 +2494,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 759deed8abca0de4ba3458fc6d0c64be
-      internalID: -974384536
+      spriteID: 718c32ed5c2832e498a9c83565962260
+      internalID: 1708775493
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_141
+      name: FinisherBladeCut_108
       rect:
         serializedVersion: 2
-        x: 4080
-        y: 336
-        width: 324
-        height: 332
-      alignment: 9
-      pivot: {x: 0.5308642, y: 0.00813253}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4e86470ef4dbc79408b23f6d1f3cbfdd
-      internalID: 1209450466
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_142
-      rect:
-        serializedVersion: 2
-        x: 5720
-        y: 340
-        width: 344
-        height: 328
+        x: 2
+        y: 2360
+        width: 172
+        height: 164
       alignment: 9
       pivot: {x: 0.54651165, y: 0.014329269}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3251,20 +2516,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d2e8293dcbfa8a48abfab1061deec8d
-      internalID: -1652990952
+      spriteID: b8047f9de60bd20429e3d3302946d55c
+      internalID: 1467481441
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_143
+      name: FinisherBladeCut_109
       rect:
         serializedVersion: 2
-        x: 2400
-        y: 8
-        width: 376
-        height: 320
+        x: 1444
+        y: 2360
+        width: 188
+        height: 160
       alignment: 9
       pivot: {x: 0.57978725, y: 0.0178125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3273,20 +2538,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 875edb84f4f2ad442aecbabdc15b40b9
-      internalID: -1608781783
+      spriteID: 5af6737ab4728674bad19e9dfe205390
+      internalID: -1007526886
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_144
+      name: FinisherBladeCut_110
       rect:
         serializedVersion: 2
-        x: 5484
-        y: 20
-        width: 396
-        height: 308
+        x: 2382
+        y: 2360
+        width: 198
+        height: 154
       alignment: 9
       pivot: {x: 0.57828283, y: 0.012012987}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3295,42 +2560,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd0a9d57dd9d6c640bd93ee778ba881d
-      internalID: 1502072933
+      spriteID: 3798335a1916e204fbbbae055c421065
+      internalID: -536452936
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_145
+      name: FinisherBladeCut_111
       rect:
         serializedVersion: 2
-        x: 5884
-        y: 32
-        width: 396
-        height: 296
-      alignment: 9
-      pivot: {x: 0.5530303, y: 0.015878377}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0469757b547ac1f4c963593de8269d6f
-      internalID: -601025097
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_146
-      rect:
-        serializedVersion: 2
-        x: 6608
-        y: 48
-        width: 360
-        height: 280
+        x: 2940
+        y: 2360
+        width: 180
+        height: 140
       alignment: 9
       pivot: {x: 0.48055556, y: 0.0132142855}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3339,20 +2582,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 008c1c57eaf87834ebc41c448e17ee8e
-      internalID: -1621007200
+      spriteID: e17d39109de06b84fb8dabc411a5baf2
+      internalID: -444677651
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_147
+      name: FinisherBladeCut_112
       rect:
         serializedVersion: 2
-        x: 6284
-        y: 32
-        width: 320
-        height: 296
+        x: 2776
+        y: 2360
+        width: 160
+        height: 148
       alignment: 9
       pivot: {x: 0.4125, y: 0.015878377}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3361,20 +2604,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9cc04fc68b0dd3f44a62aafe8e6ffd07
-      internalID: 1890559297
+      spriteID: 9876a3d188099ac48b63501e711a7c3a
+      internalID: 2138637562
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_148
+      name: FinisherBladeCut_113
       rect:
         serializedVersion: 2
-        x: 6796
-        y: 2196
-        width: 316
-        height: 400
+        x: 494
+        y: 1606
+        width: 158
+        height: 200
       alignment: 9
       pivot: {x: 0.4272152, y: 0.01425}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3383,42 +2626,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9a1f130c6b1c064f9c562c08ace6f3e
-      internalID: 335880020
+      spriteID: 3f72877af2820f84d99b595a9988ff21
+      internalID: 1647836504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_149
+      name: FinisherBladeCut_114
       rect:
         serializedVersion: 2
-        x: 4268
-        y: 2604
-        width: 308
-        height: 408
-      alignment: 9
-      pivot: {x: 0.48051947, y: 0.006617647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2d93e4b0a9d083a42b8ba456aa0b0f5a
-      internalID: 177026416
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_150
-      rect:
-        serializedVersion: 2
-        x: 5440
-        y: 1040
-        width: 308
-        height: 356
+        x: 464
+        y: 2004
+        width: 154
+        height: 178
       alignment: 9
       pivot: {x: 0.38961038, y: 0.0075842696}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3427,20 +2648,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4ce0a77140e967a46a6e55785df24fae
-      internalID: 1695946315
+      spriteID: d18ab05b88a3415409924a0a9e3dc3c6
+      internalID: -1349993568
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_151
+      name: FinisherBladeCut_115
       rect:
         serializedVersion: 2
-        x: 840
-        y: 672
-        width: 312
-        height: 352
+        x: 1674
+        y: 2004
+        width: 156
+        height: 176
       alignment: 9
       pivot: {x: 0.3974359, y: 0.010511364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3449,20 +2670,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ede22cd5e0f5dd0489134bed989d53da
-      internalID: 1230215929
+      spriteID: 94b6a28e8a67cbe40ad45853eadef87a
+      internalID: -609873621
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_152
+      name: FinisherBladeCut_116
       rect:
         serializedVersion: 2
-        x: 4408
-        y: 336
-        width: 332
-        height: 332
+        x: 2422
+        y: 2186
+        width: 166
+        height: 166
       alignment: 9
       pivot: {x: 0.43373495, y: 0.00813253}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3471,42 +2692,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ede168bc8af4082428ad3cd3a6d0c884
-      internalID: -1183685394
+      spriteID: b220390a98c99e541a18f962d6a8f50a
+      internalID: -1003637778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_153
+      name: FinisherBladeCut_117
       rect:
         serializedVersion: 2
-        x: 6068
-        y: 340
-        width: 352
-        height: 328
-      alignment: 9
-      pivot: {x: 0.4715909, y: 0.014329269}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aa8cde86475982d469fd8ea33ab5d275
-      internalID: -569888245
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_154
-      rect:
-        serializedVersion: 2
-        x: 6424
-        y: 340
-        width: 368
-        height: 328
+        x: 3084
+        y: 2186
+        width: 184
+        height: 164
       alignment: 9
       pivot: {x: 0.4918478, y: 0.017378049}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3515,20 +2714,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aeec1c92414750d4bb0c20ad555db32a
-      internalID: -768693292
+      spriteID: 1d98afde3283a694e9ebbc65f28083e6
+      internalID: -1809687433
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_155
+      name: FinisherBladeCut_118
       rect:
         serializedVersion: 2
-        x: 804
-        y: 4
-        width: 376
-        height: 324
+        x: 850
+        y: 2360
+        width: 188
+        height: 162
       alignment: 9
       pivot: {x: 0.5053192, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3537,20 +2736,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ce1494e3415ff8479538f5ffe4dba02
-      internalID: 82136567
+      spriteID: 6c26693296defda4aa53fa164b8042a9
+      internalID: 1442411753
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_156
+      name: FinisherBladeCut_119
       rect:
         serializedVersion: 2
-        x: 1184
-        y: 4
-        width: 380
-        height: 324
+        x: 656
+        y: 2360
+        width: 190
+        height: 162
       alignment: 9
       pivot: {x: 0.50789475, y: 0.014506172}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3559,42 +2758,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb019ff01a0298749967e4eb534c49d1
-      internalID: 1677305967
+      spriteID: 667c1fe00dd9b0b4bb284cb2a903b993
+      internalID: -714550365
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_157
+      name: FinisherBladeCut_120
       rect:
         serializedVersion: 2
-        x: 1568
-        y: 4
-        width: 376
-        height: 324
-      alignment: 9
-      pivot: {x: 0.5053192, y: 0.017592592}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7363f75bce30eec4aac19d9345ebf08e
-      internalID: 625298889
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_158
-      rect:
-        serializedVersion: 2
-        x: 2780
-        y: 8
-        width: 372
-        height: 320
+        x: 1636
+        y: 2360
+        width: 186
+        height: 160
       alignment: 9
       pivot: {x: 0.5, y: 0.0084375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3603,20 +2780,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 581aaa7b0305e0b4e864a0d0d98ede41
-      internalID: 986490122
+      spriteID: 479aaf991befe0f47bf542eceebc4a69
+      internalID: -1630933056
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_159
+      name: FinisherBladeCut_121
       rect:
         serializedVersion: 2
-        x: 3156
-        y: 8
-        width: 368
-        height: 320
+        x: 1826
+        y: 2360
+        width: 184
+        height: 160
       alignment: 9
       pivot: {x: 0.4918478, y: 0.0115625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3625,20 +2802,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 474792a5068eef446a7136394470d5d1
-      internalID: 327591086
+      spriteID: ed5c1571a64f5cb4f8bd0261fa330623
+      internalID: 1316274232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_160
+      name: FinisherBladeCut_122
       rect:
         serializedVersion: 2
-        x: 5144
-        y: 1408
-        width: 352
-        height: 376
+        x: 792
+        y: 1810
+        width: 176
+        height: 188
       alignment: 9
       pivot: {x: 0.5, y: 0.007180851}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3647,42 +2824,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af71d2ccdde100142badc7b5605b6030
-      internalID: 858414043
+      spriteID: 523351a4d245505438104191c1e4b091
+      internalID: 1914131791
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_161
+      name: FinisherBladeCut_123
       rect:
         serializedVersion: 2
-        x: 4580
-        y: 2604
-        width: 316
-        height: 408
-      alignment: 9
-      pivot: {x: 0.5537975, y: 0.011519608}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 12441906e3aec7e4b879e66e90cbc055
-      internalID: 486170565
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_162
-      rect:
-        serializedVersion: 2
-        x: 3648
-        y: 3040
-        width: 472
-        height: 424
+        x: 2230
+        y: 958
+        width: 236
+        height: 212
       alignment: 9
       pivot: {x: 0.37288135, y: 0.011084906}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3691,20 +2846,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9bc30e5cf2d12447b672e9cda3a846e
-      internalID: -1656639191
+      spriteID: 6222d837b97939f45b731768fa26628d
+      internalID: -1176937381
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_163
+      name: FinisherBladeCut_124
       rect:
         serializedVersion: 2
-        x: 4124
-        y: 3044
-        width: 492
-        height: 420
+        x: 2470
+        y: 958
+        width: 246
+        height: 210
       alignment: 9
       pivot: {x: 0.37398374, y: 0.011190476}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3713,20 +2868,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c371fdfbdb00f8c44b48becc98f076bb
-      internalID: -999943620
+      spriteID: ae3a92e52ff7c8d45a32a0b2d4cc8919
+      internalID: -2054376900
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_164
+      name: FinisherBladeCut_125
       rect:
         serializedVersion: 2
-        x: 6208
-        y: 3048
-        width: 508
-        height: 416
+        x: 260
+        y: 1188
+        width: 254
+        height: 208
       alignment: 9
       pivot: {x: 0.38385826, y: 0.0064903847}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3735,20 +2890,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c2f42126ddad62548b0888e1f70061d9
-      internalID: 895276206
+      spriteID: ce3cf33176dc2444b9f6253fe38dd23d
+      internalID: 1758042570
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_165
+      name: FinisherBladeCut_126
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2600
-        width: 524
-        height: 412
+        x: 518
+        y: 1188
+        width: 262
+        height: 206
       alignment: 9
       pivot: {x: 0.39885497, y: 0.006553398}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3757,42 +2912,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb3a9ccd196b4494f87c6c0fab155e40
-      internalID: 320643199
+      spriteID: 2ba03d920a18b8743a6b11d2fa0bed2b
+      internalID: -1405254366
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_166
+      name: FinisherBladeCut_127
       rect:
         serializedVersion: 2
-        x: 4900
-        y: 2604
-        width: 536
-        height: 408
-      alignment: 9
-      pivot: {x: 0.41791046, y: 0.006617647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4d791a82b8a12ae4fb3b9b16d7a1bdc7
-      internalID: 1276654449
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_167
-      rect:
-        serializedVersion: 2
-        x: 1552
-        y: 2192
-        width: 544
-        height: 404
+        x: 2
+        y: 1400
+        width: 272
+        height: 202
       alignment: 9
       pivot: {x: 0.43566176, y: 0.0042079207}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3801,20 +2934,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6d4a0c0e18db8c4cbd70530d7b3b40d
-      internalID: -940848307
+      spriteID: b6c8ca827b83e964eb623edb928e5403
+      internalID: 1206331943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_168
+      name: FinisherBladeCut_128
       rect:
         serializedVersion: 2
-        x: 2100
-        y: 2192
-        width: 552
-        height: 404
+        x: 2978
+        y: 1188
+        width: 276
+        height: 202
       alignment: 9
       pivot: {x: 0.44746378, y: 0.009158416}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3823,42 +2956,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20ae9072080533c4ebedb178d2936b2b
-      internalID: 1798131025
+      spriteID: 0c671b9e815c18b4f85bcda2b56e2d4c
+      internalID: -1043892272
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_169
+      name: FinisherBladeCut_129
       rect:
         serializedVersion: 2
-        x: 2656
-        y: 2192
-        width: 548
-        height: 404
-      alignment: 9
-      pivot: {x: 0.4580292, y: 0.011633663}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 38254fedeca5c164890123977ae4cf9a
-      internalID: -215013554
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_170
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1788
-        width: 544
-        height: 400
+        x: 1724
+        y: 1400
+        width: 272
+        height: 200
       alignment: 9
       pivot: {x: 0.4632353, y: 0.00675}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3867,20 +2978,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c511bfe93d21f204a858ba2a4a7fdf53
-      internalID: -1851080703
+      spriteID: e022113d5f1268a48982d26c34bf0a0a
+      internalID: -2044629328
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_171
+      name: FinisherBladeCut_130
       rect:
         serializedVersion: 2
-        x: 552
-        y: 1788
-        width: 536
-        height: 400
+        x: 2000
+        y: 1400
+        width: 268
+        height: 200
       alignment: 9
       pivot: {x: 0.4682836, y: 0.00925}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3889,20 +3000,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2fcc0b76c7e7be3488158bafe5b960af
-      internalID: -1233213472
+      spriteID: f2f9220946624be4abab4ae6ab3dbb1f
+      internalID: -1910603945
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_172
+      name: FinisherBladeCut_131
       rect:
         serializedVersion: 2
-        x: 1092
-        y: 1788
-        width: 528
-        height: 400
+        x: 2272
+        y: 1400
+        width: 264
+        height: 200
       alignment: 9
       pivot: {x: 0.4659091, y: 0.01175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3911,42 +3022,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 11c3b344890287742afe64964059aa3d
-      internalID: 985469763
+      spriteID: cc4b5bed366b10a40a93f6aaf76ff2b3
+      internalID: 415735048
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_173
+      name: FinisherBladeCut_132
       rect:
         serializedVersion: 2
-        x: 4044
-        y: 1792
-        width: 520
-        height: 396
-      alignment: 9
-      pivot: {x: 0.4673077, y: 0.004292929}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f0c49573ba174a74ca644d48fda8dae9
-      internalID: -767410997
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_174
-      rect:
-        serializedVersion: 2
-        x: 4568
-        y: 1792
-        width: 512
-        height: 396
+        x: 656
+        y: 1606
+        width: 256
+        height: 198
       alignment: 9
       pivot: {x: 0.46679688, y: 0.004292929}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3955,20 +3044,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d58c22e180242f84484e4b30ce993940
-      internalID: 858724681
+      spriteID: d3f0f20c5bda5644d973e9416ce19b56
+      internalID: 259291755
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_175
+      name: FinisherBladeCut_133
       rect:
         serializedVersion: 2
-        x: 1624
-        y: 1788
-        width: 504
-        height: 400
+        x: 2800
+        y: 1400
+        width: 252
+        height: 200
       alignment: 9
       pivot: {x: 0.4702381, y: 0.01425}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3977,20 +3066,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf673f25fe0487d4185952bfb0ff95af
-      internalID: -1024026363
+      spriteID: 9bd98fad434c0884cbcd9924b3e6f0be
+      internalID: 402528918
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_176
+      name: FinisherBladeCut_134
       rect:
         serializedVersion: 2
-        x: 2132
-        y: 1788
-        width: 500
-        height: 400
+        x: 3056
+        y: 1400
+        width: 250
+        height: 200
       alignment: 9
       pivot: {x: 0.47, y: 0.00925}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3999,20 +3088,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48f72dffd21537b478439f0195bff769
-      internalID: -55669629
+      spriteID: e20d4add303f53a41b8f3a7973f92256
+      internalID: -912693033
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_177
+      name: FinisherBladeCut_135
       rect:
         serializedVersion: 2
-        x: 2636
-        y: 1788
-        width: 492
-        height: 400
+        x: 2
+        y: 1606
+        width: 246
+        height: 200
       alignment: 9
       pivot: {x: 0.47357723, y: 0.00675}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4021,20 +3110,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08c5161ea5b3be6448bc81da4f08bfa0
-      internalID: 2060207210
+      spriteID: eac94c6534cb95242a48d45783f64664
+      internalID: 1119616687
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_178
+      name: FinisherBladeCut_136
       rect:
         serializedVersion: 2
-        x: 3208
-        y: 2192
-        width: 484
-        height: 404
+        x: 278
+        y: 1400
+        width: 242
+        height: 202
       alignment: 9
       pivot: {x: 0.47933885, y: 0.011633663}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4043,42 +3132,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 36e920df0d0a983408d12293d285e796
-      internalID: 1448878530
+      spriteID: 676e91ac00d215c4c93613c4fd9f8249
+      internalID: 2055180269
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_179
+      name: FinisherBladeCut_137
       rect:
         serializedVersion: 2
-        x: 3696
-        y: 2192
-        width: 480
-        height: 404
-      alignment: 9
-      pivot: {x: 0.48125, y: 0.011633663}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f8d7f665a5730084fb99e3ef5c17c3d6
-      internalID: 1480227703
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_180
-      rect:
-        serializedVersion: 2
-        x: 4180
-        y: 2192
-        width: 472
-        height: 404
+        x: 524
+        y: 1400
+        width: 236
+        height: 202
       alignment: 9
       pivot: {x: 0.4894068, y: 0.009158416}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4087,20 +3154,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f011f73faac3ac43ab42a8dc0271e18
-      internalID: -158722448
+      spriteID: 76015eae15a7e1047934f093950da990
+      internalID: -666182360
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_181
+      name: FinisherBladeCut_138
       rect:
         serializedVersion: 2
-        x: 5440
-        y: 2604
-        width: 460
-        height: 408
+        x: 2224
+        y: 1188
+        width: 230
+        height: 204
       alignment: 9
       pivot: {x: 0.5021739, y: 0.011519608}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4109,20 +3176,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27abaa58cd113c5479892b392a1628b5
-      internalID: -1747853097
+      spriteID: 46b0530937519d6448f66f6c6e60f7ef
+      internalID: 1763540053
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_182
+      name: FinisherBladeCut_139
       rect:
         serializedVersion: 2
-        x: 5904
-        y: 2604
-        width: 452
-        height: 408
+        x: 2458
+        y: 1188
+        width: 226
+        height: 204
       alignment: 9
       pivot: {x: 0.5132743, y: 0.006617647}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4131,42 +3198,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ae8c0bb152bee44c9b46baf1a302a25
-      internalID: 554191291
+      spriteID: 574e1527ee0c09b4c84b8cf9c4f39e71
+      internalID: -1339868065
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_183
+      name: FinisherBladeCut_140
       rect:
         serializedVersion: 2
-        x: 532
-        y: 2600
-        width: 436
-        height: 412
-      alignment: 9
-      pivot: {x: 0.5321101, y: 0.011407767}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e9fcc247d9c593945b4dc9950e6fdd8d
-      internalID: 845040642
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_184
-      rect:
-        serializedVersion: 2
-        x: 1304
-        y: 3020
-        width: 436
-        height: 444
+        x: 1764
+        y: 958
+        width: 218
+        height: 222
       alignment: 9
       pivot: {x: 0.5298165, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4175,20 +3220,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ecb69b3d993a925439a59f7b8481993f
-      internalID: -633336008
+      spriteID: 8c70e3c6393a9e145980f53bf72c8fac
+      internalID: 408758557
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_185
+      name: FinisherBladeCut_141
       rect:
         serializedVersion: 2
-        x: 3504
-        y: 3472
-        width: 488
-        height: 452
+        x: 2394
+        y: 724
+        width: 244
+        height: 226
       alignment: 9
       pivot: {x: 0.48155737, y: 0.0059734513}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4197,20 +3242,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 714d2ab74899a7c458ddbf40cc49f7d5
-      internalID: -1112710686
+      spriteID: 7ff7d98af3635204eabf8da9c69224e2
+      internalID: 1101720558
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_186
+      name: FinisherBladeCut_142
       rect:
         serializedVersion: 2
-        x: 1744
-        y: 3020
-        width: 456
-        height: 444
+        x: 1532
+        y: 958
+        width: 228
+        height: 222
       alignment: 9
       pivot: {x: 0.5263158, y: 0.012837837}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4219,42 +3264,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15e584eb12ece1f49b611af34e945782
-      internalID: 427634133
+      spriteID: 98c91727c92501b46b83685b55ca4148
+      internalID: 2015978322
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_187
+      name: FinisherBladeCut_143
       rect:
         serializedVersion: 2
-        x: 856
-        y: 3016
-        width: 444
-        height: 448
-      alignment: 9
-      pivot: {x: 0.5518018, y: 0.008258929}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 49353502ab93b0d45bae3591d26b86ea
-      internalID: 353805530
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_188
-      rect:
-        serializedVersion: 2
-        x: 3996
-        y: 3472
-        width: 448
-        height: 452
+        x: 2642
+        y: 724
+        width: 224
+        height: 226
       alignment: 9
       pivot: {x: 0.55803573, y: 0.0059734513}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4263,20 +3286,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3042c18d001a5f74aab33eaa26c3eda7
-      internalID: -1983293953
+      spriteID: 381266028867ed34ebf9058a1d38c583
+      internalID: 1053813608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_189
+      name: FinisherBladeCut_144
       rect:
         serializedVersion: 2
-        x: 428
-        y: 3468
-        width: 436
-        height: 456
+        x: 1082
+        y: 724
+        width: 218
+        height: 228
       alignment: 9
       pivot: {x: 0.5848624, y: 0.005921053}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4285,20 +3308,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 747a24e949574b443aae89f647f8982d
-      internalID: -699673452
+      spriteID: d4746f22d9c8557498cdd4a18d19d6a1
+      internalID: -1063056815
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_190
+      name: FinisherBladeCut_145
       rect:
         serializedVersion: 2
-        x: 3016
-        y: 3928
-        width: 424
-        height: 460
+        x: 866
+        y: 724
+        width: 212
+        height: 230
       alignment: 9
       pivot: {x: 0.6061321, y: 0.010217391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4307,42 +3330,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a00b8c02d963c7b458c90dc43e03ec77
-      internalID: 1723186557
+      spriteID: 9ab8bacb25f45ab4fb2d2765fd324142
+      internalID: -1250817141
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_191
+      name: FinisherBladeCut_146
       rect:
         serializedVersion: 2
-        x: 3444
-        y: 3928
-        width: 428
-        height: 460
-      alignment: 9
-      pivot: {x: 0.60280377, y: 0.008043478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c71a3334642d3774a9cc6353fea57898
-      internalID: -496565801
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_192
-      rect:
-        serializedVersion: 2
-        x: 3876
-        y: 3928
-        width: 432
-        height: 460
+        x: 2848
+        y: 488
+        width: 216
+        height: 230
       alignment: 9
       pivot: {x: 0.5972222, y: 0.012391305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4351,20 +3352,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be88ccc7a8eeb5949aebf1f2ce779249
-      internalID: 734049796
+      spriteID: 668cf1ad84915ab41808504ac3582fa7
+      internalID: -1545647777
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_193
+      name: FinisherBladeCut_147
       rect:
         serializedVersion: 2
-        x: 868
-        y: 3468
-        width: 436
-        height: 456
+        x: 1304
+        y: 724
+        width: 218
+        height: 228
       alignment: 9
       pivot: {x: 0.5894495, y: 0.008114035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4373,42 +3374,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a7a3632ec398794da1881adff7ef779
-      internalID: 1569189048
+      spriteID: 147c69c43f809404f9db077d14777ece
+      internalID: -591033436
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_194
+      name: FinisherBladeCut_148
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 3468
-        width: 444
-        height: 456
-      alignment: 9
-      pivot: {x: 0.5810811, y: 0.005921053}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a2a082464b19f8e47b04ae0921fb1a51
-      internalID: 2072565383
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_195
-      rect:
-        serializedVersion: 2
-        x: 4312
-        y: 3928
-        width: 444
-        height: 460
+        x: 2622
+        y: 488
+        width: 222
+        height: 230
       alignment: 9
       pivot: {x: 0.5833333, y: 0.012391305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4417,20 +3396,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 72e0b0f08c1b0424cbe6d60a899c8216
-      internalID: -2129173193
+      spriteID: 70faa0b5d765d364ea0968fa0d506c62
+      internalID: 1591344144
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_196
+      name: FinisherBladeCut_149
       rect:
         serializedVersion: 2
-        x: 4760
-        y: 3928
-        width: 452
-        height: 460
+        x: 2392
+        y: 488
+        width: 226
+        height: 230
       alignment: 9
       pivot: {x: 0.579646, y: 0.005869565}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4439,20 +3418,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5456959f41c7e38479f253f58fa39175
-      internalID: -2124527946
+      spriteID: e1374209d0873124eb7d04c2d7c164a9
+      internalID: 993958528
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_197
+      name: FinisherBladeCut_150
       rect:
         serializedVersion: 2
-        x: 6832
-        y: 4396
-        width: 452
-        height: 464
+        x: 2920
+        y: 248
+        width: 226
+        height: 232
       alignment: 9
       pivot: {x: 0.5862832, y: 0.01012931}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4461,20 +3440,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d44474a2a9704ce4d87faccf1b6a2fb9
-      internalID: 1620972579
+      spriteID: 0c541c9e26a27db4aa968457d1a14747
+      internalID: -2124590259
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_198
+      name: FinisherBladeCut_151
       rect:
         serializedVersion: 2
-        x: 6964
-        y: 4868
-        width: 444
-        height: 468
+        x: 1646
+        y: 248
+        width: 222
+        height: 234
       alignment: 9
       pivot: {x: 0.6013514, y: 0.012179487}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4483,42 +3462,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 746e5608e0b6f6f48a8a6438e45517bf
-      internalID: 1520609835
+      spriteID: eb1ff38a46ae70d4d86221c0d4984fc9
+      internalID: 23259302
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_199
+      name: FinisherBladeCut_152
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4392
-        width: 424
-        height: 468
-      alignment: 9
-      pivot: {x: 0.6273585, y: 0.012179487}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fee10b409c29d394695ab411d446f370
-      internalID: -415423191
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_200
-      rect:
-        serializedVersion: 2
-        x: 432
-        y: 4392
-        width: 408
-        height: 468
+        x: 2512
+        y: 248
+        width: 204
+        height: 234
       alignment: 9
       pivot: {x: 0.6495098, y: 0.007905983}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4527,20 +3484,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5cbd75bb6d8245d469f41552b6644bb8
-      internalID: 69146802
+      spriteID: 9ff6d136b16625f44899637f6411d2c4
+      internalID: 734777468
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_201
+      name: FinisherBladeCut_153
       rect:
         serializedVersion: 2
-        x: 844
-        y: 4392
-        width: 392
-        height: 468
+        x: 2720
+        y: 248
+        width: 196
+        height: 234
       alignment: 9
       pivot: {x: 0.67346936, y: 0.005769231}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4549,20 +3506,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 470e910088ab7394c85322ede81aaa38
-      internalID: -2088154946
+      spriteID: e4dfa9e334d458947be99bf0b24ac704
+      internalID: -1080197275
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_202
+      name: FinisherBladeCut_154
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4864
-        width: 392
-        height: 472
+        x: 1014
+        y: 248
+        width: 196
+        height: 236
       alignment: 9
       pivot: {x: 0.67346936, y: 0.012076271}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4571,20 +3528,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0205479a5a3157548bc95a5f24224032
-      internalID: 1656366823
+      spriteID: 37438ec158bac5b4bb8dc6c97dc07680
+      internalID: -461527926
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_203
+      name: FinisherBladeCut_155
       rect:
         serializedVersion: 2
-        x: 400
-        y: 4864
-        width: 392
-        height: 472
+        x: 1214
+        y: 248
+        width: 196
+        height: 236
       alignment: 9
       pivot: {x: 0.67346936, y: 0.009957627}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4593,42 +3550,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6dbbb0ce3f2cb1428db5e8897b1752c
-      internalID: 1378067916
+      spriteID: 03bb2811ddf89f6439aa2e8b72abb826
+      internalID: -638126027
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_204
+      name: FinisherBladeCut_156
       rect:
         serializedVersion: 2
-        x: 796
-        y: 4864
-        width: 392
-        height: 472
-      alignment: 9
-      pivot: {x: 0.6760204, y: 0.007838983}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 13d10a1e4e37bc94ab87ff2d3515884e
-      internalID: -5052256
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_205
-      rect:
-        serializedVersion: 2
-        x: 1192
-        y: 4864
-        width: 396
-        height: 472
+        x: 206
+        y: 248
+        width: 198
+        height: 236
       alignment: 9
       pivot: {x: 0.67424244, y: 0.007838983}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4637,20 +3572,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf0d608cd9065ed448d069545e30a9b2
-      internalID: -2003267517
+      spriteID: a95e93484f59f534196f9137c2e5b31d
+      internalID: 1915955423
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_206
+      name: FinisherBladeCut_157
       rect:
         serializedVersion: 2
-        x: 1592
-        y: 4864
-        width: 396
-        height: 472
+        x: 408
+        y: 248
+        width: 198
+        height: 236
       alignment: 9
       pivot: {x: 0.6792929, y: 0.007838983}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4659,42 +3594,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9349ec32cd6e55445b1f5fbccd9c9935
-      internalID: -211246900
+      spriteID: 15991015f6dfb25429b5385391c4f8cd
+      internalID: 1884866529
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_207
+      name: FinisherBladeCut_158
       rect:
         serializedVersion: 2
-        x: 1992
-        y: 4864
-        width: 400
-        height: 472
-      alignment: 9
-      pivot: {x: 0.675, y: 0.007838983}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 162be0cad3fe30641b971c2688310070
-      internalID: -1327049691
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_208
-      rect:
-        serializedVersion: 2
-        x: 2396
-        y: 4864
-        width: 400
-        height: 472
+        x: 2870
+        y: 2
+        width: 200
+        height: 236
       alignment: 9
       pivot: {x: 0.6775, y: 0.007838983}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4703,20 +3616,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 32533f7c6d90e114b831231d6f7c99c4
-      internalID: 1997070760
+      spriteID: 2b5fda50cc4e02346bc73e4b568f4bec
+      internalID: -1132056259
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_209
+      name: FinisherBladeCut_159
       rect:
         serializedVersion: 2
-        x: 2800
-        y: 4864
-        width: 400
-        height: 472
+        x: 3074
+        y: 2
+        width: 200
+        height: 236
       alignment: 9
       pivot: {x: 0.6775, y: 0.007838983}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4725,20 +3638,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8cae152ddeaa1d9418901444de723496
-      internalID: 862629357
+      spriteID: 51a8c8d3ede67f345b3e92c908682685
+      internalID: 754811454
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_210
+      name: FinisherBladeCut_160
       rect:
         serializedVersion: 2
-        x: 3204
-        y: 4864
-        width: 400
-        height: 472
+        x: 2
+        y: 248
+        width: 200
+        height: 236
       alignment: 9
       pivot: {x: 0.6775, y: 0.007838983}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4747,20 +3660,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b04c10edf7a04047a0926bbc2f81d13
-      internalID: 401759212
+      spriteID: d90a5fb31ab643f4fac138e2ba06c120
+      internalID: -2092181440
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_211
+      name: FinisherBladeCut_161
       rect:
         serializedVersion: 2
-        x: 3608
-        y: 4864
-        width: 396
-        height: 472
+        x: 610
+        y: 248
+        width: 198
+        height: 236
       alignment: 9
       pivot: {x: 0.6818182, y: 0.005720339}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4769,42 +3682,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b4488704ff51c2848b46fe4c9fdf332f
-      internalID: -1504795311
+      spriteID: 74dce1ea0d498924a998c2fe1ee592b2
+      internalID: -1419717328
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_212
+      name: FinisherBladeCut_162
       rect:
         serializedVersion: 2
-        x: 4008
-        y: 4864
-        width: 396
-        height: 472
-      alignment: 9
-      pivot: {x: 0.6792929, y: 0.005720339}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9620bb92971d66445b5d6b0cc92f4625
-      internalID: 1174399337
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_213
-      rect:
-        serializedVersion: 2
-        x: 4408
-        y: 4864
-        width: 396
-        height: 472
+        x: 812
+        y: 248
+        width: 198
+        height: 236
       alignment: 9
       pivot: {x: 0.67676765, y: 0.005720339}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4813,20 +3704,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d28c63da15ab09429411f4c1e6e6ff2
-      internalID: 298642540
+      spriteID: 578f976df4476e24d9c27f7ffe2661e1
+      internalID: -233106416
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_214
+      name: FinisherBladeCut_163
       rect:
         serializedVersion: 2
-        x: 1272
-        y: 5356
-        width: 396
-        height: 476
+        x: 434
+        y: 2
+        width: 198
+        height: 238
       alignment: 9
       pivot: {x: 0.67424244, y: 0.01197479}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4835,42 +3726,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c6f6275ee3226ce4285cd2f9f1d624f6
-      internalID: 1285345511
+      spriteID: a8e3beff782e752458fefa86a1028488
+      internalID: -2071785746
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_215
+      name: FinisherBladeCut_164
       rect:
         serializedVersion: 2
-        x: 1672
-        y: 5356
-        width: 392
-        height: 476
-      alignment: 9
-      pivot: {x: 0.6785714, y: 0.01197479}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c7ffd466eda2c074c90cef142f002df4
-      internalID: 628701324
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_216
-      rect:
-        serializedVersion: 2
-        x: 2068
-        y: 5356
-        width: 392
-        height: 476
+        x: 1040
+        y: 2
+        width: 196
+        height: 238
       alignment: 9
       pivot: {x: 0.6760204, y: 0.00987395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4879,20 +3748,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dbc587d1154fe5d4189381d4738c8fad
-      internalID: 336551074
+      spriteID: c9725fee598c603488c98c922af0ca59
+      internalID: 659239787
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_217
+      name: FinisherBladeCut_165
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 5356
-        width: 392
-        height: 476
+        x: 1240
+        y: 2
+        width: 196
+        height: 238
       alignment: 9
       pivot: {x: 0.67346936, y: 0.00987395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4901,20 +3770,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e8b9599e702dc340bf64e9c58328bc6
-      internalID: -1170884559
+      spriteID: 008522f08b687f540b673b63da09a739
+      internalID: -1945941915
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_218
+      name: FinisherBladeCut_166
       rect:
         serializedVersion: 2
-        x: 2860
-        y: 5356
-        width: 392
-        height: 476
+        x: 1440
+        y: 2
+        width: 196
+        height: 238
       alignment: 9
       pivot: {x: 0.67346936, y: 0.00987395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4923,20 +3792,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f2e73e9fcdfe02488717378d7fa5f73
-      internalID: 338083784
+      spriteID: dd25b38b450400e409629f38139f50fe
+      internalID: 583852788
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_219
+      name: FinisherBladeCut_167
       rect:
         serializedVersion: 2
-        x: 3256
-        y: 5356
-        width: 392
-        height: 476
+        x: 1640
+        y: 2
+        width: 196
+        height: 238
       alignment: 9
       pivot: {x: 0.67346936, y: 0.00987395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4945,20 +3814,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f1d801ce35f29b547be9be0bf3313d3b
-      internalID: -2062917324
+      spriteID: ba4c816f78a0ccc4fabf8da521c47032
+      internalID: -1374557079
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_220
+      name: FinisherBladeCut_168
       rect:
         serializedVersion: 2
-        x: 3652
-        y: 5356
-        width: 392
-        height: 476
+        x: 1840
+        y: 2
+        width: 196
+        height: 238
       alignment: 9
       pivot: {x: 0.67346936, y: 0.0077731092}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4967,20 +3836,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 55fd8cc1c7ae05d45841bccd32ca0778
-      internalID: 267121791
+      spriteID: 7c7498fddf34ca94294780a17717c3c1
+      internalID: -1255315205
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_221
+      name: FinisherBladeCut_169
       rect:
         serializedVersion: 2
-        x: 4048
-        y: 5356
-        width: 392
-        height: 476
+        x: 2040
+        y: 2
+        width: 196
+        height: 238
       alignment: 9
       pivot: {x: 0.67346936, y: 0.00987395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4989,20 +3858,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6dba5ed109486ef438bb475d729df21c
-      internalID: 420548438
+      spriteID: b3b5f120023238d429cf7dced724b5de
+      internalID: -1884193488
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_222
+      name: FinisherBladeCut_170
       rect:
         serializedVersion: 2
-        x: 4444
-        y: 5356
-        width: 392
-        height: 476
+        x: 2240
+        y: 2
+        width: 196
+        height: 238
       alignment: 9
       pivot: {x: 0.67346936, y: 0.00987395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5011,42 +3880,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4da755b3991d8984586f1ba010277e92
-      internalID: -2066470259
+      spriteID: fd8c4cc9f078fdc4186519c8f53a8153
+      internalID: -554213866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_223
+      name: FinisherBladeCut_171
       rect:
         serializedVersion: 2
-        x: 4840
-        y: 5356
-        width: 392
-        height: 476
-      alignment: 9
-      pivot: {x: 0.67346936, y: 0.00987395}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0c9087cd514b4e4408eb8d0eaf19cc6c
-      internalID: 1468530663
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_224
-      rect:
-        serializedVersion: 2
-        x: 5236
-        y: 5356
-        width: 392
-        height: 476
+        x: 2440
+        y: 2
+        width: 196
+        height: 238
       alignment: 9
       pivot: {x: 0.6760204, y: 0.00987395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5055,42 +3902,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a9d14d026c9933446ab7510b50139725
-      internalID: -1962160065
+      spriteID: 1c70c4a3869909b4ba3ee8ebb8a6b210
+      internalID: -85887287
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_225
+      name: FinisherBladeCut_172
       rect:
         serializedVersion: 2
-        x: 5632
-        y: 5356
-        width: 392
-        height: 476
-      alignment: 9
-      pivot: {x: 0.6785714, y: 0.00987395}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b8863645e1ad78546a442b7a44f31337
-      internalID: -1499651845
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_226
-      rect:
-        serializedVersion: 2
-        x: 6028
-        y: 5356
-        width: 396
-        height: 476
+        x: 636
+        y: 2
+        width: 198
+        height: 238
       alignment: 9
       pivot: {x: 0.67424244, y: 0.01197479}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5099,20 +3924,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 294b4ccc742b7cc4fb0c44ab9b5dae98
-      internalID: 262807111
+      spriteID: 8c108a1bcf3a45748828d3075b60909c
+      internalID: -1292103319
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_227
+      name: FinisherBladeCut_173
       rect:
         serializedVersion: 2
-        x: 6428
-        y: 5356
-        width: 396
-        height: 476
+        x: 838
+        y: 2
+        width: 198
+        height: 238
       alignment: 9
       pivot: {x: 0.67676765, y: 0.01197479}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5121,20 +3946,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e293251c5d8bc454e8338bbb3190ac99
-      internalID: 328915718
+      spriteID: a7bfc82251293244c993e45d18d66e22
+      internalID: -251021126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_228
+      name: FinisherBladeCut_174
       rect:
         serializedVersion: 2
-        x: 416
-        y: 5348
-        width: 412
-        height: 484
+        x: 2
+        y: 2
+        width: 206
+        height: 242
       alignment: 9
       pivot: {x: 0.65048546, y: 0.009710744}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5143,42 +3968,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca8559dac108873489305717c7d289d2
-      internalID: 682776356
+      spriteID: 9c95e79f393875844b0f2de9fc63c6d1
+      internalID: -352046499
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherBladeCut_229
+      name: FinisherBladeCut_175
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5340
-        width: 408
-        height: 492
-      alignment: 9
-      pivot: {x: 0.65686274, y: 0.011585366}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 285ec6bcbeeaf8a4a996d92e81e9145d
-      internalID: -1527817501
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherBladeCut_230
-      rect:
-        serializedVersion: 2
-        x: 832
-        y: 5352
-        width: 436
-        height: 480
+        x: 212
+        y: 2
+        width: 218
+        height: 240
       alignment: 9
       pivot: {x: 0.6238532, y: 0.0077083334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5187,8 +3990,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e721334e480f7b641aad049c8d7ea2ae
-      internalID: 689134407
+      spriteID: 5a1d31a534394aa479c5f32bdd4094c6
+      internalID: -826441068
       vertices: []
       indices: 
       edges: []
@@ -5218,150 +4021,95 @@ TextureImporter:
       FinisherBladeCut_08: 147686575
       FinisherBladeCut_09: 2034066595
       FinisherBladeCut_10: -682585315
-      FinisherBladeCut_100: 1915251557
-      FinisherBladeCut_101: -1245869859
-      FinisherBladeCut_102: 1598304639
-      FinisherBladeCut_103: -85389368
-      FinisherBladeCut_104: 49251683
-      FinisherBladeCut_105: 1278991955
-      FinisherBladeCut_106: -13572560
-      FinisherBladeCut_107: -1730941595
-      FinisherBladeCut_108: -601080722
-      FinisherBladeCut_109: 1628927798
+      FinisherBladeCut_100: 570210291
+      FinisherBladeCut_101: 599978465
+      FinisherBladeCut_102: -645842977
+      FinisherBladeCut_103: 1391766294
+      FinisherBladeCut_104: -383923334
+      FinisherBladeCut_105: -123313763
+      FinisherBladeCut_106: 1199538743
+      FinisherBladeCut_107: 1708775493
+      FinisherBladeCut_108: 1467481441
+      FinisherBladeCut_109: -1007526886
       FinisherBladeCut_11: -1673370162
-      FinisherBladeCut_110: 835480504
-      FinisherBladeCut_111: 1339832772
-      FinisherBladeCut_112: 612267670
-      FinisherBladeCut_113: 1341599094
-      FinisherBladeCut_114: -611075608
-      FinisherBladeCut_115: 1092924965
-      FinisherBladeCut_116: -813431086
-      FinisherBladeCut_117: 1965541664
-      FinisherBladeCut_118: -963338053
-      FinisherBladeCut_119: 1507610469
+      FinisherBladeCut_110: -536452936
+      FinisherBladeCut_111: -444677651
+      FinisherBladeCut_112: 2138637562
+      FinisherBladeCut_113: 1647836504
+      FinisherBladeCut_114: -1349993568
+      FinisherBladeCut_115: -609873621
+      FinisherBladeCut_116: -1003637778
+      FinisherBladeCut_117: -1809687433
+      FinisherBladeCut_118: 1442411753
+      FinisherBladeCut_119: -714550365
       FinisherBladeCut_12: 842996798
-      FinisherBladeCut_120: -230154823
-      FinisherBladeCut_121: 457828262
-      FinisherBladeCut_122: 1775628692
-      FinisherBladeCut_123: -2106392218
-      FinisherBladeCut_124: -1650229669
-      FinisherBladeCut_125: 1090216008
-      FinisherBladeCut_126: -1842419779
-      FinisherBladeCut_127: 512827389
-      FinisherBladeCut_128: -469053713
-      FinisherBladeCut_129: 1722106545
+      FinisherBladeCut_120: -1630933056
+      FinisherBladeCut_121: 1316274232
+      FinisherBladeCut_122: 1914131791
+      FinisherBladeCut_123: -1176937381
+      FinisherBladeCut_124: -2054376900
+      FinisherBladeCut_125: 1758042570
+      FinisherBladeCut_126: -1405254366
+      FinisherBladeCut_127: 1206331943
+      FinisherBladeCut_128: -1043892272
+      FinisherBladeCut_129: -2044629328
       FinisherBladeCut_13: 627919738
-      FinisherBladeCut_130: -92778175
-      FinisherBladeCut_131: 755658478
-      FinisherBladeCut_132: -924628818
-      FinisherBladeCut_133: 1409065413
-      FinisherBladeCut_134: 604287684
-      FinisherBladeCut_135: -1146654040
-      FinisherBladeCut_136: -1804997205
-      FinisherBladeCut_137: -1230065827
-      FinisherBladeCut_138: -648165417
-      FinisherBladeCut_139: 1891361978
+      FinisherBladeCut_130: -1910603945
+      FinisherBladeCut_131: 415735048
+      FinisherBladeCut_132: 259291755
+      FinisherBladeCut_133: 402528918
+      FinisherBladeCut_134: -912693033
+      FinisherBladeCut_135: 1119616687
+      FinisherBladeCut_136: 2055180269
+      FinisherBladeCut_137: -666182360
+      FinisherBladeCut_138: 1763540053
+      FinisherBladeCut_139: -1339868065
       FinisherBladeCut_14: 1647954094
-      FinisherBladeCut_140: -974384536
-      FinisherBladeCut_141: 1209450466
-      FinisherBladeCut_142: -1652990952
-      FinisherBladeCut_143: -1608781783
-      FinisherBladeCut_144: 1502072933
-      FinisherBladeCut_145: -601025097
-      FinisherBladeCut_146: -1621007200
-      FinisherBladeCut_147: 1890559297
-      FinisherBladeCut_148: 335880020
-      FinisherBladeCut_149: 177026416
+      FinisherBladeCut_140: 408758557
+      FinisherBladeCut_141: 1101720558
+      FinisherBladeCut_142: 2015978322
+      FinisherBladeCut_143: 1053813608
+      FinisherBladeCut_144: -1063056815
+      FinisherBladeCut_145: -1250817141
+      FinisherBladeCut_146: -1545647777
+      FinisherBladeCut_147: -591033436
+      FinisherBladeCut_148: 1591344144
+      FinisherBladeCut_149: 993958528
       FinisherBladeCut_15: -292233922
-      FinisherBladeCut_150: 1695946315
-      FinisherBladeCut_151: 1230215929
-      FinisherBladeCut_152: -1183685394
-      FinisherBladeCut_153: -569888245
-      FinisherBladeCut_154: -768693292
-      FinisherBladeCut_155: 82136567
-      FinisherBladeCut_156: 1677305967
-      FinisherBladeCut_157: 625298889
-      FinisherBladeCut_158: 986490122
-      FinisherBladeCut_159: 327591086
+      FinisherBladeCut_150: -2124590259
+      FinisherBladeCut_151: 23259302
+      FinisherBladeCut_152: 734777468
+      FinisherBladeCut_153: -1080197275
+      FinisherBladeCut_154: -461527926
+      FinisherBladeCut_155: -638126027
+      FinisherBladeCut_156: 1915955423
+      FinisherBladeCut_157: 1884866529
+      FinisherBladeCut_158: -1132056259
+      FinisherBladeCut_159: 754811454
       FinisherBladeCut_16: 599453839
-      FinisherBladeCut_160: 858414043
-      FinisherBladeCut_161: 486170565
-      FinisherBladeCut_162: -1656639191
-      FinisherBladeCut_163: -999943620
-      FinisherBladeCut_164: 895276206
-      FinisherBladeCut_165: 320643199
-      FinisherBladeCut_166: 1276654449
-      FinisherBladeCut_167: -940848307
-      FinisherBladeCut_168: 1798131025
-      FinisherBladeCut_169: -215013554
+      FinisherBladeCut_160: -2092181440
+      FinisherBladeCut_161: -1419717328
+      FinisherBladeCut_162: -233106416
+      FinisherBladeCut_163: -2071785746
+      FinisherBladeCut_164: 659239787
+      FinisherBladeCut_165: -1945941915
+      FinisherBladeCut_166: 583852788
+      FinisherBladeCut_167: -1374557079
+      FinisherBladeCut_168: -1255315205
+      FinisherBladeCut_169: -1884193488
       FinisherBladeCut_17: -1564033012
-      FinisherBladeCut_170: -1851080703
-      FinisherBladeCut_171: -1233213472
-      FinisherBladeCut_172: 985469763
-      FinisherBladeCut_173: -767410997
-      FinisherBladeCut_174: 858724681
-      FinisherBladeCut_175: -1024026363
-      FinisherBladeCut_176: -55669629
-      FinisherBladeCut_177: 2060207210
-      FinisherBladeCut_178: 1448878530
-      FinisherBladeCut_179: 1480227703
+      FinisherBladeCut_170: -554213866
+      FinisherBladeCut_171: -85887287
+      FinisherBladeCut_172: -1292103319
+      FinisherBladeCut_173: -251021126
+      FinisherBladeCut_174: -352046499
+      FinisherBladeCut_175: -826441068
       FinisherBladeCut_18: -772852914
-      FinisherBladeCut_180: -158722448
-      FinisherBladeCut_181: -1747853097
-      FinisherBladeCut_182: 554191291
-      FinisherBladeCut_183: 845040642
-      FinisherBladeCut_184: -633336008
-      FinisherBladeCut_185: -1112710686
-      FinisherBladeCut_186: 427634133
-      FinisherBladeCut_187: 353805530
-      FinisherBladeCut_188: -1983293953
-      FinisherBladeCut_189: -699673452
       FinisherBladeCut_19: 783869106
-      FinisherBladeCut_190: 1723186557
-      FinisherBladeCut_191: -496565801
-      FinisherBladeCut_192: 734049796
-      FinisherBladeCut_193: 1569189048
-      FinisherBladeCut_194: 2072565383
-      FinisherBladeCut_195: -2129173193
-      FinisherBladeCut_196: -2124527946
-      FinisherBladeCut_197: 1620972579
-      FinisherBladeCut_198: 1520609835
-      FinisherBladeCut_199: -415423191
       FinisherBladeCut_20: 647378794
-      FinisherBladeCut_200: 69146802
-      FinisherBladeCut_201: -2088154946
-      FinisherBladeCut_202: 1656366823
-      FinisherBladeCut_203: 1378067916
-      FinisherBladeCut_204: -5052256
-      FinisherBladeCut_205: -2003267517
-      FinisherBladeCut_206: -211246900
-      FinisherBladeCut_207: -1327049691
-      FinisherBladeCut_208: 1997070760
-      FinisherBladeCut_209: 862629357
       FinisherBladeCut_21: -1345030804
-      FinisherBladeCut_210: 401759212
-      FinisherBladeCut_211: -1504795311
-      FinisherBladeCut_212: 1174399337
-      FinisherBladeCut_213: 298642540
-      FinisherBladeCut_214: 1285345511
-      FinisherBladeCut_215: 628701324
-      FinisherBladeCut_216: 336551074
-      FinisherBladeCut_217: -1170884559
-      FinisherBladeCut_218: 338083784
-      FinisherBladeCut_219: -2062917324
       FinisherBladeCut_22: 1475624360
-      FinisherBladeCut_220: 267121791
-      FinisherBladeCut_221: 420548438
-      FinisherBladeCut_222: -2066470259
-      FinisherBladeCut_223: 1468530663
-      FinisherBladeCut_224: -1962160065
-      FinisherBladeCut_225: -1499651845
-      FinisherBladeCut_226: 262807111
-      FinisherBladeCut_227: 328915718
-      FinisherBladeCut_228: 682776356
-      FinisherBladeCut_229: -1527817501
       FinisherBladeCut_23: 1704074816
-      FinisherBladeCut_230: 689134407
       FinisherBladeCut_24: -405278215
       FinisherBladeCut_25: 1366660566
       FinisherBladeCut_26: 239056674
@@ -5436,8 +4184,8 @@ TextureImporter:
       FinisherBladeCut_95: 1546102903
       FinisherBladeCut_96: 862513454
       FinisherBladeCut_97: 1596067983
-      FinisherBladeCut_98: 250554176
-      FinisherBladeCut_99: -638980290
+      FinisherBladeCut_98: -555165883
+      FinisherBladeCut_99: 511480428
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

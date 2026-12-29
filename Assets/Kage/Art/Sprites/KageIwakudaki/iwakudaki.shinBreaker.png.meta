@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: iwakudaki.shinBreaker_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1376
-        width: 424
-        height: 440
+        x: 222
+        y: 2
+        width: 212
+        height: 220
       alignment: 9
       pivot: {x: 0.5353774, y: 0.013181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: iwakudaki.shinBreaker_01
       rect:
         serializedVersion: 2
-        x: 2768
-        y: 1420
-        width: 428
-        height: 396
+        x: 1168
+        y: 2
+        width: 214
+        height: 198
       alignment: 9
       pivot: {x: 0.5233645, y: 0.009595959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: iwakudaki.shinBreaker_02
       rect:
         serializedVersion: 2
-        x: 2500
-        y: 1036
-        width: 436
-        height: 336
+        x: 526
+        y: 226
+        width: 218
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_03
       rect:
         serializedVersion: 2
-        x: 1348
-        y: 332
-        width: 444
-        height: 324
+        x: 2176
+        y: 226
+        width: 222
+        height: 164
       alignment: 9
-      pivot: {x: 0.490991, y: 0.011728395}
+      pivot: {x: 0.49774775, y: 0.008536586}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_04
       rect:
         serializedVersion: 2
-        x: 2336
-        y: 664
-        width: 444
-        height: 328
+        x: 1458
+        y: 226
+        width: 224
+        height: 166
       alignment: 9
-      pivot: {x: 0.49774775, y: 0.008536586}
+      pivot: {x: 0.50446427, y: 0.011445783}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 660
-        width: 448
-        height: 332
+        x: 1226
+        y: 226
+        width: 228
+        height: 166
       alignment: 9
-      pivot: {x: 0.50446427, y: 0.011445783}
+      pivot: {x: 0.50438595, y: 0.014457831}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_06
       rect:
         serializedVersion: 2
-        x: 456
-        y: 660
-        width: 456
-        height: 332
+        x: 990
+        y: 226
+        width: 232
+        height: 166
       alignment: 9
-      pivot: {x: 0.50438595, y: 0.014457831}
+      pivot: {x: 0.50431037, y: 0.014457831}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_07
       rect:
         serializedVersion: 2
-        x: 916
-        y: 660
-        width: 464
-        height: 332
+        x: 748
+        y: 226
+        width: 238
+        height: 166
       alignment: 9
-      pivot: {x: 0.50431037, y: 0.014457831}
+      pivot: {x: 0.5, y: 0.01746988}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_08
       rect:
         serializedVersion: 2
-        x: 1384
-        y: 660
-        width: 468
-        height: 332
+        x: 1932
+        y: 226
+        width: 240
+        height: 164
       alignment: 9
-      pivot: {x: 0.50427353, y: 0.01746988}
+      pivot: {x: 0.5, y: 0.011585366}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_09
       rect:
         serializedVersion: 2
-        x: 1856
-        y: 660
-        width: 476
-        height: 332
+        x: 1686
+        y: 226
+        width: 242
+        height: 164
       alignment: 9
-      pivot: {x: 0.5, y: 0.01746988}
+      pivot: {x: 0.4855372, y: 0.008536586}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_10
       rect:
         serializedVersion: 2
-        x: 2784
-        y: 664
-        width: 480
-        height: 328
+        x: 218
+        y: 400
+        width: 198
+        height: 164
       alignment: 9
-      pivot: {x: 0.5, y: 0.011585366}
+      pivot: {x: 0.5555556, y: 0.008536586}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_11
       rect:
         serializedVersion: 2
-        x: 3268
-        y: 664
-        width: 484
-        height: 328
+        x: 420
+        y: 400
+        width: 280
+        height: 162
       alignment: 9
-      pivot: {x: 0.4855372, y: 0.008536586}
+      pivot: {x: 0.36607143, y: 0.017901234}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 328
-        width: 396
-        height: 328
+        x: 704
+        y: 400
+        width: 276
+        height: 160
       alignment: 9
-      pivot: {x: 0.5555556, y: 0.008536586}
+      pivot: {x: 0.35869566, y: 0.018125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_13
       rect:
         serializedVersion: 2
-        x: 404
-        y: 328
-        width: 512
-        height: 328
+        x: 1256
+        y: 400
+        width: 272
+        height: 158
       alignment: 9
-      pivot: {x: 0.41210938, y: 0.008536586}
+      pivot: {x: 0.3529412, y: 0.015189873}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: iwakudaki.shinBreaker_14
       rect:
         serializedVersion: 2
-        x: 1796
-        y: 332
-        width: 560
-        height: 324
+        x: 1532
+        y: 400
+        width: 268
+        height: 158
       alignment: 9
-      pivot: {x: 0.36607143, y: 0.017901234}
+      pivot: {x: 0.35074627, y: 0.015189873}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,98 +458,10 @@ TextureImporter:
       name: iwakudaki.shinBreaker_15
       rect:
         serializedVersion: 2
-        x: 2920
-        y: 336
-        width: 552
-        height: 320
-      alignment: 9
-      pivot: {x: 0.35869566, y: 0.018125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6ef3ebcc61ce2db4782f2d9815130d02
-      internalID: -993386878
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.shinBreaker_16
-      rect:
-        serializedVersion: 2
-        x: 544
-        y: 8
-        width: 544
-        height: 316
-      alignment: 9
-      pivot: {x: 0.3529412, y: 0.015189873}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ed85e100bf776564bab8608f695a2aa7
-      internalID: -1427118436
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.shinBreaker_17
-      rect:
-        serializedVersion: 2
-        x: 1092
-        y: 8
-        width: 536
-        height: 316
-      alignment: 9
-      pivot: {x: 0.35074627, y: 0.015189873}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2ff9e2b82b5ac4441b4bc42799414882
-      internalID: 993082892
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.shinBreaker_18
-      rect:
-        serializedVersion: 2
-        x: 1632
-        y: 8
-        width: 536
-        height: 316
-      alignment: 9
-      pivot: {x: 0.35074627, y: 0.012025316}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 772e3e7ce2b420941bb4878f4dd6acb0
-      internalID: 573665988
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.shinBreaker_19
-      rect:
-        serializedVersion: 2
-        x: 2172
-        y: 8
-        width: 532
-        height: 316
+        x: 2076
+        y: 400
+        width: 266
+        height: 158
       alignment: 9
       pivot: {x: 0.35150376, y: 0.012025316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3d5829fd257fc1b499044918fdcc9a26
-      internalID: -1646095097
+      spriteID: c9b1056edcf872143aeafc564f1b6f9d
+      internalID: -724347454
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_20
+      name: iwakudaki.shinBreaker_16
       rect:
         serializedVersion: 2
-        x: 2708
-        y: 8
-        width: 536
-        height: 316
+        x: 1804
+        y: 400
+        width: 268
+        height: 158
       alignment: 9
       pivot: {x: 0.35074627, y: 0.008860759}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 793339219bc6a314cbde69df64f3ab17
-      internalID: 1186244248
+      spriteID: c152609a5dc70c940a5290f2ce6066af
+      internalID: -1534239507
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_21
+      name: iwakudaki.shinBreaker_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 536
-        height: 320
+        x: 984
+        y: 400
+        width: 268
+        height: 160
       alignment: 9
       pivot: {x: 0.35634327, y: 0.018125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 682782cdc82b9894cbf2c5d3860e832c
-      internalID: -322521402
+      spriteID: ac063b181682ea24f953705af8655f37
+      internalID: 1595656823
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_22
+      name: iwakudaki.shinBreaker_18
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 332
-        width: 556
-        height: 324
-      alignment: 9
-      pivot: {x: 0.36510792, y: 0.014814815}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2ead8ae8b7566784d8e0cc38d6604498
-      internalID: -375985555
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.shinBreaker_23
-      rect:
-        serializedVersion: 2
-        x: 2940
-        y: 1036
-        width: 596
-        height: 336
+        x: 224
+        y: 226
+        width: 298
+        height: 168
       alignment: 9
       pivot: {x: 0.36744967, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7285ac25322dfff4b8c16fc53e74896d
-      internalID: -705274572
+      spriteID: db03d9c2fc8c5da4c88db0b85e38bb80
+      internalID: -619992881
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_24
+      name: iwakudaki.shinBreaker_19
       rect:
         serializedVersion: 2
-        x: 1456
-        y: 1032
-        width: 600
-        height: 340
+        x: 2118
+        y: 2
+        width: 300
+        height: 170
       alignment: 9
       pivot: {x: 0.35833332, y: 0.014117647}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b2664adf20fc9fc46967ac867ce5ba93
-      internalID: -2062036972
+      spriteID: 308907c17cee4844ab6c34257b527f67
+      internalID: -299858395
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_25
+      name: iwakudaki.shinBreaker_20
       rect:
         serializedVersion: 2
-        x: 452
-        y: 1008
-        width: 580
-        height: 364
+        x: 1612
+        y: 2
+        width: 290
+        height: 182
       alignment: 9
       pivot: {x: 0.37758622, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4890169f62d0adc4d8e032c4bbdaac84
-      internalID: 634026880
+      spriteID: 10a28b4042ba45a44b01beb6ba772489
+      internalID: 506963974
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_26
+      name: iwakudaki.shinBreaker_21
       rect:
         serializedVersion: 2
-        x: 2224
-        y: 1416
-        width: 540
-        height: 400
+        x: 894
+        y: 2
+        width: 270
+        height: 200
       alignment: 9
       pivot: {x: 0.41296297, y: 0.0095}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88c03a7456096cc42be12204664ab564
-      internalID: 524798905
+      spriteID: 21bd8db444cc5d346a75bd0def393137
+      internalID: 690211406
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_27
+      name: iwakudaki.shinBreaker_22
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 1400
-        width: 456
-        height: 416
+        x: 662
+        y: 2
+        width: 228
+        height: 208
       alignment: 9
       pivot: {x: 0.4868421, y: 0.013942308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57c8c3c37c1f03e41bd0076d7c22a1e2
-      internalID: -555120124
+      spriteID: 33bf28735ef67154bb5cdf3dbe8169e3
+      internalID: 971782742
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_28
+      name: iwakudaki.shinBreaker_23
       rect:
         serializedVersion: 2
-        x: 3200
-        y: 1420
-        width: 408
-        height: 396
-      alignment: 9
-      pivot: {x: 0.54656863, y: 0.014646465}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 32ef57e59be78cc49abee6ff518383b7
-      internalID: -471860586
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.shinBreaker_29
-      rect:
-        serializedVersion: 2
-        x: 1036
-        y: 1012
-        width: 416
-        height: 360
+        x: 1906
+        y: 2
+        width: 208
+        height: 180
       alignment: 9
       pivot: {x: 0.5432692, y: 0.010555555}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46ab18e3edb008e4a8f5610347b7701d
-      internalID: 1372149084
+      spriteID: 401bc1ca4d1de374895d97f2b7d4c2ab
+      internalID: -833692189
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_30
+      name: iwakudaki.shinBreaker_24
       rect:
         serializedVersion: 2
-        x: 920
-        y: 328
-        width: 424
-        height: 328
+        x: 2
+        y: 400
+        width: 212
+        height: 164
       alignment: 9
       pivot: {x: 0.5377358, y: 0.014634146}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e443eccbc21897d47938abcd583621ab
-      internalID: 2097288644
+      spriteID: 0ac8f162fa98a224c8bd3d7f64e833ba
+      internalID: 112504261
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_31
+      name: iwakudaki.shinBreaker_25
       rect:
         serializedVersion: 2
-        x: 2060
-        y: 1032
-        width: 436
-        height: 340
+        x: 2
+        y: 226
+        width: 218
+        height: 170
       alignment: 9
       pivot: {x: 0.5229358, y: 0.008235294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 153ab6fe50ed3af4a90e9f41f53787f4
-      internalID: -563667227
+      spriteID: 23ad916cc58812643b54cc49254573a7
+      internalID: 1913574491
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_32
+      name: iwakudaki.shinBreaker_26
       rect:
         serializedVersion: 2
-        x: 4
-        y: 996
-        width: 444
-        height: 376
+        x: 1386
+        y: 2
+        width: 222
+        height: 188
       alignment: 9
       pivot: {x: 0.5135135, y: 0.0074468087}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 349f51037592120499bc51baeae7675f
-      internalID: 1486613115
+      spriteID: 6d07ba9370e168543aac3a043b2bfec6
+      internalID: 1731038045
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_33
+      name: iwakudaki.shinBreaker_27
       rect:
         serializedVersion: 2
-        x: 1772
-        y: 1400
-        width: 448
-        height: 416
-      alignment: 9
-      pivot: {x: 0.5089286, y: 0.013942308}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: da5cd1271d5ba084aa4036996e30b09f
-      internalID: 543470860
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.shinBreaker_34
-      rect:
-        serializedVersion: 2
-        x: 868
-        y: 1380
-        width: 440
-        height: 436
+        x: 438
+        y: 2
+        width: 220
+        height: 218
       alignment: 9
       pivot: {x: 0.5181818, y: 0.011009174}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 312c73b8fe5c502468603d59cbc9a433
-      internalID: -1815401574
+      spriteID: 1f87e9dd48b2a01448eaebbd02ffc81a
+      internalID: -843818035
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.shinBreaker_35
+      name: iwakudaki.shinBreaker_28
       rect:
         serializedVersion: 2
-        x: 432
-        y: 1376
-        width: 432
-        height: 440
+        x: 2
+        y: 2
+        width: 216
+        height: 220
       alignment: 9
       pivot: {x: 0.5277778, y: 0.013181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,8 +756,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9ab627a2ac7bab49b179e93977c1ab5
-      internalID: 429321456
+      spriteID: da0166d629530514b852d4d89fb94502
+      internalID: 1862685693
       vertices: []
       indices: 
       edges: []
@@ -932,27 +791,20 @@ TextureImporter:
       iwakudaki.shinBreaker_12: -295201541
       iwakudaki.shinBreaker_13: -326588482
       iwakudaki.shinBreaker_14: 247388246
-      iwakudaki.shinBreaker_15: -993386878
-      iwakudaki.shinBreaker_16: -1427118436
-      iwakudaki.shinBreaker_17: 993082892
-      iwakudaki.shinBreaker_18: 573665988
-      iwakudaki.shinBreaker_19: -1646095097
-      iwakudaki.shinBreaker_20: 1186244248
-      iwakudaki.shinBreaker_21: -322521402
-      iwakudaki.shinBreaker_22: -375985555
-      iwakudaki.shinBreaker_23: -705274572
-      iwakudaki.shinBreaker_24: -2062036972
-      iwakudaki.shinBreaker_25: 634026880
-      iwakudaki.shinBreaker_26: 524798905
-      iwakudaki.shinBreaker_27: -555120124
-      iwakudaki.shinBreaker_28: -471860586
-      iwakudaki.shinBreaker_29: 1372149084
-      iwakudaki.shinBreaker_30: 2097288644
-      iwakudaki.shinBreaker_31: -563667227
-      iwakudaki.shinBreaker_32: 1486613115
-      iwakudaki.shinBreaker_33: 543470860
-      iwakudaki.shinBreaker_34: -1815401574
-      iwakudaki.shinBreaker_35: 429321456
+      iwakudaki.shinBreaker_15: -724347454
+      iwakudaki.shinBreaker_16: -1534239507
+      iwakudaki.shinBreaker_17: 1595656823
+      iwakudaki.shinBreaker_18: -619992881
+      iwakudaki.shinBreaker_19: -299858395
+      iwakudaki.shinBreaker_20: 506963974
+      iwakudaki.shinBreaker_21: 690211406
+      iwakudaki.shinBreaker_22: 971782742
+      iwakudaki.shinBreaker_23: -833692189
+      iwakudaki.shinBreaker_24: 112504261
+      iwakudaki.shinBreaker_25: 1913574491
+      iwakudaki.shinBreaker_26: 1731038045
+      iwakudaki.shinBreaker_27: -843818035
+      iwakudaki.shinBreaker_28: 1862685693
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

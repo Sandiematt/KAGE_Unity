@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: iwakudaki.risingAnvil_00
       rect:
         serializedVersion: 2
-        x: 2188
-        y: 864
-        width: 428
-        height: 444
+        x: 234
+        y: 1624
+        width: 214
+        height: 222
       alignment: 9
       pivot: {x: 0.5257009, y: 0.013063063}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: iwakudaki.risingAnvil_01
       rect:
         serializedVersion: 2
-        x: 2780
-        y: 1424
-        width: 440
-        height: 452
+        x: 2
+        y: 1166
+        width: 220
+        height: 226
       alignment: 9
       pivot: {x: 0.5022727, y: 0.012831858}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: iwakudaki.risingAnvil_02
       rect:
         serializedVersion: 2
-        x: 2620
-        y: 864
-        width: 456
-        height: 444
+        x: 2
+        y: 1624
+        width: 228
+        height: 222
       alignment: 9
       pivot: {x: 0.47149122, y: 0.010810811}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_03
       rect:
         serializedVersion: 2
-        x: 2716
-        y: 440
-        width: 440
-        height: 412
+        x: 258
+        y: 1850
+        width: 208
+        height: 210
       alignment: 9
-      pivot: {x: 0.47727272, y: 0.009223301}
+      pivot: {x: 0.50721157, y: 0.013809524}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_04
       rect:
         serializedVersion: 2
-        x: 1880
-        y: 432
-        width: 416
-        height: 420
+        x: 470
+        y: 1850
+        width: 206
+        height: 210
       alignment: 9
-      pivot: {x: 0.50721157, y: 0.013809524}
+      pivot: {x: 0.4975728, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_05
       rect:
         serializedVersion: 2
-        x: 2300
-        y: 432
-        width: 412
-        height: 420
+        x: 2
+        y: 2070
+        width: 202
+        height: 200
       alignment: 9
-      pivot: {x: 0.4975728, y: 0.006666667}
+      pivot: {x: 0.490099, y: 0.007}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 404
-        height: 400
+        x: 208
+        y: 2070
+        width: 206
+        height: 198
       alignment: 9
-      pivot: {x: 0.490099, y: 0.007}
+      pivot: {x: 0.46601942, y: 0.014646465}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_07
       rect:
         serializedVersion: 2
-        x: 1368
-        y: 8
-        width: 412
-        height: 396
+        x: 418
+        y: 2070
+        width: 236
+        height: 196
       alignment: 9
-      pivot: {x: 0.46601942, y: 0.014646465}
+      pivot: {x: 0.39618644, y: 0.012244898}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_08
       rect:
         serializedVersion: 2
-        x: 412
-        y: 4
-        width: 440
-        height: 400
+        x: 2
+        y: 2274
+        width: 248
+        height: 190
       alignment: 9
-      pivot: {x: 0.42727274, y: 0.0145}
+      pivot: {x: 0.37701613, y: 0.007368421}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_09
       rect:
         serializedVersion: 2
-        x: 1784
-        y: 12
-        width: 472
-        height: 392
+        x: 254
+        y: 2274
+        width: 254
+        height: 188
       alignment: 9
-      pivot: {x: 0.39618644, y: 0.012244898}
+      pivot: {x: 0.37007874, y: 0.0074468087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_10
       rect:
         serializedVersion: 2
-        x: 2260
-        y: 24
-        width: 496
-        height: 380
+        x: 2
+        y: 1850
+        width: 252
+        height: 216
       alignment: 9
-      pivot: {x: 0.37701613, y: 0.007368421}
+      pivot: {x: 0.38492063, y: 0.008796296}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_11
       rect:
         serializedVersion: 2
-        x: 2760
-        y: 28
-        width: 508
-        height: 376
+        x: 214
+        y: 912
+        width: 254
+        height: 244
       alignment: 9
-      pivot: {x: 0.37007874, y: 0.0074468087}
+      pivot: {x: 0.40748033, y: 0.011885246}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_12
       rect:
         serializedVersion: 2
-        x: 856
-        y: 4
-        width: 508
-        height: 400
+        x: 450
+        y: 626
+        width: 252
+        height: 264
       alignment: 9
-      pivot: {x: 0.37598425, y: 0.0095}
+      pivot: {x: 0.42857143, y: 0.00719697}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_13
       rect:
         serializedVersion: 2
-        x: 1372
-        y: 420
-        width: 504
-        height: 432
+        x: 2
+        y: 626
+        width: 240
+        height: 282
       alignment: 9
-      pivot: {x: 0.38492063, y: 0.008796296}
+      pivot: {x: 0.46666667, y: 0.008510638}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: iwakudaki.risingAnvil_14
       rect:
         serializedVersion: 2
-        x: 1820
-        y: 1388
-        width: 508
-        height: 488
+        x: 2
+        y: 316
+        width: 206
+        height: 306
       alignment: 9
-      pivot: {x: 0.40748033, y: 0.011885246}
+      pivot: {x: 0.5776699, y: 0.007843138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,98 +458,10 @@ TextureImporter:
       name: iwakudaki.risingAnvil_15
       rect:
         serializedVersion: 2
-        x: 892
-        y: 1348
-        width: 504
-        height: 528
-      alignment: 9
-      pivot: {x: 0.42857143, y: 0.00719697}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0e47be4191d22f74db7d87e3db5b8241
-      internalID: 23222917
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.risingAnvil_16
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1312
-        width: 480
-        height: 564
-      alignment: 9
-      pivot: {x: 0.46666667, y: 0.008510638}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 84974d98d0fb8dc478fe8e686108fa3d
-      internalID: -1524470984
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.risingAnvil_17
-      rect:
-        serializedVersion: 2
-        x: 2076
-        y: 1908
-        width: 444
-        height: 592
-      alignment: 9
-      pivot: {x: 0.518018, y: 0.009797297}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 40c2f682687242242a143b74eac942c9
-      internalID: -1612516314
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.risingAnvil_18
-      rect:
-        serializedVersion: 2
-        x: 1248
-        y: 1888
-        width: 412
-        height: 612
-      alignment: 9
-      pivot: {x: 0.5776699, y: 0.007843138}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eeca6f2502594ea4b9041f2ab6efd81e
-      internalID: 592139786
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.risingAnvil_19
-      rect:
-        serializedVersion: 2
-        x: 416
-        y: 1884
-        width: 412
-        height: 616
+        x: 210
+        y: 2
+        width: 206
+        height: 308
       alignment: 9
       pivot: {x: 0.5825243, y: 0.009415585}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0a557d89fa5cfc448e424c9ed36cbd9
-      internalID: 1608054463
+      spriteID: 0b93f6fbf070f34479b2199a38a87f77
+      internalID: -723825385
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_20
+      name: iwakudaki.risingAnvil_16
       rect:
         serializedVersion: 2
-        x: 832
-        y: 1884
-        width: 412
-        height: 616
+        x: 420
+        y: 2
+        width: 206
+        height: 308
       alignment: 9
       pivot: {x: 0.5825243, y: 0.0045454544}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd533291afce5ae45ae48bb6aee6f094
-      internalID: -838023458
+      spriteID: 3d972e84246497c4080965cf016cd02d
+      internalID: -941435219
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_21
+      name: iwakudaki.risingAnvil_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1880
-        width: 408
-        height: 620
+        x: 2
+        y: 2
+        width: 204
+        height: 310
       alignment: 9
       pivot: {x: 0.5857843, y: 0.0077419356}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5d5fcc49d296534f97f151215a745de
-      internalID: -512632383
+      spriteID: 72bb52629584b1845a8988d61febc4a1
+      internalID: 299571682
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_22
+      name: iwakudaki.risingAnvil_18
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 1896
-        width: 408
-        height: 604
-      alignment: 9
-      pivot: {x: 0.5808824, y: 0.0046357615}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 186780bb3e98b464492e1ed16f663cc5
-      internalID: -903118484
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.risingAnvil_23
-      rect:
-        serializedVersion: 2
-        x: 2524
-        y: 1912
-        width: 404
-        height: 588
+        x: 212
+        y: 316
+        width: 202
+        height: 294
       alignment: 9
       pivot: {x: 0.58168316, y: 0.004761905}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3401a81231b4734799e29f48ef4012a
-      internalID: -2041250557
+      spriteID: 1e8f6a71e8ca0fb4f97b0f3faa8d6ead
+      internalID: -1415885934
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_24
+      name: iwakudaki.risingAnvil_19
       rect:
         serializedVersion: 2
-        x: 2932
-        y: 1928
-        width: 404
-        height: 572
+        x: 418
+        y: 316
+        width: 202
+        height: 286
       alignment: 9
       pivot: {x: 0.5767327, y: 0.0083916085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de850ed21e339f14386552963858eb4f
-      internalID: -203238324
+      spriteID: 0b36a8df4466e6241af2ff77378d7cf0
+      internalID: -285289166
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_25
+      name: iwakudaki.risingAnvil_20
       rect:
         serializedVersion: 2
-        x: 488
-        y: 1336
-        width: 400
-        height: 540
+        x: 246
+        y: 626
+        width: 200
+        height: 270
       alignment: 9
       pivot: {x: 0.5775, y: 0.005185185}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40d800e0ffe050d4b904684c46a66ed1
-      internalID: -1280043232
+      spriteID: 32b7c3b81f13a9248a705e6d797949ca
+      internalID: -1812575735
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_26
+      name: iwakudaki.risingAnvil_21
       rect:
         serializedVersion: 2
-        x: 1400
-        y: 1376
-        width: 416
-        height: 500
+        x: 2
+        y: 912
+        width: 208
+        height: 250
       alignment: 9
       pivot: {x: 0.5504808, y: 0.0076}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fa41385cca07c684eb038058e484b24f
-      internalID: 1147532631
+      spriteID: c1e9f76cd0b06c94bb76182aaf1b71c8
+      internalID: -1066967260
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_27
+      name: iwakudaki.risingAnvil_22
       rect:
         serializedVersion: 2
-        x: 2332
-        y: 1404
-        width: 444
-        height: 472
+        x: 472
+        y: 912
+        width: 222
+        height: 236
       alignment: 9
       pivot: {x: 0.5112613, y: 0.008050848}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57d44a2da6f89764e8d03ddcd23bcec5
-      internalID: -2110636112
+      spriteID: d3108e2423cdd7a4f9c8302fef5b2882
+      internalID: 678935822
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_28
+      name: iwakudaki.risingAnvil_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 408
-        width: 468
-        height: 444
-      alignment: 9
-      pivot: {x: 0.47863248, y: 0.010810811}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c6d3cb551ae51b14289cf4f2dc03978b
-      internalID: -349184846
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.risingAnvil_29
-      rect:
-        serializedVersion: 2
-        x: 476
-        y: 408
-        width: 464
-        height: 444
+        x: 446
+        y: 1396
+        width: 232
+        height: 222
       alignment: 9
       pivot: {x: 0.46120688, y: 0.0063063065}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f7baf7583a7d994783b984dc8218ed1
-      internalID: -466315134
+      spriteID: 7c4ee3bbb042c5d498d367db1011da63
+      internalID: 1987374980
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_30
+      name: iwakudaki.risingAnvil_24
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 860
-        width: 444
-        height: 448
+        x: 2
+        y: 1396
+        width: 222
+        height: 224
       alignment: 9
       pivot: {x: 0.4617117, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bcc2a9b175055bd4cb3d51250313f5e4
-      internalID: 179353860
+      spriteID: 2531de767d91b694a8e90f106eb80bb2
+      internalID: -2083359791
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_31
+      name: iwakudaki.risingAnvil_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 856
-        width: 432
-        height: 452
+        x: 226
+        y: 1166
+        width: 216
+        height: 226
       alignment: 9
       pivot: {x: 0.4722222, y: 0.012831858}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 56f7a74cf5574214aa4809b52b7dad44
-      internalID: -927039634
+      spriteID: 77b5b57334a7cc142a91bc79bab940da
+      internalID: 160014249
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_32
+      name: iwakudaki.risingAnvil_26
       rect:
         serializedVersion: 2
-        x: 440
-        y: 856
-        width: 432
-        height: 452
-      alignment: 9
-      pivot: {x: 0.4814815, y: 0.0061946902}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 95cbf67b4d60d1040b9ba76d1957ba4a
-      internalID: 1497374936
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.risingAnvil_33
-      rect:
-        serializedVersion: 2
-        x: 876
-        y: 856
-        width: 428
-        height: 452
+        x: 446
+        y: 1166
+        width: 214
+        height: 226
       alignment: 9
       pivot: {x: 0.5, y: 0.0061946902}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 983afaf957800f64083dbc85234c1878
-      internalID: 38887090
+      spriteID: 387c4e8486a009449b660c8e90ac8add
+      internalID: 770925563
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_34
+      name: iwakudaki.risingAnvil_27
       rect:
         serializedVersion: 2
-        x: 1756
-        y: 860
-        width: 428
-        height: 448
+        x: 228
+        y: 1396
+        width: 214
+        height: 224
       alignment: 9
       pivot: {x: 0.5140187, y: 0.008482143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3c46b42eaecd884caf3c3c928b69989
-      internalID: -457516042
+      spriteID: 5d23c53aa7f795e4d82d574b59c42fe0
+      internalID: 1177532207
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.risingAnvil_35
+      name: iwakudaki.risingAnvil_28
       rect:
         serializedVersion: 2
-        x: 944
-        y: 412
-        width: 424
-        height: 440
+        x: 452
+        y: 1624
+        width: 212
+        height: 220
       alignment: 9
       pivot: {x: 0.5306604, y: 0.008636364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,8 +756,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5be1c4ec73ce8f54b892191e29760843
-      internalID: 2119580819
+      spriteID: 77def247e29a0044eb7bbbb6d811cc3f
+      internalID: 835605214
       vertices: []
       indices: 
       edges: []
@@ -932,27 +791,20 @@ TextureImporter:
       iwakudaki.risingAnvil_12: -1452611228
       iwakudaki.risingAnvil_13: -1010001012
       iwakudaki.risingAnvil_14: 2058408520
-      iwakudaki.risingAnvil_15: 23222917
-      iwakudaki.risingAnvil_16: -1524470984
-      iwakudaki.risingAnvil_17: -1612516314
-      iwakudaki.risingAnvil_18: 592139786
-      iwakudaki.risingAnvil_19: 1608054463
-      iwakudaki.risingAnvil_20: -838023458
-      iwakudaki.risingAnvil_21: -512632383
-      iwakudaki.risingAnvil_22: -903118484
-      iwakudaki.risingAnvil_23: -2041250557
-      iwakudaki.risingAnvil_24: -203238324
-      iwakudaki.risingAnvil_25: -1280043232
-      iwakudaki.risingAnvil_26: 1147532631
-      iwakudaki.risingAnvil_27: -2110636112
-      iwakudaki.risingAnvil_28: -349184846
-      iwakudaki.risingAnvil_29: -466315134
-      iwakudaki.risingAnvil_30: 179353860
-      iwakudaki.risingAnvil_31: -927039634
-      iwakudaki.risingAnvil_32: 1497374936
-      iwakudaki.risingAnvil_33: 38887090
-      iwakudaki.risingAnvil_34: -457516042
-      iwakudaki.risingAnvil_35: 2119580819
+      iwakudaki.risingAnvil_15: -723825385
+      iwakudaki.risingAnvil_16: -941435219
+      iwakudaki.risingAnvil_17: 299571682
+      iwakudaki.risingAnvil_18: -1415885934
+      iwakudaki.risingAnvil_19: -285289166
+      iwakudaki.risingAnvil_20: -1812575735
+      iwakudaki.risingAnvil_21: -1066967260
+      iwakudaki.risingAnvil_22: 678935822
+      iwakudaki.risingAnvil_23: 1987374980
+      iwakudaki.risingAnvil_24: -2083359791
+      iwakudaki.risingAnvil_25: 160014249
+      iwakudaki.risingAnvil_26: 770925563
+      iwakudaki.risingAnvil_27: 1177532207
+      iwakudaki.risingAnvil_28: 835605214
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: LeapingWheel_00
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 2372
-        width: 456
-        height: 472
+        x: 1414
+        y: 2
+        width: 228
+        height: 236
       alignment: 9
       pivot: {x: 0.625, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: LeapingWheel_01
       rect:
         serializedVersion: 2
-        x: 2184
-        y: 1456
-        width: 512
-        height: 424
+        x: 1760
+        y: 266
+        width: 256
+        height: 212
       alignment: 9
       pivot: {x: 0.57421875, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: LeapingWheel_02
       rect:
         serializedVersion: 2
-        x: 1756
-        y: 1452
-        width: 424
-        height: 428
+        x: 1544
+        y: 266
+        width: 212
+        height: 218
       alignment: 9
-      pivot: {x: 0.6627358, y: 0.0074766357}
+      pivot: {x: 0.6037736, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: LeapingWheel_03
       rect:
         serializedVersion: 2
-        x: 904
-        y: 1444
-        width: 424
-        height: 436
+        x: 1108
+        y: 266
+        width: 214
+        height: 224
       alignment: 9
-      pivot: {x: 0.6037736, y: 0.0073394496}
+      pivot: {x: 0.6331776, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: LeapingWheel_04
       rect:
         serializedVersion: 2
-        x: 2168
-        y: 1904
-        width: 428
-        height: 448
+        x: 430
+        y: 266
+        width: 222
+        height: 228
       alignment: 9
-      pivot: {x: 0.6331776, y: 0.009375}
+      pivot: {x: 0.6734234, y: 0.007017544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: LeapingWheel_05
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 1896
-        width: 444
-        height: 456
+        x: 2
+        y: 266
+        width: 208
+        height: 234
       alignment: 9
-      pivot: {x: 0.6734234, y: 0.007017544}
+      pivot: {x: 0.7067308, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: LeapingWheel_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1884
-        width: 416
-        height: 468
+        x: 394
+        y: 2
+        width: 164
+        height: 254
       alignment: 9
-      pivot: {x: 0.7067308, y: 0.008974359}
+      pivot: {x: 0.74390244, y: 0.0062992126}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: LeapingWheel_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2356
-        width: 376
-        height: 488
+        x: 562
+        y: 2
+        width: 152
+        height: 254
       alignment: 9
-      pivot: {x: 0.73138297, y: 0.0106557375}
+      pivot: {x: 0.7927632, y: 0.0062992126}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: LeapingWheel_08
       rect:
         serializedVersion: 2
-        x: 1592
-        y: 2864
-        width: 328
-        height: 508
+        x: 2
+        y: 2
+        width: 174
+        height: 260
       alignment: 9
-      pivot: {x: 0.74390244, y: 0.0062992126}
+      pivot: {x: 0.6637931, y: 0.011923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: LeapingWheel_09
       rect:
         serializedVersion: 2
-        x: 1924
-        y: 2864
-        width: 304
-        height: 508
+        x: 944
+        y: 2
+        width: 232
+        height: 242
       alignment: 9
-      pivot: {x: 0.7927632, y: 0.0062992126}
+      pivot: {x: 0.5366379, y: 0.0066115703}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: LeapingWheel_10
       rect:
         serializedVersion: 2
-        x: 396
-        y: 2852
-        width: 348
-        height: 520
+        x: 1180
+        y: 2
+        width: 230
+        height: 240
       alignment: 9
-      pivot: {x: 0.6637931, y: 0.011923077}
+      pivot: {x: 0.5608696, y: 0.012916666}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: LeapingWheel_11
       rect:
         serializedVersion: 2
-        x: 1172
-        y: 2860
-        width: 416
-        height: 512
+        x: 718
+        y: 2
+        width: 222
+        height: 246
       alignment: 9
-      pivot: {x: 0.56009614, y: 0.01015625}
+      pivot: {x: 0.5900901, y: 0.008536586}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: LeapingWheel_12
       rect:
         serializedVersion: 2
-        x: 384
-        y: 2360
-        width: 464
-        height: 484
+        x: 180
+        y: 2
+        width: 210
+        height: 258
       alignment: 9
-      pivot: {x: 0.5366379, y: 0.0066115703}
+      pivot: {x: 0.6261905, y: 0.0062015504}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: LeapingWheel_13
       rect:
         serializedVersion: 2
-        x: 852
-        y: 2364
-        width: 460
-        height: 480
+        x: 872
+        y: 266
+        width: 232
+        height: 224
       alignment: 9
-      pivot: {x: 0.5608696, y: 0.012916666}
+      pivot: {x: 0.57758623, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: LeapingWheel_14
       rect:
         serializedVersion: 2
-        x: 2232
-        y: 2880
-        width: 444
-        height: 492
+        x: 222
+        y: 504
+        width: 270
+        height: 196
       alignment: 9
-      pivot: {x: 0.5900901, y: 0.008536586}
+      pivot: {x: 0.49444443, y: 0.013265306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: LeapingWheel_15
       rect:
         serializedVersion: 2
-        x: 748
-        y: 2856
-        width: 420
-        height: 516
+        x: 728
+        y: 504
+        width: 280
+        height: 190
       alignment: 9
-      pivot: {x: 0.6261905, y: 0.0062015504}
+      pivot: {x: 0.47142857, y: 0.008421052}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: LeapingWheel_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2848
-        width: 388
-        height: 524
+        x: 1252
+        y: 504
+        width: 274
+        height: 180
       alignment: 9
-      pivot: {x: 0.685567, y: 0.009923664}
+      pivot: {x: 0.46532845, y: 0.014444444}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: LeapingWheel_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1432
-        width: 464
-        height: 448
+        x: 1530
+        y: 504
+        width: 270
+        height: 176
       alignment: 9
-      pivot: {x: 0.57758623, y: 0.009375}
+      pivot: {x: 0.46296296, y: 0.014772727}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: LeapingWheel_18
       rect:
         serializedVersion: 2
-        x: 440
-        y: 1036
-        width: 540
-        height: 392
+        x: 1804
+        y: 504
+        width: 262
+        height: 172
       alignment: 9
-      pivot: {x: 0.49444443, y: 0.013265306}
+      pivot: {x: 0.46755725, y: 0.009302326}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,120 +546,10 @@ TextureImporter:
       name: LeapingWheel_19
       rect:
         serializedVersion: 2
-        x: 1444
-        y: 1048
-        width: 560
-        height: 380
-      alignment: 9
-      pivot: {x: 0.47142857, y: 0.008421052}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 334ec36fd0d16594894e9844e30a818c
-      internalID: 569686908
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LeapingWheel_20
-      rect:
-        serializedVersion: 2
-        x: 2008
-        y: 1056
-        width: 560
-        height: 372
-      alignment: 9
-      pivot: {x: 0.4625, y: 0.016666668}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6eaf3b13705e3854788ac1e070d0e520
-      internalID: 2061000301
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LeapingWheel_21
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 656
-        width: 548
-        height: 360
-      alignment: 9
-      pivot: {x: 0.46532845, y: 0.014444444}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 61d45c89c5800b54e93d47893c2eea76
-      internalID: 1220745015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LeapingWheel_22
-      rect:
-        serializedVersion: 2
-        x: 1032
-        y: 664
-        width: 540
-        height: 352
-      alignment: 9
-      pivot: {x: 0.46296296, y: 0.014772727}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 394312a8929d99f4b926e1fbe582a532
-      internalID: -1660187929
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LeapingWheel_23
-      rect:
-        serializedVersion: 2
-        x: 1576
-        y: 672
-        width: 524
-        height: 344
-      alignment: 9
-      pivot: {x: 0.46755725, y: 0.009302326}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: edafc66186a46954d8f47bce98a03e07
-      internalID: -780177130
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LeapingWheel_24
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 312
-        width: 508
-        height: 336
+        x: 244
+        y: 712
+        width: 254
+        height: 168
       alignment: 9
       pivot: {x: 0.47047246, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ee3582a1f0f26a4aa149b6419bfc17d
-      internalID: -516879726
+      spriteID: 9d400900ea947a440b965b55510a8948
+      internalID: -442684922
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_25
+      name: LeapingWheel_20
       rect:
         serializedVersion: 2
-        x: 516
-        y: 320
-        width: 492
-        height: 328
-      alignment: 9
-      pivot: {x: 0.47764227, y: 0.01890244}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 20db4b82aa0130040856626cac17db68
-      internalID: 2024936314
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LeapingWheel_26
-      rect:
-        serializedVersion: 2
-        x: 1916
-        y: 336
-        width: 484
-        height: 312
+        x: 724
+        y: 712
+        width: 242
+        height: 156
       alignment: 9
       pivot: {x: 0.47933885, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 619d27611b3181f4ea74b86373be7b06
-      internalID: -1406285090
+      spriteID: ab312cef5508ff24b9a3cebe0ee7ba7a
+      internalID: 2112449152
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_27
+      name: LeapingWheel_21
       rect:
         serializedVersion: 2
-        x: 424
-        y: 12
-        width: 468
-        height: 296
+        x: 1182
+        y: 712
+        width: 234
+        height: 148
       alignment: 9
       pivot: {x: 0.48931623, y: 0.010810811}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38e1afc051ffeab4cb6d835aa9ecf298
-      internalID: -792819164
+      spriteID: ae568ecab7d64b94293b770a12b33031
+      internalID: 388558410
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_28
+      name: LeapingWheel_22
       rect:
         serializedVersion: 2
-        x: 1304
-        y: 16
-        width: 448
-        height: 292
+        x: 1626
+        y: 712
+        width: 224
+        height: 146
       alignment: 9
       pivot: {x: 0.4888393, y: 0.024657534}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee01ca5ee1d9ae243931d850bbc7a156
-      internalID: 1230653572
+      spriteID: bb08facbd12060d4c9f76c467ae31ec5
+      internalID: -1984313335
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_29
+      name: LeapingWheel_23
       rect:
         serializedVersion: 2
-        x: 1756
-        y: 16
-        width: 428
-        height: 292
-      alignment: 9
-      pivot: {x: 0.47429907, y: 0.024657534}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5470172bb00880940b022a21e2cb02b6
-      internalID: 2036030116
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LeapingWheel_30
-      rect:
-        serializedVersion: 2
-        x: 2188
-        y: 16
-        width: 412
-        height: 292
+        x: 1854
+        y: 712
+        width: 206
+        height: 146
       alignment: 9
       pivot: {x: 0.45873785, y: 0.01780822}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3741fabae65dc494e96edaa052c1ba14
-      internalID: 154727962
+      spriteID: f354c9570e97c7044b9c6ec4663818bf
+      internalID: 404365761
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_31
+      name: LeapingWheel_24
       rect:
         serializedVersion: 2
-        x: 896
-        y: 12
-        width: 404
-        height: 296
+        x: 1420
+        y: 712
+        width: 202
+        height: 148
       alignment: 9
       pivot: {x: 0.45049506, y: 0.014189189}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aad9d92ce7847a744a4a3415c4d28c04
-      internalID: 25918116
+      spriteID: 4dca5f5b445f2db42b7f9be2baae44f8
+      internalID: 894491425
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_32
+      name: LeapingWheel_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 416
-        height: 304
+        x: 970
+        y: 712
+        width: 208
+        height: 152
       alignment: 9
       pivot: {x: 0.45192307, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c30a4c6e77811b24f9180ac57ef3421e
-      internalID: -1183692729
+      spriteID: 9b409a06614522443abd8789e099a98d
+      internalID: 1364145642
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_33
+      name: LeapingWheel_26
       rect:
         serializedVersion: 2
-        x: 1476
-        y: 332
-        width: 436
-        height: 316
+        x: 502
+        y: 712
+        width: 218
+        height: 158
       alignment: 9
       pivot: {x: 0.4678899, y: 0.013291139}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 197866e25779c8947990e5860e1d0f47
-      internalID: 103560435
+      spriteID: 9377755d17266444d8e148e5a5d0a724
+      internalID: 1143821103
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_34
+      name: LeapingWheel_27
       rect:
         serializedVersion: 2
-        x: 1012
-        y: 320
-        width: 460
-        height: 328
-      alignment: 9
-      pivot: {x: 0.4847826, y: 0.012804878}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6b56d0411053eca418d3c67c537ad717
-      internalID: 510806207
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LeapingWheel_35
-      rect:
-        serializedVersion: 2
-        x: 2104
-        y: 676
-        width: 476
-        height: 340
+        x: 2
+        y: 712
+        width: 238
+        height: 170
       alignment: 9
       pivot: {x: 0.5, y: 0.009411764}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 70562572b5606ad45acd66393c2144c9
-      internalID: 865231522
+      spriteID: 88bdb84875320d44bad41d67f1ffa474
+      internalID: -1091305049
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_36
+      name: LeapingWheel_28
       rect:
         serializedVersion: 2
-        x: 4
-        y: 652
-        width: 472
-        height: 364
+        x: 1012
+        y: 504
+        width: 236
+        height: 182
       alignment: 9
       pivot: {x: 0.5127119, y: 0.017032968}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 034d15100701c4e4da98b930a496b559
-      internalID: 373040643
+      spriteID: 6c7fe4cf9a763ad44aaa02f4ce97b974
+      internalID: -498883137
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_37
+      name: LeapingWheel_29
       rect:
         serializedVersion: 2
-        x: 984
-        y: 1036
-        width: 456
-        height: 392
+        x: 496
+        y: 504
+        width: 228
+        height: 196
       alignment: 9
       pivot: {x: 0.53070176, y: 0.008163265}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c5300329405ed784aae19a0b4d0e4824
-      internalID: -1703618962
+      spriteID: eedd9be4c3086fe4cbe64863e65ac394
+      internalID: -2009515160
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_38
+      name: LeapingWheel_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1020
-        width: 432
-        height: 408
+        x: 2
+        y: 504
+        width: 216
+        height: 204
       alignment: 9
       pivot: {x: 0.5532407, y: 0.007843138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3468fda22c709b49b6f2fce21121095
-      internalID: 857192604
+      spriteID: a49763f3095170541a8479f1b8a51dfd
+      internalID: 1984081412
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_39
+      name: LeapingWheel_31
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 1448
-        width: 420
-        height: 432
-      alignment: 9
-      pivot: {x: 0.5809524, y: 0.009722223}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a5bb74d4f3467d84bb032e3dbd9295c9
-      internalID: -1593685871
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LeapingWheel_40
-      rect:
-        serializedVersion: 2
-        x: 472
-        y: 1436
-        width: 428
-        height: 444
+        x: 1326
+        y: 266
+        width: 214
+        height: 222
       alignment: 9
       pivot: {x: 0.58411217, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 438ec7eb006607246b3568d89b4c2977
-      internalID: -1142002237
+      spriteID: 8d80fb44ae4df0848bb699f52f38424e
+      internalID: 1316579032
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_41
+      name: LeapingWheel_32
       rect:
         serializedVersion: 2
-        x: 1740
-        y: 1900
-        width: 424
-        height: 452
+        x: 656
+        y: 266
+        width: 212
+        height: 226
       alignment: 9
       pivot: {x: 0.5966981, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc95f8bfe1e98214c9e63177e7c3e106
-      internalID: -1661394320
+      spriteID: 7627115bf0f01624ab21485c647fcbb7
+      internalID: -1817635008
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_42
+      name: LeapingWheel_33
       rect:
         serializedVersion: 2
-        x: 864
-        y: 1892
-        width: 424
-        height: 460
+        x: 214
+        y: 266
+        width: 212
+        height: 230
       alignment: 9
       pivot: {x: 0.6084906, y: 0.006956522}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3fa5b442e418db458a7cdbccba5df7d
-      internalID: 407883629
+      spriteID: 72f8ef9da0075234dbf0bbd2a1f9c857
+      internalID: -1484717926
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_43
+      name: LeapingWheel_34
       rect:
         serializedVersion: 2
-        x: 424
-        y: 1884
-        width: 436
-        height: 468
+        x: 1874
+        y: 2
+        width: 218
+        height: 234
       alignment: 9
       pivot: {x: 0.6055046, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40eb80d7ae9a71f4fb91e804cf11cb52
-      internalID: -1501719591
+      spriteID: 376ac1158fad762408548d2c3a5007cf
+      internalID: 1510674852
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: LeapingWheel_44
+      name: LeapingWheel_35
       rect:
         serializedVersion: 2
-        x: 1776
-        y: 2372
-        width: 440
-        height: 472
-      alignment: 9
-      pivot: {x: 0.61136365, y: 0.013135593}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3e343d60b2dc099469a2b33a5a99eca7
-      internalID: -61924857
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LeapingWheel_45
-      rect:
-        serializedVersion: 2
-        x: 2220
-        y: 2372
-        width: 448
-        height: 472
+        x: 1646
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.609375, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,8 +910,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a6fb8a9151579b43869945510f22eb8
-      internalID: 1468205437
+      spriteID: 35f731a03e1a65f4ab04305f4bf6ea6a
+      internalID: -2072614318
       vertices: []
       indices: 
       edges: []
@@ -1156,33 +949,23 @@ TextureImporter:
       LeapingWheel_16: 964744120
       LeapingWheel_17: -294221748
       LeapingWheel_18: 771508529
-      LeapingWheel_19: 569686908
-      LeapingWheel_20: 2061000301
-      LeapingWheel_21: 1220745015
-      LeapingWheel_22: -1660187929
-      LeapingWheel_23: -780177130
-      LeapingWheel_24: -516879726
-      LeapingWheel_25: 2024936314
-      LeapingWheel_26: -1406285090
-      LeapingWheel_27: -792819164
-      LeapingWheel_28: 1230653572
-      LeapingWheel_29: 2036030116
-      LeapingWheel_30: 154727962
-      LeapingWheel_31: 25918116
-      LeapingWheel_32: -1183692729
-      LeapingWheel_33: 103560435
-      LeapingWheel_34: 510806207
-      LeapingWheel_35: 865231522
-      LeapingWheel_36: 373040643
-      LeapingWheel_37: -1703618962
-      LeapingWheel_38: 857192604
-      LeapingWheel_39: -1593685871
-      LeapingWheel_40: -1142002237
-      LeapingWheel_41: -1661394320
-      LeapingWheel_42: 407883629
-      LeapingWheel_43: -1501719591
-      LeapingWheel_44: -61924857
-      LeapingWheel_45: 1468205437
+      LeapingWheel_19: -442684922
+      LeapingWheel_20: 2112449152
+      LeapingWheel_21: 388558410
+      LeapingWheel_22: -1984313335
+      LeapingWheel_23: 404365761
+      LeapingWheel_24: 894491425
+      LeapingWheel_25: 1364145642
+      LeapingWheel_26: 1143821103
+      LeapingWheel_27: -1091305049
+      LeapingWheel_28: -498883137
+      LeapingWheel_29: -2009515160
+      LeapingWheel_30: 1984081412
+      LeapingWheel_31: 1316579032
+      LeapingWheel_32: -1817635008
+      LeapingWheel_33: -1484717926
+      LeapingWheel_34: 1510674852
+      LeapingWheel_35: -2072614318
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tachi.hiltRise_00
       rect:
         serializedVersion: 2
-        x: 480
-        y: 3448
-        width: 476
-        height: 612
+        x: 890
+        y: 2
+        width: 238
+        height: 306
       alignment: 9
       pivot: {x: 0.5294118, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tachi.hiltRise_01
       rect:
         serializedVersion: 2
-        x: 860
-        y: 4068
-        width: 404
-        height: 636
+        x: 226
+        y: 2
+        width: 202
+        height: 318
       alignment: 9
       pivot: {x: 0.5990099, y: 0.008805032}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: tachi.hiltRise_02
       rect:
         serializedVersion: 2
-        x: 516
-        y: 1724
-        width: 464
-        height: 496
+        x: 2
+        y: 326
+        width: 232
+        height: 248
       alignment: 9
       pivot: {x: 0.48922414, y: 0.011290323}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: tachi.hiltRise_03
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 800
-        width: 520
-        height: 412
+        x: 2188
+        y: 326
+        width: 276
+        height: 186
       alignment: 9
-      pivot: {x: 0.49615383, y: 0.013592233}
+      pivot: {x: 0.52717394, y: 0.012365592}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tachi.hiltRise_04
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 408
-        width: 552
-        height: 372
+        x: 2750
+        y: 326
+        width: 278
+        height: 160
       alignment: 9
-      pivot: {x: 0.52717394, y: 0.012365592}
+      pivot: {x: 0.54136693, y: 0.01125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tachi.hiltRise_05
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 52
-        width: 556
-        height: 320
+        x: 2468
+        y: 326
+        width: 278
+        height: 170
       alignment: 9
-      pivot: {x: 0.54136693, y: 0.01125}
+      pivot: {x: 0.51079136, y: 0.0135294115}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tachi.hiltRise_06
       rect:
         serializedVersion: 2
-        x: 564
-        y: 32
-        width: 556
-        height: 340
+        x: 1906
+        y: 326
+        width: 278
+        height: 196
       alignment: 9
-      pivot: {x: 0.51079136, y: 0.0135294115}
+      pivot: {x: 0.49820143, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tachi.hiltRise_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 556
-        height: 368
+        x: 1624
+        y: 326
+        width: 278
+        height: 202
       alignment: 9
-      pivot: {x: 0.49460432, y: 0.009782609}
+      pivot: {x: 0.5071942, y: 0.008910891}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tachi.hiltRise_08
       rect:
         serializedVersion: 2
-        x: 564
-        y: 388
-        width: 556
-        height: 392
+        x: 1342
+        y: 326
+        width: 278
+        height: 208
       alignment: 9
-      pivot: {x: 0.49820143, y: 0.014285714}
+      pivot: {x: 0.5179856, y: 0.013461539}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tachi.hiltRise_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 376
-        width: 556
-        height: 404
+        x: 1062
+        y: 326
+        width: 276
+        height: 214
       alignment: 9
-      pivot: {x: 0.5071942, y: 0.008910891}
+      pivot: {x: 0.5344203, y: 0.013084112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tachi.hiltRise_10
       rect:
         serializedVersion: 2
-        x: 560
-        y: 796
-        width: 556
-        height: 416
+        x: 782
+        y: 326
+        width: 276
+        height: 216
       alignment: 9
-      pivot: {x: 0.5179856, y: 0.013461539}
+      pivot: {x: 0.5344203, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tachi.hiltRise_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 784
-        width: 552
-        height: 428
+        x: 506
+        y: 326
+        width: 272
+        height: 230
       alignment: 9
-      pivot: {x: 0.5344203, y: 0.013084112}
+      pivot: {x: 0.5367647, y: 0.014347826}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: tachi.hiltRise_12
       rect:
         serializedVersion: 2
-        x: 1104
-        y: 1244
-        width: 552
-        height: 432
-      alignment: 9
-      pivot: {x: 0.5344203, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f261a09d0919f5b418377227e0feeb09
-      internalID: 221982416
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.hiltRise_13
-      rect:
-        serializedVersion: 2
-        x: 552
-        y: 1236
-        width: 548
-        height: 440
-      alignment: 9
-      pivot: {x: 0.53649634, y: 0.015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8e861430238e3ab4994b4939ebcb96c0
-      internalID: -1946298351
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.hiltRise_14
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1216
-        width: 544
-        height: 460
-      alignment: 9
-      pivot: {x: 0.5367647, y: 0.014347826}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e3c21b9d5d7450541a4532e72cced01e
-      internalID: 1690792252
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.hiltRise_15
-      rect:
-        serializedVersion: 2
-        x: 984
-        y: 1736
-        width: 528
-        height: 484
+        x: 238
+        y: 326
+        width: 264
+        height: 242
       alignment: 9
       pivot: {x: 0.49621212, y: 0.0074380166}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e7470f71d7479bd4383dc65806382874
-      internalID: -762272052
+      spriteID: 01affce599289f14ea1d0c4e912333c0
+      internalID: -1882379706
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.hiltRise_16
+      name: tachi.hiltRise_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1680
-        width: 508
-        height: 540
+        x: 2636
+        y: 2
+        width: 254
+        height: 270
       alignment: 9
       pivot: {x: 0.47834647, y: 0.008518519}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b53a5a812a1a7243bd01e8ef75a01b8
-      internalID: -302900616
+      spriteID: 8c8e5a6c89838f646ab2d22f9f798856
+      internalID: 28713383
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.hiltRise_17
+      name: tachi.hiltRise_14
       rect:
         serializedVersion: 2
-        x: 512
-        y: 2228
-        width: 496
-        height: 596
+        x: 2126
+        y: 2
+        width: 248
+        height: 298
       alignment: 9
       pivot: {x: 0.49798387, y: 0.009395973}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3d9cc57f91114b949865c3bdf847a09f
-      internalID: 1924289372
+      spriteID: 429346b7ae7538040b7a67209e4ed538
+      internalID: 587609207
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.hiltRise_18
+      name: tachi.hiltRise_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3436
-        width: 472
-        height: 624
+        x: 650
+        y: 2
+        width: 236
+        height: 312
       alignment: 9
       pivot: {x: 0.52754235, y: 0.007371795}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: db48eec09b792ea468003bd916933bb1
-      internalID: -2121257457
+      spriteID: 7fc86078260c826409863c8a12638b89
+      internalID: -2075871712
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.hiltRise_19
+      name: tachi.hiltRise_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4064
-        width: 440
-        height: 640
+        x: 2
+        y: 2
+        width: 220
+        height: 320
       alignment: 9
       pivot: {x: 0.5659091, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c7f4227a0fbe1e459e2f96f8e05a8ec
-      internalID: -130439676
+      spriteID: 262b9834dc9cf2d4a9d2a71e112f6adf
+      internalID: -2128230900
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.hiltRise_20
+      name: tachi.hiltRise_17
       rect:
         serializedVersion: 2
-        x: 448
-        y: 4064
-        width: 408
-        height: 640
-      alignment: 9
-      pivot: {x: 0.60294116, y: 0.005625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 634bc54ff893d914582db38e1d71170a
-      internalID: 1265215177
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.hiltRise_21
-      rect:
-        serializedVersion: 2
-        x: 1268
-        y: 4076
-        width: 428
-        height: 628
+        x: 432
+        y: 2
+        width: 214
+        height: 314
       alignment: 9
       pivot: {x: 0.57009345, y: 0.010509554}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c8b949b766cffc84d80ca9a352468ad6
-      internalID: -903872234
+      spriteID: efb1e0b7df38e1840a80cbb4589ef787
+      internalID: -921109130
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.hiltRise_22
+      name: tachi.hiltRise_18
       rect:
         serializedVersion: 2
-        x: 960
-        y: 3452
-        width: 472
-        height: 608
+        x: 1132
+        y: 2
+        width: 236
+        height: 304
       alignment: 9
       pivot: {x: 0.5148305, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5bef353e6df948b408a6345a46f422d8
-      internalID: 799000091
+      spriteID: 16d0dfc728cd4434b83536e2447d2b3d
+      internalID: -1538181300
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.hiltRise_23
+      name: tachi.hiltRise_19
       rect:
         serializedVersion: 2
-        x: 1004
-        y: 2832
-        width: 488
-        height: 600
+        x: 1878
+        y: 2
+        width: 244
+        height: 300
       alignment: 9
       pivot: {x: 0.5, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e489e3c38542ac84da7aaf45b827a06a
-      internalID: 1436454452
+      spriteID: f663076371c1dcd4faf408de57b170c1
+      internalID: 1241154938
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.hiltRise_24
+      name: tachi.hiltRise_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2828
-        width: 492
-        height: 604
+        x: 1372
+        y: 2
+        width: 246
+        height: 302
       alignment: 9
       pivot: {x: 0.5, y: 0.009271523}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3673e828ba89bb4c8ba5f0b03fa90d4
-      internalID: 130101015
+      spriteID: 4f73b2d39e7c99b4ebe5df60386f9507
+      internalID: 514339624
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.hiltRise_25
+      name: tachi.hiltRise_21
       rect:
         serializedVersion: 2
-        x: 500
-        y: 2828
-        width: 500
-        height: 604
-      alignment: 9
-      pivot: {x: 0.498, y: 0.0059602647}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f5933b6b1f61e834781ed743428c9be0
-      internalID: -1122591427
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.hiltRise_26
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2224
-        width: 504
-        height: 600
+        x: 1622
+        y: 2
+        width: 252
+        height: 300
       alignment: 9
       pivot: {x: 0.49801588, y: 0.0076666665}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d2b2ee324f0346479a555772e74927d
-      internalID: 12962808
+      spriteID: 60108b4f8d43fc141897905210462c9f
+      internalID: -112841966
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.hiltRise_27
+      name: tachi.hiltRise_22
       rect:
         serializedVersion: 2
-        x: 1012
-        y: 2232
-        width: 508
-        height: 592
+        x: 2378
+        y: 2
+        width: 254
+        height: 296
       alignment: 9
       pivot: {x: 0.4980315, y: 0.00777027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfd2da5fd62c0244689fb85c8c5d37a3
-      internalID: 1086239847
+      spriteID: 13be504182f1cc44692285f327f58927
+      internalID: 299202281
       vertices: []
       indices: 
       edges: []
@@ -753,22 +656,17 @@ TextureImporter:
       tachi.hiltRise_09: -935531010
       tachi.hiltRise_10: -1416923327
       tachi.hiltRise_11: -9436231
-      tachi.hiltRise_12: 221982416
-      tachi.hiltRise_13: -1946298351
-      tachi.hiltRise_14: 1690792252
-      tachi.hiltRise_15: -762272052
-      tachi.hiltRise_16: -302900616
-      tachi.hiltRise_17: 1924289372
-      tachi.hiltRise_18: -2121257457
-      tachi.hiltRise_19: -130439676
-      tachi.hiltRise_20: 1265215177
-      tachi.hiltRise_21: -903872234
-      tachi.hiltRise_22: 799000091
-      tachi.hiltRise_23: 1436454452
-      tachi.hiltRise_24: 130101015
-      tachi.hiltRise_25: -1122591427
-      tachi.hiltRise_26: 12962808
-      tachi.hiltRise_27: 1086239847
+      tachi.hiltRise_12: -1882379706
+      tachi.hiltRise_13: 28713383
+      tachi.hiltRise_14: 587609207
+      tachi.hiltRise_15: -2075871712
+      tachi.hiltRise_16: -2128230900
+      tachi.hiltRise_17: -921109130
+      tachi.hiltRise_18: -1538181300
+      tachi.hiltRise_19: 1241154938
+      tachi.hiltRise_20: 514339624
+      tachi.hiltRise_21: -112841966
+      tachi.hiltRise_22: 299202281
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

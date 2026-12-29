@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.dashHook_00
       rect:
         serializedVersion: 2
-        x: 2216
-        y: 896
-        width: 424
-        height: 484
+        x: 2232
+        y: 2
+        width: 212
+        height: 242
       alignment: 9
       pivot: {x: 0.48820755, y: 0.008884298}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.dashHook_01
       rect:
         serializedVersion: 2
-        x: 1320
-        y: 876
-        width: 440
-        height: 504
+        x: 2008
+        y: 2
+        width: 220
+        height: 252
       alignment: 9
       pivot: {x: 0.5, y: 0.008531746}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.dashHook_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 856
-        width: 444
-        height: 524
+        x: 1344
+        y: 2
+        width: 222
+        height: 262
       alignment: 9
       pivot: {x: 0.5067568, y: 0.0120229}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: chain.dashHook_03
       rect:
         serializedVersion: 2
-        x: 3108
-        y: 1404
-        width: 444
-        height: 536
+        x: 900
+        y: 2
+        width: 220
+        height: 272
       alignment: 9
-      pivot: {x: 0.5022523, y: 0.011753731}
+      pivot: {x: 0.50454545, y: 0.011580883}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: chain.dashHook_04
       rect:
         serializedVersion: 2
-        x: 2228
-        y: 1396
-        width: 440
-        height: 544
+        x: 676
+        y: 2
+        width: 220
+        height: 276
       alignment: 9
-      pivot: {x: 0.50454545, y: 0.011580883}
+      pivot: {x: 0.5022727, y: 0.011413043}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: chain.dashHook_05
       rect:
         serializedVersion: 2
-        x: 1784
-        y: 1388
-        width: 440
-        height: 552
+        x: 228
+        y: 2
+        width: 220
+        height: 278
       alignment: 9
-      pivot: {x: 0.5022727, y: 0.011413043}
+      pivot: {x: 0.5022727, y: 0.011330935}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: chain.dashHook_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1384
-        width: 440
-        height: 556
+        x: 452
+        y: 2
+        width: 220
+        height: 278
       alignment: 9
-      pivot: {x: 0.5022727, y: 0.011330935}
+      pivot: {x: 0.50454545, y: 0.0059352517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: chain.dashHook_07
       rect:
         serializedVersion: 2
-        x: 448
-        y: 1384
-        width: 440
-        height: 556
+        x: 2
+        y: 2
+        width: 222
+        height: 278
       alignment: 9
-      pivot: {x: 0.5022727, y: 0.007733813}
+      pivot: {x: 0.5022523, y: 0.0059352517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: chain.dashHook_08
       rect:
         serializedVersion: 2
-        x: 892
-        y: 1384
-        width: 440
-        height: 556
+        x: 1124
+        y: 2
+        width: 216
+        height: 272
       alignment: 9
-      pivot: {x: 0.50454545, y: 0.0059352517}
+      pivot: {x: 0.5023148, y: 0.011580883}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: chain.dashHook_09
       rect:
         serializedVersion: 2
-        x: 1336
-        y: 1384
-        width: 444
-        height: 556
+        x: 2678
+        y: 2
+        width: 248
+        height: 230
       alignment: 9
-      pivot: {x: 0.5022523, y: 0.0059352517}
+      pivot: {x: 0.45362905, y: 0.013695653}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: chain.dashHook_10
       rect:
         serializedVersion: 2
-        x: 2672
-        y: 1396
-        width: 432
-        height: 544
+        x: 482
+        y: 284
+        width: 278
+        height: 208
       alignment: 9
-      pivot: {x: 0.5023148, y: 0.011580883}
+      pivot: {x: 0.42805755, y: 0.012740385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: chain.dashHook_11
       rect:
         serializedVersion: 2
-        x: 3100
-        y: 920
-        width: 496
-        height: 460
+        x: 1264
+        y: 284
+        width: 268
+        height: 204
       alignment: 9
-      pivot: {x: 0.45362905, y: 0.013695653}
+      pivot: {x: 0.44402984, y: 0.012990196}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: chain.dashHook_12
       rect:
         serializedVersion: 2
-        x: 956
-        y: 436
-        width: 556
-        height: 416
+        x: 1536
+        y: 284
+        width: 256
+        height: 202
       alignment: 9
-      pivot: {x: 0.42805755, y: 0.012740385}
+      pivot: {x: 0.43945312, y: 0.008168316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,98 +414,10 @@ TextureImporter:
       name: chain.dashHook_13
       rect:
         serializedVersion: 2
-        x: 2508
-        y: 444
-        width: 552
-        height: 408
-      alignment: 9
-      pivot: {x: 0.442029, y: 0.010539216}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 716789b0c66f89840a90f761263eb323
-      internalID: -85124579
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.dashHook_14
-      rect:
-        serializedVersion: 2
-        x: 3064
-        y: 444
-        width: 536
-        height: 408
-      alignment: 9
-      pivot: {x: 0.44402984, y: 0.012990196}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 344f55a1e4080b64da96875c0162daa2
-      internalID: 488050504
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.dashHook_15
-      rect:
-        serializedVersion: 2
-        x: 504
-        y: 8
-        width: 512
-        height: 404
-      alignment: 9
-      pivot: {x: 0.43945312, y: 0.008168316}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 232437ede85400f47928674e6c30fefc
-      internalID: 1568544001
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.dashHook_16
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 496
-        height: 408
-      alignment: 9
-      pivot: {x: 0.42540324, y: 0.010539216}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 820851c45c5bb5d41afa5e787c91f932
-      internalID: -1791987857
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.dashHook_17
-      rect:
-        serializedVersion: 2
-        x: 1516
-        y: 440
-        width: 496
-        height: 412
+        x: 764
+        y: 284
+        width: 248
+        height: 206
       alignment: 9
       pivot: {x: 0.41330644, y: 0.0080097085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e44b2ba7d3f37a4c9d9d0ffd6b76251
-      internalID: 552295565
+      spriteID: 26d05b43e482e6e4b85bd370b694018c
+      internalID: 2002204680
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.dashHook_18
+      name: chain.dashHook_14
       rect:
         serializedVersion: 2
-        x: 460
-        y: 432
-        width: 492
-        height: 420
+        x: 232
+        y: 284
+        width: 246
+        height: 210
       alignment: 9
       pivot: {x: 0.41666666, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2573833c442f1854c9006431973d567a
-      internalID: 788495099
+      spriteID: a0065f3ea40e8a94e81f900c988a0d01
+      internalID: -1823784473
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.dashHook_19
+      name: chain.dashHook_15
       rect:
         serializedVersion: 2
-        x: 2016
-        y: 440
-        width: 488
-        height: 412
+        x: 1016
+        y: 284
+        width: 244
+        height: 206
       alignment: 9
       pivot: {x: 0.44467214, y: 0.012864077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b8b986b0db57e34795136461339b2a5
-      internalID: -104327962
+      spriteID: 9d1c386f093c590458d1ac984183b084
+      internalID: -648190448
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.dashHook_20
+      name: chain.dashHook_16
       rect:
         serializedVersion: 2
-        x: 1020
-        y: 16
-        width: 492
-        height: 396
+        x: 1796
+        y: 284
+        width: 246
+        height: 198
       alignment: 9
       pivot: {x: 0.4817073, y: 0.010858586}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ed73ff91a65c7214da84bc951de3a2bc
-      internalID: 996666380
+      spriteID: 4a4f3632c9f235f4683f62e45c540732
+      internalID: -405812205
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.dashHook_21
+      name: chain.dashHook_17
       rect:
         serializedVersion: 2
-        x: 1976
-        y: 36
-        width: 488
-        height: 376
+        x: 2278
+        y: 284
+        width: 244
+        height: 188
       alignment: 9
       pivot: {x: 0.51229507, y: 0.016755318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50541d29db71e9a45a9a0c53be1cf6ff
-      internalID: -56927554
+      spriteID: 8adc6d6a646baca4f8bac95c0f2c3c4c
+      internalID: 359576021
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.dashHook_22
+      name: chain.dashHook_18
       rect:
         serializedVersion: 2
-        x: 2468
-        y: 56
-        width: 464
-        height: 356
+        x: 2526
+        y: 284
+        width: 232
+        height: 178
       alignment: 9
       pivot: {x: 0.5409483, y: 0.012078651}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a26bc9208057921439344988c8089c7f
-      internalID: -1388571919
+      spriteID: 694b2bd0b6ff96a42b62d3bec1119dee
+      internalID: 1807833851
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.dashHook_23
+      name: chain.dashHook_19
       rect:
         serializedVersion: 2
-        x: 2936
-        y: 68
-        width: 456
-        height: 344
-      alignment: 9
-      pivot: {x: 0.5482456, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 403a97a426be4a148bb87865fa05e186
-      internalID: -731993087
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.dashHook_24
-      rect:
-        serializedVersion: 2
-        x: 1516
-        y: 24
-        width: 456
-        height: 388
+        x: 2046
+        y: 284
+        width: 228
+        height: 194
       alignment: 9
       pivot: {x: 0.5394737, y: 0.016237114}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3609487f47b6cab4e97c4979d997964b
-      internalID: 1447410600
+      spriteID: 59e10ccb10a67354bb1b80cf48479368
+      internalID: -1328444565
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.dashHook_25
+      name: chain.dashHook_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 416
-        width: 452
-        height: 436
+        x: 2
+        y: 284
+        width: 226
+        height: 218
       alignment: 9
       pivot: {x: 0.53539824, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 635523c8ed2bb8843ba7cfb73ec9eeb1
-      internalID: -1918847916
+      spriteID: 7fa40f73325cbd8408c76b840da55007
+      internalID: -1227402696
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.dashHook_26
+      name: chain.dashHook_21
       rect:
         serializedVersion: 2
-        x: 2644
-        y: 900
-        width: 452
-        height: 480
+        x: 2448
+        y: 2
+        width: 226
+        height: 240
       alignment: 9
       pivot: {x: 0.53539824, y: 0.011041666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe6dadfe7859ded48a5ddc085333b6c5
-      internalID: 1582103161
+      spriteID: c78bf3e92d76f5743ac1550559c0c42a
+      internalID: 270364532
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.dashHook_27
+      name: chain.dashHook_22
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 880
-        width: 448
-        height: 500
-      alignment: 9
-      pivot: {x: 0.5401786, y: 0.0066}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a601005b51906c141929f34b4048e8a6
-      internalID: 1193823062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.dashHook_28
-      rect:
-        serializedVersion: 2
-        x: 876
-        y: 872
-        width: 440
-        height: 508
+        x: 1784
+        y: 2
+        width: 220
+        height: 254
       alignment: 9
       pivot: {x: 0.55227274, y: 0.012401575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8cb53033eb81358448e8e117f359ff80
-      internalID: 491679341
+      spriteID: 599fe09aefb8aea4e857655466f937e7
+      internalID: -721222993
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.dashHook_29
+      name: chain.dashHook_23
       rect:
         serializedVersion: 2
-        x: 452
-        y: 868
-        width: 420
-        height: 512
+        x: 1570
+        y: 2
+        width: 210
+        height: 256
       alignment: 9
       pivot: {x: 0.5809524, y: 0.010351563}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,8 +646,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 415d333378872d148bc56d05810fa6ed
-      internalID: -1239553653
+      spriteID: 33148d71252ff6d4ebc20d4a4ea49426
+      internalID: 1056259031
       vertices: []
       indices: 
       edges: []
@@ -798,23 +679,17 @@ TextureImporter:
       chain.dashHook_10: -1675366563
       chain.dashHook_11: 58861308
       chain.dashHook_12: -593209334
-      chain.dashHook_13: -85124579
-      chain.dashHook_14: 488050504
-      chain.dashHook_15: 1568544001
-      chain.dashHook_16: -1791987857
-      chain.dashHook_17: 552295565
-      chain.dashHook_18: 788495099
-      chain.dashHook_19: -104327962
-      chain.dashHook_20: 996666380
-      chain.dashHook_21: -56927554
-      chain.dashHook_22: -1388571919
-      chain.dashHook_23: -731993087
-      chain.dashHook_24: 1447410600
-      chain.dashHook_25: -1918847916
-      chain.dashHook_26: 1582103161
-      chain.dashHook_27: 1193823062
-      chain.dashHook_28: 491679341
-      chain.dashHook_29: -1239553653
+      chain.dashHook_13: 2002204680
+      chain.dashHook_14: -1823784473
+      chain.dashHook_15: -648190448
+      chain.dashHook_16: -405812205
+      chain.dashHook_17: 359576021
+      chain.dashHook_18: 1807833851
+      chain.dashHook_19: -1328444565
+      chain.dashHook_20: -1227402696
+      chain.dashHook_21: 270364532
+      chain.dashHook_22: -721222993
+      chain.dashHook_23: 1056259031
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

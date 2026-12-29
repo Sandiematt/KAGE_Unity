@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: nichirin.fall_00
       rect:
         serializedVersion: 2
-        x: 900
-        y: 4144
-        width: 512
-        height: 584
+        x: 442
+        y: 742
+        width: 256
+        height: 292
       alignment: 9
       pivot: {x: 0.50390625, y: 0.009075343}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: nichirin.fall_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2100
-        width: 604
-        height: 416
+        x: 270
+        y: 1616
+        width: 302
+        height: 208
       alignment: 9
       pivot: {x: 0.45860928, y: 0.012740385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: nichirin.fall_02
       rect:
         serializedVersion: 2
-        x: 408
-        y: 3568
-        width: 532
-        height: 564
+        x: 206
+        y: 1046
+        width: 266
+        height: 282
       alignment: 9
       pivot: {x: 0.55263156, y: 0.0076241135}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: nichirin.fall_03
       rect:
         serializedVersion: 2
-        x: 428
-        y: 6020
-        width: 436
-        height: 788
+        x: 472
+        y: 2
+        width: 198
+        height: 306
       alignment: 9
-      pivot: {x: 0.74311924, y: 0.0054568527}
+      pivot: {x: 0.8207071, y: -0.05506536}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: nichirin.fall_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5336
-        width: 396
-        height: 612
+        x: 256
+        y: 434
+        width: 222
+        height: 302
       alignment: 9
-      pivot: {x: 0.8207071, y: -0.05506536}
+      pivot: {x: 0.8783784, y: -0.09056292}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: nichirin.fall_05
       rect:
         serializedVersion: 2
-        x: 908
-        y: 5344
-        width: 444
-        height: 604
+        x: 2
+        y: 742
+        width: 236
+        height: 300
       alignment: 9
-      pivot: {x: 0.8783784, y: -0.09056292}
+      pivot: {x: 0.8919492, y: 0.0105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: nichirin.fall_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4732
-        width: 472
-        height: 600
+        x: 482
+        y: 434
+        width: 250
+        height: 300
       alignment: 9
-      pivot: {x: 0.8919492, y: 0.0105}
+      pivot: {x: 0.89, y: 0.008833333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: nichirin.fall_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4136
-        width: 492
-        height: 592
+        x: 2
+        y: 434
+        width: 250
+        height: 304
       alignment: 9
-      pivot: {x: 0.8902439, y: 0.0072635133}
+      pivot: {x: 0.888, y: 0.008717106}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: nichirin.fall_08
       rect:
         serializedVersion: 2
-        x: 480
-        y: 4732
-        width: 500
-        height: 600
+        x: 216
+        y: 2
+        width: 252
+        height: 308
       alignment: 9
-      pivot: {x: 0.89, y: 0.008833333}
+      pivot: {x: 0.88095236, y: 0.010227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: nichirin.fall_09
       rect:
         serializedVersion: 2
-        x: 404
-        y: 5340
-        width: 500
-        height: 608
+        x: 2
+        y: 2
+        width: 210
+        height: 428
       alignment: 9
-      pivot: {x: 0.888, y: 0.008717106}
+      pivot: {x: 0.78333336, y: 0.006191589}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: nichirin.fall_10
       rect:
         serializedVersion: 2
-        x: 868
-        y: 6192
-        width: 504
-        height: 616
+        x: 2
+        y: 1836
+        width: 374
+        height: 202
       alignment: 9
-      pivot: {x: 0.88095236, y: 0.010227272}
+      pivot: {x: 0.21657754, y: 0.008168316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: nichirin.fall_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5952
-        width: 420
-        height: 856
+        x: 2
+        y: 2488
+        width: 358
+        height: 136
       alignment: 9
-      pivot: {x: 0.78333336, y: 0.006191589}
+      pivot: {x: 0.20670392, y: 0.019485295}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: nichirin.fall_12
       rect:
         serializedVersion: 2
-        x: 612
-        y: 2112
-        width: 748
-        height: 404
+        x: 364
+        y: 2488
+        width: 354
+        height: 136
       alignment: 9
-      pivot: {x: 0.21657754, y: 0.008168316}
+      pivot: {x: 0.20903955, y: 0.019485295}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: nichirin.fall_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1400
-        width: 728
-        height: 312
+        x: 2
+        y: 2628
+        width: 352
+        height: 136
       alignment: 9
-      pivot: {x: 0.2032967, y: 0.01698718}
+      pivot: {x: 0.21022727, y: 0.015808824}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: nichirin.fall_14
       rect:
         serializedVersion: 2
-        x: 700
-        y: 560
-        width: 716
-        height: 272
+        x: 2
+        y: 2204
+        width: 348
+        height: 138
       alignment: 9
-      pivot: {x: 0.20670392, y: 0.019485295}
+      pivot: {x: 0.21264368, y: 0.022826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,98 +458,10 @@ TextureImporter:
       name: nichirin.fall_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 280
-        width: 708
-        height: 272
-      alignment: 9
-      pivot: {x: 0.20903955, y: 0.019485295}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 68f2d95c475c2714289d4a03f7eda935
-      internalID: -1925062577
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.fall_16
-      rect:
-        serializedVersion: 2
-        x: 716
-        y: 280
-        width: 704
-        height: 272
-      alignment: 9
-      pivot: {x: 0.21022727, y: 0.015808824}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 197905ea5e3d4954988d9e293d48ee96
-      internalID: 1520869198
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.fall_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 700
-        height: 272
-      alignment: 9
-      pivot: {x: 0.21142857, y: 0.012132353}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1bf7798b06426a341881d9e5184c6944
-      internalID: -921025639
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.fall_18
-      rect:
-        serializedVersion: 2
-        x: 688
-        y: 1120
-        width: 696
-        height: 276
-      alignment: 9
-      pivot: {x: 0.21264368, y: 0.022826087}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d1f6becc953f30d44bed85eb1c06e1f3
-      internalID: 635311941
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.fall_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 836
-        width: 692
-        height: 276
+        x: 354
+        y: 2204
+        width: 346
+        height: 138
       alignment: 9
       pivot: {x: 0.21387284, y: 0.0192029}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 325f23cfa966a3847914c52100632816
-      internalID: -194218154
+      spriteID: a8f15546119d1354890525367c6f900a
+      internalID: -383132316
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_20
+      name: nichirin.fall_16
       rect:
         serializedVersion: 2
-        x: 700
-        y: 836
-        width: 688
-        height: 276
+        x: 352
+        y: 2346
+        width: 344
+        height: 138
       alignment: 9
       pivot: {x: 0.21511628, y: 0.01557971}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3dbb56cd14f8a1439b7d07709bd76ad
-      internalID: -528739616
+      spriteID: 7706fd55b7350ca40923ad134c9b011d
+      internalID: -953774876
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_21
+      name: nichirin.fall_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 556
-        width: 692
-        height: 276
+        x: 2
+        y: 2346
+        width: 346
+        height: 138
       alignment: 9
       pivot: {x: 0.21387284, y: 0.011956521}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 439ffa1e42b5876428f1452552d646f0
-      internalID: 141674303
+      spriteID: 8f90b3c73baf5d24bb1274b36d91bb3e
+      internalID: -770512174
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_22
+      name: nichirin.fall_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1116
-        width: 680
-        height: 280
-      alignment: 9
-      pivot: {x: 0.21764706, y: 0.01892857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6ed440476fba5c84287d6877ebc265c7
-      internalID: 1658772492
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.fall_23
-      rect:
-        serializedVersion: 2
-        x: 736
-        y: 1424
-        width: 660
-        height: 288
+        x: 328
+        y: 2042
+        width: 330
+        height: 144
       alignment: 9
       pivot: {x: 0.22424242, y: 0.011458334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 164e419d3d552c042b08d456005acf01
-      internalID: -1742421756
+      spriteID: 7cf3f57aab5bf4d47b63b6adf3bd2cff
+      internalID: 1996097261
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_24
+      name: nichirin.fall_19
       rect:
         serializedVersion: 2
-        x: 588
-        y: 1780
-        width: 644
-        height: 316
+        x: 2
+        y: 2042
+        width: 322
+        height: 158
       alignment: 9
       pivot: {x: 0.27795032, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da9473f4c4bba644e9430296cf349eda
-      internalID: 1522040751
+      spriteID: c3922b460c25d1541a2f6c3bbcef6969
+      internalID: -1344757614
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_25
+      name: nichirin.fall_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1716
-        width: 580
-        height: 380
+        x: 380
+        y: 1836
+        width: 290
+        height: 190
       alignment: 9
       pivot: {x: 0.3051724, y: 0.011315789}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 469d0e9c675583940b9aa5c8dc27fc89
-      internalID: 1710779663
+      spriteID: 24fe431414545514b8acb7fc05121693
+      internalID: 672244756
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_26
+      name: nichirin.fall_21
       rect:
         serializedVersion: 2
-        x: 484
-        y: 2568
-        width: 528
-        height: 432
+        x: 2
+        y: 1616
+        width: 264
+        height: 216
       alignment: 9
       pivot: {x: 0.3560606, y: 0.007638889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2322ceb64c415543917b3075469e231
-      internalID: -1732894434
+      spriteID: f7fb056ab77e4444c950289222c47f59
+      internalID: 2093605574
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_27
+      name: nichirin.fall_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2520
-        width: 476
-        height: 480
-      alignment: 9
-      pivot: {x: 0.42857143, y: 0.006875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2eb7fb78e26737c488da7620333dc27a
-      internalID: 688896879
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.fall_28
-      rect:
-        serializedVersion: 2
-        x: 820
-        y: 3036
-        width: 412
-        height: 520
+        x: 414
+        y: 1336
+        width: 206
+        height: 260
       alignment: 9
       pivot: {x: 0.5145631, y: 0.010192308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c363e0a0896f4449ac6f6600c5ef879
-      internalID: 1908288938
+      spriteID: 35fb9309d9d7a074abeeb9de204bd4a1
+      internalID: -648395590
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_29
+      name: nichirin.fall_23
       rect:
         serializedVersion: 2
-        x: 416
-        y: 3016
-        width: 400
-        height: 540
+        x: 210
+        y: 1336
+        width: 200
+        height: 270
       alignment: 9
       pivot: {x: 0.55, y: 0.007962963}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a405890be50885a4fba2f1d34d32d8c6
-      internalID: 1649118819
+      spriteID: befb82fdb3d99cd4385f76cb97cc7b86
+      internalID: -1027095070
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_30
+      name: nichirin.fall_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3004
-        width: 408
-        height: 552
+        x: 2
+        y: 1336
+        width: 204
+        height: 276
       alignment: 9
       pivot: {x: 0.5514706, y: 0.00960145}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 704ff1248eb3d57488e9007e3cd5332b
-      internalID: -1978089136
+      spriteID: 27a4d3b587a303c48b833d82543199e7
+      internalID: 1839848271
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_31
+      name: nichirin.fall_25
       rect:
         serializedVersion: 2
-        x: 944
-        y: 3572
-        width: 404
-        height: 560
+        x: 476
+        y: 1046
+        width: 202
+        height: 280
       alignment: 9
       pivot: {x: 0.5693069, y: 0.009464285}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d9953e9056602648b14fc565bc743a7
-      internalID: -1406913056
+      spriteID: c87e72383c243114a88a940db85c2076
+      internalID: -1917822834
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_32
+      name: nichirin.fall_26
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3560
-        width: 400
-        height: 572
+        x: 2
+        y: 1046
+        width: 200
+        height: 286
       alignment: 9
       pivot: {x: 0.5925, y: 0.009265734}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 243915fd0d2a4814ab77caa19e742c42
-      internalID: -527694671
+      spriteID: fb4a0352c42a38e408d7c54b78de9776
+      internalID: 551014608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.fall_33
+      name: nichirin.fall_27
       rect:
         serializedVersion: 2
-        x: 500
-        y: 4140
-        width: 396
-        height: 588
-      alignment: 9
-      pivot: {x: 0.6136364, y: 0.009013605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 94a739367be52a9469dddcf63246076e
-      internalID: 1235083711
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.fall_34
-      rect:
-        serializedVersion: 2
-        x: 984
-        y: 4732
-        width: 392
-        height: 600
+        x: 242
+        y: 742
+        width: 196
+        height: 300
       alignment: 9
       pivot: {x: 0.6352041, y: 0.0071666664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,8 +734,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d86e189b6855984f8c1b719e76002e4
-      internalID: -867657384
+      spriteID: 94dd523b3d029a94e83724f0cf5e8003
+      internalID: 851617628
       vertices: []
       indices: 
       edges: []
@@ -910,26 +769,19 @@ TextureImporter:
       nichirin.fall_12: -824109643
       nichirin.fall_13: -1191530919
       nichirin.fall_14: 1785488113
-      nichirin.fall_15: -1925062577
-      nichirin.fall_16: 1520869198
-      nichirin.fall_17: -921025639
-      nichirin.fall_18: 635311941
-      nichirin.fall_19: -194218154
-      nichirin.fall_20: -528739616
-      nichirin.fall_21: 141674303
-      nichirin.fall_22: 1658772492
-      nichirin.fall_23: -1742421756
-      nichirin.fall_24: 1522040751
-      nichirin.fall_25: 1710779663
-      nichirin.fall_26: -1732894434
-      nichirin.fall_27: 688896879
-      nichirin.fall_28: 1908288938
-      nichirin.fall_29: 1649118819
-      nichirin.fall_30: -1978089136
-      nichirin.fall_31: -1406913056
-      nichirin.fall_32: -527694671
-      nichirin.fall_33: 1235083711
-      nichirin.fall_34: -867657384
+      nichirin.fall_15: -383132316
+      nichirin.fall_16: -953774876
+      nichirin.fall_17: -770512174
+      nichirin.fall_18: 1996097261
+      nichirin.fall_19: -1344757614
+      nichirin.fall_20: 672244756
+      nichirin.fall_21: 2093605574
+      nichirin.fall_22: -648395590
+      nichirin.fall_23: -1027095070
+      nichirin.fall_24: 1839848271
+      nichirin.fall_25: -1917822834
+      nichirin.fall_26: 551014608
+      nichirin.fall_27: 851617628
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

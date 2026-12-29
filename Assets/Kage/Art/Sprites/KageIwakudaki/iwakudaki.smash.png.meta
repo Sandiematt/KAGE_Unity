@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: iwakudaki.smash_00
       rect:
         serializedVersion: 2
-        x: 1372
-        y: 1452
-        width: 428
-        height: 384
+        x: 976
+        y: 796
+        width: 214
+        height: 192
       alignment: 9
       pivot: {x: 0.5257009, y: 0.009895833}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: iwakudaki.smash_01
       rect:
         serializedVersion: 2
-        x: 924
-        y: 1436
-        width: 444
-        height: 400
+        x: 466
+        y: 796
+        width: 222
+        height: 200
       alignment: 9
       pivot: {x: 0.5067568, y: 0.012}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: iwakudaki.smash_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1428
-        width: 456
-        height: 408
+        x: 2
+        y: 796
+        width: 228
+        height: 204
       alignment: 9
       pivot: {x: 0.50438595, y: 0.014215686}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: iwakudaki.smash_03
       rect:
         serializedVersion: 2
-        x: 464
-        y: 1428
-        width: 456
-        height: 408
+        x: 234
+        y: 796
+        width: 228
+        height: 204
       alignment: 9
       pivot: {x: 0.50438595, y: 0.009313726}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: iwakudaki.smash_04
       rect:
         serializedVersion: 2
-        x: 1380
-        y: 1872
-        width: 440
-        height: 416
+        x: 696
+        y: 568
+        width: 220
+        height: 208
       alignment: 9
       pivot: {x: 0.55, y: 0.0067307693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: iwakudaki.smash_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1840
-        width: 428
-        height: 448
+        x: 2
+        y: 568
+        width: 214
+        height: 224
       alignment: 9
       pivot: {x: 0.5911215, y: 0.008482143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: iwakudaki.smash_06
       rect:
         serializedVersion: 2
-        x: 1468
-        y: 2852
-        width: 444
-        height: 560
+        x: 740
+        y: 2
+        width: 222
+        height: 280
       alignment: 9
       pivot: {x: 0.6621622, y: 0.010357142}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: iwakudaki.smash_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2840
-        width: 468
-        height: 572
+        x: 250
+        y: 2
+        width: 234
+        height: 286
       alignment: 9
       pivot: {x: 0.64102566, y: 0.004895105}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +304,10 @@ TextureImporter:
       name: iwakudaki.smash_08
       rect:
         serializedVersion: 2
-        x: 476
-        y: 2840
-        width: 488
-        height: 572
+        x: 2
+        y: 2
+        width: 244
+        height: 286
       alignment: 9
       pivot: {x: 0.6331967, y: 0.0083916085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,10 +326,10 @@ TextureImporter:
       name: iwakudaki.smash_09
       rect:
         serializedVersion: 2
-        x: 968
-        y: 2848
-        width: 496
-        height: 564
+        x: 488
+        y: 2
+        width: 248
+        height: 282
       alignment: 9
       pivot: {x: 0.6310484, y: 0.0067375884}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,10 +348,10 @@ TextureImporter:
       name: iwakudaki.smash_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2292
-        width: 488
-        height: 544
+        x: 2
+        y: 292
+        width: 244
+        height: 272
       alignment: 9
       pivot: {x: 0.625, y: 0.010661765}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -357,10 +370,10 @@ TextureImporter:
       name: iwakudaki.smash_11
       rect:
         serializedVersion: 2
-        x: 496
-        y: 2292
-        width: 484
-        height: 544
+        x: 250
+        y: 292
+        width: 242
+        height: 272
       alignment: 9
       pivot: {x: 0.63429755, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -379,10 +392,10 @@ TextureImporter:
       name: iwakudaki.smash_12
       rect:
         serializedVersion: 2
-        x: 1916
-        y: 2856
-        width: 484
-        height: 556
+        x: 966
+        y: 2
+        width: 242
+        height: 278
       alignment: 9
       pivot: {x: 0.6404959, y: 0.0068345326}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -401,10 +414,10 @@ TextureImporter:
       name: iwakudaki.smash_13
       rect:
         serializedVersion: 2
-        x: 984
-        y: 2308
-        width: 476
-        height: 528
+        x: 496
+        y: 292
+        width: 238
+        height: 264
       alignment: 9
       pivot: {x: 0.6386555, y: 0.0053030304}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -423,10 +436,10 @@ TextureImporter:
       name: iwakudaki.smash_14
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 2340
-        width: 560
-        height: 496
+        x: 738
+        y: 292
+        width: 280
+        height: 248
       alignment: 9
       pivot: {x: 0.50535715, y: 0.009677419}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -445,10 +458,10 @@ TextureImporter:
       name: iwakudaki.smash_15
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 1876
-        width: 612
-        height: 412
+        x: 920
+        y: 568
+        width: 306
+        height: 206
       alignment: 9
       pivot: {x: 0.4117647, y: 0.011650485}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -467,10 +480,10 @@ TextureImporter:
       name: iwakudaki.smash_16
       rect:
         serializedVersion: 2
-        x: 436
-        y: 692
-        width: 604
-        height: 348
+        x: 2
+        y: 1198
+        width: 302
+        height: 174
       alignment: 9
       pivot: {x: 0.35596028, y: 0.013793103}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -489,10 +502,10 @@ TextureImporter:
       name: iwakudaki.smash_17
       rect:
         serializedVersion: 2
-        x: 1616
-        y: 704
-        width: 552
-        height: 336
+        x: 882
+        y: 1198
+        width: 276
+        height: 168
       alignment: 9
       pivot: {x: 0.3152174, y: 0.011309524}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -511,10 +524,10 @@ TextureImporter:
       name: iwakudaki.smash_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 324
-        width: 520
-        height: 336
+        x: 2
+        y: 1376
+        width: 260
+        height: 168
       alignment: 9
       pivot: {x: 0.29423076, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -533,10 +546,10 @@ TextureImporter:
       name: iwakudaki.smash_19
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 336
-        width: 524
-        height: 324
+        x: 536
+        y: 1376
+        width: 262
+        height: 162
       alignment: 9
       pivot: {x: 0.29961833, y: 0.06419753}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84f5034b53271b642bcccde3de0f9519
-      internalID: 700247330
+      spriteID: 202aeb116b3b6d24390864fc105b82d6
+      internalID: -576143902
       vertices: []
       indices: 
       edges: []
@@ -555,10 +568,10 @@ TextureImporter:
       name: iwakudaki.smash_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 524
-        height: 316
+        x: 802
+        y: 1376
+        width: 262
+        height: 158
       alignment: 9
       pivot: {x: 0.3053435, y: 0.06898734}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,8 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d136d45cd8079af4b817df6a2c7811c9
-      internalID: -1887691551
+      spriteID: ca0e232817f735d4eb0335ff138672bd
+      internalID: -860879654
       vertices: []
       indices: 
       edges: []
@@ -577,10 +590,10 @@ TextureImporter:
       name: iwakudaki.smash_21
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 8
-        width: 520
-        height: 312
+        x: 532
+        y: 1548
+        width: 260
+        height: 156
       alignment: 9
       pivot: {x: 0.30961537, y: 0.0698718}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,8 +602,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2d3142487a83e3243a634abadc634093
-      internalID: -962426161
+      spriteID: 854f5dbaa6769a14b9b01988e545545d
+      internalID: 578750563
       vertices: []
       indices: 
       edges: []
@@ -599,10 +612,10 @@ TextureImporter:
       name: iwakudaki.smash_22
       rect:
         serializedVersion: 2
-        x: 532
-        y: 4
-        width: 520
-        height: 316
+        x: 268
+        y: 1548
+        width: 260
+        height: 158
       alignment: 9
       pivot: {x: 0.30576923, y: 0.07531646}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d1d39f6f1dabeec4bb0391b9d2f09739
-      internalID: 1075097018
+      spriteID: 9068b8c85c639dd41af344103006f836
+      internalID: 2016026654
       vertices: []
       indices: 
       edges: []
@@ -621,10 +634,10 @@ TextureImporter:
       name: iwakudaki.smash_23
       rect:
         serializedVersion: 2
-        x: 1056
-        y: 4
-        width: 524
-        height: 316
+        x: 2
+        y: 1548
+        width: 262
+        height: 158
       alignment: 9
       pivot: {x: 0.3053435, y: 0.0721519}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,8 +646,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f66d972362718a44a8c403f75228169
-      internalID: -708684427
+      spriteID: aafcfdeb8ae38794dad595aa2dfb97a5
+      internalID: 436789553
       vertices: []
       indices: 
       edges: []
@@ -643,10 +656,10 @@ TextureImporter:
       name: iwakudaki.smash_24
       rect:
         serializedVersion: 2
-        x: 1624
-        y: 336
-        width: 532
-        height: 324
+        x: 266
+        y: 1376
+        width: 266
+        height: 162
       alignment: 9
       pivot: {x: 0.31203008, y: 0.05185185}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +668,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4dea050d2040267428a8956f80afd3df
-      internalID: -1442126316
+      spriteID: d073f099725ff7a4ab91775ee7baf582
+      internalID: 459359202
       vertices: []
       indices: 
       edges: []
@@ -665,10 +678,10 @@ TextureImporter:
       name: iwakudaki.smash_25
       rect:
         serializedVersion: 2
-        x: 528
-        y: 324
-        width: 564
-        height: 336
+        x: 596
+        y: 1198
+        width: 282
+        height: 168
       alignment: 9
       pivot: {x: 0.31560284, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,8 +690,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c883d67ef51f9074c84a167104ca440b
-      internalID: -749805393
+      spriteID: 5a0d682f324d2614287a37f89785e1a5
+      internalID: -485303295
       vertices: []
       indices: 
       edges: []
@@ -687,10 +700,10 @@ TextureImporter:
       name: iwakudaki.smash_26
       rect:
         serializedVersion: 2
-        x: 1044
-        y: 696
-        width: 568
-        height: 344
+        x: 308
+        y: 1198
+        width: 284
+        height: 172
       alignment: 9
       pivot: {x: 0.32042253, y: 0.008139535}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,8 +712,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 12787261a1fb5ab4e95d71f0da627267
-      internalID: -1355316228
+      spriteID: 00a775b60db27164d9d223b8066f28c8
+      internalID: -1768636343
       vertices: []
       indices: 
       edges: []
@@ -709,10 +722,10 @@ TextureImporter:
       name: iwakudaki.smash_27
       rect:
         serializedVersion: 2
-        x: 1804
-        y: 1452
-        width: 560
-        height: 384
+        x: 692
+        y: 796
+        width: 280
+        height: 192
       alignment: 9
       pivot: {x: 0.33571428, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,8 +734,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a23f7c036bf9f434f9398c2ae56e26ae
-      internalID: 533628545
+      spriteID: 8196fc6b40de752408b58df8a0475f26
+      internalID: -817175530
       vertices: []
       indices: 
       edges: []
@@ -731,10 +744,10 @@ TextureImporter:
       name: iwakudaki.smash_28
       rect:
         serializedVersion: 2
-        x: 436
-        y: 1844
-        width: 528
-        height: 444
+        x: 220
+        y: 568
+        width: 264
+        height: 222
       alignment: 9
       pivot: {x: 0.36742425, y: 0.013063063}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,8 +756,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a54cfb39f302554e9d71f6bc73d910f
-      internalID: -1720234204
+      spriteID: cff387e28313b1a4abc244ae45cf3d2e
+      internalID: -2121911790
       vertices: []
       indices: 
       edges: []
@@ -753,10 +766,10 @@ TextureImporter:
       name: iwakudaki.smash_29
       rect:
         serializedVersion: 2
-        x: 2028
-        y: 2376
-        width: 412
-        height: 460
+        x: 1022
+        y: 292
+        width: 206
+        height: 230
       alignment: 9
       pivot: {x: 0.49029127, y: 0.0060869567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,8 +778,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9957296c809d709439a5970cdf8094bc
-      internalID: -280206513
+      spriteID: f8af9216f74cec941b8783471b1a023b
+      internalID: -1473822424
       vertices: []
       indices: 
       edges: []
@@ -775,10 +788,10 @@ TextureImporter:
       name: iwakudaki.smash_30
       rect:
         serializedVersion: 2
-        x: 968
-        y: 1848
-        width: 408
-        height: 440
+        x: 488
+        y: 568
+        width: 204
+        height: 220
       alignment: 9
       pivot: {x: 0.5122549, y: 0.010909091}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,8 +800,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d54baa8fb09baa4d8330bfe8cbf4f4d
-      internalID: 471288150
+      spriteID: 98c411c5043712043b89462164b99aed
+      internalID: -1321832996
       vertices: []
       indices: 
       edges: []
@@ -797,10 +810,10 @@ TextureImporter:
       name: iwakudaki.smash_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1044
-        width: 452
-        height: 380
+        x: 234
+        y: 1004
+        width: 226
+        height: 190
       alignment: 9
       pivot: {x: 0.47345132, y: 0.012631579}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8e84d40c5b1e4364995d8e594bb70edf
-      internalID: 1673922292
+      spriteID: 1cd88a2157e52494ba99132302d0db46
+      internalID: -100076937
       vertices: []
       indices: 
       edges: []
@@ -819,10 +832,10 @@ TextureImporter:
       name: iwakudaki.smash_32
       rect:
         serializedVersion: 2
-        x: 460
-        y: 1044
-        width: 456
-        height: 380
+        x: 2
+        y: 1004
+        width: 228
+        height: 190
       alignment: 9
       pivot: {x: 0.4758772, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,8 +844,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2987de63d6d1ce4397d6356432b2a05
-      internalID: 186790558
+      spriteID: f833dcda2b99f294cb5822ab82dcb2c9
+      internalID: -881415131
       vertices: []
       indices: 
       edges: []
@@ -841,10 +854,10 @@ TextureImporter:
       name: iwakudaki.smash_33
       rect:
         serializedVersion: 2
-        x: 920
-        y: 1044
-        width: 452
-        height: 380
+        x: 464
+        y: 1004
+        width: 226
+        height: 190
       alignment: 9
       pivot: {x: 0.48230088, y: 0.015263158}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,8 +866,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d7faccb7b16d824bb4fc6e8ca47a31b
-      internalID: -1691143828
+      spriteID: a24a60b147a87b84998c505e83205cd7
+      internalID: 1914324643
       vertices: []
       indices: 
       edges: []
@@ -863,10 +876,10 @@ TextureImporter:
       name: iwakudaki.smash_34
       rect:
         serializedVersion: 2
-        x: 1376
-        y: 1044
-        width: 448
-        height: 380
+        x: 694
+        y: 1004
+        width: 224
+        height: 190
       alignment: 9
       pivot: {x: 0.49107143, y: 0.015263158}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,8 +888,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 689e1cd99cbf6e54f8b368039df5bc14
-      internalID: -2065797219
+      spriteID: 9548b5e0ab2419c44a8128e6b3e51eeb
+      internalID: -1442760688
       vertices: []
       indices: 
       edges: []
@@ -885,32 +898,10 @@ TextureImporter:
       name: iwakudaki.smash_35
       rect:
         serializedVersion: 2
-        x: 1828
-        y: 1048
-        width: 436
-        height: 376
-      alignment: 9
-      pivot: {x: 0.5114679, y: 0.0074468087}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 13dc2b914cb9d0245a0430f519531c3e
-      internalID: 1044143441
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.smash_36
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 664
-        width: 428
-        height: 376
+        x: 922
+        y: 1004
+        width: 214
+        height: 188
       alignment: 9
       pivot: {x: 0.52803737, y: 0.012765957}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,8 +910,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 51b466e3430afc448942c4d58ec83af4
-      internalID: -642439859
+      spriteID: 987c352e51609e042997a80665f45fc5
+      internalID: 1893388188
       vertices: []
       indices: 
       edges: []
@@ -958,24 +949,23 @@ TextureImporter:
       iwakudaki.smash_16: -1086785081
       iwakudaki.smash_17: 1670493435
       iwakudaki.smash_18: -1708457509
-      iwakudaki.smash_19: 700247330
-      iwakudaki.smash_20: -1887691551
-      iwakudaki.smash_21: -962426161
-      iwakudaki.smash_22: 1075097018
-      iwakudaki.smash_23: -708684427
-      iwakudaki.smash_24: -1442126316
-      iwakudaki.smash_25: -749805393
-      iwakudaki.smash_26: -1355316228
-      iwakudaki.smash_27: 533628545
-      iwakudaki.smash_28: -1720234204
-      iwakudaki.smash_29: -280206513
-      iwakudaki.smash_30: 471288150
-      iwakudaki.smash_31: 1673922292
-      iwakudaki.smash_32: 186790558
-      iwakudaki.smash_33: -1691143828
-      iwakudaki.smash_34: -2065797219
-      iwakudaki.smash_35: 1044143441
-      iwakudaki.smash_36: -642439859
+      iwakudaki.smash_19: -576143902
+      iwakudaki.smash_20: -860879654
+      iwakudaki.smash_21: 578750563
+      iwakudaki.smash_22: 2016026654
+      iwakudaki.smash_23: 436789553
+      iwakudaki.smash_24: 459359202
+      iwakudaki.smash_25: -485303295
+      iwakudaki.smash_26: -1768636343
+      iwakudaki.smash_27: -817175530
+      iwakudaki.smash_28: -2121911790
+      iwakudaki.smash_29: -1473822424
+      iwakudaki.smash_30: -1321832996
+      iwakudaki.smash_31: -100076937
+      iwakudaki.smash_32: -881415131
+      iwakudaki.smash_33: 1914324643
+      iwakudaki.smash_34: -1442760688
+      iwakudaki.smash_35: 1893388188
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

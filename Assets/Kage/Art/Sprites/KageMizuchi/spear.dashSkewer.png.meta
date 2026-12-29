@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: spear.dashSkewer_00
       rect:
         serializedVersion: 2
-        x: 1032
-        y: 2416
-        width: 476
-        height: 480
+        x: 520
+        y: 2
+        width: 238
+        height: 240
       alignment: 9
       pivot: {x: 0.5546219, y: 0.011041666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: spear.dashSkewer_01
       rect:
         serializedVersion: 2
-        x: 2056
-        y: 2428
-        width: 496
-        height: 468
+        x: 762
+        y: 2
+        width: 248
+        height: 234
       alignment: 9
       pivot: {x: 0.48387095, y: 0.011324787}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: spear.dashSkewer_02
       rect:
         serializedVersion: 2
-        x: 1200
-        y: 1944
-        width: 516
-        height: 436
+        x: 604
+        y: 262
+        width: 258
+        height: 218
       alignment: 9
       pivot: {x: 0.48255813, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: spear.dashSkewer_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1496
-        width: 520
-        height: 416
+        x: 338
+        y: 498
+        width: 320
+        height: 202
       alignment: 9
-      pivot: {x: 0.51346153, y: 0.012740385}
+      pivot: {x: 0.378125, y: 0.010643564}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: spear.dashSkewer_04
       rect:
         serializedVersion: 2
-        x: 1196
-        y: 1508
-        width: 640
-        height: 404
+        x: 662
+        y: 498
+        width: 382
+        height: 194
       alignment: 9
-      pivot: {x: 0.378125, y: 0.010643564}
+      pivot: {x: 0.32984293, y: 0.008505154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: spear.dashSkewer_05
       rect:
         serializedVersion: 2
-        x: 1840
-        y: 1524
-        width: 764
-        height: 388
+        x: 770
+        y: 900
+        width: 408
+        height: 182
       alignment: 9
-      pivot: {x: 0.32984293, y: 0.008505154}
+      pivot: {x: 0.28921568, y: 0.011813187}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: spear.dashSkewer_06
       rect:
         serializedVersion: 2
-        x: 1540
-        y: 744
-        width: 816
-        height: 364
+        x: 388
+        y: 900
+        width: 378
+        height: 184
       alignment: 9
-      pivot: {x: 0.28921568, y: 0.011813187}
+      pivot: {x: 0.22354497, y: 0.014402173}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: spear.dashSkewer_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 372
-        width: 780
-        height: 364
+        x: 366
+        y: 706
+        width: 380
+        height: 186
       alignment: 9
-      pivot: {x: 0.25128207, y: 0.01456044}
+      pivot: {x: 0.2236842, y: 0.016935484}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: spear.dashSkewer_08
       rect:
         serializedVersion: 2
-        x: 1492
-        y: 1124
-        width: 756
-        height: 368
+        x: 750
+        y: 706
+        width: 382
+        height: 184
       alignment: 9
-      pivot: {x: 0.22354497, y: 0.014402173}
+      pivot: {x: 0.2225131, y: 0.011684783}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: spear.dashSkewer_09
       rect:
         serializedVersion: 2
-        x: 728
-        y: 1120
-        width: 760
-        height: 372
+        x: 2
+        y: 900
+        width: 382
+        height: 184
       alignment: 9
-      pivot: {x: 0.2236842, y: 0.016935484}
+      pivot: {x: 0.2225131, y: 0.017119566}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: spear.dashSkewer_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 740
-        width: 764
-        height: 368
+        x: 2
+        y: 1088
+        width: 384
+        height: 182
       alignment: 9
-      pivot: {x: 0.2225131, y: 0.011684783}
+      pivot: {x: 0.22135417, y: 0.009065934}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,20 +370,20 @@ TextureImporter:
       name: spear.dashSkewer_11
       rect:
         serializedVersion: 2
-        x: 772
-        y: 740
-        width: 764
-        height: 368
+        x: 390
+        y: 1088
+        width: 384
+        height: 182
       alignment: 9
-      pivot: {x: 0.2225131, y: 0.017119566}
+      pivot: {x: 0.22135417, y: 0.011813187}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80351f7ad3812704d937dc4363c5efeb
-      internalID: -1171370262
+      spriteID: 8dc3bebaf79174543849501880ab84ac
+      internalID: -283102992
       vertices: []
       indices: 
       edges: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: spear.dashSkewer_12
       rect:
         serializedVersion: 2
-        x: 788
-        y: 372
-        width: 768
-        height: 364
-      alignment: 9
-      pivot: {x: 0.22135417, y: 0.009065934}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e96c603d5a997414199201c952f18370
-      internalID: 1803476859
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.dashSkewer_13
-      rect:
-        serializedVersion: 2
-        x: 1560
-        y: 372
-        width: 768
-        height: 364
-      alignment: 9
-      pivot: {x: 0.22135417, y: 0.011813187}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 76cea4b4ba9bc1b4a98d5188e8b0f048
-      internalID: 1958739788
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.dashSkewer_14
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 768
-        height: 364
-      alignment: 9
-      pivot: {x: 0.22135417, y: 0.011813187}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 399680af09658584fb691edac443b81b
-      internalID: 1717598584
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.dashSkewer_15
-      rect:
-        serializedVersion: 2
-        x: 776
-        y: 4
-        width: 768
-        height: 364
+        x: 778
+        y: 1088
+        width: 384
+        height: 182
       alignment: 9
       pivot: {x: 0.22135417, y: 0.01456044}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,42 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4465f6076cdfffa4989831a4a0164999
-      internalID: -1103368403
+      spriteID: 898c8e9e4d5302441bdeb912f15f25d1
+      internalID: -1331781386
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.dashSkewer_16
+      name: spear.dashSkewer_13
       rect:
         serializedVersion: 2
-        x: 1548
-        y: 4
-        width: 756
-        height: 364
-      alignment: 9
-      pivot: {x: 0.22883599, y: 0.009065934}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5985e73452d8f744fbf713f562dbd346
-      internalID: 1881135097
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.dashSkewer_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1112
-        width: 720
-        height: 380
+        x: 2
+        y: 706
+        width: 360
+        height: 190
       alignment: 9
       pivot: {x: 0.27083334, y: 0.0086842105}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0135c57d28e2fed4080877abacda7a7e
-      internalID: -1331581336
+      spriteID: 94d393d49bc39a8429d86344c4e70587
+      internalID: 1078481018
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.dashSkewer_18
+      name: spear.dashSkewer_14
       rect:
         serializedVersion: 2
-        x: 528
-        y: 1504
-        width: 664
-        height: 408
+        x: 2
+        y: 498
+        width: 332
+        height: 204
       alignment: 9
       pivot: {x: 0.32680723, y: 0.010539216}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfe5312bae0bdd04ca63544774a675df
-      internalID: 1799535645
+      spriteID: 3dcae7028a368e34ab0780e14058fdb1
+      internalID: -1963251567
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.dashSkewer_19
+      name: spear.dashSkewer_15
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 1956
-        width: 648
-        height: 424
+        x: 866
+        y: 262
+        width: 324
+        height: 212
       alignment: 9
       pivot: {x: 0.38734567, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1287eb877e30e444ba7cf8cd591a2ca0
-      internalID: -1984694592
+      spriteID: c9fb48c1f98dee447877f0764720a20d
+      internalID: 113653220
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.dashSkewer_20
+      name: spear.dashSkewer_16
       rect:
         serializedVersion: 2
-        x: 572
-        y: 1940
-        width: 624
-        height: 440
+        x: 288
+        y: 262
+        width: 312
+        height: 220
       alignment: 9
       pivot: {x: 0.43910256, y: 0.014318182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05517cff61a05204b9e994e2fc915191
-      internalID: 1092183454
+      spriteID: 69cf7bf68d1ddec48a2a52820434e881
+      internalID: 1636753070
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.dashSkewer_21
+      name: spear.dashSkewer_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1916
-        width: 564
-        height: 464
+        x: 2
+        y: 262
+        width: 282
+        height: 232
       alignment: 9
       pivot: {x: 0.45921987, y: 0.011422413}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8457009f3796e1e4eb494cc4f565a2c4
-      internalID: -1755018894
+      spriteID: 15488ae2b33a052498d9988602bcc1b2
+      internalID: 56307483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.dashSkewer_22
+      name: spear.dashSkewer_18
       rect:
         serializedVersion: 2
-        x: 1512
-        y: 2416
-        width: 540
-        height: 480
-      alignment: 9
-      pivot: {x: 0.48333332, y: 0.006875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 994f1344bc757774f80c53f3dd51b723
-      internalID: -60104
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.dashSkewer_23
-      rect:
-        serializedVersion: 2
-        x: 504
-        y: 2396
-        width: 524
-        height: 500
+        x: 254
+        y: 2
+        width: 262
+        height: 250
       alignment: 9
       pivot: {x: 0.509542, y: 0.0086}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1545425952dcc9d4594466e716993429
-      internalID: 1440944008
+      spriteID: 691ec10841a113942a2abe60e8fa6d3d
+      internalID: 1906251950
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.dashSkewer_24
+      name: spear.dashSkewer_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2384
-        width: 496
-        height: 512
+        x: 2
+        y: 2
+        width: 248
+        height: 256
       alignment: 9
       pivot: {x: 0.5483871, y: 0.012304688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d56881676f8dba24db1463be299b275c
-      internalID: 186819892
+      spriteID: 468b023adf32d2244aec46c0a06020c6
+      internalID: -630995273
       vertices: []
       indices: 
       edges: []
@@ -686,20 +589,15 @@ TextureImporter:
       spear.dashSkewer_08: -2138928383
       spear.dashSkewer_09: -2105649275
       spear.dashSkewer_10: -583192058
-      spear.dashSkewer_11: -1171370262
-      spear.dashSkewer_12: 1803476859
-      spear.dashSkewer_13: 1958739788
-      spear.dashSkewer_14: 1717598584
-      spear.dashSkewer_15: -1103368403
-      spear.dashSkewer_16: 1881135097
-      spear.dashSkewer_17: -1331581336
-      spear.dashSkewer_18: 1799535645
-      spear.dashSkewer_19: -1984694592
-      spear.dashSkewer_20: 1092183454
-      spear.dashSkewer_21: -1755018894
-      spear.dashSkewer_22: -60104
-      spear.dashSkewer_23: 1440944008
-      spear.dashSkewer_24: 186819892
+      spear.dashSkewer_11: -283102992
+      spear.dashSkewer_12: -1331781386
+      spear.dashSkewer_13: 1078481018
+      spear.dashSkewer_14: -1963251567
+      spear.dashSkewer_15: 113653220
+      spear.dashSkewer_16: 1636753070
+      spear.dashSkewer_17: 56307483
+      spear.dashSkewer_18: 1906251950
+      spear.dashSkewer_19: -630995273
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

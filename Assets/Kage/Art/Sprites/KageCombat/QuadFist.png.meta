@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: QuadFist_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1864
-        width: 456
-        height: 472
+        x: 2
+        y: 2
+        width: 228
+        height: 236
       alignment: 9
       pivot: {x: 0.6052632, y: 0.006779661}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: QuadFist_01
       rect:
         serializedVersion: 2
-        x: 3404
-        y: 468
-        width: 440
-        height: 456
+        x: 2
+        y: 712
+        width: 220
+        height: 228
       alignment: 9
       pivot: {x: 0.6181818, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: QuadFist_02
       rect:
         serializedVersion: 2
-        x: 2544
-        y: 12
-        width: 428
-        height: 448
+        x: 1512
+        y: 712
+        width: 210
+        height: 224
       alignment: 9
-      pivot: {x: 0.6214953, y: 0.011607143}
+      pivot: {x: 0.62142855, y: 0.013839286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: QuadFist_03
       rect:
         serializedVersion: 2
-        x: 2976
-        y: 12
-        width: 420
-        height: 448
+        x: 1726
+        y: 712
+        width: 206
+        height: 224
       alignment: 9
-      pivot: {x: 0.62142855, y: 0.013839286}
+      pivot: {x: 0.6140777, y: 0.011607143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: QuadFist_04
       rect:
         serializedVersion: 2
-        x: 3400
-        y: 12
-        width: 412
-        height: 448
+        x: 1936
+        y: 712
+        width: 204
+        height: 224
       alignment: 9
-      pivot: {x: 0.6140777, y: 0.011607143}
+      pivot: {x: 0.60784316, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: QuadFist_05
       rect:
         serializedVersion: 2
-        x: 3816
-        y: 12
-        width: 408
-        height: 448
+        x: 2144
+        y: 712
+        width: 202
+        height: 224
       alignment: 9
-      pivot: {x: 0.60784316, y: 0.009375}
+      pivot: {x: 0.6113861, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: QuadFist_06
       rect:
         serializedVersion: 2
-        x: 4228
-        y: 12
-        width: 404
-        height: 448
+        x: 1100
+        y: 712
+        width: 202
+        height: 226
       alignment: 9
-      pivot: {x: 0.6113861, y: 0.007142857}
+      pivot: {x: 0.60643566, y: 0.013716814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: QuadFist_07
       rect:
         serializedVersion: 2
-        x: 880
-        y: 8
-        width: 404
-        height: 452
+        x: 1306
+        y: 712
+        width: 202
+        height: 226
       alignment: 9
-      pivot: {x: 0.6089109, y: 0.013716814}
+      pivot: {x: 0.6089109, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: QuadFist_08
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 8
-        width: 404
-        height: 452
+        x: 668
+        y: 712
+        width: 206
+        height: 228
       alignment: 9
-      pivot: {x: 0.60643566, y: 0.013716814}
+      pivot: {x: 0.61650485, y: 0.007017544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: QuadFist_09
       rect:
         serializedVersion: 2
-        x: 1696
-        y: 8
-        width: 404
-        height: 452
+        x: 2
+        y: 478
+        width: 210
+        height: 230
       alignment: 9
-      pivot: {x: 0.6089109, y: 0.009292035}
+      pivot: {x: 0.63095236, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: QuadFist_10
       rect:
         serializedVersion: 2
-        x: 3848
-        y: 468
-        width: 404
-        height: 456
+        x: 428
+        y: 242
+        width: 204
+        height: 232
       alignment: 9
-      pivot: {x: 0.6138614, y: 0.0114035085}
+      pivot: {x: 0.63235295, y: 0.013362069}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: QuadFist_11
       rect:
         serializedVersion: 2
-        x: 4256
-        y: 468
-        width: 412
-        height: 456
+        x: 636
+        y: 242
+        width: 202
+        height: 232
       alignment: 9
-      pivot: {x: 0.61650485, y: 0.007017544}
+      pivot: {x: 0.62376237, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: QuadFist_12
       rect:
         serializedVersion: 2
-        x: 860
-        y: 932
-        width: 420
-        height: 460
+        x: 1048
+        y: 242
+        width: 200
+        height: 232
       alignment: 9
-      pivot: {x: 0.63095236, y: 0.0134782605}
+      pivot: {x: 0.6275, y: 0.0068965517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: QuadFist_13
       rect:
         serializedVersion: 2
-        x: 4264
-        y: 1872
-        width: 408
-        height: 464
+        x: 1100
+        y: 2
+        width: 200
+        height: 234
       alignment: 9
-      pivot: {x: 0.63235295, y: 0.013362069}
+      pivot: {x: 0.6275, y: 0.013247863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: QuadFist_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1396
-        width: 404
-        height: 464
+        x: 1304
+        y: 2
+        width: 200
+        height: 234
       alignment: 9
-      pivot: {x: 0.62376237, y: 0.009051724}
+      pivot: {x: 0.6275, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: QuadFist_15
       rect:
         serializedVersion: 2
-        x: 412
-        y: 1396
-        width: 400
-        height: 464
+        x: 688
+        y: 2
+        width: 202
+        height: 234
       alignment: 9
-      pivot: {x: 0.6275, y: 0.0068965517}
+      pivot: {x: 0.62376237, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: QuadFist_16
       rect:
         serializedVersion: 2
-        x: 816
-        y: 1396
-        width: 400
-        height: 464
+        x: 854
+        y: 478
+        width: 206
+        height: 230
       alignment: 9
-      pivot: {x: 0.6275, y: 0.0068965517}
+      pivot: {x: 0.6286408, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: QuadFist_17
       rect:
         serializedVersion: 2
-        x: 1368
-        y: 1868
-        width: 400
-        height: 468
+        x: 1688
+        y: 478
+        width: 202
+        height: 230
       alignment: 9
-      pivot: {x: 0.6275, y: 0.013247863}
+      pivot: {x: 0.6188119, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: QuadFist_18
       rect:
         serializedVersion: 2
-        x: 1772
-        y: 1868
-        width: 400
-        height: 468
+        x: 1894
+        y: 478
+        width: 202
+        height: 230
       alignment: 9
-      pivot: {x: 0.6275, y: 0.011111111}
+      pivot: {x: 0.6188119, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: QuadFist_19
       rect:
         serializedVersion: 2
-        x: 2176
-        y: 1868
-        width: 404
-        height: 468
+        x: 2100
+        y: 478
+        width: 202
+        height: 230
       alignment: 9
-      pivot: {x: 0.62376237, y: 0.008974359}
+      pivot: {x: 0.6188119, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: QuadFist_20
       rect:
         serializedVersion: 2
-        x: 2584
-        y: 1868
-        width: 408
-        height: 468
+        x: 1064
+        y: 478
+        width: 204
+        height: 230
       alignment: 9
-      pivot: {x: 0.627451, y: 0.011111111}
+      pivot: {x: 0.61764705, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: QuadFist_21
       rect:
         serializedVersion: 2
-        x: 1284
-        y: 932
-        width: 412
-        height: 460
+        x: 1272
+        y: 478
+        width: 204
+        height: 230
       alignment: 9
-      pivot: {x: 0.6286408, y: 0.0134782605}
+      pivot: {x: 0.62009805, y: 0.011304348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: QuadFist_22
       rect:
         serializedVersion: 2
-        x: 1700
-        y: 932
-        width: 404
-        height: 460
+        x: 430
+        y: 478
+        width: 208
+        height: 230
       alignment: 9
-      pivot: {x: 0.6188119, y: 0.0134782605}
+      pivot: {x: 0.6201923, y: 0.009130435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,164 +634,10 @@ TextureImporter:
       name: QuadFist_23
       rect:
         serializedVersion: 2
-        x: 2108
-        y: 932
-        width: 404
-        height: 460
-      alignment: 9
-      pivot: {x: 0.6188119, y: 0.0134782605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: de3f861238937994aa14ced499ad53d7
-      internalID: -1380974703
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_24
-      rect:
-        serializedVersion: 2
-        x: 2516
-        y: 932
-        width: 404
-        height: 460
-      alignment: 9
-      pivot: {x: 0.6188119, y: 0.0134782605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b0608a2e0c86d484eb60a6f1bf598a87
-      internalID: 2084025058
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_25
-      rect:
-        serializedVersion: 2
-        x: 2924
-        y: 932
-        width: 404
-        height: 460
-      alignment: 9
-      pivot: {x: 0.6188119, y: 0.0134782605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e7eccff144238cd429495bc63ba1e47a
-      internalID: -1418480709
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_26
-      rect:
-        serializedVersion: 2
-        x: 3332
-        y: 932
-        width: 408
-        height: 460
-      alignment: 9
-      pivot: {x: 0.61764705, y: 0.0134782605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 080daea262c344d499fe8684b90b6301
-      internalID: -331732080
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_27
-      rect:
-        serializedVersion: 2
-        x: 3744
-        y: 932
-        width: 408
-        height: 460
-      alignment: 9
-      pivot: {x: 0.62009805, y: 0.011304348}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7e9f64eead487e748819dbd3d06de88e
-      internalID: 793478316
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_28
-      rect:
-        serializedVersion: 2
-        x: 4156
-        y: 932
-        width: 416
-        height: 460
-      alignment: 9
-      pivot: {x: 0.6201923, y: 0.009130435}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ae0b3ffe400af684ba9839a06bac3973
-      internalID: 170217591
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_29
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 464
-        width: 420
-        height: 460
-      alignment: 9
-      pivot: {x: 0.6238095, y: 0.0134782605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 52c6de5b7b976824f85773d55cc0b414
-      internalID: -1419170984
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_30
-      rect:
-        serializedVersion: 2
-        x: 428
-        y: 464
-        width: 416
-        height: 460
+        x: 642
+        y: 478
+        width: 208
+        height: 230
       alignment: 9
       pivot: {x: 0.62259614, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 04832872c8f1a7f4dbe96f68ec684209
-      internalID: -785968093
+      spriteID: f23a153a5ba40154db6072eaa002de7f
+      internalID: 2086977549
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_31
+      name: QuadFist_24
       rect:
         serializedVersion: 2
-        x: 848
-        y: 464
-        width: 408
-        height: 460
+        x: 1480
+        y: 478
+        width: 204
+        height: 230
       alignment: 9
       pivot: {x: 0.61764705, y: 0.006956522}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 029a9ffac2ad34b44af1889032e10451
-      internalID: -1709362821
+      spriteID: 98e8610993b257c47bdd4bee872efc02
+      internalID: 1941011095
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_32
+      name: QuadFist_25
       rect:
         serializedVersion: 2
-        x: 1220
-        y: 1396
-        width: 404
-        height: 464
+        x: 842
+        y: 242
+        width: 202
+        height: 232
       alignment: 9
       pivot: {x: 0.6113861, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: caa5f2ae34cf613469dd5dc062811617
-      internalID: -1420773113
+      spriteID: f22cf8842d68e3544828db51cf0d85ef
+      internalID: -1078303655
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_33
+      name: QuadFist_26
       rect:
         serializedVersion: 2
-        x: 1628
-        y: 1396
-        width: 400
-        height: 464
+        x: 1252
+        y: 242
+        width: 200
+        height: 232
       alignment: 9
       pivot: {x: 0.6125, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2d0a05214430b84fb87c7e95b56eb4d
-      internalID: 966764465
+      spriteID: 8eeedf4f1b3524741a25d56acfdab7b6
+      internalID: -2135146296
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_34
+      name: QuadFist_27
       rect:
         serializedVersion: 2
-        x: 2032
-        y: 1396
-        width: 400
-        height: 464
-      alignment: 9
-      pivot: {x: 0.6125, y: 0.011206897}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 599a201877251954a994421d1488ea64
-      internalID: -1687406491
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_35
-      rect:
-        serializedVersion: 2
-        x: 2436
-        y: 1396
-        width: 400
-        height: 464
+        x: 1456
+        y: 242
+        width: 200
+        height: 232
       alignment: 9
       pivot: {x: 0.6075, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e8096b51faf17445b5679aa887191a4
-      internalID: 1088150761
+      spriteID: 3722269a29b5cd346beefd3b566993a6
+      internalID: -300603090
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_36
+      name: QuadFist_28
       rect:
         serializedVersion: 2
-        x: 2840
-        y: 1396
-        width: 400
-        height: 464
+        x: 1660
+        y: 242
+        width: 200
+        height: 232
       alignment: 9
       pivot: {x: 0.61, y: 0.0068965517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5e4c9cb852983b4b80437f24598dcf8
-      internalID: -944380156
+      spriteID: 4b03b3d1f5bc8874c978ac0a47ae4978
+      internalID: -2031368909
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_37
+      name: QuadFist_29
       rect:
         serializedVersion: 2
-        x: 2996
-        y: 1868
-        width: 404
-        height: 468
+        x: 894
+        y: 2
+        width: 202
+        height: 234
       alignment: 9
       pivot: {x: 0.6089109, y: 0.013247863}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fa0272e230d67af4989dd132590db23a
-      internalID: 1410186560
+      spriteID: cc44aabd92d3fb34bbcaf5b8e55c6616
+      internalID: 354895388
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_38
+      name: QuadFist_30
       rect:
         serializedVersion: 2
-        x: 3404
-        y: 1868
-        width: 408
-        height: 468
-      alignment: 9
-      pivot: {x: 0.6127451, y: 0.013247863}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eb2bd6c55b9b2664287e747d7ceab1a9
-      internalID: -1268104650
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_39
-      rect:
-        serializedVersion: 2
-        x: 3244
-        y: 1396
-        width: 416
-        height: 464
+        x: 216
+        y: 242
+        width: 208
+        height: 232
       alignment: 9
       pivot: {x: 0.6129808, y: 0.0068965517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fb8c3278a0c587b45ac5680ab31a1a08
-      internalID: 991039739
+      spriteID: 53781fa90c15f9140852513199d343cd
+      internalID: -939569408
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_40
+      name: QuadFist_31
       rect:
         serializedVersion: 2
-        x: 3664
-        y: 1396
-        width: 420
-        height: 464
+        x: 1940
+        y: 2
+        width: 210
+        height: 232
       alignment: 9
       pivot: {x: 0.61190474, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a69006929b46efa4683bbb617afda7da
-      internalID: -2066684318
+      spriteID: 475451ff386d36b4c8c4020c5c6401d6
+      internalID: -1739988850
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_41
+      name: QuadFist_32
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 464
-        width: 424
-        height: 460
+        x: 1864
+        y: 242
+        width: 212
+        height: 230
       alignment: 9
       pivot: {x: 0.6037736, y: 0.009130435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1c8d66ff99424d941a7a1dfefa93125a
-      internalID: -538875634
+      spriteID: 6aac65b17f8e42b4b868f673429e1600
+      internalID: -327878574
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_42
+      name: QuadFist_33
       rect:
         serializedVersion: 2
-        x: 1688
-        y: 464
-        width: 424
-        height: 460
+        x: 2080
+        y: 242
+        width: 212
+        height: 230
       alignment: 9
       pivot: {x: 0.5990566, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8b8117d5cc653a9458a8de67c18b73c1
-      internalID: 1109850001
+      spriteID: b458640f5f13bf844b2161d043195525
+      internalID: 204460090
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_43
+      name: QuadFist_34
       rect:
         serializedVersion: 2
-        x: 2116
-        y: 464
-        width: 424
-        height: 460
-      alignment: 9
-      pivot: {x: 0.5943396, y: 0.0134782605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0366b98195aad24abf54fba48ad7783
-      internalID: 747359177
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_44
-      rect:
-        serializedVersion: 2
-        x: 2544
-        y: 464
-        width: 420
-        height: 460
+        x: 216
+        y: 478
+        width: 210
+        height: 230
       alignment: 9
       pivot: {x: 0.5928571, y: 0.009130435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f82c8dc4d1a8dda4e9b9698ff2bab59c
-      internalID: 1011424215
+      spriteID: 11c41906da08172418481dcbe33349c1
+      internalID: 692101955
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_45
+      name: QuadFist_35
       rect:
         serializedVersion: 2
-        x: 4088
-        y: 1396
-        width: 420
-        height: 464
+        x: 2
+        y: 242
+        width: 210
+        height: 232
       alignment: 9
       pivot: {x: 0.5904762, y: 0.013362069}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a18e309d62cd134598679e8aa95f604
-      internalID: 978917087
+      spriteID: b49b60f54e13e8e43acd6f002b78d3ae
+      internalID: 353568174
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_46
+      name: QuadFist_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 928
-        width: 424
-        height: 464
+        x: 1508
+        y: 2
+        width: 212
+        height: 232
       alignment: 9
       pivot: {x: 0.5896226, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 55f79b212abd7374a9a5ef7277220941
-      internalID: -1138112354
+      spriteID: a12350c4487e1d042adf9ca990a5e128
+      internalID: 69531461
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_47
+      name: QuadFist_37
       rect:
         serializedVersion: 2
-        x: 432
-        y: 928
-        width: 424
-        height: 464
+        x: 1724
+        y: 2
+        width: 212
+        height: 232
       alignment: 9
       pivot: {x: 0.5966981, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c670bc3d3f81ce04599e0f69b0c36468
-      internalID: -1377816747
+      spriteID: 4ac0f4bb38918db48a97128969044ead
+      internalID: 1710757873
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_48
+      name: QuadFist_38
       rect:
         serializedVersion: 2
-        x: 2968
-        y: 464
-        width: 432
-        height: 460
-      alignment: 9
-      pivot: {x: 0.5972222, y: 0.009130435}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 392f81bc582183344b65cafebb60f0f8
-      internalID: -1005587747
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_49
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 432
-        height: 456
+        x: 448
+        y: 712
+        width: 216
+        height: 228
       alignment: 9
       pivot: {x: 0.6041667, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc91bf3939195674584cdc5b5d091e8f
-      internalID: 1646549790
+      spriteID: 14be3353892043a41b5cfb13b6581789
+      internalID: 1392291979
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_50
+      name: QuadFist_39
       rect:
         serializedVersion: 2
-        x: 2104
-        y: 8
-        width: 436
-        height: 452
+        x: 878
+        y: 712
+        width: 218
+        height: 226
       alignment: 9
       pivot: {x: 0.60091746, y: 0.007079646}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 148e9d0637d3b6e4fa52981da7274916
-      internalID: 1836386703
+      spriteID: c45b25ecc5fb33342af1642b98823908
+      internalID: 1485049907
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_51
+      name: QuadFist_40
       rect:
         serializedVersion: 2
-        x: 440
-        y: 4
-        width: 436
-        height: 456
+        x: 226
+        y: 712
+        width: 218
+        height: 228
       alignment: 9
       pivot: {x: 0.603211, y: 0.007017544}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb0a5f73d66e599479aa918b9e44c9d9
-      internalID: -101057391
+      spriteID: fdd22ba60574a764cb7147de50bab502
+      internalID: 1036780634
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_52
+      name: QuadFist_41
       rect:
         serializedVersion: 2
-        x: 3816
-        y: 1868
-        width: 444
-        height: 468
+        x: 462
+        y: 2
+        width: 222
+        height: 234
       alignment: 9
       pivot: {x: 0.5990991, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,42 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 049da1b73bc28004c97a57bc4e9c7e18
-      internalID: -1605465429
+      spriteID: d36a7fbd72fa2c748b950e4debb2d3d3
+      internalID: -862471880
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: QuadFist_53
+      name: QuadFist_42
       rect:
         serializedVersion: 2
-        x: 464
-        y: 1864
-        width: 448
-        height: 472
-      alignment: 9
-      pivot: {x: 0.6026786, y: 0.006779661}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c77153236b5a69943b712aa9a36d6fd5
-      internalID: 1187299767
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: QuadFist_54
-      rect:
-        serializedVersion: 2
-        x: 916
-        y: 1864
-        width: 448
-        height: 472
+        x: 234
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.609375, y: 0.006779661}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,8 +1064,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ad2d8e7728a91b47ad7d9c05efceb5c
-      internalID: -240333052
+      spriteID: 36f38f21b9696d84da22f73202b23a3e
+      internalID: 1112348013
       vertices: []
       indices: 
       edges: []
@@ -1358,38 +1107,26 @@ TextureImporter:
       QuadFist_20: 1903442747
       QuadFist_21: -613842430
       QuadFist_22: 1836880910
-      QuadFist_23: -1380974703
-      QuadFist_24: 2084025058
-      QuadFist_25: -1418480709
-      QuadFist_26: -331732080
-      QuadFist_27: 793478316
-      QuadFist_28: 170217591
-      QuadFist_29: -1419170984
-      QuadFist_30: -785968093
-      QuadFist_31: -1709362821
-      QuadFist_32: -1420773113
-      QuadFist_33: 966764465
-      QuadFist_34: -1687406491
-      QuadFist_35: 1088150761
-      QuadFist_36: -944380156
-      QuadFist_37: 1410186560
-      QuadFist_38: -1268104650
-      QuadFist_39: 991039739
-      QuadFist_40: -2066684318
-      QuadFist_41: -538875634
-      QuadFist_42: 1109850001
-      QuadFist_43: 747359177
-      QuadFist_44: 1011424215
-      QuadFist_45: 978917087
-      QuadFist_46: -1138112354
-      QuadFist_47: -1377816747
-      QuadFist_48: -1005587747
-      QuadFist_49: 1646549790
-      QuadFist_50: 1836386703
-      QuadFist_51: -101057391
-      QuadFist_52: -1605465429
-      QuadFist_53: 1187299767
-      QuadFist_54: -240333052
+      QuadFist_23: 2086977549
+      QuadFist_24: 1941011095
+      QuadFist_25: -1078303655
+      QuadFist_26: -2135146296
+      QuadFist_27: -300603090
+      QuadFist_28: -2031368909
+      QuadFist_29: 354895388
+      QuadFist_30: -939569408
+      QuadFist_31: -1739988850
+      QuadFist_32: -327878574
+      QuadFist_33: 204460090
+      QuadFist_34: 692101955
+      QuadFist_35: 353568174
+      QuadFist_36: 69531461
+      QuadFist_37: 1710757873
+      QuadFist_38: 1392291979
+      QuadFist_39: 1485049907
+      QuadFist_40: 1036780634
+      QuadFist_41: -862471880
+      QuadFist_42: 1112348013
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

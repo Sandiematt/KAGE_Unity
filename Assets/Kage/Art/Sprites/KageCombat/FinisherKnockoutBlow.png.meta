@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: FinisherKnockoutBlow_00
       rect:
         serializedVersion: 2
-        x: 2240
-        y: 1472
-        width: 424
-        height: 488
+        x: 576
+        y: 2
+        width: 212
+        height: 244
       alignment: 9
       pivot: {x: 0.634434, y: 0.012704918}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: FinisherKnockoutBlow_01
       rect:
         serializedVersion: 2
-        x: 368
-        y: 1460
-        width: 384
-        height: 500
+        x: 2
+        y: 2
+        width: 192
+        height: 250
       alignment: 9
       pivot: {x: 0.6796875, y: 0.0104}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_02
       rect:
         serializedVersion: 2
-        x: 756
-        y: 1468
-        width: 364
-        height: 492
+        x: 1212
+        y: 2
+        width: 184
+        height: 244
       alignment: 9
-      pivot: {x: 0.7032967, y: 0.012601626}
+      pivot: {x: 0.6847826, y: 0.008606558}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_03
       rect:
         serializedVersion: 2
-        x: 2668
-        y: 1472
-        width: 368
-        height: 488
+        x: 198
+        y: 2
+        width: 186
+        height: 246
       alignment: 9
-      pivot: {x: 0.6847826, y: 0.008606558}
+      pivot: {x: 0.68010753, y: 0.012601626}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_04
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 1468
-        width: 372
-        height: 492
+        x: 388
+        y: 2
+        width: 184
+        height: 246
       alignment: 9
-      pivot: {x: 0.68010753, y: 0.012601626}
+      pivot: {x: 0.70108694, y: 0.012601626}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_05
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 1468
-        width: 368
-        height: 492
+        x: 2154
+        y: 2
+        width: 178
+        height: 242
       alignment: 9
-      pivot: {x: 0.70108694, y: 0.012601626}
+      pivot: {x: 0.74157304, y: 0.0066115703}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_06
       rect:
         serializedVersion: 2
-        x: 1872
-        y: 1468
-        width: 364
-        height: 492
+        x: 2336
+        y: 2
+        width: 178
+        height: 242
       alignment: 9
-      pivot: {x: 0.7197802, y: 0.012601626}
+      pivot: {x: 0.744382, y: 0.0107438015}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_07
       rect:
         serializedVersion: 2
-        x: 804
-        y: 968
-        width: 356
-        height: 484
+        x: 2
+        y: 256
+        width: 178
+        height: 240
       alignment: 9
-      pivot: {x: 0.74157304, y: 0.0066115703}
+      pivot: {x: 0.744382, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_08
       rect:
         serializedVersion: 2
-        x: 1164
-        y: 968
-        width: 356
-        height: 484
+        x: 184
+        y: 256
+        width: 178
+        height: 240
       alignment: 9
-      pivot: {x: 0.744382, y: 0.0107438015}
+      pivot: {x: 0.74157304, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_09
       rect:
         serializedVersion: 2
-        x: 1912
-        y: 972
-        width: 356
-        height: 480
+        x: 548
+        y: 256
+        width: 176
+        height: 240
       alignment: 9
-      pivot: {x: 0.744382, y: 0.006666667}
+      pivot: {x: 0.74147725, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_10
       rect:
         serializedVersion: 2
-        x: 2272
-        y: 972
-        width: 356
-        height: 480
+        x: 2908
+        y: 2
+        width: 182
+        height: 240
       alignment: 9
-      pivot: {x: 0.74157304, y: 0.00875}
+      pivot: {x: 0.7197802, y: 0.010833333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_11
       rect:
         serializedVersion: 2
-        x: 2632
-        y: 972
-        width: 352
-        height: 480
+        x: 2714
+        y: 2
+        width: 190
+        height: 240
       alignment: 9
-      pivot: {x: 0.7443182, y: 0.00875}
+      pivot: {x: 0.6894737, y: 0.012916666}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_12
       rect:
         serializedVersion: 2
-        x: 2988
-        y: 972
-        width: 352
-        height: 480
+        x: 1122
+        y: 256
+        width: 204
+        height: 236
       alignment: 9
-      pivot: {x: 0.74147725, y: 0.00875}
+      pivot: {x: 0.64705884, y: 0.006779661}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_13
       rect:
         serializedVersion: 2
-        x: 3344
-        y: 972
-        width: 364
-        height: 480
+        x: 908
+        y: 256
+        width: 210
+        height: 236
       alignment: 9
-      pivot: {x: 0.7197802, y: 0.010833333}
+      pivot: {x: 0.6333333, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_14
       rect:
         serializedVersion: 2
-        x: 3712
-        y: 972
-        width: 380
-        height: 480
+        x: 2092
+        y: 256
+        width: 214
+        height: 234
       alignment: 9
-      pivot: {x: 0.6894737, y: 0.012916666}
+      pivot: {x: 0.6214953, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_15
       rect:
         serializedVersion: 2
-        x: 1848
-        y: 484
-        width: 388
-        height: 476
+        x: 2310
+        y: 256
+        width: 214
+        height: 234
       alignment: 9
-      pivot: {x: 0.67783505, y: 0.00882353}
+      pivot: {x: 0.62383175, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_16
       rect:
         serializedVersion: 2
-        x: 2980
-        y: 488
-        width: 408
-        height: 472
+        x: 2528
+        y: 256
+        width: 212
+        height: 234
       alignment: 9
-      pivot: {x: 0.64705884, y: 0.006779661}
+      pivot: {x: 0.629717, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: FinisherKnockoutBlow_17
       rect:
         serializedVersion: 2
-        x: 3392
-        y: 488
-        width: 420
-        height: 472
+        x: 2744
+        y: 256
+        width: 212
+        height: 234
       alignment: 9
-      pivot: {x: 0.6333333, y: 0.011016949}
+      pivot: {x: 0.629717, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,120 +524,10 @@ TextureImporter:
       name: FinisherKnockoutBlow_18
       rect:
         serializedVersion: 2
-        x: 1512
-        y: 8
-        width: 428
-        height: 468
-      alignment: 9
-      pivot: {x: 0.6214953, y: 0.008974359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f239f519176e5b24181f52b9da7d8a10
-      internalID: 1942543810
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherKnockoutBlow_19
-      rect:
-        serializedVersion: 2
-        x: 1944
-        y: 8
-        width: 428
-        height: 468
-      alignment: 9
-      pivot: {x: 0.62383175, y: 0.008974359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b3cc38a010c365942ba3ba18975c1deb
-      internalID: -535996995
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherKnockoutBlow_20
-      rect:
-        serializedVersion: 2
-        x: 2376
-        y: 8
-        width: 428
-        height: 468
-      alignment: 9
-      pivot: {x: 0.62383175, y: 0.008974359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 33a1b902b1201c942b3154e2b05250f0
-      internalID: 1631169629
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherKnockoutBlow_21
-      rect:
-        serializedVersion: 2
-        x: 2808
-        y: 8
-        width: 424
-        height: 468
-      alignment: 9
-      pivot: {x: 0.629717, y: 0.008974359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4d3a73643c44e04438acb704fbe27b62
-      internalID: -671133241
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherKnockoutBlow_22
-      rect:
-        serializedVersion: 2
-        x: 3236
-        y: 8
-        width: 424
-        height: 468
-      alignment: 9
-      pivot: {x: 0.629717, y: 0.011111111}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 381d4773b5ea00244a94f3e784dc4949
-      internalID: -1269133440
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherKnockoutBlow_23
-      rect:
-        serializedVersion: 2
-        x: 3664
-        y: 8
-        width: 412
-        height: 468
+        x: 2960
+        y: 256
+        width: 206
+        height: 234
       alignment: 9
       pivot: {x: 0.64805824, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2d0ba06dcd0ac44391658788578cf6b
-      internalID: -1617845976
+      spriteID: dfd6d44d1e203c240b92f725ffea1fb9
+      internalID: -720130505
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_24
+      name: FinisherKnockoutBlow_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 400
-        height: 472
+        x: 1330
+        y: 256
+        width: 200
+        height: 236
       alignment: 9
       pivot: {x: 0.6675, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2436a1f17b46c5449ae874f1cb49d6e
-      internalID: -1095042206
+      spriteID: 7ef0500897674024c9a915a7d679063b
+      internalID: -1657311901
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_25
+      name: FinisherKnockoutBlow_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 480
-        width: 368
-        height: 480
-      alignment: 9
-      pivot: {x: 0.7201087, y: 0.006666667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 806930b34db4d414384d302a58331988
-      internalID: 222181574
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherKnockoutBlow_26
-      rect:
-        serializedVersion: 2
-        x: 3040
-        y: 1472
-        width: 360
-        height: 488
+        x: 1774
+        y: 2
+        width: 180
+        height: 244
       alignment: 9
       pivot: {x: 0.73055553, y: 0.008606558}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f6d1bf189f2c1d4497be9d17cd127ba
-      internalID: 1161631798
+      spriteID: 72ca392f97ebda1409dbbc314c4cabb9
+      internalID: -235481402
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_27
+      name: FinisherKnockoutBlow_21
       rect:
         serializedVersion: 2
-        x: 3404
-        y: 1472
-        width: 364
-        height: 488
+        x: 1588
+        y: 2
+        width: 182
+        height: 244
       alignment: 9
       pivot: {x: 0.72527474, y: 0.006557377}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 920f4e2280bbfc94daa81f40c4a8c58c
-      internalID: 833383304
+      spriteID: 774184413fa9aea418f8a2a01c18572e
+      internalID: 384231812
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_28
+      name: FinisherKnockoutBlow_22
       rect:
         serializedVersion: 2
-        x: 3772
-        y: 1472
-        width: 400
-        height: 488
+        x: 1008
+        y: 2
+        width: 200
+        height: 244
       alignment: 9
       pivot: {x: 0.6725, y: 0.006557377}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e318f7ff28a7f104ca0b7dbe0debb798
-      internalID: -504300728
+      spriteID: e7bc7e43cbc36c6439de559ddf52c068
+      internalID: 1238920432
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_29
+      name: FinisherKnockoutBlow_23
       rect:
         serializedVersion: 2
-        x: 1524
-        y: 968
-        width: 384
-        height: 484
+        x: 1958
+        y: 2
+        width: 192
+        height: 242
       alignment: 9
       pivot: {x: 0.6979167, y: 0.0066115703}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 81c81febe309a3b4d8a9c4992bfb32f8
-      internalID: -2111633963
+      spriteID: 0dd4d307dbb93f546ba9bc69e670563d
+      internalID: -2031509347
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_30
+      name: FinisherKnockoutBlow_24
       rect:
         serializedVersion: 2
-        x: 2240
-        y: 484
-        width: 380
-        height: 476
-      alignment: 9
-      pivot: {x: 0.67105263, y: 0.01092437}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 32ed329ac8f25924c92073fa8ef3b82c
-      internalID: -443127713
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherKnockoutBlow_31
-      rect:
-        serializedVersion: 2
-        x: 408
-        y: 4
-        width: 372
-        height: 472
+        x: 1534
+        y: 256
+        width: 186
+        height: 236
       alignment: 9
       pivot: {x: 0.64784944, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e0b321afb24c6b468ea3449ace8f2fa
-      internalID: -295476129
+      spriteID: a2808cfcfdebf3244a3f43f5441c0cff
+      internalID: 1005291805
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_32
+      name: FinisherKnockoutBlow_25
       rect:
         serializedVersion: 2
-        x: 784
-        y: 4
-        width: 364
-        height: 472
+        x: 1724
+        y: 256
+        width: 182
+        height: 236
       alignment: 9
       pivot: {x: 0.63736266, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3cbb9458afd05e54488aec2c94d60f7c
-      internalID: -59872752
+      spriteID: 0c4ed81a35635a54cb6faf26daa2f170
+      internalID: -334626078
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_33
+      name: FinisherKnockoutBlow_26
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 4
-        width: 356
-        height: 472
+        x: 1910
+        y: 256
+        width: 178
+        height: 236
       alignment: 9
       pivot: {x: 0.64325845, y: 0.006779661}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f46f2971a8ceb540bc2024d93fb7cae
-      internalID: 1473047912
+      spriteID: 02e7c91cff0c2a648973d75faface209
+      internalID: -1972001483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_34
+      name: FinisherKnockoutBlow_27
       rect:
         serializedVersion: 2
-        x: 2624
-        y: 484
-        width: 352
-        height: 476
+        x: 728
+        y: 256
+        width: 176
+        height: 238
       alignment: 9
       pivot: {x: 0.64772725, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a38b5f19d1c6c504a9b449a0145b99ed
-      internalID: -1003844316
+      spriteID: bab3b2eae82059f4a80b4408ee2504b3
+      internalID: 409786773
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_35
+      name: FinisherKnockoutBlow_28
       rect:
         serializedVersion: 2
-        x: 376
-        y: 480
-        width: 352
-        height: 480
-      alignment: 9
-      pivot: {x: 0.6448864, y: 0.010833333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bf5b76042cd6a4341ac3484a50367e4b
-      internalID: -432685923
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherKnockoutBlow_36
-      rect:
-        serializedVersion: 2
-        x: 732
-        y: 480
-        width: 356
-        height: 480
+        x: 366
+        y: 256
+        width: 178
+        height: 240
       alignment: 9
       pivot: {x: 0.64606744, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2272eaebb6f5ef14da4021f9bca82827
-      internalID: 2142718523
+      spriteID: c758723a6ffafed48a0e6f07c9834474
+      internalID: 1621903502
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_37
+      name: FinisherKnockoutBlow_29
       rect:
         serializedVersion: 2
-        x: 1092
-        y: 480
-        width: 364
-        height: 480
+        x: 3094
+        y: 2
+        width: 182
+        height: 240
       alignment: 9
       pivot: {x: 0.65384614, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d0ba662dc13414941942f6c0f75490ea
-      internalID: -39996577
+      spriteID: 49e251a4d5eae42479ea2a4b58f612c0
+      internalID: 1251963247
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_38
+      name: FinisherKnockoutBlow_30
       rect:
         serializedVersion: 2
-        x: 1460
-        y: 480
-        width: 384
-        height: 480
+        x: 2518
+        y: 2
+        width: 192
+        height: 240
       alignment: 9
       pivot: {x: 0.65625, y: 0.012916666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f76938cc8d698404cb716aeffa231cf3
-      internalID: 1503111384
+      spriteID: eb0d75a6027fcdb439c4e6ce240c2211
+      internalID: 1169350779
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_39
+      name: FinisherKnockoutBlow_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 964
-        width: 368
-        height: 488
+        x: 1400
+        y: 2
+        width: 184
+        height: 244
       alignment: 9
       pivot: {x: 0.70108694, y: 0.006557377}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,42 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6044d0d721c3ab4d8b020acddc82d9d
-      internalID: -411631556
+      spriteID: d0b03d48453c8e04c9857ff5a129942b
+      internalID: 1627554331
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherKnockoutBlow_40
+      name: FinisherKnockoutBlow_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1456
-        width: 360
-        height: 504
-      alignment: 9
-      pivot: {x: 0.73333335, y: 0.010317461}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: de492ac19c7a97d41b739328c287f65b
-      internalID: 1240055185
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherKnockoutBlow_41
-      rect:
-        serializedVersion: 2
-        x: 376
-        y: 964
-        width: 424
-        height: 488
+        x: 792
+        y: 2
+        width: 212
+        height: 244
       alignment: 9
       pivot: {x: 0.6391509, y: 0.012704918}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,8 +844,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2256d39e748ceec4ea459c049ab867d2
-      internalID: 453598114
+      spriteID: 124bf627125c63c48a7586285a77a337
+      internalID: -2124773375
       vertices: []
       indices: 
       edges: []
@@ -1067,30 +882,21 @@ TextureImporter:
       FinisherKnockoutBlow_15: 1017310027
       FinisherKnockoutBlow_16: -936716736
       FinisherKnockoutBlow_17: 506454537
-      FinisherKnockoutBlow_18: 1942543810
-      FinisherKnockoutBlow_19: -535996995
-      FinisherKnockoutBlow_20: 1631169629
-      FinisherKnockoutBlow_21: -671133241
-      FinisherKnockoutBlow_22: -1269133440
-      FinisherKnockoutBlow_23: -1617845976
-      FinisherKnockoutBlow_24: -1095042206
-      FinisherKnockoutBlow_25: 222181574
-      FinisherKnockoutBlow_26: 1161631798
-      FinisherKnockoutBlow_27: 833383304
-      FinisherKnockoutBlow_28: -504300728
-      FinisherKnockoutBlow_29: -2111633963
-      FinisherKnockoutBlow_30: -443127713
-      FinisherKnockoutBlow_31: -295476129
-      FinisherKnockoutBlow_32: -59872752
-      FinisherKnockoutBlow_33: 1473047912
-      FinisherKnockoutBlow_34: -1003844316
-      FinisherKnockoutBlow_35: -432685923
-      FinisherKnockoutBlow_36: 2142718523
-      FinisherKnockoutBlow_37: -39996577
-      FinisherKnockoutBlow_38: 1503111384
-      FinisherKnockoutBlow_39: -411631556
-      FinisherKnockoutBlow_40: 1240055185
-      FinisherKnockoutBlow_41: 453598114
+      FinisherKnockoutBlow_18: -720130505
+      FinisherKnockoutBlow_19: -1657311901
+      FinisherKnockoutBlow_20: -235481402
+      FinisherKnockoutBlow_21: 384231812
+      FinisherKnockoutBlow_22: 1238920432
+      FinisherKnockoutBlow_23: -2031509347
+      FinisherKnockoutBlow_24: 1005291805
+      FinisherKnockoutBlow_25: -334626078
+      FinisherKnockoutBlow_26: -1972001483
+      FinisherKnockoutBlow_27: 409786773
+      FinisherKnockoutBlow_28: 1621903502
+      FinisherKnockoutBlow_29: 1251963247
+      FinisherKnockoutBlow_30: 1169350779
+      FinisherKnockoutBlow_31: 1627554331
+      FinisherKnockoutBlow_32: -2124773375
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

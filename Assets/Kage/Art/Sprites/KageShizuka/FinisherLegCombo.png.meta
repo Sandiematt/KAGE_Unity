@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: FinisherLegCombo_00
       rect:
         serializedVersion: 2
-        x: 3068
-        y: 2168
-        width: 448
-        height: 472
+        x: 828
+        y: 504
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.6004464, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: FinisherLegCombo_01
       rect:
         serializedVersion: 2
-        x: 1420
-        y: 1692
-        width: 436
-        height: 468
+        x: 482
+        y: 744
+        width: 208
+        height: 226
       alignment: 9
-      pivot: {x: 0.58715594, y: 0.013247863}
+      pivot: {x: 0.58413464, y: 0.007079646}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: FinisherLegCombo_02
       rect:
         serializedVersion: 2
-        x: 5204
-        y: 1708
-        width: 416
-        height: 452
+        x: 1078
+        y: 744
+        width: 202
+        height: 222
       alignment: 9
-      pivot: {x: 0.58413464, y: 0.007079646}
+      pivot: {x: 0.6039604, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: FinisherLegCombo_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1240
-        width: 404
-        height: 444
+        x: 1510
+        y: 978
+        width: 192
+        height: 216
       alignment: 9
-      pivot: {x: 0.6039604, y: 0.011711712}
+      pivot: {x: 0.6223958, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: FinisherLegCombo_04
       rect:
         serializedVersion: 2
-        x: 4832
-        y: 1252
-        width: 384
-        height: 432
+        x: 854
+        y: 1200
+        width: 188
+        height: 210
       alignment: 9
-      pivot: {x: 0.6223958, y: 0.009722223}
+      pivot: {x: 0.62765956, y: 0.014761905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: FinisherLegCombo_05
       rect:
         serializedVersion: 2
-        x: 2688
-        y: 816
-        width: 376
-        height: 420
+        x: 448
+        y: 1416
+        width: 178
+        height: 200
       alignment: 9
-      pivot: {x: 0.62765956, y: 0.014761905}
+      pivot: {x: 0.6573034, y: 0.013}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: FinisherLegCombo_06
       rect:
         serializedVersion: 2
-        x: 924
-        y: 396
-        width: 352
-        height: 404
+        x: 1104
+        y: 1416
+        width: 182
+        height: 196
       alignment: 9
-      pivot: {x: 0.6676136, y: 0.012871287}
+      pivot: {x: 0.63736266, y: 0.013265306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: FinisherLegCombo_07
       rect:
         serializedVersion: 2
-        x: 2164
-        y: 400
-        width: 356
-        height: 400
+        x: 292
+        y: 1622
+        width: 186
+        height: 190
       alignment: 9
-      pivot: {x: 0.6573034, y: 0.013}
+      pivot: {x: 0.6182796, y: 0.011052632}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: FinisherLegCombo_08
       rect:
         serializedVersion: 2
-        x: 2524
-        y: 408
-        width: 364
-        height: 392
+        x: 664
+        y: 1622
+        width: 206
+        height: 176
       alignment: 9
-      pivot: {x: 0.63736266, y: 0.013265306}
+      pivot: {x: 0.5388349, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: FinisherLegCombo_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 372
-        height: 380
+        x: 1754
+        y: 1622
+        width: 216
+        height: 158
       alignment: 9
-      pivot: {x: 0.6182796, y: 0.011052632}
+      pivot: {x: 0.44675925, y: 0.010126582}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: FinisherLegCombo_10
       rect:
         serializedVersion: 2
-        x: 1712
-        y: 32
-        width: 412
-        height: 352
+        x: 1548
+        y: 1622
+        width: 202
+        height: 160
       alignment: 9
-      pivot: {x: 0.5388349, y: 0.009090909}
+      pivot: {x: 0.42821783, y: 0.01625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: FinisherLegCombo_11
       rect:
         serializedVersion: 2
-        x: 3124
-        y: 48
-        width: 432
-        height: 336
+        x: 1376
+        y: 1622
+        width: 168
+        height: 164
       alignment: 9
-      pivot: {x: 0.4837963, y: 0.0154761905}
+      pivot: {x: 0.44047618, y: 0.012804878}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: FinisherLegCombo_12
       rect:
         serializedVersion: 2
-        x: 5012
-        y: 68
-        width: 432
-        height: 316
+        x: 1210
+        y: 1622
+        width: 162
+        height: 166
       alignment: 9
-      pivot: {x: 0.44675925, y: 0.010126582}
+      pivot: {x: 0.45987654, y: 0.009638554}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: FinisherLegCombo_13
       rect:
         serializedVersion: 2
-        x: 4604
-        y: 64
-        width: 404
-        height: 320
+        x: 1044
+        y: 1622
+        width: 162
+        height: 170
       alignment: 9
-      pivot: {x: 0.42821783, y: 0.01625}
+      pivot: {x: 0.47530866, y: 0.015294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: FinisherLegCombo_14
       rect:
         serializedVersion: 2
-        x: 4228
-        y: 60
-        width: 372
-        height: 324
+        x: 914
+        y: 1416
+        width: 186
+        height: 196
       alignment: 9
-      pivot: {x: 0.42204303, y: 0.016049383}
+      pivot: {x: 0.4623656, y: 0.013265306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: FinisherLegCombo_15
       rect:
         serializedVersion: 2
-        x: 3888
-        y: 56
-        width: 336
-        height: 328
+        x: 1310
+        y: 978
+        width: 196
+        height: 216
       alignment: 9
-      pivot: {x: 0.44047618, y: 0.012804878}
+      pivot: {x: 0.46173468, y: 0.012037037}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: FinisherLegCombo_16
       rect:
         serializedVersion: 2
-        x: 3560
-        y: 52
-        width: 324
-        height: 332
+        x: 1046
+        y: 1200
+        width: 188
+        height: 210
       alignment: 9
-      pivot: {x: 0.45987654, y: 0.009638554}
+      pivot: {x: 0.5, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: FinisherLegCombo_17
       rect:
         serializedVersion: 2
-        x: 2796
-        y: 44
-        width: 324
-        height: 340
+        x: 1516
+        y: 744
+        width: 190
+        height: 220
       alignment: 9
-      pivot: {x: 0.47530866, y: 0.015294118}
+      pivot: {x: 0.50789475, y: 0.011818182}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: FinisherLegCombo_18
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 40
-        width: 328
-        height: 344
+        x: 258
+        y: 1200
+        width: 194
+        height: 212
       alignment: 9
-      pivot: {x: 0.49695122, y: 0.009302326}
+      pivot: {x: 0.51804125, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: FinisherLegCombo_19
       rect:
         serializedVersion: 2
-        x: 2892
-        y: 408
-        width: 372
-        height: 392
+        x: 858
+        y: 978
+        width: 222
+        height: 216
       alignment: 9
-      pivot: {x: 0.4623656, y: 0.013265306}
+      pivot: {x: 0.5045045, y: 0.014351852}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: FinisherLegCombo_20
       rect:
         serializedVersion: 2
-        x: 5220
-        y: 1252
-        width: 392
-        height: 432
+        x: 1662
+        y: 504
+        width: 216
+        height: 232
       alignment: 9
-      pivot: {x: 0.46173468, y: 0.012037037}
+      pivot: {x: 0.5486111, y: 0.013362069}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: FinisherLegCombo_21
       rect:
         serializedVersion: 2
-        x: 3068
-        y: 816
-        width: 376
-        height: 420
+        x: 1182
+        y: 2
+        width: 192
+        height: 250
       alignment: 9
-      pivot: {x: 0.5, y: 0.0076190475}
+      pivot: {x: 0.6510417, y: 0.0064}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: FinisherLegCombo_22
       rect:
         serializedVersion: 2
-        x: 1220
-        y: 1244
-        width: 380
-        height: 440
+        x: 984
+        y: 2
+        width: 194
+        height: 250
       alignment: 9
-      pivot: {x: 0.50789475, y: 0.011818182}
+      pivot: {x: 0.7010309, y: 0.0064}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: FinisherLegCombo_23
       rect:
         serializedVersion: 2
-        x: 1432
-        y: 812
-        width: 388
-        height: 424
+        x: 592
+        y: 2
+        width: 192
+        height: 254
       alignment: 9
-      pivot: {x: 0.51804125, y: 0.012264151}
+      pivot: {x: 0.7291667, y: 0.0082677165}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: FinisherLegCombo_24
       rect:
         serializedVersion: 2
-        x: 524
-        y: 392
-        width: 396
-        height: 408
+        x: 2
+        y: 2
+        width: 192
+        height: 256
       alignment: 9
-      pivot: {x: 0.5328283, y: 0.010294118}
+      pivot: {x: 0.734375, y: 0.01015625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: FinisherLegCombo_25
       rect:
         serializedVersion: 2
-        x: 5616
-        y: 1252
-        width: 444
-        height: 432
+        x: 198
+        y: 2
+        width: 190
+        height: 256
       alignment: 9
-      pivot: {x: 0.5045045, y: 0.014351852}
+      pivot: {x: 0.7368421, y: 0.008203125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: FinisherLegCombo_26
       rect:
         serializedVersion: 2
-        x: 2700
-        y: 1696
-        width: 432
-        height: 464
+        x: 788
+        y: 2
+        width: 192
+        height: 254
       alignment: 9
-      pivot: {x: 0.5486111, y: 0.013362069}
+      pivot: {x: 0.7213542, y: 0.0062992126}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: FinisherLegCombo_27
       rect:
         serializedVersion: 2
-        x: 2740
-        y: 2656
-        width: 384
-        height: 500
+        x: 392
+        y: 2
+        width: 196
+        height: 254
       alignment: 9
-      pivot: {x: 0.6510417, y: 0.0064}
+      pivot: {x: 0.6964286, y: 0.01023622}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: FinisherLegCombo_28
       rect:
         serializedVersion: 2
-        x: 3128
-        y: 2656
-        width: 388
-        height: 500
+        x: 1008
+        y: 262
+        width: 228
+        height: 238
       alignment: 9
-      pivot: {x: 0.67525774, y: 0.0064}
+      pivot: {x: 0.5855263, y: 0.01092437}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: FinisherLegCombo_29
       rect:
         serializedVersion: 2
-        x: 3520
-        y: 2656
-        width: 388
-        height: 500
+        x: 768
+        y: 262
+        width: 236
+        height: 238
       alignment: 9
-      pivot: {x: 0.7010309, y: 0.0064}
+      pivot: {x: 0.5635593, y: 0.006722689}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: FinisherLegCombo_30
       rect:
         serializedVersion: 2
-        x: 1164
-        y: 2648
-        width: 384
-        height: 508
+        x: 1860
+        y: 744
+        width: 222
+        height: 218
       alignment: 9
-      pivot: {x: 0.7291667, y: 0.0082677165}
+      pivot: {x: 0.5968468, y: 0.011926605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +810,12 @@ TextureImporter:
       name: FinisherLegCombo_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2644
-        width: 384
-        height: 512
+        x: 456
+        y: 1200
+        width: 176
+        height: 212
       alignment: 9
-      pivot: {x: 0.734375, y: 0.012109375}
+      pivot: {x: 0.71875, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +832,12 @@ TextureImporter:
       name: FinisherLegCombo_32
       rect:
         serializedVersion: 2
-        x: 392
-        y: 2644
-        width: 384
-        height: 512
+        x: 278
+        y: 1416
+        width: 166
+        height: 202
       alignment: 9
-      pivot: {x: 0.734375, y: 0.01015625}
+      pivot: {x: 0.6174699, y: 0.01039604}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -841,12 +854,12 @@ TextureImporter:
       name: FinisherLegCombo_33
       rect:
         serializedVersion: 2
-        x: 780
-        y: 2644
-        width: 380
-        height: 512
+        x: 1832
+        y: 1200
+        width: 150
+        height: 206
       alignment: 9
-      pivot: {x: 0.7368421, y: 0.008203125}
+      pivot: {x: 0.5933333, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -863,12 +876,12 @@ TextureImporter:
       name: FinisherLegCombo_34
       rect:
         serializedVersion: 2
-        x: 1552
-        y: 2648
-        width: 384
-        height: 508
+        x: 1706
+        y: 978
+        width: 158
+        height: 216
       alignment: 9
-      pivot: {x: 0.7213542, y: 0.0062992126}
+      pivot: {x: 0.5791139, y: 0.014351852}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -885,12 +898,12 @@ TextureImporter:
       name: FinisherLegCombo_35
       rect:
         serializedVersion: 2
-        x: 1940
-        y: 2648
-        width: 392
-        height: 508
+        x: 1238
+        y: 504
+        width: 220
+        height: 234
       alignment: 9
-      pivot: {x: 0.6964286, y: 0.01023622}
+      pivot: {x: 0.6, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -907,12 +920,12 @@ TextureImporter:
       name: FinisherLegCombo_36
       rect:
         serializedVersion: 2
-        x: 2336
-        y: 2648
-        width: 400
-        height: 508
+        x: 2
+        y: 262
+        width: 264
+        height: 238
       alignment: 9
-      pivot: {x: 0.6725, y: 0.012204724}
+      pivot: {x: 0.60227275, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -929,12 +942,12 @@ TextureImporter:
       name: FinisherLegCombo_37
       rect:
         serializedVersion: 2
-        x: 5148
-        y: 2680
-        width: 456
-        height: 476
+        x: 1240
+        y: 262
+        width: 302
+        height: 236
       alignment: 9
-      pivot: {x: 0.5855263, y: 0.01092437}
+      pivot: {x: 0.5976821, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -951,12 +964,12 @@ TextureImporter:
       name: FinisherLegCombo_38
       rect:
         serializedVersion: 2
-        x: 5608
-        y: 2680
-        width: 472
-        height: 476
+        x: 1546
+        y: 262
+        width: 300
+        height: 236
       alignment: 9
-      pivot: {x: 0.5635593, y: 0.006722689}
+      pivot: {x: 0.5933333, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -973,12 +986,12 @@ TextureImporter:
       name: FinisherLegCombo_39
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 1248
-        width: 444
-        height: 436
+        x: 2
+        y: 504
+        width: 290
+        height: 236
       alignment: 9
-      pivot: {x: 0.5968468, y: 0.011926605}
+      pivot: {x: 0.57931036, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -995,12 +1008,12 @@ TextureImporter:
       name: FinisherLegCombo_40
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 812
-        width: 352
-        height: 424
+        x: 1812
+        y: 2
+        width: 280
+        height: 238
       alignment: 9
-      pivot: {x: 0.71875, y: 0.00754717}
+      pivot: {x: 0.56607145, y: 0.01092437}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1017,12 +1030,12 @@ TextureImporter:
       name: FinisherLegCombo_41
       rect:
         serializedVersion: 2
-        x: 3448
-        y: 816
-        width: 336
-        height: 420
+        x: 296
+        y: 504
+        width: 270
+        height: 236
       alignment: 9
-      pivot: {x: 0.66071427, y: 0.01}
+      pivot: {x: 0.5462963, y: 0.006779661}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1039,296 +1052,10 @@ TextureImporter:
       name: FinisherLegCombo_42
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 396
-        width: 332
-        height: 404
-      alignment: 9
-      pivot: {x: 0.6174699, y: 0.01039604}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: baf0816bcd298dc40af78346e0052a75
-      internalID: -1535945339
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_43
-      rect:
-        serializedVersion: 2
-        x: 5396
-        y: 824
-        width: 300
-        height: 412
-      alignment: 9
-      pivot: {x: 0.5933333, y: 0.0077669905}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 33a85c3a4304b53469ca950c2f035360
-      internalID: -516896785
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_44
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 804
-        width: 316
-        height: 432
-      alignment: 9
-      pivot: {x: 0.5791139, y: 0.014351852}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7eb0de66f6148384795ccd429696ca7f
-      internalID: 1694050142
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_45
-      rect:
-        serializedVersion: 2
-        x: 4396
-        y: 1704
-        width: 360
-        height: 456
-      alignment: 9
-      pivot: {x: 0.55833334, y: 0.007017544}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d855d76e048ef004380c684552c40a13
-      internalID: 298964987
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_46
-      rect:
-        serializedVersion: 2
-        x: 1860
-        y: 1692
-        width: 440
-        height: 468
-      alignment: 9
-      pivot: {x: 0.6, y: 0.011111111}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 71fbf627d281fb84583c4b16e1232b2e
-      internalID: -1670582191
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_47
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2164
-        width: 528
-        height: 476
-      alignment: 9
-      pivot: {x: 0.60227275, y: 0.00882353}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 731dddf4f0733a84d8d1d7ed72ec2af3
-      internalID: 255116034
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_48
-      rect:
-        serializedVersion: 2
-        x: 3520
-        y: 2168
-        width: 604
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5976821, y: 0.013135593}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f822cf2d44164ad4da00166dbd3a42fa
-      internalID: 277259173
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_49
-      rect:
-        serializedVersion: 2
-        x: 4128
-        y: 2168
-        width: 608
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5986842, y: 0.013135593}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 469cbeb2c9168c441b566029f67d0a14
-      internalID: -1602356374
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_50
-      rect:
-        serializedVersion: 2
-        x: 4740
-        y: 2168
-        width: 600
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5933333, y: 0.013135593}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dfc2cf3a695a4f442a121fe0b94fa8c0
-      internalID: -308721610
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_51
-      rect:
-        serializedVersion: 2
-        x: 5344
-        y: 2168
-        width: 580
-        height: 472
-      alignment: 9
-      pivot: {x: 0.57931036, y: 0.011016949}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 46da11a7e14bf3e468d5edf55d2c722f
-      internalID: -1346526495
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_52
-      rect:
-        serializedVersion: 2
-        x: 536
-        y: 2164
-        width: 560
-        height: 476
-      alignment: 9
-      pivot: {x: 0.56607145, y: 0.01092437}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aa46007ce504af045a45477fbcc6e5e7
-      internalID: 130036510
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_53
-      rect:
-        serializedVersion: 2
-        x: 1100
-        y: 2164
-        width: 548
-        height: 476
-      alignment: 9
-      pivot: {x: 0.55474454, y: 0.01302521}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a13eb5beb9ef6be449f0d20b262c0e3b
-      internalID: -216494001
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_54
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1688
-        width: 540
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5462963, y: 0.006779661}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e5e9672d064871f4b856c143d527fa06
-      internalID: 1437281916
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_55
-      rect:
-        serializedVersion: 2
-        x: 3496
-        y: 1700
-        width: 504
-        height: 460
+        x: 2
+        y: 744
+        width: 252
+        height: 230
       alignment: 9
       pivot: {x: 0.5654762, y: 0.006956522}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1337,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 04ef3040a4000f045854d589ef695afc
-      internalID: 783089957
+      spriteID: 6906023cf416eb442bbc131a3ec675f1
+      internalID: 1820923264
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_56
+      name: FinisherLegCombo_43
       rect:
         serializedVersion: 2
-        x: 3788
-        y: 816
-        width: 428
-        height: 420
+        x: 636
+        y: 1200
+        width: 214
+        height: 210
       alignment: 9
       pivot: {x: 0.61214954, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b6885dcef57ae24699839b44c4dd57f
-      internalID: 2027108281
+      spriteID: e2ffad94723a2f04f91ba733349420bf
+      internalID: 2107651449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_57
+      name: FinisherLegCombo_44
       rect:
         serializedVersion: 2
-        x: 5544
-        y: 416
-        width: 428
-        height: 384
+        x: 1874
+        y: 1416
+        width: 214
+        height: 192
       alignment: 9
       pivot: {x: 0.55140185, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,42 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e09a5cda311d7248ab215dd31c04514
-      internalID: -1868437860
+      spriteID: 3cc18a51bad8c3c4caf95d119bdfdb78
+      internalID: 33386889
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_58
+      name: FinisherLegCombo_45
       rect:
         serializedVersion: 2
-        x: 956
-        y: 12
-        width: 392
-        height: 372
-      alignment: 9
-      pivot: {x: 0.50765306, y: 0.011290323}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b8a5cd0b98e571d4d9814dae41caec9f
-      internalID: -650277085
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_59
-      rect:
-        serializedVersion: 2
-        x: 1352
-        y: 24
-        width: 356
-        height: 360
+        x: 482
+        y: 1622
+        width: 178
+        height: 180
       alignment: 9
       pivot: {x: 0.47191012, y: 0.008888889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1425,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38edee7ca50aa3c468edec559fef8ed5
-      internalID: 731188650
+      spriteID: 1bd497a33f0b7af47a34444057761f1f
+      internalID: 491573160
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_60
+      name: FinisherLegCombo_46
       rect:
         serializedVersion: 2
-        x: 2128
-        y: 32
-        width: 332
-        height: 352
+        x: 874
+        y: 1622
+        width: 166
+        height: 176
       alignment: 9
       pivot: {x: 0.4307229, y: 0.017613636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 71b258ad374b3d24db8530500e8bbc21
-      internalID: -1287682079
+      spriteID: 1b1daa39893f98b4b8b270029e708161
+      internalID: 108420171
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_61
+      name: FinisherLegCombo_47
       rect:
         serializedVersion: 2
-        x: 5624
-        y: 1712
-        width: 332
-        height: 448
+        x: 694
+        y: 744
+        width: 166
+        height: 224
       alignment: 9
       pivot: {x: 0.44879517, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,42 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3615865491d33e145939a24a3b659e45
-      internalID: 1243174980
+      spriteID: caf4ec2008e92f24c9008de8b9ae3f6c
+      internalID: -213497397
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_62
+      name: FinisherLegCombo_48
       rect:
         serializedVersion: 2
-        x: 3912
-        y: 2664
-        width: 372
-        height: 492
-      alignment: 9
-      pivot: {x: 0.52150536, y: 0.006504065}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1ace28fd8c481424994c42e7802fb874
-      internalID: 2003221968
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_63
-      rect:
-        serializedVersion: 2
-        x: 4288
-        y: 2664
-        width: 420
-        height: 492
+        x: 1378
+        y: 2
+        width: 210
+        height: 246
       alignment: 9
       pivot: {x: 0.6238095, y: 0.012601626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,20 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6aafa78cb69d8df4e8c94a5ee6374d86
-      internalID: 1062607085
+      spriteID: 80090633a55a63240bc4904cd21673f4
+      internalID: 577838815
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_64
+      name: FinisherLegCombo_49
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 2164
-        width: 484
-        height: 476
+        x: 522
+        y: 262
+        width: 242
+        height: 238
       alignment: 9
       pivot: {x: 0.6838843, y: 0.006722689}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1535,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b573877d377af54781f32452146a506
-      internalID: -997018034
+      spriteID: c8a3195857b20b341af04f5d268e3427
+      internalID: 1001927814
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_65
+      name: FinisherLegCombo_50
       rect:
         serializedVersion: 2
-        x: 548
-        y: 1688
-        width: 508
-        height: 472
+        x: 570
+        y: 504
+        width: 254
+        height: 236
       alignment: 9
       pivot: {x: 0.7007874, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1557,20 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa96f0a9fb0bc9340b563a2651fc7e06
-      internalID: 932680992
+      spriteID: 485bc959c436f2544bd9972a70a68437
+      internalID: -1932015301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_66
+      name: FinisherLegCombo_51
       rect:
         serializedVersion: 2
-        x: 2140
-        y: 2164
-        width: 496
-        height: 476
+        x: 270
+        y: 262
+        width: 248
+        height: 238
       alignment: 9
       pivot: {x: 0.6955645, y: 0.01092437}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1579,42 +1262,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f532e82659551bf44971b1eaeb0ac6cf
-      internalID: -1743422612
+      spriteID: 062cfab655b54af41959eccc97c71f0f
+      internalID: -2058673703
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_67
+      name: FinisherLegCombo_52
       rect:
         serializedVersion: 2
-        x: 412
-        y: 1240
-        width: 380
-        height: 444
-      alignment: 9
-      pivot: {x: 0.7105263, y: 0.013963964}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 57c12da8c1231db44a9225dbc7ecc365
-      internalID: -1107112139
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_68
-      rect:
-        serializedVersion: 2
-        x: 2808
-        y: 1248
-        width: 372
-        height: 436
+        x: 206
+        y: 978
+        width: 186
+        height: 218
       alignment: 9
       pivot: {x: 0.5833333, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1623,20 +1284,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 160319703ab03104f9e94747827ccf00
-      internalID: 321003645
+      spriteID: 5784e8b5894d51c4eaeccdb2c8a9ba06
+      internalID: 866242483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_69
+      name: FinisherLegCombo_53
       rect:
         serializedVersion: 2
-        x: 324
-        y: 804
-        width: 304
-        height: 432
+        x: 1868
+        y: 978
+        width: 152
+        height: 216
       alignment: 9
       pivot: {x: 0.4868421, y: 0.012037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1645,20 +1306,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd9fd9b4c013e8d448a1460512e2676f
-      internalID: -1994999094
+      spriteID: 0cf6a52df254ef04e83d77448a5fdb81
+      internalID: 1417387105
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_70
+      name: FinisherLegCombo_54
       rect:
         serializedVersion: 2
-        x: 4220
-        y: 816
-        width: 272
-        height: 420
+        x: 1238
+        y: 1200
+        width: 136
+        height: 210
       alignment: 9
       pivot: {x: 0.5257353, y: 0.014761905}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1667,42 +1328,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4c83d387512397a4cbe52762f1df7046
-      internalID: -210024062
+      spriteID: 6a24dfdc7c013b9478e9c8520a9c697a
+      internalID: 1626175690
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_71
+      name: FinisherLegCombo_55
       rect:
         serializedVersion: 2
-        x: 5700
-        y: 824
-        width: 304
-        height: 412
-      alignment: 9
-      pivot: {x: 0.46052632, y: 0.012621359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 255bd4dabfc28d6458fe9f388e151475
-      internalID: 1492021072
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_72
-      rect:
-        serializedVersion: 2
-        x: 4496
-        y: 820
-        width: 404
-        height: 416
+        x: 1626
+        y: 1200
+        width: 202
+        height: 208
       alignment: 9
       pivot: {x: 0.46287128, y: 0.010096154}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1711,20 +1350,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 29d5a9f7a0a4a45469bc9be8d532ce00
-      internalID: -1161147485
+      spriteID: 67918b8a0c25a7b418295c1154954f18
+      internalID: -187308866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_73
+      name: FinisherLegCombo_56
       rect:
         serializedVersion: 2
-        x: 4904
-        y: 820
-        width: 488
-        height: 416
+        x: 1378
+        y: 1200
+        width: 244
+        height: 208
       alignment: 9
       pivot: {x: 0.5635246, y: 0.010096154}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1733,42 +1372,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1c3233d0c3ec06442afa75221328345d
-      internalID: -1846740830
+      spriteID: e836d342b3745ba49951ffc78ca3100a
+      internalID: -633711816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_74
+      name: FinisherLegCombo_57
       rect:
         serializedVersion: 2
-        x: 3268
-        y: 408
-        width: 548
-        height: 392
-      alignment: 9
-      pivot: {x: 0.6222628, y: 0.015816327}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9de92016911c49e43a1e24ffc0cb0b72
-      internalID: 1827762063
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_75
-      rect:
-        serializedVersion: 2
-        x: 380
-        y: 4
-        width: 572
-        height: 380
+        x: 2
+        y: 1622
+        width: 286
+        height: 190
       alignment: 9
       pivot: {x: 0.66608393, y: 0.008421052}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1777,20 +1394,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 13569ab75d94d9f44955e6bdb7eb24c4
-      internalID: 668929431
+      spriteID: 0b3a1c66a8cdd0947941c2bcf68ed235
+      internalID: 73539470
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_76
+      name: FinisherLegCombo_58
       rect:
         serializedVersion: 2
-        x: 4384
-        y: 412
-        width: 576
-        height: 388
+        x: 1290
+        y: 1416
+        width: 288
+        height: 194
       alignment: 9
       pivot: {x: 0.6666667, y: 0.015979381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1799,20 +1416,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a061e1c93f126847a8d06a71a5f0d13
-      internalID: -1116523853
+      spriteID: 315b9f17f12d2864fa9100ab829b94be
+      internalID: -2076519661
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_77
+      name: FinisherLegCombo_59
       rect:
         serializedVersion: 2
-        x: 4964
-        y: 412
-        width: 576
-        height: 388
+        x: 1582
+        y: 1416
+        width: 288
+        height: 194
       alignment: 9
       pivot: {x: 0.6649306, y: 0.008247423}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1821,20 +1438,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7be4052aab041c54cb1a88037d1a4e9c
-      internalID: -493489958
+      spriteID: 771a85d84a038e94b9581ff15d72bb34
+      internalID: -1017740851
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_78
+      name: FinisherLegCombo_60
       rect:
         serializedVersion: 2
-        x: 3820
-        y: 408
-        width: 560
-        height: 392
+        x: 630
+        y: 1416
+        width: 280
+        height: 196
       alignment: 9
       pivot: {x: 0.66785717, y: 0.008163265}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1843,20 +1460,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 757afbe4e82eaa34dab69433e096aa49
-      internalID: 517526418
+      spriteID: 2cc02decc8787b644a42a1ccb4ab6884
+      internalID: -234486279
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_79
+      name: FinisherLegCombo_61
       rect:
         serializedVersion: 2
-        x: 1616
-        y: 396
-        width: 544
-        height: 404
+        x: 2
+        y: 1416
+        width: 272
+        height: 202
       alignment: 9
       pivot: {x: 0.6727941, y: 0.015346535}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1865,42 +1482,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd8b5b1226cc7f84994b671c3a526688
-      internalID: -56290973
+      spriteID: d673e041940023944bb208055e003e18
+      internalID: 1428256385
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_80
+      name: FinisherLegCombo_62
       rect:
         serializedVersion: 2
-        x: 4
-        y: 388
-        width: 516
-        height: 412
-      alignment: 9
-      pivot: {x: 0.68992245, y: 0.010194175}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c427d8b5adab6f442899caefeb0decc2
-      internalID: -1812421662
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_81
-      rect:
-        serializedVersion: 2
-        x: 2180
-        y: 812
-        width: 504
-        height: 424
+        x: 2
+        y: 1200
+        width: 252
+        height: 212
       alignment: 9
       pivot: {x: 0.6845238, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1909,20 +1504,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d98739c70c430d54ca4643c38695af5a
-      internalID: 1989901149
+      spriteID: d36734c05e69f4344946ab711d4f1c7f
+      internalID: 216631337
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_82
+      name: FinisherLegCombo_63
       rect:
         serializedVersion: 2
-        x: 1604
-        y: 1244
-        width: 456
-        height: 440
+        x: 1284
+        y: 744
+        width: 228
+        height: 220
       alignment: 9
       pivot: {x: 0.72587717, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1931,20 +1526,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8fd7255b32401ed48a4951b78d56c89d
-      internalID: 1520146739
+      spriteID: 4112c9d3b2736d543a3eb05dd7608a38
+      internalID: 117240125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_83
+      name: FinisherLegCombo_64
       rect:
         serializedVersion: 2
-        x: 4760
-        y: 1704
-        width: 440
-        height: 456
+        x: 258
+        y: 744
+        width: 220
+        height: 228
       alignment: 9
       pivot: {x: 0.7204546, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1953,42 +1548,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c69c2a9fbc9eb944f8c9ff1430f23ca7
-      internalID: -644196745
+      spriteID: 89622cf69a525d442bb43d79637e6155
+      internalID: 352869525
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_84
+      name: FinisherLegCombo_65
       rect:
         serializedVersion: 2
-        x: 2640
-        y: 2164
-        width: 424
-        height: 476
-      alignment: 9
-      pivot: {x: 0.7146226, y: 0.01092437}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 15bd8cb875cbca94f80623eceaecd7ff
-      internalID: -1255838649
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_85
-      rect:
-        serializedVersion: 2
-        x: 4712
-        y: 2676
-        width: 432
-        height: 480
+        x: 1592
+        y: 2
+        width: 216
+        height: 240
       alignment: 9
       pivot: {x: 0.662037, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1997,20 +1570,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6732d98908d7bd84485de64b7c1dc188
-      internalID: -42586691
+      spriteID: 4cc3641443c6ac6479c8208dbcc79f53
+      internalID: 120144416
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_86
+      name: FinisherLegCombo_66
       rect:
         serializedVersion: 2
-        x: 2304
-        y: 1692
-        width: 392
-        height: 468
+        x: 1462
+        y: 504
+        width: 196
+        height: 234
       alignment: 9
       pivot: {x: 0.65816325, y: 0.013247863}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2019,20 +1592,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6bcdd46b1a46a3a428591ecc0f78782b
-      internalID: -85721939
+      spriteID: 4f5215cfec6596943b7fb1050b7e3aed
+      internalID: -1528573203
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_87
+      name: FinisherLegCombo_67
       rect:
         serializedVersion: 2
-        x: 3136
-        y: 1696
-        width: 356
-        height: 464
+        x: 1882
+        y: 504
+        width: 178
+        height: 232
       alignment: 9
       pivot: {x: 0.6488764, y: 0.013362069}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2041,42 +1614,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 416951f2ee21acd429812519f6f0b527
-      internalID: -43978273
+      spriteID: c259aad632edf2d4fbcdb8469b748a07
+      internalID: -222767611
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_88
+      name: FinisherLegCombo_68
       rect:
         serializedVersion: 2
-        x: 3184
-        y: 1248
-        width: 328
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5731707, y: 0.009633028}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b61c9d136a0aa164abc325acbce6c48c
-      internalID: -317278712
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_89
-      rect:
-        serializedVersion: 2
-        x: 3516
-        y: 1248
-        width: 296
-        height: 436
+        x: 556
+        y: 978
+        width: 148
+        height: 218
       alignment: 9
       pivot: {x: 0.5101351, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2085,20 +1636,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f321bb86a8c03144a1e057f2f60a23c
-      internalID: 1294184571
+      spriteID: 1855ba4e4ea117a46b97973e5e5336e4
+      internalID: 1415479522
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_90
+      name: FinisherLegCombo_69
       rect:
         serializedVersion: 2
-        x: 3816
-        y: 1248
-        width: 292
-        height: 436
+        x: 708
+        y: 978
+        width: 146
+        height: 218
       alignment: 9
       pivot: {x: 0.510274, y: 0.011926605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2107,20 +1658,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 89c3e534c75fcd34d9c907f85d3bef70
-      internalID: 1373323264
+      spriteID: 03d408aaee07e0c4ea80cb77d347b2c5
+      internalID: 1415593141
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_91
+      name: FinisherLegCombo_70
       rect:
         serializedVersion: 2
-        x: 2064
-        y: 1244
-        width: 292
-        height: 440
+        x: 1710
+        y: 744
+        width: 146
+        height: 220
       alignment: 9
       pivot: {x: 0.5, y: 0.014090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2129,20 +1680,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84afa2be5eba53447b8e24552d35f2f0
-      internalID: 1368024724
+      spriteID: 0d1ae3717b6143943908f2940c2e4a78
+      internalID: -925387256
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_92
+      name: FinisherLegCombo_71
       rect:
         serializedVersion: 2
-        x: 4112
-        y: 1248
-        width: 312
-        height: 436
+        x: 396
+        y: 978
+        width: 156
+        height: 218
       alignment: 9
       pivot: {x: 0.44551283, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2151,42 +1702,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0849d8202b7df0a459ec28bff7a2c9cd
-      internalID: -564809108
+      spriteID: c5f8e5eb1314e3243939332bf21a803b
+      internalID: 176020429
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_93
+      name: FinisherLegCombo_72
       rect:
         serializedVersion: 2
-        x: 632
-        y: 804
-        width: 348
-        height: 432
-      alignment: 9
-      pivot: {x: 0.45402297, y: 0.014351852}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 54e1f902ed0ca034f8264790d149b116
-      internalID: -2088589647
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_94
-      rect:
-        serializedVersion: 2
-        x: 4428
-        y: 1248
-        width: 400
-        height: 436
+        x: 2
+        y: 978
+        width: 200
+        height: 218
       alignment: 9
       pivot: {x: 0.5325, y: 0.011926605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2195,20 +1724,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41047f4396760924698e74c042cbacbf
-      internalID: 119502775
+      spriteID: 94ca8ac1b73dc2c4d8a5e4947aa69a15
+      internalID: 1450481688
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_95
+      name: FinisherLegCombo_73
       rect:
         serializedVersion: 2
-        x: 984
-        y: 804
-        width: 444
-        height: 432
+        x: 1084
+        y: 978
+        width: 222
+        height: 216
       alignment: 9
       pivot: {x: 0.5855856, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2217,20 +1746,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1868bcd1cd8396d41bf2106fa2c21051
-      internalID: 1064179606
+      spriteID: c16cb48034b93b44eb519f5099615c55
+      internalID: -743264864
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_96
+      name: FinisherLegCombo_74
       rect:
         serializedVersion: 2
-        x: 796
-        y: 1240
-        width: 420
-        height: 444
+        x: 864
+        y: 744
+        width: 210
+        height: 222
       alignment: 9
       pivot: {x: 0.6595238, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2239,42 +1768,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7396b3b18f68204a8b2e434e20f2004
-      internalID: -195035246
+      spriteID: ea27f7bffe5e2e84ca8af1fe66c71262
+      internalID: 222725587
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherLegCombo_97
+      name: FinisherLegCombo_75
       rect:
         serializedVersion: 2
-        x: 4004
-        y: 1700
-        width: 388
-        height: 460
-      alignment: 9
-      pivot: {x: 0.6597938, y: 0.006956522}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c9883893faed5384f8d6ab3305374bf8
-      internalID: -153487592
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherLegCombo_98
-      rect:
-        serializedVersion: 2
-        x: 1060
-        y: 1688
-        width: 356
-        height: 472
+        x: 1056
+        y: 504
+        width: 178
+        height: 236
       alignment: 9
       pivot: {x: 0.76123595, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2283,8 +1790,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 408724111ae255a44a7243b93e4c0488
-      internalID: -861270958
+      spriteID: d0f3ef426616bb142a2a454dec78e32f
+      internalID: 294220515
       vertices: []
       indices: 
       edges: []
@@ -2345,63 +1852,40 @@ TextureImporter:
       FinisherLegCombo_39: -2054404220
       FinisherLegCombo_40: -1723263701
       FinisherLegCombo_41: 1359949040
-      FinisherLegCombo_42: -1535945339
-      FinisherLegCombo_43: -516896785
-      FinisherLegCombo_44: 1694050142
-      FinisherLegCombo_45: 298964987
-      FinisherLegCombo_46: -1670582191
-      FinisherLegCombo_47: 255116034
-      FinisherLegCombo_48: 277259173
-      FinisherLegCombo_49: -1602356374
-      FinisherLegCombo_50: -308721610
-      FinisherLegCombo_51: -1346526495
-      FinisherLegCombo_52: 130036510
-      FinisherLegCombo_53: -216494001
-      FinisherLegCombo_54: 1437281916
-      FinisherLegCombo_55: 783089957
-      FinisherLegCombo_56: 2027108281
-      FinisherLegCombo_57: -1868437860
-      FinisherLegCombo_58: -650277085
-      FinisherLegCombo_59: 731188650
-      FinisherLegCombo_60: -1287682079
-      FinisherLegCombo_61: 1243174980
-      FinisherLegCombo_62: 2003221968
-      FinisherLegCombo_63: 1062607085
-      FinisherLegCombo_64: -997018034
-      FinisherLegCombo_65: 932680992
-      FinisherLegCombo_66: -1743422612
-      FinisherLegCombo_67: -1107112139
-      FinisherLegCombo_68: 321003645
-      FinisherLegCombo_69: -1994999094
-      FinisherLegCombo_70: -210024062
-      FinisherLegCombo_71: 1492021072
-      FinisherLegCombo_72: -1161147485
-      FinisherLegCombo_73: -1846740830
-      FinisherLegCombo_74: 1827762063
-      FinisherLegCombo_75: 668929431
-      FinisherLegCombo_76: -1116523853
-      FinisherLegCombo_77: -493489958
-      FinisherLegCombo_78: 517526418
-      FinisherLegCombo_79: -56290973
-      FinisherLegCombo_80: -1812421662
-      FinisherLegCombo_81: 1989901149
-      FinisherLegCombo_82: 1520146739
-      FinisherLegCombo_83: -644196745
-      FinisherLegCombo_84: -1255838649
-      FinisherLegCombo_85: -42586691
-      FinisherLegCombo_86: -85721939
-      FinisherLegCombo_87: -43978273
-      FinisherLegCombo_88: -317278712
-      FinisherLegCombo_89: 1294184571
-      FinisherLegCombo_90: 1373323264
-      FinisherLegCombo_91: 1368024724
-      FinisherLegCombo_92: -564809108
-      FinisherLegCombo_93: -2088589647
-      FinisherLegCombo_94: 119502775
-      FinisherLegCombo_95: 1064179606
-      FinisherLegCombo_96: -195035246
-      FinisherLegCombo_97: -153487592
-      FinisherLegCombo_98: -861270958
+      FinisherLegCombo_42: 1820923264
+      FinisherLegCombo_43: 2107651449
+      FinisherLegCombo_44: 33386889
+      FinisherLegCombo_45: 491573160
+      FinisherLegCombo_46: 108420171
+      FinisherLegCombo_47: -213497397
+      FinisherLegCombo_48: 577838815
+      FinisherLegCombo_49: 1001927814
+      FinisherLegCombo_50: -1932015301
+      FinisherLegCombo_51: -2058673703
+      FinisherLegCombo_52: 866242483
+      FinisherLegCombo_53: 1417387105
+      FinisherLegCombo_54: 1626175690
+      FinisherLegCombo_55: -187308866
+      FinisherLegCombo_56: -633711816
+      FinisherLegCombo_57: 73539470
+      FinisherLegCombo_58: -2076519661
+      FinisherLegCombo_59: -1017740851
+      FinisherLegCombo_60: -234486279
+      FinisherLegCombo_61: 1428256385
+      FinisherLegCombo_62: 216631337
+      FinisherLegCombo_63: 117240125
+      FinisherLegCombo_64: 352869525
+      FinisherLegCombo_65: 120144416
+      FinisherLegCombo_66: -1528573203
+      FinisherLegCombo_67: -222767611
+      FinisherLegCombo_68: 1415479522
+      FinisherLegCombo_69: 1415593141
+      FinisherLegCombo_70: -925387256
+      FinisherLegCombo_71: 176020429
+      FinisherLegCombo_72: 1450481688
+      FinisherLegCombo_73: -743264864
+      FinisherLegCombo_74: 222725587
+      FinisherLegCombo_75: 294220515
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

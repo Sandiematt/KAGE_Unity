@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tachi.kick_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3072
-        width: 456
-        height: 620
+        x: 2
+        y: 2
+        width: 228
+        height: 310
       alignment: 9
       pivot: {x: 0.57236844, y: 0.010645161}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tachi.kick_01
       rect:
         serializedVersion: 2
-        x: 464
-        y: 3084
-        width: 416
-        height: 608
+        x: 234
+        y: 2
+        width: 208
+        height: 304
       alignment: 9
       pivot: {x: 0.6682692, y: 0.0075657894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: tachi.kick_02
       rect:
         serializedVersion: 2
-        x: 428
-        y: 1936
-        width: 452
-        height: 540
+        x: 1802
+        y: 2
+        width: 226
+        height: 270
       alignment: 9
       pivot: {x: 0.65486723, y: 0.01037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: tachi.kick_03
       rect:
         serializedVersion: 2
-        x: 1032
-        y: 12
-        width: 464
-        height: 464
+        x: 2382
+        y: 316
+        width: 238
+        height: 232
       alignment: 9
-      pivot: {x: 0.6637931, y: 0.014224138}
+      pivot: {x: 0.6407563, y: 0.0120689655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tachi.kick_04
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 12
-        width: 476
-        height: 464
+        x: 1868
+        y: 316
+        width: 276
+        height: 236
       alignment: 9
-      pivot: {x: 0.6407563, y: 0.0120689655}
+      pivot: {x: 0.5706522, y: 0.009745763}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tachi.kick_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1432
-        width: 552
-        height: 472
+        x: 2032
+        y: 2
+        width: 302
+        height: 238
       alignment: 9
-      pivot: {x: 0.5706522, y: 0.009745763}
+      pivot: {x: 0.58278143, y: 0.007563025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tachi.kick_06
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 2000
-        width: 604
-        height: 476
+        x: 2338
+        y: 2
+        width: 318
+        height: 236
       alignment: 9
-      pivot: {x: 0.58278143, y: 0.007563025}
+      pivot: {x: 0.5927673, y: 0.011864407}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tachi.kick_07
       rect:
         serializedVersion: 2
-        x: 560
-        y: 1432
-        width: 632
-        height: 472
+        x: 2
+        y: 316
+        width: 318
+        height: 236
       alignment: 9
-      pivot: {x: 0.59177214, y: 0.007627119}
+      pivot: {x: 0.591195, y: 0.009745763}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tachi.kick_08
       rect:
         serializedVersion: 2
-        x: 1196
-        y: 1432
-        width: 636
-        height: 472
+        x: 324
+        y: 316
+        width: 316
+        height: 236
       alignment: 9
-      pivot: {x: 0.5927673, y: 0.011864407}
+      pivot: {x: 0.5933544, y: 0.009745763}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tachi.kick_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 956
-        width: 636
-        height: 472
+        x: 644
+        y: 316
+        width: 316
+        height: 236
       alignment: 9
-      pivot: {x: 0.591195, y: 0.009745763}
+      pivot: {x: 0.5933544, y: 0.009745763}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tachi.kick_10
       rect:
         serializedVersion: 2
-        x: 644
-        y: 956
-        width: 632
-        height: 472
+        x: 964
+        y: 316
+        width: 310
+        height: 236
       alignment: 9
-      pivot: {x: 0.5933544, y: 0.009745763}
+      pivot: {x: 0.5967742, y: 0.009745763}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: tachi.kick_11
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 956
-        width: 632
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5933544, y: 0.009745763}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0825f9add5578df4498bbfdb5637be8b
-      internalID: 1690327980
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.kick_12
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 480
-        width: 628
-        height: 472
-      alignment: 9
-      pivot: {x: 0.593949, y: 0.009745763}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ca2ef114b09c62f4984a9a12566a21af
-      internalID: -1663983553
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.kick_13
-      rect:
-        serializedVersion: 2
-        x: 636
-        y: 480
-        width: 620
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5967742, y: 0.009745763}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ee495e0667b4d1e4d948aa8c53fe7a26
-      internalID: -1376155412
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.kick_14
-      rect:
-        serializedVersion: 2
-        x: 1260
-        y: 480
-        width: 604
-        height: 472
+        x: 1278
+        y: 316
+        width: 302
+        height: 236
       alignment: 9
       pivot: {x: 0.60596025, y: 0.007627119}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 431e88ddd91e9074396e2e992e3be10f
-      internalID: 399426716
+      spriteID: cffb1e7128cde744eaf4c987d967bf05
+      internalID: -690908955
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.kick_15
+      name: tachi.kick_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 560
-        height: 472
+        x: 1584
+        y: 316
+        width: 280
+        height: 236
       alignment: 9
       pivot: {x: 0.61785716, y: 0.007627119}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5722c7f7426f0784d99ca7f80fe4a2ac
-      internalID: -21476308
+      spriteID: 9f4e67f6a2da4af478d8c6f41be482c5
+      internalID: 987545669
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.kick_16
+      name: tachi.kick_13
       rect:
         serializedVersion: 2
-        x: 568
-        y: 4
-        width: 460
-        height: 472
+        x: 2148
+        y: 316
+        width: 230
+        height: 236
       alignment: 9
       pivot: {x: 0.6304348, y: 0.007627119}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80e71434edc29ef46b7e2e5956865025
-      internalID: -1705392755
+      spriteID: ebdac2dd15a4fdd41bdafc85ed0bef7e
+      internalID: 2027764140
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.kick_17
+      name: tachi.kick_14
       rect:
         serializedVersion: 2
-        x: 884
-        y: 1948
-        width: 424
-        height: 528
-      alignment: 9
-      pivot: {x: 0.6627358, y: 0.008712121}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c60badae3b595144b8f4d5ca61f3c58c
-      internalID: -890312194
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.kick_18
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1908
-        width: 420
-        height: 568
+        x: 1588
+        y: 2
+        width: 210
+        height: 284
       alignment: 9
       pivot: {x: 0.6761905, y: 0.008098591}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30e7b692cada6aa47974d620039d78d5
-      internalID: -2051439736
+      spriteID: 8cba14e9d9230e04bab201e408aa066f
+      internalID: 113613522
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.kick_19
+      name: tachi.kick_15
       rect:
         serializedVersion: 2
-        x: 884
-        y: 3100
-        width: 436
-        height: 592
+        x: 446
+        y: 2
+        width: 218
+        height: 296
       alignment: 9
       pivot: {x: 0.646789, y: 0.00777027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc0f32cdd5cad2548b4a60dc97a2c70a
-      internalID: 1507907912
+      spriteID: 9aeebbd47b7874d448cb35439b6a9f7b
+      internalID: 784888351
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.kick_20
+      name: tachi.kick_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2480
-        width: 436
-        height: 588
+        x: 1146
+        y: 2
+        width: 218
+        height: 294
       alignment: 9
       pivot: {x: 0.6261468, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa485b70ed8ae2e46ab2424020550b6d
-      internalID: 656311264
+      spriteID: 2e441f9c547e38b4987d98a572dc6329
+      internalID: 1870174165
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.kick_21
+      name: tachi.kick_17
       rect:
         serializedVersion: 2
-        x: 1392
-        y: 2484
-        width: 432
-        height: 584
+        x: 1368
+        y: 2
+        width: 216
+        height: 292
       alignment: 9
       pivot: {x: 0.6180556, y: 0.009589041}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cb7d0e2724dd84047bfb9bc291c17062
-      internalID: 974617684
+      spriteID: 3d20eba1572934548af204f0a5ff0d92
+      internalID: 1367580176
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.kick_22
+      name: tachi.kick_18
       rect:
         serializedVersion: 2
-        x: 444
-        y: 2480
-        width: 440
-        height: 588
+        x: 922
+        y: 2
+        width: 220
+        height: 294
       alignment: 9
       pivot: {x: 0.6, y: 0.007823129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 90cbe2dcb2e142d448c87576554679ca
-      internalID: -1382433905
+      spriteID: b8a8024c41b49344a93c321117132470
+      internalID: 2024622064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.kick_23
+      name: tachi.kick_19
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 3100
-        width: 476
-        height: 592
-      alignment: 9
-      pivot: {x: 0.5441176, y: 0.011148648}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 466616296973c1145b10d423d1dc276e
-      internalID: 1079301118
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.kick_24
-      rect:
-        serializedVersion: 2
-        x: 888
-        y: 2480
-        width: 500
-        height: 588
+        x: 668
+        y: 2
+        width: 250
+        height: 294
       alignment: 9
       pivot: {x: 0.51, y: 0.006122449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 17f5fde7c14c7584aa2f460acb66cb10
-      internalID: 755830503
+      spriteID: 59d4c570ce6e0b043839c11df1f4ce44
+      internalID: 339766285
       vertices: []
       indices: 
       edges: []
@@ -686,20 +589,15 @@ TextureImporter:
       tachi.kick_08: -59391931
       tachi.kick_09: 1251481483
       tachi.kick_10: 142568991
-      tachi.kick_11: 1690327980
-      tachi.kick_12: -1663983553
-      tachi.kick_13: -1376155412
-      tachi.kick_14: 399426716
-      tachi.kick_15: -21476308
-      tachi.kick_16: -1705392755
-      tachi.kick_17: -890312194
-      tachi.kick_18: -2051439736
-      tachi.kick_19: 1507907912
-      tachi.kick_20: 656311264
-      tachi.kick_21: 974617684
-      tachi.kick_22: -1382433905
-      tachi.kick_23: 1079301118
-      tachi.kick_24: 755830503
+      tachi.kick_11: -690908955
+      tachi.kick_12: 987545669
+      tachi.kick_13: 2027764140
+      tachi.kick_14: 113613522
+      tachi.kick_15: 784888351
+      tachi.kick_16: 1870174165
+      tachi.kick_17: 1367580176
+      tachi.kick_18: 2024622064
+      tachi.kick_19: 339766285
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

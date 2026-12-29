@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: spear.airSweep_00
       rect:
         serializedVersion: 2
-        x: 692
-        y: 1256
-        width: 584
-        height: 448
+        x: 724
+        y: 1056
+        width: 292
+        height: 224
       alignment: 9
       pivot: {x: 0.42465752, y: 0.009598214}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: spear.airSweep_01
       rect:
         serializedVersion: 2
-        x: 476
-        y: 3044
-        width: 444
-        height: 756
+        x: 240
+        y: 2
+        width: 222
+        height: 378
       alignment: 9
       pivot: {x: 0.6824324, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: spear.airSweep_02
       rect:
         serializedVersion: 2
-        x: 1436
-        y: 3120
-        width: 508
-        height: 680
+        x: 724
+        y: 2
+        width: 254
+        height: 340
       alignment: 9
       pivot: {x: 0.72047246, y: 0.009264706}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: spear.airSweep_03
       rect:
         serializedVersion: 2
-        x: 1948
-        y: 3120
-        width: 508
-        height: 680
+        x: 466
+        y: 2
+        width: 254
+        height: 342
       alignment: 9
-      pivot: {x: 0.71850395, y: 0.0063235294}
+      pivot: {x: 0.71456695, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: spear.airSweep_04
       rect:
         serializedVersion: 2
-        x: 924
-        y: 3116
-        width: 508
-        height: 684
+        x: 2
+        y: 2
+        width: 234
+        height: 408
       alignment: 9
-      pivot: {x: 0.71456695, y: 0.009210526}
+      pivot: {x: 0.5811966, y: 0.0077205882}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: spear.airSweep_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2984
-        width: 468
-        height: 816
+        x: 446
+        y: 1328
+        width: 382
+        height: 212
       alignment: 9
-      pivot: {x: 0.5811966, y: 0.0077205882}
+      pivot: {x: 0.276178, y: 0.014858491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: spear.airSweep_06
       rect:
         serializedVersion: 2
-        x: 2160
-        y: 1280
-        width: 764
-        height: 424
+        x: 2
+        y: 1546
+        width: 360
+        height: 208
       alignment: 9
-      pivot: {x: 0.276178, y: 0.014858491}
+      pivot: {x: 0.26527777, y: 0.012740385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: spear.airSweep_07
       rect:
         serializedVersion: 2
-        x: 684
-        y: 824
-        width: 740
-        height: 420
+        x: 682
+        y: 1546
+        width: 348
+        height: 204
       alignment: 9
-      pivot: {x: 0.26756757, y: 0.015}
+      pivot: {x: 0.2672414, y: 0.008088236}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: spear.airSweep_08
       rect:
         serializedVersion: 2
-        x: 1428
-        y: 828
-        width: 720
-        height: 416
+        x: 366
+        y: 1546
+        width: 312
+        height: 206
       alignment: 9
-      pivot: {x: 0.26527777, y: 0.012740385}
+      pivot: {x: 0.2820513, y: 0.012864077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: spear.airSweep_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 408
-        width: 696
-        height: 408
+        x: 2
+        y: 1328
+        width: 250
+        height: 214
       alignment: 9
-      pivot: {x: 0.2672414, y: 0.008088236}
+      pivot: {x: 0.362, y: 0.04275701}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: spear.airSweep_10
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 832
-        width: 624
-        height: 412
+        x: 256
+        y: 1328
+        width: 186
+        height: 214
       alignment: 9
-      pivot: {x: 0.2820513, y: 0.012864077}
+      pivot: {x: 0.52150536, y: 0.035747662}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: spear.airSweep_11
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 1276
-        width: 500
-        height: 428
+        x: 2
+        y: 1056
+        width: 372
+        height: 268
       alignment: 9
-      pivot: {x: 0.362, y: 0.04275701}
+      pivot: {x: 0.31317204, y: 0.008022388}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: spear.airSweep_12
       rect:
         serializedVersion: 2
-        x: 1784
-        y: 1276
-        width: 372
-        height: 428
+        x: 338
+        y: 742
+        width: 360
+        height: 296
       alignment: 9
-      pivot: {x: 0.52150536, y: 0.035747662}
+      pivot: {x: 0.33472222, y: 0.008952702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,98 +414,10 @@ TextureImporter:
       name: spear.airSweep_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 820
-        width: 676
-        height: 424
-      alignment: 9
-      pivot: {x: 0.31804734, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bdbe4edf8f5e8674bb59ffbd7db1eb59
-      internalID: 1087953111
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.airSweep_14
-      rect:
-        serializedVersion: 2
-        x: 2068
-        y: 1792
-        width: 744
-        height: 536
-      alignment: 9
-      pivot: {x: 0.31317204, y: 0.008022388}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 94a50cd7ebbabd84285f2b719b54a7e2
-      internalID: -1109658736
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.airSweep_15
-      rect:
-        serializedVersion: 2
-        x: 672
-        y: 1736
-        width: 720
-        height: 592
-      alignment: 9
-      pivot: {x: 0.33472222, y: 0.008952702}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2a5f5e29e49d1964aba0c4bd7b2589b9
-      internalID: -1305217679
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.airSweep_16
-      rect:
-        serializedVersion: 2
-        x: 1368
-        y: 2348
-        width: 696
-        height: 632
-      alignment: 9
-      pivot: {x: 0.3448276, y: 0.0083860755}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f45a91d61eb3de546929ce338271b434
-      internalID: -538189996
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.airSweep_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2332
-        width: 680
-        height: 648
+        x: 2
+        y: 414
+        width: 340
+        height: 324
       alignment: 9
       pivot: {x: 0.3485294, y: 0.0066358023}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c52d2f02c9f36948bb30293b92a85c3
-      internalID: 1112489672
+      spriteID: 467b9380b4e63c840b66344f972ea5d8
+      internalID: -1878049922
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airSweep_18
+      name: spear.airSweep_14
       rect:
         serializedVersion: 2
-        x: 688
-        y: 2340
-        width: 676
-        height: 640
+        x: 346
+        y: 414
+        width: 338
+        height: 320
       alignment: 9
       pivot: {x: 0.3402367, y: 0.00828125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9a2123647b715f40a9dd001a7685f1a
-      internalID: -2053526257
+      spriteID: 121268df92633a34387f43dd05d0b136
+      internalID: 997138331
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airSweep_19
+      name: spear.airSweep_15
       rect:
         serializedVersion: 2
-        x: 2068
-        y: 2348
-        width: 668
-        height: 632
+        x: 688
+        y: 414
+        width: 334
+        height: 316
       alignment: 9
       pivot: {x: 0.33532935, y: 0.0083860755}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08d37d64a92d02942bb375508160cd11
-      internalID: -335070344
+      spriteID: b8e68799daf1ff84394b555d8140732f
+      internalID: 822019469
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airSweep_20
+      name: spear.airSweep_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1708
-        width: 664
-        height: 620
+        x: 2
+        y: 742
+        width: 332
+        height: 310
       alignment: 9
       pivot: {x: 0.32680723, y: 0.01016129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28a42f2a83d4d964ba4e70b2e6156bbb
-      internalID: -586073933
+      spriteID: b95d4354a1cf4e546a09b865848afc3b
+      internalID: 614248115
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airSweep_21
+      name: spear.airSweep_17
       rect:
         serializedVersion: 2
-        x: 1396
-        y: 1764
-        width: 668
-        height: 564
+        x: 702
+        y: 742
+        width: 334
+        height: 282
       alignment: 9
       pivot: {x: 0.3023952, y: 0.009397163}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80dc5611f9a115d45a0dd1b964f9241d
-      internalID: -287782768
+      spriteID: 6c86413135b1a904f9bfb081f325a097
+      internalID: 913359441
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airSweep_22
+      name: spear.airSweep_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1248
-        width: 684
-        height: 456
+        x: 378
+        y: 1056
+        width: 342
+        height: 228
       alignment: 9
       pivot: {x: 0.28947368, y: 0.0138157895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2fcda0ac2cf50524f9bdaaca70321ae4
-      internalID: -682780020
+      spriteID: 108bc60a01ba5084698f7704b524bf06
+      internalID: 1431482872
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airSweep_23
+      name: spear.airSweep_19
       rect:
         serializedVersion: 2
-        x: 704
-        y: 416
-        width: 692
-        height: 400
-      alignment: 9
-      pivot: {x: 0.29624277, y: 0.00825}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 59a849b0c8589384985d897ca4348e77
-      internalID: 1996793210
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.airSweep_24
-      rect:
-        serializedVersion: 2
-        x: 1400
-        y: 416
-        width: 688
-        height: 400
+        x: 706
+        y: 1758
+        width: 344
+        height: 200
       alignment: 9
       pivot: {x: 0.30232558, y: 0.01575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c3e8ac5c6f3b414d9129fc581e96093
-      internalID: -1378864843
+      spriteID: 0713678d40f17a14a90a625eff58d5f5
+      internalID: 185330521
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airSweep_25
+      name: spear.airSweep_20
       rect:
         serializedVersion: 2
-        x: 2092
-        y: 416
-        width: 692
-        height: 400
+        x: 356
+        y: 1758
+        width: 346
+        height: 200
       alignment: 9
       pivot: {x: 0.3034682, y: 0.01575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d18344f63702f81498cb256bcde6adb3
-      internalID: 634559315
+      spriteID: e0177d40e57a9934fb65c7ad7230a8a8
+      internalID: 1015311788
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airSweep_26
+      name: spear.airSweep_21
       rect:
         serializedVersion: 2
-        x: 708
-        y: 8
-        width: 692
-        height: 396
+        x: 354
+        y: 1962
+        width: 346
+        height: 198
       alignment: 9
       pivot: {x: 0.30491328, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a016637288616e4c93b20213d83309d
-      internalID: 1807093333
+      spriteID: e9c37d77a2baf464ea085bd2707a2493
+      internalID: -314722451
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airSweep_27
+      name: spear.airSweep_22
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 8
-        width: 696
-        height: 396
-      alignment: 9
-      pivot: {x: 0.30603448, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b5814f511faab91408d438d57ea7e57e
-      internalID: -1609885831
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.airSweep_28
-      rect:
-        serializedVersion: 2
-        x: 2104
-        y: 8
-        width: 696
-        height: 396
+        x: 2
+        y: 1962
+        width: 348
+        height: 198
       alignment: 9
       pivot: {x: 0.30747128, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7073d45f630af724ab4bd306534b3c3a
-      internalID: 1972872994
+      spriteID: 0ed8decdf8e724e459bd3443ffe6afaf
+      internalID: 235743297
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airSweep_29
+      name: spear.airSweep_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 700
-        height: 400
+        x: 2
+        y: 1758
+        width: 350
+        height: 200
       alignment: 9
       pivot: {x: 0.30857143, y: 0.01575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,8 +646,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a2d66f0382f1b3459b14d1ce3c30da1
-      internalID: -848936488
+      spriteID: 5621252cd4c9e5743bac910d74cab6e9
+      internalID: -408533052
       vertices: []
       indices: 
       edges: []
@@ -798,23 +679,17 @@ TextureImporter:
       spear.airSweep_10: -2079912884
       spear.airSweep_11: 610505629
       spear.airSweep_12: -1861009907
-      spear.airSweep_13: 1087953111
-      spear.airSweep_14: -1109658736
-      spear.airSweep_15: -1305217679
-      spear.airSweep_16: -538189996
-      spear.airSweep_17: 1112489672
-      spear.airSweep_18: -2053526257
-      spear.airSweep_19: -335070344
-      spear.airSweep_20: -586073933
-      spear.airSweep_21: -287782768
-      spear.airSweep_22: -682780020
-      spear.airSweep_23: 1996793210
-      spear.airSweep_24: -1378864843
-      spear.airSweep_25: 634559315
-      spear.airSweep_26: 1807093333
-      spear.airSweep_27: -1609885831
-      spear.airSweep_28: 1972872994
-      spear.airSweep_29: -848936488
+      spear.airSweep_13: -1878049922
+      spear.airSweep_14: 997138331
+      spear.airSweep_15: 822019469
+      spear.airSweep_16: 614248115
+      spear.airSweep_17: 913359441
+      spear.airSweep_18: 1431482872
+      spear.airSweep_19: 185330521
+      spear.airSweep_20: 1015311788
+      spear.airSweep_21: -314722451
+      spear.airSweep_22: 235743297
+      spear.airSweep_23: -408533052
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

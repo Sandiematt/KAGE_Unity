@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Tsuki_00
       rect:
         serializedVersion: 2
-        x: 868
-        y: 1712
-        width: 428
-        height: 484
+        x: 438
+        y: 2
+        width: 214
+        height: 242
       alignment: 9
       pivot: {x: 0.63785046, y: 0.012809917}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Tsuki_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1704
-        width: 420
-        height: 492
+        x: 2
+        y: 2
+        width: 210
+        height: 246
       alignment: 9
       pivot: {x: 0.6547619, y: 0.012601626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Tsuki_02
       rect:
         serializedVersion: 2
-        x: 2224
-        y: 1732
-        width: 532
-        height: 464
+        x: 878
+        y: 2
+        width: 266
+        height: 232
       alignment: 9
       pivot: {x: 0.5169173, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: Tsuki_03
       rect:
         serializedVersion: 2
-        x: 1736
-        y: 832
-        width: 612
-        height: 416
+        x: 304
+        y: 472
+        width: 304
+        height: 202
       alignment: 9
-      pivot: {x: 0.4379085, y: 0.010096154}
+      pivot: {x: 0.42269737, y: 0.012871287}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: Tsuki_04
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 416
-        width: 608
-        height: 404
+        x: 612
+        y: 472
+        width: 304
+        height: 202
       alignment: 9
-      pivot: {x: 0.42269737, y: 0.012871287}
+      pivot: {x: 0.42105263, y: 0.012871287}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Tsuki_05
       rect:
         serializedVersion: 2
-        x: 2436
-        y: 416
-        width: 608
-        height: 404
+        x: 1536
+        y: 472
+        width: 302
+        height: 202
       alignment: 9
-      pivot: {x: 0.42105263, y: 0.012871287}
+      pivot: {x: 0.4205298, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: Tsuki_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 604
-        height: 404
+        x: 1756
+        y: 252
+        width: 302
+        height: 204
       alignment: 9
-      pivot: {x: 0.4205298, y: 0.007920792}
+      pivot: {x: 0.41887417, y: 0.015196078}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: Tsuki_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 412
-        width: 604
-        height: 408
+        x: 1666
+        y: 2
+        width: 250
+        height: 220
       alignment: 9
-      pivot: {x: 0.41887417, y: 0.015196078}
+      pivot: {x: 0.548, y: 0.009545455}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: Tsuki_08
       rect:
         serializedVersion: 2
-        x: 572
-        y: 828
-        width: 580
-        height: 420
+        x: 1414
+        y: 2
+        width: 248
+        height: 224
       alignment: 9
-      pivot: {x: 0.45, y: 0.012380952}
+      pivot: {x: 0.5604839, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: Tsuki_09
       rect:
         serializedVersion: 2
-        x: 504
-        y: 1260
-        width: 500
-        height: 440
+        x: 1920
+        y: 2
+        width: 276
+        height: 218
       alignment: 9
-      pivot: {x: 0.548, y: 0.009545455}
+      pivot: {x: 0.4963768, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: Tsuki_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1252
-        width: 496
-        height: 448
+        x: 1448
+        y: 252
+        width: 304
+        height: 204
       alignment: 9
-      pivot: {x: 0.5604839, y: 0.007142857}
+      pivot: {x: 0.4243421, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: Tsuki_11
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 1264
-        width: 552
-        height: 436
+        x: 920
+        y: 472
+        width: 304
+        height: 202
       alignment: 9
-      pivot: {x: 0.4963768, y: 0.0073394496}
+      pivot: {x: 0.42269737, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: Tsuki_12
       rect:
         serializedVersion: 2
-        x: 612
-        y: 412
-        width: 608
-        height: 408
-      alignment: 9
-      pivot: {x: 0.4243421, y: 0.010294118}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f4fa3f6172aa32e4e96f20b35423ffe5
-      internalID: 761339399
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Tsuki_13
-      rect:
-        serializedVersion: 2
-        x: 612
-        y: 4
-        width: 608
-        height: 404
-      alignment: 9
-      pivot: {x: 0.42269737, y: 0.007920792}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ac8d759d6dd31234e96bb812e512e239
-      internalID: -1220193780
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Tsuki_14
-      rect:
-        serializedVersion: 2
-        x: 1224
-        y: 4
-        width: 608
-        height: 404
-      alignment: 9
-      pivot: {x: 0.42269737, y: 0.012871287}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3b2074ea91cc3c14b9efcd8aafc5be77
-      internalID: -657106509
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Tsuki_15
-      rect:
-        serializedVersion: 2
-        x: 1836
-        y: 4
-        width: 608
-        height: 404
+        x: 1228
+        y: 472
+        width: 304
+        height: 202
       alignment: 9
       pivot: {x: 0.42105263, y: 0.012871287}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d55afeebf4102dd4c998e16b21941dd0
-      internalID: 1941271528
+      spriteID: 1d61a6641881a1a41aaeeb05a40e6a86
+      internalID: -1367487453
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tsuki_16
+      name: Tsuki_13
       rect:
         serializedVersion: 2
-        x: 2448
-        y: 4
-        width: 604
-        height: 404
+        x: 1842
+        y: 472
+        width: 302
+        height: 202
       alignment: 9
       pivot: {x: 0.4205298, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 295e36efcafde784689db0144ea001d3
-      internalID: 2019338764
+      spriteID: 7fc5ae96d4d5fe547aa7718c79e15e4a
+      internalID: -1317990142
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tsuki_17
+      name: Tsuki_14
       rect:
         serializedVersion: 2
-        x: 1224
-        y: 412
-        width: 596
-        height: 408
+        x: 2
+        y: 472
+        width: 298
+        height: 204
       alignment: 9
       pivot: {x: 0.41778523, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6016961e972ce2c459b8e5d1dcde9662
-      internalID: -1989193845
+      spriteID: 7f56e420afccdfb4097ca649a8deded6
+      internalID: -576885181
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tsuki_18
+      name: Tsuki_15
       rect:
         serializedVersion: 2
-        x: 2352
-        y: 832
-        width: 572
-        height: 416
+        x: 1158
+        y: 252
+        width: 286
+        height: 208
       alignment: 9
       pivot: {x: 0.42307693, y: 0.014903846}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a8b0773f4406f76489862a312a9aa14d
-      internalID: -744092996
+      spriteID: 2f9657d59853cea4094589749ed0b12c
+      internalID: 1382864866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tsuki_19
+      name: Tsuki_16
       rect:
         serializedVersion: 2
-        x: 1156
-        y: 828
-        width: 576
-        height: 420
-      alignment: 9
-      pivot: {x: 0.43055555, y: 0.014761905}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 327fd480927be664a95c1110726832af
-      internalID: 1300962747
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Tsuki_20
-      rect:
-        serializedVersion: 2
-        x: 2704
-        y: 1276
-        width: 584
-        height: 424
+        x: 576
+        y: 252
+        width: 292
+        height: 212
       alignment: 9
       pivot: {x: 0.44349316, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f83d0fef0ab8e8c42b4e2e86779b79ea
-      internalID: 385270598
+      spriteID: dc1cab0830744354181a18091ce10903
+      internalID: 46660934
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tsuki_21
+      name: Tsuki_17
       rect:
         serializedVersion: 2
-        x: 2120
-        y: 1272
-        width: 580
-        height: 428
+        x: 282
+        y: 252
+        width: 290
+        height: 214
       alignment: 9
       pivot: {x: 0.46206897, y: 0.012149532}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e9aee62aedacc2a4195b77d02cdb6599
-      internalID: -90091241
+      spriteID: 70377f4f4769ba64da25e258628b2c68
+      internalID: -1734189232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tsuki_22
+      name: Tsuki_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 824
-        width: 564
-        height: 424
+        x: 872
+        y: 252
+        width: 282
+        height: 212
       alignment: 9
       pivot: {x: 0.48049647, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50fbd054eccd9b44eaaa96b6d406085d
-      internalID: -701566268
+      spriteID: 1a204ecdd27fbeb418418b8b71178bfe
+      internalID: 1220380314
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tsuki_23
+      name: Tsuki_19
       rect:
         serializedVersion: 2
-        x: 1564
-        y: 1268
-        width: 552
-        height: 432
+        x: 2
+        y: 252
+        width: 276
+        height: 216
       alignment: 9
       pivot: {x: 0.49275362, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e44c8d904eec54d428ea378fa319d570
-      internalID: -1689423502
+      spriteID: e9fe1475107d1b7489ad8c325b356e0c
+      internalID: -1776549550
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tsuki_24
+      name: Tsuki_20
       rect:
         serializedVersion: 2
-        x: 2760
-        y: 1736
-        width: 524
-        height: 460
+        x: 1148
+        y: 2
+        width: 262
+        height: 230
       alignment: 9
       pivot: {x: 0.519084, y: 0.011304348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec889bab6bd422e45a1139c288372b5a
-      internalID: 380116265
+      spriteID: 4c98bea7341ea0a43812b1bfe2cc9c88
+      internalID: 835568774
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tsuki_25
+      name: Tsuki_21
       rect:
         serializedVersion: 2
-        x: 1300
-        y: 1712
-        width: 480
-        height: 484
-      alignment: 9
-      pivot: {x: 0.56666666, y: 0.012809917}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 698959d8d61600143b96313caa4c5851
-      internalID: -1624468546
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Tsuki_26
-      rect:
-        serializedVersion: 2
-        x: 428
-        y: 1708
-        width: 436
-        height: 488
+        x: 216
+        y: 2
+        width: 218
+        height: 244
       alignment: 9
       pivot: {x: 0.6261468, y: 0.008606558}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6125bbe693ae454438efcabc43c39c60
-      internalID: 1502607532
+      spriteID: 49320de7409826c46930253a04486bd9
+      internalID: -64753058
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tsuki_27
+      name: Tsuki_22
       rect:
         serializedVersion: 2
-        x: 1784
-        y: 1716
-        width: 436
-        height: 480
+        x: 656
+        y: 2
+        width: 218
+        height: 240
       alignment: 9
       pivot: {x: 0.6284404, y: 0.012916666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b19e51460c6cb56458210051fdeb8422
-      internalID: -1938226111
+      spriteID: 7dedc56a7e92ea040a149b3f5d8b5ec0
+      internalID: 1551899993
       vertices: []
       indices: 
       edges: []
@@ -753,22 +656,17 @@ TextureImporter:
       Tsuki_09: -1681678364
       Tsuki_10: 396463307
       Tsuki_11: 800767547
-      Tsuki_12: 761339399
-      Tsuki_13: -1220193780
-      Tsuki_14: -657106509
-      Tsuki_15: 1941271528
-      Tsuki_16: 2019338764
-      Tsuki_17: -1989193845
-      Tsuki_18: -744092996
-      Tsuki_19: 1300962747
-      Tsuki_20: 385270598
-      Tsuki_21: -90091241
-      Tsuki_22: -701566268
-      Tsuki_23: -1689423502
-      Tsuki_24: 380116265
-      Tsuki_25: -1624468546
-      Tsuki_26: 1502607532
-      Tsuki_27: -1938226111
+      Tsuki_12: -1367487453
+      Tsuki_13: -1317990142
+      Tsuki_14: -576885181
+      Tsuki_15: 1382864866
+      Tsuki_16: 46660934
+      Tsuki_17: -1734189232
+      Tsuki_18: 1220380314
+      Tsuki_19: -1776549550
+      Tsuki_20: 835568774
+      Tsuki_21: -64753058
+      Tsuki_22: 1551899993
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

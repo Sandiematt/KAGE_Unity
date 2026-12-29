@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Nukitsuke_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1124
-        width: 448
-        height: 468
+        x: 2
+        y: 2
+        width: 224
+        height: 234
       alignment: 9
       pivot: {x: 0.60714287, y: 0.006837607}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Nukitsuke_01
       rect:
         serializedVersion: 2
-        x: 920
-        y: 1140
-        width: 456
-        height: 452
+        x: 464
+        y: 2
+        width: 228
+        height: 226
       alignment: 9
       pivot: {x: 0.61622804, y: 0.011504425}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: Nukitsuke_02
       rect:
         serializedVersion: 2
-        x: 1848
-        y: 1184
-        width: 448
-        height: 408
+        x: 1130
+        y: 2
+        width: 314
+        height: 180
       alignment: 9
-      pivot: {x: 0.625, y: 0.015196078}
+      pivot: {x: 0.43630573, y: 0.008888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: Nukitsuke_03
       rect:
         serializedVersion: 2
-        x: 832
-        y: 760
-        width: 628
-        height: 360
+        x: 1448
+        y: 2
+        width: 306
+        height: 178
       alignment: 9
-      pivot: {x: 0.43630573, y: 0.008888889}
+      pivot: {x: 0.42647058, y: 0.008988764}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: Nukitsuke_04
       rect:
         serializedVersion: 2
-        x: 1464
-        y: 764
-        width: 612
-        height: 356
+        x: 2
+        y: 240
+        width: 298
+        height: 178
       alignment: 9
-      pivot: {x: 0.42647058, y: 0.008988764}
+      pivot: {x: 0.4194631, y: 0.011797753}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Nukitsuke_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 360
-        width: 596
-        height: 356
+        x: 304
+        y: 240
+        width: 288
+        height: 178
       alignment: 9
-      pivot: {x: 0.4194631, y: 0.011797753}
+      pivot: {x: 0.41666666, y: 0.014606741}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: Nukitsuke_06
       rect:
         serializedVersion: 2
-        x: 604
-        y: 360
-        width: 576
-        height: 356
+        x: 596
+        y: 240
+        width: 282
+        height: 176
       alignment: 9
-      pivot: {x: 0.41666666, y: 0.014606741}
+      pivot: {x: 0.41666666, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: Nukitsuke_07
       rect:
         serializedVersion: 2
-        x: 1184
-        y: 364
-        width: 564
-        height: 352
+        x: 882
+        y: 240
+        width: 272
+        height: 176
       alignment: 9
-      pivot: {x: 0.41666666, y: 0.009090909}
+      pivot: {x: 0.42647058, y: 0.014772727}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,54 +304,10 @@ TextureImporter:
       name: Nukitsuke_08
       rect:
         serializedVersion: 2
-        x: 1752
-        y: 364
-        width: 552
-        height: 352
-      alignment: 9
-      pivot: {x: 0.42028984, y: 0.011931818}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 140091c170347de488d3638fa02bef56
-      internalID: 1858870344
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Nukitsuke_09
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 544
-        height: 352
-      alignment: 9
-      pivot: {x: 0.42647058, y: 0.014772727}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: de1be6b859af3d640b31e7621195636f
-      internalID: -761741763
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Nukitsuke_10
-      rect:
-        serializedVersion: 2
-        x: 928
-        y: 8
-        width: 476
-        height: 348
+        x: 1348
+        y: 240
+        width: 238
+        height: 174
       alignment: 9
       pivot: {x: 0.49369746, y: 0.017816093}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,20 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dffa5d9444f645243badb556d2ff93d5
-      internalID: 1810996207
+      spriteID: 935b577ad390e2346a3f4c3115569db3
+      internalID: -993431017
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Nukitsuke_11
+      name: Nukitsuke_09
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 8
-        width: 428
-        height: 348
+        x: 1590
+        y: 240
+        width: 214
+        height: 174
       alignment: 9
       pivot: {x: 0.5303738, y: 0.017816093}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b14d57bfabef6d4dbe7dace48445761
-      internalID: -1365808645
+      spriteID: 2c0365c4513dcf0438c9d6d9599063c8
+      internalID: -478136555
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Nukitsuke_12
+      name: Nukitsuke_10
       rect:
         serializedVersion: 2
-        x: 1840
-        y: 8
-        width: 396
-        height: 348
+        x: 1808
+        y: 240
+        width: 198
+        height: 174
       alignment: 9
       pivot: {x: 0.5429293, y: 0.0120689655}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cb96a4d7090571c4dbe8ba36537221bc
-      internalID: -1944913368
+      spriteID: c09305fa4a0c0274eaa0739d033a57c3
+      internalID: 175097550
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Nukitsuke_13
+      name: Nukitsuke_11
       rect:
         serializedVersion: 2
-        x: 552
-        y: 4
-        width: 372
-        height: 352
+        x: 1158
+        y: 240
+        width: 186
+        height: 176
       alignment: 9
       pivot: {x: 0.56182796, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 746ae3127f88e62429740e2a0467dec6
-      internalID: -1071948074
+      spriteID: fa00ff66f71943c49b05dc9b7150b6ab
+      internalID: -951799226
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Nukitsuke_14
+      name: Nukitsuke_12
       rect:
         serializedVersion: 2
-        x: 440
-        y: 752
-        width: 388
-        height: 368
+        x: 932
+        y: 2
+        width: 194
+        height: 184
       alignment: 9
       pivot: {x: 0.5670103, y: 0.016847827}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,42 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c3184000ca45c6d4397835c7f074e81f
-      internalID: 2028346776
+      spriteID: 0cce141442aeb3c4799d223f9bcf41d2
+      internalID: -741547746
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Nukitsuke_15
+      name: Nukitsuke_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 720
-        width: 432
-        height: 400
-      alignment: 9
-      pivot: {x: 0.5787037, y: 0.0155}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6b99c538609e91444b7afa8730caca7e
-      internalID: -523693441
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Nukitsuke_16
-      rect:
-        serializedVersion: 2
-        x: 1380
-        y: 1152
-        width: 464
-        height: 440
+        x: 696
+        y: 2
+        width: 232
+        height: 220
       alignment: 9
       pivot: {x: 0.5905172, y: 0.014090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a6e9a45c4f5dc343b8a3cf4932acfd3
-      internalID: -11690974
+      spriteID: 47e22e6a8e6ee794e98d3353625d5608
+      internalID: -822617796
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Nukitsuke_17
+      name: Nukitsuke_14
       rect:
         serializedVersion: 2
-        x: 456
-        y: 1128
-        width: 460
-        height: 464
+        x: 230
+        y: 2
+        width: 230
+        height: 232
       alignment: 9
       pivot: {x: 0.6043478, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,8 +448,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aebc11db9573751419ff2857ae587f67
-      internalID: -536660100
+      spriteID: 357018361c0583443b147be02263f603
+      internalID: 812916043
       vertices: []
       indices: 
       edges: []
@@ -529,16 +476,13 @@ TextureImporter:
       Nukitsuke_05: -1117644802
       Nukitsuke_06: 242000611
       Nukitsuke_07: 1855697736
-      Nukitsuke_08: 1858870344
-      Nukitsuke_09: -761741763
-      Nukitsuke_10: 1810996207
-      Nukitsuke_11: -1365808645
-      Nukitsuke_12: -1944913368
-      Nukitsuke_13: -1071948074
-      Nukitsuke_14: 2028346776
-      Nukitsuke_15: -523693441
-      Nukitsuke_16: -11690974
-      Nukitsuke_17: -536660100
+      Nukitsuke_08: -993431017
+      Nukitsuke_09: -478136555
+      Nukitsuke_10: 175097550
+      Nukitsuke_11: -951799226
+      Nukitsuke_12: -741547746
+      Nukitsuke_13: -822617796
+      Nukitsuke_14: 812916043
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

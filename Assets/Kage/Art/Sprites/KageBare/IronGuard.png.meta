@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: IronGuard_00
       rect:
         serializedVersion: 2
-        x: 892
-        y: 3008
-        width: 444
-        height: 432
+        x: 226
+        y: 242
+        width: 222
+        height: 216
       alignment: 9
       pivot: {x: 0.5788288, y: 0.012037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: IronGuard_01
       rect:
         serializedVersion: 2
-        x: 884
-        y: 2572
-        width: 444
-        height: 428
+        x: 2
+        y: 684
+        width: 222
+        height: 214
       alignment: 9
       pivot: {x: 0.5788288, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: IronGuard_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2136
-        width: 444
-        height: 428
+        x: 228
+        y: 684
+        width: 222
+        height: 212
       alignment: 9
-      pivot: {x: 0.5788288, y: 0.012149532}
+      pivot: {x: 0.5765766, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: IronGuard_03
       rect:
         serializedVersion: 2
-        x: 452
-        y: 2140
-        width: 444
-        height: 424
+        x: 2
+        y: 902
+        width: 222
+        height: 212
       alignment: 9
-      pivot: {x: 0.5765766, y: 0.00754717}
+      pivot: {x: 0.5743243, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: IronGuard_04
       rect:
         serializedVersion: 2
-        x: 900
-        y: 2140
-        width: 444
-        height: 424
+        x: 228
+        y: 902
+        width: 222
+        height: 212
       alignment: 9
-      pivot: {x: 0.5765766, y: 0.00754717}
+      pivot: {x: 0.5743243, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: IronGuard_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1708
-        width: 444
-        height: 424
+        x: 2
+        y: 1118
+        width: 222
+        height: 212
       alignment: 9
-      pivot: {x: 0.5743243, y: 0.0099056605}
+      pivot: {x: 0.5720721, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: IronGuard_06
       rect:
         serializedVersion: 2
-        x: 452
-        y: 1708
-        width: 444
-        height: 424
+        x: 228
+        y: 1118
+        width: 222
+        height: 212
       alignment: 9
-      pivot: {x: 0.5743243, y: 0.012264151}
+      pivot: {x: 0.5720721, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,20 +282,20 @@ TextureImporter:
       name: IronGuard_07
       rect:
         serializedVersion: 2
-        x: 900
-        y: 1708
-        width: 444
-        height: 424
+        x: 2
+        y: 1334
+        width: 222
+        height: 212
       alignment: 9
-      pivot: {x: 0.5720721, y: 0.012264151}
+      pivot: {x: 0.5720721, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d54ff39a01ab71b4c9976939b8aaec16
-      internalID: 1660961662
+      spriteID: 35b5176796958564c981ab144ca8c5e4
+      internalID: -507235626
       vertices: []
       indices: 
       edges: []
@@ -291,10 +304,10 @@ TextureImporter:
       name: IronGuard_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1280
-        width: 444
-        height: 424
+        x: 228
+        y: 1334
+        width: 222
+        height: 212
       alignment: 9
       pivot: {x: 0.5720721, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,8 +316,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0dac870a695458244b0f29d13916c1bd
-      internalID: -433418207
+      spriteID: 68fe2bd5013fcf04ba3aca22cfa1c5f1
+      internalID: 1966761845
       vertices: []
       indices: 
       edges: []
@@ -313,10 +326,10 @@ TextureImporter:
       name: IronGuard_09
       rect:
         serializedVersion: 2
-        x: 452
-        y: 1280
-        width: 444
-        height: 424
+        x: 2
+        y: 1550
+        width: 222
+        height: 212
       alignment: 9
       pivot: {x: 0.5720721, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,8 +338,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b9c834e62857a5e408067f0e8790b829
-      internalID: 1768406557
+      spriteID: 79f29aaefe72fa44dad74f58b1e826fc
+      internalID: 1510180894
       vertices: []
       indices: 
       edges: []
@@ -335,20 +348,20 @@ TextureImporter:
       name: IronGuard_10
       rect:
         serializedVersion: 2
-        x: 900
-        y: 1280
-        width: 444
-        height: 424
+        x: 228
+        y: 1550
+        width: 222
+        height: 210
       alignment: 9
-      pivot: {x: 0.5720721, y: 0.014622642}
+      pivot: {x: 0.5720721, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b9159236ed5c5eb41b511b4ec17e041d
-      internalID: -1112530032
+      spriteID: ffe2f8efdd6a71c41b5c8cdcca8e1a12
+      internalID: 1162264599
       vertices: []
       indices: 
       edges: []
@@ -357,20 +370,20 @@ TextureImporter:
       name: IronGuard_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 852
-        width: 444
-        height: 424
+        x: 2
+        y: 1766
+        width: 220
+        height: 210
       alignment: 9
-      pivot: {x: 0.5720721, y: 0.014622642}
+      pivot: {x: 0.575, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f6010f9f03cd28e42a4dc6d112f175af
-      internalID: -204570512
+      spriteID: cf65f2759097cf447940bb9d6f93f90c
+      internalID: 875348456
       vertices: []
       indices: 
       edges: []
@@ -379,20 +392,20 @@ TextureImporter:
       name: IronGuard_12
       rect:
         serializedVersion: 2
-        x: 452
-        y: 852
-        width: 444
-        height: 424
+        x: 226
+        y: 1766
+        width: 220
+        height: 210
       alignment: 9
-      pivot: {x: 0.5720721, y: 0.014622642}
+      pivot: {x: 0.575, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6220afac24ff35d4481e8f81dc6296f6
-      internalID: 1525049365
+      spriteID: 481daf5fd988e5347b98fa9958e13d74
+      internalID: -479884481
       vertices: []
       indices: 
       edges: []
@@ -401,120 +414,10 @@ TextureImporter:
       name: IronGuard_13
       rect:
         serializedVersion: 2
-        x: 900
-        y: 852
-        width: 444
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5720721, y: 0.014622642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4212ae104d0161740b1f504d77b4307c
-      internalID: 1215818375
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: IronGuard_14
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 428
-        width: 444
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5720721, y: 0.0076190475}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a9b108ef86ebab04a9747c3aeeb7e2ae
-      internalID: 1301392422
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: IronGuard_15
-      rect:
-        serializedVersion: 2
-        x: 452
-        y: 428
-        width: 444
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5720721, y: 0.0076190475}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 33ebdae9db1f7e34fb64d46b15d3dc93
-      internalID: 103889064
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: IronGuard_16
-      rect:
-        serializedVersion: 2
-        x: 900
-        y: 428
-        width: 440
-        height: 420
-      alignment: 9
-      pivot: {x: 0.575, y: 0.0076190475}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5cdd8c6dc01748143b0331579737457e
-      internalID: -1912508885
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: IronGuard_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 440
-        height: 420
-      alignment: 9
-      pivot: {x: 0.575, y: 0.0076190475}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6a543f725267b83459395576c758e094
-      internalID: 1254073454
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: IronGuard_18
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 4
-        width: 440
-        height: 420
+        x: 2
+        y: 1980
+        width: 220
+        height: 210
       alignment: 9
       pivot: {x: 0.57272726, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 72284823b0d6b7547a2b587a468a1db1
-      internalID: 684589519
+      spriteID: b1732986162e64e4ba85736a37225f77
+      internalID: 564273754
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: IronGuard_19
+      name: IronGuard_14
       rect:
         serializedVersion: 2
-        x: 892
-        y: 4
-        width: 440
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5681818, y: 0.0076190475}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 377bf29144297984f9b09b2c5354d806
-      internalID: 795767805
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: IronGuard_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2568
-        width: 436
-        height: 432
+        x: 2
+        y: 464
+        width: 218
+        height: 216
       alignment: 9
       pivot: {x: 0.5733945, y: 0.014351852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 37fd33f8d261d1a4cbe1f4e9753c7ff5
-      internalID: 1058848097
+      spriteID: ceced140b808f6c44bb2f20336705264
+      internalID: -2001188656
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: IronGuard_21
+      name: IronGuard_15
       rect:
         serializedVersion: 2
-        x: 444
-        y: 2568
-        width: 436
-        height: 432
+        x: 224
+        y: 464
+        width: 218
+        height: 216
       alignment: 9
       pivot: {x: 0.57798165, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb4042219c40b9a40b74544c8e799cde
-      internalID: 1706525471
+      spriteID: 8a5b36d3c26266f4f9b96816b54bbfbc
+      internalID: -244030316
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: IronGuard_22
+      name: IronGuard_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3004
-        width: 440
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5772727, y: 0.014220184}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 15ed84dcb69b24f4bb21ceb940e4cc77
-      internalID: 1967522949
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: IronGuard_23
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 3004
-        width: 440
-        height: 436
+        x: 2
+        y: 242
+        width: 220
+        height: 218
       alignment: 9
       pivot: {x: 0.58181816, y: 0.011926605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3ad1c6cca973ea40a0bf574fe5e3c61
-      internalID: 1115885106
+      spriteID: 3ed51b15f86ce4d4ea854a11c01ba62e
+      internalID: 353956994
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: IronGuard_24
+      name: IronGuard_17
       rect:
         serializedVersion: 2
-        x: 908
-        y: 3468
-        width: 444
-        height: 448
-      alignment: 9
-      pivot: {x: 0.5833333, y: 0.011607143}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cbf1e9ded45a4d14a90e513478cdbabb
-      internalID: 687406060
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: IronGuard_25
-      rect:
-        serializedVersion: 2
-        x: 456
-        y: 3452
-        width: 448
-        height: 464
+        x: 230
+        y: 2
+        width: 224
+        height: 232
       alignment: 9
       pivot: {x: 0.59151787, y: 0.0068965517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c7d74e44f66087f4fb4e9cbda982c949
-      internalID: -1206623998
+      spriteID: 5015c55e86955614bad887c805d23f45
+      internalID: -758317578
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: IronGuard_26
+      name: IronGuard_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3444
-        width: 448
-        height: 472
+        x: 2
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.60491073, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,8 +536,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4cbe49d39f77af140a5e3f99ea3dc9ea
-      internalID: 737420251
+      spriteID: 9295171a048e6584a88cea28f42f9ced
+      internalID: -191743024
       vertices: []
       indices: 
       edges: []
@@ -726,26 +563,18 @@ TextureImporter:
       IronGuard_04: -496426277
       IronGuard_05: -1589060438
       IronGuard_06: 779587452
-      IronGuard_07: 1660961662
-      IronGuard_08: -433418207
-      IronGuard_09: 1768406557
-      IronGuard_10: -1112530032
-      IronGuard_11: -204570512
-      IronGuard_12: 1525049365
-      IronGuard_13: 1215818375
-      IronGuard_14: 1301392422
-      IronGuard_15: 103889064
-      IronGuard_16: -1912508885
-      IronGuard_17: 1254073454
-      IronGuard_18: 684589519
-      IronGuard_19: 795767805
-      IronGuard_20: 1058848097
-      IronGuard_21: 1706525471
-      IronGuard_22: 1967522949
-      IronGuard_23: 1115885106
-      IronGuard_24: 687406060
-      IronGuard_25: -1206623998
-      IronGuard_26: 737420251
+      IronGuard_07: -507235626
+      IronGuard_08: 1966761845
+      IronGuard_09: 1510180894
+      IronGuard_10: 1162264599
+      IronGuard_11: 875348456
+      IronGuard_12: -479884481
+      IronGuard_13: 564273754
+      IronGuard_14: -2001188656
+      IronGuard_15: -244030316
+      IronGuard_16: 353956994
+      IronGuard_17: -758317578
+      IronGuard_18: -191743024
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: cleaver.airPlunge_00
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 1644
-        width: 416
-        height: 420
+        x: 238
+        y: 322
+        width: 208
+        height: 210
       alignment: 9
       pivot: {x: 0.5889423, y: 0.013809524}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: cleaver.airPlunge_01
       rect:
         serializedVersion: 2
-        x: 428
-        y: 1632
-        width: 464
-        height: 432
+        x: 2
+        y: 322
+        width: 232
+        height: 216
       alignment: 9
       pivot: {x: 0.7737069, y: 0.013425926}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: cleaver.airPlunge_02
       rect:
         serializedVersion: 2
-        x: 2248
-        y: 2224
-        width: 484
-        height: 476
+        x: 638
+        y: 2
+        width: 242
+        height: 238
       alignment: 9
       pivot: {x: 0.8285124, y: 0.012184874}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: cleaver.airPlunge_03
       rect:
         serializedVersion: 2
-        x: 1780
-        y: 2152
-        width: 464
-        height: 548
+        x: 420
+        y: 2
+        width: 214
+        height: 292
       alignment: 9
-      pivot: {x: 0.82974136, y: 0.005109489}
+      pivot: {x: 0.8224299, y: 0.008219178}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: cleaver.airPlunge_04
       rect:
         serializedVersion: 2
-        x: 832
-        y: 2116
-        width: 428
-        height: 584
+        x: 212
+        y: 2
+        width: 204
+        height: 304
       alignment: 9
-      pivot: {x: 0.8224299, y: 0.008219178}
+      pivot: {x: 0.78431374, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: cleaver.airPlunge_05
       rect:
         serializedVersion: 2
-        x: 420
-        y: 2092
-        width: 408
-        height: 608
+        x: 2
+        y: 2
+        width: 206
+        height: 316
       alignment: 9
-      pivot: {x: 0.78431374, y: 0.00625}
+      pivot: {x: 0.7451456, y: 0.006012658}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: cleaver.airPlunge_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2068
-        width: 412
-        height: 632
+        x: 276
+        y: 542
+        width: 286
+        height: 176
       alignment: 9
-      pivot: {x: 0.7451456, y: 0.006012658}
+      pivot: {x: 0.3006993, y: 0.0107954545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: cleaver.airPlunge_07
       rect:
         serializedVersion: 2
-        x: 1264
-        y: 2128
-        width: 512
-        height: 572
+        x: 566
+        y: 542
+        width: 284
+        height: 170
       alignment: 9
-      pivot: {x: 0.48046875, y: 0.0083916085}
+      pivot: {x: 0.27992958, y: 0.011176471}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: cleaver.airPlunge_08
       rect:
         serializedVersion: 2
-        x: 548
-        y: 1268
-        width: 572
-        height: 352
+        x: 274
+        y: 732
+        width: 276
+        height: 164
       alignment: 9
-      pivot: {x: 0.3006993, y: 0.0107954545}
+      pivot: {x: 0.26449275, y: 0.014634146}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: cleaver.airPlunge_09
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 1280
-        width: 568
-        height: 340
+        x: 828
+        y: 732
+        width: 272
+        height: 158
       alignment: 9
-      pivot: {x: 0.27992958, y: 0.011176471}
+      pivot: {x: 0.26838234, y: 0.008860759}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: cleaver.airPlunge_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 916
-        width: 552
-        height: 328
+        x: 2
+        y: 906
+        width: 268
+        height: 156
       alignment: 9
-      pivot: {x: 0.26449275, y: 0.014634146}
+      pivot: {x: 0.27238807, y: 0.018589744}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: cleaver.airPlunge_11
       rect:
         serializedVersion: 2
-        x: 1648
-        y: 928
-        width: 544
-        height: 316
+        x: 542
+        y: 906
+        width: 262
+        height: 150
       alignment: 9
-      pivot: {x: 0.26838234, y: 0.008860759}
+      pivot: {x: 0.27862597, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: cleaver.airPlunge_12
       rect:
         serializedVersion: 2
-        x: 2196
-        y: 932
-        width: 536
-        height: 312
+        x: 808
+        y: 906
+        width: 262
+        height: 150
       alignment: 9
-      pivot: {x: 0.27238807, y: 0.018589744}
+      pivot: {x: 0.27862597, y: 0.019333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: cleaver.airPlunge_13
       rect:
         serializedVersion: 2
-        x: 536
-        y: 608
-        width: 524
-        height: 304
+        x: 2
+        y: 1066
+        width: 262
+        height: 148
       alignment: 9
-      pivot: {x: 0.27862597, y: 0.0125}
+      pivot: {x: 0.27862597, y: 0.012837837}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: cleaver.airPlunge_14
       rect:
         serializedVersion: 2
-        x: 1064
-        y: 612
-        width: 524
-        height: 300
+        x: 268
+        y: 1066
+        width: 262
+        height: 148
       alignment: 9
-      pivot: {x: 0.27862597, y: 0.009333333}
+      pivot: {x: 0.27862597, y: 0.012837837}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,20 +458,20 @@ TextureImporter:
       name: cleaver.airPlunge_15
       rect:
         serializedVersion: 2
-        x: 1592
-        y: 612
-        width: 524
-        height: 300
+        x: 534
+        y: 1066
+        width: 260
+        height: 148
       alignment: 9
-      pivot: {x: 0.27862597, y: 0.019333333}
+      pivot: {x: 0.28076923, y: 0.012837837}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84effe0e92e81dd49aabfc9c97e8f2bf
-      internalID: 1557477677
+      spriteID: cc9fb8f46cec6954abf055dad6289653
+      internalID: -1593383643
       vertices: []
       indices: 
       edges: []
@@ -467,20 +480,20 @@ TextureImporter:
       name: cleaver.airPlunge_16
       rect:
         serializedVersion: 2
-        x: 2120
-        y: 616
-        width: 524
-        height: 296
+        x: 798
+        y: 1066
+        width: 260
+        height: 148
       alignment: 9
-      pivot: {x: 0.27862597, y: 0.012837837}
+      pivot: {x: 0.28076923, y: 0.012837837}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 918b625a1f1827d42847a2ad5fb6285f
-      internalID: 569142811
+      spriteID: 4c5f05ca0785244449f1d3ef70fc6bee
+      internalID: -1296842841
       vertices: []
       indices: 
       edges: []
@@ -489,20 +502,20 @@ TextureImporter:
       name: cleaver.airPlunge_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 304
-        width: 524
-        height: 296
+        x: 2
+        y: 1218
+        width: 260
+        height: 148
       alignment: 9
-      pivot: {x: 0.27862597, y: 0.012837837}
+      pivot: {x: 0.28076923, y: 0.012837837}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f16cb8f403047fa40a17f241b10c5e4b
-      internalID: -521523424
+      spriteID: b8088537b89f78748a83c09a15e5b3a9
+      internalID: 235723709
       vertices: []
       indices: 
       edges: []
@@ -511,20 +524,20 @@ TextureImporter:
       name: cleaver.airPlunge_18
       rect:
         serializedVersion: 2
-        x: 532
-        y: 304
-        width: 524
-        height: 296
+        x: 266
+        y: 1218
+        width: 260
+        height: 148
       alignment: 9
-      pivot: {x: 0.27862597, y: 0.012837837}
+      pivot: {x: 0.28076923, y: 0.012837837}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5026e92ad6031dc4888648904fc7d118
-      internalID: 1810698064
+      spriteID: 18606639258f92949b556c1d2788e216
+      internalID: -891371888
       vertices: []
       indices: 
       edges: []
@@ -533,10 +546,10 @@ TextureImporter:
       name: cleaver.airPlunge_19
       rect:
         serializedVersion: 2
-        x: 1060
-        y: 304
-        width: 520
-        height: 296
+        x: 530
+        y: 1218
+        width: 260
+        height: 148
       alignment: 9
       pivot: {x: 0.28076923, y: 0.012837837}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6eb2c082d23e6b64cb558dfbaea3cdcc
-      internalID: 1967979701
+      spriteID: 0430cc31a2c9adc4bb02361a3c7108bc
+      internalID: -1213702842
       vertices: []
       indices: 
       edges: []
@@ -555,120 +568,10 @@ TextureImporter:
       name: cleaver.airPlunge_20
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 304
-        width: 520
-        height: 296
-      alignment: 9
-      pivot: {x: 0.28076923, y: 0.012837837}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6dfa3e08a5e7bd34cac798c04450e0c5
-      internalID: -1119764356
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airPlunge_21
-      rect:
-        serializedVersion: 2
-        x: 2108
-        y: 304
-        width: 520
-        height: 296
-      alignment: 9
-      pivot: {x: 0.28076923, y: 0.012837837}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8fc86d303f1e12e41a8a0f86c33c904e
-      internalID: 1197381066
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airPlunge_22
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 520
-        height: 296
-      alignment: 9
-      pivot: {x: 0.28076923, y: 0.012837837}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1308ba7184427124eb89112b8838e812
-      internalID: -1953702453
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airPlunge_23
-      rect:
-        serializedVersion: 2
-        x: 528
-        y: 4
-        width: 520
-        height: 296
-      alignment: 9
-      pivot: {x: 0.28076923, y: 0.012837837}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 91513e9bff4d03143b6f78811914591c
-      internalID: -1357069476
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airPlunge_24
-      rect:
-        serializedVersion: 2
-        x: 1052
-        y: 4
-        width: 520
-        height: 296
-      alignment: 9
-      pivot: {x: 0.28076923, y: 0.012837837}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 75b43d9b013f0264bb867fd6677ea74d
-      internalID: 1967934658
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airPlunge_25
-      rect:
-        serializedVersion: 2
-        x: 1576
-        y: 4
-        width: 520
-        height: 296
+        x: 794
+        y: 1218
+        width: 260
+        height: 148
       alignment: 9
       pivot: {x: 0.28076923, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ac7609b15a38389458958d5050645288
-      internalID: -1106712413
+      spriteID: ff24099a5b50aad438fd8947fe7053e7
+      internalID: -2023050938
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airPlunge_26
+      name: cleaver.airPlunge_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 604
-        width: 528
-        height: 308
+        x: 274
+        y: 906
+        width: 264
+        height: 154
       alignment: 9
       pivot: {x: 0.2973485, y: 0.012337662}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f71ff0a0243ccf458ae7fd0ab8a8efa
-      internalID: 101040131
+      spriteID: 01c4afa606280e144b119484f982cc03
+      internalID: 1884181739
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airPlunge_27
+      name: cleaver.airPlunge_22
       rect:
         serializedVersion: 2
-        x: 1104
-        y: 920
-        width: 540
-        height: 324
-      alignment: 9
-      pivot: {x: 0.31666666, y: 0.014814815}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 951fe0587a8b3cb4b833fc958d2be4bb
-      internalID: -557844059
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airPlunge_28
-      rect:
-        serializedVersion: 2
-        x: 560
-        y: 916
-        width: 540
-        height: 328
+        x: 554
+        y: 732
+        width: 270
+        height: 164
       alignment: 9
       pivot: {x: 0.31666666, y: 0.011585366}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0201558022b8c2944a2d4a326fa75779
-      internalID: -837656624
+      spriteID: f3c0a3eda02de804284693888e34faf6
+      internalID: 866190163
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airPlunge_29
+      name: cleaver.airPlunge_23
       rect:
         serializedVersion: 2
-        x: 1696
-        y: 1280
-        width: 536
-        height: 340
+        x: 2
+        y: 732
+        width: 268
+        height: 170
       alignment: 9
       pivot: {x: 0.3097015, y: 0.011176471}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d45e5fb210a9c5478f12bb571db9552
-      internalID: -1612663114
+      spriteID: bf675a2204649274a8535a3c4a54a28a
+      internalID: -232575487
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airPlunge_30
+      name: cleaver.airPlunge_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1248
-        width: 540
-        height: 372
+        x: 2
+        y: 542
+        width: 270
+        height: 186
       alignment: 9
       pivot: {x: 0.3425926, y: 0.010215053}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c908f5de90d9cee4098d6f2eefc5836a
-      internalID: 864629123
+      spriteID: 65b2fa960ed5bcb46bc181c8b912afd0
+      internalID: -1787792821
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airPlunge_31
+      name: cleaver.airPlunge_25
       rect:
         serializedVersion: 2
-        x: 1744
-        y: 1660
-        width: 504
-        height: 404
+        x: 450
+        y: 322
+        width: 252
+        height: 202
       alignment: 9
       pivot: {x: 0.4027778, y: 0.014356435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77ab6ec54d47f88498592e2dd539b962
-      internalID: -1690944177
+      spriteID: 2b4f113527747f54e88b948826656b09
+      internalID: 1330737148
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airPlunge_32
+      name: cleaver.airPlunge_26
       rect:
         serializedVersion: 2
-        x: 2252
-        y: 1664
-        width: 444
-        height: 400
+        x: 706
+        y: 322
+        width: 222
+        height: 200
       alignment: 9
       pivot: {x: 0.5518018, y: 0.007}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8344a7b746cb05b47b5ce45850d57613
-      internalID: -781077894
+      spriteID: 0a6829be876eec8469121dbacfa0aa5d
+      internalID: -58692374
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airPlunge_33
+      name: cleaver.airPlunge_27
       rect:
         serializedVersion: 2
-        x: 896
-        y: 1636
-        width: 424
-        height: 428
-      alignment: 9
-      pivot: {x: 0.5566038, y: 0.013551402}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8f53713b489183442bf5ebc794fb4fe3
-      internalID: 81783567
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airPlunge_34
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1624
-        width: 420
-        height: 440
+        x: 884
+        y: 2
+        width: 210
+        height: 220
       alignment: 9
       pivot: {x: 0.54761904, y: 0.0063636363}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,8 +734,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6857bae4b364aa54ca4dfb799dd68163
-      internalID: 984605920
+      spriteID: 24be2913b5a88d34b89aeb294d2f4c48
+      internalID: -2024304486
       vertices: []
       indices: 
       edges: []
@@ -910,26 +769,19 @@ TextureImporter:
       cleaver.airPlunge_12: -1569945958
       cleaver.airPlunge_13: -362196998
       cleaver.airPlunge_14: -1058017222
-      cleaver.airPlunge_15: 1557477677
-      cleaver.airPlunge_16: 569142811
-      cleaver.airPlunge_17: -521523424
-      cleaver.airPlunge_18: 1810698064
-      cleaver.airPlunge_19: 1967979701
-      cleaver.airPlunge_20: -1119764356
-      cleaver.airPlunge_21: 1197381066
-      cleaver.airPlunge_22: -1953702453
-      cleaver.airPlunge_23: -1357069476
-      cleaver.airPlunge_24: 1967934658
-      cleaver.airPlunge_25: -1106712413
-      cleaver.airPlunge_26: 101040131
-      cleaver.airPlunge_27: -557844059
-      cleaver.airPlunge_28: -837656624
-      cleaver.airPlunge_29: -1612663114
-      cleaver.airPlunge_30: 864629123
-      cleaver.airPlunge_31: -1690944177
-      cleaver.airPlunge_32: -781077894
-      cleaver.airPlunge_33: 81783567
-      cleaver.airPlunge_34: 984605920
+      cleaver.airPlunge_15: -1593383643
+      cleaver.airPlunge_16: -1296842841
+      cleaver.airPlunge_17: 235723709
+      cleaver.airPlunge_18: -891371888
+      cleaver.airPlunge_19: -1213702842
+      cleaver.airPlunge_20: -2023050938
+      cleaver.airPlunge_21: 1884181739
+      cleaver.airPlunge_22: 866190163
+      cleaver.airPlunge_23: -232575487
+      cleaver.airPlunge_24: -1787792821
+      cleaver.airPlunge_25: 1330737148
+      cleaver.airPlunge_26: -58692374
+      cleaver.airPlunge_27: -2024304486
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: RisingKnee_00
       rect:
         serializedVersion: 2
-        x: 396
-        y: 1600
-        width: 436
-        height: 484
+        x: 200
+        y: 2
+        width: 218
+        height: 242
       alignment: 9
       pivot: {x: 0.646789, y: 0.0107438015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: RisingKnee_01
       rect:
         serializedVersion: 2
-        x: 1752
-        y: 700
-        width: 448
-        height: 412
+        x: 174
+        y: 488
+        width: 224
+        height: 206
       alignment: 9
       pivot: {x: 0.65401787, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: RisingKnee_02
       rect:
         serializedVersion: 2
-        x: 2564
-        y: 716
-        width: 432
-        height: 396
+        x: 216
+        y: 256
+        width: 206
+        height: 228
       alignment: 9
-      pivot: {x: 0.6597222, y: 0.010606061}
+      pivot: {x: 0.7014563, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: RisingKnee_03
       rect:
         serializedVersion: 2
-        x: 772
-        y: 1124
-        width: 412
-        height: 456
+        x: 2
+        y: 2
+        width: 194
+        height: 250
       alignment: 9
-      pivot: {x: 0.7014563, y: 0.0114035085}
+      pivot: {x: 0.75, y: 0.0124}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: RisingKnee_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1584
-        width: 388
-        height: 500
+        x: 422
+        y: 2
+        width: 206
+        height: 242
       alignment: 9
-      pivot: {x: 0.75, y: 0.0124}
+      pivot: {x: 0.6674757, y: 0.0066115703}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: RisingKnee_05
       rect:
         serializedVersion: 2
-        x: 836
-        y: 1600
-        width: 412
-        height: 484
+        x: 1192
+        y: 2
+        width: 208
+        height: 232
       alignment: 9
-      pivot: {x: 0.6674757, y: 0.0066115703}
+      pivot: {x: 0.6129808, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: RisingKnee_06
       rect:
         serializedVersion: 2
-        x: 2748
-        y: 1620
-        width: 416
-        height: 464
+        x: 2
+        y: 256
+        width: 210
+        height: 228
       alignment: 9
-      pivot: {x: 0.6129808, y: 0.009051724}
+      pivot: {x: 0.59761906, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: RisingKnee_07
       rect:
         serializedVersion: 2
-        x: 352
-        y: 1120
-        width: 416
-        height: 460
+        x: 426
+        y: 256
+        width: 210
+        height: 226
       alignment: 9
-      pivot: {x: 0.6057692, y: 0.0134782605}
+      pivot: {x: 0.59761906, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: RisingKnee_08
       rect:
         serializedVersion: 2
-        x: 1188
-        y: 1124
-        width: 420
-        height: 456
+        x: 640
+        y: 256
+        width: 208
+        height: 226
       alignment: 9
-      pivot: {x: 0.59761906, y: 0.0114035085}
+      pivot: {x: 0.60096157, y: 0.007079646}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: RisingKnee_09
       rect:
         serializedVersion: 2
-        x: 2024
-        y: 1128
-        width: 420
-        height: 452
+        x: 1404
+        y: 2
+        width: 200
+        height: 232
       alignment: 9
-      pivot: {x: 0.59761906, y: 0.009292035}
+      pivot: {x: 0.6025, y: 0.013362069}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: RisingKnee_10
       rect:
         serializedVersion: 2
-        x: 2448
-        y: 1128
-        width: 416
-        height: 452
+        x: 852
+        y: 2
+        width: 172
+        height: 238
       alignment: 9
-      pivot: {x: 0.60096157, y: 0.007079646}
+      pivot: {x: 0.63081396, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: RisingKnee_11
       rect:
         serializedVersion: 2
-        x: 1612
-        y: 1124
-        width: 408
-        height: 456
+        x: 1210
+        y: 256
+        width: 170
+        height: 214
       alignment: 9
-      pivot: {x: 0.60539216, y: 0.0114035085}
+      pivot: {x: 0.67058825, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: RisingKnee_12
       rect:
         serializedVersion: 2
-        x: 3168
-        y: 1620
-        width: 400
-        height: 464
+        x: 402
+        y: 488
+        width: 178
+        height: 200
       alignment: 9
-      pivot: {x: 0.6025, y: 0.013362069}
+      pivot: {x: 0.6573034, y: 0.0105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: RisingKnee_13
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 1608
-        width: 344
-        height: 476
+        x: 2
+        y: 488
+        width: 168
+        height: 210
       alignment: 9
-      pivot: {x: 0.63081396, y: 0.00882353}
+      pivot: {x: 0.6994048, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: RisingKnee_14
       rect:
         serializedVersion: 2
-        x: 336
-        y: 684
-        width: 340
-        height: 428
+        x: 1384
+        y: 256
+        width: 200
+        height: 212
       alignment: 9
-      pivot: {x: 0.67058825, y: 0.009813084}
+      pivot: {x: 0.59, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: RisingKnee_15
       rect:
         serializedVersion: 2
-        x: 2204
-        y: 712
-        width: 356
-        height: 400
+        x: 852
+        y: 256
+        width: 186
+        height: 224
       alignment: 9
-      pivot: {x: 0.6573034, y: 0.0105}
+      pivot: {x: 0.57258064, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: RisingKnee_16
       rect:
         serializedVersion: 2
-        x: 1412
-        y: 692
-        width: 336
-        height: 420
+        x: 1028
+        y: 2
+        width: 160
+        height: 236
       alignment: 9
-      pivot: {x: 0.6994048, y: 0.01}
+      pivot: {x: 0.54375, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: RisingKnee_17
       rect:
         serializedVersion: 2
-        x: 2868
-        y: 1132
-        width: 356
-        height: 448
+        x: 1042
+        y: 256
+        width: 164
+        height: 224
       alignment: 9
-      pivot: {x: 0.6544944, y: 0.013839286}
+      pivot: {x: 0.51829267, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: RisingKnee_18
       rect:
         serializedVersion: 2
-        x: 680
-        y: 688
-        width: 400
-        height: 424
+        x: 1080
+        y: 488
+        width: 162
+        height: 170
       alignment: 9
-      pivot: {x: 0.59, y: 0.012264151}
+      pivot: {x: 0.5092593, y: 0.006470588}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: RisingKnee_19
       rect:
         serializedVersion: 2
-        x: 3228
-        y: 1132
-        width: 372
-        height: 448
+        x: 916
+        y: 488
+        width: 160
+        height: 172
       alignment: 9
-      pivot: {x: 0.57258064, y: 0.007142857}
+      pivot: {x: 0.484375, y: 0.012209303}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: RisingKnee_20
       rect:
         serializedVersion: 2
-        x: 2424
-        y: 1612
-        width: 320
-        height: 472
+        x: 1410
+        y: 488
+        width: 158
+        height: 158
       alignment: 9
-      pivot: {x: 0.54375, y: 0.013135593}
+      pivot: {x: 0.45253164, y: 0.0069620255}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,120 +590,10 @@ TextureImporter:
       name: RisingKnee_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 664
-        width: 328
-        height: 448
-      alignment: 9
-      pivot: {x: 0.51829267, y: 0.007142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 680b160ef205ca541a8d8081bc6ba6ad
-      internalID: -1884862953
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RisingKnee_22
-      rect:
-        serializedVersion: 2
-        x: 3000
-        y: 740
-        width: 332
-        height: 372
-      alignment: 9
-      pivot: {x: 0.52409637, y: 0.008602151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0ac3e5f75f21d3645ab88fc7c3be3464
-      internalID: -1854772648
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RisingKnee_23
-      rect:
-        serializedVersion: 2
-        x: 984
-        y: 320
-        width: 324
-        height: 340
-      alignment: 9
-      pivot: {x: 0.5092593, y: 0.006470588}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e6a8958782a15c148ab0124c0ecb5616
-      internalID: 1883866198
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RisingKnee_24
-      rect:
-        serializedVersion: 2
-        x: 660
-        y: 316
-        width: 320
-        height: 344
-      alignment: 9
-      pivot: {x: 0.484375, y: 0.012209303}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3a820a95e333984428a3ca156a7612fe
-      internalID: 572090973
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RisingKnee_25
-      rect:
-        serializedVersion: 2
-        x: 1960
-        y: 344
-        width: 316
-        height: 316
-      alignment: 9
-      pivot: {x: 0.45253164, y: 0.0069620255}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2693060c679df5f4994299d58b7705b7
-      internalID: 419111929
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RisingKnee_26
-      rect:
-        serializedVersion: 2
-        x: 976
-        y: 16
-        width: 312
-        height: 272
+        x: 990
+        y: 702
+        width: 156
+        height: 136
       alignment: 9
       pivot: {x: 0.43910256, y: 0.011764706}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d2f7594908f1f345bc351a8a391c57e
-      internalID: -277874606
+      spriteID: ae99318a4b5897142b09eb77541d277e
+      internalID: -1648399943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_27
+      name: RisingKnee_22
       rect:
         serializedVersion: 2
-        x: 1616
-        y: 20
-        width: 312
-        height: 268
-      alignment: 9
-      pivot: {x: 0.42307693, y: 0.015671642}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3fc447f1ce9878b4d960570bda31d5a5
-      internalID: 231103447
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RisingKnee_28
-      rect:
-        serializedVersion: 2
-        x: 2252
-        y: 24
-        width: 312
-        height: 264
+        x: 1150
+        y: 702
+        width: 156
+        height: 132
       alignment: 9
       pivot: {x: 0.41666666, y: 0.012121212}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f813169f037faf546b37a62d776dd0ec
-      internalID: -1680869862
+      spriteID: 01bff0317e2b6fd458af6e3d8a204ee5
+      internalID: 706304478
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_29
+      name: RisingKnee_23
       rect:
         serializedVersion: 2
-        x: 2568
-        y: 24
-        width: 312
-        height: 264
+        x: 1310
+        y: 702
+        width: 156
+        height: 132
       alignment: 9
       pivot: {x: 0.4070513, y: 0.012121212}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 161d84a0e7bb3ea4ab97f723a4582358
-      internalID: 30051491
+      spriteID: 81a63437feda9064da98784a6a97bb0d
+      internalID: -2143315800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_30
+      name: RisingKnee_24
       rect:
         serializedVersion: 2
-        x: 2884
-        y: 24
-        width: 312
-        height: 264
+        x: 1470
+        y: 702
+        width: 156
+        height: 132
       alignment: 9
       pivot: {x: 0.40064102, y: 0.01969697}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d97f1301e4f5f3c4293fdf3513b1f173
-      internalID: -1107552588
+      spriteID: 327c9c20a2c85b641982462269522afd
+      internalID: -653260754
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_31
+      name: RisingKnee_25
       rect:
         serializedVersion: 2
-        x: 3200
-        y: 24
-        width: 308
-        height: 264
+        x: 1630
+        y: 702
+        width: 154
+        height: 132
       alignment: 9
       pivot: {x: 0.4025974, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a2192512a51f8348bc9af8becca7a00
-      internalID: -579930596
+      spriteID: 6419bf9c40495af4d81f15f44d75c1c9
+      internalID: -1738206185
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_32
+      name: RisingKnee_26
       rect:
         serializedVersion: 2
-        x: 1932
-        y: 20
-        width: 316
-        height: 268
-      alignment: 9
-      pivot: {x: 0.40822786, y: 0.011940299}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1fcd7e445880b6e4ca2f32741fcf9c89
-      internalID: 59048981
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RisingKnee_33
-      rect:
-        serializedVersion: 2
-        x: 1292
-        y: 16
-        width: 320
-        height: 272
+        x: 826
+        y: 702
+        width: 160
+        height: 136
       alignment: 9
       pivot: {x: 0.41875, y: 0.011764706}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c896ec4a685d0e042971c311038680d8
-      internalID: -1240416912
+      spriteID: 1205b9d0bcef2db429c7344706fb4528
+      internalID: 1932350828
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_34
+      name: RisingKnee_27
       rect:
         serializedVersion: 2
-        x: 652
-        y: 12
-        width: 320
-        height: 276
+        x: 662
+        y: 702
+        width: 160
+        height: 138
       alignment: 9
       pivot: {x: 0.421875, y: 0.015217391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a447b1a5ecfca2045a94a95d4b3e4cdd
-      internalID: 1209155025
+      spriteID: bef758754b8fbfd469aec7ae409dc743
+      internalID: 398899441
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_35
+      name: RisingKnee_28
       rect:
         serializedVersion: 2
-        x: 328
-        y: 8
-        width: 320
-        height: 280
+        x: 498
+        y: 702
+        width: 160
+        height: 140
       alignment: 9
       pivot: {x: 0.415625, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d6c043cb4e96e9428498693671bf92c
-      internalID: 1677055119
+      spriteID: 9c480b4703d274d4a90c2d8088328c2a
+      internalID: -1145070569
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_36
+      name: RisingKnee_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 320
-        height: 284
+        x: 334
+        y: 702
+        width: 160
+        height: 142
       alignment: 9
       pivot: {x: 0.415625, y: 0.014788732}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b9f907a901e8db64090256808e14ef4f
-      internalID: -544471649
+      spriteID: 5e4ac6133d04c584f83b47c0c1b58d9b
+      internalID: -1714915939
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_37
+      name: RisingKnee_30
       rect:
         serializedVersion: 2
-        x: 2932
-        y: 372
-        width: 320
-        height: 288
-      alignment: 9
-      pivot: {x: 0.425, y: 0.014583333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cbe16602f38839a4381b8fd0ba606ae4
-      internalID: -1744506705
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RisingKnee_38
-      rect:
-        serializedVersion: 2
-        x: 3256
-        y: 372
-        width: 324
-        height: 288
+        x: 168
+        y: 702
+        width: 162
+        height: 144
       alignment: 9
       pivot: {x: 0.4351852, y: 0.007638889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c444135c311f38b4fac29fc038ff4a99
-      internalID: 1502487615
+      spriteID: 4e670c13adb143d428c26b67d87fdf95
+      internalID: 167543913
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_39
+      name: RisingKnee_31
       rect:
         serializedVersion: 2
-        x: 2604
-        y: 368
-        width: 324
-        height: 292
+        x: 2
+        y: 702
+        width: 162
+        height: 146
       alignment: 9
       pivot: {x: 0.4382716, y: 0.0075342464}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 451f2db0699b2e8469b01fe98f872446
-      internalID: 821423604
+      spriteID: 83281cdbde22a904db746f59ff4c1c24
+      internalID: -477356829
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_40
+      name: RisingKnee_32
       rect:
         serializedVersion: 2
-        x: 2280
-        y: 360
-        width: 320
-        height: 300
+        x: 1572
+        y: 488
+        width: 160
+        height: 150
       alignment: 9
       pivot: {x: 0.440625, y: 0.010666667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 96b9624c51605294db236752a9e171d4
-      internalID: -143957693
+      spriteID: a689d7dd817a7984c8cdc72ae55bab18
+      internalID: -103582728
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_41
+      name: RisingKnee_33
       rect:
         serializedVersion: 2
-        x: 1636
-        y: 340
-        width: 320
-        height: 320
-      alignment: 9
-      pivot: {x: 0.45, y: 0.01625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 03cb94c22f963b245ad791b5748ac9fd
-      internalID: -1184708876
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RisingKnee_42
-      rect:
-        serializedVersion: 2
-        x: 1312
-        y: 324
-        width: 320
-        height: 336
+        x: 1246
+        y: 488
+        width: 160
+        height: 168
       alignment: 9
       pivot: {x: 0.465625, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc3e95677d55f7d43883a34c27c25025
-      internalID: -865840499
+      spriteID: 2b18daa203187ea489492f9f6c4e4894
+      internalID: -154416732
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_43
+      name: RisingKnee_34
       rect:
         serializedVersion: 2
-        x: 332
-        y: 312
-        width: 324
-        height: 348
+        x: 750
+        y: 488
+        width: 162
+        height: 174
       alignment: 9
       pivot: {x: 0.4814815, y: 0.014942529}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7fc0adc72437de64a97055d843761a30
-      internalID: -483798441
+      spriteID: 98293df86d9375548897ab0c20997389
+      internalID: 296995201
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_44
+      name: RisingKnee_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 292
-        width: 324
-        height: 368
+        x: 584
+        y: 488
+        width: 162
+        height: 184
       alignment: 9
       pivot: {x: 0.52469134, y: 0.011413043}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44de0ae140841594ab5b3f25a2a28324
-      internalID: -1514955864
+      spriteID: 02e17dc8e5c39684399b251c768636b0
+      internalID: 511314454
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_45
+      name: RisingKnee_36
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 688
-        width: 324
-        height: 424
+        x: 1588
+        y: 256
+        width: 162
+        height: 212
       alignment: 9
       pivot: {x: 0.595679, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 177a066751eaf664482194302c43bdf0
-      internalID: 878677470
+      spriteID: 5bda9eec67dfda44aab89f15c7eed32d
+      internalID: -562981759
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_46
+      name: RisingKnee_37
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1116
-        width: 344
-        height: 464
+        x: 1608
+        y: 2
+        width: 172
+        height: 232
       alignment: 9
       pivot: {x: 0.64244187, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 74b9485543432e84d8f3f4581ec2c023
-      internalID: 2061432951
+      spriteID: d9787d0f0bdc2d74da99ef27f30de0c3
+      internalID: -1205923833
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RisingKnee_47
+      name: RisingKnee_38
       rect:
         serializedVersion: 2
-        x: 1252
-        y: 1604
-        width: 384
-        height: 480
-      alignment: 9
-      pivot: {x: 0.6458333, y: 0.00875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1652f2a8c8c1bb140ad46854b06c90af
-      internalID: 586122082
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RisingKnee_48
-      rect:
-        serializedVersion: 2
-        x: 1988
-        y: 1608
-        width: 432
-        height: 476
+        x: 632
+        y: 2
+        width: 216
+        height: 238
       alignment: 9
       pivot: {x: 0.6180556, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,8 +976,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd20b91651fe0144499a273a7a0a2b39
-      internalID: -1296380615
+      spriteID: aa5ea1aa6c0085f43a6dca1002177ef6
+      internalID: 984219115
       vertices: []
       indices: 
       edges: []
@@ -1224,34 +1017,24 @@ TextureImporter:
       RisingKnee_18: 1043240975
       RisingKnee_19: -1075930882
       RisingKnee_20: 1430049490
-      RisingKnee_21: -1884862953
-      RisingKnee_22: -1854772648
-      RisingKnee_23: 1883866198
-      RisingKnee_24: 572090973
-      RisingKnee_25: 419111929
-      RisingKnee_26: -277874606
-      RisingKnee_27: 231103447
-      RisingKnee_28: -1680869862
-      RisingKnee_29: 30051491
-      RisingKnee_30: -1107552588
-      RisingKnee_31: -579930596
-      RisingKnee_32: 59048981
-      RisingKnee_33: -1240416912
-      RisingKnee_34: 1209155025
-      RisingKnee_35: 1677055119
-      RisingKnee_36: -544471649
-      RisingKnee_37: -1744506705
-      RisingKnee_38: 1502487615
-      RisingKnee_39: 821423604
-      RisingKnee_40: -143957693
-      RisingKnee_41: -1184708876
-      RisingKnee_42: -865840499
-      RisingKnee_43: -483798441
-      RisingKnee_44: -1514955864
-      RisingKnee_45: 878677470
-      RisingKnee_46: 2061432951
-      RisingKnee_47: 586122082
-      RisingKnee_48: -1296380615
+      RisingKnee_21: -1648399943
+      RisingKnee_22: 706304478
+      RisingKnee_23: -2143315800
+      RisingKnee_24: -653260754
+      RisingKnee_25: -1738206185
+      RisingKnee_26: 1932350828
+      RisingKnee_27: 398899441
+      RisingKnee_28: -1145070569
+      RisingKnee_29: -1714915939
+      RisingKnee_30: 167543913
+      RisingKnee_31: -477356829
+      RisingKnee_32: -103582728
+      RisingKnee_33: -154416732
+      RisingKnee_34: 296995201
+      RisingKnee_35: 511314454
+      RisingKnee_36: -562981759
+      RisingKnee_37: -1205923833
+      RisingKnee_38: 984219115
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Jump_00
       rect:
         serializedVersion: 2
-        x: 532
-        y: 1580
-        width: 428
-        height: 432
+        x: 2
+        y: 2270
+        width: 214
+        height: 216
       alignment: 9
       pivot: {x: 0.50934577, y: 0.012268518}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Jump_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 468
-        height: 316
+        x: 2
+        y: 3662
+        width: 234
+        height: 158
       alignment: 9
       pivot: {x: 0.44444445, y: 0.019936709}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Jump_02
       rect:
         serializedVersion: 2
-        x: 476
-        y: 16
-        width: 520
-        height: 304
+        x: 2
+        y: 3824
+        width: 260
+        height: 152
       alignment: 9
       pivot: {x: 0.41923076, y: 0.014144737}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: Jump_03
       rect:
         serializedVersion: 2
-        x: 488
-        y: 340
-        width: 508
-        height: 332
+        x: 2
+        y: 3492
+        width: 254
+        height: 166
       alignment: 9
       pivot: {x: 0.44291338, y: 0.012951807}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: Jump_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1068
-        width: 520
-        height: 428
+        x: 2
+        y: 2490
+        width: 260
+        height: 214
       alignment: 9
       pivot: {x: 0.4653846, y: 0.012383178}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: Jump_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2016
-        width: 536
-        height: 524
+        x: 2
+        y: 1744
+        width: 268
+        height: 262
       alignment: 9
       pivot: {x: 0.51865673, y: 0.010114504}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: Jump_06
       rect:
         serializedVersion: 2
-        x: 468
-        y: 2552
-        width: 516
-        height: 556
+        x: 2
+        y: 1462
+        width: 258
+        height: 278
       alignment: 9
       pivot: {x: 0.53294575, y: 0.011330935}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: Jump_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2544
-        width: 460
-        height: 564
+        x: 2
+        y: 1176
+        width: 230
+        height: 282
       alignment: 9
       pivot: {x: 0.51521736, y: 0.009397163}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,12 +304,12 @@ TextureImporter:
       name: Jump_08
       rect:
         serializedVersion: 2
-        x: 432
-        y: 3116
-        width: 432
-        height: 568
+        x: 2
+        y: 886
+        width: 212
+        height: 286
       alignment: 9
-      pivot: {x: 0.5277778, y: 0.0075704227}
+      pivot: {x: 0.5424528, y: 0.011013986}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,32 +326,10 @@ TextureImporter:
       name: Jump_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3112
-        width: 424
-        height: 572
-      alignment: 9
-      pivot: {x: 0.5424528, y: 0.011013986}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e29b98d3297191248a056d0fbc29eaab
-      internalID: 963634791
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump_10
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3688
-        width: 424
-        height: 580
+        x: 2
+        y: 300
+        width: 212
+        height: 290
       alignment: 9
       pivot: {x: 0.5330189, y: 0.010862069}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f18b0186253ced44aba1deb94981c23
-      internalID: -331672180
+      spriteID: b64cabefd7e6d1c4f915c93e848fb1ff
+      internalID: 1482751929
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_11
+      name: Jump_10
       rect:
         serializedVersion: 2
-        x: 432
-        y: 3692
-        width: 444
-        height: 576
+        x: 2
+        y: 594
+        width: 222
+        height: 288
       alignment: 9
       pivot: {x: 0.5022523, y: 0.005729167}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61da5a037a0a5ae40af6e31762578820
-      internalID: -1878298585
+      spriteID: 9cefef2133da96340b2bfc3798ebd141
+      internalID: -285256977
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_12
+      name: Jump_11
       rect:
         serializedVersion: 2
-        x: 508
-        y: 4280
-        width: 472
-        height: 588
+        x: 2
+        y: 2
+        width: 236
+        height: 294
       alignment: 9
       pivot: {x: 0.4915254, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 650615f9b16a04d4fbfd838b37d2e07c
-      internalID: -1915002155
+      spriteID: f5b65d42afd585046852fb9f37c925c6
+      internalID: -1946995836
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_13
+      name: Jump_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4272
-        width: 500
-        height: 596
-      alignment: 9
-      pivot: {x: 0.498, y: 0.01057047}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 34b87d5d4fceb634482c5564f3b9a3b7
-      internalID: 1257200360
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump_14
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1500
-        width: 524
-        height: 512
+        x: 2
+        y: 2010
+        width: 262
+        height: 256
       alignment: 9
       pivot: {x: 0.47709924, y: 0.012304688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9617c63d047b4b84691d9e06f6116509
-      internalID: 551593524
+      spriteID: 1acb6ae5ff42909408bb4e42a870d606
+      internalID: 1483289896
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_15
+      name: Jump_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 676
-        width: 492
-        height: 388
+        x: 2
+        y: 2920
+        width: 246
+        height: 194
       alignment: 9
       pivot: {x: 0.43699187, y: 0.016237114}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 066a52efeb2a8a64da6672f811327523
-      internalID: 955855870
+      spriteID: 1889008e9f1e50942be5d9555de14f61
+      internalID: -509006325
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_16
+      name: Jump_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 324
-        width: 480
-        height: 348
+        x: 2
+        y: 3314
+        width: 240
+        height: 174
       alignment: 9
       pivot: {x: 0.39166668, y: 0.018103449}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53624bc158d9b6342812bc0660662244
-      internalID: -859514776
+      spriteID: ec2b914abe6cc6046a94f9d5a6719d40
+      internalID: 1667947449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_17
+      name: Jump_15
       rect:
         serializedVersion: 2
-        x: 500
-        y: 680
-        width: 432
-        height: 384
+        x: 2
+        y: 3118
+        width: 216
+        height: 192
       alignment: 9
       pivot: {x: 0.4375, y: 0.00859375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e68f2b91aede2b7448aed1846a6120ab
-      internalID: -830276210
+      spriteID: 4e74032509e837e46a173e3feceef182
+      internalID: 1138483620
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_18
+      name: Jump_16
       rect:
         serializedVersion: 2
-        x: 528
-        y: 1080
-        width: 428
-        height: 416
+        x: 2
+        y: 2708
+        width: 214
+        height: 208
       alignment: 9
       pivot: {x: 0.46495327, y: 0.012740385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,8 +492,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ebf393d2bad846428cc3a2299b0ac07
-      internalID: -127543665
+      spriteID: 43c90d2495225724b8115eb6feb521c3
+      internalID: -2124086459
       vertices: []
       indices: 
       edges: []
@@ -552,16 +521,14 @@ TextureImporter:
       Jump_06: 105423180
       Jump_07: -79509755
       Jump_08: -1342165987
-      Jump_09: 963634791
-      Jump_10: -331672180
-      Jump_11: -1878298585
-      Jump_12: -1915002155
-      Jump_13: 1257200360
-      Jump_14: 551593524
-      Jump_15: 955855870
-      Jump_16: -859514776
-      Jump_17: -830276210
-      Jump_18: -127543665
+      Jump_09: 1482751929
+      Jump_10: -285256977
+      Jump_11: -1946995836
+      Jump_12: 1483289896
+      Jump_13: -509006325
+      Jump_14: 1667947449
+      Jump_15: 1138483620
+      Jump_16: -2124086459
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: twin.sweep_00
       rect:
         serializedVersion: 2
-        x: 2236
-        y: 420
-        width: 436
-        height: 432
+        x: 908
+        y: 2
+        width: 218
+        height: 216
       alignment: 9
       pivot: {x: 0.5722477, y: 0.01261574}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: twin.sweep_01
       rect:
         serializedVersion: 2
-        x: 464
-        y: 408
-        width: 428
-        height: 444
+        x: 690
+        y: 2
+        width: 214
+        height: 222
       alignment: 9
       pivot: {x: 0.57359815, y: 0.00777027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: twin.sweep_02
       rect:
         serializedVersion: 2
-        x: 3904
-        y: 432
-        width: 400
-        height: 420
+        x: 408
+        y: 230
+        width: 200
+        height: 210
       alignment: 9
       pivot: {x: 0.60125, y: 0.008214286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: twin.sweep_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 368
-        height: 396
+        x: 806
+        y: 230
+        width: 194
+        height: 192
       alignment: 9
-      pivot: {x: 0.64266306, y: 0.013762626}
+      pivot: {x: 0.5811856, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: twin.sweep_04
       rect:
         serializedVersion: 2
-        x: 376
-        y: 16
-        width: 388
-        height: 384
+        x: 2
+        y: 450
+        width: 200
+        height: 180
       alignment: 9
-      pivot: {x: 0.5811856, y: 0.008984375}
+      pivot: {x: 0.52875, y: 0.012361111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: twin.sweep_05
       rect:
         serializedVersion: 2
-        x: 1856
-        y: 40
-        width: 400
-        height: 360
+        x: 948
+        y: 450
+        width: 202
+        height: 168
       alignment: 9
-      pivot: {x: 0.52875, y: 0.012361111}
+      pivot: {x: 0.48886138, y: 0.010267857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: twin.sweep_06
       rect:
         serializedVersion: 2
-        x: 3316
-        y: 64
-        width: 404
-        height: 336
+        x: 740
+        y: 450
+        width: 204
+        height: 168
       alignment: 9
-      pivot: {x: 0.48886138, y: 0.010267857}
+      pivot: {x: 0.44485295, y: 0.019196428}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: twin.sweep_07
       rect:
         serializedVersion: 2
-        x: 3724
-        y: 64
-        width: 408
-        height: 336
+        x: 1154
+        y: 450
+        width: 176
+        height: 166
       alignment: 9
-      pivot: {x: 0.44485295, y: 0.019196428}
+      pivot: {x: 0.46448863, y: 0.010391566}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: twin.sweep_08
       rect:
         serializedVersion: 2
-        x: 4136
-        y: 64
-        width: 388
-        height: 336
+        x: 560
+        y: 450
+        width: 176
+        height: 170
       alignment: 9
-      pivot: {x: 0.43685567, y: 0.019196428}
+      pivot: {x: 0.4786932, y: 0.016029412}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: twin.sweep_09
       rect:
         serializedVersion: 2
-        x: 4528
-        y: 68
-        width: 352
-        height: 332
+        x: 382
+        y: 450
+        width: 174
+        height: 174
       alignment: 9
-      pivot: {x: 0.46448863, y: 0.010391566}
+      pivot: {x: 0.4928161, y: 0.018534483}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,54 +348,10 @@ TextureImporter:
       name: twin.sweep_10
       rect:
         serializedVersion: 2
-        x: 2960
-        y: 60
-        width: 352
-        height: 340
-      alignment: 9
-      pivot: {x: 0.4786932, y: 0.016029412}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5e20c651510659a42927cfccec63b4ea
-      internalID: -83958672
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.sweep_11
-      rect:
-        serializedVersion: 2
-        x: 2608
-        y: 52
-        width: 348
-        height: 348
-      alignment: 9
-      pivot: {x: 0.4928161, y: 0.018534483}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7d0daa6c46e9b474db0ecbeed25a2b02
-      internalID: -376460597
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.sweep_12
-      rect:
-        serializedVersion: 2
-        x: 2260
-        y: 44
-        width: 344
-        height: 356
+        x: 206
+        y: 450
+        width: 172
+        height: 178
       alignment: 9
       pivot: {x: 0.5101744, y: 0.015308989}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f8b84823da25b2642bdcfbde40cc5cfa
-      internalID: -1526399792
+      spriteID: 7ba5c729f6d89584ab400f695d95c4c8
+      internalID: 163519171
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.sweep_13
+      name: twin.sweep_11
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 32
-        width: 352
-        height: 368
+        x: 1192
+        y: 230
+        width: 176
+        height: 184
       alignment: 9
       pivot: {x: 0.49573863, y: 0.014809783}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfe01b36802e3984a82bda2fc67a9a62
-      internalID: -1412171510
+      spriteID: f95da65e561fa76479e0b0041daa3a75
+      internalID: 1180741764
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.sweep_14
+      name: twin.sweep_12
       rect:
         serializedVersion: 2
-        x: 768
-        y: 16
-        width: 356
-        height: 384
-      alignment: 9
-      pivot: {x: 0.49016854, y: 0.016796876}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 491261aab26f01e44889cc2d320f1bc1
-      internalID: -1313008360
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.sweep_15
-      rect:
-        serializedVersion: 2
-        x: 1128
-        y: 16
-        width: 368
-        height: 384
+        x: 1004
+        y: 230
+        width: 184
+        height: 192
       alignment: 9
       pivot: {x: 0.4959239, y: 0.008984375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40c45b826d3683645a744ac20c990aa7
-      internalID: 1313811
+      spriteID: 171a9ef00b1fba04cb374092d04fcd32
+      internalID: -108936036
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.sweep_16
+      name: twin.sweep_13
       rect:
         serializedVersion: 2
-        x: 4308
-        y: 440
-        width: 380
-        height: 412
+        x: 612
+        y: 230
+        width: 190
+        height: 206
       alignment: 9
       pivot: {x: 0.5065789, y: 0.010800971}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73211b8944e552b47a36b5d339ff33a9
-      internalID: -1019256057
+      spriteID: 09637bbf0429778488557607c803e0c9
+      internalID: 48238324
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.sweep_17
+      name: twin.sweep_14
       rect:
         serializedVersion: 2
-        x: 2676
-        y: 420
-        width: 392
-        height: 432
+        x: 2
+        y: 230
+        width: 196
+        height: 216
       alignment: 9
       pivot: {x: 0.5191327, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82bc521ca3643644fabf1608020991b9
-      internalID: 24405057
+      spriteID: fbeff42879458e140a1788cdd494405f
+      internalID: -999543255
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.sweep_18
+      name: twin.sweep_15
       rect:
         serializedVersion: 2
-        x: 3496
-        y: 428
-        width: 404
-        height: 424
+        x: 202
+        y: 230
+        width: 202
+        height: 212
       alignment: 9
       pivot: {x: 0.52846533, y: 0.015212264}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b1af0972075f62f4cb662a4d8c7e95ae
-      internalID: -566434021
+      spriteID: c4a4b1a323e3e064d81095fe47cbaf0d
+      internalID: -1293936853
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.sweep_19
+      name: twin.sweep_16
       rect:
         serializedVersion: 2
-        x: 3072
-        y: 420
-        width: 420
-        height: 432
+        x: 1130
+        y: 2
+        width: 210
+        height: 216
       alignment: 9
       pivot: {x: 0.54642856, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 11c29e4685c8e8c41899bada7a8b47ec
-      internalID: 1817205735
+      spriteID: 9b4e1170a585f5547b11620ba2b4eab1
+      internalID: 1235411102
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.sweep_20
+      name: twin.sweep_17
       rect:
         serializedVersion: 2
-        x: 1800
-        y: 412
-        width: 432
-        height: 440
-      alignment: 9
-      pivot: {x: 0.5659722, y: 0.012386364}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5343bac11c37ba642a4ce9bffa5ed8ce
-      internalID: -1621820731
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.sweep_21
-      rect:
-        serializedVersion: 2
-        x: 896
-        y: 408
-        width: 432
-        height: 444
+        x: 470
+        y: 2
+        width: 216
+        height: 222
       alignment: 9
       pivot: {x: 0.5729167, y: 0.010022523}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 635f27ac1da208043bf919ff21a3ab78
-      internalID: 1088791106
+      spriteID: 55ff8191d85ad0d4f9c890e89afba1fb
+      internalID: 1829026750
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.sweep_22
+      name: twin.sweep_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 404
-        width: 456
-        height: 448
+        x: 2
+        y: 2
+        width: 228
+        height: 224
       alignment: 9
       pivot: {x: 0.5252193, y: 0.009933036}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a6f2820fc20332419c10252be48b203
-      internalID: 1844926439
+      spriteID: 20dbb54f716e63449be8d27feff73aaf
+      internalID: -1963722578
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.sweep_23
+      name: twin.sweep_19
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 408
-        width: 464
-        height: 444
+        x: 234
+        y: 2
+        width: 232
+        height: 222
       alignment: 9
       pivot: {x: 0.49676725, y: 0.010022523}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2123c08ae6251b84daaa4b52b78efbec
-      internalID: 1209472958
+      spriteID: b3812b1233f54a147915a8d16bf19fad
+      internalID: 1013640185
       vertices: []
       indices: 
       edges: []
@@ -663,20 +588,16 @@ TextureImporter:
       twin.sweep_07: 1601481035
       twin.sweep_08: -1124699391
       twin.sweep_09: 708495962
-      twin.sweep_10: -83958672
-      twin.sweep_11: -376460597
-      twin.sweep_12: -1526399792
-      twin.sweep_13: -1412171510
-      twin.sweep_14: -1313008360
-      twin.sweep_15: 1313811
-      twin.sweep_16: -1019256057
-      twin.sweep_17: 24405057
-      twin.sweep_18: -566434021
-      twin.sweep_19: 1817205735
-      twin.sweep_20: -1621820731
-      twin.sweep_21: 1088791106
-      twin.sweep_22: 1844926439
-      twin.sweep_23: 1209472958
+      twin.sweep_10: 163519171
+      twin.sweep_11: 1180741764
+      twin.sweep_12: -108936036
+      twin.sweep_13: 48238324
+      twin.sweep_14: -999543255
+      twin.sweep_15: -1293936853
+      twin.sweep_16: 1235411102
+      twin.sweep_17: 1829026750
+      twin.sweep_18: -1963722578
+      twin.sweep_19: 1013640185
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

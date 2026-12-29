@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Kunai_00
       rect:
         serializedVersion: 2
-        x: 2100
-        y: 8
-        width: 436
-        height: 476
+        x: 1288
+        y: 2
+        width: 218
+        height: 238
       alignment: 9
       pivot: {x: 0.6261468, y: 0.01092437}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Kunai_01
       rect:
         serializedVersion: 2
-        x: 2540
-        y: 8
-        width: 448
-        height: 476
+        x: 1060
+        y: 2
+        width: 224
+        height: 238
       alignment: 9
       pivot: {x: 0.64285713, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Kunai_02
       rect:
         serializedVersion: 2
-        x: 2992
-        y: 8
-        width: 432
-        height: 476
+        x: 1510
+        y: 2
+        width: 216
+        height: 238
       alignment: 9
       pivot: {x: 0.6273148, y: 0.006722689}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: Kunai_03
       rect:
         serializedVersion: 2
-        x: 3428
-        y: 8
-        width: 432
-        height: 476
+        x: 1730
+        y: 2
+        width: 216
+        height: 238
       alignment: 9
       pivot: {x: 0.587963, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,12 +216,12 @@ TextureImporter:
       name: Kunai_04
       rect:
         serializedVersion: 2
-        x: 3864
-        y: 8
-        width: 428
-        height: 476
+        x: 2
+        y: 2
+        width: 212
+        height: 240
       alignment: 9
-      pivot: {x: 0.5771028, y: 0.006722689}
+      pivot: {x: 0.5707547, y: 0.012916666}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Kunai_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 424
-        height: 480
+        x: 218
+        y: 2
+        width: 210
+        height: 240
       alignment: 9
-      pivot: {x: 0.5707547, y: 0.012916666}
+      pivot: {x: 0.56904763, y: 0.010833333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -248,31 +261,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 432
-        y: 4
-        width: 420
-        height: 480
-      alignment: 9
-      pivot: {x: 0.56904763, y: 0.010833333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 22ebf7530cc418345ab2d999431e2c2f
-      internalID: 544766751
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Kunai_07
-      rect:
-        serializedVersion: 2
-        x: 856
-        y: 4
-        width: 416
-        height: 480
+        y: 2
+        width: 208
+        height: 240
       alignment: 9
       pivot: {x: 0.56971157, y: 0.010833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,20 +272,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe64495b08604b1458e5e74f5459095f
-      internalID: 1144564639
+      spriteID: 49b2b872faeec4949911d002cbb27128
+      internalID: 637918978
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kunai_08
+      name: Kunai_07
       rect:
         serializedVersion: 2
-        x: 1276
-        y: 4
-        width: 412
-        height: 480
+        x: 644
+        y: 2
+        width: 206
+        height: 240
       alignment: 9
       pivot: {x: 0.57281554, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,20 +294,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f4f19bfab0bc7147b2d2cddc0902f61
-      internalID: 1903804197
+      spriteID: ae56bd9824606e94db25a2a13eda28dd
+      internalID: 2000414618
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kunai_09
+      name: Kunai_08
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 4
-        width: 404
-        height: 480
+        x: 854
+        y: 2
+        width: 202
+        height: 240
       alignment: 9
       pivot: {x: 0.5841584, y: 0.00875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,42 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f7b97017e4b59e342a3bf0787a0dd52b
-      internalID: 638158680
+      spriteID: 17e699ba07c595249b4c17369f6085a7
+      internalID: -1582113687
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kunai_10
+      name: Kunai_09
       rect:
         serializedVersion: 2
-        x: 4296
-        y: 8
-        width: 424
-        height: 476
-      alignment: 9
-      pivot: {x: 0.5683962, y: 0.00882353}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3101d10071b414442bebe58afe584eaf
-      internalID: -739995963
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Kunai_11
-      rect:
-        serializedVersion: 2
-        x: 4724
-        y: 12
-        width: 428
-        height: 472
+        x: 2178
+        y: 2
+        width: 214
+        height: 236
       alignment: 9
       pivot: {x: 0.61915886, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 55553d431fbbefe4cbafc9179a522f08
-      internalID: -31939387
+      spriteID: 134ac5aa406afb4409623c449760ea1f
+      internalID: 1617912776
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kunai_12
+      name: Kunai_10
       rect:
         serializedVersion: 2
-        x: 6052
-        y: 20
-        width: 428
-        height: 464
+        x: 2620
+        y: 2
+        width: 214
+        height: 232
       alignment: 9
       pivot: {x: 0.61915886, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b7841dd88d6463428937ea042c38be1
-      internalID: -116290311
+      spriteID: e17576d225cdced4583bf32651cfa60e
+      internalID: -2090702120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kunai_13
+      name: Kunai_11
       rect:
         serializedVersion: 2
-        x: 5608
-        y: 16
-        width: 440
-        height: 468
+        x: 2396
+        y: 2
+        width: 220
+        height: 234
       alignment: 9
       pivot: {x: 0.61136365, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9684606e47b4114c95ae2ce95e55a56
-      internalID: 1586926898
+      spriteID: 168252a858d7b4a42a73e4819acd4f96
+      internalID: 1351448011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kunai_14
+      name: Kunai_12
       rect:
         serializedVersion: 2
-        x: 5156
-        y: 12
-        width: 448
-        height: 472
+        x: 1950
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.609375, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,8 +404,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d54ba0aecc74a6f4db088bae4abc45d9
-      internalID: -1831873416
+      spriteID: 6aed1d62fd252ca489122c4cc61616d4
+      internalID: -1488675763
       vertices: []
       indices: 
       edges: []
@@ -461,15 +430,13 @@ TextureImporter:
       Kunai_03: 957352401
       Kunai_04: 1192585394
       Kunai_05: 1149057776
-      Kunai_06: 544766751
-      Kunai_07: 1144564639
-      Kunai_08: 1903804197
-      Kunai_09: 638158680
-      Kunai_10: -739995963
-      Kunai_11: -31939387
-      Kunai_12: -116290311
-      Kunai_13: 1586926898
-      Kunai_14: -1831873416
+      Kunai_06: 637918978
+      Kunai_07: 2000414618
+      Kunai_08: -1582113687
+      Kunai_09: 1617912776
+      Kunai_10: -2090702120
+      Kunai_11: 1351448011
+      Kunai_12: -1488675763
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

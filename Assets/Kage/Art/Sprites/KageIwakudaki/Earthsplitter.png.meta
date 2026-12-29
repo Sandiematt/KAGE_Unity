@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Earthsplitter_00
       rect:
         serializedVersion: 2
-        x: 4392
-        y: 2684
-        width: 428
-        height: 380
+        x: 2214
+        y: 2328
+        width: 214
+        height: 190
       alignment: 9
       pivot: {x: 0.5233645, y: 0.015263158}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Earthsplitter_01
       rect:
         serializedVersion: 2
-        x: 592
-        y: 2284
-        width: 432
-        height: 372
+        x: 252
+        y: 2534
+        width: 216
+        height: 186
       alignment: 9
       pivot: {x: 0.5, y: 0.0075268815}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Earthsplitter_02
       rect:
         serializedVersion: 2
-        x: 5036
-        y: 2296
-        width: 404
-        height: 360
+        x: 2798
+        y: 2534
+        width: 202
+        height: 180
       alignment: 9
       pivot: {x: 0.51237625, y: 0.007777778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: Earthsplitter_03
       rect:
         serializedVersion: 2
-        x: 1800
-        y: 1924
-        width: 368
-        height: 352
+        x: 2032
+        y: 2726
+        width: 184
+        height: 176
       alignment: 9
       pivot: {x: 0.5679348, y: 0.013636364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: Earthsplitter_04
       rect:
         serializedVersion: 2
-        x: 3300
-        y: 1580
-        width: 424
-        height: 336
+        x: 2490
+        y: 2908
+        width: 212
+        height: 168
       alignment: 9
       pivot: {x: 0.4716981, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: Earthsplitter_05
       rect:
         serializedVersion: 2
-        x: 580
-        y: 916
-        width: 524
-        height: 316
+        x: 1394
+        y: 3254
+        width: 262
+        height: 158
       alignment: 9
       pivot: {x: 0.3625954, y: 0.008860759}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: Earthsplitter_06
       rect:
         serializedVersion: 2
-        x: 2160
-        y: 608
-        width: 556
-        height: 300
+        x: 1088
+        y: 3418
+        width: 278
+        height: 150
       alignment: 9
       pivot: {x: 0.32194245, y: 0.019333333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: Earthsplitter_07
       rect:
         serializedVersion: 2
-        x: 2720
-        y: 608
-        width: 532
-        height: 300
+        x: 2
+        y: 3574
+        width: 266
+        height: 150
       alignment: 9
       pivot: {x: 0.31578946, y: 0.042666666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +304,10 @@ TextureImporter:
       name: Earthsplitter_08
       rect:
         serializedVersion: 2
-        x: 3256
-        y: 608
-        width: 508
-        height: 300
+        x: 538
+        y: 3574
+        width: 254
+        height: 150
       alignment: 9
       pivot: {x: 0.31496063, y: 0.066}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,10 +326,10 @@ TextureImporter:
       name: Earthsplitter_09
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 304
-        width: 484
-        height: 296
+        x: 2398
+        y: 3574
+        width: 242
+        height: 148
       alignment: 9
       pivot: {x: 0.3161157, y: 0.08040541}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,10 +348,10 @@ TextureImporter:
       name: Earthsplitter_10
       rect:
         serializedVersion: 2
-        x: 2128
-        y: 304
-        width: 492
-        height: 296
+        x: 2148
+        y: 3574
+        width: 246
+        height: 148
       alignment: 9
       pivot: {x: 0.3109756, y: 0.09054054}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -357,10 +370,10 @@ TextureImporter:
       name: Earthsplitter_11
       rect:
         serializedVersion: 2
-        x: 2624
-        y: 304
-        width: 500
-        height: 296
+        x: 1894
+        y: 3574
+        width: 250
+        height: 148
       alignment: 9
       pivot: {x: 0.306, y: 0.08716216}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -379,10 +392,10 @@ TextureImporter:
       name: Earthsplitter_12
       rect:
         serializedVersion: 2
-        x: 5308
-        y: 308
-        width: 508
-        height: 292
+        x: 2644
+        y: 3574
+        width: 254
+        height: 146
       alignment: 9
       pivot: {x: 0.2992126, y: 0.08150685}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -401,10 +414,10 @@ TextureImporter:
       name: Earthsplitter_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 508
-        height: 292
+        x: 2
+        y: 3728
+        width: 254
+        height: 146
       alignment: 9
       pivot: {x: 0.2952756, y: 0.08150685}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -423,10 +436,10 @@ TextureImporter:
       name: Earthsplitter_14
       rect:
         serializedVersion: 2
-        x: 3128
-        y: 304
-        width: 516
-        height: 296
+        x: 1632
+        y: 3574
+        width: 258
+        height: 148
       alignment: 9
       pivot: {x: 0.2984496, y: 0.08716216}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -445,10 +458,10 @@ TextureImporter:
       name: Earthsplitter_15
       rect:
         serializedVersion: 2
-        x: 3768
-        y: 608
-        width: 524
-        height: 300
+        x: 272
+        y: 3574
+        width: 262
+        height: 150
       alignment: 9
       pivot: {x: 0.3072519, y: 0.08933333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -467,10 +480,10 @@ TextureImporter:
       name: Earthsplitter_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 604
-        width: 528
-        height: 304
+        x: 552
+        y: 3418
+        width: 264
+        height: 152
       alignment: 9
       pivot: {x: 0.31060606, y: 0.075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -489,10 +502,10 @@ TextureImporter:
       name: Earthsplitter_17
       rect:
         serializedVersion: 2
-        x: 4440
-        y: 924
-        width: 528
-        height: 308
+        x: 2496
+        y: 3254
+        width: 264
+        height: 154
       alignment: 9
       pivot: {x: 0.3125, y: 0.07077922}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -511,10 +524,10 @@ TextureImporter:
       name: Earthsplitter_18
       rect:
         serializedVersion: 2
-        x: 536
-        y: 604
-        width: 528
-        height: 304
+        x: 820
+        y: 3418
+        width: 264
+        height: 152
       alignment: 9
       pivot: {x: 0.31439394, y: 0.025657894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -533,10 +546,10 @@ TextureImporter:
       name: Earthsplitter_19
       rect:
         serializedVersion: 2
-        x: 4972
-        y: 924
-        width: 528
-        height: 308
+        x: 2764
+        y: 3254
+        width: 264
+        height: 154
       alignment: 9
       pivot: {x: 0.3219697, y: 0.012337662}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -555,10 +568,10 @@ TextureImporter:
       name: Earthsplitter_20
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 916
-        width: 536
-        height: 316
+        x: 1122
+        y: 3254
+        width: 268
+        height: 158
       alignment: 9
       pivot: {x: 0.32649255, y: 0.015189873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -577,10 +590,10 @@ TextureImporter:
       name: Earthsplitter_21
       rect:
         serializedVersion: 2
-        x: 2852
-        y: 1244
-        width: 548
-        height: 324
+        x: 2288
+        y: 3084
+        width: 274
+        height: 162
       alignment: 9
       pivot: {x: 0.32846716, y: 0.011728395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -599,10 +612,10 @@ TextureImporter:
       name: Earthsplitter_22
       rect:
         serializedVersion: 2
-        x: 1172
-        y: 1240
-        width: 556
-        height: 328
+        x: 874
+        y: 3084
+        width: 278
+        height: 164
       alignment: 9
       pivot: {x: 0.3327338, y: 0.011585366}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -621,10 +634,10 @@ TextureImporter:
       name: Earthsplitter_23
       rect:
         serializedVersion: 2
-        x: 5372
-        y: 1584
-        width: 568
-        height: 332
+        x: 294
+        y: 3084
+        width: 284
+        height: 166
       alignment: 9
       pivot: {x: 0.33450705, y: 0.008433735}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -643,10 +656,10 @@ TextureImporter:
       name: Earthsplitter_24
       rect:
         serializedVersion: 2
-        x: 3728
-        y: 1580
-        width: 576
-        height: 336
+        x: 1662
+        y: 2908
+        width: 288
+        height: 168
       alignment: 9
       pivot: {x: 0.33680555, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -665,10 +678,10 @@ TextureImporter:
       name: Earthsplitter_25
       rect:
         serializedVersion: 2
-        x: 1076
-        y: 1576
-        width: 584
-        height: 340
+        x: 542
+        y: 2908
+        width: 292
+        height: 170
       alignment: 9
       pivot: {x: 0.34075344, y: 0.008235294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -687,10 +700,10 @@ TextureImporter:
       name: Earthsplitter_26
       rect:
         serializedVersion: 2
-        x: 4408
-        y: 1928
-        width: 584
-        height: 348
+        x: 2220
+        y: 2726
+        width: 292
+        height: 174
       alignment: 9
       pivot: {x: 0.34760273, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -709,10 +722,10 @@ TextureImporter:
       name: Earthsplitter_27
       rect:
         serializedVersion: 2
-        x: 2172
-        y: 1924
-        width: 588
-        height: 352
+        x: 1206
+        y: 2726
+        width: 294
+        height: 176
       alignment: 9
       pivot: {x: 0.35204083, y: 0.016477272}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -731,10 +744,10 @@ TextureImporter:
       name: Earthsplitter_28
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1920
-        width: 588
-        height: 356
+        x: 608
+        y: 2726
+        width: 294
+        height: 178
       alignment: 9
       pivot: {x: 0.3605442, y: 0.016292134}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -753,10 +766,10 @@ TextureImporter:
       name: Earthsplitter_29
       rect:
         serializedVersion: 2
-        x: 596
-        y: 1920
-        width: 592
-        height: 356
+        x: 308
+        y: 2726
+        width: 296
+        height: 178
       alignment: 9
       pivot: {x: 0.36824325, y: 0.007865168}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -775,10 +788,10 @@ TextureImporter:
       name: Earthsplitter_30
       rect:
         serializedVersion: 2
-        x: 2844
-        y: 2672
-        width: 596
-        height: 392
+        x: 1434
+        y: 2328
+        width: 298
+        height: 196
       alignment: 9
       pivot: {x: 0.37248322, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -797,10 +810,10 @@ TextureImporter:
       name: Earthsplitter_31
       rect:
         serializedVersion: 2
-        x: 2624
-        y: 3084
-        width: 596
-        height: 428
+        x: 1322
+        y: 2102
+        width: 298
+        height: 214
       alignment: 9
       pivot: {x: 0.37919462, y: 0.011214953}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -819,10 +832,10 @@ TextureImporter:
       name: Earthsplitter_32
       rect:
         serializedVersion: 2
-        x: 3500
-        y: 3556
-        width: 592
-        height: 456
+        x: 1764
+        y: 1850
+        width: 296
+        height: 228
       alignment: 9
       pivot: {x: 0.3868243, y: 0.012719298}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -841,10 +854,10 @@ TextureImporter:
       name: Earthsplitter_33
       rect:
         serializedVersion: 2
-        x: 468
-        y: 3532
-        width: 584
-        height: 480
+        x: 236
+        y: 1850
+        width: 292
+        height: 240
       alignment: 9
       pivot: {x: 0.39726028, y: 0.007916667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -863,10 +876,10 @@ TextureImporter:
       name: Earthsplitter_34
       rect:
         serializedVersion: 2
-        x: 5276
-        y: 4044
-        width: 572
-        height: 504
+        x: 2662
+        y: 1580
+        width: 286
+        height: 252
       alignment: 9
       pivot: {x: 0.41433567, y: 0.0055555557}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -885,10 +898,10 @@ TextureImporter:
       name: Earthsplitter_35
       rect:
         serializedVersion: 2
-        x: 4548
-        y: 4584
-        width: 560
-        height: 536
+        x: 2296
+        y: 1292
+        width: 280
+        height: 268
       alignment: 9
       pivot: {x: 0.43035713, y: 0.0070895525}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -907,10 +920,10 @@ TextureImporter:
       name: Earthsplitter_36
       rect:
         serializedVersion: 2
-        x: 5552
-        y: 5160
-        width: 540
-        height: 568
+        x: 2796
+        y: 986
+        width: 270
+        height: 284
       alignment: 9
       pivot: {x: 0.4537037, y: 0.0102112675}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -929,10 +942,10 @@ TextureImporter:
       name: Earthsplitter_37
       rect:
         serializedVersion: 2
-        x: 960
-        y: 5136
-        width: 516
-        height: 592
+        x: 480
+        y: 986
+        width: 258
+        height: 296
       alignment: 9
       pivot: {x: 0.47868216, y: 0.008108108}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -951,10 +964,10 @@ TextureImporter:
       name: Earthsplitter_38
       rect:
         serializedVersion: 2
-        x: 4092
-        y: 5752
-        width: 488
-        height: 608
+        x: 2064
+        y: 668
+        width: 244
+        height: 304
       alignment: 9
       pivot: {x: 0.5081967, y: 0.007894737}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -973,10 +986,10 @@ TextureImporter:
       name: Earthsplitter_39
       rect:
         serializedVersion: 2
-        x: 1848
-        y: 5740
-        width: 464
-        height: 620
+        x: 1178
+        y: 668
+        width: 232
+        height: 310
       alignment: 9
       pivot: {x: 0.5387931, y: 0.0061290325}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -995,10 +1008,10 @@ TextureImporter:
       name: Earthsplitter_40
       rect:
         serializedVersion: 2
-        x: 4128
-        y: 6376
-        width: 436
-        height: 632
+        x: 2556
+        y: 342
+        width: 218
+        height: 316
       alignment: 9
       pivot: {x: 0.57798165, y: 0.009177215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1017,10 +1030,10 @@ TextureImporter:
       name: Earthsplitter_41
       rect:
         serializedVersion: 2
-        x: 412
-        y: 6368
-        width: 408
-        height: 640
+        x: 436
+        y: 342
+        width: 204
+        height: 320
       alignment: 9
       pivot: {x: 0.622549, y: 0.0090625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1039,10 +1052,10 @@ TextureImporter:
       name: Earthsplitter_42
       rect:
         serializedVersion: 2
-        x: 824
-        y: 6368
-        width: 404
-        height: 640
+        x: 852
+        y: 342
+        width: 202
+        height: 320
       alignment: 9
       pivot: {x: 0.6311881, y: 0.0059375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1061,10 +1074,10 @@ TextureImporter:
       name: Earthsplitter_43
       rect:
         serializedVersion: 2
-        x: 1232
-        y: 6368
-        width: 404
-        height: 640
+        x: 1058
+        y: 342
+        width: 202
+        height: 320
       alignment: 9
       pivot: {x: 0.63366336, y: 0.0059375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1083,10 +1096,10 @@ TextureImporter:
       name: Earthsplitter_44
       rect:
         serializedVersion: 2
-        x: 5628
-        y: 7040
-        width: 404
-        height: 644
+        x: 2840
+        y: 2
+        width: 202
+        height: 322
       alignment: 9
       pivot: {x: 0.6287129, y: 0.004347826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1105,10 +1118,10 @@ TextureImporter:
       name: Earthsplitter_45
       rect:
         serializedVersion: 2
-        x: 3940
-        y: 7036
-        width: 404
-        height: 648
+        x: 2222
+        y: 2
+        width: 202
+        height: 324
       alignment: 9
       pivot: {x: 0.6287129, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1127,10 +1140,10 @@ TextureImporter:
       name: Earthsplitter_46
       rect:
         serializedVersion: 2
-        x: 4348
-        y: 7036
-        width: 404
-        height: 648
+        x: 2428
+        y: 2
+        width: 202
+        height: 324
       alignment: 9
       pivot: {x: 0.6287129, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1149,10 +1162,10 @@ TextureImporter:
       name: Earthsplitter_47
       rect:
         serializedVersion: 2
-        x: 4756
-        y: 7036
-        width: 404
-        height: 648
+        x: 2634
+        y: 2
+        width: 202
+        height: 324
       alignment: 9
       pivot: {x: 0.63366336, y: 0.008950617}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1171,10 +1184,10 @@ TextureImporter:
       name: Earthsplitter_48
       rect:
         serializedVersion: 2
-        x: 4
-        y: 6364
-        width: 404
-        height: 644
+        x: 2
+        y: 342
+        width: 202
+        height: 322
       alignment: 9
       pivot: {x: 0.6386139, y: 0.007453416}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1193,10 +1206,10 @@ TextureImporter:
       name: Earthsplitter_49
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 6368
-        width: 404
-        height: 640
+        x: 1264
+        y: 342
+        width: 202
+        height: 320
       alignment: 9
       pivot: {x: 0.6410891, y: 0.0059375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1215,10 +1228,10 @@ TextureImporter:
       name: Earthsplitter_50
       rect:
         serializedVersion: 2
-        x: 3300
-        y: 6372
-        width: 408
-        height: 636
+        x: 1876
+        y: 342
+        width: 204
+        height: 318
       alignment: 9
       pivot: {x: 0.6372549, y: 0.0059748427}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1237,10 +1250,10 @@ TextureImporter:
       name: Earthsplitter_51
       rect:
         serializedVersion: 2
-        x: 4568
-        y: 6376
-        width: 408
-        height: 632
+        x: 2778
+        y: 342
+        width: 204
+        height: 316
       alignment: 9
       pivot: {x: 0.6372549, y: 0.0044303797}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1259,10 +1272,10 @@ TextureImporter:
       name: Earthsplitter_52
       rect:
         serializedVersion: 2
-        x: 3228
-        y: 5748
-        width: 408
-        height: 612
+        x: 1856
+        y: 668
+        width: 204
+        height: 306
       alignment: 9
       pivot: {x: 0.625, y: 0.0062091504}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1281,10 +1294,10 @@ TextureImporter:
       name: Earthsplitter_53
       rect:
         serializedVersion: 2
-        x: 1480
-        y: 5136
-        width: 400
-        height: 592
+        x: 1220
+        y: 986
+        width: 200
+        height: 296
       alignment: 9
       pivot: {x: 0.615, y: 0.009797297}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1303,10 +1316,10 @@ TextureImporter:
       name: Earthsplitter_54
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4552
-        width: 392
-        height: 568
+        x: 2
+        y: 1292
+        width: 196
+        height: 284
       alignment: 9
       pivot: {x: 0.5969388, y: 0.008450705}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1325,10 +1338,10 @@ TextureImporter:
       name: Earthsplitter_55
       rect:
         serializedVersion: 2
-        x: 1264
-        y: 4564
-        width: 380
-        height: 556
+        x: 850
+        y: 1292
+        width: 190
+        height: 278
       alignment: 9
       pivot: {x: 0.5868421, y: 0.0068345326}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1347,10 +1360,10 @@ TextureImporter:
       name: Earthsplitter_56
       rect:
         serializedVersion: 2
-        x: 3340
-        y: 4576
-        width: 380
-        height: 544
+        x: 1898
+        y: 1292
+        width: 190
+        height: 272
       alignment: 9
       pivot: {x: 0.59210527, y: 0.006985294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1369,10 +1382,10 @@ TextureImporter:
       name: Earthsplitter_57
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4016
-        width: 376
-        height: 532
+        x: 210
+        y: 1580
+        width: 188
+        height: 266
       alignment: 9
       pivot: {x: 0.5984042, y: 0.005263158}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1391,10 +1404,10 @@ TextureImporter:
       name: Earthsplitter_58
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5732
-        width: 428
-        height: 628
+        x: 240
+        y: 668
+        width: 214
+        height: 314
       alignment: 9
       pivot: {x: 0.56542057, y: 0.009235669}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1413,10 +1426,10 @@ TextureImporter:
       name: Earthsplitter_59
       rect:
         serializedVersion: 2
-        x: 1724
-        y: 7028
-        width: 444
-        height: 656
+        x: 1100
+        y: 2
+        width: 222
+        height: 328
       alignment: 9
       pivot: {x: 0.5698198, y: 0.004268293}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1435,10 +1448,10 @@ TextureImporter:
       name: Earthsplitter_60
       rect:
         serializedVersion: 2
-        x: 412
-        y: 7020
-        width: 388
-        height: 664
+        x: 208
+        y: 2
+        width: 194
+        height: 332
       alignment: 9
       pivot: {x: 0.69072163, y: 0.0072289156}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1457,10 +1470,10 @@ TextureImporter:
       name: Earthsplitter_61
       rect:
         serializedVersion: 2
-        x: 2172
-        y: 7028
-        width: 396
-        height: 656
+        x: 1326
+        y: 2
+        width: 198
+        height: 328
       alignment: 9
       pivot: {x: 0.71464646, y: 0.005792683}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1479,10 +1492,10 @@ TextureImporter:
       name: Earthsplitter_62
       rect:
         serializedVersion: 2
-        x: 2048
-        y: 6368
-        width: 408
-        height: 640
+        x: 644
+        y: 342
+        width: 204
+        height: 320
       alignment: 9
       pivot: {x: 0.7647059, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1501,10 +1514,10 @@ TextureImporter:
       name: Earthsplitter_63
       rect:
         serializedVersion: 2
-        x: 2804
-        y: 5744
-        width: 420
-        height: 616
+        x: 1414
+        y: 668
+        width: 210
+        height: 308
       alignment: 9
       pivot: {x: 0.8095238, y: 0.0045454544}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1523,10 +1536,10 @@ TextureImporter:
       name: Earthsplitter_64
       rect:
         serializedVersion: 2
-        x: 2832
-        y: 5140
-        width: 416
-        height: 588
+        x: 1656
+        y: 986
+        width: 208
+        height: 294
       alignment: 9
       pivot: {x: 0.8317308, y: 0.006462585}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1545,10 +1558,10 @@ TextureImporter:
       name: Earthsplitter_65
       rect:
         serializedVersion: 2
-        x: 2068
-        y: 4568
-        width: 424
-        height: 552
+        x: 1262
+        y: 1292
+        width: 212
+        height: 276
       alignment: 9
       pivot: {x: 0.8443396, y: 0.005072464}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1567,10 +1580,10 @@ TextureImporter:
       name: Earthsplitter_66
       rect:
         serializedVersion: 2
-        x: 4300
-        y: 4036
-        width: 448
-        height: 512
+        x: 2170
+        y: 1580
+        width: 224
+        height: 256
       alignment: 9
       pivot: {x: 0.8348214, y: 0.007421875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1589,10 +1602,10 @@ TextureImporter:
       name: Earthsplitter_67
       rect:
         serializedVersion: 2
-        x: 1504
-        y: 3536
-        width: 472
-        height: 476
+        x: 758
+        y: 1850
+        width: 236
+        height: 238
       alignment: 9
       pivot: {x: 0.8241525, y: -0.097058825}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1611,10 +1624,10 @@ TextureImporter:
       name: Earthsplitter_68
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3068
-        width: 492
-        height: 444
+        x: 2
+        y: 2102
+        width: 246
+        height: 222
       alignment: 9
       pivot: {x: 0.81504065, y: -0.09054054}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1633,10 +1646,10 @@ TextureImporter:
       name: Earthsplitter_69
       rect:
         serializedVersion: 2
-        x: 5620
-        y: 3100
-        width: 504
-        height: 412
+        x: 2832
+        y: 2102
+        width: 252
+        height: 206
       alignment: 9
       pivot: {x: 0.81150794, y: -0.18009709}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1655,10 +1668,10 @@ TextureImporter:
       name: Earthsplitter_70
       rect:
         serializedVersion: 2
-        x: 3444
-        y: 2676
-        width: 508
-        height: 388
+        x: 1736
+        y: 2328
+        width: 254
+        height: 194
       alignment: 9
       pivot: {x: 0.81692916, y: -0.13195877}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1677,10 +1690,10 @@ TextureImporter:
       name: Earthsplitter_71
       rect:
         serializedVersion: 2
-        x: 1028
-        y: 2288
-        width: 512
-        height: 368
+        x: 1068
+        y: 2534
+        width: 256
+        height: 184
       alignment: 9
       pivot: {x: 0.8144531, y: -0.1798913}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1699,10 +1712,10 @@ TextureImporter:
       name: Earthsplitter_72
       rect:
         serializedVersion: 2
-        x: 4996
-        y: 1928
-        width: 508
-        height: 348
+        x: 2516
+        y: 2726
+        width: 254
+        height: 174
       alignment: 9
       pivot: {x: 0.8248032, y: -0.101149425}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1721,10 +1734,10 @@ TextureImporter:
       name: Earthsplitter_73
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 1576
-        width: 504
-        height: 340
+        x: 1406
+        y: 2908
+        width: 252
+        height: 170
       alignment: 9
       pivot: {x: 0.84126985, y: -0.12705882}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1743,10 +1756,10 @@ TextureImporter:
       name: Earthsplitter_74
       rect:
         serializedVersion: 2
-        x: 4308
-        y: 1580
-        width: 500
-        height: 336
+        x: 2236
+        y: 2908
+        width: 250
+        height: 168
       alignment: 9
       pivot: {x: 0.854, y: -0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1765,10 +1778,10 @@ TextureImporter:
       name: Earthsplitter_75
       rect:
         serializedVersion: 2
-        x: 2764
-        y: 1924
-        width: 496
-        height: 352
+        x: 1780
+        y: 2726
+        width: 248
+        height: 176
       alignment: 9
       pivot: {x: 0.858871, y: -0.011931818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1787,10 +1800,10 @@ TextureImporter:
       name: Earthsplitter_76
       rect:
         serializedVersion: 2
-        x: 2728
-        y: 2292
-        width: 496
-        height: 364
+        x: 2238
+        y: 2534
+        width: 248
+        height: 182
       alignment: 9
       pivot: {x: 0.8528226, y: 0.013186813}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1809,10 +1822,10 @@ TextureImporter:
       name: Earthsplitter_77
       rect:
         serializedVersion: 2
-        x: 4824
-        y: 2688
-        width: 492
-        height: 376
+        x: 2
+        y: 2534
+        width: 246
+        height: 188
       alignment: 9
       pivot: {x: 0.8495935, y: 0.015425532}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1831,10 +1844,10 @@ TextureImporter:
       name: Earthsplitter_78
       rect:
         serializedVersion: 2
-        x: 5132
-        y: 3096
-        width: 484
-        height: 416
+        x: 2586
+        y: 2102
+        width: 242
+        height: 208
       alignment: 9
       pivot: {x: 0.8429752, y: 0.0067307693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1853,10 +1866,10 @@ TextureImporter:
       name: Earthsplitter_79
       rect:
         serializedVersion: 2
-        x: 500
-        y: 3072
-        width: 480
-        height: 440
+        x: 840
+        y: 2102
+        width: 240
+        height: 220
       alignment: 9
       pivot: {x: 0.8354167, y: 0.008636364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1875,10 +1888,10 @@ TextureImporter:
       name: Earthsplitter_80
       rect:
         serializedVersion: 2
-        x: 4096
-        y: 3560
-        width: 472
-        height: 452
+        x: 2064
+        y: 1850
+        width: 236
+        height: 226
       alignment: 9
       pivot: {x: 0.8411017, y: 0.0061946902}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1897,10 +1910,10 @@ TextureImporter:
       name: Earthsplitter_81
       rect:
         serializedVersion: 2
-        x: 2452
-        y: 3552
-        width: 468
-        height: 460
+        x: 1526
+        y: 1850
+        width: 234
+        height: 230
       alignment: 9
       pivot: {x: 0.8354701, y: 0.0060869567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1919,10 +1932,10 @@ TextureImporter:
       name: Earthsplitter_82
       rect:
         serializedVersion: 2
-        x: 4572
-        y: 3560
-        width: 456
-        height: 452
+        x: 2304
+        y: 1850
+        width: 228
+        height: 226
       alignment: 9
       pivot: {x: 0.8333333, y: 0.00840708}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1941,10 +1954,10 @@ TextureImporter:
       name: Earthsplitter_83
       rect:
         serializedVersion: 2
-        x: 1056
-        y: 3532
-        width: 444
-        height: 480
+        x: 532
+        y: 1850
+        width: 222
+        height: 240
       alignment: 9
       pivot: {x: 0.8175676, y: 0.007916667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1963,10 +1976,10 @@ TextureImporter:
       name: Earthsplitter_84
       rect:
         serializedVersion: 2
-        x: 796
-        y: 4020
-        width: 428
-        height: 528
+        x: 694
+        y: 1580
+        width: 214
+        height: 264
       alignment: 9
       pivot: {x: 0.8130841, y: 0.010984848}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1985,10 +1998,10 @@ TextureImporter:
       name: Earthsplitter_85
       rect:
         serializedVersion: 2
-        x: 3712
-        y: 5144
-        width: 416
-        height: 584
+        x: 2140
+        y: 986
+        width: 208
+        height: 292
       alignment: 9
       pivot: {x: 0.7956731, y: 0.009931507}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2007,10 +2020,10 @@ TextureImporter:
       name: Earthsplitter_86
       rect:
         serializedVersion: 2
-        x: 3712
-        y: 6372
-        width: 412
-        height: 636
+        x: 1666
+        y: 342
+        width: 206
+        height: 318
       alignment: 9
       pivot: {x: 0.7669903, y: 0.004402516}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2029,10 +2042,10 @@ TextureImporter:
       name: Earthsplitter_87
       rect:
         serializedVersion: 2
-        x: 4
-        y: 7012
-        width: 404
-        height: 672
+        x: 2
+        y: 2
+        width: 202
+        height: 336
       alignment: 9
       pivot: {x: 0.7351485, y: 0.008630953}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2051,10 +2064,10 @@ TextureImporter:
       name: Earthsplitter_88
       rect:
         serializedVersion: 2
-        x: 2460
-        y: 6368
-        width: 384
-        height: 640
+        x: 1470
+        y: 342
+        width: 192
+        height: 320
       alignment: 9
       pivot: {x: 0.6979167, y: 0.004375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2073,10 +2086,10 @@ TextureImporter:
       name: Earthsplitter_89
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 5736
-        width: 504
-        height: 624
+        x: 676
+        y: 668
+        width: 252
+        height: 312
       alignment: 9
       pivot: {x: 0.45436507, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2095,10 +2108,10 @@ TextureImporter:
       name: Earthsplitter_90
       rect:
         serializedVersion: 2
-        x: 2924
-        y: 3552
-        width: 572
-        height: 460
+        x: 1236
+        y: 1850
+        width: 286
+        height: 230
       alignment: 9
       pivot: {x: 0.3374126, y: 0.012608696}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2117,10 +2130,10 @@ TextureImporter:
       name: Earthsplitter_91
       rect:
         serializedVersion: 2
-        x: 2172
-        y: 1576
-        width: 536
-        height: 340
+        x: 1134
+        y: 2908
+        width: 268
+        height: 170
       alignment: 9
       pivot: {x: 0.30037314, y: 0.008235294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2139,10 +2152,10 @@ TextureImporter:
       name: Earthsplitter_92
       rect:
         serializedVersion: 2
-        x: 1732
-        y: 1240
-        width: 536
-        height: 328
+        x: 1156
+        y: 3084
+        width: 268
+        height: 164
       alignment: 9
       pivot: {x: 0.29850745, y: 0.017682927}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2161,10 +2174,10 @@ TextureImporter:
       name: Earthsplitter_93
       rect:
         serializedVersion: 2
-        x: 5112
-        y: 1248
-        width: 540
-        height: 320
+        x: 2
+        y: 3254
+        width: 270
+        height: 160
       alignment: 9
       pivot: {x: 0.30555555, y: 0.03375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2183,10 +2196,10 @@ TextureImporter:
       name: Earthsplitter_94
       rect:
         serializedVersion: 2
-        x: 1648
-        y: 916
-        width: 548
-        height: 316
+        x: 844
+        y: 3254
+        width: 274
+        height: 158
       alignment: 9
       pivot: {x: 0.310219, y: 0.06265823}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2205,10 +2218,10 @@ TextureImporter:
       name: Earthsplitter_95
       rect:
         serializedVersion: 2
-        x: 5504
-        y: 924
-        width: 544
-        height: 308
+        x: 2220
+        y: 3254
+        width: 272
+        height: 154
       alignment: 9
       pivot: {x: 0.32352942, y: 0.07402597}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2227,10 +2240,10 @@ TextureImporter:
       name: Earthsplitter_96
       rect:
         serializedVersion: 2
-        x: 4296
-        y: 608
-        width: 540
-        height: 300
+        x: 1646
+        y: 3418
+        width: 270
+        height: 150
       alignment: 9
       pivot: {x: 0.32962963, y: 0.06933333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2249,10 +2262,10 @@ TextureImporter:
       name: Earthsplitter_97
       rect:
         serializedVersion: 2
-        x: 4840
-        y: 608
-        width: 540
-        height: 300
+        x: 1920
+        y: 3418
+        width: 270
+        height: 150
       alignment: 9
       pivot: {x: 0.32962963, y: 0.079333335}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2271,10 +2284,10 @@ TextureImporter:
       name: Earthsplitter_98
       rect:
         serializedVersion: 2
-        x: 3648
-        y: 304
-        width: 540
-        height: 296
+        x: 1358
+        y: 3574
+        width: 270
+        height: 148
       alignment: 9
       pivot: {x: 0.32962963, y: 0.07027027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2293,10 +2306,10 @@ TextureImporter:
       name: Earthsplitter_99
       rect:
         serializedVersion: 2
-        x: 5384
-        y: 608
-        width: 540
-        height: 300
+        x: 2194
+        y: 3418
+        width: 270
+        height: 150
       alignment: 9
       pivot: {x: 0.32962963, y: 0.076}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2315,10 +2328,10 @@ TextureImporter:
       name: Earthsplitter_100
       rect:
         serializedVersion: 2
-        x: 4
-        y: 300
-        width: 540
-        height: 300
+        x: 2468
+        y: 3418
+        width: 270
+        height: 150
       alignment: 9
       pivot: {x: 0.32962963, y: 0.07266667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2337,10 +2350,10 @@ TextureImporter:
       name: Earthsplitter_101
       rect:
         serializedVersion: 2
-        x: 548
-        y: 300
-        width: 540
-        height: 300
+        x: 2742
+        y: 3418
+        width: 270
+        height: 150
       alignment: 9
       pivot: {x: 0.32962963, y: 0.07266667}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2359,10 +2372,10 @@ TextureImporter:
       name: Earthsplitter_102
       rect:
         serializedVersion: 2
-        x: 1068
-        y: 604
-        width: 540
-        height: 304
+        x: 278
+        y: 3418
+        width: 270
+        height: 152
       alignment: 9
       pivot: {x: 0.32592592, y: 0.07171053}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2381,10 +2394,10 @@ TextureImporter:
       name: Earthsplitter_103
       rect:
         serializedVersion: 2
-        x: 3328
-        y: 920
-        width: 548
-        height: 312
+        x: 1942
+        y: 3254
+        width: 274
+        height: 156
       alignment: 9
       pivot: {x: 0.31569344, y: 0.073076926}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2403,10 +2416,10 @@ TextureImporter:
       name: Earthsplitter_104
       rect:
         serializedVersion: 2
-        x: 2200
-        y: 916
-        width: 552
-        height: 316
+        x: 564
+        y: 3254
+        width: 276
+        height: 158
       alignment: 9
       pivot: {x: 0.3152174, y: 0.07531646}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2425,10 +2438,10 @@ TextureImporter:
       name: Earthsplitter_105
       rect:
         serializedVersion: 2
-        x: 3404
-        y: 1244
-        width: 564
-        height: 324
+        x: 1720
+        y: 3084
+        width: 282
+        height: 162
       alignment: 9
       pivot: {x: 0.31205675, y: 0.06728395}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2447,10 +2460,10 @@ TextureImporter:
       name: Earthsplitter_106
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1236
-        width: 576
-        height: 332
+        x: 2
+        y: 3084
+        width: 288
+        height: 166
       alignment: 9
       pivot: {x: 0.3107639, y: 0.059638552}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2469,10 +2482,10 @@ TextureImporter:
       name: Earthsplitter_107
       rect:
         serializedVersion: 2
-        x: 5508
-        y: 1932
-        width: 584
-        height: 344
+        x: 2774
+        y: 2726
+        width: 292
+        height: 172
       alignment: 9
       pivot: {x: 0.31335616, y: 0.06918605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2491,10 +2504,10 @@ TextureImporter:
       name: Earthsplitter_108
       rect:
         serializedVersion: 2
-        x: 584
-        y: 1236
-        width: 584
-        height: 332
+        x: 2706
+        y: 2908
+        width: 292
+        height: 166
       alignment: 9
       pivot: {x: 0.31849316, y: 0.059638552}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2503,8 +2516,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2defbad9845469469c474d39d7e74d0
-      internalID: -1115430952
+      spriteID: 5876815a575a6104f8c2c5dc935b4e8e
+      internalID: -1924999274
       vertices: []
       indices: 
       edges: []
@@ -2513,10 +2526,10 @@ TextureImporter:
       name: Earthsplitter_109
       rect:
         serializedVersion: 2
-        x: 3972
-        y: 1244
-        width: 576
-        height: 324
+        x: 1428
+        y: 3084
+        width: 288
+        height: 162
       alignment: 9
       pivot: {x: 0.3246528, y: 0.06111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2525,8 +2538,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c0cc5ffc07c45743a86ca1e8caf8349
-      internalID: -887566063
+      spriteID: 38e5748f89378fd4a90c31aa62da269e
+      internalID: 1971498291
       vertices: []
       indices: 
       edges: []
@@ -2535,10 +2548,10 @@ TextureImporter:
       name: Earthsplitter_110
       rect:
         serializedVersion: 2
-        x: 2756
-        y: 916
-        width: 568
-        height: 316
+        x: 276
+        y: 3254
+        width: 284
+        height: 158
       alignment: 9
       pivot: {x: 0.32570422, y: 0.06265823}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2547,8 +2560,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f358da0f346d83b42b465bfc070ee324
-      internalID: 1813525994
+      spriteID: 549ad9970733c824c82c10e238c8dc76
+      internalID: 1258572542
       vertices: []
       indices: 
       edges: []
@@ -2557,10 +2570,10 @@ TextureImporter:
       name: Earthsplitter_111
       rect:
         serializedVersion: 2
-        x: 2272
-        y: 1240
-        width: 576
-        height: 328
+        x: 582
+        y: 3084
+        width: 288
+        height: 164
       alignment: 9
       pivot: {x: 0.3142361, y: 0.060365852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2569,8 +2582,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cb484b6df81fb464cad096c651bedbfc
-      internalID: 498167578
+      spriteID: c8e587fe5dd6739468a633b19707711f
+      internalID: -1001271698
       vertices: []
       indices: 
       edges: []
@@ -2579,10 +2592,10 @@ TextureImporter:
       name: Earthsplitter_112
       rect:
         serializedVersion: 2
-        x: 2712
-        y: 1576
-        width: 584
-        height: 340
+        x: 838
+        y: 2908
+        width: 292
+        height: 170
       alignment: 9
       pivot: {x: 0.30650684, y: 0.06117647}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2591,8 +2604,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d1ecff012cd8bd243bba13d03c97d21e
-      internalID: -52022113
+      spriteID: d1f9f6ffbbc760c48a4bcbea372f3457
+      internalID: 1163259449
       vertices: []
       indices: 
       edges: []
@@ -2601,10 +2614,10 @@ TextureImporter:
       name: Earthsplitter_113
       rect:
         serializedVersion: 2
-        x: 3264
-        y: 1924
-        width: 592
-        height: 352
+        x: 906
+        y: 2726
+        width: 296
+        height: 176
       alignment: 9
       pivot: {x: 0.30236486, y: 0.06761364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2613,8 +2626,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 632bc83d84258d143802f0d13e7b010d
-      internalID: 99573690
+      spriteID: 2d95b645c89ef0c49907940d34229cf9
+      internalID: 1055119304
       vertices: []
       indices: 
       edges: []
@@ -2623,10 +2636,10 @@ TextureImporter:
       name: Earthsplitter_114
       rect:
         serializedVersion: 2
-        x: 1192
-        y: 1920
-        width: 604
-        height: 356
+        x: 2
+        y: 2726
+        width: 302
+        height: 178
       alignment: 9
       pivot: {x: 0.3062914, y: 0.058426965}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2635,8 +2648,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93e986891e45d0d4f85b1feb8a08abc0
-      internalID: -210232617
+      spriteID: f1ba319e89248a249a60764ecd5876aa
+      internalID: -116286158
       vertices: []
       indices: 
       edges: []
@@ -2645,10 +2658,10 @@ TextureImporter:
       name: Earthsplitter_115
       rect:
         serializedVersion: 2
-        x: 3228
-        y: 2292
-        width: 616
-        height: 364
+        x: 1642
+        y: 2534
+        width: 308
+        height: 182
       alignment: 9
       pivot: {x: 0.31493506, y: 0.05989011}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2657,8 +2670,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 401ae0d97873d9e439f26544f1d2c959
-      internalID: 1080924459
+      spriteID: 4f12992f98873e44c85f4ee563ac0f1e
+      internalID: 471865591
       vertices: []
       indices: 
       edges: []
@@ -2667,10 +2680,10 @@ TextureImporter:
       name: Earthsplitter_116
       rect:
         serializedVersion: 2
-        x: 3848
-        y: 2292
-        width: 620
-        height: 364
+        x: 1328
+        y: 2534
+        width: 310
+        height: 182
       alignment: 9
       pivot: {x: 0.33064517, y: 0.040659342}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2679,8 +2692,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc4fbab289b757e458b9ecadb461948b
-      internalID: 1406045529
+      spriteID: 681a2c974e135ab4e93e9396519beaf0
+      internalID: 1538646425
       vertices: []
       indices: 
       edges: []
@@ -2689,10 +2702,10 @@ TextureImporter:
       name: Earthsplitter_117
       rect:
         serializedVersion: 2
-        x: 5444
-        y: 2296
-        width: 608
-        height: 360
+        x: 2490
+        y: 2534
+        width: 304
+        height: 180
       alignment: 9
       pivot: {x: 0.35855263, y: 0.007777778}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2701,8 +2714,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c778bc974e87e534e806f9a505669faa
-      internalID: 1915690526
+      spriteID: 8f8a5859063bbf74b85d44828f2576a2
+      internalID: -1844318833
       vertices: []
       indices: 
       edges: []
@@ -2711,10 +2724,10 @@ TextureImporter:
       name: Earthsplitter_118
       rect:
         serializedVersion: 2
-        x: 1544
-        y: 2288
-        width: 612
-        height: 368
+        x: 472
+        y: 2534
+        width: 306
+        height: 184
       alignment: 9
       pivot: {x: 0.37745097, y: 0.0076086954}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2723,8 +2736,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d242a6be954cd504988263082f6c075e
-      internalID: 1215727223
+      spriteID: 50f0452581e3d0c40b66e885b6b97956
+      internalID: -59775142
       vertices: []
       indices: 
       edges: []
@@ -2733,10 +2746,10 @@ TextureImporter:
       name: Earthsplitter_119
       rect:
         serializedVersion: 2
-        x: 5320
-        y: 2688
-        width: 588
-        height: 376
+        x: 2432
+        y: 2328
+        width: 294
+        height: 188
       alignment: 9
       pivot: {x: 0.41326532, y: 0.012765957}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2745,8 +2758,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4bf6c49163e0b9040a430551f27ee8b0
-      internalID: 280291053
+      spriteID: 185fc5e2b0ef47b4a8202de53665a104
+      internalID: 1149127575
       vertices: []
       indices: 
       edges: []
@@ -2755,10 +2768,10 @@ TextureImporter:
       name: Earthsplitter_120
       rect:
         serializedVersion: 2
-        x: 5032
-        y: 3564
-        width: 596
-        height: 448
+        x: 2536
+        y: 1850
+        width: 298
+        height: 224
       alignment: 9
       pivot: {x: 0.4194631, y: 0.012946429}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2767,8 +2780,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8e6f8bb67709ba7468722e553d3d2f5f
-      internalID: 851602786
+      spriteID: 0e61487b729778a458c8f39d5919f0fd
+      internalID: -1722941805
       vertices: []
       indices: 
       edges: []
@@ -2777,10 +2790,10 @@ TextureImporter:
       name: Earthsplitter_121
       rect:
         serializedVersion: 2
-        x: 1228
-        y: 4020
-        width: 576
-        height: 528
+        x: 402
+        y: 1580
+        width: 288
+        height: 264
       alignment: 9
       pivot: {x: 0.44270834, y: 0.00719697}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2789,8 +2802,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b4a87c38d2ddcd94286ec98569ad677c
-      internalID: -1965129586
+      spriteID: 3a95abbf645f561459c07ec3471f9307
+      internalID: -1144030516
       vertices: []
       indices: 
       edges: []
@@ -2799,10 +2812,10 @@ TextureImporter:
       name: Earthsplitter_122
       rect:
         serializedVersion: 2
-        x: 4132
-        y: 5144
-        width: 536
-        height: 584
+        x: 1868
+        y: 986
+        width: 268
+        height: 292
       alignment: 9
       pivot: {x: 0.4794776, y: 0.009931507}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2811,8 +2824,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18cb21e2ad60e0044b1bcc38c0573e61
-      internalID: -302837025
+      spriteID: 730a93c4b233f2a4a90c2f8f95a913b8
+      internalID: 1439804779
       vertices: []
       indices: 
       edges: []
@@ -2821,10 +2834,10 @@ TextureImporter:
       name: Earthsplitter_123
       rect:
         serializedVersion: 2
-        x: 5000
-        y: 5756
-        width: 512
-        height: 604
+        x: 2522
+        y: 668
+        width: 256
+        height: 302
       alignment: 9
       pivot: {x: 0.49804688, y: 0.006291391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2833,8 +2846,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1290175fa89216541b5644254c1a783f
-      internalID: -171117306
+      spriteID: 51f2ac839ab2d0845b934ec572483dab
+      internalID: 1740365870
       vertices: []
       indices: 
       edges: []
@@ -2843,10 +2856,10 @@ TextureImporter:
       name: Earthsplitter_124
       rect:
         serializedVersion: 2
-        x: 2316
-        y: 5740
-        width: 484
-        height: 620
+        x: 932
+        y: 668
+        width: 242
+        height: 310
       alignment: 9
       pivot: {x: 0.5206612, y: 0.004516129}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2855,8 +2868,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d4af06cb1b4b3734bbb8ef27c2c37a97
-      internalID: -465272885
+      spriteID: 527b4c899be48e243b404c449bd7078f
+      internalID: 1647773174
       vertices: []
       indices: 
       edges: []
@@ -2865,10 +2878,10 @@ TextureImporter:
       name: Earthsplitter_125
       rect:
         serializedVersion: 2
-        x: 4980
-        y: 6376
-        width: 464
-        height: 632
+        x: 2084
+        y: 342
+        width: 232
+        height: 316
       alignment: 9
       pivot: {x: 0.5344828, y: 0.0075949365}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2877,8 +2890,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 583e1282cea7e8a4c97713a886e74ad4
-      internalID: 156302393
+      spriteID: 818bb27f182090342ae8c5dc0348a9d0
+      internalID: -984840917
       vertices: []
       indices: 
       edges: []
@@ -2887,10 +2900,10 @@ TextureImporter:
       name: Earthsplitter_126
       rect:
         serializedVersion: 2
-        x: 5516
-        y: 5756
-        width: 472
-        height: 604
+        x: 2
+        y: 986
+        width: 236
+        height: 302
       alignment: 9
       pivot: {x: 0.5084746, y: 0.0046357615}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2899,8 +2912,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 47622f81e4e01c24a898709b606c6f6f
-      internalID: 2020705038
+      spriteID: e2d9a9310244c224f91ba0a23c4e86b8
+      internalID: -936062546
       vertices: []
       indices: 
       edges: []
@@ -2909,10 +2922,10 @@ TextureImporter:
       name: Earthsplitter_127
       rect:
         serializedVersion: 2
-        x: 3252
-        y: 5140
-        width: 456
-        height: 588
+        x: 1424
+        y: 986
+        width: 228
+        height: 294
       alignment: 9
       pivot: {x: 0.51754385, y: 0.009863946}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2921,8 +2934,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0cb60e11e2cfd014e803f3c30da990af
-      internalID: 745309800
+      spriteID: f0aed2273d34d9842a0366a257d7157a
+      internalID: -517629633
       vertices: []
       indices: 
       edges: []
@@ -2931,10 +2944,10 @@ TextureImporter:
       name: Earthsplitter_128
       rect:
         serializedVersion: 2
-        x: 5108
-        y: 5156
-        width: 440
-        height: 572
+        x: 2572
+        y: 986
+        width: 220
+        height: 286
       alignment: 9
       pivot: {x: 0.5272727, y: 0.004895105}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2943,8 +2956,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb2358273f1484843b11dee8d9f2baa6
-      internalID: 2072004222
+      spriteID: c6472bf7b3e601643a9f65b9a7008f57
+      internalID: -1306322142
       vertices: []
       indices: 
       edges: []
@@ -2953,10 +2966,10 @@ TextureImporter:
       name: Earthsplitter_129
       rect:
         serializedVersion: 2
-        x: 828
-        y: 4560
-        width: 432
-        height: 560
+        x: 418
+        y: 1292
+        width: 216
+        height: 280
       alignment: 9
       pivot: {x: 0.5277778, y: 0.005}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2965,8 +2978,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: edbc68b6dfe004147aea5688999f6022
-      internalID: 635845089
+      spriteID: 7c541395c4c5d3a4b8f718da17aef667
+      internalID: -1995866607
       vertices: []
       indices: 
       edges: []
@@ -2975,10 +2988,10 @@ TextureImporter:
       name: Earthsplitter_130
       rect:
         serializedVersion: 2
-        x: 2496
-        y: 4568
-        width: 428
-        height: 552
+        x: 1044
+        y: 1292
+        width: 214
+        height: 276
       alignment: 9
       pivot: {x: 0.52102804, y: 0.0105072465}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2987,8 +3000,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b2eb7f6c059b0784292c09edff452a84
-      internalID: -684037614
+      spriteID: e531ba00c8280fd42af6516ec69303f0
+      internalID: 2045528716
       vertices: []
       indices: 
       edges: []
@@ -2997,10 +3010,10 @@ TextureImporter:
       name: Earthsplitter_131
       rect:
         serializedVersion: 2
-        x: 3724
-        y: 4576
-        width: 416
-        height: 544
+        x: 1686
+        y: 1292
+        width: 208
+        height: 272
       alignment: 9
       pivot: {x: 0.52884614, y: 0.010661765}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3009,8 +3022,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f47a4ca19bee1814f855ddacc9ab665b
-      internalID: -1579028411
+      spriteID: 68b133cd3b63de245a8b4f9609f7eb93
+      internalID: 1835430620
       vertices: []
       indices: 
       edges: []
@@ -3019,10 +3032,10 @@ TextureImporter:
       name: Earthsplitter_132
       rect:
         serializedVersion: 2
-        x: 384
-        y: 4016
-        width: 408
-        height: 532
+        x: 2
+        y: 1580
+        width: 204
+        height: 266
       alignment: 9
       pivot: {x: 0.53186274, y: 0.005263158}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3031,8 +3044,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be4bc644d4b80c541b4b6042545695f9
-      internalID: -166565558
+      spriteID: 2cd74d093c7baeb4cb8cf0b293acede3
+      internalID: 783653276
       vertices: []
       indices: 
       edges: []
@@ -3041,10 +3054,10 @@ TextureImporter:
       name: Earthsplitter_133
       rect:
         serializedVersion: 2
-        x: 1808
-        y: 4020
-        width: 400
-        height: 528
+        x: 912
+        y: 1580
+        width: 200
+        height: 264
       alignment: 9
       pivot: {x: 0.5375, y: 0.010984848}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3053,8 +3066,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5dc7529fd0a7a2479f028ca0ae4f08c
-      internalID: 1254692655
+      spriteID: 2e42478ae7512464b855ad640c9d9258
+      internalID: 691222003
       vertices: []
       indices: 
       edges: []
@@ -3063,10 +3076,10 @@ TextureImporter:
       name: Earthsplitter_134
       rect:
         serializedVersion: 2
-        x: 2604
-        y: 4024
-        width: 396
-        height: 524
+        x: 1968
+        y: 1580
+        width: 198
+        height: 262
       alignment: 9
       pivot: {x: 0.5479798, y: 0.0053435112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3075,8 +3088,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c23c37f29ea7d9d4093481c3237dce58
-      internalID: 1144334463
+      spriteID: e30b45e8cb6c61d41b7eb8658805d724
+      internalID: 498653199
       vertices: []
       indices: 
       edges: []
@@ -3085,10 +3098,10 @@ TextureImporter:
       name: Earthsplitter_135
       rect:
         serializedVersion: 2
-        x: 3004
-        y: 4024
-        width: 404
-        height: 524
+        x: 1762
+        y: 1580
+        width: 202
+        height: 262
       alignment: 9
       pivot: {x: 0.5767327, y: 0.0053435112}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3097,8 +3110,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9356cc75d43749841862fab222f54ff9
-      internalID: 1997299031
+      spriteID: 1338c0e8e7af262468f4c8c32888ea78
+      internalID: 1376865583
       vertices: []
       indices: 
       edges: []
@@ -3107,10 +3120,10 @@ TextureImporter:
       name: Earthsplitter_136
       rect:
         serializedVersion: 2
-        x: 2212
-        y: 4020
-        width: 388
-        height: 528
+        x: 1116
+        y: 1580
+        width: 194
+        height: 264
       alignment: 9
       pivot: {x: 0.57474226, y: 0.0053030304}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3119,8 +3132,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 903cbb0b13fa78e48bd4ef22e5e43fd1
-      internalID: -1983851902
+      spriteID: 2f1a63a46a554a84fa969c580cb40d27
+      internalID: -421614473
       vertices: []
       indices: 
       edges: []
@@ -3129,10 +3142,10 @@ TextureImporter:
       name: Earthsplitter_137
       rect:
         serializedVersion: 2
-        x: 5112
-        y: 4584
-        width: 392
-        height: 536
+        x: 2802
+        y: 1292
+        width: 196
+        height: 268
       alignment: 9
       pivot: {x: 0.5816327, y: 0.010820895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3141,8 +3154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fb36690a0e9e86142bd82ecec328a436
-      internalID: 2086061181
+      spriteID: 5affa09dfced3bf4c911a8620c19eb4b
+      internalID: 38646402
       vertices: []
       indices: 
       edges: []
@@ -3151,10 +3164,10 @@ TextureImporter:
       name: Earthsplitter_138
       rect:
         serializedVersion: 2
-        x: 4144
-        y: 4580
-        width: 400
-        height: 540
+        x: 2092
+        y: 1292
+        width: 200
+        height: 270
       alignment: 9
       pivot: {x: 0.5875, y: 0.007037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3163,8 +3176,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a11b6f896935674380b3dc84f987fc7
-      internalID: 564255434
+      spriteID: adc9699fa00e9e24fa8dbd6833ac9a9a
+      internalID: -823375080
       vertices: []
       indices: 
       edges: []
@@ -3173,10 +3186,10 @@ TextureImporter:
       name: Earthsplitter_139
       rect:
         serializedVersion: 2
-        x: 2928
-        y: 4572
-        width: 408
-        height: 548
+        x: 1478
+        y: 1292
+        width: 204
+        height: 274
       alignment: 9
       pivot: {x: 0.59313726, y: 0.008759124}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3185,8 +3198,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 45eddabd6fffb4f45ac9d2791cc2c9c5
-      internalID: 509368994
+      spriteID: b242c4e7f285bab4e84a08a80cbc6421
+      internalID: -618166666
       vertices: []
       indices: 
       edges: []
@@ -3195,10 +3208,10 @@ TextureImporter:
       name: Earthsplitter_140
       rect:
         serializedVersion: 2
-        x: 1648
-        y: 4564
-        width: 416
-        height: 556
+        x: 638
+        y: 1292
+        width: 208
+        height: 278
       alignment: 9
       pivot: {x: 0.59615386, y: 0.0068345326}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3207,8 +3220,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5185a837995b59849be8070492017379
-      internalID: -1935576268
+      spriteID: 988320ea38cc61149a830a4cc43650c8
+      internalID: -295727833
       vertices: []
       indices: 
       edges: []
@@ -3217,10 +3230,10 @@ TextureImporter:
       name: Earthsplitter_141
       rect:
         serializedVersion: 2
-        x: 400
-        y: 4556
-        width: 424
-        height: 564
+        x: 202
+        y: 1292
+        width: 212
+        height: 282
       alignment: 9
       pivot: {x: 0.5990566, y: 0.004964539}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3229,8 +3242,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 39ff074694cdec84ea65773fb93bbe2f
-      internalID: 415941107
+      spriteID: f5882fae7daf5f048b78f7e6f156f37c
+      internalID: -267666045
       vertices: []
       indices: 
       edges: []
@@ -3239,10 +3252,10 @@ TextureImporter:
       name: Earthsplitter_142
       rect:
         serializedVersion: 2
-        x: 4672
-        y: 5152
-        width: 432
-        height: 576
+        x: 2352
+        y: 986
+        width: 216
+        height: 288
       alignment: 9
       pivot: {x: 0.5925926, y: 0.0048611113}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3251,8 +3264,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92374f2f362f4384994a7261ef7ae4e3
-      internalID: -371314491
+      spriteID: 5e1a94e8b790b094aae9677856c2e8c6
+      internalID: 708960445
       vertices: []
       indices: 
       edges: []
@@ -3261,10 +3274,10 @@ TextureImporter:
       name: Earthsplitter_143
       rect:
         serializedVersion: 2
-        x: 1884
-        y: 5136
-        width: 460
-        height: 592
+        x: 986
+        y: 986
+        width: 230
+        height: 296
       alignment: 9
       pivot: {x: 0.5586957, y: 0.009797297}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3273,8 +3286,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a8d5266aae5f45b4fb45c97e0cbeec43
-      internalID: 1134742091
+      spriteID: 69b8cd23ea7bbfa4780ef54789ded57b
+      internalID: 1998294163
       vertices: []
       indices: 
       edges: []
@@ -3283,10 +3296,10 @@ TextureImporter:
       name: Earthsplitter_144
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5124
-        width: 480
-        height: 604
+        x: 2782
+        y: 668
+        width: 240
+        height: 302
       alignment: 9
       pivot: {x: 0.53541666, y: 0.006291391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3295,8 +3308,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 708575a9e30a60441b050b49812e7726
-      internalID: 1951705672
+      spriteID: e9847257ca7d1344f9da25adf47333d1
+      internalID: 976569814
       vertices: []
       indices: 
       edges: []
@@ -3305,10 +3318,10 @@ TextureImporter:
       name: Earthsplitter_145
       rect:
         serializedVersion: 2
-        x: 436
-        y: 5732
-        width: 468
-        height: 628
+        x: 2
+        y: 668
+        width: 234
+        height: 314
       alignment: 9
       pivot: {x: 0.5448718, y: 0.004458599}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3317,8 +3330,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d43a136a09e07f544aaec930b7f3fe7f
-      internalID: -335462538
+      spriteID: aafac0ed34498184d98153ae637d55dd
+      internalID: 1594615942
       vertices: []
       indices: 
       edges: []
@@ -3327,10 +3340,10 @@ TextureImporter:
       name: Earthsplitter_146
       rect:
         serializedVersion: 2
-        x: 2848
-        y: 6368
-        width: 448
-        height: 640
+        x: 208
+        y: 342
+        width: 224
+        height: 320
       alignment: 9
       pivot: {x: 0.56696427, y: 0.0059375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3339,8 +3352,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc3c1a5d3f9a3f846970c1f60c51030d
-      internalID: -745776466
+      spriteID: ecf2b0a06bd11af47bf324fa6db10def
+      internalID: 996713565
       vertices: []
       indices: 
       edges: []
@@ -3349,10 +3362,10 @@ TextureImporter:
       name: Earthsplitter_147
       rect:
         serializedVersion: 2
-        x: 3028
-        y: 7032
-        width: 452
-        height: 652
+        x: 1528
+        y: 2
+        width: 226
+        height: 326
       alignment: 9
       pivot: {x: 0.5619469, y: 0.0073619634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3361,8 +3374,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6707406c264646a4299bddf92c4a831b
-      internalID: 728721828
+      spriteID: 9261cacfdfcec054bbff4795bfddd55f
+      internalID: -1202800596
       vertices: []
       indices: 
       edges: []
@@ -3371,10 +3384,10 @@ TextureImporter:
       name: Earthsplitter_148
       rect:
         serializedVersion: 2
-        x: 2572
-        y: 7028
-        width: 452
-        height: 656
+        x: 870
+        y: 2
+        width: 226
+        height: 328
       alignment: 9
       pivot: {x: 0.5619469, y: 0.004268293}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3383,8 +3396,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4b263a8436ad7f42a7da4919b9f610e
-      internalID: -996967461
+      spriteID: b8baa5558ae42a44cbb908b1c1c8d2b1
+      internalID: 1551543175
       vertices: []
       indices: 
       edges: []
@@ -3393,10 +3406,10 @@ TextureImporter:
       name: Earthsplitter_149
       rect:
         serializedVersion: 2
-        x: 3484
-        y: 7032
-        width: 452
-        height: 652
+        x: 1758
+        y: 2
+        width: 226
+        height: 326
       alignment: 9
       pivot: {x: 0.5641593, y: 0.0042944783}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3405,8 +3418,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b168175745ecc164bb8a61c19542ab87
-      internalID: -232591107
+      spriteID: 54efabbe32c19ca41b91e6e76d4ecf1e
+      internalID: 1680220633
       vertices: []
       indices: 
       edges: []
@@ -3415,10 +3428,10 @@ TextureImporter:
       name: Earthsplitter_150
       rect:
         serializedVersion: 2
-        x: 804
-        y: 7024
-        width: 456
-        height: 660
+        x: 406
+        y: 2
+        width: 228
+        height: 330
       alignment: 9
       pivot: {x: 0.5614035, y: 0.005757576}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3427,8 +3440,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 251aac33f64ccab4ab62caa45578ae51
-      internalID: 584005034
+      spriteID: 77a00b939ef98f44eb70f2bc74a5065e
+      internalID: 972031539
       vertices: []
       indices: 
       edges: []
@@ -3437,10 +3450,10 @@ TextureImporter:
       name: Earthsplitter_151
       rect:
         serializedVersion: 2
-        x: 1264
-        y: 7024
-        width: 456
-        height: 660
+        x: 638
+        y: 2
+        width: 228
+        height: 330
       alignment: 9
       pivot: {x: 0.56578946, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3449,8 +3462,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 268f210e3be71924296e378cf3bb90a5
-      internalID: -2042203708
+      spriteID: 8b803e4ed90937b41a909976b2d99078
+      internalID: -1707762293
       vertices: []
       indices: 
       edges: []
@@ -3459,10 +3472,10 @@ TextureImporter:
       name: Earthsplitter_152
       rect:
         serializedVersion: 2
-        x: 5164
-        y: 7036
-        width: 460
-        height: 648
+        x: 1988
+        y: 2
+        width: 230
+        height: 324
       alignment: 9
       pivot: {x: 0.5652174, y: 0.0043209875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3471,8 +3484,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 56ede765cecca4843aae7a975515bf45
-      internalID: -1490885353
+      spriteID: 25a45da54cfcd7a47b61412179304a4a
+      internalID: 190149946
       vertices: []
       indices: 
       edges: []
@@ -3481,10 +3494,10 @@ TextureImporter:
       name: Earthsplitter_153
       rect:
         serializedVersion: 2
-        x: 5448
-        y: 6376
-        width: 464
-        height: 632
+        x: 2320
+        y: 342
+        width: 232
+        height: 316
       alignment: 9
       pivot: {x: 0.56681037, y: 0.009177215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3493,8 +3506,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 550d1ff9de8a52942a5d67f9c54e0658
-      internalID: -1482266998
+      spriteID: 366479cea4e0caf4f9edf7df3e81a83d
+      internalID: 2079869469
       vertices: []
       indices: 
       edges: []
@@ -3503,10 +3516,10 @@ TextureImporter:
       name: Earthsplitter_154
       rect:
         serializedVersion: 2
-        x: 488
-        y: 5124
-        width: 468
-        height: 604
+        x: 242
+        y: 986
+        width: 234
+        height: 302
       alignment: 9
       pivot: {x: 0.57905984, y: 0.0046357615}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3515,8 +3528,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd0baa75cbef2614a87dae5346ef74a6
-      internalID: 235277197
+      spriteID: 012e4203054133941b9eb82cf1e3a5bc
+      internalID: -1476781342
       vertices: []
       indices: 
       edges: []
@@ -3525,10 +3538,10 @@ TextureImporter:
       name: Earthsplitter_155
       rect:
         serializedVersion: 2
-        x: 2348
-        y: 5136
-        width: 480
-        height: 592
+        x: 742
+        y: 986
+        width: 240
+        height: 296
       alignment: 9
       pivot: {x: 0.58958334, y: 0.0064189187}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3537,8 +3550,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b59cbe590a6847e468b18cdc044e76ce
-      internalID: -2058610703
+      spriteID: 34edc966680305d479e9afa0220fefbb
+      internalID: 1526894736
       vertices: []
       indices: 
       edges: []
@@ -3547,10 +3560,10 @@ TextureImporter:
       name: Earthsplitter_156
       rect:
         serializedVersion: 2
-        x: 3640
-        y: 5748
-        width: 448
-        height: 612
+        x: 1628
+        y: 668
+        width: 224
+        height: 306
       alignment: 9
       pivot: {x: 0.58258927, y: 0.0045751636}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3559,8 +3572,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4345c514983e7654ea43fd147f1730e0
-      internalID: -672185780
+      spriteID: 26fb22e079f5cf645aeb48cf393009e9
+      internalID: -2083766993
       vertices: []
       indices: 
       edges: []
@@ -3569,10 +3582,10 @@ TextureImporter:
       name: Earthsplitter_157
       rect:
         serializedVersion: 2
-        x: 908
-        y: 5732
-        width: 428
-        height: 628
+        x: 458
+        y: 668
+        width: 214
+        height: 314
       alignment: 9
       pivot: {x: 0.59345794, y: 0.004458599}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3581,8 +3594,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98f6d6bdd6ae10346bb962faed356b10
-      internalID: 804015848
+      spriteID: 6f2ba090ca197be41ba6ea41d0d773c6
+      internalID: 1092641746
       vertices: []
       indices: 
       edges: []
@@ -3591,10 +3604,10 @@ TextureImporter:
       name: Earthsplitter_158
       rect:
         serializedVersion: 2
-        x: 4584
-        y: 5752
-        width: 412
-        height: 608
+        x: 2312
+        y: 668
+        width: 206
+        height: 304
       alignment: 9
       pivot: {x: 0.5800971, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3603,8 +3616,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08f023a804417c04bab1af41f87f8f0e
-      internalID: -1049428640
+      spriteID: 25f3122821dbac246939b9a5c9b6c49c
+      internalID: -2029645462
       vertices: []
       indices: 
       edges: []
@@ -3613,10 +3626,10 @@ TextureImporter:
       name: Earthsplitter_159
       rect:
         serializedVersion: 2
-        x: 984
-        y: 3072
-        width: 588
-        height: 440
+        x: 252
+        y: 2102
+        width: 294
+        height: 220
       alignment: 9
       pivot: {x: 0.37244898, y: 0.013181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3625,8 +3638,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a75661e3610807459f20d35f1225195
-      internalID: -74129316
+      spriteID: ec7a007d2035e57418d3f783350d4131
+      internalID: 164601330
       vertices: []
       indices: 
       edges: []
@@ -3635,10 +3648,10 @@ TextureImporter:
       name: Earthsplitter_160
       rect:
         serializedVersion: 2
-        x: 4
-        y: 912
-        width: 572
-        height: 320
+        x: 2566
+        y: 3084
+        width: 286
+        height: 160
       alignment: 9
       pivot: {x: 0.34265736, y: 0.018125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3647,8 +3660,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd68bab0a59454543a99159a76538115
-      internalID: 2127239097
+      spriteID: 2bb4b0e95c911ff4c829095dd3749d9d
+      internalID: -1320579586
       vertices: []
       indices: 
       edges: []
@@ -3657,10 +3670,10 @@ TextureImporter:
       name: Earthsplitter_161
       rect:
         serializedVersion: 2
-        x: 1612
-        y: 604
-        width: 544
-        height: 304
+        x: 2
+        y: 3418
+        width: 272
+        height: 152
       alignment: 9
       pivot: {x: 0.31617647, y: 0.015789473}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3669,8 +3682,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5802e67eab1a3047b7a710cb51db199
-      internalID: -483906279
+      spriteID: f09ced74475d13b48b252e34f8432412
+      internalID: -1642326952
       vertices: []
       indices: 
       edges: []
@@ -3679,10 +3692,10 @@ TextureImporter:
       name: Earthsplitter_162
       rect:
         serializedVersion: 2
-        x: 1092
-        y: 300
-        width: 544
-        height: 300
+        x: 1370
+        y: 3418
+        width: 272
+        height: 150
       alignment: 9
       pivot: {x: 0.31617647, y: 0.046}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3691,8 +3704,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d2fed927ba9c4114d84b24c072b6e1f4
-      internalID: -480509012
+      spriteID: a29f1edf0ccdba44db03eb623c2c3668
+      internalID: -420981160
       vertices: []
       indices: 
       edges: []
@@ -3701,10 +3714,10 @@ TextureImporter:
       name: Earthsplitter_163
       rect:
         serializedVersion: 2
-        x: 4192
-        y: 304
-        width: 556
-        height: 296
+        x: 796
+        y: 3574
+        width: 278
+        height: 148
       alignment: 9
       pivot: {x: 0.33633092, y: 0.08040541}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3713,8 +3726,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3309082ab82a4143aaf6f7d028e2258
-      internalID: 1297271476
+      spriteID: 8933b48898d281045bb651167013c17b
+      internalID: 167002543
       vertices: []
       indices: 
       edges: []
@@ -3723,10 +3736,10 @@ TextureImporter:
       name: Earthsplitter_164
       rect:
         serializedVersion: 2
-        x: 516
-        y: 8
-        width: 552
-        height: 288
+        x: 260
+        y: 3728
+        width: 276
+        height: 144
       alignment: 9
       pivot: {x: 0.3442029, y: 0.08263889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3735,8 +3748,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c34174245bf85c442bb11488ba22fe89
-      internalID: 108153664
+      spriteID: 7c95368f4626b744096f696f616faa3a
+      internalID: -1003750895
       vertices: []
       indices: 
       edges: []
@@ -3745,10 +3758,10 @@ TextureImporter:
       name: Earthsplitter_165
       rect:
         serializedVersion: 2
-        x: 1072
-        y: 12
-        width: 548
-        height: 284
+        x: 540
+        y: 3728
+        width: 274
+        height: 142
       alignment: 9
       pivot: {x: 0.34854016, y: 0.08732394}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3757,8 +3770,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1aae8a4f051f03f4995e0e51da9ac573
-      internalID: 1374422381
+      spriteID: 3583f3e2b57e39f47a02e41af4658824
+      internalID: -386966704
       vertices: []
       indices: 
       edges: []
@@ -3767,10 +3780,10 @@ TextureImporter:
       name: Earthsplitter_166
       rect:
         serializedVersion: 2
-        x: 2176
-        y: 16
-        width: 548
-        height: 280
+        x: 1096
+        y: 3728
+        width: 274
+        height: 140
       alignment: 9
       pivot: {x: 0.34854016, y: 0.08142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3779,8 +3792,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b8eebab3666e49547997a5bc3ec78e60
-      internalID: 773244217
+      spriteID: 1fc0dcf1da5c7934aac85f239561cb7d
+      internalID: 1047780203
       vertices: []
       indices: 
       edges: []
@@ -3789,10 +3802,10 @@ TextureImporter:
       name: Earthsplitter_167
       rect:
         serializedVersion: 2
-        x: 2728
-        y: 16
-        width: 548
-        height: 280
+        x: 1374
+        y: 3728
+        width: 274
+        height: 140
       alignment: 9
       pivot: {x: 0.34854016, y: 0.08142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3801,8 +3814,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 03c011d601614444facc21be796a5daa
-      internalID: -86227948
+      spriteID: 5a0fe1d6412d8584a95cc976d9d64593
+      internalID: -937201806
       vertices: []
       indices: 
       edges: []
@@ -3811,10 +3824,10 @@ TextureImporter:
       name: Earthsplitter_168
       rect:
         serializedVersion: 2
-        x: 3280
-        y: 16
-        width: 548
-        height: 280
+        x: 1652
+        y: 3728
+        width: 274
+        height: 140
       alignment: 9
       pivot: {x: 0.34854016, y: 0.077857144}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3823,8 +3836,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6102f95200adcd47ae43ef57b7b0ce7
-      internalID: -1902000671
+      spriteID: 6ca42c65871826d4b980ab45a9342fb4
+      internalID: -1503771333
       vertices: []
       indices: 
       edges: []
@@ -3833,10 +3846,10 @@ TextureImporter:
       name: Earthsplitter_169
       rect:
         serializedVersion: 2
-        x: 3832
-        y: 16
-        width: 548
-        height: 280
+        x: 1930
+        y: 3728
+        width: 274
+        height: 140
       alignment: 9
       pivot: {x: 0.34854016, y: 0.077857144}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3845,8 +3858,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b7b014f1e7c1174fa8fb84befa89b05
-      internalID: -780275113
+      spriteID: 3e26234160fdd1343a68292268227335
+      internalID: 1634277840
       vertices: []
       indices: 
       edges: []
@@ -3855,10 +3868,10 @@ TextureImporter:
       name: Earthsplitter_170
       rect:
         serializedVersion: 2
-        x: 4384
-        y: 16
-        width: 548
-        height: 280
+        x: 2208
+        y: 3728
+        width: 274
+        height: 140
       alignment: 9
       pivot: {x: 0.34854016, y: 0.077857144}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3867,8 +3880,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfdc67c5187e38d4da033672379a40f7
-      internalID: -117703801
+      spriteID: a9420889e43364448899492be5f9749d
+      internalID: -533038774
       vertices: []
       indices: 
       edges: []
@@ -3877,10 +3890,10 @@ TextureImporter:
       name: Earthsplitter_171
       rect:
         serializedVersion: 2
-        x: 4936
-        y: 16
-        width: 548
-        height: 280
+        x: 2486
+        y: 3728
+        width: 274
+        height: 140
       alignment: 9
       pivot: {x: 0.34854016, y: 0.077857144}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3889,8 +3902,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b3f5a33954a2a1f4795b0021bda058f8
-      internalID: 930676346
+      spriteID: d1391af1a3326a54c9f2a3a53fb6317c
+      internalID: 1964145100
       vertices: []
       indices: 
       edges: []
@@ -3899,10 +3912,10 @@ TextureImporter:
       name: Earthsplitter_172
       rect:
         serializedVersion: 2
-        x: 1624
-        y: 12
-        width: 548
-        height: 284
+        x: 818
+        y: 3728
+        width: 274
+        height: 142
       alignment: 9
       pivot: {x: 0.34671533, y: 0.08028169}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3911,8 +3924,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e7f8614e7df46624b94276b630f43ee0
-      internalID: 1401496749
+      spriteID: 7c3c5e102749465429a69e4cffb2a91a
+      internalID: -727750300
       vertices: []
       indices: 
       edges: []
@@ -3921,10 +3934,10 @@ TextureImporter:
       name: Earthsplitter_173
       rect:
         serializedVersion: 2
-        x: 4752
-        y: 304
-        width: 552
-        height: 296
+        x: 1078
+        y: 3574
+        width: 276
+        height: 148
       alignment: 9
       pivot: {x: 0.33695653, y: 0.07364865}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3933,8 +3946,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ec8c3f574dc7914ab7ef521fc5ed47e
-      internalID: 712455345
+      spriteID: 1129d80bbb564324ba32cfc5b510f9ac
+      internalID: 1227280538
       vertices: []
       indices: 
       edges: []
@@ -3943,10 +3956,10 @@ TextureImporter:
       name: Earthsplitter_174
       rect:
         serializedVersion: 2
-        x: 3880
-        y: 920
-        width: 556
-        height: 312
+        x: 1660
+        y: 3254
+        width: 278
+        height: 156
       alignment: 9
       pivot: {x: 0.32553956, y: 0.076282054}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3955,8 +3968,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77d128892fbb9244fb1504f8bbdb0ef5
-      internalID: 674568681
+      spriteID: f11b0420fce639740adb6753f9116e9d
+      internalID: -1167951997
       vertices: []
       indices: 
       edges: []
@@ -3965,10 +3978,10 @@ TextureImporter:
       name: Earthsplitter_175
       rect:
         serializedVersion: 2
-        x: 4552
-        y: 1244
-        width: 556
-        height: 324
+        x: 2006
+        y: 3084
+        width: 278
+        height: 162
       alignment: 9
       pivot: {x: 0.3147482, y: 0.06419753}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3977,8 +3990,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 01dd760ae0c4adf43b6d578c1895a790
-      internalID: -164622480
+      spriteID: e56ce90e8686bc44aad77953d81d5246
+      internalID: 536064193
       vertices: []
       indices: 
       edges: []
@@ -3987,10 +4000,10 @@ TextureImporter:
       name: Earthsplitter_176
       rect:
         serializedVersion: 2
-        x: 4812
-        y: 1580
-        width: 556
-        height: 336
+        x: 1954
+        y: 2908
+        width: 278
+        height: 168
       alignment: 9
       pivot: {x: 0.3327338, y: 0.04404762}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3999,8 +4012,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c8257317c9224d241adc218d43e56d76
-      internalID: -579729639
+      spriteID: 8344404e9e600774ab55bcbee1add029
+      internalID: 1663066629
       vertices: []
       indices: 
       edges: []
@@ -4009,10 +4022,10 @@ TextureImporter:
       name: Earthsplitter_177
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1572
-        width: 540
-        height: 344
+        x: 2
+        y: 2908
+        width: 270
+        height: 172
       alignment: 9
       pivot: {x: 0.35555556, y: 0.037209302}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4021,8 +4034,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 71ee96b3607184f43ba36ea5f1f2ac6a
-      internalID: 1376507053
+      spriteID: e250348223e3dca43809b6bd6f5fa8f3
+      internalID: 961768157
       vertices: []
       indices: 
       edges: []
@@ -4031,10 +4044,10 @@ TextureImporter:
       name: Earthsplitter_178
       rect:
         serializedVersion: 2
-        x: 548
-        y: 1572
-        width: 524
-        height: 344
+        x: 276
+        y: 2908
+        width: 262
+        height: 172
       alignment: 9
       pivot: {x: 0.379771, y: 0.011046512}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4043,8 +4056,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9467d4b148159194ca374964ff078741
-      internalID: 602399714
+      spriteID: ef6cff819c85e7e48890ae582b8676a8
+      internalID: -1463445667
       vertices: []
       indices: 
       edges: []
@@ -4053,10 +4066,10 @@ TextureImporter:
       name: Earthsplitter_179
       rect:
         serializedVersion: 2
-        x: 3860
-        y: 1924
-        width: 544
-        height: 352
+        x: 1504
+        y: 2726
+        width: 272
+        height: 176
       alignment: 9
       pivot: {x: 0.37867647, y: 0.007954545}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4065,8 +4078,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46f4be7adb8d5df4f8b492df50d50ba6
-      internalID: 28974295
+      spriteID: a35ef2ee6d13d2b4397ad11c5a1073b3
+      internalID: 2091817662
       vertices: []
       indices: 
       edges: []
@@ -4075,10 +4088,10 @@ TextureImporter:
       name: Earthsplitter_180
       rect:
         serializedVersion: 2
-        x: 4472
-        y: 2292
-        width: 560
-        height: 364
+        x: 1954
+        y: 2534
+        width: 280
+        height: 182
       alignment: 9
       pivot: {x: 0.38035715, y: 0.015934067}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4087,8 +4100,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d723fd3ccdd37d4ea765496ebd5bdfe
-      internalID: 53692201
+      spriteID: ebb1367f6d59d8942ae60007894dabe8
+      internalID: -856373646
       vertices: []
       indices: 
       edges: []
@@ -4097,10 +4110,10 @@ TextureImporter:
       name: Earthsplitter_181
       rect:
         serializedVersion: 2
-        x: 2160
-        y: 2288
-        width: 564
-        height: 368
+        x: 782
+        y: 2534
+        width: 282
+        height: 184
       alignment: 9
       pivot: {x: 0.39007092, y: 0.0076086954}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4109,8 +4122,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 730133bb57259b54c99b69524e07a3fd
-      internalID: -1337640298
+      spriteID: b37a108ec5829604eb6ca86ab1f735ff
+      internalID: -1378587842
       vertices: []
       indices: 
       edges: []
@@ -4119,10 +4132,10 @@ TextureImporter:
       name: Earthsplitter_182
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2280
-        width: 584
-        height: 376
+        x: 2730
+        y: 2328
+        width: 292
+        height: 188
       alignment: 9
       pivot: {x: 0.38698632, y: 0.0074468087}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4131,8 +4144,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fb009bba9f2250649a5c1e98e74e29ca
-      internalID: -2133838319
+      spriteID: bda5466a7c16ab24eb7eb5eca023b6c1
+      internalID: -1264328700
       vertices: []
       indices: 
       edges: []
@@ -4141,10 +4154,10 @@ TextureImporter:
       name: Earthsplitter_183
       rect:
         serializedVersion: 2
-        x: 1576
-        y: 3072
-        width: 572
-        height: 440
+        x: 550
+        y: 2102
+        width: 286
+        height: 220
       alignment: 9
       pivot: {x: 0.4055944, y: 0.0063636363}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4153,8 +4166,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50ab3c1e4b1f0444a92c9f530d9e27aa
-      internalID: 147674815
+      spriteID: e349f9749973321409cf0c5aba5751b0
+      internalID: 1760409196
       vertices: []
       indices: 
       edges: []
@@ -4163,10 +4176,10 @@ TextureImporter:
       name: Earthsplitter_184
       rect:
         serializedVersion: 2
-        x: 4752
-        y: 4040
-        width: 520
-        height: 508
+        x: 2398
+        y: 1580
+        width: 260
+        height: 254
       alignment: 9
       pivot: {x: 0.45576924, y: 0.007480315}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4175,8 +4188,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9910d371565cea549859e0d873d999d6
-      internalID: -1342611038
+      spriteID: 38c037cd6693e984681e5a9cac8b0934
+      internalID: -580715643
       vertices: []
       indices: 
       edges: []
@@ -4185,10 +4198,10 @@ TextureImporter:
       name: Earthsplitter_185
       rect:
         serializedVersion: 2
-        x: 3412
-        y: 4024
-        width: 436
-        height: 524
+        x: 1540
+        y: 1580
+        width: 218
+        height: 262
       alignment: 9
       pivot: {x: 0.5527523, y: 0.009160305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4197,8 +4210,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a68766d505736294ba249577b95bb9d7
-      internalID: 1633848502
+      spriteID: fc4cb6be37fe0ff42b2ee3b054e132a5
+      internalID: 1721705055
       vertices: []
       indices: 
       edges: []
@@ -4207,10 +4220,10 @@ TextureImporter:
       name: Earthsplitter_186
       rect:
         serializedVersion: 2
-        x: 5508
-        y: 4584
-        width: 436
-        height: 536
+        x: 2580
+        y: 1292
+        width: 218
+        height: 268
       alignment: 9
       pivot: {x: 0.559633, y: 0.0052238805}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4219,8 +4232,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d1d3438a0bf6ce6429bbeeca7916de0d
-      internalID: 1524165484
+      spriteID: 2642a98762064f048a27db3499ea56aa
+      internalID: 205931565
       vertices: []
       indices: 
       edges: []
@@ -4229,10 +4242,10 @@ TextureImporter:
       name: Earthsplitter_187
       rect:
         serializedVersion: 2
-        x: 3852
-        y: 4024
-        width: 444
-        height: 524
+        x: 1314
+        y: 1580
+        width: 222
+        height: 262
       alignment: 9
       pivot: {x: 0.5540541, y: 0.0072519085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4241,8 +4254,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b333785e78bca1d468efdf0ba16edaa4
-      internalID: 735341468
+      spriteID: 6581b3f27e5113546b933aaaf66fc77c
+      internalID: -2049645096
       vertices: []
       indices: 
       edges: []
@@ -4251,10 +4264,10 @@ TextureImporter:
       name: Earthsplitter_188
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3516
-        width: 460
-        height: 496
+        x: 2
+        y: 1850
+        width: 230
+        height: 248
       alignment: 9
       pivot: {x: 0.5347826, y: 0.011693548}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4263,8 +4276,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 342728de4162d6e46b2a941215b1e83b
-      internalID: -1361790916
+      spriteID: 5bfe539132c196043b0189c799c7ca1c
+      internalID: 915359004
       vertices: []
       indices: 
       edges: []
@@ -4273,10 +4286,10 @@ TextureImporter:
       name: Earthsplitter_189
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 3548
-        width: 468
-        height: 464
+        x: 998
+        y: 1850
+        width: 234
+        height: 232
       alignment: 9
       pivot: {x: 0.525641, y: 0.0060344827}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4285,8 +4298,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d101240c765fbdd42abe5546710b30ba
-      internalID: 1057176387
+      spriteID: bc54345fe2376ab48b3af09b74ca4b8c
+      internalID: -1246178666
       vertices: []
       indices: 
       edges: []
@@ -4295,10 +4308,10 @@ TextureImporter:
       name: Earthsplitter_190
       rect:
         serializedVersion: 2
-        x: 5632
-        y: 3564
-        width: 468
-        height: 448
+        x: 2838
+        y: 1850
+        width: 234
+        height: 224
       alignment: 9
       pivot: {x: 0.525641, y: 0.012946429}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4307,8 +4320,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d48ebca1b6d88647b8fab499b577e4f
-      internalID: 1566817462
+      spriteID: 8e67bd018ac35264f98bb4572db98b19
+      internalID: -402757087
       vertices: []
       indices: 
       edges: []
@@ -4317,10 +4330,10 @@ TextureImporter:
       name: Earthsplitter_191
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 3080
-        width: 468
-        height: 432
+        x: 1084
+        y: 2102
+        width: 234
+        height: 216
       alignment: 9
       pivot: {x: 0.52350426, y: 0.0064814813}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4329,8 +4342,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 543141ff25dcec84e9d33bc32002e9ad
-      internalID: 830154135
+      spriteID: 9c5ba4cc23c29154c8d7076a8253565b
+      internalID: -382365629
       vertices: []
       indices: 
       edges: []
@@ -4339,10 +4352,10 @@ TextureImporter:
       name: Earthsplitter_192
       rect:
         serializedVersion: 2
-        x: 3224
-        y: 3084
-        width: 472
-        height: 428
+        x: 1624
+        y: 2102
+        width: 236
+        height: 214
       alignment: 9
       pivot: {x: 0.5211864, y: 0.011214953}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4351,8 +4364,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 429bc77044b77aa4aa1fbbbcdfeb4295
-      internalID: -756626353
+      spriteID: e6d68e9e0c146484a86ae3f324166608
+      internalID: 521567366
       vertices: []
       indices: 
       edges: []
@@ -4361,10 +4374,10 @@ TextureImporter:
       name: Earthsplitter_193
       rect:
         serializedVersion: 2
-        x: 3700
-        y: 3084
-        width: 472
-        height: 428
+        x: 1864
+        y: 2102
+        width: 236
+        height: 214
       alignment: 9
       pivot: {x: 0.5211864, y: 0.011214953}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4373,8 +4386,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 979f8595433e94c4b8acdd3c4219ee2c
-      internalID: 1672118138
+      spriteID: 780762fdc7558834da0a28695f595ebc
+      internalID: -1625686485
       vertices: []
       indices: 
       edges: []
@@ -4383,10 +4396,10 @@ TextureImporter:
       name: Earthsplitter_194
       rect:
         serializedVersion: 2
-        x: 4176
-        y: 3084
-        width: 472
-        height: 428
+        x: 2104
+        y: 2102
+        width: 236
+        height: 214
       alignment: 9
       pivot: {x: 0.52330506, y: 0.011214953}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4395,8 +4408,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ad63b9281f5da24b86a83de4605c44a
-      internalID: -730057578
+      spriteID: c2bb7a225d0d89b418a6179a3e8b33d4
+      internalID: 382235175
       vertices: []
       indices: 
       edges: []
@@ -4405,10 +4418,10 @@ TextureImporter:
       name: Earthsplitter_195
       rect:
         serializedVersion: 2
-        x: 4652
-        y: 3092
-        width: 476
-        height: 420
+        x: 2344
+        y: 2102
+        width: 238
+        height: 210
       alignment: 9
       pivot: {x: 0.51890755, y: 0.011428571}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4417,8 +4430,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a60d113ec3f594e45b6232a691ca4f24
-      internalID: 1343130702
+      spriteID: 253148774bfe60d4f9b0d335dc69f743
+      internalID: 1477049480
       vertices: []
       indices: 
       edges: []
@@ -4427,10 +4440,10 @@ TextureImporter:
       name: Earthsplitter_196
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2660
-        width: 480
-        height: 404
+        x: 248
+        y: 2328
+        width: 240
+        height: 202
       alignment: 9
       pivot: {x: 0.5125, y: 0.0118811885}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4439,8 +4452,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a4efe85826d3154d91f7799e23bfa4e
-      internalID: -1206211064
+      spriteID: 0dd106f62582c24449029238a813df7c
+      internalID: 1517661820
       vertices: []
       indices: 
       edges: []
@@ -4449,10 +4462,10 @@ TextureImporter:
       name: Earthsplitter_197
       rect:
         serializedVersion: 2
-        x: 488
-        y: 2660
-        width: 484
-        height: 404
+        x: 2
+        y: 2328
+        width: 242
+        height: 202
       alignment: 9
       pivot: {x: 0.50206614, y: 0.014356435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4461,8 +4474,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67e72cd5a90da84429e19a9a24fe4f28
-      internalID: 1129040780
+      spriteID: 67faf61a7f9403343af45a3b26bda815
+      internalID: 617051196
       vertices: []
       indices: 
       edges: []
@@ -4471,10 +4484,10 @@ TextureImporter:
       name: Earthsplitter_198
       rect:
         serializedVersion: 2
-        x: 976
-        y: 2660
-        width: 480
-        height: 404
+        x: 492
+        y: 2328
+        width: 240
+        height: 202
       alignment: 9
       pivot: {x: 0.49375, y: 0.014356435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4483,8 +4496,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2a4e2d65e2cb954686b82cb05bb37ba
-      internalID: 1805385485
+      spriteID: 3ba64e194bb1dfd48b172ef54714e819
+      internalID: 207270663
       vertices: []
       indices: 
       edges: []
@@ -4493,10 +4506,10 @@ TextureImporter:
       name: Earthsplitter_199
       rect:
         serializedVersion: 2
-        x: 1460
-        y: 2660
-        width: 472
-        height: 404
+        x: 736
+        y: 2328
+        width: 236
+        height: 202
       alignment: 9
       pivot: {x: 0.4894068, y: 0.009405941}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4505,8 +4518,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 115c1380d290e824ba921b52e28a8885
-      internalID: 434300913
+      spriteID: 7efe32b627aa5c74f9762069e250861f
+      internalID: 1667850124
       vertices: []
       indices: 
       edges: []
@@ -4515,10 +4528,10 @@ TextureImporter:
       name: Earthsplitter_200
       rect:
         serializedVersion: 2
-        x: 1936
-        y: 2660
-        width: 456
-        height: 404
+        x: 976
+        y: 2328
+        width: 228
+        height: 202
       alignment: 9
       pivot: {x: 0.49780703, y: 0.0118811885}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4527,8 +4540,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f127aa7f672362c4aa0ba76f8a22a0eb
-      internalID: -979773529
+      spriteID: 40612f61144afbc479bb57714278e5a2
+      internalID: 1563565450
       vertices: []
       indices: 
       edges: []
@@ -4537,10 +4550,10 @@ TextureImporter:
       name: Earthsplitter_201
       rect:
         serializedVersion: 2
-        x: 2396
-        y: 2668
-        width: 444
-        height: 396
+        x: 1208
+        y: 2328
+        width: 222
+        height: 198
       alignment: 9
       pivot: {x: 0.509009, y: 0.009595959}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4549,8 +4562,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 819be44467fc8554a87767396dead116
-      internalID: 1942313114
+      spriteID: 53c25505bdbb99e43acb167e6aad1d4d
+      internalID: 1696793963
       vertices: []
       indices: 
       edges: []
@@ -4559,10 +4572,10 @@ TextureImporter:
       name: Earthsplitter_202
       rect:
         serializedVersion: 2
-        x: 3956
-        y: 2680
-        width: 432
-        height: 384
+        x: 1994
+        y: 2328
+        width: 216
+        height: 192
       alignment: 9
       pivot: {x: 0.525463, y: 0.015104166}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4571,8 +4584,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a5a3ce90d1d16f44a60ed39e89999d3
-      internalID: -1839372851
+      spriteID: 78f5be67d2b6b4946a63f6b93a0716ab
+      internalID: 1217575899
       vertices: []
       indices: 
       edges: []
@@ -4610,111 +4623,111 @@ TextureImporter:
       Earthsplitter_105: -829748458
       Earthsplitter_106: 810973271
       Earthsplitter_107: 189307850
-      Earthsplitter_108: -1115430952
-      Earthsplitter_109: -887566063
+      Earthsplitter_108: -1924999274
+      Earthsplitter_109: 1971498291
       Earthsplitter_11: -1612874261
-      Earthsplitter_110: 1813525994
-      Earthsplitter_111: 498167578
-      Earthsplitter_112: -52022113
-      Earthsplitter_113: 99573690
-      Earthsplitter_114: -210232617
-      Earthsplitter_115: 1080924459
-      Earthsplitter_116: 1406045529
-      Earthsplitter_117: 1915690526
-      Earthsplitter_118: 1215727223
-      Earthsplitter_119: 280291053
+      Earthsplitter_110: 1258572542
+      Earthsplitter_111: -1001271698
+      Earthsplitter_112: 1163259449
+      Earthsplitter_113: 1055119304
+      Earthsplitter_114: -116286158
+      Earthsplitter_115: 471865591
+      Earthsplitter_116: 1538646425
+      Earthsplitter_117: -1844318833
+      Earthsplitter_118: -59775142
+      Earthsplitter_119: 1149127575
       Earthsplitter_12: 1187264292
-      Earthsplitter_120: 851602786
-      Earthsplitter_121: -1965129586
-      Earthsplitter_122: -302837025
-      Earthsplitter_123: -171117306
-      Earthsplitter_124: -465272885
-      Earthsplitter_125: 156302393
-      Earthsplitter_126: 2020705038
-      Earthsplitter_127: 745309800
-      Earthsplitter_128: 2072004222
-      Earthsplitter_129: 635845089
+      Earthsplitter_120: -1722941805
+      Earthsplitter_121: -1144030516
+      Earthsplitter_122: 1439804779
+      Earthsplitter_123: 1740365870
+      Earthsplitter_124: 1647773174
+      Earthsplitter_125: -984840917
+      Earthsplitter_126: -936062546
+      Earthsplitter_127: -517629633
+      Earthsplitter_128: -1306322142
+      Earthsplitter_129: -1995866607
       Earthsplitter_13: -234035844
-      Earthsplitter_130: -684037614
-      Earthsplitter_131: -1579028411
-      Earthsplitter_132: -166565558
-      Earthsplitter_133: 1254692655
-      Earthsplitter_134: 1144334463
-      Earthsplitter_135: 1997299031
-      Earthsplitter_136: -1983851902
-      Earthsplitter_137: 2086061181
-      Earthsplitter_138: 564255434
-      Earthsplitter_139: 509368994
+      Earthsplitter_130: 2045528716
+      Earthsplitter_131: 1835430620
+      Earthsplitter_132: 783653276
+      Earthsplitter_133: 691222003
+      Earthsplitter_134: 498653199
+      Earthsplitter_135: 1376865583
+      Earthsplitter_136: -421614473
+      Earthsplitter_137: 38646402
+      Earthsplitter_138: -823375080
+      Earthsplitter_139: -618166666
       Earthsplitter_14: -1414549572
-      Earthsplitter_140: -1935576268
-      Earthsplitter_141: 415941107
-      Earthsplitter_142: -371314491
-      Earthsplitter_143: 1134742091
-      Earthsplitter_144: 1951705672
-      Earthsplitter_145: -335462538
-      Earthsplitter_146: -745776466
-      Earthsplitter_147: 728721828
-      Earthsplitter_148: -996967461
-      Earthsplitter_149: -232591107
+      Earthsplitter_140: -295727833
+      Earthsplitter_141: -267666045
+      Earthsplitter_142: 708960445
+      Earthsplitter_143: 1998294163
+      Earthsplitter_144: 976569814
+      Earthsplitter_145: 1594615942
+      Earthsplitter_146: 996713565
+      Earthsplitter_147: -1202800596
+      Earthsplitter_148: 1551543175
+      Earthsplitter_149: 1680220633
       Earthsplitter_15: -860760290
-      Earthsplitter_150: 584005034
-      Earthsplitter_151: -2042203708
-      Earthsplitter_152: -1490885353
-      Earthsplitter_153: -1482266998
-      Earthsplitter_154: 235277197
-      Earthsplitter_155: -2058610703
-      Earthsplitter_156: -672185780
-      Earthsplitter_157: 804015848
-      Earthsplitter_158: -1049428640
-      Earthsplitter_159: -74129316
+      Earthsplitter_150: 972031539
+      Earthsplitter_151: -1707762293
+      Earthsplitter_152: 190149946
+      Earthsplitter_153: 2079869469
+      Earthsplitter_154: -1476781342
+      Earthsplitter_155: 1526894736
+      Earthsplitter_156: -2083766993
+      Earthsplitter_157: 1092641746
+      Earthsplitter_158: -2029645462
+      Earthsplitter_159: 164601330
       Earthsplitter_16: 1505434148
-      Earthsplitter_160: 2127239097
-      Earthsplitter_161: -483906279
-      Earthsplitter_162: -480509012
-      Earthsplitter_163: 1297271476
-      Earthsplitter_164: 108153664
-      Earthsplitter_165: 1374422381
-      Earthsplitter_166: 773244217
-      Earthsplitter_167: -86227948
-      Earthsplitter_168: -1902000671
-      Earthsplitter_169: -780275113
+      Earthsplitter_160: -1320579586
+      Earthsplitter_161: -1642326952
+      Earthsplitter_162: -420981160
+      Earthsplitter_163: 167002543
+      Earthsplitter_164: -1003750895
+      Earthsplitter_165: -386966704
+      Earthsplitter_166: 1047780203
+      Earthsplitter_167: -937201806
+      Earthsplitter_168: -1503771333
+      Earthsplitter_169: 1634277840
       Earthsplitter_17: 2064537315
-      Earthsplitter_170: -117703801
-      Earthsplitter_171: 930676346
-      Earthsplitter_172: 1401496749
-      Earthsplitter_173: 712455345
-      Earthsplitter_174: 674568681
-      Earthsplitter_175: -164622480
-      Earthsplitter_176: -579729639
-      Earthsplitter_177: 1376507053
-      Earthsplitter_178: 602399714
-      Earthsplitter_179: 28974295
+      Earthsplitter_170: -533038774
+      Earthsplitter_171: 1964145100
+      Earthsplitter_172: -727750300
+      Earthsplitter_173: 1227280538
+      Earthsplitter_174: -1167951997
+      Earthsplitter_175: 536064193
+      Earthsplitter_176: 1663066629
+      Earthsplitter_177: 961768157
+      Earthsplitter_178: -1463445667
+      Earthsplitter_179: 2091817662
       Earthsplitter_18: -1798758610
-      Earthsplitter_180: 53692201
-      Earthsplitter_181: -1337640298
-      Earthsplitter_182: -2133838319
-      Earthsplitter_183: 147674815
-      Earthsplitter_184: -1342611038
-      Earthsplitter_185: 1633848502
-      Earthsplitter_186: 1524165484
-      Earthsplitter_187: 735341468
-      Earthsplitter_188: -1361790916
-      Earthsplitter_189: 1057176387
+      Earthsplitter_180: -856373646
+      Earthsplitter_181: -1378587842
+      Earthsplitter_182: -1264328700
+      Earthsplitter_183: 1760409196
+      Earthsplitter_184: -580715643
+      Earthsplitter_185: 1721705055
+      Earthsplitter_186: 205931565
+      Earthsplitter_187: -2049645096
+      Earthsplitter_188: 915359004
+      Earthsplitter_189: -1246178666
       Earthsplitter_19: -1779508172
-      Earthsplitter_190: 1566817462
-      Earthsplitter_191: 830154135
-      Earthsplitter_192: -756626353
-      Earthsplitter_193: 1672118138
-      Earthsplitter_194: -730057578
-      Earthsplitter_195: 1343130702
-      Earthsplitter_196: -1206211064
-      Earthsplitter_197: 1129040780
-      Earthsplitter_198: 1805385485
-      Earthsplitter_199: 434300913
+      Earthsplitter_190: -402757087
+      Earthsplitter_191: -382365629
+      Earthsplitter_192: 521567366
+      Earthsplitter_193: -1625686485
+      Earthsplitter_194: 382235175
+      Earthsplitter_195: 1477049480
+      Earthsplitter_196: 1517661820
+      Earthsplitter_197: 617051196
+      Earthsplitter_198: 207270663
+      Earthsplitter_199: 1667850124
       Earthsplitter_20: -189237639
-      Earthsplitter_200: -979773529
-      Earthsplitter_201: 1942313114
-      Earthsplitter_202: -1839372851
+      Earthsplitter_200: 1563565450
+      Earthsplitter_201: 1696793963
+      Earthsplitter_202: 1217575899
       Earthsplitter_21: 833798097
       Earthsplitter_22: -507879268
       Earthsplitter_23: 2079662343

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tachi.airKick_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5680
-        width: 452
-        height: 580
+        x: 234
+        y: 2
+        width: 226
+        height: 290
       alignment: 9
       pivot: {x: 0.5376106, y: 0.0044827587}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tachi.airKick_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 596
-        width: 528
-        height: 356
+        x: 326
+        y: 2090
+        width: 264
+        height: 178
       alignment: 9
       pivot: {x: 0.56439394, y: 0.012921348}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: tachi.airKick_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 280
-        width: 552
-        height: 312
+        x: 292
+        y: 2278
+        width: 276
+        height: 154
       alignment: 9
-      pivot: {x: 0.6539855, y: -0.3602564}
+      pivot: {x: 0.68115944, y: -0.20584415}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: tachi.airKick_03
       rect:
         serializedVersion: 2
-        x: 560
-        y: 284
-        width: 552
-        height: 308
+        x: 2
+        y: 2090
+        width: 320
+        height: 184
       alignment: 9
-      pivot: {x: 0.68115944, y: -0.20584415}
+      pivot: {x: 0.7125, y: 0.009782609}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tachi.airKick_04
       rect:
         serializedVersion: 2
-        x: 652
-        y: 960
-        width: 640
-        height: 368
+        x: 328
+        y: 1898
+        width: 322
+        height: 186
       alignment: 9
-      pivot: {x: 0.7125, y: 0.009782609}
+      pivot: {x: 0.71118015, y: 0.015053763}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tachi.airKick_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 956
-        width: 644
-        height: 372
+        x: 2
+        y: 1898
+        width: 322
+        height: 188
       alignment: 9
-      pivot: {x: 0.71118015, y: 0.015053763}
+      pivot: {x: 0.7127329, y: 0.017553192}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tachi.airKick_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1712
-        width: 644
-        height: 376
+        x: 2
+        y: 1706
+        width: 324
+        height: 188
       alignment: 9
-      pivot: {x: 0.7127329, y: 0.017553192}
+      pivot: {x: 0.70987654, y: 0.012234042}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tachi.airKick_07
       rect:
         serializedVersion: 2
-        x: 652
-        y: 1712
-        width: 648
-        height: 376
+        x: 330
+        y: 1706
+        width: 324
+        height: 188
       alignment: 9
-      pivot: {x: 0.70987654, y: 0.0148936175}
+      pivot: {x: 0.71141976, y: 0.009574468}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tachi.airKick_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1332
-        width: 648
-        height: 376
+        x: 332
+        y: 1512
+        width: 324
+        height: 190
       alignment: 9
-      pivot: {x: 0.70987654, y: 0.012234042}
+      pivot: {x: 0.712963, y: 0.017368421}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tachi.airKick_09
       rect:
         serializedVersion: 2
-        x: 656
-        y: 1332
-        width: 648
-        height: 376
+        x: 332
+        y: 1316
+        width: 326
+        height: 190
       alignment: 9
-      pivot: {x: 0.71141976, y: 0.009574468}
+      pivot: {x: 0.7101227, y: 0.012105263}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tachi.airKick_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2476
-        width: 648
-        height: 380
+        x: 2
+        y: 1512
+        width: 326
+        height: 190
       alignment: 9
-      pivot: {x: 0.712963, y: 0.017368421}
+      pivot: {x: 0.7101227, y: 0.009473684}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: tachi.airKick_11
       rect:
         serializedVersion: 2
-        x: 656
-        y: 2476
-        width: 648
-        height: 380
+        x: 334
+        y: 1118
+        width: 326
+        height: 192
       alignment: 9
-      pivot: {x: 0.712963, y: 0.014736842}
+      pivot: {x: 0.71165645, y: 0.014583333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: tachi.airKick_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2092
-        width: 652
-        height: 380
+        x: 2
+        y: 1316
+        width: 326
+        height: 192
       alignment: 9
-      pivot: {x: 0.7101227, y: 0.012105263}
+      pivot: {x: 0.7131902, y: 0.011979166}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: tachi.airKick_13
       rect:
         serializedVersion: 2
-        x: 660
-        y: 2092
-        width: 652
-        height: 380
+        x: 2
+        y: 1118
+        width: 328
+        height: 194
       alignment: 9
-      pivot: {x: 0.7101227, y: 0.009473684}
+      pivot: {x: 0.7118902, y: 0.0092783505}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,98 +436,10 @@ TextureImporter:
       name: tachi.airKick_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2860
-        width: 652
-        height: 384
-      alignment: 9
-      pivot: {x: 0.71165645, y: 0.014583333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bb2807c672826ca41802babdb085f6ce
-      internalID: -910162770
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.airKick_15
-      rect:
-        serializedVersion: 2
-        x: 660
-        y: 2860
-        width: 652
-        height: 384
-      alignment: 9
-      pivot: {x: 0.7131902, y: 0.011979166}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 18383a1d526afe04bbddafa7c08f72d4
-      internalID: 718869403
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.airKick_16
-      rect:
-        serializedVersion: 2
-        x: 668
-        y: 3644
-        width: 656
-        height: 388
-      alignment: 9
-      pivot: {x: 0.71036583, y: 0.01443299}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 95fe9bd2db9817542987860bfd25cafc
-      internalID: -1384678243
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.airKick_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3248
-        width: 656
-        height: 388
-      alignment: 9
-      pivot: {x: 0.7118902, y: 0.0092783505}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 158123840aac32c46be7c5dbcb8aee33
-      internalID: -7568545
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.airKick_18
-      rect:
-        serializedVersion: 2
-        x: 672
-        y: 4040
-        width: 660
-        height: 392
+        x: 338
+        y: 714
+        width: 330
+        height: 196
       alignment: 9
       pivot: {x: 0.71060604, y: 0.014285714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93201596fd4ff8840bc973b2f4d564f4
-      internalID: -232543339
+      spriteID: f8d3e75167107224ba7ea06c98793732
+      internalID: 1958546395
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.airKick_19
+      name: tachi.airKick_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3640
-        width: 660
-        height: 392
+        x: 2
+        y: 918
+        width: 330
+        height: 196
       alignment: 9
       pivot: {x: 0.7121212, y: 0.006632653}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 13aaf6d4bd54bdc40a8f935921477760
-      internalID: -8053020
+      spriteID: 8707acbe91faef94e974e9083000a2fb
+      internalID: 1560059508
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.airKick_20
+      name: tachi.airKick_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4036
-        width: 664
-        height: 396
-      alignment: 9
-      pivot: {x: 0.7108434, y: 0.0065656565}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b49f845db588e1c4a8abb36359bf77fe
-      internalID: 1342378403
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.airKick_21
-      rect:
-        serializedVersion: 2
-        x: 676
-        y: 4440
-        width: 664
-        height: 400
+        x: 2
+        y: 714
+        width: 332
+        height: 200
       alignment: 9
       pivot: {x: 0.71385545, y: 0.009}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6fa4d4f197c0e2d488f0c2929694d37f
-      internalID: 1609867230
+      spriteID: 053a5b412d654b7478a26d0cc650cce9
+      internalID: -1408778667
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.airKick_22
+      name: tachi.airKick_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4436
-        width: 668
-        height: 404
+        x: 340
+        y: 506
+        width: 334
+        height: 202
       alignment: 9
       pivot: {x: 0.71257484, y: 0.008910891}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f52f53457c4ff924a9f8d3c32fce7c74
-      internalID: -1434586252
+      spriteID: cd3af1d3867c8d44080e693e72eb1930
+      internalID: 275643459
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.airKick_23
+      name: tachi.airKick_18
       rect:
         serializedVersion: 2
-        x: 480
-        y: 4848
-        width: 668
-        height: 408
+        x: 2
+        y: 506
+        width: 334
+        height: 204
       alignment: 9
       pivot: {x: 0.71556884, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05d41a71abcaf3a40bf6dca128667eeb
-      internalID: -477383576
+      spriteID: 02524664f54f7be45a376bacf10b83c7
+      internalID: 609041857
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.airKick_24
+      name: tachi.airKick_19
       rect:
         serializedVersion: 2
-        x: 680
-        y: 5264
-        width: 672
-        height: 412
+        x: 2
+        y: 296
+        width: 336
+        height: 206
       alignment: 9
       pivot: {x: 0.7157738, y: 0.011165049}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27bc193324e8b164aa3dfd7cd4a3fc4d
-      internalID: -945412073
+      spriteID: afedfb7d1f5a1bb418d5a314d1d90a0b
+      internalID: -1510352589
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.airKick_25
+      name: tachi.airKick_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5260
-        width: 672
-        height: 416
-      alignment: 9
-      pivot: {x: 0.71875, y: 0.011057693}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8d6e512cb79976049a6bb9a272f1c1e4
-      internalID: -299634415
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.airKick_26
-      rect:
-        serializedVersion: 2
-        x: 664
-        y: 3248
-        width: 680
-        height: 388
+        x: 336
+        y: 918
+        width: 340
+        height: 194
       alignment: 9
       pivot: {x: 0.7470588, y: 0.017010309}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c0295d21fbf06342915d333a1770ee4
-      internalID: -1714487933
+      spriteID: 9f4dd8577bab2c140a2ee24852385f55
+      internalID: 132945511
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.airKick_27
+      name: tachi.airKick_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 640
-        height: 272
+        x: 2
+        y: 2440
+        width: 320
+        height: 136
       alignment: 9
       pivot: {x: 0.784375, y: 0.020588236}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f46dc169197bcb94b8be312feab89dda
-      internalID: -387126077
+      spriteID: ecd632356755f2f4bb3610590f50d0bd
+      internalID: 1431041551
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.airKick_28
+      name: tachi.airKick_22
       rect:
         serializedVersion: 2
-        x: 648
-        y: 12
-        width: 612
-        height: 264
+        x: 326
+        y: 2440
+        width: 306
+        height: 132
       alignment: 9
       pivot: {x: 0.6830065, y: 0.009848485}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dfea4f65576f55f4b99e69763b86c656
-      internalID: 606210888
+      spriteID: f14adf2b8cd47cb439c25bdc8a476dc4
+      internalID: -1567256012
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.airKick_29
+      name: tachi.airKick_23
       rect:
         serializedVersion: 2
-        x: 536
-        y: 636
-        width: 572
-        height: 316
+        x: 2
+        y: 2278
+        width: 286
+        height: 158
       alignment: 9
       pivot: {x: 0.6206294, y: 0.008227848}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 24ff3f712ce04f4489a9f1594ae629e9
-      internalID: 2139218692
+      spriteID: ace9df9da2ee5184483701ee1c0556d6
+      internalID: -181897827
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.airKick_30
+      name: tachi.airKick_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4844
-        width: 472
-        height: 412
+        x: 342
+        y: 296
+        width: 236
+        height: 206
       alignment: 9
       pivot: {x: 0.5190678, y: 0.011165049}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ac7cfabe67275e249be95ffe026c69bd
-      internalID: -1232991527
+      spriteID: 5a3731e8471a33a41b6e4492f55f3e9f
+      internalID: -1560540801
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.airKick_31
+      name: tachi.airKick_25
       rect:
         serializedVersion: 2
-        x: 920
-        y: 5764
-        width: 464
-        height: 496
-      alignment: 9
-      pivot: {x: 0.51293105, y: 0.013306452}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 22aa3a6dad1d63d4bb6531a8f78e73c1
-      internalID: -1988158880
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.airKick_32
-      rect:
-        serializedVersion: 2
-        x: 460
-        y: 5680
-        width: 456
-        height: 580
+        x: 2
+        y: 2
+        width: 228
+        height: 290
       alignment: 9
       pivot: {x: 0.54385966, y: 0.01137931}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,8 +690,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31658804c0784e040b54553deb394e90
-      internalID: 1404209661
+      spriteID: e65e2496770a7514aaaf88b12f0e2de4
+      internalID: 458034153
       vertices: []
       indices: 
       edges: []
@@ -865,25 +724,18 @@ TextureImporter:
       tachi.airKick_11: 1866398719
       tachi.airKick_12: 770073463
       tachi.airKick_13: 835775227
-      tachi.airKick_14: -910162770
-      tachi.airKick_15: 718869403
-      tachi.airKick_16: -1384678243
-      tachi.airKick_17: -7568545
-      tachi.airKick_18: -232543339
-      tachi.airKick_19: -8053020
-      tachi.airKick_20: 1342378403
-      tachi.airKick_21: 1609867230
-      tachi.airKick_22: -1434586252
-      tachi.airKick_23: -477383576
-      tachi.airKick_24: -945412073
-      tachi.airKick_25: -299634415
-      tachi.airKick_26: -1714487933
-      tachi.airKick_27: -387126077
-      tachi.airKick_28: 606210888
-      tachi.airKick_29: 2139218692
-      tachi.airKick_30: -1232991527
-      tachi.airKick_31: -1988158880
-      tachi.airKick_32: 1404209661
+      tachi.airKick_14: 1958546395
+      tachi.airKick_15: 1560059508
+      tachi.airKick_16: -1408778667
+      tachi.airKick_17: 275643459
+      tachi.airKick_18: 609041857
+      tachi.airKick_19: -1510352589
+      tachi.airKick_20: 132945511
+      tachi.airKick_21: 1431041551
+      tachi.airKick_22: -1567256012
+      tachi.airKick_23: -181897827
+      tachi.airKick_24: -1560540801
+      tachi.airKick_25: 458034153
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

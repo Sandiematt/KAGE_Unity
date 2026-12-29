@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: spear.airPoke_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 932
-        width: 496
-        height: 580
+        x: 2
+        y: 2
+        width: 248
+        height: 290
       alignment: 9
       pivot: {x: 0.5201613, y: 0.007413793}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: spear.airPoke_01
       rect:
         serializedVersion: 2
-        x: 3544
-        y: 472
-        width: 608
-        height: 456
+        x: 380
+        y: 772
+        width: 304
+        height: 228
       alignment: 9
       pivot: {x: 0.49342105, y: 0.0138157895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: spear.airPoke_02
       rect:
         serializedVersion: 2
-        x: 3724
-        y: 12
-        width: 628
-        height: 444
+        x: 744
+        y: 1004
+        width: 314
+        height: 222
       alignment: 9
       pivot: {x: 0.52070063, y: 0.009684685}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: spear.airPoke_03
       rect:
         serializedVersion: 2
-        x: 4356
-        y: 12
-        width: 620
-        height: 444
+        x: 1062
+        y: 1004
+        width: 304
+        height: 222
       alignment: 9
-      pivot: {x: 0.52903223, y: 0.009684685}
+      pivot: {x: 0.5394737, y: 0.009684685}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: spear.airPoke_04
       rect:
         serializedVersion: 2
-        x: 4980
-        y: 12
-        width: 608
-        height: 444
+        x: 254
+        y: 2
+        width: 348
+        height: 238
       alignment: 9
-      pivot: {x: 0.5394737, y: 0.009684685}
+      pivot: {x: 0.41091955, y: 0.013235294}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: spear.airPoke_05
       rect:
         serializedVersion: 2
-        x: 504
-        y: 1036
-        width: 696
-        height: 476
+        x: 2
+        y: 296
+        width: 364
+        height: 236
       alignment: 9
-      pivot: {x: 0.41091955, y: 0.013235294}
+      pivot: {x: 0.30357143, y: 0.011228814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: spear.airPoke_06
       rect:
         serializedVersion: 2
-        x: 3308
-        y: 1040
-        width: 728
-        height: 472
+        x: 370
+        y: 296
+        width: 358
+        height: 234
       alignment: 9
-      pivot: {x: 0.30357143, y: 0.011228814}
+      pivot: {x: 0.29189944, y: 0.009188035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: spear.airPoke_07
       rect:
         serializedVersion: 2
-        x: 4040
-        y: 1044
-        width: 716
-        height: 468
+        x: 2
+        y: 536
+        width: 352
+        height: 232
       alignment: 9
-      pivot: {x: 0.29189944, y: 0.009188035}
+      pivot: {x: 0.28125, y: 0.009267242}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: spear.airPoke_08
       rect:
         serializedVersion: 2
-        x: 4760
-        y: 1044
-        width: 708
-        height: 468
+        x: 358
+        y: 536
+        width: 350
+        height: 232
       alignment: 9
-      pivot: {x: 0.28531075, y: 0.013461539}
+      pivot: {x: 0.28, y: 0.009267242}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: spear.airPoke_09
       rect:
         serializedVersion: 2
-        x: 1412
-        y: 464
-        width: 704
-        height: 464
+        x: 1088
+        y: 296
+        width: 348
+        height: 234
       alignment: 9
-      pivot: {x: 0.28125, y: 0.009267242}
+      pivot: {x: 0.27873564, y: 0.019871796}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,54 +348,10 @@ TextureImporter:
       name: spear.airPoke_10
       rect:
         serializedVersion: 2
-        x: 2120
-        y: 464
-        width: 700
-        height: 464
-      alignment: 9
-      pivot: {x: 0.28, y: 0.009267242}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 44d0190180680d24f97d0af0ed71460f
-      internalID: -931223063
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.airPoke_11
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 460
-        width: 696
-        height: 468
-      alignment: 9
-      pivot: {x: 0.27873564, y: 0.019871796}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8eb6bef3fbd6be24c89f9acd1d3300ec
-      internalID: 1017885450
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.airPoke_12
-      rect:
-        serializedVersion: 2
-        x: 1204
-        y: 1036
-        width: 696
-        height: 476
+        x: 606
+        y: 2
+        width: 348
+        height: 238
       alignment: 9
       pivot: {x: 0.27586207, y: 0.03634454}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5eb6065e153ff5347a7ec721f721bc51
-      internalID: 311439060
+      spriteID: 6a182aa883fc37f468807d8f80eaecae
+      internalID: -1608397072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airPoke_13
+      name: spear.airPoke_11
       rect:
         serializedVersion: 2
-        x: 1904
-        y: 1036
-        width: 696
-        height: 476
+        x: 958
+        y: 2
+        width: 348
+        height: 238
       alignment: 9
       pivot: {x: 0.27729884, y: 0.04054622}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91f4a69e7adfa614a81feb3b37d6950f
-      internalID: -520183101
+      spriteID: 56caf3273bdae964d8a6474fbc8ccb46
+      internalID: 1784284528
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airPoke_14
+      name: spear.airPoke_12
       rect:
         serializedVersion: 2
-        x: 2604
-        y: 1036
-        width: 700
-        height: 476
-      alignment: 9
-      pivot: {x: 0.28, y: 0.0447479}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b11fe17e4098d384e80d02c9df9d6033
-      internalID: 493244832
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.airPoke_15
-      rect:
-        serializedVersion: 2
-        x: 704
-        y: 460
-        width: 704
-        height: 468
+        x: 732
+        y: 296
+        width: 352
+        height: 234
       alignment: 9
       pivot: {x: 0.28977272, y: 0.03482906}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: edb60325bc843404ab1f7b6fdb73616e
-      internalID: -1999950134
+      spriteID: 732ba5da36f691140a0f06fcbffeffe9
+      internalID: 712254835
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airPoke_16
+      name: spear.airPoke_13
       rect:
         serializedVersion: 2
-        x: 2824
-        y: 468
-        width: 716
-        height: 460
+        x: 712
+        y: 536
+        width: 358
+        height: 230
       alignment: 9
       pivot: {x: 0.30167598, y: 0.02673913}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5326abf4fcee4bc448c504778201db48
-      internalID: -1815332142
+      spriteID: 673e87b0727f17148abfe4e59efe416e
+      internalID: 1123054880
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airPoke_17
+      name: spear.airPoke_14
       rect:
         serializedVersion: 2
-        x: 2248
-        y: 8
-        width: 728
-        height: 448
+        x: 376
+        y: 1004
+        width: 364
+        height: 224
       alignment: 9
       pivot: {x: 0.31868133, y: 0.0073660715}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d480d2e8c9b03648b3685ceb01f8392
-      internalID: 1372657375
+      spriteID: b3289e9e7a2c5224aa0159509a5e9cfd
+      internalID: 1054675331
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airPoke_18
+      name: spear.airPoke_15
       rect:
         serializedVersion: 2
-        x: 2980
-        y: 8
-        width: 740
-        height: 448
+        x: 2
+        y: 1004
+        width: 370
+        height: 224
       alignment: 9
       pivot: {x: 0.3364865, y: 0.009598214}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6592b8b374f6ec249ad288e2484596c1
-      internalID: 1577733624
+      spriteID: 77d266c50df94f94f8b75b5252c9dd14
+      internalID: -1859536011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airPoke_19
+      name: spear.airPoke_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 744
-        height: 452
+        x: 688
+        y: 772
+        width: 372
+        height: 226
       alignment: 9
       pivot: {x: 0.35215053, y: 0.011725664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 09a34c08ece335f438e9071503ff505b
-      internalID: -294395023
+      spriteID: 34ebc2d53b45d3241941a88866d7eecb
+      internalID: -870761417
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airPoke_20
+      name: spear.airPoke_17
       rect:
         serializedVersion: 2
-        x: 752
-        y: 4
-        width: 744
-        height: 452
+        x: 1064
+        y: 772
+        width: 372
+        height: 226
       alignment: 9
       pivot: {x: 0.35887095, y: 0.007300885}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d1532b769faea9409a68dce964e2029
-      internalID: -189322469
+      spriteID: cafe4f738dc5b1d4ab6bb01bd26ed526
+      internalID: 1219151355
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airPoke_21
+      name: spear.airPoke_18
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 4
-        width: 744
-        height: 452
-      alignment: 9
-      pivot: {x: 0.3655914, y: 0.007300885}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e535489e09c6f674bbf677f09750e50b
-      internalID: -600824744
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.airPoke_22
-      rect:
-        serializedVersion: 2
-        x: 4156
-        y: 472
-        width: 748
-        height: 456
+        x: 1074
+        y: 536
+        width: 374
+        height: 228
       alignment: 9
       pivot: {x: 0.37032086, y: 0.0138157895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a96278bf3d0abf4496f75eac68e3ae8
-      internalID: 1993537335
+      spriteID: 997726313878eab4dbd8754ef6850c3a
+      internalID: 1882037496
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.airPoke_23
+      name: spear.airPoke_19
       rect:
         serializedVersion: 2
-        x: 4908
-        y: 472
-        width: 748
-        height: 456
+        x: 2
+        y: 772
+        width: 374
+        height: 228
       alignment: 9
       pivot: {x: 0.37700534, y: 0.011622807}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 359dc6b05bbc88c4cb9edef255cfae70
-      internalID: -960254661
+      spriteID: 1f2f37f2c210e2a4989ddb136bb0d1c1
+      internalID: 431349490
       vertices: []
       indices: 
       edges: []
@@ -663,20 +588,16 @@ TextureImporter:
       spear.airPoke_07: -149171590
       spear.airPoke_08: 87539919
       spear.airPoke_09: 806864984
-      spear.airPoke_10: -931223063
-      spear.airPoke_11: 1017885450
-      spear.airPoke_12: 311439060
-      spear.airPoke_13: -520183101
-      spear.airPoke_14: 493244832
-      spear.airPoke_15: -1999950134
-      spear.airPoke_16: -1815332142
-      spear.airPoke_17: 1372657375
-      spear.airPoke_18: 1577733624
-      spear.airPoke_19: -294395023
-      spear.airPoke_20: -189322469
-      spear.airPoke_21: -600824744
-      spear.airPoke_22: 1993537335
-      spear.airPoke_23: -960254661
+      spear.airPoke_10: -1608397072
+      spear.airPoke_11: 1784284528
+      spear.airPoke_12: 712254835
+      spear.airPoke_13: 1123054880
+      spear.airPoke_14: 1054675331
+      spear.airPoke_15: -1859536011
+      spear.airPoke_16: -870761417
+      spear.airPoke_17: 1219151355
+      spear.airPoke_18: 1882037496
+      spear.airPoke_19: 431349490
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

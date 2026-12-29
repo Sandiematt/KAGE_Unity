@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.shadowFall_00
       rect:
         serializedVersion: 2
-        x: 4084
-        y: 88
-        width: 396
-        height: 452
+        x: 936
+        y: 548
+        width: 198
+        height: 226
       alignment: 9
       pivot: {x: 0.48737374, y: 0.0139380535}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.shadowFall_01
       rect:
         serializedVersion: 2
-        x: 4484
-        y: 124
-        width: 484
-        height: 416
+        x: 1138
+        y: 548
+        width: 242
+        height: 208
       alignment: 9
       pivot: {x: 0.37809917, y: 0.012740385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.shadowFall_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 544
-        width: 380
-        height: 540
+        x: 2
+        y: 2
+        width: 190
+        height: 270
       alignment: 9
       pivot: {x: 0.56578946, y: 0.27092594}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: chain.shadowFall_03
       rect:
         serializedVersion: 2
-        x: 388
-        y: 544
-        width: 380
-        height: 540
+        x: 196
+        y: 2
+        width: 190
+        height: 270
       alignment: 9
-      pivot: {x: 0.56578946, y: 0.27462962}
+      pivot: {x: 0.56578946, y: 0.27833334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: chain.shadowFall_04
       rect:
         serializedVersion: 2
-        x: 772
-        y: 544
-        width: 380
-        height: 540
+        x: 390
+        y: 2
+        width: 188
+        height: 268
       alignment: 9
-      pivot: {x: 0.56578946, y: 0.27833334}
+      pivot: {x: 0.56914896, y: 0.2766791}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,10 +238,10 @@ TextureImporter:
       name: chain.shadowFall_05
       rect:
         serializedVersion: 2
-        x: 1156
-        y: 548
-        width: 376
-        height: 536
+        x: 582
+        y: 2
+        width: 188
+        height: 268
       alignment: 9
       pivot: {x: 0.56914896, y: 0.2766791}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,12 +260,12 @@ TextureImporter:
       name: chain.shadowFall_06
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 548
-        width: 376
-        height: 536
+        x: 774
+        y: 2
+        width: 186
+        height: 268
       alignment: 9
-      pivot: {x: 0.56914896, y: 0.2766791}
+      pivot: {x: 0.56989247, y: 0.2766791}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: chain.shadowFall_07
       rect:
         serializedVersion: 2
-        x: 1916
-        y: 548
-        width: 376
-        height: 536
+        x: 964
+        y: 2
+        width: 186
+        height: 268
       alignment: 9
-      pivot: {x: 0.56648934, y: 0.2766791}
+      pivot: {x: 0.5672043, y: 0.2766791}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: chain.shadowFall_08
       rect:
         serializedVersion: 2
-        x: 2296
-        y: 548
-        width: 372
-        height: 536
+        x: 1154
+        y: 2
+        width: 186
+        height: 268
       alignment: 9
-      pivot: {x: 0.56989247, y: 0.2766791}
+      pivot: {x: 0.5645161, y: 0.2766791}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: chain.shadowFall_09
       rect:
         serializedVersion: 2
-        x: 2672
-        y: 548
-        width: 372
-        height: 536
+        x: 2
+        y: 276
+        width: 186
+        height: 268
       alignment: 9
-      pivot: {x: 0.5672043, y: 0.2766791}
+      pivot: {x: 0.56182796, y: 0.2766791}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: chain.shadowFall_10
       rect:
         serializedVersion: 2
-        x: 3048
-        y: 548
-        width: 372
-        height: 536
+        x: 192
+        y: 276
+        width: 186
+        height: 268
       alignment: 9
-      pivot: {x: 0.5645161, y: 0.2766791}
+      pivot: {x: 0.5591398, y: 0.2766791}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,20 +370,20 @@ TextureImporter:
       name: chain.shadowFall_11
       rect:
         serializedVersion: 2
-        x: 3424
-        y: 548
-        width: 372
-        height: 536
+        x: 382
+        y: 276
+        width: 184
+        height: 268
       alignment: 9
-      pivot: {x: 0.56182796, y: 0.2766791}
+      pivot: {x: 0.5597826, y: 0.27481344}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3cb2a59c0510e604bad1fcfebed996bc
-      internalID: -2042897781
+      spriteID: 9605b13b929a9fc4f9faab9a515e9b43
+      internalID: -1330305118
       vertices: []
       indices: 
       edges: []
@@ -379,20 +392,20 @@ TextureImporter:
       name: chain.shadowFall_12
       rect:
         serializedVersion: 2
-        x: 3800
-        y: 548
-        width: 372
-        height: 536
+        x: 570
+        y: 276
+        width: 184
+        height: 268
       alignment: 9
-      pivot: {x: 0.5591398, y: 0.2766791}
+      pivot: {x: 0.5597826, y: 0.27481344}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b0b3d55b7d4681d43849c18c5fd8371d
-      internalID: -1397153462
+      spriteID: 9a00b627520869b419650637b04720f1
+      internalID: -1652414746
       vertices: []
       indices: 
       edges: []
@@ -401,76 +414,10 @@ TextureImporter:
       name: chain.shadowFall_13
       rect:
         serializedVersion: 2
-        x: 4176
-        y: 548
-        width: 372
-        height: 536
-      alignment: 9
-      pivot: {x: 0.5564516, y: 0.27481344}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1ba30aa6955d22444b1477152fac8165
-      internalID: -161485038
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowFall_14
-      rect:
-        serializedVersion: 2
-        x: 4552
-        y: 548
-        width: 368
-        height: 536
-      alignment: 9
-      pivot: {x: 0.5597826, y: 0.27481344}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f094f9e8415486f4d82b52b322782088
-      internalID: 1788466188
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowFall_15
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 368
-        height: 536
-      alignment: 9
-      pivot: {x: 0.5597826, y: 0.27481344}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1d0cd99102825d140b4b080e8fec5323
-      internalID: -824091795
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowFall_16
-      rect:
-        serializedVersion: 2
-        x: 376
-        y: 4
-        width: 368
-        height: 536
+        x: 758
+        y: 276
+        width: 184
+        height: 268
       alignment: 9
       pivot: {x: 0.5570652, y: 0.27294776}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3259e05b4dd9034c90c404cc698179c
-      internalID: -850413358
+      spriteID: 4a4ddda3a5c028843be51ae982ebbb2a
+      internalID: -2140412183
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowFall_17
+      name: chain.shadowFall_14
       rect:
         serializedVersion: 2
-        x: 748
-        y: 4
-        width: 368
-        height: 536
+        x: 946
+        y: 276
+        width: 184
+        height: 268
       alignment: 9
       pivot: {x: 0.5543478, y: 0.27294776}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: efca8428a60c00b45a8083556cf63d6d
-      internalID: 1631545123
+      spriteID: e5593d30719c5ca48b0401751ef9a427
+      internalID: -228865792
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowFall_18
+      name: chain.shadowFall_15
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 8
-        width: 368
-        height: 532
-      alignment: 9
-      pivot: {x: 0.55163044, y: 0.2674812}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 396cac3c3780da34dbdd3429d327ce19
-      internalID: 1095056328
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowFall_19
-      rect:
-        serializedVersion: 2
-        x: 1492
-        y: 8
-        width: 368
-        height: 532
+        x: 1134
+        y: 276
+        width: 184
+        height: 266
       alignment: 9
       pivot: {x: 0.55163044, y: 0.26560152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8343af05783f345439cdb6683a855bcf
-      internalID: 281425251
+      spriteID: b4f5b2f6cd42c5649a0066ea9ac543fe
+      internalID: -606130321
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowFall_20
+      name: chain.shadowFall_16
       rect:
         serializedVersion: 2
-        x: 1864
-        y: 8
-        width: 368
-        height: 532
+        x: 2
+        y: 548
+        width: 184
+        height: 266
       alignment: 9
       pivot: {x: 0.54891306, y: 0.26560152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 75e6f955a14b3d84a99fe498a1cb14ae
-      internalID: 612879457
+      spriteID: 286c2c8fcb732294681061bc21b6f9fe
+      internalID: -1553568934
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowFall_21
+      name: chain.shadowFall_17
       rect:
         serializedVersion: 2
-        x: 2236
-        y: 8
-        width: 368
-        height: 532
+        x: 190
+        y: 548
+        width: 184
+        height: 266
       alignment: 9
       pivot: {x: 0.5461956, y: 0.26560152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d58db2dd657ef34f8ad49087ec55fb3
-      internalID: -1126989599
+      spriteID: da9f6d2f04b36294bb4431bd0839363a
+      internalID: -540814218
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowFall_22
+      name: chain.shadowFall_18
       rect:
         serializedVersion: 2
-        x: 2608
-        y: 8
-        width: 368
-        height: 532
-      alignment: 9
-      pivot: {x: 0.5461956, y: 0.26560152}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9a71a7c07f900b245b6c1ae77f3daba5
-      internalID: -1056103692
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowFall_23
-      rect:
-        serializedVersion: 2
-        x: 2980
-        y: 16
-        width: 364
-        height: 524
+        x: 378
+        y: 548
+        width: 182
+        height: 262
       alignment: 9
       pivot: {x: 0.5412088, y: 0.24675572}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 550131d71f6baf842b58aa947e12497c
-      internalID: 14984973
+      spriteID: 9e6a77a1864fc104a91c34d8ab5adcee
+      internalID: 2070330653
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowFall_24
+      name: chain.shadowFall_19
       rect:
         serializedVersion: 2
-        x: 3348
-        y: 24
-        width: 372
-        height: 516
+        x: 564
+        y: 548
+        width: 186
+        height: 258
       alignment: 9
       pivot: {x: 0.5483871, y: 0.23507752}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e17bd756679c1d4478c23c7505fd225f
-      internalID: 1098423451
+      spriteID: 0416266d893333e4193ec6ee6fd3344c
+      internalID: -2033328861
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowFall_25
+      name: chain.shadowFall_20
       rect:
         serializedVersion: 2
-        x: 3724
-        y: 32
-        width: 356
-        height: 508
+        x: 754
+        y: 548
+        width: 178
+        height: 254
       alignment: 9
       pivot: {x: 0.5505618, y: 0.23090552}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,8 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a0553cbd8fbd96440b6c9d6480033fda
-      internalID: 1994738578
+      spriteID: 630b362277a7a1045a773ffce08dee27
+      internalID: 1770151902
       vertices: []
       indices: 
       edges: []
@@ -708,21 +611,16 @@ TextureImporter:
       chain.shadowFall_08: -968650530
       chain.shadowFall_09: 10508140
       chain.shadowFall_10: 121227410
-      chain.shadowFall_11: -2042897781
-      chain.shadowFall_12: -1397153462
-      chain.shadowFall_13: -161485038
-      chain.shadowFall_14: 1788466188
-      chain.shadowFall_15: -824091795
-      chain.shadowFall_16: -850413358
-      chain.shadowFall_17: 1631545123
-      chain.shadowFall_18: 1095056328
-      chain.shadowFall_19: 281425251
-      chain.shadowFall_20: 612879457
-      chain.shadowFall_21: -1126989599
-      chain.shadowFall_22: -1056103692
-      chain.shadowFall_23: 14984973
-      chain.shadowFall_24: 1098423451
-      chain.shadowFall_25: 1994738578
+      chain.shadowFall_11: -1330305118
+      chain.shadowFall_12: -1652414746
+      chain.shadowFall_13: -2140412183
+      chain.shadowFall_14: -228865792
+      chain.shadowFall_15: -606130321
+      chain.shadowFall_16: -1553568934
+      chain.shadowFall_17: -540814218
+      chain.shadowFall_18: 2070330653
+      chain.shadowFall_19: -2033328861
+      chain.shadowFall_20: 1770151902
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

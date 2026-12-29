@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: HookPunch_00
       rect:
         serializedVersion: 2
-        x: 1332
-        y: 480
-        width: 432
-        height: 468
+        x: 672
+        y: 2
+        width: 216
+        height: 234
       alignment: 9
       pivot: {x: 0.6087963, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: HookPunch_01
       rect:
         serializedVersion: 2
-        x: 5184
-        y: 36
-        width: 388
-        height: 428
+        x: 1012
+        y: 718
+        width: 194
+        height: 214
       alignment: 9
       pivot: {x: 0.62628865, y: 0.014485981}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: HookPunch_02
       rect:
         serializedVersion: 2
-        x: 4780
-        y: 32
-        width: 400
-        height: 432
+        x: 808
+        y: 718
+        width: 200
+        height: 216
       alignment: 9
       pivot: {x: 0.61, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: HookPunch_03
       rect:
         serializedVersion: 2
-        x: 4368
-        y: 20
-        width: 408
-        height: 444
+        x: 600
+        y: 718
+        width: 204
+        height: 224
       alignment: 9
-      pivot: {x: 0.60294116, y: 0.013963964}
+      pivot: {x: 0.60784316, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: HookPunch_04
       rect:
         serializedVersion: 2
-        x: 3956
-        y: 16
-        width: 408
-        height: 448
+        x: 394
+        y: 718
+        width: 202
+        height: 226
       alignment: 9
-      pivot: {x: 0.60784316, y: 0.009375}
+      pivot: {x: 0.6113861, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: HookPunch_05
       rect:
         serializedVersion: 2
-        x: 3548
-        y: 12
-        width: 404
-        height: 452
+        x: 2
+        y: 718
+        width: 192
+        height: 228
       alignment: 9
-      pivot: {x: 0.6113861, y: 0.009292035}
+      pivot: {x: 0.6015625, y: 0.007017544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: HookPunch_06
       rect:
         serializedVersion: 2
-        x: 2380
-        y: 8
-        width: 384
-        height: 456
+        x: 1010
+        y: 246
+        width: 194
+        height: 232
       alignment: 9
-      pivot: {x: 0.6015625, y: 0.007017544}
+      pivot: {x: 0.58247423, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,10 +282,10 @@ TextureImporter:
       name: HookPunch_07
       rect:
         serializedVersion: 2
-        x: 2192
-        y: 484
-        width: 388
-        height: 464
+        x: 2
+        y: 482
+        width: 194
+        height: 232
       alignment: 9
       pivot: {x: 0.58247423, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,12 +304,12 @@ TextureImporter:
       name: HookPunch_08
       rect:
         serializedVersion: 2
-        x: 2584
-        y: 484
-        width: 388
-        height: 464
+        x: 410
+        y: 246
+        width: 196
+        height: 232
       alignment: 9
-      pivot: {x: 0.58247423, y: 0.009051724}
+      pivot: {x: 0.57653064, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: HookPunch_09
       rect:
         serializedVersion: 2
-        x: 2976
-        y: 484
-        width: 388
-        height: 464
+        x: 406
+        y: 482
+        width: 196
+        height: 230
       alignment: 9
-      pivot: {x: 0.58247423, y: 0.009051724}
+      pivot: {x: 0.57653064, y: 0.006956522}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: HookPunch_10
       rect:
         serializedVersion: 2
-        x: 3368
-        y: 484
-        width: 392
-        height: 464
+        x: 606
+        y: 482
+        width: 194
+        height: 230
       alignment: 9
-      pivot: {x: 0.57653064, y: 0.011206897}
+      pivot: {x: 0.58247423, y: 0.011304348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: HookPunch_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 392
-        height: 460
+        x: 198
+        y: 718
+        width: 192
+        height: 228
       alignment: 9
-      pivot: {x: 0.57653064, y: 0.006956522}
+      pivot: {x: 0.6015625, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: HookPunch_12
       rect:
         serializedVersion: 2
-        x: 400
-        y: 4
-        width: 388
-        height: 460
-      alignment: 9
-      pivot: {x: 0.58247423, y: 0.011304348}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9fe9779ab423d4a4dbc8c436ea0628fc
-      internalID: 2036265473
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HookPunch_13
-      rect:
-        serializedVersion: 2
-        x: 2768
-        y: 8
-        width: 388
-        height: 456
-      alignment: 9
-      pivot: {x: 0.58762884, y: 0.0114035085}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b91a38368a4c1bc49aae1ba706921c2c
-      internalID: 1338816602
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HookPunch_14
-      rect:
-        serializedVersion: 2
-        x: 3160
-        y: 8
-        width: 384
-        height: 456
-      alignment: 9
-      pivot: {x: 0.6015625, y: 0.0114035085}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 049c409a9ce99c94da998c8ef9a321ed
-      internalID: -15468697
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HookPunch_15
-      rect:
-        serializedVersion: 2
-        x: 792
-        y: 4
-        width: 380
-        height: 460
+        x: 1002
+        y: 482
+        width: 190
+        height: 230
       alignment: 9
       pivot: {x: 0.6184211, y: 0.0134782605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 54b2cf4eb2c05724487940c655971400
-      internalID: 1392922683
+      spriteID: 5ee9948dc46506647800c0a0642e4918
+      internalID: 373058160
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HookPunch_16
+      name: HookPunch_13
       rect:
         serializedVersion: 2
-        x: 1176
-        y: 4
-        width: 388
-        height: 460
+        x: 804
+        y: 482
+        width: 194
+        height: 230
       alignment: 9
       pivot: {x: 0.61340207, y: 0.006956522}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9bbe2ade5a83f084084484a39bb98aad
-      internalID: -142957959
+      spriteID: 1b427025d296cca499b5c9c7e12f0d2b
+      internalID: -239854997
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HookPunch_17
+      name: HookPunch_14
       rect:
         serializedVersion: 2
-        x: 3764
-        y: 484
-        width: 392
-        height: 464
+        x: 610
+        y: 246
+        width: 196
+        height: 232
       alignment: 9
       pivot: {x: 0.6096939, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a384d7df5e813c743a6c13d944eaccd7
-      internalID: 1203817516
+      spriteID: 2d9564edf4d8c554ca8dd051c10aefc1
+      internalID: -767268683
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HookPunch_18
+      name: HookPunch_15
       rect:
         serializedVersion: 2
-        x: 4160
-        y: 484
-        width: 392
-        height: 464
+        x: 810
+        y: 246
+        width: 196
+        height: 232
       alignment: 9
       pivot: {x: 0.60714287, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0498204c3a3e06c41a5ca702c78d99e4
-      internalID: -395801838
+      spriteID: 08361472315439e40bf41e0079915da1
+      internalID: -175916148
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HookPunch_19
+      name: HookPunch_16
       rect:
         serializedVersion: 2
-        x: 4556
-        y: 484
-        width: 396
-        height: 464
+        x: 208
+        y: 246
+        width: 198
+        height: 232
       alignment: 9
       pivot: {x: 0.5984849, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 106f071ca66e0da4596fd58d6dbf37d5
-      internalID: 1720761600
+      spriteID: 077c787bc1faec14ca1e18f0b4a6132f
+      internalID: 160106139
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HookPunch_20
+      name: HookPunch_17
       rect:
         serializedVersion: 2
-        x: 1568
-        y: 4
-        width: 400
-        height: 460
-      alignment: 9
-      pivot: {x: 0.595, y: 0.006956522}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 35241db80a4ba8d4da96b6712fbf5971
-      internalID: 892560060
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HookPunch_21
-      rect:
-        serializedVersion: 2
-        x: 1972
-        y: 4
-        width: 404
-        height: 460
+        x: 200
+        y: 482
+        width: 202
+        height: 230
       alignment: 9
       pivot: {x: 0.59653467, y: 0.006956522}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bbd3170591b148c429e0c217c2e5f0ed
-      internalID: -1840501216
+      spriteID: 248bae2b08209194fb69fa6a1f911622
+      internalID: 254324152
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HookPunch_22
+      name: HookPunch_18
       rect:
         serializedVersion: 2
-        x: 4956
-        y: 484
-        width: 404
-        height: 464
+        x: 2
+        y: 246
+        width: 202
+        height: 232
       alignment: 9
       pivot: {x: 0.6089109, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fbc76bae3e18cb1409e7d4b1ae5ffb23
-      internalID: -1212965654
+      spriteID: d79c6db8046ebe844bda67b1f309afd4
+      internalID: -728148606
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HookPunch_23
+      name: HookPunch_19
       rect:
         serializedVersion: 2
-        x: 5364
-        y: 484
-        width: 416
-        height: 464
+        x: 892
+        y: 2
+        width: 208
+        height: 232
       alignment: 9
       pivot: {x: 0.6081731, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f794aa3e55338cd4c9bcfc11dc4831ca
-      internalID: -102638713
+      spriteID: 5a16f52b0c1bff14188466c0a95abebc
+      internalID: 1575484198
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HookPunch_24
+      name: HookPunch_20
       rect:
         serializedVersion: 2
-        x: 1768
-        y: 480
-        width: 420
-        height: 468
-      alignment: 9
-      pivot: {x: 0.61190474, y: 0.008974359}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ff54404ca73502e4ea66900af2fe7b44
-      internalID: -690506704
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HookPunch_25
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 472
-        width: 428
-        height: 476
+        x: 454
+        y: 2
+        width: 214
+        height: 238
       alignment: 9
       pivot: {x: 0.6098131, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a8dc6205afb66148a582160a567ed7e
-      internalID: -590631050
+      spriteID: c38c1194b1a6bd641908541da50ea211
+      internalID: 1217726376
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HookPunch_26
+      name: HookPunch_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 468
-        width: 440
-        height: 480
+        x: 2
+        y: 2
+        width: 220
+        height: 240
       alignment: 9
       pivot: {x: 0.6068182, y: 0.010833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc1404488e077bd4fa272f19d1468cab
-      internalID: -1016649326
+      spriteID: 1502218db7af7c44899c022f1d975afd
+      internalID: -1177106321
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HookPunch_27
+      name: HookPunch_22
       rect:
         serializedVersion: 2
-        x: 880
-        y: 472
-        width: 448
-        height: 476
+        x: 226
+        y: 2
+        width: 224
+        height: 238
       alignment: 9
       pivot: {x: 0.60714287, y: 0.01302521}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fad791775f5918f488fb9f2c1bd7d744
-      internalID: 1399190959
+      spriteID: 1dadd91ec27a03c40848ceef6908ca46
+      internalID: -1794941617
       vertices: []
       indices: 
       edges: []
@@ -753,22 +656,17 @@ TextureImporter:
       HookPunch_09: 262256528
       HookPunch_10: 1191501271
       HookPunch_11: -1935113891
-      HookPunch_12: 2036265473
-      HookPunch_13: 1338816602
-      HookPunch_14: -15468697
-      HookPunch_15: 1392922683
-      HookPunch_16: -142957959
-      HookPunch_17: 1203817516
-      HookPunch_18: -395801838
-      HookPunch_19: 1720761600
-      HookPunch_20: 892560060
-      HookPunch_21: -1840501216
-      HookPunch_22: -1212965654
-      HookPunch_23: -102638713
-      HookPunch_24: -690506704
-      HookPunch_25: -590631050
-      HookPunch_26: -1016649326
-      HookPunch_27: 1399190959
+      HookPunch_12: 373058160
+      HookPunch_13: -239854997
+      HookPunch_14: -767268683
+      HookPunch_15: -175916148
+      HookPunch_16: 160106139
+      HookPunch_17: 254324152
+      HookPunch_18: -728148606
+      HookPunch_19: 1575484198
+      HookPunch_20: 1217726376
+      HookPunch_21: -1177106321
+      HookPunch_22: -1794941617
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

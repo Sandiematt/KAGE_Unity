@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: SlideSlash_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1296
-        width: 472
-        height: 484
+        x: 2
+        y: 2
+        width: 236
+        height: 242
       alignment: 9
       pivot: {x: 0.62288135, y: 0.008677686}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: SlideSlash_01
       rect:
         serializedVersion: 2
-        x: 2812
-        y: 76
-        width: 420
-        height: 324
+        x: 1140
+        y: 692
+        width: 210
+        height: 162
       alignment: 9
       pivot: {x: 0.72619045, y: 0.0129629625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: SlideSlash_02
       rect:
         serializedVersion: 2
-        x: 344
-        y: 416
-        width: 440
-        height: 424
+        x: 2
+        y: 476
+        width: 220
+        height: 212
       alignment: 9
       pivot: {x: 0.5068182, y: 0.0028301887}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: SlideSlash_03
       rect:
         serializedVersion: 2
-        x: 788
-        y: 416
-        width: 448
-        height: 424
+        x: 270
+        y: 692
+        width: 288
+        height: 194
       alignment: 9
-      pivot: {x: 0.484375, y: 0.0051886793}
+      pivot: {x: 0.43229166, y: 0.013402062}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: SlideSlash_04
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 12
-        width: 576
-        height: 388
+        x: 848
+        y: 692
+        width: 288
+        height: 192
       alignment: 9
-      pivot: {x: 0.43229166, y: 0.013402062}
+      pivot: {x: 0.4409722, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: SlideSlash_05
       rect:
         serializedVersion: 2
-        x: 2232
-        y: 16
-        width: 576
-        height: 384
+        x: 562
+        y: 692
+        width: 282
+        height: 194
       alignment: 9
-      pivot: {x: 0.4409722, y: 0.008333334}
+      pivot: {x: 0.45212767, y: 0.010824743}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: SlideSlash_06
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 12
-        width: 564
-        height: 388
+        x: 2
+        y: 692
+        width: 264
+        height: 198
       alignment: 9
-      pivot: {x: 0.45212767, y: 0.010824743}
+      pivot: {x: 0.4810606, y: 0.013131313}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: SlideSlash_07
       rect:
         serializedVersion: 2
-        x: 536
-        y: 8
-        width: 544
-        height: 392
+        x: 688
+        y: 476
+        width: 258
+        height: 200
       alignment: 9
-      pivot: {x: 0.46691176, y: 0.008163265}
+      pivot: {x: 0.49031007, y: 0.0155}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: SlideSlash_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 528
-        height: 396
+        x: 950
+        y: 476
+        width: 254
+        height: 200
       alignment: 9
-      pivot: {x: 0.4810606, y: 0.013131313}
+      pivot: {x: 0.496063, y: 0.0105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: SlideSlash_09
       rect:
         serializedVersion: 2
-        x: 2156
-        y: 440
-        width: 516
-        height: 400
+        x: 440
+        y: 476
+        width: 244
+        height: 202
       alignment: 9
-      pivot: {x: 0.49031007, y: 0.0155}
+      pivot: {x: 0.51229507, y: 0.015346535}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: SlideSlash_10
       rect:
         serializedVersion: 2
-        x: 2676
-        y: 440
-        width: 508
-        height: 400
+        x: 226
+        y: 476
+        width: 210
+        height: 208
       alignment: 9
-      pivot: {x: 0.496063, y: 0.0105}
+      pivot: {x: 0.5738095, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: SlideSlash_11
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 436
-        width: 488
-        height: 404
-      alignment: 9
-      pivot: {x: 0.51229507, y: 0.015346535}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7ff846f34b51e7f4992e0d3782ca8313
-      internalID: 207317130
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SlideSlash_12
-      rect:
-        serializedVersion: 2
-        x: 1240
-        y: 424
-        width: 420
-        height: 416
-      alignment: 9
-      pivot: {x: 0.5738095, y: 0.0076923077}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 24a42731a6bef2547bb1d560d99c0e7c
-      internalID: -873914618
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SlideSlash_13
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 404
-        width: 336
-        height: 436
-      alignment: 9
-      pivot: {x: 0.68154764, y: 0.0073394496}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 256ecaad8122e7d4ca6cd73ad999c61f
-      internalID: -2007236237
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SlideSlash_14
-      rect:
-        serializedVersion: 2
-        x: 2356
-        y: 848
-        width: 384
-        height: 444
+        x: 1166
+        y: 248
+        width: 192
+        height: 222
       alignment: 9
       pivot: {x: 0.6380208, y: 0.0072072074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b1e23427622dc3b41bb6e9704844ae4e
-      internalID: 1428439296
+      spriteID: 90c0fc755f1786c4c84e5906ce07180b
+      internalID: -877185552
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SlideSlash_15
+      name: SlideSlash_12
       rect:
         serializedVersion: 2
-        x: 2744
-        y: 848
-        width: 444
-        height: 444
+        x: 940
+        y: 248
+        width: 222
+        height: 222
       alignment: 9
       pivot: {x: 0.5833333, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a43cf6e85d7df224dabbd561b0ae4bed
-      internalID: -1221400251
+      spriteID: f708b46708d1e6d46b27b57dbb7c7f3f
+      internalID: 1033902678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SlideSlash_16
+      name: SlideSlash_13
       rect:
         serializedVersion: 2
-        x: 2744
-        y: 1332
-        width: 452
-        height: 448
+        x: 710
+        y: 248
+        width: 226
+        height: 224
       alignment: 9
       pivot: {x: 0.5575221, y: 0.013839286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ee60045bf6e4e14381d68f4425ddb88
-      internalID: -2082294254
+      spriteID: ff445981b07b1b9478b8a41e12fcc305
+      internalID: -801209166
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SlideSlash_17
+      name: SlideSlash_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 844
-        width: 456
-        height: 448
+        x: 478
+        y: 248
+        width: 228
+        height: 224
       alignment: 9
       pivot: {x: 0.5482456, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28951d0f54ee8e248b341042c01e7e6b
-      internalID: 849540835
+      spriteID: d6c8b629a4bd74d48971e39034ec9231
+      internalID: 1185855664
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SlideSlash_18
+      name: SlideSlash_15
       rect:
         serializedVersion: 2
-        x: 464
-        y: 844
-        width: 464
-        height: 448
+        x: 242
+        y: 248
+        width: 232
+        height: 224
       alignment: 9
       pivot: {x: 0.5366379, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2ef9696dc8ebec41b58b4977a505ed9
-      internalID: 59887793
+      spriteID: 98abcf3806c9d6344a07d174e65df1f0
+      internalID: -478774945
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SlideSlash_19
+      name: SlideSlash_16
       rect:
         serializedVersion: 2
-        x: 932
-        y: 844
-        width: 468
-        height: 448
-      alignment: 9
-      pivot: {x: 0.5277778, y: 0.009375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 67fa66e563b54464d97065d980d8334e
-      internalID: 1658703545
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SlideSlash_20
-      rect:
-        serializedVersion: 2
-        x: 1404
-        y: 844
-        width: 472
-        height: 448
+        x: 1152
+        y: 2
+        width: 236
+        height: 224
       alignment: 9
       pivot: {x: 0.5190678, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 595cf630f771c7e47a6255bbff2e951a
-      internalID: 205301762
+      spriteID: e383757392e9f4441b90dd41bb41e2b5
+      internalID: 566986737
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SlideSlash_21
+      name: SlideSlash_17
       rect:
         serializedVersion: 2
-        x: 1880
-        y: 844
-        width: 472
-        height: 448
+        x: 2
+        y: 248
+        width: 236
+        height: 224
       alignment: 9
       pivot: {x: 0.5148305, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe7a7c09042c72247846d735b6508a3c
-      internalID: -1069759253
+      spriteID: bb80788cf8475bf46ae4bd599a0141d1
+      internalID: -1985946953
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SlideSlash_22
+      name: SlideSlash_18
       rect:
         serializedVersion: 2
-        x: 2272
-        y: 1324
-        width: 468
-        height: 456
+        x: 914
+        y: 2
+        width: 234
+        height: 228
       alignment: 9
       pivot: {x: 0.52350426, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca1df05d45e7a624b887ae21160f9b24
-      internalID: -1669620858
+      spriteID: 6a3894cb8f2ff084bb85ff0053153bab
+      internalID: -340450732
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SlideSlash_23
+      name: SlideSlash_19
       rect:
         serializedVersion: 2
-        x: 1812
-        y: 1312
-        width: 456
-        height: 468
-      alignment: 9
-      pivot: {x: 0.5504386, y: 0.011111111}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 227bdcdcd03db8b4381e14e56e94b5cc
-      internalID: 1024779342
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SlideSlash_24
-      rect:
-        serializedVersion: 2
-        x: 920
-        y: 1304
-        width: 440
-        height: 476
+        x: 690
+        y: 2
+        width: 220
+        height: 238
       alignment: 9
       pivot: {x: 0.58863634, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 94981e6f5c46a0d4080e166b28d4344c
-      internalID: 1844603762
+      spriteID: 7f407cf47f142484d8e317228253e25e
+      internalID: 1973964773
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SlideSlash_25
+      name: SlideSlash_20
       rect:
         serializedVersion: 2
-        x: 480
-        y: 1300
-        width: 436
-        height: 480
+        x: 242
+        y: 2
+        width: 218
+        height: 240
       alignment: 9
       pivot: {x: 0.61238533, y: 0.012916666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dbd4ea67e87c950458f523217af5d0e3
-      internalID: 222958193
+      spriteID: 1715ef83c231c37488f3bc92d57cb30d
+      internalID: 1098625804
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SlideSlash_26
+      name: SlideSlash_21
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 1304
-        width: 444
-        height: 476
+        x: 464
+        y: 2
+        width: 222
+        height: 238
       alignment: 9
       pivot: {x: 0.6126126, y: 0.01302521}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,8 +602,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 96ad25e66aee9ce47b8bf6dd3cc8027c
-      internalID: -1684886621
+      spriteID: f5eed47f2f4ff5741a1e81bb45a02a11
+      internalID: -836025400
       vertices: []
       indices: 
       edges: []
@@ -730,22 +633,17 @@ TextureImporter:
       SlideSlash_08: -361623083
       SlideSlash_09: 1862958923
       SlideSlash_10: -802956821
-      SlideSlash_11: 207317130
-      SlideSlash_12: -873914618
-      SlideSlash_13: -2007236237
-      SlideSlash_14: 1428439296
-      SlideSlash_15: -1221400251
-      SlideSlash_16: -2082294254
-      SlideSlash_17: 849540835
-      SlideSlash_18: 59887793
-      SlideSlash_19: 1658703545
-      SlideSlash_20: 205301762
-      SlideSlash_21: -1069759253
-      SlideSlash_22: -1669620858
-      SlideSlash_23: 1024779342
-      SlideSlash_24: 1844603762
-      SlideSlash_25: 222958193
-      SlideSlash_26: -1684886621
+      SlideSlash_11: -877185552
+      SlideSlash_12: 1033902678
+      SlideSlash_13: -801209166
+      SlideSlash_14: 1185855664
+      SlideSlash_15: -478774945
+      SlideSlash_16: 566986737
+      SlideSlash_17: -1985946953
+      SlideSlash_18: -340450732
+      SlideSlash_19: 1973964773
+      SlideSlash_20: 1098625804
+      SlideSlash_21: -836025400
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

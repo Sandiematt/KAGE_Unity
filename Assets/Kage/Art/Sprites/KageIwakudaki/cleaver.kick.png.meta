@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: cleaver.kick_00
       rect:
         serializedVersion: 2
-        x: 4672
-        y: 24
-        width: 432
-        height: 452
+        x: 1388
+        y: 484
+        width: 216
+        height: 226
       alignment: 9
       pivot: {x: 0.5486111, y: 0.0061946902}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: cleaver.kick_01
       rect:
         serializedVersion: 2
-        x: 5108
-        y: 24
-        width: 452
-        height: 452
+        x: 936
+        y: 484
+        width: 226
+        height: 226
       alignment: 9
       pivot: {x: 0.57743365, y: 0.0061946902}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: cleaver.kick_02
       rect:
         serializedVersion: 2
-        x: 2808
-        y: 16
-        width: 468
-        height: 460
+        x: 466
+        y: 484
+        width: 234
+        height: 230
       alignment: 9
       pivot: {x: 0.61538464, y: 0.012608696}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: cleaver.kick_03
       rect:
         serializedVersion: 2
-        x: 3280
-        y: 16
-        width: 480
-        height: 460
+        x: 1522
+        y: 244
+        width: 238
+        height: 232
       alignment: 9
-      pivot: {x: 0.63958335, y: 0.0060869567}
+      pivot: {x: 0.6407563, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: cleaver.kick_04
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 12
-        width: 476
-        height: 464
+        x: 276
+        y: 244
+        width: 266
+        height: 236
       alignment: 9
-      pivot: {x: 0.6407563, y: 0.0125}
+      pivot: {x: 0.55451125, y: 0.010169491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: cleaver.kick_05
       rect:
         serializedVersion: 2
-        x: 548
-        y: 484
-        width: 532
-        height: 472
+        x: 2
+        y: 2
+        width: 270
+        height: 238
       alignment: 9
-      pivot: {x: 0.55451125, y: 0.010169491}
+      pivot: {x: 0.53518516, y: 0.007983194}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: cleaver.kick_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 480
-        width: 540
-        height: 476
+        x: 276
+        y: 2
+        width: 284
+        height: 236
       alignment: 9
-      pivot: {x: 0.53518516, y: 0.007983194}
+      pivot: {x: 0.5422535, y: 0.010169491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: cleaver.kick_07
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 484
-        width: 560
-        height: 472
+        x: 564
+        y: 2
+        width: 282
+        height: 236
       alignment: 9
-      pivot: {x: 0.5410714, y: 0.008050848}
+      pivot: {x: 0.54432625, y: 0.010169491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: cleaver.kick_08
       rect:
         serializedVersion: 2
-        x: 1648
-        y: 484
-        width: 568
-        height: 472
+        x: 850
+        y: 2
+        width: 282
+        height: 236
       alignment: 9
-      pivot: {x: 0.5422535, y: 0.010169491}
+      pivot: {x: 0.54432625, y: 0.010169491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,10 +326,10 @@ TextureImporter:
       name: cleaver.kick_09
       rect:
         serializedVersion: 2
-        x: 2220
-        y: 484
-        width: 564
-        height: 472
+        x: 1136
+        y: 2
+        width: 282
+        height: 236
       alignment: 9
       pivot: {x: 0.54432625, y: 0.010169491}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,12 +348,12 @@ TextureImporter:
       name: cleaver.kick_10
       rect:
         serializedVersion: 2
-        x: 2788
-        y: 484
-        width: 564
-        height: 472
+        x: 1422
+        y: 2
+        width: 276
+        height: 236
       alignment: 9
-      pivot: {x: 0.54432625, y: 0.010169491}
+      pivot: {x: 0.54891306, y: 0.010169491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: cleaver.kick_11
       rect:
         serializedVersion: 2
-        x: 3356
-        y: 484
-        width: 564
-        height: 472
-      alignment: 9
-      pivot: {x: 0.54432625, y: 0.010169491}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3f9c7862dc8105943a0d77bc3a5d3f86
-      internalID: -1977532642
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.kick_12
-      rect:
-        serializedVersion: 2
-        x: 3924
-        y: 484
-        width: 560
-        height: 472
-      alignment: 9
-      pivot: {x: 0.54642856, y: 0.010169491}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 31217925ae53a56499d4a210f0aba98d
-      internalID: -540118673
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.kick_13
-      rect:
-        serializedVersion: 2
-        x: 4488
-        y: 484
-        width: 552
-        height: 472
-      alignment: 9
-      pivot: {x: 0.54891306, y: 0.010169491}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f992a7713222a274e8a559301c1569f8
-      internalID: 20047783
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.kick_14
-      rect:
-        serializedVersion: 2
-        x: 5044
-        y: 484
-        width: 540
-        height: 472
+        x: 2
+        y: 244
+        width: 270
+        height: 236
       alignment: 9
       pivot: {x: 0.5537037, y: 0.008050848}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f74804d0b558cd64891822867feb89cb
-      internalID: -1500382681
+      spriteID: 79dd639ffa9c46c438033fea880c99ca
+      internalID: 756161475
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.kick_15
+      name: cleaver.kick_12
       rect:
         serializedVersion: 2
-        x: 5588
-        y: 484
-        width: 516
-        height: 472
+        x: 546
+        y: 244
+        width: 258
+        height: 236
       alignment: 9
       pivot: {x: 0.56782943, y: 0.008050848}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8217ab1cfe7fdab43befd4074a049663
-      internalID: -760652212
+      spriteID: 472248472fb95cc4185194cc35881f61
+      internalID: 951594944
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.kick_16
+      name: cleaver.kick_13
       rect:
         serializedVersion: 2
-        x: 6108
-        y: 484
-        width: 476
-        height: 472
+        x: 808
+        y: 244
+        width: 238
+        height: 236
       alignment: 9
       pivot: {x: 0.60084033, y: 0.010169491}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9517e0f3e3a4334e95c827269520b81
-      internalID: 1296146112
+      spriteID: 2c5f82f152f548343be02fdd480e7e11
+      internalID: 542931012
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.kick_17
+      name: cleaver.kick_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 460
-        height: 472
+        x: 1288
+        y: 244
+        width: 230
+        height: 236
       alignment: 9
       pivot: {x: 0.6108696, y: 0.008050848}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 74e40c7a3a6dbcc469f30e8a37602813
-      internalID: 2027647237
+      spriteID: e5d7abe52929e6a4181ce2e2d853e976
+      internalID: -1871452916
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.kick_18
+      name: cleaver.kick_15
       rect:
         serializedVersion: 2
-        x: 468
-        y: 4
-        width: 464
-        height: 472
-      alignment: 9
-      pivot: {x: 0.60560346, y: 0.0059322035}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8a7a0025dab616047af241322209c250
-      internalID: -1969353428
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.kick_19
-      rect:
-        serializedVersion: 2
-        x: 936
-        y: 4
-        width: 468
-        height: 472
+        x: 1050
+        y: 244
+        width: 234
+        height: 236
       alignment: 9
       pivot: {x: 0.60683763, y: 0.0122881355}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 246a2991cfc9c6148a6117d3c8fcf2b6
-      internalID: -13325950
+      spriteID: d484543fba89c2d42ae23061a7102db3
+      internalID: -591606174
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.kick_20
+      name: cleaver.kick_16
       rect:
         serializedVersion: 2
-        x: 1888
-        y: 12
-        width: 464
-        height: 464
+        x: 2
+        y: 484
+        width: 232
+        height: 232
       alignment: 9
       pivot: {x: 0.60775864, y: 0.008189655}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cdab93f536826254a906a84ea4e3d0ac
-      internalID: 59490703
+      spriteID: 1916c85e7136e784b9ecc5b9551876e7
+      internalID: -1643602736
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.kick_21
+      name: cleaver.kick_17
       rect:
         serializedVersion: 2
-        x: 3764
-        y: 16
-        width: 456
-        height: 460
+        x: 704
+        y: 484
+        width: 228
+        height: 230
       alignment: 9
       pivot: {x: 0.5986842, y: 0.0060869567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 43ddc613ee2d1274587cba995e3428aa
-      internalID: -385937410
+      spriteID: 7dbaa14b17abaef45b1813ef5b433430
+      internalID: 807273870
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.kick_22
+      name: cleaver.kick_18
       rect:
         serializedVersion: 2
-        x: 2356
-        y: 12
-        width: 448
-        height: 464
+        x: 238
+        y: 484
+        width: 224
+        height: 232
       alignment: 9
       pivot: {x: 0.58928573, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 13caaeb96422c2c4796e11e87ae1d582
-      internalID: 1550101487
+      spriteID: 666988e8fadefc84fba44b7790e865e8
+      internalID: -585041661
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.kick_23
+      name: cleaver.kick_19
       rect:
         serializedVersion: 2
-        x: 4224
-        y: 16
-        width: 444
-        height: 460
-      alignment: 9
-      pivot: {x: 0.5720721, y: 0.008260869}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e3f78c69c7176eb4ebef9c1b94f5a3ec
-      internalID: -1561256843
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.kick_24
-      rect:
-        serializedVersion: 2
-        x: 5564
-        y: 24
-        width: 436
-        height: 452
+        x: 1166
+        y: 484
+        width: 218
+        height: 226
       alignment: 9
       pivot: {x: 0.55504584, y: 0.00840708}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c830e10ef8b36a34b9d2d479686b526c
-      internalID: -1668670214
+      spriteID: 4f8ca9be4faec944d8dd459614f79e38
+      internalID: 775198712
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.kick_25
+      name: cleaver.kick_20
       rect:
         serializedVersion: 2
-        x: 6004
-        y: 36
-        width: 428
-        height: 440
+        x: 1608
+        y: 484
+        width: 214
+        height: 220
       alignment: 9
       pivot: {x: 0.53971964, y: 0.0063636363}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,8 +580,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e86087860c56104faab70807c6409c3
-      internalID: -1919991738
+      spriteID: 0be24f03d0680a34b955aa8662b29ac6
+      internalID: -1392939268
       vertices: []
       indices: 
       edges: []
@@ -708,21 +611,16 @@ TextureImporter:
       cleaver.kick_08: -1858252470
       cleaver.kick_09: -1764100746
       cleaver.kick_10: 407074437
-      cleaver.kick_11: -1977532642
-      cleaver.kick_12: -540118673
-      cleaver.kick_13: 20047783
-      cleaver.kick_14: -1500382681
-      cleaver.kick_15: -760652212
-      cleaver.kick_16: 1296146112
-      cleaver.kick_17: 2027647237
-      cleaver.kick_18: -1969353428
-      cleaver.kick_19: -13325950
-      cleaver.kick_20: 59490703
-      cleaver.kick_21: -385937410
-      cleaver.kick_22: 1550101487
-      cleaver.kick_23: -1561256843
-      cleaver.kick_24: -1668670214
-      cleaver.kick_25: -1919991738
+      cleaver.kick_11: 756161475
+      cleaver.kick_12: 951594944
+      cleaver.kick_13: 542931012
+      cleaver.kick_14: -1871452916
+      cleaver.kick_15: -591606174
+      cleaver.kick_16: -1643602736
+      cleaver.kick_17: 807273870
+      cleaver.kick_18: -585041661
+      cleaver.kick_19: 775198712
+      cleaver.kick_20: -1392939268
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: ReturningHeel_00
       rect:
         serializedVersion: 2
-        x: 1632
-        y: 1904
-        width: 380
-        height: 460
+        x: 626
+        y: 2
+        width: 190
+        height: 230
       alignment: 9
       pivot: {x: 0.66710526, y: 0.011847826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: ReturningHeel_01
       rect:
         serializedVersion: 2
-        x: 720
-        y: 1472
-        width: 424
-        height: 380
+        x: 2
+        y: 258
+        width: 212
+        height: 190
       alignment: 9
       pivot: {x: 0.6615566, y: 0.011710526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: ReturningHeel_02
       rect:
         serializedVersion: 2
-        x: 2336
-        y: 704
-        width: 432
-        height: 356
+        x: 788
+        y: 640
+        width: 222
+        height: 172
       alignment: 9
-      pivot: {x: 0.7002315, y: 0.018117977}
+      pivot: {x: 0.7128378, y: 0.01875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: ReturningHeel_03
       rect:
         serializedVersion: 2
-        x: 764
-        y: 348
-        width: 444
-        height: 344
+        x: 1014
+        y: 640
+        width: 228
+        height: 168
       alignment: 9
-      pivot: {x: 0.7128378, y: 0.01875}
+      pivot: {x: 0.73135966, y: 0.016220238}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: ReturningHeel_04
       rect:
         serializedVersion: 2
-        x: 2040
-        y: 356
-        width: 456
-        height: 336
+        x: 172
+        y: 824
+        width: 234
+        height: 164
       alignment: 9
-      pivot: {x: 0.73135966, y: 0.016220238}
+      pivot: {x: 0.75747865, y: 0.013567073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: ReturningHeel_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 468
-        height: 328
+        x: 752
+        y: 824
+        width: 236
+        height: 160
       alignment: 9
-      pivot: {x: 0.75747865, y: 0.013567073}
+      pivot: {x: 0.7934322, y: 0.01078125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: ReturningHeel_06
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 12
-        width: 472
-        height: 320
+        x: 800
+        y: 452
+        width: 236
+        height: 182
       alignment: 9
-      pivot: {x: 0.7934322, y: 0.01078125}
+      pivot: {x: 0.80614406, y: 0.012225275}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: ReturningHeel_07
       rect:
         serializedVersion: 2
-        x: 1212
-        y: 348
-        width: 480
-        height: 344
+        x: 642
+        y: 258
+        width: 226
+        height: 186
       alignment: 9
-      pivot: {x: 0.8072917, y: 0.012936046}
+      pivot: {x: 0.78207964, y: 0.009274193}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: ReturningHeel_08
       rect:
         serializedVersion: 2
-        x: 1596
-        y: 1072
-        width: 472
-        height: 364
+        x: 392
+        y: 258
+        width: 246
+        height: 188
       alignment: 9
-      pivot: {x: 0.80614406, y: 0.012225275}
+      pivot: {x: 0.65345526, y: 0.009175532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: ReturningHeel_09
       rect:
         serializedVersion: 2
-        x: 1988
-        y: 1480
-        width: 452
-        height: 372
+        x: 872
+        y: 258
+        width: 266
+        height: 184
       alignment: 9
-      pivot: {x: 0.78207964, y: 0.009274193}
+      pivot: {x: 0.51597744, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: ReturningHeel_10
       rect:
         serializedVersion: 2
-        x: 1492
-        y: 1476
-        width: 492
-        height: 376
+        x: 2
+        y: 452
+        width: 264
+        height: 184
       alignment: 9
-      pivot: {x: 0.65345526, y: 0.009175532}
+      pivot: {x: 0.5047349, y: 0.014809783}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: ReturningHeel_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1064
-        width: 520
-        height: 372
+        x: 270
+        y: 452
+        width: 262
+        height: 182
       alignment: 9
-      pivot: {x: 0.5644231, y: 0.009274193}
+      pivot: {x: 0.4971374, y: 0.009478022}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: ReturningHeel_12
       rect:
         serializedVersion: 2
-        x: 528
-        y: 1068
-        width: 532
-        height: 368
+        x: 536
+        y: 452
+        width: 260
+        height: 182
       alignment: 9
-      pivot: {x: 0.51597744, y: 0.009375}
+      pivot: {x: 0.4875, y: 0.012225275}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: ReturningHeel_13
       rect:
         serializedVersion: 2
-        x: 1064
-        y: 1068
-        width: 528
-        height: 368
+        x: 1040
+        y: 452
+        width: 248
+        height: 180
       alignment: 9
-      pivot: {x: 0.5047349, y: 0.014809783}
+      pivot: {x: 0.48487905, y: 0.0095833335}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: ReturningHeel_14
       rect:
         serializedVersion: 2
-        x: 2072
-        y: 1072
-        width: 524
-        height: 364
+        x: 2
+        y: 640
+        width: 238
+        height: 180
       alignment: 9
-      pivot: {x: 0.4971374, y: 0.009478022}
+      pivot: {x: 0.48634455, y: 0.017916666}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: ReturningHeel_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 696
-        width: 520
-        height: 364
+        x: 404
+        y: 640
+        width: 206
+        height: 178
       alignment: 9
-      pivot: {x: 0.4875, y: 0.012225275}
+      pivot: {x: 0.5303398, y: 0.009691011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,98 +480,10 @@ TextureImporter:
       name: ReturningHeel_16
       rect:
         serializedVersion: 2
-        x: 528
-        y: 696
-        width: 508
-        height: 364
-      alignment: 9
-      pivot: {x: 0.48720473, y: 0.0149725275}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5aa53c04526f3474ca5c2f695b772de3
-      internalID: 915479757
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ReturningHeel_17
-      rect:
-        serializedVersion: 2
-        x: 1040
-        y: 700
-        width: 496
-        height: 360
-      alignment: 9
-      pivot: {x: 0.48487905, y: 0.0095833335}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c694f74078a73754c8dfed25fbc4a9b9
-      internalID: -1208514776
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ReturningHeel_18
-      rect:
-        serializedVersion: 2
-        x: 1540
-        y: 700
-        width: 476
-        height: 360
-      alignment: 9
-      pivot: {x: 0.48634455, y: 0.017916666}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 86fb92ed9b8bb48438b40a465fa04041
-      internalID: 887806163
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ReturningHeel_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 336
-        width: 412
-        height: 356
-      alignment: 9
-      pivot: {x: 0.5303398, y: 0.009691011}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 409d85630abfe8048a13651c187fda82
-      internalID: 852324285
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ReturningHeel_20
-      rect:
-        serializedVersion: 2
-        x: 420
-        y: 344
-        width: 340
-        height: 348
+        x: 614
+        y: 640
+        width: 170
+        height: 174
       alignment: 9
       pivot: {x: 0.6073529, y: 0.012787356}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 113ae90860c9725409704b56893ed7b5
-      internalID: -708859557
+      spriteID: 972bdca115a55c94a8203ffc6dc03e5a
+      internalID: 146585792
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_21
+      name: ReturningHeel_17
       rect:
         serializedVersion: 2
-        x: 1696
-        y: 352
-        width: 340
-        height: 340
-      alignment: 9
-      pivot: {x: 0.55735296, y: 0.010147058}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ea14707073a3e514cad3b3b4548c610f
-      internalID: 1314634120
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ReturningHeel_22
-      rect:
-        serializedVersion: 2
-        x: 2500
-        y: 356
-        width: 332
-        height: 336
+        x: 2
+        y: 824
+        width: 166
+        height: 168
       alignment: 9
       pivot: {x: 0.5346386, y: 0.019196428}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f9869208683e90459566019605e0ea8
-      internalID: -864556558
+      spriteID: a93a2c36258e93245b51632cceb7adfc
+      internalID: 1717653469
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_23
+      name: ReturningHeel_18
       rect:
         serializedVersion: 2
-        x: 476
-        y: 4
-        width: 364
-        height: 328
+        x: 410
+        y: 824
+        width: 182
+        height: 164
       alignment: 9
       pivot: {x: 0.5837912, y: 0.019664634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ead43ecea0b997446be3edc4b96d5115
-      internalID: 489265225
+      spriteID: 25c78eda174a39843bb13e0d8ffac49d
+      internalID: -333539772
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_24
+      name: ReturningHeel_19
       rect:
         serializedVersion: 2
-        x: 1628
-        y: 20
-        width: 396
-        height: 312
+        x: 992
+        y: 824
+        width: 198
+        height: 156
       alignment: 9
       pivot: {x: 0.57954544, y: 0.011057693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4c5c339921f66014a9ad7863fa813c28
-      internalID: 45596939
+      spriteID: f71010637b44dfd4eb46e409cc840674
+      internalID: 640317326
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_25
+      name: ReturningHeel_20
       rect:
         serializedVersion: 2
-        x: 2028
-        y: 36
-        width: 392
-        height: 296
+        x: 1194
+        y: 824
+        width: 196
+        height: 148
       alignment: 9
       pivot: {x: 0.54209185, y: 0.011655405}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a139bfe99a4296640ac95c187dda4f49
-      internalID: 1644823364
+      spriteID: 8f18b78604c1bdf40a0d5bf730257952
+      internalID: -2041145989
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_26
+      name: ReturningHeel_21
       rect:
         serializedVersion: 2
-        x: 2424
-        y: 48
-        width: 332
-        height: 284
-      alignment: 9
-      pivot: {x: 0.43524095, y: 0.012147888}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 91eb6b8f96f524b40ae829d459c03258
-      internalID: -292953351
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ReturningHeel_27
-      rect:
-        serializedVersion: 2
-        x: 844
-        y: 4
-        width: 304
-        height: 328
+        x: 596
+        y: 824
+        width: 152
+        height: 164
       alignment: 9
       pivot: {x: 0.38651314, y: 0.010518293}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31a4680d38e60a7478a4d63c9265bcb8
-      internalID: -1201197266
+      spriteID: 55382ddd3feb8124a96e9c5c73d5cb99
+      internalID: -1594283369
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_28
+      name: ReturningHeel_22
       rect:
         serializedVersion: 2
-        x: 2020
-        y: 700
-        width: 312
-        height: 360
+        x: 244
+        y: 640
+        width: 156
+        height: 180
       alignment: 9
       pivot: {x: 0.44070512, y: 0.015138889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c88429af2588834bb670d08c3418edb
-      internalID: 315652149
+      spriteID: 59794feab71f3a84aa0391e2bdc12bf4
+      internalID: -230651405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_29
+      name: ReturningHeel_23
       rect:
         serializedVersion: 2
-        x: 1148
-        y: 1472
-        width: 340
-        height: 380
+        x: 218
+        y: 258
+        width: 170
+        height: 190
       alignment: 9
       pivot: {x: 0.52794117, y: 0.016973684}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ce379cbfc921284cad3fb1f21e85bd6
-      internalID: -1614145082
+      spriteID: c25a74b4a118a824dbe51c6cdc500c12
+      internalID: 961877370
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_30
+      name: ReturningHeel_24
       rect:
         serializedVersion: 2
-        x: 376
-        y: 1452
-        width: 340
-        height: 400
-      alignment: 9
-      pivot: {x: 0.5838235, y: 0.016125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3ee08887ff331d140833553e21e16cb7
-      internalID: 939577642
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ReturningHeel_31
-      rect:
-        serializedVersion: 2
-        x: 2412
-        y: 1952
-        width: 356
-        height: 412
+        x: 1208
+        y: 2
+        width: 178
+        height: 206
       alignment: 9
       pivot: {x: 0.61657304, y: 0.01565534}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6229823731523fa40869bcee48b219b6
-      internalID: 77061121
+      spriteID: 990d0ebac8cd0d54f8abde085c4bcd3b
+      internalID: -1966953673
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_32
+      name: ReturningHeel_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1440
-        width: 368
-        height: 412
+        x: 1020
+        y: 2
+        width: 184
+        height: 206
       alignment: 9
       pivot: {x: 0.6263587, y: 0.008373787}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31eaed63b17164b4ebaa4636ed30bc79
-      internalID: 1455819268
+      spriteID: 26ad452f7fc125b40aa3a68d9c0101c3
+      internalID: 648697788
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_33
+      name: ReturningHeel_26
       rect:
         serializedVersion: 2
-        x: 2016
-        y: 1936
-        width: 392
-        height: 428
+        x: 820
+        y: 2
+        width: 196
+        height: 214
       alignment: 9
       pivot: {x: 0.6007653, y: 0.008060748}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 09da9b059f2fa26448448ba9b3ddf99e
-      internalID: 1173967334
+      spriteID: f10016082b897ad4986e62bf167aedda
+      internalID: 2094159285
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_34
+      name: ReturningHeel_27
       rect:
         serializedVersion: 2
-        x: 1216
-        y: 1896
-        width: 412
-        height: 468
+        x: 416
+        y: 2
+        width: 206
+        height: 234
       alignment: 9
       pivot: {x: 0.58859223, y: 0.011645299}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: add5ce2ad00d8734b8ecd4ae58067846
-      internalID: -1202153411
+      spriteID: 929ab2d4ffae3a447bd70ce2a22fce5b
+      internalID: -92575877
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_35
+      name: ReturningHeel_28
       rect:
         serializedVersion: 2
-        x: 396
-        y: 1860
-        width: 388
-        height: 504
+        x: 2
+        y: 2
+        width: 194
+        height: 252
       alignment: 9
       pivot: {x: 0.65077317, y: 0.012797619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 854f1f08e83159444a9b7391e1b82c29
-      internalID: -353563636
+      spriteID: 37529712866a8724990e23aae2e6f005
+      internalID: -2006260468
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ReturningHeel_36
+      name: ReturningHeel_29
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1856
-        width: 388
-        height: 508
-      alignment: 9
-      pivot: {x: 0.6791237, y: 0.01269685}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e9f6328aadaf0e443a409eecc6c788f3
-      internalID: 2092290223
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ReturningHeel_37
-      rect:
-        serializedVersion: 2
-        x: 788
-        y: 1880
-        width: 424
-        height: 484
+        x: 200
+        y: 2
+        width: 212
+        height: 242
       alignment: 9
       pivot: {x: 0.6403302, y: 0.007128099}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,8 +778,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ad3ad618f2fc74047a1a88e0b2c840fe
-      internalID: -1692183283
+      spriteID: f3814caad97d0bc4782c9a92bc288775
+      internalID: -931187242
       vertices: []
       indices: 
       edges: []
@@ -977,28 +814,20 @@ TextureImporter:
       ReturningHeel_13: 1040224853
       ReturningHeel_14: 360246090
       ReturningHeel_15: 1604398425
-      ReturningHeel_16: 915479757
-      ReturningHeel_17: -1208514776
-      ReturningHeel_18: 887806163
-      ReturningHeel_19: 852324285
-      ReturningHeel_20: -708859557
-      ReturningHeel_21: 1314634120
-      ReturningHeel_22: -864556558
-      ReturningHeel_23: 489265225
-      ReturningHeel_24: 45596939
-      ReturningHeel_25: 1644823364
-      ReturningHeel_26: -292953351
-      ReturningHeel_27: -1201197266
-      ReturningHeel_28: 315652149
-      ReturningHeel_29: -1614145082
-      ReturningHeel_30: 939577642
-      ReturningHeel_31: 77061121
-      ReturningHeel_32: 1455819268
-      ReturningHeel_33: 1173967334
-      ReturningHeel_34: -1202153411
-      ReturningHeel_35: -353563636
-      ReturningHeel_36: 2092290223
-      ReturningHeel_37: -1692183283
+      ReturningHeel_16: 146585792
+      ReturningHeel_17: 1717653469
+      ReturningHeel_18: -333539772
+      ReturningHeel_19: 640317326
+      ReturningHeel_20: -2041145989
+      ReturningHeel_21: -1594283369
+      ReturningHeel_22: -230651405
+      ReturningHeel_23: 961877370
+      ReturningHeel_24: -1966953673
+      ReturningHeel_25: 648697788
+      ReturningHeel_26: 2094159285
+      ReturningHeel_27: -92575877
+      ReturningHeel_28: -2006260468
+      ReturningHeel_29: -931187242
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

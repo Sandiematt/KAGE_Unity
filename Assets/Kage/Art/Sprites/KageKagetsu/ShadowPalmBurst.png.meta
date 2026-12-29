@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: ShadowPalmBurst_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 868
-        width: 440
-        height: 472
+        x: 230
+        y: 2
+        width: 220
+        height: 236
       alignment: 9
       pivot: {x: 0.6, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: ShadowPalmBurst_01
       rect:
         serializedVersion: 2
-        x: 1780
-        y: 880
-        width: 436
-        height: 460
+        x: 898
+        y: 2
+        width: 218
+        height: 230
       alignment: 9
       pivot: {x: 0.5917431, y: 0.009130435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: ShadowPalmBurst_02
       rect:
         serializedVersion: 2
-        x: 2640
-        y: 888
-        width: 488
-        height: 452
+        x: 1120
+        y: 2
+        width: 244
+        height: 226
       alignment: 9
       pivot: {x: 0.6393443, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: ShadowPalmBurst_03
       rect:
         serializedVersion: 2
-        x: 416
-        y: 428
-        width: 484
-        height: 436
+        x: 1992
+        y: 2
+        width: 240
+        height: 218
       alignment: 9
-      pivot: {x: 0.61157024, y: 0.009633028}
+      pivot: {x: 0.60625, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: ShadowPalmBurst_04
       rect:
         serializedVersion: 2
-        x: 904
-        y: 428
-        width: 480
-        height: 436
+        x: 2236
+        y: 2
+        width: 238
+        height: 218
       alignment: 9
-      pivot: {x: 0.60625, y: 0.009633028}
+      pivot: {x: 0.60504204, y: 0.011926605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: ShadowPalmBurst_05
       rect:
         serializedVersion: 2
-        x: 1388
-        y: 428
-        width: 476
-        height: 436
+        x: 2
+        y: 242
+        width: 236
+        height: 218
       alignment: 9
-      pivot: {x: 0.60504204, y: 0.011926605}
+      pivot: {x: 0.5995763, y: 0.011926605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: ShadowPalmBurst_06
       rect:
         serializedVersion: 2
-        x: 1868
-        y: 428
-        width: 472
-        height: 436
+        x: 242
+        y: 242
+        width: 218
+        height: 214
       alignment: 9
-      pivot: {x: 0.5995763, y: 0.011926605}
+      pivot: {x: 0.57568806, y: 0.012149532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: ShadowPalmBurst_07
       rect:
         serializedVersion: 2
-        x: 2752
-        y: 436
-        width: 436
-        height: 428
+        x: 1060
+        y: 242
+        width: 188
+        height: 208
       alignment: 9
-      pivot: {x: 0.57568806, y: 0.012149532}
+      pivot: {x: 0.4973404, y: 0.010096154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: ShadowPalmBurst_08
       rect:
         serializedVersion: 2
-        x: 3600
-        y: 448
-        width: 384
-        height: 416
+        x: 1252
+        y: 242
+        width: 188
+        height: 208
       alignment: 9
-      pivot: {x: 0.5208333, y: 0.0076923077}
+      pivot: {x: 0.49202126, y: 0.010096154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: ShadowPalmBurst_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 376
-        height: 416
+        x: 1444
+        y: 242
+        width: 188
+        height: 208
       alignment: 9
-      pivot: {x: 0.4973404, y: 0.010096154}
+      pivot: {x: 0.49468085, y: 0.010096154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: ShadowPalmBurst_10
       rect:
         serializedVersion: 2
-        x: 384
-        y: 4
-        width: 376
-        height: 416
+        x: 1636
+        y: 242
+        width: 188
+        height: 208
       alignment: 9
-      pivot: {x: 0.49202126, y: 0.010096154}
+      pivot: {x: 0.4973404, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: ShadowPalmBurst_11
       rect:
         serializedVersion: 2
-        x: 764
-        y: 4
-        width: 376
-        height: 416
+        x: 866
+        y: 242
+        width: 190
+        height: 208
       alignment: 9
-      pivot: {x: 0.49468085, y: 0.010096154}
+      pivot: {x: 0.49736843, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: ShadowPalmBurst_12
       rect:
         serializedVersion: 2
-        x: 1144
-        y: 4
-        width: 376
-        height: 416
-      alignment: 9
-      pivot: {x: 0.4973404, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6364ea19e6a99c940acf436aebf7ef25
-      internalID: -1229333298
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ShadowPalmBurst_13
-      rect:
-        serializedVersion: 2
-        x: 1524
-        y: 4
-        width: 380
-        height: 416
-      alignment: 9
-      pivot: {x: 0.49736843, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e32f44eb9b14aac4e9238607d492d4c3
-      internalID: 1174263396
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ShadowPalmBurst_14
-      rect:
-        serializedVersion: 2
-        x: 1908
-        y: 4
-        width: 380
-        height: 416
-      alignment: 9
-      pivot: {x: 0.5, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4948ffeb23d60464b98d076928b30892
-      internalID: 1083266659
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ShadowPalmBurst_15
-      rect:
-        serializedVersion: 2
-        x: 2292
-        y: 4
-        width: 384
-        height: 416
+        x: 670
+        y: 242
+        width: 192
+        height: 208
       alignment: 9
       pivot: {x: 0.5026042, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 36f052c27a27ce34689900488a86d024
-      internalID: -1051580346
+      spriteID: 3ae45f098ff73954092d107800446e2f
+      internalID: 121268807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ShadowPalmBurst_16
+      name: ShadowPalmBurst_13
       rect:
         serializedVersion: 2
-        x: 2680
-        y: 8
-        width: 388
-        height: 412
+        x: 2032
+        y: 242
+        width: 194
+        height: 206
       alignment: 9
       pivot: {x: 0.52061856, y: 0.012621359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b7d818460e43c84b94080a0cfb211d4
-      internalID: -1912103727
+      spriteID: 641058c692ef2d145b34f51adb3455cf
+      internalID: 1987853643
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ShadowPalmBurst_17
+      name: ShadowPalmBurst_14
       rect:
         serializedVersion: 2
-        x: 3476
-        y: 12
-        width: 380
-        height: 408
+        x: 2230
+        y: 242
+        width: 190
+        height: 204
       alignment: 9
       pivot: {x: 0.5394737, y: 0.015196078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 60cbc59c70a1b4c4190b79c225fde8d4
-      internalID: -2147455738
+      spriteID: e24e34565381aad4bb0e5cb180ddb4f9
+      internalID: -1969463292
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ShadowPalmBurst_18
+      name: ShadowPalmBurst_15
       rect:
         serializedVersion: 2
-        x: 3072
-        y: 8
-        width: 400
-        height: 412
+        x: 1828
+        y: 242
+        width: 200
+        height: 206
       alignment: 9
       pivot: {x: 0.5975, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c8b2e1545e4aa5e4a89a8b6789602d4e
-      internalID: -1559577349
+      spriteID: 0ab9774b5152d64498c551e3e6cbac9d
+      internalID: 696901942
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ShadowPalmBurst_19
+      name: ShadowPalmBurst_16
       rect:
         serializedVersion: 2
-        x: 3192
-        y: 440
-        width: 404
-        height: 424
+        x: 464
+        y: 242
+        width: 202
+        height: 212
       alignment: 9
       pivot: {x: 0.6138614, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 036d1507a03827f458980f5b41544c5c
-      internalID: -1634600481
+      spriteID: f2d41ec57050da848862032c979b7ab6
+      internalID: 1341278997
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ShadowPalmBurst_20
+      name: ShadowPalmBurst_17
       rect:
         serializedVersion: 2
-        x: 2344
-        y: 432
-        width: 404
-        height: 432
-      alignment: 9
-      pivot: {x: 0.61633664, y: 0.0074074073}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f2cd0512f7655944f8b3853fe553ef66
-      internalID: 1653005529
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ShadowPalmBurst_21
-      rect:
-        serializedVersion: 2
-        x: 3544
-        y: 900
-        width: 408
-        height: 440
+        x: 1576
+        y: 2
+        width: 204
+        height: 220
       alignment: 9
       pivot: {x: 0.61764705, y: 0.009545455}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85a9a191290153b44875b2e437edf2fb
-      internalID: -314997923
+      spriteID: 2c479626c44a1b34ea012535e52849e5
+      internalID: -1338493906
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ShadowPalmBurst_22
+      name: ShadowPalmBurst_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 424
-        width: 408
-        height: 440
+        x: 1784
+        y: 2
+        width: 204
+        height: 220
       alignment: 9
       pivot: {x: 0.62009805, y: 0.011818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e88a54354217084089fa2667b5a2286
-      internalID: -640847961
+      spriteID: b1510e3b67c83f542a994577f8721376
+      internalID: 1765110596
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ShadowPalmBurst_23
+      name: ShadowPalmBurst_19
       rect:
         serializedVersion: 2
-        x: 3132
-        y: 896
-        width: 408
-        height: 444
+        x: 1368
+        y: 2
+        width: 204
+        height: 222
       alignment: 9
       pivot: {x: 0.622549, y: 0.0072072074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98134882cc6fd114aa70b9eac7de4256
-      internalID: 1159359999
+      spriteID: e200a413129dd5b4382931da7388023a
+      internalID: -1115439009
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ShadowPalmBurst_24
+      name: ShadowPalmBurst_20
       rect:
         serializedVersion: 2
-        x: 2220
-        y: 884
-        width: 416
-        height: 456
-      alignment: 9
-      pivot: {x: 0.6201923, y: 0.007017544}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c6d7281203aeba948ba7070766e6cbb2
-      internalID: 6523506
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ShadowPalmBurst_25
-      rect:
-        serializedVersion: 2
-        x: 1344
-        y: 872
-        width: 432
-        height: 468
+        x: 678
+        y: 2
+        width: 216
+        height: 234
       alignment: 9
       pivot: {x: 0.6087963, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f4a2482ad1222db4697e2daade45d056
-      internalID: 796688317
+      spriteID: c56bd82a7c07d2b479497aa634051ea7
+      internalID: 1687735131
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ShadowPalmBurst_26
+      name: ShadowPalmBurst_21
       rect:
         serializedVersion: 2
-        x: 448
-        y: 868
-        width: 440
-        height: 472
+        x: 454
+        y: 2
+        width: 220
+        height: 236
       alignment: 9
       pivot: {x: 0.61136365, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41d67b1d1b4389f49baf9b03106bec65
-      internalID: -613497751
+      spriteID: cdc3ec538b20f6746bbee59a770ed51c
+      internalID: -399423235
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ShadowPalmBurst_27
+      name: ShadowPalmBurst_22
       rect:
         serializedVersion: 2
-        x: 892
-        y: 868
-        width: 448
-        height: 472
+        x: 2
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.609375, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 558b504ae7e81a94cad30dcc63680415
-      internalID: -2028831691
+      spriteID: 89ea2129ad34a594ab0e2de54fbe4cc7
+      internalID: -2031719500
       vertices: []
       indices: 
       edges: []
@@ -753,22 +656,17 @@ TextureImporter:
       ShadowPalmBurst_09: 104677092
       ShadowPalmBurst_10: 747553561
       ShadowPalmBurst_11: -443830253
-      ShadowPalmBurst_12: -1229333298
-      ShadowPalmBurst_13: 1174263396
-      ShadowPalmBurst_14: 1083266659
-      ShadowPalmBurst_15: -1051580346
-      ShadowPalmBurst_16: -1912103727
-      ShadowPalmBurst_17: -2147455738
-      ShadowPalmBurst_18: -1559577349
-      ShadowPalmBurst_19: -1634600481
-      ShadowPalmBurst_20: 1653005529
-      ShadowPalmBurst_21: -314997923
-      ShadowPalmBurst_22: -640847961
-      ShadowPalmBurst_23: 1159359999
-      ShadowPalmBurst_24: 6523506
-      ShadowPalmBurst_25: 796688317
-      ShadowPalmBurst_26: -613497751
-      ShadowPalmBurst_27: -2028831691
+      ShadowPalmBurst_12: 121268807
+      ShadowPalmBurst_13: 1987853643
+      ShadowPalmBurst_14: -1969463292
+      ShadowPalmBurst_15: 696901942
+      ShadowPalmBurst_16: 1341278997
+      ShadowPalmBurst_17: -1338493906
+      ShadowPalmBurst_18: 1765110596
+      ShadowPalmBurst_19: -1115439009
+      ShadowPalmBurst_20: 1687735131
+      ShadowPalmBurst_21: -399423235
+      ShadowPalmBurst_22: -2031719500
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

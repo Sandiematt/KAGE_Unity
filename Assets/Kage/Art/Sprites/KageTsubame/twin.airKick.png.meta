@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: twin.airKick_00
       rect:
         serializedVersion: 2
-        x: 1708
-        y: 1500
-        width: 404
-        height: 388
+        x: 844
+        y: 224
+        width: 202
+        height: 194
       alignment: 9
       pivot: {x: 0.58539605, y: 0.0140463915}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: twin.airKick_01
       rect:
         serializedVersion: 2
-        x: 1660
-        y: 348
-        width: 400
-        height: 356
+        x: 278
+        y: 618
+        width: 200
+        height: 178
       alignment: 9
       pivot: {x: 0.74125, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: twin.airKick_02
       rect:
         serializedVersion: 2
-        x: 420
-        y: 20
-        width: 412
-        height: 304
+        x: 692
+        y: 618
+        width: 206
+        height: 152
       alignment: 9
       pivot: {x: 0.78519416, y: 0.011348684}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: twin.airKick_03
       rect:
         serializedVersion: 2
-        x: 836
-        y: 20
-        width: 416
-        height: 304
+        x: 2
+        y: 618
+        width: 272
+        height: 184
       alignment: 9
-      pivot: {x: 0.7800481, y: 0.011348684}
+      pivot: {x: 0.66268384, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: twin.airKick_04
       rect:
         serializedVersion: 2
-        x: 1112
-        y: 336
-        width: 544
-        height: 368
+        x: 844
+        y: 424
+        width: 274
+        height: 186
       alignment: 9
-      pivot: {x: 0.66268384, y: 0.009375}
+      pivot: {x: 0.66149634, y: 0.009274193}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: twin.airKick_05
       rect:
         serializedVersion: 2
-        x: 560
-        y: 332
-        width: 548
-        height: 372
+        x: 564
+        y: 424
+        width: 276
+        height: 188
       alignment: 9
-      pivot: {x: 0.66149634, y: 0.009274193}
+      pivot: {x: 0.66032606, y: 0.011835107}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: twin.airKick_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 328
-        width: 552
-        height: 376
+        x: 284
+        y: 424
+        width: 276
+        height: 190
       alignment: 9
-      pivot: {x: 0.66032606, y: 0.011835107}
+      pivot: {x: 0.6621377, y: 0.016973684}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: twin.airKick_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 708
-        width: 552
-        height: 380
+        x: 2
+        y: 424
+        width: 278
+        height: 190
       alignment: 9
-      pivot: {x: 0.6621377, y: 0.016973684}
+      pivot: {x: 0.6609712, y: 0.009078948}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: twin.airKick_08
       rect:
         serializedVersion: 2
-        x: 560
-        y: 708
-        width: 556
-        height: 380
+        x: 1050
+        y: 224
+        width: 278
+        height: 192
       alignment: 9
-      pivot: {x: 0.65917265, y: 0.014342105}
+      pivot: {x: 0.6627698, y: 0.011588542}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: twin.airKick_09
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 708
-        width: 556
-        height: 380
+        x: 288
+        y: 224
+        width: 280
+        height: 194
       alignment: 9
-      pivot: {x: 0.6609712, y: 0.009078948}
+      pivot: {x: 0.66160715, y: 0.011469072}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,54 +348,10 @@ TextureImporter:
       name: twin.airKick_10
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 1096
-        width: 556
-        height: 384
-      alignment: 9
-      pivot: {x: 0.6627698, y: 0.011588542}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e3940ab5d7f71be47b8a611c641ee1fa
-      internalID: -63930674
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airKick_11
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1092
-        width: 560
-        height: 388
-      alignment: 9
-      pivot: {x: 0.66160715, y: 0.011469072}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6822621b7f2fe434ebe2717e91832002
-      internalID: -1121025914
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airKick_12
-      rect:
-        serializedVersion: 2
-        x: 1140
-        y: 1496
-        width: 564
-        height: 392
+        x: 2
+        y: 224
+        width: 282
+        height: 196
       alignment: 9
       pivot: {x: 0.660461, y: 0.011352041}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3da993608d8329429566ac2cb64725c
-      internalID: 839401668
+      spriteID: 05f2b46da87d7774a8f0163d56d668d8
+      internalID: 41574429
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airKick_13
+      name: twin.airKick_11
       rect:
         serializedVersion: 2
-        x: 572
-        y: 1492
-        width: 564
-        height: 396
+        x: 1034
+        y: 2
+        width: 282
+        height: 198
       alignment: 9
       pivot: {x: 0.66400707, y: 0.008712121}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6f46eab55fe4ae4b9a8f9f8083f1e16
-      internalID: -1507738096
+      spriteID: c87fbfba2ed39a046b1460d3d0893a33
+      internalID: -1105565923
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airKick_14
+      name: twin.airKick_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1484
-        width: 564
-        height: 404
-      alignment: 9
-      pivot: {x: 0.6657801, y: 0.011014852}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b60d65955882f5c4a81bd74b4b8ed96e
-      internalID: 1631996796
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airKick_15
-      rect:
-        serializedVersion: 2
-        x: 1480
-        y: 1916
-        width: 568
-        height: 412
+        x: 746
+        y: 2
+        width: 284
+        height: 206
       alignment: 9
       pivot: {x: 0.66461265, y: 0.01565534}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f5ae6c64bb968b4882bf097580019f2
-      internalID: -889363258
+      spriteID: 823e2a1faf01f1e4e9dc56a1707b6622
+      internalID: 1190149827
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airKick_16
+      name: twin.airKick_13
       rect:
         serializedVersion: 2
-        x: 908
-        y: 1912
-        width: 568
-        height: 416
+        x: 458
+        y: 2
+        width: 284
+        height: 208
       alignment: 9
       pivot: {x: 0.66637325, y: 0.013100961}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95e63ca8dc95d794594c58da23b8a677
-      internalID: 396997419
+      spriteID: 51fea187cc0dd994fb29e158c91e5040
+      internalID: -293273262
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airKick_17
+      name: twin.airKick_14
       rect:
         serializedVersion: 2
-        x: 568
-        y: 1092
-        width: 536
-        height: 388
+        x: 572
+        y: 224
+        width: 268
+        height: 194
       alignment: 9
       pivot: {x: 0.67630595, y: 0.016623711}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c6034b2f51b1dcf4d83e8df120fa9e6b
-      internalID: 1753345658
+      spriteID: d9851dcd3ef5ff1458768763c79aa282
+      internalID: -302457193
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airKick_18
+      name: twin.airKick_15
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 52
-        width: 476
-        height: 272
+        x: 902
+        y: 618
+        width: 238
+        height: 136
       alignment: 9
       pivot: {x: 0.7090336, y: 0.020036764}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 306071f890d80e941afca5b22a83776e
-      internalID: -11885783
+      spriteID: aa1c8d748355b8548a265535879868c8
+      internalID: -2079257782
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airKick_19
+      name: twin.airKick_16
       rect:
         serializedVersion: 2
-        x: 1736
-        y: 60
-        width: 372
-        height: 264
+        x: 1144
+        y: 618
+        width: 186
+        height: 132
       alignment: 9
       pivot: {x: 0.48790324, y: 0.0092803035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 11ce9721c0b694447823605ac2a81e9a
-      internalID: -1809533314
+      spriteID: df2afc67e97498f438d912b5eeba2828
+      internalID: -102676778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airKick_20
+      name: twin.airKick_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 412
-        height: 320
+        x: 482
+        y: 618
+        width: 206
+        height: 160
       alignment: 9
       pivot: {x: 0.4648058, y: 0.02015625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 42d7c1802c006c746ab936970fe37f9a
-      internalID: -1354904408
+      spriteID: ef15a9654044d784f87914a0e7ee6577
+      internalID: 1586532495
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airKick_21
+      name: twin.airKick_18
       rect:
         serializedVersion: 2
-        x: 1668
-        y: 1096
-        width: 452
-        height: 384
-      alignment: 9
-      pivot: {x: 0.49225664, y: 0.011588542}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 631a6c948379c39469dda9ed0b07fe52
-      internalID: 665744328
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.airKick_22
-      rect:
-        serializedVersion: 2
-        x: 452
-        y: 1908
-        width: 452
-        height: 420
+        x: 228
+        y: 2
+        width: 226
+        height: 210
       alignment: 9
       pivot: {x: 0.51216817, y: 0.015357143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31f4ec35b981870459c806720ffe68fd
-      internalID: 270088229
+      spriteID: b955dda9bbbc1d041bd281d53ecc6808
+      internalID: 650470274
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.airKick_23
+      name: twin.airKick_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1892
-        width: 444
-        height: 436
+        x: 2
+        y: 2
+        width: 222
+        height: 218
       alignment: 9
       pivot: {x: 0.5146396, y: 0.007912844}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 04e232249f0b54e43ac30e27b6f22156
-      internalID: -813866779
+      spriteID: 17785d5f7ec8e9549ae7e65191905155
+      internalID: -179048730
       vertices: []
       indices: 
       edges: []
@@ -663,20 +588,16 @@ TextureImporter:
       twin.airKick_07: -27502582
       twin.airKick_08: 956544226
       twin.airKick_09: 1077567530
-      twin.airKick_10: -63930674
-      twin.airKick_11: -1121025914
-      twin.airKick_12: 839401668
-      twin.airKick_13: -1507738096
-      twin.airKick_14: 1631996796
-      twin.airKick_15: -889363258
-      twin.airKick_16: 396997419
-      twin.airKick_17: 1753345658
-      twin.airKick_18: -11885783
-      twin.airKick_19: -1809533314
-      twin.airKick_20: -1354904408
-      twin.airKick_21: 665744328
-      twin.airKick_22: 270088229
-      twin.airKick_23: -813866779
+      twin.airKick_10: 41574429
+      twin.airKick_11: -1105565923
+      twin.airKick_12: 1190149827
+      twin.airKick_13: -293273262
+      twin.airKick_14: -302457193
+      twin.airKick_15: -2079257782
+      twin.airKick_16: -102676778
+      twin.airKick_17: 1586532495
+      twin.airKick_18: 650470274
+      twin.airKick_19: -179048730
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

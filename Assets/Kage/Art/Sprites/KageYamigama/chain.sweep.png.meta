@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.sweep_00
       rect:
         serializedVersion: 2
-        x: 424
-        y: 460
-        width: 420
-        height: 508
+        x: 2
+        y: 262
+        width: 210
+        height: 254
       alignment: 9
       pivot: {x: 0.58809525, y: 0.006496063}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.sweep_01
       rect:
         serializedVersion: 2
-        x: 848
-        y: 464
-        width: 404
-        height: 504
+        x: 2
+        y: 776
+        width: 202
+        height: 252
       alignment: 9
       pivot: {x: 0.5866337, y: 0.010515873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.sweep_02
       rect:
         serializedVersion: 2
-        x: 3348
-        y: 516
-        width: 376
-        height: 452
+        x: 2
+        y: 1764
+        width: 188
+        height: 226
       alignment: 9
       pivot: {x: 0.62765956, y: 0.0139380535}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: chain.sweep_03
       rect:
         serializedVersion: 2
-        x: 396
-        y: 8
-        width: 392
-        height: 444
+        x: 2
+        y: 2882
+        width: 202
+        height: 210
       alignment: 9
-      pivot: {x: 0.55867344, y: 0.009684685}
+      pivot: {x: 0.490099, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: chain.sweep_04
       rect:
         serializedVersion: 2
-        x: 1984
-        y: 32
-        width: 404
-        height: 420
+        x: 2
+        y: 3096
+        width: 204
+        height: 208
       alignment: 9
-      pivot: {x: 0.490099, y: 0.015}
+      pivot: {x: 0.44607842, y: 0.010336539}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: chain.sweep_05
       rect:
         serializedVersion: 2
-        x: 2740
-        y: 36
-        width: 408
-        height: 416
+        x: 2
+        y: 3308
+        width: 194
+        height: 208
       alignment: 9
-      pivot: {x: 0.44607842, y: 0.010336539}
+      pivot: {x: 0.43814433, y: 0.015144231}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: chain.sweep_06
       rect:
         serializedVersion: 2
-        x: 3152
-        y: 36
-        width: 388
-        height: 416
+        x: 2
+        y: 3520
+        width: 174
+        height: 206
       alignment: 9
-      pivot: {x: 0.43814433, y: 0.015144231}
+      pivot: {x: 0.46551725, y: 0.0080097085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: chain.sweep_07
       rect:
         serializedVersion: 2
-        x: 3544
-        y: 40
-        width: 348
-        height: 412
+        x: 2
+        y: 2666
+        width: 186
+        height: 212
       alignment: 9
-      pivot: {x: 0.46551725, y: 0.0080097085}
+      pivot: {x: 0.44354838, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,54 +304,10 @@ TextureImporter:
       name: chain.sweep_08
       rect:
         serializedVersion: 2
-        x: 2392
-        y: 32
-        width: 344
-        height: 420
-      alignment: 9
-      pivot: {x: 0.46802327, y: 0.015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 93876109ef0350440abf6ebcd0099f37
-      internalID: -1081947522
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.sweep_09
-      rect:
-        serializedVersion: 2
-        x: 1608
-        y: 28
-        width: 372
-        height: 424
-      alignment: 9
-      pivot: {x: 0.44354838, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9fa46f50861ea2a44a6a8e4947ad58a3
-      internalID: 803142045
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.sweep_10
-      rect:
-        serializedVersion: 2
-        x: 1200
-        y: 24
-        width: 404
-        height: 428
+        x: 2
+        y: 2448
+        width: 202
+        height: 214
       alignment: 9
       pivot: {x: 0.41584158, y: 0.012383178}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,20 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3011651d86f32d74aabe1e5c9e0956ad
-      internalID: -1672047876
+      spriteID: f900e8313a0d4b1478c6dcf440433027
+      internalID: -2085030129
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.sweep_11
+      name: chain.sweep_09
       rect:
         serializedVersion: 2
-        x: 792
-        y: 8
-        width: 404
-        height: 444
+        x: 2
+        y: 2222
+        width: 202
+        height: 222
       alignment: 9
       pivot: {x: 0.41584158, y: 0.009684685}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b1ce4683f16b8247be665dc5e070aff
-      internalID: -2004793310
+      spriteID: d1b79c291fe2f7742baa33c851aa5718
+      internalID: 1666606855
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.sweep_12
+      name: chain.sweep_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 388
-        height: 448
+        x: 2
+        y: 1994
+        width: 194
+        height: 224
       alignment: 9
       pivot: {x: 0.4716495, y: 0.011830357}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: afe0dd6f06d5d3f48a9eccae8331e9b4
-      internalID: -2130976734
+      spriteID: b48807317c59ead4ab752741c7a70f44
+      internalID: 1449817430
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.sweep_13
+      name: chain.sweep_11
       rect:
         serializedVersion: 2
-        x: 1684
-        y: 480
-        width: 388
-        height: 488
+        x: 2
+        y: 1032
+        width: 194
+        height: 244
       alignment: 9
       pivot: {x: 0.5103093, y: 0.010860655}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f6138fcd5a2c3c047b7621dd41b6b7cb
-      internalID: 1477651377
+      spriteID: 68e5f780ac984a045813185ad3082e99
+      internalID: 202340672
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.sweep_14
+      name: chain.sweep_12
       rect:
         serializedVersion: 2
-        x: 2940
-        y: 496
-        width: 404
-        height: 472
+        x: 2
+        y: 1524
+        width: 202
+        height: 236
       alignment: 9
       pivot: {x: 0.52970296, y: 0.011228814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d63ea32d790dde4eb19ac00b48de2fe
-      internalID: -754031276
+      spriteID: 1ea1ed752058a1946a4b37535986d9f0
+      internalID: 1114140756
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.sweep_15
+      name: chain.sweep_13
       rect:
         serializedVersion: 2
-        x: 2512
-        y: 488
-        width: 424
-        height: 480
+        x: 2
+        y: 1280
+        width: 212
+        height: 240
       alignment: 9
       pivot: {x: 0.5613208, y: 0.011041666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98c8301118eb2c5449f16f714c5655ff
-      internalID: 1278407412
+      spriteID: 59c069f213e660142b8b874198c0af1e
+      internalID: -1800980125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.sweep_16
+      name: chain.sweep_14
       rect:
         serializedVersion: 2
-        x: 2076
-        y: 480
-        width: 432
-        height: 488
-      alignment: 9
-      pivot: {x: 0.5810185, y: 0.006762295}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d9a8e90fa9b6f3d4ba126e6cb4e0cef5
-      internalID: -1616761865
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.sweep_17
-      rect:
-        serializedVersion: 2
-        x: 1256
-        y: 464
-        width: 424
-        height: 504
+        x: 2
+        y: 520
+        width: 212
+        height: 252
       alignment: 9
       pivot: {x: 0.5872642, y: 0.008531746}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b56ebd19a7a6f04aa6766201f989056
-      internalID: -1423174297
+      spriteID: 3b796ddf91d47c74b89c0104938b34ee
+      internalID: -1180747488
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.sweep_18
+      name: chain.sweep_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 456
-        width: 416
-        height: 512
+        x: 2
+        y: 2
+        width: 208
+        height: 256
       alignment: 9
       pivot: {x: 0.59375, y: 0.0064453124}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,8 +470,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 183435c4ded134946ab394af3c88ade4
-      internalID: -425692723
+      spriteID: 1fbd0250c6cc51040918bb9157a63125
+      internalID: -1507354148
       vertices: []
       indices: 
       edges: []
@@ -551,17 +498,14 @@ TextureImporter:
       chain.sweep_05: 784096741
       chain.sweep_06: 1645660080
       chain.sweep_07: 744685081
-      chain.sweep_08: -1081947522
-      chain.sweep_09: 803142045
-      chain.sweep_10: -1672047876
-      chain.sweep_11: -2004793310
-      chain.sweep_12: -2130976734
-      chain.sweep_13: 1477651377
-      chain.sweep_14: -754031276
-      chain.sweep_15: 1278407412
-      chain.sweep_16: -1616761865
-      chain.sweep_17: -1423174297
-      chain.sweep_18: -425692723
+      chain.sweep_08: -2085030129
+      chain.sweep_09: 1666606855
+      chain.sweep_10: 1449817430
+      chain.sweep_11: 202340672
+      chain.sweep_12: 1114140756
+      chain.sweep_13: -1800980125
+      chain.sweep_14: -1180747488
+      chain.sweep_15: -1507354148
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

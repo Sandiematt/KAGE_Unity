@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.pushKick_00
       rect:
         serializedVersion: 2
-        x: 6856
-        y: 28
-        width: 456
-        height: 496
+        x: 3456
+        y: 2
+        width: 228
+        height: 248
       alignment: 9
       pivot: {x: 0.6798246, y: 0.010685484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.pushKick_01
       rect:
         serializedVersion: 2
-        x: 4472
-        y: 12
-        width: 524
-        height: 512
+        x: 2534
+        y: 2
+        width: 262
+        height: 256
       alignment: 9
       pivot: {x: 0.5706107, y: 0.010351563}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.pushKick_02
       rect:
         serializedVersion: 2
-        x: 5000
-        y: 12
-        width: 552
-        height: 512
+        x: 2254
+        y: 2
+        width: 276
+        height: 256
       alignment: 9
       pivot: {x: 0.5362319, y: 0.008398438}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: chain.pushKick_03
       rect:
         serializedVersion: 2
-        x: 1504
-        y: 8
-        width: 568
-        height: 516
+        x: 758
+        y: 2
+        width: 284
+        height: 258
       alignment: 9
       pivot: {x: 0.5422535, y: 0.010271318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: chain.pushKick_04
       rect:
         serializedVersion: 2
-        x: 2076
-        y: 8
-        width: 564
-        height: 516
+        x: 1046
+        y: 2
+        width: 282
+        height: 258
       alignment: 9
       pivot: {x: 0.54432625, y: 0.010271318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: chain.pushKick_05
       rect:
         serializedVersion: 2
-        x: 2644
-        y: 8
-        width: 560
-        height: 516
+        x: 1332
+        y: 2
+        width: 280
+        height: 258
       alignment: 9
       pivot: {x: 0.54464287, y: 0.006395349}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: chain.pushKick_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 536
-        height: 520
+        x: 2
+        y: 2
+        width: 268
+        height: 260
       alignment: 9
       pivot: {x: 0.5578358, y: 0.010192308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: chain.pushKick_07
       rect:
         serializedVersion: 2
-        x: 544
-        y: 4
-        width: 500
-        height: 520
+        x: 274
+        y: 2
+        width: 250
+        height: 260
       alignment: 9
       pivot: {x: 0.58, y: 0.006346154}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,8 +294,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b38964324683c347bd17f79888cf8d8
-      internalID: 1737209170
+      spriteID: 1e72a7d919d911f4db4c8130e75b1ad6
+      internalID: 1998239427
       vertices: []
       indices: 
       edges: []
@@ -291,10 +304,10 @@ TextureImporter:
       name: chain.pushKick_08
       rect:
         serializedVersion: 2
-        x: 1048
-        y: 4
-        width: 452
-        height: 520
+        x: 528
+        y: 2
+        width: 226
+        height: 260
       alignment: 9
       pivot: {x: 0.6238938, y: 0.008269231}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,8 +316,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93e0f9cadab009e4aa1cafd2da2040b3
-      internalID: -461667017
+      spriteID: 6832b20c4acf4ce44826001d2522fc4c
+      internalID: 1695341308
       vertices: []
       indices: 
       edges: []
@@ -313,10 +326,10 @@ TextureImporter:
       name: chain.pushKick_09
       rect:
         serializedVersion: 2
-        x: 3208
-        y: 8
-        width: 420
-        height: 516
+        x: 1616
+        y: 2
+        width: 210
+        height: 258
       alignment: 9
       pivot: {x: 0.6666667, y: 0.006395349}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,8 +338,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d43e4fa3b32590246baf3acc0f1fa45e
-      internalID: -2133766372
+      spriteID: 4d04372f0e8400b4f89863c9550dea1d
+      internalID: 686236490
       vertices: []
       indices: 
       edges: []
@@ -335,10 +348,10 @@ TextureImporter:
       name: chain.pushKick_10
       rect:
         serializedVersion: 2
-        x: 5556
-        y: 12
-        width: 428
-        height: 512
+        x: 2800
+        y: 2
+        width: 214
+        height: 256
       alignment: 9
       pivot: {x: 0.6635514, y: 0.008398438}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,8 +360,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a7a18e7ba1e16de4094faea448ebb717
-      internalID: -287592388
+      spriteID: a8598144dd28ccb4a8ebd20ec7e28c40
+      internalID: 843501689
       vertices: []
       indices: 
       edges: []
@@ -357,10 +370,10 @@ TextureImporter:
       name: chain.pushKick_11
       rect:
         serializedVersion: 2
-        x: 5988
-        y: 16
-        width: 436
-        height: 508
+        x: 3018
+        y: 2
+        width: 218
+        height: 254
       alignment: 9
       pivot: {x: 0.6330275, y: 0.008464567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,8 +382,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a487250a78411b438a70e96a92f5e3e
-      internalID: -1802382154
+      spriteID: 2ccf00a16c2b02e41afacc9ac69d5e5c
+      internalID: 250695301
       vertices: []
       indices: 
       edges: []
@@ -379,10 +392,10 @@ TextureImporter:
       name: chain.pushKick_12
       rect:
         serializedVersion: 2
-        x: 6428
-        y: 16
-        width: 424
-        height: 508
+        x: 3240
+        y: 2
+        width: 212
+        height: 254
       alignment: 9
       pivot: {x: 0.625, y: 0.006496063}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,8 +404,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e46aab0a0f5a4be42856843ae4f98b80
-      internalID: 437441042
+      spriteID: 046835fb6b01bf944b3aa1d0ae2af6a0
+      internalID: -124875608
       vertices: []
       indices: 
       edges: []
@@ -401,10 +414,10 @@ TextureImporter:
       name: chain.pushKick_13
       rect:
         serializedVersion: 2
-        x: 3632
-        y: 8
-        width: 420
-        height: 516
+        x: 1830
+        y: 2
+        width: 210
+        height: 258
       alignment: 9
       pivot: {x: 0.61190474, y: 0.012209303}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,8 +426,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5fcf6c1d65a3ec54e89812a1e1294750
-      internalID: 1344949615
+      spriteID: 714f69fdbaf015f47b7051ae7ed85db4
+      internalID: 814232364
       vertices: []
       indices: 
       edges: []
@@ -423,10 +436,10 @@ TextureImporter:
       name: chain.pushKick_14
       rect:
         serializedVersion: 2
-        x: 4056
-        y: 8
-        width: 412
-        height: 516
+        x: 2044
+        y: 2
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.6043689, y: 0.010271318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,8 +448,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0711c641a50a024cbd5a0eed92289e4
-      internalID: 1871750547
+      spriteID: 9161d133e86e2ac4181db2c7990f884a
+      internalID: -568474897
       vertices: []
       indices: 
       edges: []
@@ -462,14 +475,14 @@ TextureImporter:
       chain.pushKick_04: -800494997
       chain.pushKick_05: 1949858212
       chain.pushKick_06: 2104245790
-      chain.pushKick_07: 1737209170
-      chain.pushKick_08: -461667017
-      chain.pushKick_09: -2133766372
-      chain.pushKick_10: -287592388
-      chain.pushKick_11: -1802382154
-      chain.pushKick_12: 437441042
-      chain.pushKick_13: 1344949615
-      chain.pushKick_14: 1871750547
+      chain.pushKick_07: 1998239427
+      chain.pushKick_08: 1695341308
+      chain.pushKick_09: 686236490
+      chain.pushKick_10: 843501689
+      chain.pushKick_11: 250695301
+      chain.pushKick_12: -124875608
+      chain.pushKick_13: 814232364
+      chain.pushKick_14: -568474897
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

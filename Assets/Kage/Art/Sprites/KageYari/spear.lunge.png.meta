@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: spear.lunge_00
       rect:
         serializedVersion: 2
-        x: 2972
-        y: 1344
-        width: 480
-        height: 488
+        x: 1250
+        y: 2
+        width: 240
+        height: 244
       alignment: 9
       pivot: {x: 0.5541667, y: 0.010860655}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: spear.lunge_01
       rect:
         serializedVersion: 2
-        x: 4752
-        y: 1388
-        width: 496
-        height: 444
+        x: 1842
+        y: 2
+        width: 248
+        height: 222
       alignment: 9
       pivot: {x: 0.49395162, y: 0.009684685}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: spear.lunge_02
       rect:
         serializedVersion: 2
-        x: 3148
-        y: 876
-        width: 516
-        height: 432
+        x: 2390
+        y: 266
+        width: 262
+        height: 214
       alignment: 9
-      pivot: {x: 0.5155039, y: 0.009953704}
+      pivot: {x: 0.54198474, y: 0.0077102804}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: spear.lunge_03
       rect:
         serializedVersion: 2
-        x: 4396
-        y: 880
-        width: 524
-        height: 428
+        x: 2656
+        y: 266
+        width: 262
+        height: 214
       alignment: 9
-      pivot: {x: 0.54198474, y: 0.0077102804}
+      pivot: {x: 0.5591603, y: 0.012383178}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: spear.lunge_04
       rect:
         serializedVersion: 2
-        x: 4924
-        y: 880
-        width: 524
-        height: 428
+        x: 2
+        y: 488
+        width: 262
+        height: 214
       alignment: 9
-      pivot: {x: 0.5591603, y: 0.012383178}
+      pivot: {x: 0.5648855, y: 0.012383178}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: spear.lunge_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 436
-        width: 524
-        height: 428
+        x: 268
+        y: 488
+        width: 262
+        height: 214
       alignment: 9
-      pivot: {x: 0.5648855, y: 0.012383178}
+      pivot: {x: 0.5687023, y: 0.010046729}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: spear.lunge_06
       rect:
         serializedVersion: 2
-        x: 532
-        y: 436
-        width: 524
-        height: 428
+        x: 534
+        y: 488
+        width: 262
+        height: 214
       alignment: 9
-      pivot: {x: 0.5687023, y: 0.010046729}
+      pivot: {x: 0.57824427, y: 0.010046729}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: spear.lunge_07
       rect:
         serializedVersion: 2
-        x: 1060
-        y: 436
-        width: 524
-        height: 428
+        x: 2466
+        y: 488
+        width: 304
+        height: 178
       alignment: 9
-      pivot: {x: 0.57251906, y: 0.010046729}
+      pivot: {x: 0.38157895, y: 0.012078651}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: spear.lunge_08
       rect:
         serializedVersion: 2
-        x: 1588
-        y: 436
-        width: 524
-        height: 428
+        x: 2484
+        y: 2
+        width: 402
+        height: 218
       alignment: 9
-      pivot: {x: 0.57824427, y: 0.010046729}
+      pivot: {x: 0.33955225, y: 0.012155963}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: spear.lunge_09
       rect:
         serializedVersion: 2
-        x: 4956
-        y: 76
-        width: 608
-        height: 356
+        x: 1982
+        y: 266
+        width: 404
+        height: 214
       alignment: 9
-      pivot: {x: 0.38157895, y: 0.012078651}
+      pivot: {x: 0.3490099, y: 0.010046729}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: spear.lunge_10
       rect:
         serializedVersion: 2
-        x: 780
-        y: 872
-        width: 804
-        height: 436
+        x: 1218
+        y: 488
+        width: 412
+        height: 212
       alignment: 9
-      pivot: {x: 0.33955225, y: 0.012155963}
+      pivot: {x: 0.36286408, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: spear.lunge_11
       rect:
         serializedVersion: 2
-        x: 2116
-        y: 436
-        width: 808
-        height: 428
+        x: 1634
+        y: 488
+        width: 412
+        height: 212
       alignment: 9
-      pivot: {x: 0.3490099, y: 0.010046729}
+      pivot: {x: 0.36529127, y: 0.01014151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: spear.lunge_12
       rect:
         serializedVersion: 2
-        x: 820
-        y: 8
-        width: 816
-        height: 424
+        x: 2050
+        y: 488
+        width: 412
+        height: 212
       alignment: 9
-      pivot: {x: 0.35784313, y: 0.0125}
+      pivot: {x: 0.36650485, y: 0.01014151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: spear.lunge_13
       rect:
         serializedVersion: 2
-        x: 1640
-        y: 8
-        width: 824
-        height: 424
+        x: 800
+        y: 488
+        width: 414
+        height: 212
       alignment: 9
-      pivot: {x: 0.36286408, y: 0.0125}
+      pivot: {x: 0.36714977, y: 0.007783019}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,98 +436,10 @@ TextureImporter:
       name: spear.lunge_14
       rect:
         serializedVersion: 2
-        x: 2468
-        y: 8
-        width: 824
-        height: 424
-      alignment: 9
-      pivot: {x: 0.36529127, y: 0.01014151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cefa46a274af71f438273d3598cefeed
-      internalID: -140422715
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.lunge_15
-      rect:
-        serializedVersion: 2
-        x: 3296
-        y: 8
-        width: 824
-        height: 424
-      alignment: 9
-      pivot: {x: 0.36650485, y: 0.01014151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e8ea92cf289ad4f4ea8fe251b3c90dd7
-      internalID: 1853624377
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.lunge_16
-      rect:
-        serializedVersion: 2
-        x: 4124
-        y: 8
-        width: 828
-        height: 424
-      alignment: 9
-      pivot: {x: 0.36714977, y: 0.007783019}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e52bcab4aa98eee48a3f8aff23f8722e
-      internalID: 677170678
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.lunge_17
-      rect:
-        serializedVersion: 2
-        x: 2928
-        y: 436
-        width: 828
-        height: 428
-      alignment: 9
-      pivot: {x: 0.36594203, y: 0.014719626}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ee50469c8f5353e4e87670159a636d8a
-      internalID: -2039698415
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.lunge_18
-      rect:
-        serializedVersion: 2
-        x: 3760
-        y: 436
-        width: 824
-        height: 428
+        x: 1152
+        y: 266
+        width: 412
+        height: 214
       alignment: 9
       pivot: {x: 0.36529127, y: 0.014719626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd4ebf711b260eb4a9db93d60409d3c0
-      internalID: -1468890297
+      spriteID: b6b4da460235f204a8b564390c217bde
+      internalID: -1558209099
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lunge_19
+      name: spear.lunge_15
       rect:
         serializedVersion: 2
-        x: 4588
-        y: 436
-        width: 820
-        height: 428
+        x: 1568
+        y: 266
+        width: 410
+        height: 214
       alignment: 9
       pivot: {x: 0.36219513, y: 0.012383178}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fa377d8ba58b41d49b35f1c66e3f6fc9
-      internalID: 892784074
+      spriteID: 78a809296b9975340bb16305c64e58a5
+      internalID: 1863949833
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lunge_20
+      name: spear.lunge_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 812
-        height: 428
-      alignment: 9
-      pivot: {x: 0.35714287, y: 0.010046729}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e28e1570e44b72b4bbff5a7fbcf41ff4
-      internalID: 302523884
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.lunge_21
-      rect:
-        serializedVersion: 2
-        x: 1588
-        y: 872
-        width: 796
-        height: 436
+        x: 2
+        y: 266
+        width: 398
+        height: 218
       alignment: 9
       pivot: {x: 0.3517588, y: 0.014449541}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 10d5ed59e3236ee408d5d0535fc76661
-      internalID: -880296098
+      spriteID: b12e5fa7363a0ea439186a5235e4b502
+      internalID: -1634851776
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lunge_22
+      name: spear.lunge_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 868
-        width: 772
-        height: 440
+        x: 2094
+        y: 2
+        width: 386
+        height: 220
       alignment: 9
       pivot: {x: 0.3484456, y: 0.012045454}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1762a6f6fe68dbc4183009914d3c6f39
-      internalID: -2119336325
+      spriteID: fcfb7c1757e2eab49a6a0eebc862f469
+      internalID: 1953020519
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lunge_23
+      name: spear.lunge_18
       rect:
         serializedVersion: 2
-        x: 2388
-        y: 872
-        width: 756
-        height: 436
+        x: 404
+        y: 266
+        width: 378
+        height: 218
       alignment: 9
       pivot: {x: 0.35449734, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 356655140a6c00c4b8ec5fe679158937
-      internalID: 1751466807
+      spriteID: 66d27277aa425424093a9e14e5bb8afa
+      internalID: 1352842378
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lunge_24
+      name: spear.lunge_19
       rect:
         serializedVersion: 2
-        x: 3668
-        y: 876
-        width: 724
-        height: 432
+        x: 786
+        y: 266
+        width: 362
+        height: 216
       alignment: 9
       pivot: {x: 0.38259667, y: 0.012268518}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ecceb771dede7f47aea02f13728da7b
-      internalID: 810325641
+      spriteID: ebbf104d008e10a428cef8c9903d73fb
+      internalID: -954717963
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lunge_25
+      name: spear.lunge_20
       rect:
         serializedVersion: 2
-        x: 4060
-        y: 1368
-        width: 688
-        height: 464
+        x: 1494
+        y: 2
+        width: 344
+        height: 232
       alignment: 9
       pivot: {x: 0.39098838, y: 0.013577586}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d6dbc5259fedea4e9539d672ca7fb5f
-      internalID: -1702597216
+      spriteID: d5a88383495e49347ba090d665fc2d8f
+      internalID: 66964912
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lunge_26
+      name: spear.lunge_21
       rect:
         serializedVersion: 2
-        x: 3456
-        y: 1344
-        width: 600
-        height: 488
-      alignment: 9
-      pivot: {x: 0.42333335, y: 0.008811476}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 40cea360a273acf4e881f65624837fcb
-      internalID: 1010442026
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.lunge_27
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1312
-        width: 508
-        height: 520
+        x: 2
+        y: 2
+        width: 254
+        height: 260
       alignment: 9
       pivot: {x: 0.47440946, y: 0.012115384}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59f6bcdc3d4f3c543bace829cdb7569d
-      internalID: -1495604983
+      spriteID: 8881e2df680ade341a00583d04afaf6d
+      internalID: -1028863221
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lunge_28
+      name: spear.lunge_22
       rect:
         serializedVersion: 2
-        x: 2480
-        y: 1324
-        width: 488
-        height: 508
+        x: 1002
+        y: 2
+        width: 244
+        height: 254
       alignment: 9
       pivot: {x: 0.48770493, y: 0.008464567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5bd79346779f8a4eab8d7a123d83118
-      internalID: 355954061
+      spriteID: c5794536613510b40b712f9119a11be8
+      internalID: 1435215691
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lunge_29
+      name: spear.lunge_23
       rect:
         serializedVersion: 2
-        x: 1496
-        y: 1320
-        width: 488
-        height: 512
+        x: 754
+        y: 2
+        width: 244
+        height: 256
       alignment: 9
       pivot: {x: 0.5020492, y: 0.012304688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a1b2b02bfdf2924b9f3350d7e10559a
-      internalID: 377934008
+      spriteID: 91a50ed5dc4caaa4ba889f5343d86338
+      internalID: 940651347
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lunge_30
+      name: spear.lunge_24
       rect:
         serializedVersion: 2
-        x: 1988
-        y: 1320
-        width: 488
-        height: 512
-      alignment: 9
-      pivot: {x: 0.522541, y: 0.008398438}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cb78399b5a5fbf14b99e92c73363a817
-      internalID: 1080993413
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.lunge_31
-      rect:
-        serializedVersion: 2
-        x: 516
-        y: 1316
-        width: 488
-        height: 516
+        x: 260
+        y: 2
+        width: 244
+        height: 258
       alignment: 9
       pivot: {x: 0.54303277, y: 0.010271318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 596b4bd8ff6a23c4098dd91e015bbdd5
-      internalID: 276282078
+      spriteID: a600d56daf0f34d44810f67b3a8dc450
+      internalID: -334140497
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.lunge_32
+      name: spear.lunge_25
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 1316
-        width: 484
-        height: 516
+        x: 508
+        y: 2
+        width: 242
+        height: 258
       alignment: 9
       pivot: {x: 0.56198347, y: 0.012209303}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,8 +690,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cec1c6f344ad32143967cb58ac948bd6
-      internalID: 1000672517
+      spriteID: ea964278fd12a7549ab24aeb9efb99a6
+      internalID: -1997316539
       vertices: []
       indices: 
       edges: []
@@ -865,25 +724,18 @@ TextureImporter:
       spear.lunge_11: -944818632
       spear.lunge_12: 1037286402
       spear.lunge_13: 2053307414
-      spear.lunge_14: -140422715
-      spear.lunge_15: 1853624377
-      spear.lunge_16: 677170678
-      spear.lunge_17: -2039698415
-      spear.lunge_18: -1468890297
-      spear.lunge_19: 892784074
-      spear.lunge_20: 302523884
-      spear.lunge_21: -880296098
-      spear.lunge_22: -2119336325
-      spear.lunge_23: 1751466807
-      spear.lunge_24: 810325641
-      spear.lunge_25: -1702597216
-      spear.lunge_26: 1010442026
-      spear.lunge_27: -1495604983
-      spear.lunge_28: 355954061
-      spear.lunge_29: 377934008
-      spear.lunge_30: 1080993413
-      spear.lunge_31: 276282078
-      spear.lunge_32: 1000672517
+      spear.lunge_14: -1558209099
+      spear.lunge_15: 1863949833
+      spear.lunge_16: -1634851776
+      spear.lunge_17: 1953020519
+      spear.lunge_18: 1352842378
+      spear.lunge_19: -954717963
+      spear.lunge_20: 66964912
+      spear.lunge_21: -1028863221
+      spear.lunge_22: 1435215691
+      spear.lunge_23: 940651347
+      spear.lunge_24: -334140497
+      spear.lunge_25: -1997316539
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

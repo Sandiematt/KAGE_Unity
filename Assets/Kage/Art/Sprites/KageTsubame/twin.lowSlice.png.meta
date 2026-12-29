@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: twin.lowSlice_00
       rect:
         serializedVersion: 2
-        x: 476
-        y: 1020
-        width: 472
-        height: 420
+        x: 2
+        y: 224
+        width: 236
+        height: 210
       alignment: 9
       pivot: {x: 0.47987288, y: 0.015357143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: twin.lowSlice_01
       rect:
         serializedVersion: 2
-        x: 1016
-        y: 332
-        width: 412
-        height: 324
+        x: 2
+        y: 2008
+        width: 206
+        height: 162
       alignment: 9
       pivot: {x: 0.54004854, y: 0.010648148}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: twin.lowSlice_02
       rect:
         serializedVersion: 2
-        x: 1004
-        y: 8
-        width: 388
-        height: 316
+        x: 2
+        y: 2664
+        width: 194
+        height: 158
       alignment: 9
       pivot: {x: 0.5734536, y: 0.017246835}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: twin.lowSlice_03
       rect:
         serializedVersion: 2
-        x: 1432
-        y: 332
-        width: 388
-        height: 324
+        x: 2
+        y: 1674
+        width: 200
+        height: 164
       alignment: 9
-      pivot: {x: 0.5811856, y: 0.013734568}
+      pivot: {x: 0.58625, y: 0.010518293}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: twin.lowSlice_04
       rect:
         serializedVersion: 2
-        x: 2100
-        y: 672
-        width: 400
-        height: 328
+        x: 2
+        y: 644
+        width: 230
+        height: 172
       alignment: 9
-      pivot: {x: 0.58625, y: 0.010518293}
+      pivot: {x: 0.5184783, y: 0.012936046}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: twin.lowSlice_05
       rect:
         serializedVersion: 2
-        x: 1424
-        y: 1096
-        width: 460
-        height: 344
+        x: 2
+        y: 820
+        width: 260
+        height: 170
       alignment: 9
-      pivot: {x: 0.5184783, y: 0.012936046}
+      pivot: {x: 0.4701923, y: 0.018970588}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: twin.lowSlice_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 660
-        width: 520
-        height: 340
+        x: 2
+        y: 994
+        width: 260
+        height: 168
       alignment: 9
-      pivot: {x: 0.4701923, y: 0.018970588}
+      pivot: {x: 0.4721154, y: 0.016220238}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: twin.lowSlice_07
       rect:
         serializedVersion: 2
-        x: 528
-        y: 664
-        width: 520
-        height: 336
+        x: 2
+        y: 1166
+        width: 260
+        height: 166
       alignment: 9
-      pivot: {x: 0.4721154, y: 0.016220238}
+      pivot: {x: 0.47403845, y: 0.010391566}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,32 +304,10 @@ TextureImporter:
       name: twin.lowSlice_08
       rect:
         serializedVersion: 2
-        x: 1052
-        y: 668
-        width: 520
-        height: 332
-      alignment: 9
-      pivot: {x: 0.47403845, y: 0.010391566}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 83599c1c4c52b924d8a9522ffb0fabfa
-      internalID: 1895800658
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.lowSlice_09
-      rect:
-        serializedVersion: 2
-        x: 1576
-        y: 668
-        width: 520
-        height: 332
+        x: 2
+        y: 1336
+        width: 260
+        height: 166
       alignment: 9
       pivot: {x: 0.47403845, y: 0.016415663}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,42 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 86cdb4eba06512540b6fd6faab69a1d0
-      internalID: -1914300584
+      spriteID: e7719cc4a4909f042842cfc453047281
+      internalID: 144475539
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lowSlice_10
+      name: twin.lowSlice_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 328
-        width: 520
-        height: 328
-      alignment: 9
-      pivot: {x: 0.4721154, y: 0.016615855}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 80e5d28911b272d498f5ffdc27922095
-      internalID: 1937661518
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.lowSlice_11
-      rect:
-        serializedVersion: 2
-        x: 1824
-        y: 332
-        width: 516
-        height: 324
+        x: 2
+        y: 1842
+        width: 258
+        height: 162
       alignment: 9
       pivot: {x: 0.46802327, y: 0.016820988}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a33f61a3434f4141bbb1c62279f73c9
-      internalID: -1889672416
+      spriteID: c2cc52955c5723e44bfecb29f77f6de2
+      internalID: -1047454814
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lowSlice_12
+      name: twin.lowSlice_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 508
-        height: 320
+        x: 2
+        y: 2174
+        width: 254
+        height: 160
       alignment: 9
       pivot: {x: 0.45177165, y: 0.01703125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a001a2520e123c4180927c1db7ef64a
-      internalID: 834061466
+      spriteID: 320733c7bb3a75a4db354890c6d92c7f
+      internalID: 944172625
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lowSlice_13
+      name: twin.lowSlice_11
       rect:
         serializedVersion: 2
-        x: 1396
-        y: 8
-        width: 428
-        height: 316
+        x: 2
+        y: 2502
+        width: 214
+        height: 158
       alignment: 9
       pivot: {x: 0.42640188, y: 0.017246835}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fed436c423a7ac249bb522ea373c7aec
-      internalID: -1310279065
+      spriteID: 0b8313fe75904cd4285c72abd132c81e
+      internalID: 399507128
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lowSlice_14
+      name: twin.lowSlice_12
       rect:
         serializedVersion: 2
-        x: 528
-        y: 328
-        width: 484
-        height: 328
+        x: 2
+        y: 1506
+        width: 242
+        height: 164
       alignment: 9
       pivot: {x: 0.45971075, y: 0.010518293}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b537422ad047ad4ea23841377e359e2
-      internalID: 44427487
+      spriteID: 1780a22657832ae409f0786e4dec85ed
+      internalID: 559497484
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lowSlice_15
+      name: twin.lowSlice_13
       rect:
         serializedVersion: 2
-        x: 516
-        y: 4
-        width: 484
-        height: 320
+        x: 2
+        y: 2338
+        width: 242
+        height: 160
       alignment: 9
       pivot: {x: 0.463843, y: 0.01390625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ccfa41cda5247c4982e362c56064d28
-      internalID: -1542546817
+      spriteID: e0c670d0b444288498f45a1c4d3e6971
+      internalID: -1704393916
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lowSlice_16
+      name: twin.lowSlice_14
       rect:
         serializedVersion: 2
-        x: 1828
-        y: 12
-        width: 476
-        height: 312
+        x: 2
+        y: 2826
+        width: 238
+        height: 156
       alignment: 9
       pivot: {x: 0.46743697, y: 0.020673078}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 187d7694701f21842891175a8373e22d
-      internalID: -1870133448
+      spriteID: c592a89ea64eb2145b681a11027e77f2
+      internalID: -1679282465
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lowSlice_17
+      name: twin.lowSlice_15
       rect:
         serializedVersion: 2
-        x: 1888
-        y: 1096
-        width: 472
-        height: 344
-      alignment: 9
-      pivot: {x: 0.4756356, y: 0.01875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bfbbfa0a534201842a4ed018e16948e8
-      internalID: -14772546
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.lowSlice_18
-      rect:
-        serializedVersion: 2
-        x: 952
-        y: 1036
-        width: 468
-        height: 404
+        x: 2
+        y: 438
+        width: 234
+        height: 202
       alignment: 9
       pivot: {x: 0.4818376, y: 0.015965346}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88ca6108a62db564eb8e3727d45dcb8f
-      internalID: -1700174439
+      spriteID: 48b979c7ed624124aae75e031ef022d2
+      internalID: 2054800073
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.lowSlice_19
+      name: twin.lowSlice_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1004
-        width: 468
-        height: 436
+        x: 2
+        y: 2
+        width: 234
+        height: 218
       alignment: 9
       pivot: {x: 0.48397437, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,8 +492,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5154fd9995346804c8631bb1c38ee364
-      internalID: -1804295064
+      spriteID: 0ec209f2fb274c242903f9bd35f559b8
+      internalID: 1122793886
       vertices: []
       indices: 
       edges: []
@@ -573,18 +520,15 @@ TextureImporter:
       twin.lowSlice_05: 2003643936
       twin.lowSlice_06: 173837395
       twin.lowSlice_07: -1971647454
-      twin.lowSlice_08: 1895800658
-      twin.lowSlice_09: -1914300584
-      twin.lowSlice_10: 1937661518
-      twin.lowSlice_11: -1889672416
-      twin.lowSlice_12: 834061466
-      twin.lowSlice_13: -1310279065
-      twin.lowSlice_14: 44427487
-      twin.lowSlice_15: -1542546817
-      twin.lowSlice_16: -1870133448
-      twin.lowSlice_17: -14772546
-      twin.lowSlice_18: -1700174439
-      twin.lowSlice_19: -1804295064
+      twin.lowSlice_08: 144475539
+      twin.lowSlice_09: -1047454814
+      twin.lowSlice_10: 944172625
+      twin.lowSlice_11: 399507128
+      twin.lowSlice_12: 559497484
+      twin.lowSlice_13: -1704393916
+      twin.lowSlice_14: -1679282465
+      twin.lowSlice_15: 2054800073
+      twin.lowSlice_16: 1122793886
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

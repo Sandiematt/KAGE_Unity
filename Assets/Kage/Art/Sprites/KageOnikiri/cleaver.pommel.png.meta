@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: cleaver.pommel_00
       rect:
         serializedVersion: 2
-        x: 1340
-        y: 12
-        width: 448
-        height: 444
+        x: 454
+        y: 478
+        width: 224
+        height: 222
       alignment: 9
       pivot: {x: 0.56696427, y: 0.0063063065}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: cleaver.pommel_01
       rect:
         serializedVersion: 2
-        x: 1796
-        y: 464
-        width: 452
-        height: 456
+        x: 688
+        y: 244
+        width: 226
+        height: 228
       alignment: 9
       pivot: {x: 0.54867256, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: cleaver.pommel_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 460
-        width: 440
-        height: 460
+        x: 232
+        y: 244
+        width: 220
+        height: 230
       alignment: 9
       pivot: {x: 0.5681818, y: 0.012608696}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: cleaver.pommel_03
       rect:
         serializedVersion: 2
-        x: 2252
-        y: 464
-        width: 432
-        height: 456
+        x: 682
+        y: 478
+        width: 220
+        height: 222
       alignment: 9
-      pivot: {x: 0.6041667, y: 0.010526316}
+      pivot: {x: 0.6409091, y: 0.013063063}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: cleaver.pommel_04
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 12
-        width: 440
-        height: 444
+        x: 1366
+        y: 478
+        width: 226
+        height: 216
       alignment: 9
-      pivot: {x: 0.6409091, y: 0.013063063}
+      pivot: {x: 0.6504425, y: 0.008796296}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: cleaver.pommel_05
       rect:
         serializedVersion: 2
-        x: 2688
-        y: 24
-        width: 452
-        height: 432
+        x: 1134
+        y: 478
+        width: 228
+        height: 216
       alignment: 9
-      pivot: {x: 0.6504425, y: 0.008796296}
+      pivot: {x: 0.6513158, y: 0.013425926}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: cleaver.pommel_06
       rect:
         serializedVersion: 2
-        x: 3144
-        y: 24
-        width: 456
-        height: 432
+        x: 1596
+        y: 478
+        width: 228
+        height: 214
       alignment: 9
-      pivot: {x: 0.6513158, y: 0.013425926}
+      pivot: {x: 0.6600877, y: 0.013551402}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: cleaver.pommel_07
       rect:
         serializedVersion: 2
-        x: 3604
-        y: 28
-        width: 456
-        height: 428
+        x: 1366
+        y: 244
+        width: 214
+        height: 228
       alignment: 9
-      pivot: {x: 0.6535088, y: 0.008878505}
+      pivot: {x: 0.6588785, y: 0.006140351}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: cleaver.pommel_08
       rect:
         serializedVersion: 2
-        x: 4064
-        y: 28
-        width: 456
-        height: 428
+        x: 2
+        y: 2
+        width: 234
+        height: 238
       alignment: 9
-      pivot: {x: 0.6600877, y: 0.013551402}
+      pivot: {x: 0.51495725, y: 0.010084034}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: cleaver.pommel_09
       rect:
         serializedVersion: 2
-        x: 2688
-        y: 464
-        width: 428
-        height: 456
+        x: 240
+        y: 2
+        width: 232
+        height: 238
       alignment: 9
-      pivot: {x: 0.6588785, y: 0.006140351}
+      pivot: {x: 0.51508623, y: 0.012184874}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: cleaver.pommel_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 924
-        width: 468
-        height: 476
+        x: 476
+        y: 2
+        width: 228
+        height: 236
       alignment: 9
-      pivot: {x: 0.51495725, y: 0.010084034}
+      pivot: {x: 0.5153509, y: 0.0059322035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: cleaver.pommel_11
       rect:
         serializedVersion: 2
-        x: 476
-        y: 924
-        width: 464
-        height: 476
+        x: 708
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
-      pivot: {x: 0.51508623, y: 0.012184874}
+      pivot: {x: 0.5245536, y: 0.010169491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: cleaver.pommel_12
       rect:
         serializedVersion: 2
-        x: 944
-        y: 924
-        width: 460
-        height: 476
+        x: 1398
+        y: 2
+        width: 218
+        height: 234
       alignment: 9
-      pivot: {x: 0.51521736, y: 0.012184874}
+      pivot: {x: 0.54587156, y: 0.005982906}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,76 +414,10 @@ TextureImporter:
       name: cleaver.pommel_13
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 928
-        width: 456
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5153509, y: 0.0059322035}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4fe3feaf91146c24393c95788d4523ba
-      internalID: -368234726
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.pommel_14
-      rect:
-        serializedVersion: 2
-        x: 1868
-        y: 928
-        width: 448
-        height: 472
-      alignment: 9
-      pivot: {x: 0.5245536, y: 0.010169491}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c111eacd540e6a8478470be300902887
-      internalID: 1064958954
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.pommel_15
-      rect:
-        serializedVersion: 2
-        x: 2320
-        y: 932
-        width: 436
-        height: 468
-      alignment: 9
-      pivot: {x: 0.54587156, y: 0.005982906}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eec3e32d73e79a542af5d496870b0335
-      internalID: 662679227
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.pommel_16
-      rect:
-        serializedVersion: 2
-        x: 3676
-        y: 936
-        width: 428
-        height: 464
+        x: 1620
+        y: 2
+        width: 214
+        height: 232
       alignment: 9
       pivot: {x: 0.57476634, y: 0.0060344827}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69f61cd9029681043b20f009c1c3cf9e
-      internalID: 1532814989
+      spriteID: 81b6550f92d780c40968f2f9303ca403
+      internalID: -883109398
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.pommel_17
+      name: cleaver.pommel_14
       rect:
         serializedVersion: 2
-        x: 448
-        y: 460
-        width: 428
-        height: 460
-      alignment: 9
-      pivot: {x: 0.5981308, y: 0.010434783}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 78d5410f76f99e04cb0f212e76592e2d
-      internalID: 817988503
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.pommel_18
-      rect:
-        serializedVersion: 2
-        x: 3120
-        y: 464
-        width: 436
-        height: 456
+        x: 1144
+        y: 244
+        width: 218
+        height: 228
       alignment: 9
       pivot: {x: 0.60779816, y: 0.012719298}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07ea1e8e9039df54db458616fad7e2d0
-      internalID: 223184855
+      spriteID: 04c4e5f338ff71b46a2f82b6c1341495
+      internalID: -2035755951
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.pommel_19
+      name: cleaver.pommel_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 436
-        height: 452
+        x: 1584
+        y: 244
+        width: 218
+        height: 226
       alignment: 9
       pivot: {x: 0.6146789, y: 0.0061946902}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe9be42f735a275439a8b8700c08fbe1
-      internalID: -10189717
+      spriteID: e6855ac4f8cdfbf4f86e11739092f394
+      internalID: -493716021
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.pommel_20
+      name: cleaver.pommel_16
       rect:
         serializedVersion: 2
-        x: 444
-        y: 4
-        width: 436
-        height: 452
+        x: 2
+        y: 478
+        width: 218
+        height: 226
       alignment: 9
       pivot: {x: 0.61009175, y: 0.0061946902}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd561eb2b810b494b82061d2378d2204
-      internalID: 1896096164
+      spriteID: ec3a4fe0d2447c7429dedfccc93b2e58
+      internalID: 794881845
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.pommel_21
+      name: cleaver.pommel_17
       rect:
         serializedVersion: 2
-        x: 3560
-        y: 464
-        width: 444
-        height: 456
+        x: 918
+        y: 244
+        width: 222
+        height: 228
       alignment: 9
       pivot: {x: 0.5923423, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9aec7f59368528642973a7610fcc9171
-      internalID: 407440524
+      spriteID: 5599573c7e84c65408d5bb7216e85ada
+      internalID: -135391161
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.pommel_22
+      name: cleaver.pommel_18
       rect:
         serializedVersion: 2
-        x: 880
-        y: 460
-        width: 452
-        height: 460
+        x: 2
+        y: 244
+        width: 226
+        height: 230
       alignment: 9
       pivot: {x: 0.5707965, y: 0.008260869}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c98d189044828b44db8527f913304895
-      internalID: -90422272
+      spriteID: 9272c516d98f6234da71611820c52656
+      internalID: 848310915
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.pommel_23
+      name: cleaver.pommel_19
       rect:
         serializedVersion: 2
-        x: 4108
-        y: 936
-        width: 456
-        height: 464
-      alignment: 9
-      pivot: {x: 0.55263156, y: 0.008189655}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a992bf6057721674ab741b5f34b63ee4
-      internalID: -1872909682
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.pommel_24
-      rect:
-        serializedVersion: 2
-        x: 2760
-        y: 932
-        width: 456
-        height: 468
+        x: 936
+        y: 2
+        width: 228
+        height: 234
       alignment: 9
       pivot: {x: 0.5416667, y: 0.012393163}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c9b8fe1b211bb4479fac2456bb972f3
-      internalID: 506008008
+      spriteID: 617dac4b7b5ecc5478835b0b29da567e
+      internalID: -1884926472
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.pommel_25
+      name: cleaver.pommel_20
       rect:
         serializedVersion: 2
-        x: 3220
-        y: 932
-        width: 452
-        height: 468
+        x: 1168
+        y: 2
+        width: 226
+        height: 234
       alignment: 9
       pivot: {x: 0.5442478, y: 0.012393163}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2d2ee5efecf1d5b44ad544ddeb151f5a
-      internalID: -1638338738
+      spriteID: 7f99966b2521868488a2b4ee2283ab75
+      internalID: 1349323915
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.pommel_26
+      name: cleaver.pommel_21
       rect:
         serializedVersion: 2
-        x: 1336
-        y: 460
-        width: 456
-        height: 460
-      alignment: 9
-      pivot: {x: 0.54605263, y: 0.0060869567}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bd6f7cef90c4152409595258bbc61150
-      internalID: -1303505651
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.pommel_27
-      rect:
-        serializedVersion: 2
-        x: 4008
-        y: 464
-        width: 456
-        height: 456
+        x: 456
+        y: 244
+        width: 228
+        height: 228
       alignment: 9
       pivot: {x: 0.55263156, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61cff4f99292f8146a632b1581b45941
-      internalID: -1531890031
+      spriteID: cf3a549ba57fef14f814854e2aa4162f
+      internalID: -1899580417
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.pommel_28
+      name: cleaver.pommel_22
       rect:
         serializedVersion: 2
-        x: 884
-        y: 8
-        width: 452
-        height: 448
+        x: 224
+        y: 478
+        width: 226
+        height: 224
       alignment: 9
       pivot: {x: 0.5641593, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c6120c2d1f4e70b478c56fbd85153d2d
-      internalID: 234107918
+      spriteID: b1f0a8ebac11b294d9c52a59f483da82
+      internalID: 1694092243
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.pommel_29
+      name: cleaver.pommel_23
       rect:
         serializedVersion: 2
-        x: 2236
-        y: 16
-        width: 448
-        height: 440
+        x: 906
+        y: 478
+        width: 224
+        height: 220
       alignment: 9
       pivot: {x: 0.57589287, y: 0.0063636363}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,8 +646,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d2a479b23aec454293aa2a15423cd76
-      internalID: 442476985
+      spriteID: d2422d24505fc2a4b9501f1960f56fcb
+      internalID: -1550478691
       vertices: []
       indices: 
       edges: []
@@ -798,23 +679,17 @@ TextureImporter:
       cleaver.pommel_10: -2125327827
       cleaver.pommel_11: -834305351
       cleaver.pommel_12: 1208821305
-      cleaver.pommel_13: -368234726
-      cleaver.pommel_14: 1064958954
-      cleaver.pommel_15: 662679227
-      cleaver.pommel_16: 1532814989
-      cleaver.pommel_17: 817988503
-      cleaver.pommel_18: 223184855
-      cleaver.pommel_19: -10189717
-      cleaver.pommel_20: 1896096164
-      cleaver.pommel_21: 407440524
-      cleaver.pommel_22: -90422272
-      cleaver.pommel_23: -1872909682
-      cleaver.pommel_24: 506008008
-      cleaver.pommel_25: -1638338738
-      cleaver.pommel_26: -1303505651
-      cleaver.pommel_27: -1531890031
-      cleaver.pommel_28: 234107918
-      cleaver.pommel_29: 442476985
+      cleaver.pommel_13: -883109398
+      cleaver.pommel_14: -2035755951
+      cleaver.pommel_15: -493716021
+      cleaver.pommel_16: 794881845
+      cleaver.pommel_17: -135391161
+      cleaver.pommel_18: 848310915
+      cleaver.pommel_19: -1884926472
+      cleaver.pommel_20: 1349323915
+      cleaver.pommel_21: -1899580417
+      cleaver.pommel_22: 1694092243
+      cleaver.pommel_23: -1550478691
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

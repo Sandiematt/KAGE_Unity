@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: SpinSlashHigh_00
       rect:
         serializedVersion: 2
-        x: 1232
-        y: 1912
-        width: 400
-        height: 484
+        x: 446
+        y: 2
+        width: 200
+        height: 242
       alignment: 9
       pivot: {x: 0.62, y: 0.012809917}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: SpinSlashHigh_01
       rect:
         serializedVersion: 2
-        x: 476
-        y: 1868
-        width: 404
-        height: 528
+        x: 240
+        y: 2
+        width: 202
+        height: 264
       alignment: 9
       pivot: {x: 0.6113861, y: 0.009848485}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: SpinSlashHigh_02
       rect:
         serializedVersion: 2
-        x: 896
-        y: 1348
-        width: 460
-        height: 464
+        x: 1318
+        y: 2
+        width: 230
+        height: 232
       alignment: 9
       pivot: {x: 0.65217394, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: SpinSlashHigh_03
       rect:
         serializedVersion: 2
-        x: 884
-        y: 1908
-        width: 344
-        height: 488
+        x: 2
+        y: 2
+        width: 234
+        height: 290
       alignment: 9
-      pivot: {x: 0.71802324, y: 0.0106557375}
+      pivot: {x: 0.6196581, y: 0.010689655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: SpinSlashHigh_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1816
-        width: 468
-        height: 580
+        x: 724
+        y: 296
+        width: 302
+        height: 220
       alignment: 9
-      pivot: {x: 0.6196581, y: 0.010689655}
+      pivot: {x: 0.44867548, y: 0.014090909}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: SpinSlashHigh_05
       rect:
         serializedVersion: 2
-        x: 984
-        y: 896
-        width: 604
-        height: 440
+        x: 1030
+        y: 296
+        width: 288
+        height: 220
       alignment: 9
-      pivot: {x: 0.44867548, y: 0.014090909}
+      pivot: {x: 0.4357639, y: 0.009545455}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: SpinSlashHigh_06
       rect:
         serializedVersion: 2
-        x: 1592
-        y: 896
-        width: 576
-        height: 440
+        x: 1322
+        y: 296
+        width: 256
+        height: 220
       alignment: 9
-      pivot: {x: 0.4357639, y: 0.009545455}
+      pivot: {x: 0.44140625, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: SpinSlashHigh_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 444
-        width: 540
-        height: 440
+        x: 2
+        y: 532
+        width: 248
+        height: 220
       alignment: 9
-      pivot: {x: 0.43888888, y: 0.0072727273}
+      pivot: {x: 0.44153225, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: SpinSlashHigh_08
       rect:
         serializedVersion: 2
-        x: 548
-        y: 444
-        width: 512
-        height: 440
+        x: 254
+        y: 532
+        width: 240
+        height: 220
       alignment: 9
-      pivot: {x: 0.44140625, y: 0.0072727273}
+      pivot: {x: 0.44375, y: 0.0072727273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: SpinSlashHigh_09
       rect:
         serializedVersion: 2
-        x: 1064
-        y: 444
-        width: 496
-        height: 440
+        x: 498
+        y: 532
+        width: 230
+        height: 220
       alignment: 9
-      pivot: {x: 0.44153225, y: 0.0072727273}
+      pivot: {x: 0.44347826, y: 0.009545455}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: SpinSlashHigh_10
       rect:
         serializedVersion: 2
-        x: 1564
-        y: 444
-        width: 480
-        height: 440
+        x: 984
+        y: 532
+        width: 208
+        height: 218
       alignment: 9
-      pivot: {x: 0.44375, y: 0.0072727273}
+      pivot: {x: 0.4471154, y: 0.011926605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: SpinSlashHigh_11
       rect:
         serializedVersion: 2
-        x: 2048
-        y: 444
-        width: 460
-        height: 440
-      alignment: 9
-      pivot: {x: 0.44347826, y: 0.009545455}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 185d758abf721984785cc718036a0297
-      internalID: -1658907115
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpinSlashHigh_12
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 416
-        height: 436
-      alignment: 9
-      pivot: {x: 0.4471154, y: 0.011926605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fde25562b44c48942891dd03755c2021
-      internalID: 118097317
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpinSlashHigh_13
-      rect:
-        serializedVersion: 2
-        x: 1864
-        y: 12
-        width: 380
-        height: 428
-      alignment: 9
-      pivot: {x: 0.44473684, y: 0.0074766357}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2c64d37fd9bc3d74bbfccfeafa42bda2
-      internalID: -743233393
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpinSlashHigh_14
-      rect:
-        serializedVersion: 2
-        x: 924
-        y: 8
-        width: 440
-        height: 432
+        x: 1446
+        y: 532
+        width: 220
+        height: 216
       alignment: 9
       pivot: {x: 0.42954546, y: 0.012037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b17178bdb2ed42f4ea697bb0a1039bfb
-      internalID: -309351592
+      spriteID: 67105db4b638ebc4386c80495447d7e2
+      internalID: -571786449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinSlashHigh_15
+      name: SpinSlashHigh_12
       rect:
         serializedVersion: 2
-        x: 1368
-        y: 8
-        width: 492
-        height: 432
+        x: 1196
+        y: 532
+        width: 246
+        height: 216
       alignment: 9
       pivot: {x: 0.4105691, y: 0.014351852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d91bc4b364db8c418516885f0b379ff
-      internalID: 194890833
+      spriteID: b43999ef0df9ca14ebefa1c7242a9bdf
+      internalID: 332741515
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinSlashHigh_16
+      name: SpinSlashHigh_13
       rect:
         serializedVersion: 2
-        x: 424
-        y: 4
-        width: 496
-        height: 436
+        x: 732
+        y: 532
+        width: 248
+        height: 218
       alignment: 9
       pivot: {x: 0.4294355, y: 0.011926605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d282622b585f6494593bd8bdbcf3292f
-      internalID: -1197479682
+      spriteID: c18b371257e4cd74a8da0b92209f5c7f
+      internalID: -1153675903
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinSlashHigh_17
+      name: SpinSlashHigh_14
       rect:
         serializedVersion: 2
-        x: 492
-        y: 892
-        width: 488
-        height: 444
-      alignment: 9
-      pivot: {x: 0.45286885, y: 0.013963964}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 18ca315c5fda1f2408ce3959a169cfc6
-      internalID: -1804739550
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpinSlashHigh_18
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 888
-        width: 484
-        height: 448
+        x: 478
+        y: 296
+        width: 242
+        height: 224
       alignment: 9
       pivot: {x: 0.46487603, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88a813e5b9764a84bbe4059271dd987f
-      internalID: -1740597781
+      spriteID: 19239839b34547a42afadc50da8f4dff
+      internalID: 1727171377
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinSlashHigh_19
+      name: SpinSlashHigh_15
       rect:
         serializedVersion: 2
-        x: 1824
-        y: 1356
-        width: 476
-        height: 456
+        x: 236
+        y: 296
+        width: 238
+        height: 228
       alignment: 9
       pivot: {x: 0.48739496, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 844bbbc5e3a8af84bac06c7df8690219
-      internalID: 2067425726
+      spriteID: 1e49490547653d943bd64865b6dfcf3c
+      internalID: 1306457621
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinSlashHigh_20
+      name: SpinSlashHigh_16
       rect:
         serializedVersion: 2
-        x: 1360
-        y: 1348
-        width: 460
-        height: 464
+        x: 2
+        y: 296
+        width: 230
+        height: 232
       alignment: 9
       pivot: {x: 0.5217391, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57f1f3b59377f4c488969d0d48d49eff
-      internalID: -717402844
+      spriteID: 4e465bf14747ba44a93072e325b2f79b
+      internalID: -320349728
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinSlashHigh_21
+      name: SpinSlashHigh_17
       rect:
         serializedVersion: 2
-        x: 452
-        y: 1344
-        width: 440
-        height: 468
+        x: 1094
+        y: 2
+        width: 220
+        height: 234
       alignment: 9
       pivot: {x: 0.5681818, y: 0.006837607}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce4b62c920860ae48a9ec7b107c2c960
-      internalID: -1936998522
+      spriteID: d9ecc2c54f5a408438917a9c864b737a
+      internalID: -341536694
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinSlashHigh_22
+      name: SpinSlashHigh_18
       rect:
         serializedVersion: 2
-        x: 1636
-        y: 1924
-        width: 428
-        height: 472
+        x: 876
+        y: 2
+        width: 214
+        height: 236
       alignment: 9
       pivot: {x: 0.6051402, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3a0ce61cbd3eec4cb3ca54fc755abdb
-      internalID: 1530250942
+      spriteID: 6ddf5c5e5ed874842b7746002c7c2cc8
+      internalID: -924033237
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpinSlashHigh_23
+      name: SpinSlashHigh_19
       rect:
         serializedVersion: 2
-        x: 2068
-        y: 1924
-        width: 440
-        height: 472
-      alignment: 9
-      pivot: {x: 0.6068182, y: 0.008898305}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c82dd313f4ac41443a3bc728896f4639
-      internalID: -1989043300
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpinSlashHigh_24
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1340
-        width: 444
-        height: 472
+        x: 650
+        y: 2
+        width: 222
+        height: 236
       alignment: 9
       pivot: {x: 0.6126126, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fba0dbd97940e52448b73722d23e24f9
-      internalID: -1716500803
+      spriteID: b85a5a77974b71f43b2877a9e4d7de35
+      internalID: -2130714201
       vertices: []
       indices: 
       edges: []
@@ -686,20 +589,15 @@ TextureImporter:
       SpinSlashHigh_08: 247701060
       SpinSlashHigh_09: -1703284069
       SpinSlashHigh_10: -1985956009
-      SpinSlashHigh_11: -1658907115
-      SpinSlashHigh_12: 118097317
-      SpinSlashHigh_13: -743233393
-      SpinSlashHigh_14: -309351592
-      SpinSlashHigh_15: 194890833
-      SpinSlashHigh_16: -1197479682
-      SpinSlashHigh_17: -1804739550
-      SpinSlashHigh_18: -1740597781
-      SpinSlashHigh_19: 2067425726
-      SpinSlashHigh_20: -717402844
-      SpinSlashHigh_21: -1936998522
-      SpinSlashHigh_22: 1530250942
-      SpinSlashHigh_23: -1989043300
-      SpinSlashHigh_24: -1716500803
+      SpinSlashHigh_11: -571786449
+      SpinSlashHigh_12: 332741515
+      SpinSlashHigh_13: -1153675903
+      SpinSlashHigh_14: 1727171377
+      SpinSlashHigh_15: 1306457621
+      SpinSlashHigh_16: -320349728
+      SpinSlashHigh_17: -341536694
+      SpinSlashHigh_18: -924033237
+      SpinSlashHigh_19: -2130714201
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

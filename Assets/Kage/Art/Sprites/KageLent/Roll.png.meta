@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Roll_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1268
-        width: 424
-        height: 464
+        x: 2
+        y: 248
+        width: 212
+        height: 232
       alignment: 9
       pivot: {x: 0.6320755, y: 0.011206897}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Roll_01
       rect:
         serializedVersion: 2
-        x: 432
-        y: 1268
-        width: 416
-        height: 464
+        x: 218
+        y: 248
+        width: 208
+        height: 232
       alignment: 9
       pivot: {x: 0.61538464, y: 0.013362069}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: Roll_02
       rect:
         serializedVersion: 2
-        x: 1272
-        y: 1296
-        width: 348
-        height: 436
+        x: 216
+        y: 484
+        width: 168
+        height: 200
       alignment: 9
-      pivot: {x: 0.59770113, y: 0.014220184}
+      pivot: {x: 0.4940476, y: 0.0155}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: Roll_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 864
-        width: 336
-        height: 400
+        x: 2
+        y: 690
+        width: 174
+        height: 190
       alignment: 9
-      pivot: {x: 0.4940476, y: 0.0155}
+      pivot: {x: 0.4683908, y: 0.026842106}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: Roll_04
       rect:
         serializedVersion: 2
-        x: 716
-        y: 884
-        width: 348
-        height: 380
+        x: 388
+        y: 484
+        width: 184
+        height: 198
       alignment: 9
-      pivot: {x: 0.4683908, y: 0.026842106}
+      pivot: {x: 0.4402174, y: 0.053535353}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Roll_05
       rect:
         serializedVersion: 2
-        x: 344
-        y: 868
-        width: 368
-        height: 396
+        x: 394
+        y: 690
+        width: 202
+        height: 182
       alignment: 9
-      pivot: {x: 0.4402174, y: 0.053535353}
+      pivot: {x: 0.46782178, y: 0.006043956}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: Roll_06
       rect:
         serializedVersion: 2
-        x: 1492
-        y: 900
-        width: 404
-        height: 364
+        x: 2
+        y: 1048
+        width: 234
+        height: 150
       alignment: 9
-      pivot: {x: 0.46782178, y: 0.006043956}
+      pivot: {x: 0.51495725, y: -0.206}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: Roll_07
       rect:
         serializedVersion: 2
-        x: 1420
-        y: 568
-        width: 448
-        height: 292
+        x: 240
+        y: 1048
+        width: 230
+        height: 146
       alignment: 9
-      pivot: {x: 0.50223213, y: -0.21849315}
+      pivot: {x: 0.5347826, y: -0.19109589}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: Roll_08
       rect:
         serializedVersion: 2
-        x: 948
-        y: 560
-        width: 468
-        height: 300
+        x: 256
+        y: 884
+        width: 218
+        height: 152
       alignment: 9
-      pivot: {x: 0.51495725, y: -0.206}
+      pivot: {x: 0.5527523, y: -0.06513158}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: Roll_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 244
-        width: 460
-        height: 292
+        x: 474
+        y: 1048
+        width: 174
+        height: 142
       alignment: 9
-      pivot: {x: 0.5347826, y: -0.19109589}
+      pivot: {x: 0.6465517, y: 0.007746479}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: Roll_10
       rect:
         serializedVersion: 2
-        x: 508
-        y: 556
-        width: 436
-        height: 304
+        x: 2
+        y: 1202
+        width: 162
+        height: 134
       alignment: 9
-      pivot: {x: 0.5527523, y: -0.06513158}
+      pivot: {x: 0.6234568, y: 0.019402985}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: Roll_11
       rect:
         serializedVersion: 2
-        x: 468
-        y: 252
-        width: 348
-        height: 284
-      alignment: 9
-      pivot: {x: 0.6465517, y: 0.007746479}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aaafb028204d07745934f7e9e82dcb2f
-      internalID: 778149951
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Roll_12
-      rect:
-        serializedVersion: 2
-        x: 1348
-        y: 268
-        width: 324
-        height: 268
-      alignment: 9
-      pivot: {x: 0.6234568, y: 0.019402985}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a515d722617ddfb449d3557f7f536bb1
-      internalID: -1636532649
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Roll_13
-      rect:
-        serializedVersion: 2
-        x: 1676
-        y: 284
-        width: 372
-        height: 252
-      alignment: 9
-      pivot: {x: 0.6075269, y: 0.016666668}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 329aca0a28bdf314da014858fcdf1faf
-      internalID: 1091296499
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Roll_14
-      rect:
-        serializedVersion: 2
-        x: 1464
-        y: 16
-        width: 384
-        height: 224
+        x: 262
+        y: 1340
+        width: 192
+        height: 112
       alignment: 9
       pivot: {x: 0.75, y: 0.009821429}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 479cbae4a2b9cb24c86e490b49bf98a2
-      internalID: -979941338
+      spriteID: cd51d31dd1df8354c9064936fd4c223b
+      internalID: 732011698
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Roll_15
+      name: Roll_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 428
-        height: 236
+        x: 168
+        y: 1202
+        width: 214
+        height: 118
       alignment: 9
       pivot: {x: 0.8130841, y: 0.022033898}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 156dd6cacf2d7ab4791b19b9685f301b
-      internalID: 1582563380
+      spriteID: 03ba1b0989484314a89186547ee9e6f2
+      internalID: -1478396483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Roll_16
+      name: Roll_13
       rect:
         serializedVersion: 2
-        x: 436
-        y: 8
-        width: 508
-        height: 232
+        x: 386
+        y: 1202
+        width: 254
+        height: 116
       alignment: 9
       pivot: {x: 0.75, y: 0.022413794}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 098602fea6cd7964aa7c6ebad39df2fe
-      internalID: 1328284229
+      spriteID: a392079f07b017b41982f2b504be604c
+      internalID: -1984167857
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Roll_17
+      name: Roll_14
       rect:
         serializedVersion: 2
-        x: 948
-        y: 12
-        width: 512
-        height: 228
+        x: 2
+        y: 1340
+        width: 256
+        height: 114
       alignment: 9
       pivot: {x: 0.7128906, y: 0.005263158}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae0370f18fb688149a35c130ba4967dc
-      internalID: -1198155884
+      spriteID: d29edafcc8f429e4998d395d662205bf
+      internalID: 2115034590
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Roll_18
+      name: Roll_15
       rect:
         serializedVersion: 2
-        x: 820
-        y: 260
-        width: 524
-        height: 276
-      alignment: 9
-      pivot: {x: 0.6316794, y: 0.01884058}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ce560c3e82494334088e3fe40302d260
-      internalID: 772379460
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Roll_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 540
-        width: 500
-        height: 320
+        x: 2
+        y: 884
+        width: 250
+        height: 160
       alignment: 9
       pivot: {x: 0.576, y: 0.019375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e54585526ceac7644b56e1e395b7cb92
-      internalID: 620843645
+      spriteID: 5d64c25ec3c30b141bb890e58426d050
+      internalID: -2021902064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Roll_20
+      name: Roll_16
       rect:
         serializedVersion: 2
-        x: 1068
-        y: 892
-        width: 420
-        height: 372
+        x: 180
+        y: 690
+        width: 210
+        height: 186
       alignment: 9
       pivot: {x: 0.5738095, y: 0.013978494}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 962fbb61f7040234b888f310de0f6529
-      internalID: -1601929608
+      spriteID: 96bcac192819d2542a71c29690242522
+      internalID: -943494084
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Roll_21
+      name: Roll_17
       rect:
         serializedVersion: 2
-        x: 1624
-        y: 1328
-        width: 420
-        height: 404
+        x: 2
+        y: 484
+        width: 210
+        height: 202
       alignment: 9
       pivot: {x: 0.61190474, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f4d9f2ece40de5142b9ce4a8aec7115b
-      internalID: 537234165
+      spriteID: 2d932991ee6e06b429a099ccc767f20b
+      internalID: -1612672558
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Roll_22
+      name: Roll_18
       rect:
         serializedVersion: 2
-        x: 852
-        y: 1292
-        width: 416
-        height: 440
+        x: 430
+        y: 248
+        width: 208
+        height: 220
       alignment: 9
       pivot: {x: 0.61778843, y: 0.011818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ec2963553bc1e14fa456d468b5a3c4f
-      internalID: -785111074
+      spriteID: c5410ed5002dffd4eb080d11fd4201de
+      internalID: 248340933
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Roll_23
+      name: Roll_19
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 1752
-        width: 412
-        height: 468
+        x: 450
+        y: 2
+        width: 206
+        height: 234
       alignment: 9
       pivot: {x: 0.6286408, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e950f157ed223b4495bd551bbbc7100
-      internalID: 1759039416
+      spriteID: 22937fc2f959e764aa846aeadf330e5b
+      internalID: -1596096462
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Roll_24
+      name: Roll_20
       rect:
         serializedVersion: 2
-        x: 444
-        y: 1740
-        width: 420
-        height: 480
-      alignment: 9
-      pivot: {x: 0.6238095, y: 0.012916666}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a6e1e47711111b647a5fd95fa6d9f2b2
-      internalID: 774239578
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Roll_25
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1736
-        width: 436
-        height: 484
+        x: 2
+        y: 2
+        width: 218
+        height: 242
       alignment: 9
       pivot: {x: 0.61238533, y: 0.0107438015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b5e4a376b4746c448fa23dbde10d741
-      internalID: 1579729400
+      spriteID: ba9eb3e1f944e0145b40c5a2bad4e223
+      internalID: 5821610
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Roll_26
+      name: Roll_21
       rect:
         serializedVersion: 2
-        x: 868
-        y: 1744
-        width: 444
-        height: 476
+        x: 224
+        y: 2
+        width: 222
+        height: 238
       alignment: 9
       pivot: {x: 0.6126126, y: 0.006722689}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,8 +602,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b947e75796310a4c82bad179b9d6278
-      internalID: -25566673
+      spriteID: cf5cc5c36b7f44b449e5f12ff5f3bcae
+      internalID: 2126096177
       vertices: []
       indices: 
       edges: []
@@ -730,22 +633,17 @@ TextureImporter:
       Roll_08: 274234685
       Roll_09: 534099989
       Roll_10: 1305418674
-      Roll_11: 778149951
-      Roll_12: -1636532649
-      Roll_13: 1091296499
-      Roll_14: -979941338
-      Roll_15: 1582563380
-      Roll_16: 1328284229
-      Roll_17: -1198155884
-      Roll_18: 772379460
-      Roll_19: 620843645
-      Roll_20: -1601929608
-      Roll_21: 537234165
-      Roll_22: -785111074
-      Roll_23: 1759039416
-      Roll_24: 774239578
-      Roll_25: 1579729400
-      Roll_26: -25566673
+      Roll_11: 732011698
+      Roll_12: -1478396483
+      Roll_13: -1984167857
+      Roll_14: 2115034590
+      Roll_15: -2021902064
+      Roll_16: -943494084
+      Roll_17: -1612672558
+      Roll_18: 248340933
+      Roll_19: -1596096462
+      Roll_20: 5821610
+      Roll_21: 2126096177
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

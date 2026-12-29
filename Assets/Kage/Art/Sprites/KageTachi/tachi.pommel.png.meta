@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: tachi.pommel_00
       rect:
         serializedVersion: 2
-        x: 1228
-        y: 2652
-        width: 488
-        height: 608
+        x: 620
+        y: 2
+        width: 244
+        height: 304
       alignment: 9
       pivot: {x: 0.51229507, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: tachi.pommel_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2624
-        width: 396
-        height: 636
+        x: 2
+        y: 2
+        width: 198
+        height: 318
       alignment: 9
       pivot: {x: 0.61868685, y: 0.0056603774}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: tachi.pommel_02
       rect:
         serializedVersion: 2
-        x: 516
-        y: 1480
-        width: 460
-        height: 532
+        x: 1868
+        y: 2
+        width: 230
+        height: 266
       alignment: 9
       pivot: {x: 0.54130435, y: 0.012406015}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: tachi.pommel_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 520
-        height: 456
+        x: 1942
+        y: 324
+        width: 278
+        height: 220
       alignment: 9
-      pivot: {x: 0.5826923, y: 0.010087719}
+      pivot: {x: 0.66366905, y: 0.008181818}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: tachi.pommel_04
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 20
-        width: 556
-        height: 440
+        x: 2224
+        y: 324
+        width: 278
+        height: 214
       alignment: 9
-      pivot: {x: 0.66366905, y: 0.008181818}
+      pivot: {x: 0.7194245, y: 0.013084112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: tachi.pommel_05
       rect:
         serializedVersion: 2
-        x: 1644
-        y: 32
-        width: 556
-        height: 428
+        x: 1108
+        y: 324
+        width: 272
+        height: 236
       alignment: 9
-      pivot: {x: 0.7194245, y: 0.013084112}
+      pivot: {x: 0.57169116, y: 0.013983051}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: tachi.pommel_06
       rect:
         serializedVersion: 2
-        x: 528
-        y: 16
-        width: 552
-        height: 444
+        x: 2336
+        y: 2
+        width: 272
+        height: 238
       alignment: 9
-      pivot: {x: 0.73188406, y: 0.01036036}
+      pivot: {x: 0.5055147, y: 0.009663866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: tachi.pommel_07
       rect:
         serializedVersion: 2
-        x: 1648
-        y: 944
-        width: 544
-        height: 472
+        x: 2
+        y: 324
+        width: 272
+        height: 238
       alignment: 9
-      pivot: {x: 0.57169116, y: 0.013983051}
+      pivot: {x: 0.5110294, y: 0.011764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: tachi.pommel_08
       rect:
         serializedVersion: 2
-        x: 1444
-        y: 1536
-        width: 544
-        height: 476
+        x: 278
+        y: 324
+        width: 272
+        height: 238
       alignment: 9
-      pivot: {x: 0.5055147, y: 0.009663866}
+      pivot: {x: 0.5128676, y: 0.011764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: tachi.pommel_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 940
-        width: 544
-        height: 476
+        x: 554
+        y: 324
+        width: 272
+        height: 238
       alignment: 9
-      pivot: {x: 0.5110294, y: 0.011764706}
+      pivot: {x: 0.5165441, y: 0.013865546}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: tachi.pommel_10
       rect:
         serializedVersion: 2
-        x: 552
-        y: 940
-        width: 544
-        height: 476
+        x: 830
+        y: 324
+        width: 274
+        height: 236
       alignment: 9
-      pivot: {x: 0.5128676, y: 0.011764706}
+      pivot: {x: 0.56751823, y: 0.013983051}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: tachi.pommel_11
       rect:
         serializedVersion: 2
-        x: 1100
-        y: 940
-        width: 544
-        height: 476
-      alignment: 9
-      pivot: {x: 0.5165441, y: 0.013865546}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 56d436190e19a1944b8a1e900b28fe9d
-      internalID: 896629013
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.pommel_12
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 464
-        width: 544
-        height: 472
-      alignment: 9
-      pivot: {x: 0.53860295, y: 0.009745763}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a3ecd53768d51cb4da2c34ae928a90d1
-      internalID: 1776348188
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.pommel_13
-      rect:
-        serializedVersion: 2
-        x: 552
-        y: 464
-        width: 548
-        height: 472
-      alignment: 9
-      pivot: {x: 0.56751823, y: 0.013983051}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 028e43de5afc7f74b99a8297c81a68c7
-      internalID: -1418353122
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.pommel_14
-      rect:
-        serializedVersion: 2
-        x: 1104
-        y: 468
-        width: 556
-        height: 468
+        x: 1384
+        y: 324
+        width: 278
+        height: 234
       alignment: 9
       pivot: {x: 0.59532374, y: 0.014102564}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7fbd240dd1c1e374db2aba559e3b2f9a
-      internalID: 532132142
+      spriteID: 59916b44b5fd230468957ab62b6014e8
+      internalID: 1989197766
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.pommel_15
+      name: tachi.pommel_12
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 476
-        width: 544
-        height: 460
+        x: 1666
+        y: 324
+        width: 272
+        height: 230
       alignment: 9
       pivot: {x: 0.6047794, y: 0.014347826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fa19d587b86054b45adb5ef1b7cb3af1
-      internalID: -173100686
+      spriteID: 55029f6b475a942499961b21f01f09e7
+      internalID: 2024472343
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.pommel_16
+      name: tachi.pommel_13
       rect:
         serializedVersion: 2
-        x: 980
-        y: 1508
-        width: 460
-        height: 504
+        x: 2102
+        y: 2
+        width: 230
+        height: 252
       alignment: 9
       pivot: {x: 0.5826087, y: 0.013095238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 83973d7820517684ba35a9630a7115c3
-      internalID: -814708155
+      spriteID: fa5bfdc71dab13b4e922ad785d6ebe15
+      internalID: -1777393839
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.pommel_17
+      name: tachi.pommel_14
       rect:
         serializedVersion: 2
-        x: 1516
-        y: 2024
-        width: 420
-        height: 596
-      alignment: 9
-      pivot: {x: 0.6333333, y: 0.0077181207}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a6b17304a398057469b7cda2f7373b3c
-      internalID: 38460777
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.pommel_18
-      rect:
-        serializedVersion: 2
-        x: 404
-        y: 2636
-        width: 412
-        height: 624
+        x: 204
+        y: 2
+        width: 206
+        height: 312
       alignment: 9
       pivot: {x: 0.6359223, y: 0.007371795}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 23a782b52c778334fa2e3ccbf267a450
-      internalID: 243944948
+      spriteID: a0b0bc3825e436344a328e30f12a57c9
+      internalID: -654430277
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.pommel_19
+      name: tachi.pommel_15
       rect:
         serializedVersion: 2
-        x: 820
-        y: 2636
-        width: 404
-        height: 624
+        x: 414
+        y: 2
+        width: 202
+        height: 312
       alignment: 9
       pivot: {x: 0.6311881, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cec3901af2bda704da2e644b5eb0c7ac
-      internalID: -679903689
+      spriteID: b53a7ebf33c9265429209947f9520cf1
+      internalID: -1501002167
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.pommel_20
+      name: tachi.pommel_16
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 2652
-        width: 464
-        height: 608
+        x: 868
+        y: 2
+        width: 232
+        height: 304
       alignment: 9
       pivot: {x: 0.5344828, y: 0.005921053}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab97d2f36a61e354fb7a7e0a07d8befa
-      internalID: -1820050481
+      spriteID: 85c0129de1aa6094fb6c3e18a9721059
+      internalID: -1768886969
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.pommel_21
+      name: tachi.pommel_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2016
-        width: 496
-        height: 604
+        x: 1358
+        y: 2
+        width: 248
+        height: 302
       alignment: 9
       pivot: {x: 0.49596775, y: 0.010927152}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e7d4be7927e57a479ed8b22dcd88157
-      internalID: -490335123
+      spriteID: d6f32867f98c3fd4d843e30f6d692930
+      internalID: 94438305
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.pommel_22
+      name: tachi.pommel_18
       rect:
         serializedVersion: 2
-        x: 504
-        y: 2016
-        width: 500
-        height: 604
+        x: 1104
+        y: 2
+        width: 250
+        height: 302
       alignment: 9
       pivot: {x: 0.496, y: 0.007615894}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ea6995475ee10a44aa126e61b3f0deab
-      internalID: -781951710
+      spriteID: dba8a60030ce84845a5219cedb704108
+      internalID: 920727222
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tachi.pommel_23
+      name: tachi.pommel_19
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 2020
-        width: 504
-        height: 600
-      alignment: 9
-      pivot: {x: 0.49801588, y: 0.0076666665}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9ddaf3b7244d52f4bb9de995ad84bee6
-      internalID: 1169157498
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tachi.pommel_24
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1420
-        width: 508
-        height: 592
+        x: 1610
+        y: 2
+        width: 254
+        height: 296
       alignment: 9
       pivot: {x: 0.4980315, y: 0.006081081}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e499f1c4ad1ad6e4bbc25e9a9b6370dc
-      internalID: 1728613346
+      spriteID: 2101d4b8a349da34794c6580b03e5628
+      internalID: -69458736
       vertices: []
       indices: 
       edges: []
@@ -686,20 +589,15 @@ TextureImporter:
       tachi.pommel_08: 286620856
       tachi.pommel_09: -1533802752
       tachi.pommel_10: -1615285767
-      tachi.pommel_11: 896629013
-      tachi.pommel_12: 1776348188
-      tachi.pommel_13: -1418353122
-      tachi.pommel_14: 532132142
-      tachi.pommel_15: -173100686
-      tachi.pommel_16: -814708155
-      tachi.pommel_17: 38460777
-      tachi.pommel_18: 243944948
-      tachi.pommel_19: -679903689
-      tachi.pommel_20: -1820050481
-      tachi.pommel_21: -490335123
-      tachi.pommel_22: -781951710
-      tachi.pommel_23: 1169157498
-      tachi.pommel_24: 1728613346
+      tachi.pommel_11: 1989197766
+      tachi.pommel_12: 2024472343
+      tachi.pommel_13: -1777393839
+      tachi.pommel_14: -654430277
+      tachi.pommel_15: -1501002167
+      tachi.pommel_16: -1768886969
+      tachi.pommel_17: 94438305
+      tachi.pommel_18: 920727222
+      tachi.pommel_19: -69458736
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

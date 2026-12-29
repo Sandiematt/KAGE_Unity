@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_00
       rect:
         serializedVersion: 2
-        x: 920
-        y: 3224
-        width: 464
-        height: 568
+        x: 464
+        y: 338
+        width: 232
+        height: 284
       alignment: 9
       pivot: {x: 0.6314655, y: 0.006690141}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_01
       rect:
         serializedVersion: 2
-        x: 1028
-        y: 2728
-        width: 488
-        height: 464
+        x: 758
+        y: 640
+        width: 244
+        height: 232
       alignment: 9
       pivot: {x: 0.53688526, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_02
       rect:
         serializedVersion: 2
-        x: 2072
-        y: 2292
-        width: 456
-        height: 416
+        x: 718
+        y: 890
+        width: 228
+        height: 208
       alignment: 9
       pivot: {x: 0.54385966, y: 0.0067307693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1516
-        width: 396
-        height: 356
+        x: 2
+        y: 1314
+        width: 198
+        height: 178
       alignment: 9
       pivot: {x: 0.5707071, y: 0.013483146}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_04
       rect:
         serializedVersion: 2
-        x: 860
-        y: 1532
-        width: 392
-        height: 340
+        x: 434
+        y: 1314
+        width: 196
+        height: 170
       alignment: 9
       pivot: {x: 0.5969388, y: 0.011176471}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_05
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 1540
-        width: 392
-        height: 332
+        x: 634
+        y: 1314
+        width: 196
+        height: 166
       alignment: 9
       pivot: {x: 0.6147959, y: 0.01746988}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1200
-        width: 400
-        height: 312
+        x: 618
+        y: 1496
+        width: 200
+        height: 156
       alignment: 9
       pivot: {x: 0.6175, y: 0.008974359}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_07
       rect:
         serializedVersion: 2
-        x: 2596
-        y: 600
-        width: 416
-        height: 292
+        x: 230
+        y: 1966
+        width: 208
+        height: 146
       alignment: 9
       pivot: {x: 0.6129808, y: 0.013013699}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +304,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_08
       rect:
         serializedVersion: 2
-        x: 1748
-        y: 300
-        width: 432
-        height: 288
+        x: 458
+        y: 2116
+        width: 216
+        height: 144
       alignment: 9
       pivot: {x: 0.6064815, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,10 +326,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_09
       rect:
         serializedVersion: 2
-        x: 2248
-        y: 8
-        width: 444
-        height: 284
+        x: 1118
+        y: 2116
+        width: 222
+        height: 142
       alignment: 9
       pivot: {x: 0.6036036, y: 0.009859155}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,10 +348,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_10
       rect:
         serializedVersion: 2
-        x: 2184
-        y: 300
-        width: 448
-        height: 288
+        x: 866
+        y: 1966
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.609375, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -357,10 +370,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_11
       rect:
         serializedVersion: 2
-        x: 2636
-        y: 300
-        width: 448
-        height: 288
+        x: 1094
+        y: 1966
+        width: 224
+        height: 144
       alignment: 9
       pivot: {x: 0.6160714, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -379,10 +392,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_12
       rect:
         serializedVersion: 2
-        x: 3016
-        y: 600
-        width: 448
-        height: 292
+        x: 1062
+        y: 1812
+        width: 224
+        height: 146
       alignment: 9
       pivot: {x: 0.625, y: 0.016438356}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -401,10 +414,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_13
       rect:
         serializedVersion: 2
-        x: 444
-        y: 596
-        width: 444
-        height: 296
+        x: 406
+        y: 1812
+        width: 222
+        height: 148
       alignment: 9
       pivot: {x: 0.6261261, y: 0.016216217}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -423,10 +436,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_14
       rect:
         serializedVersion: 2
-        x: 2928
-        y: 1212
-        width: 440
-        height: 300
+        x: 2
+        y: 1658
+        width: 220
+        height: 150
       alignment: 9
       pivot: {x: 0.62954545, y: 0.016}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -445,10 +458,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 896
-        width: 436
-        height: 300
+        x: 674
+        y: 1658
+        width: 218
+        height: 150
       alignment: 9
       pivot: {x: 0.6330275, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -467,10 +480,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_16
       rect:
         serializedVersion: 2
-        x: 1644
-        y: 1204
-        width: 424
-        height: 308
+        x: 822
+        y: 1496
+        width: 212
+        height: 154
       alignment: 9
       pivot: {x: 0.6273585, y: 0.01883117}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -489,10 +502,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_17
       rect:
         serializedVersion: 2
-        x: 408
-        y: 1200
-        width: 408
-        height: 312
+        x: 202
+        y: 1496
+        width: 204
+        height: 156
       alignment: 9
       pivot: {x: 0.625, y: 0.015384615}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -511,10 +524,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_18
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 1556
-        width: 392
-        height: 316
+        x: 1050
+        y: 1314
+        width: 196
+        height: 158
       alignment: 9
       pivot: {x: 0.61989796, y: 0.015189873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -533,10 +546,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_19
       rect:
         serializedVersion: 2
-        x: 444
-        y: 896
-        width: 396
-        height: 300
+        x: 2
+        y: 1812
+        width: 198
+        height: 150
       alignment: 9
       pivot: {x: 0.61616164, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -555,10 +568,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_20
       rect:
         serializedVersion: 2
-        x: 844
-        y: 896
-        width: 400
-        height: 300
+        x: 1118
+        y: 1658
+        width: 200
+        height: 150
       alignment: 9
       pivot: {x: 0.615, y: 0.019333333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -577,10 +590,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_21
       rect:
         serializedVersion: 2
-        x: 892
-        y: 596
-        width: 400
-        height: 296
+        x: 858
+        y: 1812
+        width: 200
+        height: 148
       alignment: 9
       pivot: {x: 0.6175, y: 0.016216217}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -599,10 +612,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 296
-        width: 416
-        height: 292
+        x: 442
+        y: 1966
+        width: 208
+        height: 146
       alignment: 9
       pivot: {x: 0.6129808, y: 0.016438356}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -621,10 +634,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_23
       rect:
         serializedVersion: 2
-        x: 3088
-        y: 300
-        width: 432
-        height: 288
+        x: 678
+        y: 2116
+        width: 216
+        height: 144
       alignment: 9
       pivot: {x: 0.6064815, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -643,12 +656,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_24
       rect:
         serializedVersion: 2
-        x: 2696
-        y: 8
-        width: 444
-        height: 284
+        x: 1322
+        y: 1966
+        width: 224
+        height: 144
       alignment: 9
-      pivot: {x: 0.6036036, y: 0.009859155}
+      pivot: {x: 0.609375, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 448
-        height: 288
+        x: 2
+        y: 2116
+        width: 224
+        height: 144
       alignment: 9
-      pivot: {x: 0.609375, y: 0.016666668}
+      pivot: {x: 0.6160714, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_26
       rect:
         serializedVersion: 2
-        x: 456
-        y: 4
-        width: 448
-        height: 288
+        x: 1290
+        y: 1812
+        width: 224
+        height: 146
       alignment: 9
-      pivot: {x: 0.6160714, y: 0.009722223}
+      pivot: {x: 0.625, y: 0.016438356}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_27
       rect:
         serializedVersion: 2
-        x: 424
-        y: 296
-        width: 448
-        height: 292
+        x: 226
+        y: 1658
+        width: 220
+        height: 150
       alignment: 9
-      pivot: {x: 0.625, y: 0.016438356}
+      pivot: {x: 0.62954545, y: 0.016}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_28
       rect:
         serializedVersion: 2
-        x: 1296
-        y: 596
-        width: 444
-        height: 296
+        x: 896
+        y: 1658
+        width: 218
+        height: 150
       alignment: 9
-      pivot: {x: 0.6261261, y: 0.016216217}
+      pivot: {x: 0.6330275, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_29
       rect:
         serializedVersion: 2
-        x: 1248
-        y: 896
-        width: 440
-        height: 300
+        x: 1038
+        y: 1496
+        width: 212
+        height: 154
       alignment: 9
-      pivot: {x: 0.62954545, y: 0.016}
+      pivot: {x: 0.6273585, y: 0.01883117}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_30
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 896
-        width: 436
-        height: 300
+        x: 1250
+        y: 1314
+        width: 196
+        height: 158
       alignment: 9
-      pivot: {x: 0.6330275, y: 0.009333333}
+      pivot: {x: 0.61989796, y: 0.015189873}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +810,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_31
       rect:
         serializedVersion: 2
-        x: 2072
-        y: 1204
-        width: 424
-        height: 308
+        x: 204
+        y: 1812
+        width: 198
+        height: 150
       alignment: 9
-      pivot: {x: 0.6273585, y: 0.01883117}
+      pivot: {x: 0.61616164, y: 0.009333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +832,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_32
       rect:
         serializedVersion: 2
-        x: 820
-        y: 1200
-        width: 408
-        height: 312
+        x: 1322
+        y: 1658
+        width: 200
+        height: 150
       alignment: 9
-      pivot: {x: 0.625, y: 0.015384615}
+      pivot: {x: 0.615, y: 0.019333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -841,12 +854,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_33
       rect:
         serializedVersion: 2
-        x: 2928
-        y: 1556
-        width: 392
-        height: 316
+        x: 654
+        y: 1966
+        width: 208
+        height: 146
       alignment: 9
-      pivot: {x: 0.61989796, y: 0.015189873}
+      pivot: {x: 0.6129808, y: 0.016438356}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -863,12 +876,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_34
       rect:
         serializedVersion: 2
-        x: 2132
-        y: 896
-        width: 396
-        height: 300
+        x: 898
+        y: 2116
+        width: 216
+        height: 144
       alignment: 9
-      pivot: {x: 0.61616164, y: 0.009333333}
+      pivot: {x: 0.6064815, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -885,12 +898,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_35
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 896
-        width: 400
-        height: 300
+        x: 1344
+        y: 2116
+        width: 222
+        height: 142
       alignment: 9
-      pivot: {x: 0.615, y: 0.019333333}
+      pivot: {x: 0.6036036, y: 0.009859155}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -907,12 +920,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_36
       rect:
         serializedVersion: 2
-        x: 1744
-        y: 596
-        width: 400
-        height: 296
+        x: 230
+        y: 2116
+        width: 224
+        height: 144
       alignment: 9
-      pivot: {x: 0.6175, y: 0.016216217}
+      pivot: {x: 0.609375, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -929,12 +942,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_37
       rect:
         serializedVersion: 2
-        x: 876
-        y: 296
-        width: 416
-        height: 292
+        x: 2
+        y: 1966
+        width: 224
+        height: 146
       alignment: 9
-      pivot: {x: 0.6129808, y: 0.016438356}
+      pivot: {x: 0.625, y: 0.016438356}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -951,12 +964,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_38
       rect:
         serializedVersion: 2
-        x: 908
-        y: 4
-        width: 432
-        height: 288
+        x: 632
+        y: 1812
+        width: 222
+        height: 148
       alignment: 9
-      pivot: {x: 0.6064815, y: 0.016666668}
+      pivot: {x: 0.6261261, y: 0.016216217}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -973,12 +986,12 @@ TextureImporter:
       name: iwakudaki.tremorDrag_39
       rect:
         serializedVersion: 2
-        x: 3144
-        y: 8
-        width: 444
-        height: 284
+        x: 450
+        y: 1658
+        width: 220
+        height: 150
       alignment: 9
-      pivot: {x: 0.6036036, y: 0.009859155}
+      pivot: {x: 0.62954545, y: 0.016}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -995,142 +1008,10 @@ TextureImporter:
       name: iwakudaki.tremorDrag_40
       rect:
         serializedVersion: 2
-        x: 1344
-        y: 4
-        width: 448
-        height: 288
-      alignment: 9
-      pivot: {x: 0.609375, y: 0.016666668}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 312168f690e7dd042869b272ebe7d034
-      internalID: 600455466
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_41
-      rect:
-        serializedVersion: 2
-        x: 1796
-        y: 4
-        width: 448
-        height: 288
-      alignment: 9
-      pivot: {x: 0.6160714, y: 0.009722223}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cf69816f2d1b3d345a146f42f97ac9e3
-      internalID: -1368310824
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_42
-      rect:
-        serializedVersion: 2
-        x: 1296
-        y: 296
-        width: 448
-        height: 292
-      alignment: 9
-      pivot: {x: 0.625, y: 0.016438356}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 993b3abdffa19d541a2d67a1f3cb2857
-      internalID: 1537545992
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_43
-      rect:
-        serializedVersion: 2
-        x: 2148
-        y: 596
-        width: 444
-        height: 296
-      alignment: 9
-      pivot: {x: 0.6261261, y: 0.016216217}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8ef468f77fd12ee43b9f71b9e7e17a02
-      internalID: 124456830
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_44
-      rect:
-        serializedVersion: 2
-        x: 2936
-        y: 896
-        width: 440
-        height: 300
-      alignment: 9
-      pivot: {x: 0.62954545, y: 0.016}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f9ce1c11b1d341c4692a1d06629c60ad
-      internalID: -1456699584
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_45
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 592
-        width: 436
-        height: 300
-      alignment: 9
-      pivot: {x: 0.6330275, y: 0.009333333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 16dac3e013bc2bb42b4939cd3b4e7618
-      internalID: -866871243
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_46
-      rect:
-        serializedVersion: 2
-        x: 2500
-        y: 1204
-        width: 424
-        height: 308
+        x: 1254
+        y: 1496
+        width: 212
+        height: 154
       alignment: 9
       pivot: {x: 0.6273585, y: 0.01883117}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1aa0824f1e84e9341abdec3453c02d59
-      internalID: -1200840468
+      spriteID: f9fa29512ace1274685b51890e35afdf
+      internalID: 869376095
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_47
+      name: iwakudaki.tremorDrag_41
       rect:
         serializedVersion: 2
-        x: 1232
-        y: 1200
-        width: 408
-        height: 312
+        x: 410
+        y: 1496
+        width: 204
+        height: 156
       alignment: 9
       pivot: {x: 0.625, y: 0.015384615}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5132db67e6e1fd542a9ab5b656a466f4
-      internalID: 1747633016
+      spriteID: 3ff88c6f6ebee8342b9c15c02e1c0fef
+      internalID: 1228580193
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_48
+      name: iwakudaki.tremorDrag_42
       rect:
         serializedVersion: 2
-        x: 3324
-        y: 1556
-        width: 392
-        height: 316
+        x: 2
+        y: 1496
+        width: 196
+        height: 158
       alignment: 9
       pivot: {x: 0.61989796, y: 0.015189873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,20 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6733f8a8aa658714098fa2ba84e4b07d
-      internalID: 139150220
+      spriteID: cc08e7c8d239db2409b355806c963229
+      internalID: 138430607
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_49
+      name: iwakudaki.tremorDrag_43
       rect:
         serializedVersion: 2
-        x: 2104
-        y: 1548
-        width: 424
-        height: 324
+        x: 834
+        y: 1314
+        width: 212
+        height: 162
       alignment: 9
       pivot: {x: 0.625, y: 0.017901234}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1205,42 +1086,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53a288721072cc847b0e16386874f028
-      internalID: 1003120157
+      spriteID: c179a233a803d0d45b494a5f69f9aaae
+      internalID: 1130096713
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_50
+      name: iwakudaki.tremorDrag_44
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 1540
-        width: 448
-        height: 332
-      alignment: 9
-      pivot: {x: 0.6316964, y: 0.014457831}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 38635d9c140533041b09fd352d65d2a3
-      internalID: -190063807
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_51
-      rect:
-        serializedVersion: 2
-        x: 404
-        y: 1528
-        width: 452
-        height: 344
+        x: 204
+        y: 1314
+        width: 226
+        height: 172
       alignment: 9
       pivot: {x: 0.6460177, y: 0.013953488}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,20 +1108,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc8aa9dbbc57156438051c640fcf5244
-      internalID: -1948282913
+      spriteID: 43e1b3b10b3a0e6409c1b6a89e955e59
+      internalID: 967727213
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_52
+      name: iwakudaki.tremorDrag_45
       rect:
         serializedVersion: 2
-        x: 2188
-        y: 1884
-        width: 428
-        height: 392
+        x: 1102
+        y: 1110
+        width: 214
+        height: 196
       alignment: 9
       pivot: {x: 0.68457943, y: 0.014795918}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1271,20 +1130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7fa34f2a79f52cb4cb8cc352ea56d540
-      internalID: -108373314
+      spriteID: c4ccaf2aef1485445a750fddea3e92cc
+      internalID: -1929804611
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_53
+      name: iwakudaki.tremorDrag_46
       rect:
         serializedVersion: 2
-        x: 3056
-        y: 2760
-        width: 440
-        height: 432
+        x: 2
+        y: 890
+        width: 220
+        height: 216
       alignment: 9
       pivot: {x: 0.7181818, y: 0.0064814813}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1293,20 +1152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48b91972172c11d418341619af001e82
-      internalID: 205292026
+      spriteID: e6a62294c3d8b704e92d8f57da788072
+      internalID: -1478693727
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_54
+      name: iwakudaki.tremorDrag_47
       rect:
         serializedVersion: 2
-        x: 2084
-        y: 2748
-        width: 472
-        height: 444
+        x: 1290
+        y: 640
+        width: 236
+        height: 222
       alignment: 9
       pivot: {x: 0.7076271, y: 0.010810811}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1315,42 +1174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05d7a215c10157644aa1864d45d5aeda
-      internalID: 927209100
+      spriteID: 4ec3009bc43a2d646bd1a179ee1146c0
+      internalID: 666561560
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_55
+      name: iwakudaki.tremorDrag_48
       rect:
         serializedVersion: 2
-        x: 2560
-        y: 2748
-        width: 492
-        height: 444
-      alignment: 9
-      pivot: {x: 0.7093496, y: 0.010810811}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c0f8da7ff43365c45989ae504f2cb48c
-      internalID: -1034500402
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_56
-      rect:
-        serializedVersion: 2
-        x: 528
-        y: 2724
-        width: 496
-        height: 468
+        x: 506
+        y: 640
+        width: 248
+        height: 234
       alignment: 9
       pivot: {x: 0.7116935, y: 0.005982906}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1359,20 +1196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a76abeb6d0195444598a8cbafe6790eb
-      internalID: 1934855937
+      spriteID: a10ba95dea9a2c04b8164fb978d45a38
+      internalID: -1301092
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_57
+      name: iwakudaki.tremorDrag_49
       rect:
         serializedVersion: 2
-        x: 2748
-        y: 3300
-        width: 488
-        height: 492
+        x: 1190
+        y: 338
+        width: 244
+        height: 246
       alignment: 9
       pivot: {x: 0.7028689, y: 0.0077235773}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1381,20 +1218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 78186e178cf39544d8dcff84704e2531
-      internalID: 187847221
+      spriteID: 801fd601b763e274cbab9d1e585259e9
+      internalID: -284591798
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_58
+      name: iwakudaki.tremorDrag_50
       rect:
         serializedVersion: 2
-        x: 1936
-        y: 3292
-        width: 420
-        height: 500
+        x: 976
+        y: 338
+        width: 210
+        height: 250
       alignment: 9
       pivot: {x: 0.6595238, y: 0.0116}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1403,42 +1240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 905213ab95c2fcc438779616c53881a4
-      internalID: -433693713
+      spriteID: f93bdbef293daaa4c8b619b8b2779619
+      internalID: 1117309606
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_59
+      name: iwakudaki.tremorDrag_51
       rect:
         serializedVersion: 2
-        x: 2360
-        y: 3296
-        width: 384
-        height: 496
-      alignment: 9
-      pivot: {x: 0.6796875, y: 0.011693548}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2ce7fc4e77f7dd24f84a563057cb50e2
-      internalID: -1068659589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_60
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2712
-        width: 520
-        height: 480
+        x: 242
+        y: 640
+        width: 260
+        height: 240
       alignment: 9
       pivot: {x: 0.48076922, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1447,20 +1262,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 04908592d550d864f991ed87c2a52c33
-      internalID: 1045409794
+      spriteID: 21bc23c2b64c0df44ac74d516790ad77
+      internalID: -359986845
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_61
+      name: iwakudaki.tremorDrag_52
       rect:
         serializedVersion: 2
-        x: 1520
-        y: 2740
-        width: 560
-        height: 452
+        x: 1006
+        y: 640
+        width: 280
+        height: 226
       alignment: 9
       pivot: {x: 0.45714286, y: 0.00840708}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1469,42 +1284,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c7f1e949f348ed543a1aeb622ee1b34d
-      internalID: 1948293254
+      spriteID: 61ffbb0c05792f94e8d3771dc5158a95
+      internalID: 136596548
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_62
+      name: iwakudaki.tremorDrag_53
       rect:
         serializedVersion: 2
-        x: 1488
-        y: 2288
-        width: 580
-        height: 420
-      alignment: 9
-      pivot: {x: 0.46551725, y: 0.006666667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: acecbc01ea23d394b8f5ddfee3bda480
-      internalID: 363611829
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_63
-      rect:
-        serializedVersion: 2
-        x: 1388
-        y: 3260
-        width: 544
-        height: 532
+        x: 700
+        y: 338
+        width: 272
+        height: 266
       alignment: 9
       pivot: {x: 0.5330882, y: 0.009022556}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1513,20 +1306,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a2c8dd5d5b23a64d9b45256ea0b48b9
-      internalID: -1193663623
+      spriteID: 666c9725400729544b9064c82fa3084d
+      internalID: -1648834964
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_64
+      name: iwakudaki.tremorDrag_54
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3196
-        width: 480
-        height: 596
+        x: 2
+        y: 338
+        width: 240
+        height: 298
       alignment: 9
       pivot: {x: 0.65208334, y: 0.0046979864}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1535,20 +1328,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5cc6fc94322137041b0399c663472f9e
-      internalID: -25876039
+      spriteID: dc50e3c65d0be7e4eb6eea72aa66d917
+      internalID: -83254368
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_65
+      name: iwakudaki.tremorDrag_55
       rect:
         serializedVersion: 2
-        x: 2900
-        y: 3836
-        width: 440
-        height: 624
+        x: 1046
+        y: 2
+        width: 220
+        height: 312
       alignment: 9
       pivot: {x: 0.74545455, y: 0.0060897437}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1557,20 +1350,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d956db9d28475a4a9cf086b00bce5a7
-      internalID: -29998897
+      spriteID: 9d4d5ff057a7bc64db4796c1e0085ce2
+      internalID: -240074585
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_66
+      name: iwakudaki.tremorDrag_56
       rect:
         serializedVersion: 2
-        x: 2452
-        y: 3828
-        width: 444
-        height: 632
+        x: 820
+        y: 2
+        width: 222
+        height: 316
       alignment: 9
       pivot: {x: 0.7612613, y: 0.006012658}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1579,20 +1372,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 784087e9de8173646b49c7370340a73f
-      internalID: -1779553832
+      spriteID: ddc5754e244879940b9df5d6ef2339cc
+      internalID: 416542013
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_67
+      name: iwakudaki.tremorDrag_57
       rect:
         serializedVersion: 2
-        x: 2020
-        y: 3820
-        width: 428
-        height: 640
+        x: 602
+        y: 2
+        width: 214
+        height: 320
       alignment: 9
       pivot: {x: 0.76635516, y: 0.0090625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1601,42 +1394,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc37d91a838c0634ca7a4ce8fc0ce1c7
-      internalID: 241817239
+      spriteID: 1dfd34fb2f333024882f96bbb86870e2
+      internalID: 1396564004
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_68
+      name: iwakudaki.tremorDrag_58
       rect:
         serializedVersion: 2
-        x: 1604
-        y: 3816
-        width: 412
-        height: 644
-      alignment: 9
-      pivot: {x: 0.7645631, y: 0.0090062115}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d1535f57fc977e3498bff8ef5f336a1e
-      internalID: -967134530
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_69
-      rect:
-        serializedVersion: 2
-        x: 1208
-        y: 3812
-        width: 392
-        height: 648
+        x: 402
+        y: 2
+        width: 196
+        height: 324
       alignment: 9
       pivot: {x: 0.7627551, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1645,20 +1416,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb215a30f97f49948944994a5fc243ac
-      internalID: 1675404013
+      spriteID: fd6c161b9687f8747a86abeac9d4e505
+      internalID: 1064903885
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_70
+      name: iwakudaki.tremorDrag_59
       rect:
         serializedVersion: 2
-        x: 404
-        y: 3804
-        width: 388
-        height: 656
+        x: 204
+        y: 2
+        width: 194
+        height: 328
       alignment: 9
       pivot: {x: 0.742268, y: 0.004268293}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1667,20 +1438,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ffc4113e41c40947bd997ce662baeab
-      internalID: -1707350394
+      spriteID: eed9f77ea4d56d74cb9f27027cb291cc
+      internalID: -2097278185
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_71
+      name: iwakudaki.tremorDrag_60
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3796
-        width: 396
-        height: 664
+        x: 2
+        y: 2
+        width: 198
+        height: 332
       alignment: 9
       pivot: {x: 0.709596, y: 0.0072289156}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1689,42 +1460,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 407b00273584ac341ac4a275bb89b1b9
-      internalID: -4249367
+      spriteID: 8aa1f589669646a42bf273259214b92f
+      internalID: -1739240323
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_72
+      name: iwakudaki.tremorDrag_61
       rect:
         serializedVersion: 2
-        x: 796
-        y: 3808
-        width: 408
-        height: 652
-      alignment: 9
-      pivot: {x: 0.6789216, y: 0.0042944783}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8e116b154241129408eccefd2dac655d
-      internalID: 1464606110
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_73
-      rect:
-        serializedVersion: 2
-        x: 3344
-        y: 3836
-        width: 416
-        height: 624
+        x: 1270
+        y: 2
+        width: 208
+        height: 312
       alignment: 9
       pivot: {x: 0.66586536, y: 0.0044871797}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1733,20 +1482,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a20e48301a1c8849b3449c911a51e00
-      internalID: 948631452
+      spriteID: 41829d3175c54724782ec5d513c9b66c
+      internalID: -1956733119
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_74
+      name: iwakudaki.tremorDrag_62
       rect:
         serializedVersion: 2
-        x: 488
-        y: 3220
-        width: 428
-        height: 572
+        x: 246
+        y: 338
+        width: 214
+        height: 286
       alignment: 9
       pivot: {x: 0.64953274, y: 0.01013986}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1755,20 +1504,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 022a177885c1ee949bcdd55234b50ee8
-      internalID: -684800658
+      spriteID: 00a330976b892fe43bdfd7c0fac0a012
+      internalID: -1623659770
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_75
+      name: iwakudaki.tremorDrag_63
       rect:
         serializedVersion: 2
-        x: 3240
-        y: 3300
-        width: 472
-        height: 492
+        x: 2
+        y: 640
+        width: 236
+        height: 246
       alignment: 9
       pivot: {x: 0.59322035, y: 0.005691057}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1777,42 +1526,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41ae1df57e43c9c4a9c1ff0c13cb7e51
-      internalID: 1501831240
+      spriteID: eba27367ad43caa49ba08f843e52f5f7
+      internalID: 1836575762
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_76
+      name: iwakudaki.tremorDrag_64
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2280
-        width: 504
-        height: 428
-      alignment: 9
-      pivot: {x: 0.5555556, y: 0.011214953}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4660d4d7f8b348a41a4f8813e34dca40
-      internalID: 1730464728
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_77
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 2280
-        width: 492
-        height: 428
+        x: 226
+        y: 890
+        width: 246
+        height: 214
       alignment: 9
       pivot: {x: 0.5609756, y: 0.013551402}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1821,20 +1548,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1e5323bfe839056478fc053b9049c77f
-      internalID: -1068104695
+      spriteID: 849beb67516400c478fab6caedd7c7c2
+      internalID: 848718040
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_78
+      name: iwakudaki.tremorDrag_65
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 2284
-        width: 476
-        height: 424
+        x: 476
+        y: 890
+        width: 238
+        height: 212
       alignment: 9
       pivot: {x: 0.56512606, y: 0.011320755}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1843,20 +1570,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 63f49153d347d8e418a3160156c2db73
-      internalID: -794781685
+      spriteID: b50846778198c4d4582415236126f8ea
+      internalID: -545636400
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_79
+      name: iwakudaki.tremorDrag_66
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 2292
-        width: 448
-        height: 416
+        x: 950
+        y: 890
+        width: 224
+        height: 208
       alignment: 9
       pivot: {x: 0.54241073, y: 0.0067307693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1865,20 +1592,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ed504e4f0d995c4fa5305b7c7b5dddb
-      internalID: -442616743
+      spriteID: b7f7b7cfd3505d54ca7416fa60a5f0c9
+      internalID: -162025544
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_80
+      name: iwakudaki.tremorDrag_67
       rect:
         serializedVersion: 2
-        x: 2984
-        y: 2300
-        width: 428
-        height: 408
+        x: 1178
+        y: 890
+        width: 214
+        height: 204
       alignment: 9
       pivot: {x: 0.52102804, y: 0.006862745}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1887,20 +1614,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 560a3a2533a5d4545bb874efd66af5f2
-      internalID: -1397973314
+      spriteID: 68308d61b99f609439361930fdbdbbb8
+      internalID: -420602747
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_81
+      name: iwakudaki.tremorDrag_68
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1876
-        width: 424
-        height: 400
+        x: 2
+        y: 1110
+        width: 212
+        height: 200
       alignment: 9
       pivot: {x: 0.509434, y: 0.007}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1909,20 +1636,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91b3f3f79f33a7e4e9f88f986d48763c
-      internalID: 1614758588
+      spriteID: 8cdfa4f2f95275443b72768f751a75c8
+      internalID: -1322177201
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_82
+      name: iwakudaki.tremorDrag_69
       rect:
         serializedVersion: 2
-        x: 876
-        y: 1880
-        width: 428
-        height: 396
+        x: 662
+        y: 1110
+        width: 214
+        height: 198
       alignment: 9
       pivot: {x: 0.50934577, y: 0.012121212}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1931,20 +1658,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38a3daaba44794d449cc15db1fa5dbdf
-      internalID: 1720649608
+      spriteID: 1c8fde09da4ec034cab387d11002075c
+      internalID: -449321635
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_83
+      name: iwakudaki.tremorDrag_70
       rect:
         serializedVersion: 2
-        x: 2620
-        y: 1884
-        width: 436
-        height: 392
+        x: 880
+        y: 1110
+        width: 218
+        height: 196
       alignment: 9
       pivot: {x: 0.5091743, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1953,20 +1680,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: faba3357f1c9612488c091930c19037c
-      internalID: -807322572
+      spriteID: 5001e763699b4a343b82b818181bf1e3
+      internalID: -1559192071
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_84
+      name: iwakudaki.tremorDrag_71
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 1880
-        width: 440
-        height: 396
+        x: 218
+        y: 1110
+        width: 220
+        height: 198
       alignment: 9
       pivot: {x: 0.5, y: 0.007070707}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1975,42 +1702,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84f0ac7101958954bb3e1d70f6e3b0c3
-      internalID: -795361944
+      spriteID: 1383897918825a744afef6ca7c4cc411
+      internalID: 1158923023
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_85
+      name: iwakudaki.tremorDrag_72
       rect:
         serializedVersion: 2
-        x: 432
-        y: 1876
-        width: 440
-        height: 400
-      alignment: 9
-      pivot: {x: 0.49318182, y: 0.0095}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1b041f8d1c236d74386e7f5407355395
-      internalID: 2062838579
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.tremorDrag_86
-      rect:
-        serializedVersion: 2
-        x: 1752
-        y: 1880
-        width: 432
-        height: 396
+        x: 442
+        y: 1110
+        width: 216
+        height: 198
       alignment: 9
       pivot: {x: 0.5092593, y: 0.014646465}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2019,20 +1724,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fedfad2b44b912847876522eea037567
-      internalID: -2046119902
+      spriteID: 43a70a8f7090d264f9e8e1c680ed7e81
+      internalID: -842950800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.tremorDrag_87
+      name: iwakudaki.tremorDrag_73
       rect:
         serializedVersion: 2
-        x: 3060
-        y: 1892
-        width: 428
-        height: 384
+        x: 1320
+        y: 1110
+        width: 214
+        height: 192
       alignment: 9
       pivot: {x: 0.5257009, y: 0.015104166}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2041,8 +1746,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2622132f5fc6e58428d83eb9697e9669
-      internalID: -1062394917
+      spriteID: 96c4f04f67ddf0f4f9f62eccf6636a08
+      internalID: 674656791
       vertices: []
       indices: 
       edges: []
@@ -2101,54 +1806,40 @@ TextureImporter:
       iwakudaki.tremorDrag_37: 127117826
       iwakudaki.tremorDrag_38: 1706416057
       iwakudaki.tremorDrag_39: 201959053
-      iwakudaki.tremorDrag_40: 600455466
-      iwakudaki.tremorDrag_41: -1368310824
-      iwakudaki.tremorDrag_42: 1537545992
-      iwakudaki.tremorDrag_43: 124456830
-      iwakudaki.tremorDrag_44: -1456699584
-      iwakudaki.tremorDrag_45: -866871243
-      iwakudaki.tremorDrag_46: -1200840468
-      iwakudaki.tremorDrag_47: 1747633016
-      iwakudaki.tremorDrag_48: 139150220
-      iwakudaki.tremorDrag_49: 1003120157
-      iwakudaki.tremorDrag_50: -190063807
-      iwakudaki.tremorDrag_51: -1948282913
-      iwakudaki.tremorDrag_52: -108373314
-      iwakudaki.tremorDrag_53: 205292026
-      iwakudaki.tremorDrag_54: 927209100
-      iwakudaki.tremorDrag_55: -1034500402
-      iwakudaki.tremorDrag_56: 1934855937
-      iwakudaki.tremorDrag_57: 187847221
-      iwakudaki.tremorDrag_58: -433693713
-      iwakudaki.tremorDrag_59: -1068659589
-      iwakudaki.tremorDrag_60: 1045409794
-      iwakudaki.tremorDrag_61: 1948293254
-      iwakudaki.tremorDrag_62: 363611829
-      iwakudaki.tremorDrag_63: -1193663623
-      iwakudaki.tremorDrag_64: -25876039
-      iwakudaki.tremorDrag_65: -29998897
-      iwakudaki.tremorDrag_66: -1779553832
-      iwakudaki.tremorDrag_67: 241817239
-      iwakudaki.tremorDrag_68: -967134530
-      iwakudaki.tremorDrag_69: 1675404013
-      iwakudaki.tremorDrag_70: -1707350394
-      iwakudaki.tremorDrag_71: -4249367
-      iwakudaki.tremorDrag_72: 1464606110
-      iwakudaki.tremorDrag_73: 948631452
-      iwakudaki.tremorDrag_74: -684800658
-      iwakudaki.tremorDrag_75: 1501831240
-      iwakudaki.tremorDrag_76: 1730464728
-      iwakudaki.tremorDrag_77: -1068104695
-      iwakudaki.tremorDrag_78: -794781685
-      iwakudaki.tremorDrag_79: -442616743
-      iwakudaki.tremorDrag_80: -1397973314
-      iwakudaki.tremorDrag_81: 1614758588
-      iwakudaki.tremorDrag_82: 1720649608
-      iwakudaki.tremorDrag_83: -807322572
-      iwakudaki.tremorDrag_84: -795361944
-      iwakudaki.tremorDrag_85: 2062838579
-      iwakudaki.tremorDrag_86: -2046119902
-      iwakudaki.tremorDrag_87: -1062394917
+      iwakudaki.tremorDrag_40: 869376095
+      iwakudaki.tremorDrag_41: 1228580193
+      iwakudaki.tremorDrag_42: 138430607
+      iwakudaki.tremorDrag_43: 1130096713
+      iwakudaki.tremorDrag_44: 967727213
+      iwakudaki.tremorDrag_45: -1929804611
+      iwakudaki.tremorDrag_46: -1478693727
+      iwakudaki.tremorDrag_47: 666561560
+      iwakudaki.tremorDrag_48: -1301092
+      iwakudaki.tremorDrag_49: -284591798
+      iwakudaki.tremorDrag_50: 1117309606
+      iwakudaki.tremorDrag_51: -359986845
+      iwakudaki.tremorDrag_52: 136596548
+      iwakudaki.tremorDrag_53: -1648834964
+      iwakudaki.tremorDrag_54: -83254368
+      iwakudaki.tremorDrag_55: -240074585
+      iwakudaki.tremorDrag_56: 416542013
+      iwakudaki.tremorDrag_57: 1396564004
+      iwakudaki.tremorDrag_58: 1064903885
+      iwakudaki.tremorDrag_59: -2097278185
+      iwakudaki.tremorDrag_60: -1739240323
+      iwakudaki.tremorDrag_61: -1956733119
+      iwakudaki.tremorDrag_62: -1623659770
+      iwakudaki.tremorDrag_63: 1836575762
+      iwakudaki.tremorDrag_64: 848718040
+      iwakudaki.tremorDrag_65: -545636400
+      iwakudaki.tremorDrag_66: -162025544
+      iwakudaki.tremorDrag_67: -420602747
+      iwakudaki.tremorDrag_68: -1322177201
+      iwakudaki.tremorDrag_69: -449321635
+      iwakudaki.tremorDrag_70: -1559192071
+      iwakudaki.tremorDrag_71: 1158923023
+      iwakudaki.tremorDrag_72: -842950800
+      iwakudaki.tremorDrag_73: 674656791
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: nichirin.rush_00
       rect:
         serializedVersion: 2
-        x: 404
-        y: 1964
-        width: 440
-        height: 596
+        x: 204
+        y: 2
+        width: 220
+        height: 298
       alignment: 9
       pivot: {x: 0.5568182, y: 0.008892617}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: nichirin.rush_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1500
-        width: 520
-        height: 456
+        x: 1520
+        y: 2
+        width: 260
+        height: 228
       alignment: 9
       pivot: {x: 0.45961538, y: 0.007236842}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: nichirin.rush_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 536
-        height: 332
+        x: 728
+        y: 720
+        width: 268
+        height: 166
       alignment: 9
       pivot: {x: 0.44589552, y: 0.018975904}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: nichirin.rush_03
       rect:
         serializedVersion: 2
-        x: 2312
-        y: 32
-        width: 532
-        height: 304
+        x: 1608
+        y: 720
+        width: 278
+        height: 154
       alignment: 9
-      pivot: {x: 0.4718045, y: 0.014144737}
+      pivot: {x: 0.45503598, y: 0.020454545}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: nichirin.rush_04
       rect:
         serializedVersion: 2
-        x: 1752
-        y: 28
-        width: 556
-        height: 308
+        x: 1310
+        y: 720
+        width: 294
+        height: 156
       alignment: 9
-      pivot: {x: 0.45503598, y: 0.020454545}
+      pivot: {x: 0.44557822, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: nichirin.rush_05
       rect:
         serializedVersion: 2
-        x: 1160
-        y: 24
-        width: 588
-        height: 312
+        x: 1000
+        y: 720
+        width: 306
+        height: 162
       alignment: 9
-      pivot: {x: 0.44557822, y: 0.010576923}
+      pivot: {x: 0.43137255, y: 0.016358025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: nichirin.rush_06
       rect:
         serializedVersion: 2
-        x: 544
-        y: 12
-        width: 612
-        height: 324
+        x: 378
+        y: 720
+        width: 346
+        height: 176
       alignment: 9
-      pivot: {x: 0.43137255, y: 0.016358025}
+      pivot: {x: 0.38294798, y: 0.017897727}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: nichirin.rush_07
       rect:
         serializedVersion: 2
-        x: 2288
-        y: 364
-        width: 644
-        height: 336
+        x: 2
+        y: 720
+        width: 372
+        height: 180
       alignment: 9
-      pivot: {x: 0.41614908, y: 0.01875}
+      pivot: {x: 0.35080644, y: 0.014722222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: nichirin.rush_08
       rect:
         serializedVersion: 2
-        x: 1592
-        y: 348
-        width: 692
-        height: 352
+        x: 812
+        y: 536
+        width: 396
+        height: 180
       alignment: 9
-      pivot: {x: 0.38294798, y: 0.017897727}
+      pivot: {x: 0.3320707, y: 0.011944445}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: nichirin.rush_09
       rect:
         serializedVersion: 2
-        x: 2656
-        y: 1136
-        width: 744
-        height: 360
+        x: 1212
+        y: 536
+        width: 396
+        height: 180
       alignment: 9
-      pivot: {x: 0.35080644, y: 0.014722222}
+      pivot: {x: 0.33459595, y: 0.0175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: nichirin.rush_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 704
-        width: 792
-        height: 360
+        x: 2
+        y: 536
+        width: 402
+        height: 180
       alignment: 9
-      pivot: {x: 0.3320707, y: 0.011944445}
+      pivot: {x: 0.35323384, y: 0.014722222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: nichirin.rush_11
       rect:
         serializedVersion: 2
-        x: 800
-        y: 704
-        width: 792
-        height: 360
+        x: 408
+        y: 536
+        width: 400
+        height: 180
       alignment: 9
-      pivot: {x: 0.33459595, y: 0.0175}
+      pivot: {x: 0.36375, y: 0.011944445}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: nichirin.rush_12
       rect:
         serializedVersion: 2
-        x: 1596
-        y: 704
-        width: 796
-        height: 360
+        x: 1612
+        y: 536
+        width: 390
+        height: 180
       alignment: 9
-      pivot: {x: 0.34422112, y: 0.0175}
+      pivot: {x: 0.37564102, y: 0.009166666}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: nichirin.rush_13
       rect:
         serializedVersion: 2
-        x: 2396
-        y: 704
-        width: 804
-        height: 360
+        x: 1222
+        y: 306
+        width: 370
+        height: 198
       alignment: 9
-      pivot: {x: 0.35323384, y: 0.014722222}
+      pivot: {x: 0.3918919, y: 0.013383838}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,76 +436,10 @@ TextureImporter:
       name: nichirin.rush_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 340
-        width: 800
-        height: 360
-      alignment: 9
-      pivot: {x: 0.36375, y: 0.011944445}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 769179b33bcd7894d8d96e173d849793
-      internalID: -1626160910
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.rush_15
-      rect:
-        serializedVersion: 2
-        x: 808
-        y: 340
-        width: 780
-        height: 360
-      alignment: 9
-      pivot: {x: 0.37564102, y: 0.009166666}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a63743b5994b0f74992470acc177bd07
-      internalID: 1294447730
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.rush_16
-      rect:
-        serializedVersion: 2
-        x: 1376
-        y: 1100
-        width: 740
-        height: 396
-      alignment: 9
-      pivot: {x: 0.3918919, y: 0.013383838}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 26e8ed509b56a254ca9affafd8439301
-      internalID: -1503840574
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.rush_17
-      rect:
-        serializedVersion: 2
-        x: 668
-        y: 1084
-        width: 704
-        height: 412
+        x: 866
+        y: 306
+        width: 352
+        height: 206
       alignment: 9
       pivot: {x: 0.4005682, y: 0.015291262}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e1f0a59b01f3ffe4599db6ef1e93920a
-      internalID: 1421858286
+      spriteID: 81d31d356b84a5942a6d7f09e87c3299
+      internalID: -56244726
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.rush_18
+      name: nichirin.rush_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1068
-        width: 660
-        height: 428
-      alignment: 9
-      pivot: {x: 0.41363636, y: 0.012383178}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7529265e06a6ab1498e8c3699ffb9328
-      internalID: 1649425335
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.rush_19
-      rect:
-        serializedVersion: 2
-        x: 2132
-        y: 1516
-        width: 612
-        height: 440
+        x: 556
+        y: 306
+        width: 306
+        height: 220
       alignment: 9
       pivot: {x: 0.43300653, y: 0.009772727}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df167c26711caed408822962d578ed5d
-      internalID: -1557209693
+      spriteID: add5535e4e332034eaba288c1c2567ef
+      internalID: 1191639633
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.rush_20
+      name: nichirin.rush_16
       rect:
         serializedVersion: 2
-        x: 1560
-        y: 1508
-        width: 568
-        height: 448
+        x: 268
+        y: 306
+        width: 284
+        height: 224
       alignment: 9
       pivot: {x: 0.45950705, y: 0.0073660715}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b2b8dc875fdfd74daf8ae991ee3e3d3
-      internalID: -184981982
+      spriteID: f95d683c91b3d4341bf4c2bb97d19d3f
+      internalID: -1763310610
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.rush_21
+      name: nichirin.rush_17
       rect:
         serializedVersion: 2
-        x: 1032
-        y: 1504
-        width: 524
-        height: 452
+        x: 2
+        y: 306
+        width: 262
+        height: 226
       alignment: 9
       pivot: {x: 0.4942748, y: 0.007300885}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ac094fd3b6bb42148a47d97987afb7c2
-      internalID: -479293983
+      spriteID: 8fd7387830c45d941bfaa0fb4b033b66
+      internalID: -1321338974
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.rush_22
+      name: nichirin.rush_18
       rect:
         serializedVersion: 2
-        x: 528
-        y: 1500
-        width: 500
-        height: 456
+        x: 1784
+        y: 2
+        width: 250
+        height: 228
       alignment: 9
       pivot: {x: 0.51, y: 0.0138157895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6bf8664dbc185d84da2840da7f3b4ed4
-      internalID: 700046427
+      spriteID: b2c442ceb4327594c9f8cfa557af216f
+      internalID: 1562085149
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.rush_23
+      name: nichirin.rush_19
       rect:
         serializedVersion: 2
-        x: 2120
-        y: 1124
-        width: 532
-        height: 372
+        x: 1596
+        y: 306
+        width: 266
+        height: 186
       alignment: 9
       pivot: {x: 0.4642857, y: 0.014247312}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7de8e2760333e544fb7323af8053c080
-      internalID: -109605080
+      spriteID: f4c143ed21bde9a4faf239670a5c51b3
+      internalID: 1153223530
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.rush_24
+      name: nichirin.rush_20
       rect:
         serializedVersion: 2
-        x: 2748
-        y: 1524
-        width: 472
-        height: 432
-      alignment: 9
-      pivot: {x: 0.50635594, y: 0.014583333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b3067f3a90a030d46a7fff6492f4db96
-      internalID: 1507373905
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.rush_25
-      rect:
-        serializedVersion: 2
-        x: 2988
-        y: 2084
-        width: 440
-        height: 476
+        x: 1296
+        y: 2
+        width: 220
+        height: 238
       alignment: 9
       pivot: {x: 0.5318182, y: 0.013235294}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 52f1e79bde466b8408f2c08235929c96
-      internalID: 1109610175
+      spriteID: 3460f45c2e4d1db428c0d7efaedd1fc7
+      internalID: 104178189
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.rush_26
+      name: nichirin.rush_21
       rect:
         serializedVersion: 2
-        x: 2544
-        y: 2064
-        width: 440
-        height: 496
+        x: 1072
+        y: 2
+        width: 220
+        height: 248
       alignment: 9
       pivot: {x: 0.5295454, y: 0.006653226}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be08df32dfb17c0428b819c9a1f283f9
-      internalID: 1836497618
+      spriteID: 435ddff54b904444d8dcc73781e009cd
+      internalID: 939562785
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.rush_27
+      name: nichirin.rush_22
       rect:
         serializedVersion: 2
-        x: 2108
-        y: 2044
-        width: 432
-        height: 516
+        x: 852
+        y: 2
+        width: 216
+        height: 258
       alignment: 9
       pivot: {x: 0.5439815, y: 0.006395349}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 128ea3069f739ba4282a08434d05bc6f
-      internalID: -2134250918
+      spriteID: e595a5f1bcb38b9459823b8c3a8f2e17
+      internalID: -1458607057
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.rush_28
+      name: nichirin.rush_23
       rect:
         serializedVersion: 2
-        x: 1676
-        y: 2016
-        width: 428
-        height: 544
+        x: 634
+        y: 2
+        width: 214
+        height: 272
       alignment: 9
       pivot: {x: 0.55841124, y: 0.011580883}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce54b16349a56924aa1a79b30b341052
-      internalID: -337989174
+      spriteID: 61c10934147d2024d995fec8d5c1c0ef
+      internalID: 148934699
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.rush_29
+      name: nichirin.rush_24
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 1996
-        width: 416
-        height: 564
-      alignment: 9
-      pivot: {x: 0.58413464, y: 0.011170213}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 02049144ee9f5274abbb93c7b4816574
-      internalID: 2038631575
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.rush_30
-      rect:
-        serializedVersion: 2
-        x: 848
-        y: 1976
-        width: 404
-        height: 584
+        x: 428
+        y: 2
+        width: 202
+        height: 292
       alignment: 9
       pivot: {x: 0.6113861, y: 0.009075343}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 875e29d5e9b5dd94ab707445502a149f
-      internalID: 272759265
+      spriteID: b64beba6740ab444ea33487f1df41e9c
+      internalID: -1733471425
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.rush_31
+      name: nichirin.rush_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1960
-        width: 396
-        height: 600
+        x: 2
+        y: 2
+        width: 198
+        height: 300
       alignment: 9
       pivot: {x: 0.63131315, y: 0.008833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,8 +690,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d497de94fdc46e144ac04a5b9747cd53
-      internalID: 440903851
+      spriteID: a6e0e8469e6407e45a1a9b04930b9bf9
+      internalID: 802294555
       vertices: []
       indices: 
       edges: []
@@ -843,24 +724,18 @@ TextureImporter:
       nichirin.rush_11: 1285626874
       nichirin.rush_12: 640200339
       nichirin.rush_13: 194116665
-      nichirin.rush_14: -1626160910
-      nichirin.rush_15: 1294447730
-      nichirin.rush_16: -1503840574
-      nichirin.rush_17: 1421858286
-      nichirin.rush_18: 1649425335
-      nichirin.rush_19: -1557209693
-      nichirin.rush_20: -184981982
-      nichirin.rush_21: -479293983
-      nichirin.rush_22: 700046427
-      nichirin.rush_23: -109605080
-      nichirin.rush_24: 1507373905
-      nichirin.rush_25: 1109610175
-      nichirin.rush_26: 1836497618
-      nichirin.rush_27: -2134250918
-      nichirin.rush_28: -337989174
-      nichirin.rush_29: 2038631575
-      nichirin.rush_30: 272759265
-      nichirin.rush_31: 440903851
+      nichirin.rush_14: -56244726
+      nichirin.rush_15: 1191639633
+      nichirin.rush_16: -1763310610
+      nichirin.rush_17: -1321338974
+      nichirin.rush_18: 1562085149
+      nichirin.rush_19: 1153223530
+      nichirin.rush_20: 104178189
+      nichirin.rush_21: 939562785
+      nichirin.rush_22: -1458607057
+      nichirin.rush_23: 148934699
+      nichirin.rush_24: -1733471425
+      nichirin.rush_25: 802294555
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

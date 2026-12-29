@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: cleaver.airChop_00
       rect:
         serializedVersion: 2
-        x: 3976
-        y: 28
-        width: 440
-        height: 412
+        x: 592
+        y: 1432
+        width: 220
+        height: 206
       alignment: 9
       pivot: {x: 0.5659091, y: 0.011650485}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: cleaver.airChop_01
       rect:
         serializedVersion: 2
-        x: 2640
-        y: 1012
-        width: 396
-        height: 472
+        x: 218
+        y: 302
+        width: 198
+        height: 236
       alignment: 9
       pivot: {x: 0.6969697, y: 0.0059322035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: cleaver.airChop_02
       rect:
         serializedVersion: 2
-        x: 1304
-        y: 956
-        width: 356
-        height: 528
+        x: 658
+        y: 2
+        width: 178
+        height: 264
       alignment: 9
       pivot: {x: 0.747191, y: 0.0053030304}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: cleaver.airChop_03
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 964
-        width: 396
-        height: 520
+        x: 440
+        y: 2
+        width: 214
+        height: 266
       alignment: 9
-      pivot: {x: 0.6439394, y: 0.011153846}
+      pivot: {x: 0.6285047, y: 0.005263158}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: cleaver.airChop_04
       rect:
         serializedVersion: 2
-        x: 428
-        y: 952
-        width: 428
-        height: 532
+        x: 216
+        y: 2
+        width: 220
+        height: 266
       alignment: 9
-      pivot: {x: 0.6285047, y: 0.005263158}
+      pivot: {x: 0.66136366, y: 0.009022556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: cleaver.airChop_05
       rect:
         serializedVersion: 2
-        x: 860
-        y: 952
-        width: 440
-        height: 532
+        x: 2
+        y: 2
+        width: 210
+        height: 296
       alignment: 9
-      pivot: {x: 0.66136366, y: 0.009022556}
+      pivot: {x: 0.6785714, y: 0.008108108}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: cleaver.airChop_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 892
-        width: 420
-        height: 592
+        x: 490
+        y: 542
+        width: 306
+        height: 218
       alignment: 9
-      pivot: {x: 0.6785714, y: 0.008108108}
+      pivot: {x: 0.41503268, y: 0.008715596}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: cleaver.airChop_07
       rect:
         serializedVersion: 2
-        x: 2064
-        y: 1004
-        width: 572
-        height: 480
+        x: 2
+        y: 768
+        width: 296
+        height: 218
       alignment: 9
-      pivot: {x: 0.47027972, y: 0.0058333334}
+      pivot: {x: 0.41385135, y: 0.011009174}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: cleaver.airChop_08
       rect:
         serializedVersion: 2
-        x: 972
-        y: 452
-        width: 612
-        height: 436
+        x: 302
+        y: 768
+        width: 284
+        height: 218
       alignment: 9
-      pivot: {x: 0.41503268, y: 0.008715596}
+      pivot: {x: 0.42077464, y: 0.011009174}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: cleaver.airChop_09
       rect:
         serializedVersion: 2
-        x: 1588
-        y: 452
-        width: 592
-        height: 436
+        x: 590
+        y: 768
+        width: 272
+        height: 218
       alignment: 9
-      pivot: {x: 0.41385135, y: 0.011009174}
+      pivot: {x: 0.43382353, y: 0.011009174}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: cleaver.airChop_10
       rect:
         serializedVersion: 2
-        x: 2184
-        y: 452
-        width: 568
-        height: 436
+        x: 2
+        y: 990
+        width: 262
+        height: 218
       alignment: 9
-      pivot: {x: 0.42077464, y: 0.011009174}
+      pivot: {x: 0.45038167, y: 0.013302753}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: cleaver.airChop_11
       rect:
         serializedVersion: 2
-        x: 2756
-        y: 452
-        width: 544
-        height: 436
+        x: 2
+        y: 1212
+        width: 254
+        height: 216
       alignment: 9
-      pivot: {x: 0.43382353, y: 0.011009174}
+      pivot: {x: 0.46456692, y: 0.0064814813}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,76 +392,10 @@ TextureImporter:
       name: cleaver.airChop_12
       rect:
         serializedVersion: 2
-        x: 3304
-        y: 452
-        width: 524
-        height: 436
-      alignment: 9
-      pivot: {x: 0.45038167, y: 0.013302753}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3b54e2f50546bda40aeaf3774d80247f
-      internalID: -957127765
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airChop_13
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 8
-        width: 508
-        height: 432
-      alignment: 9
-      pivot: {x: 0.46456692, y: 0.0064814813}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b0e321bf57f96b046a36f127b386148e
-      internalID: -1410286657
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airChop_14
-      rect:
-        serializedVersion: 2
-        x: 960
-        y: 8
-        width: 496
-        height: 432
-      alignment: 9
-      pivot: {x: 0.4798387, y: 0.011111111}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1d265d3f9545df649a1b6465b2e99305
-      internalID: -745924974
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airChop_15
-      rect:
-        serializedVersion: 2
-        x: 1460
-        y: 12
-        width: 476
-        height: 428
+        x: 260
+        y: 1212
+        width: 238
+        height: 214
       alignment: 9
       pivot: {x: 0.50630254, y: 0.006542056}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e36d19678a15b944bbf09e9977a6351
-      internalID: 156055994
+      spriteID: 32643bc0d037e2744ad95203cced290c
+      internalID: -987078430
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airChop_16
+      name: cleaver.airChop_13
       rect:
         serializedVersion: 2
-        x: 2380
-        y: 16
-        width: 424
-        height: 424
+        x: 502
+        y: 1212
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5754717, y: 0.008962264}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1dd348e88ab3eb249906befb76a3edc1
-      internalID: 299669103
+      spriteID: 254ade8a4b2a8024bb19fac8d611c2a5
+      internalID: -670696076
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airChop_17
+      name: cleaver.airChop_14
       rect:
         serializedVersion: 2
-        x: 2808
-        y: 24
-        width: 380
-        height: 416
+        x: 398
+        y: 1432
+        width: 190
+        height: 208
       alignment: 9
       pivot: {x: 0.6421053, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 024574fb13a266344b13c0fef09430da
-      internalID: -2066352678
+      spriteID: 7d42c889d154a0b46a011d08f6fa81aa
+      internalID: 1847407895
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airChop_18
+      name: cleaver.airChop_15
       rect:
         serializedVersion: 2
-        x: 3192
-        y: 24
-        width: 384
-        height: 416
+        x: 202
+        y: 1432
+        width: 192
+        height: 208
       alignment: 9
       pivot: {x: 0.6484375, y: 0.013942308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb5b59dc01894a64b920d3f9572c19ec
-      internalID: 1827591853
+      spriteID: 8aed576bf2321e64db7c3b99438e6bf6
+      internalID: 1320211642
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airChop_19
+      name: cleaver.airChop_16
       rect:
         serializedVersion: 2
-        x: 3580
-        y: 24
-        width: 392
-        height: 416
+        x: 2
+        y: 1432
+        width: 196
+        height: 208
       alignment: 9
       pivot: {x: 0.6403061, y: 0.0067307693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95d0f3b29f13b9043b8b99f34ec99332
-      internalID: -1321476073
+      spriteID: 6e30a852829fbb9419402787f7d9a959
+      internalID: 379326764
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airChop_20
+      name: cleaver.airChop_17
       rect:
         serializedVersion: 2
-        x: 1940
-        y: 12
-        width: 436
-        height: 428
-      alignment: 9
-      pivot: {x: 0.57798165, y: 0.013551402}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0cf7f5b5df8179644a97b01000954ed1
-      internalID: -1353476967
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airChop_21
-      rect:
-        serializedVersion: 2
-        x: 3832
-        y: 452
-        width: 496
-        height: 436
+        x: 268
+        y: 990
+        width: 248
+        height: 218
       alignment: 9
       pivot: {x: 0.5241935, y: 0.011009174}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 843f6fdfa4f7f1c4694a7d0defa12bc0
-      internalID: 632107522
+      spriteID: 9470965a75cdf6b46880861b22e66e6d
+      internalID: -749531794
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airChop_22
+      name: cleaver.airChop_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 444
-        width: 516
-        height: 444
+        x: 2
+        y: 542
+        width: 258
+        height: 222
       alignment: 9
       pivot: {x: 0.501938, y: 0.0063063065}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69256b80c9e35374ea4733a932824732
-      internalID: 379670023
+      spriteID: 62906d98502c5824589466bde8cc2373
+      internalID: 1868118636
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airChop_23
+      name: cleaver.airChop_19
       rect:
         serializedVersion: 2
-        x: 3908
-        y: 1028
-        width: 480
-        height: 456
+        x: 420
+        y: 302
+        width: 240
+        height: 228
       alignment: 9
       pivot: {x: 0.52708334, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae43a76b55a74bd489bea062f5f6948f
-      internalID: 1379724264
+      spriteID: ff57978cabbe2764faaefc4102df78c4
+      internalID: -1936888462
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airChop_24
+      name: cleaver.airChop_20
       rect:
         serializedVersion: 2
-        x: 3040
-        y: 1012
-        width: 424
-        height: 472
+        x: 2
+        y: 302
+        width: 212
+        height: 236
       alignment: 9
       pivot: {x: 0.5990566, y: 0.010169491}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 191cbe4265f699c478f20a934a4a7e35
-      internalID: -1749272884
+      spriteID: b8a8a373b75753b478fa2128381e65c0
+      internalID: -1104198524
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airChop_25
+      name: cleaver.airChop_21
       rect:
         serializedVersion: 2
-        x: 3468
-        y: 1016
-        width: 436
-        height: 468
-      alignment: 9
-      pivot: {x: 0.58715594, y: 0.005982906}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 27c4350a75e45f745a255a02d74e6e8b
-      internalID: -1248785327
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.airChop_26
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 440
-        height: 436
+        x: 520
+        y: 990
+        width: 220
+        height: 218
       alignment: 9
       pivot: {x: 0.5840909, y: 0.008715596}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8e23db22093d4bf43b08359ac1588a35
-      internalID: -615935533
+      spriteID: 0e675d7e367043543a4eb959051247f2
+      internalID: -424641180
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.airChop_27
+      name: cleaver.airChop_22
       rect:
         serializedVersion: 2
-        x: 524
-        y: 448
-        width: 444
-        height: 440
+        x: 264
+        y: 542
+        width: 222
+        height: 220
       alignment: 9
       pivot: {x: 0.5810811, y: 0.013181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,8 +624,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a22d756f839aef44898c6c3f803b3d09
-      internalID: 437667914
+      spriteID: 9d78309bfcf0f694cb52caedec99960a
+      internalID: 372855720
       vertices: []
       indices: 
       edges: []
@@ -753,22 +656,17 @@ TextureImporter:
       cleaver.airChop_09: -1364660184
       cleaver.airChop_10: -621127768
       cleaver.airChop_11: -127325837
-      cleaver.airChop_12: -957127765
-      cleaver.airChop_13: -1410286657
-      cleaver.airChop_14: -745924974
-      cleaver.airChop_15: 156055994
-      cleaver.airChop_16: 299669103
-      cleaver.airChop_17: -2066352678
-      cleaver.airChop_18: 1827591853
-      cleaver.airChop_19: -1321476073
-      cleaver.airChop_20: -1353476967
-      cleaver.airChop_21: 632107522
-      cleaver.airChop_22: 379670023
-      cleaver.airChop_23: 1379724264
-      cleaver.airChop_24: -1749272884
-      cleaver.airChop_25: -1248785327
-      cleaver.airChop_26: -615935533
-      cleaver.airChop_27: 437667914
+      cleaver.airChop_12: -987078430
+      cleaver.airChop_13: -670696076
+      cleaver.airChop_14: 1847407895
+      cleaver.airChop_15: 1320211642
+      cleaver.airChop_16: 379326764
+      cleaver.airChop_17: -749531794
+      cleaver.airChop_18: 1868118636
+      cleaver.airChop_19: -1936888462
+      cleaver.airChop_20: -1104198524
+      cleaver.airChop_21: -424641180
+      cleaver.airChop_22: 372855720
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

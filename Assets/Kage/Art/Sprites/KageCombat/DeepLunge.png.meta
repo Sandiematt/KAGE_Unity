@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: DeepLunge_00
       rect:
         serializedVersion: 2
-        x: 932
-        y: 2024
-        width: 468
-        height: 452
+        x: 234
+        y: 2
+        width: 234
+        height: 226
       alignment: 9
       pivot: {x: 0.5491453, y: 0.009292035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: DeepLunge_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 984
-        width: 436
-        height: 332
+        x: 490
+        y: 416
+        width: 218
+        height: 166
       alignment: 9
       pivot: {x: 0.5229358, y: 0.015662652}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: DeepLunge_02
       rect:
         serializedVersion: 2
-        x: 2052
-        y: 16
-        width: 408
-        height: 300
+        x: 1272
+        y: 586
+        width: 200
+        height: 152
       alignment: 9
-      pivot: {x: 0.54656863, y: 0.014}
+      pivot: {x: 0.55, y: 0.020394737}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: DeepLunge_03
       rect:
         serializedVersion: 2
-        x: 1252
-        y: 12
-        width: 400
-        height: 304
+        x: 1476
+        y: 586
+        width: 196
+        height: 152
       alignment: 9
-      pivot: {x: 0.55, y: 0.020394737}
+      pivot: {x: 0.5561224, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: DeepLunge_04
       rect:
         serializedVersion: 2
-        x: 1656
-        y: 12
-        width: 392
-        height: 304
+        x: 1072
+        y: 586
+        width: 196
+        height: 154
       alignment: 9
-      pivot: {x: 0.5561224, y: 0.010526316}
+      pivot: {x: 0.5561224, y: 0.01038961}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: DeepLunge_05
       rect:
         serializedVersion: 2
-        x: 856
-        y: 8
-        width: 392
-        height: 308
+        x: 446
+        y: 586
+        width: 194
+        height: 158
       alignment: 9
-      pivot: {x: 0.5561224, y: 0.01038961}
+      pivot: {x: 0.5670103, y: 0.013291139}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: DeepLunge_06
       rect:
         serializedVersion: 2
-        x: 1276
-        y: 332
-        width: 388
-        height: 312
+        x: 1440
+        y: 242
+        width: 250
+        height: 166
       alignment: 9
-      pivot: {x: 0.5618557, y: 0.013461539}
+      pivot: {x: 0.466, y: 0.009638554}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: DeepLunge_07
       rect:
         serializedVersion: 2
-        x: 884
-        y: 328
-        width: 388
-        height: 316
+        x: 938
+        y: 2
+        width: 296
+        height: 170
       alignment: 9
-      pivot: {x: 0.5670103, y: 0.013291139}
+      pivot: {x: 0.41216215, y: 0.015294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: DeepLunge_08
       rect:
         serializedVersion: 2
-        x: 444
-        y: 984
-        width: 500
-        height: 332
+        x: 1238
+        y: 2
+        width: 296
+        height: 170
       alignment: 9
-      pivot: {x: 0.466, y: 0.009638554}
+      pivot: {x: 0.41216215, y: 0.015294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: DeepLunge_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1660
-        width: 592
-        height: 340
+        x: 2
+        y: 242
+        width: 296
+        height: 170
       alignment: 9
-      pivot: {x: 0.41216215, y: 0.015294118}
+      pivot: {x: 0.41385135, y: 0.018235294}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: DeepLunge_10
       rect:
         serializedVersion: 2
-        x: 600
-        y: 1660
-        width: 592
-        height: 340
+        x: 302
+        y: 242
+        width: 294
+        height: 168
       alignment: 9
-      pivot: {x: 0.41216215, y: 0.015294118}
+      pivot: {x: 0.41666666, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: DeepLunge_11
       rect:
         serializedVersion: 2
-        x: 1196
-        y: 1660
-        width: 592
-        height: 340
+        x: 600
+        y: 242
+        width: 288
+        height: 168
       alignment: 9
-      pivot: {x: 0.41216215, y: 0.018235294}
+      pivot: {x: 0.42708334, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: DeepLunge_12
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 1660
-        width: 592
-        height: 340
+        x: 892
+        y: 242
+        width: 278
+        height: 168
       alignment: 9
-      pivot: {x: 0.41385135, y: 0.018235294}
+      pivot: {x: 0.44244605, y: 0.0154761905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: DeepLunge_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1320
-        width: 588
-        height: 336
+        x: 1174
+        y: 242
+        width: 262
+        height: 166
       alignment: 9
-      pivot: {x: 0.41666666, y: 0.00952381}
+      pivot: {x: 0.4332061, y: 0.009638554}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,98 +436,10 @@ TextureImporter:
       name: DeepLunge_14
       rect:
         serializedVersion: 2
-        x: 596
-        y: 1320
-        width: 576
-        height: 336
-      alignment: 9
-      pivot: {x: 0.42708334, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eaee0b03e520cff4b9ebdd948cb66963
-      internalID: -1167125345
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DeepLunge_15
-      rect:
-        serializedVersion: 2
-        x: 1176
-        y: 1320
-        width: 556
-        height: 336
-      alignment: 9
-      pivot: {x: 0.44244605, y: 0.0154761905}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b190b66b8dd1a5140997720a0cc653e0
-      internalID: 840691855
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DeepLunge_16
-      rect:
-        serializedVersion: 2
-        x: 1736
-        y: 1320
-        width: 544
-        height: 336
-      alignment: 9
-      pivot: {x: 0.44117647, y: 0.018452382}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f9df36cc283937a4294504cc96013f17
-      internalID: -1795540118
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DeepLunge_17
-      rect:
-        serializedVersion: 2
-        x: 948
-        y: 984
-        width: 524
-        height: 332
-      alignment: 9
-      pivot: {x: 0.4332061, y: 0.009638554}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 68ccc24da7e0c2a4bbc4928f4c7e3c00
-      internalID: 751336791
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DeepLunge_18
-      rect:
-        serializedVersion: 2
-        x: 1476
-        y: 984
-        width: 500
-        height: 332
+        x: 2
+        y: 416
+        width: 250
+        height: 166
       alignment: 9
       pivot: {x: 0.422, y: 0.015662652}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85214e7eb0d54e343bd7180d7959b974
-      internalID: 312392707
+      spriteID: 6f085795826d4db4ead480a1247e5b9c
+      internalID: -1010958734
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_19
+      name: DeepLunge_15
       rect:
         serializedVersion: 2
-        x: 444
-        y: 652
-        width: 480
-        height: 328
+        x: 934
+        y: 416
+        width: 240
+        height: 164
       alignment: 9
       pivot: {x: 0.40625, y: 0.015853658}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f4bddce7d3bb5e4ca64c269f18e5647
-      internalID: 1703391921
+      spriteID: 3d3014c11043e874586c8ccf968fda25
+      internalID: -1340679658
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_20
+      name: DeepLunge_16
       rect:
         serializedVersion: 2
-        x: 1864
-        y: 656
-        width: 472
-        height: 324
+        x: 1408
+        y: 416
+        width: 236
+        height: 162
       alignment: 9
       pivot: {x: 0.38771185, y: 0.019135803}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d61e54b8cac05bd4a90b9fb8a58497e3
-      internalID: -1645517851
+      spriteID: 01154848f4480d44ba6c933fb1acb465
+      internalID: -1625731645
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_21
+      name: DeepLunge_17
       rect:
         serializedVersion: 2
-        x: 928
-        y: 652
-        width: 476
-        height: 328
-      alignment: 9
-      pivot: {x: 0.41806722, y: 0.009756098}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 25e5b781aaf3d00418f323f14167482a
-      internalID: 769125017
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DeepLunge_22
-      rect:
-        serializedVersion: 2
-        x: 1980
-        y: 984
-        width: 460
-        height: 332
+        x: 256
+        y: 416
+        width: 230
+        height: 166
       alignment: 9
       pivot: {x: 0.4695652, y: 0.0186747}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3e85f0f17b4adb4a80531d062497781
-      internalID: 843209852
+      spriteID: 70250a7a324c1dd4cabfa8c9ed081af3
+      internalID: -692052102
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_23
+      name: DeepLunge_18
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 652
-        width: 452
-        height: 328
+        x: 1178
+        y: 416
+        width: 226
+        height: 164
       alignment: 9
       pivot: {x: 0.49778762, y: 0.012804878}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 11af68aca3ed89442b8e9be2e0568cad
-      internalID: -417980421
+      spriteID: 91474d12d09b7bb44bcfd5a6392c78b9
+      internalID: 2101816447
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_24
+      name: DeepLunge_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 320
-        width: 444
-        height: 324
+        x: 2
+        y: 586
+        width: 222
+        height: 162
       alignment: 9
       pivot: {x: 0.509009, y: 0.016049383}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c0243731ce158e4bbfd2ffa79bcd871
-      internalID: -112919421
+      spriteID: 2cd02cded70d08645ad055e674fad44b
+      internalID: 943270017
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_25
+      name: DeepLunge_20
       rect:
         serializedVersion: 2
-        x: 452
-        y: 324
-        width: 428
-        height: 320
+        x: 228
+        y: 586
+        width: 214
+        height: 160
       alignment: 9
       pivot: {x: 0.5233645, y: 0.019375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e078f659ff9aa6e4ead1e653e562360a
-      internalID: 1344698625
+      spriteID: 345102528195ba34bb834385f21bcc09
+      internalID: 663455495
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_26
+      name: DeepLunge_21
       rect:
         serializedVersion: 2
-        x: 1668
-        y: 332
-        width: 416
-        height: 312
+        x: 860
+        y: 586
+        width: 208
+        height: 156
       alignment: 9
       pivot: {x: 0.5360577, y: 0.010256411}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9610db9197ea0964aa852552845a3b2a
-      internalID: 776929366
+      spriteID: 64331823dbf25c8428f78dca482e9cfc
+      internalID: 5581205
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_27
+      name: DeepLunge_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 420
-        height: 312
-      alignment: 9
-      pivot: {x: 0.5309524, y: 0.016666668}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1bc59154dd7ae5747b67a7981ef7ef29
-      internalID: -712194358
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DeepLunge_28
-      rect:
-        serializedVersion: 2
-        x: 428
-        y: 4
-        width: 424
-        height: 312
+        x: 644
+        y: 586
+        width: 212
+        height: 156
       alignment: 9
       pivot: {x: 0.5283019, y: 0.019871796}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1bca65382e211c1449dd6afd1e4aab55
-      internalID: 1410980154
+      spriteID: 2ef891db7a4eee649b506566c0977aa1
+      internalID: -304557300
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_29
+      name: DeepLunge_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 648
-        width: 436
-        height: 332
+        x: 712
+        y: 416
+        width: 218
+        height: 166
       alignment: 9
       pivot: {x: 0.52522933, y: 0.015662652}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f857ec40d17441439732071b67dec90
-      internalID: 739764215
+      spriteID: 6971c5ef9782bd047a4be18b7302ac75
+      internalID: -1404358949
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_30
+      name: DeepLunge_24
       rect:
         serializedVersion: 2
-        x: 1872
-        y: 2096
-        width: 452
-        height: 380
+        x: 708
+        y: 2
+        width: 226
+        height: 190
       alignment: 9
       pivot: {x: 0.5265487, y: 0.01631579}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5438736786d709542a45a46e61f31fec
-      internalID: -136631651
+      spriteID: 318799d18c5c1484195568e34f412846
+      internalID: -687066930
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_31
+      name: DeepLunge_25
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 2048
-        width: 464
-        height: 428
+        x: 472
+        y: 2
+        width: 232
+        height: 214
       alignment: 9
       pivot: {x: 0.5387931, y: 0.0074766357}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab89eaea7ec687948946de6f36862fb5
-      internalID: -678060266
+      spriteID: e0eb747f68a40a542babe208666a2c5f
+      internalID: -1605508164
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DeepLunge_32
+      name: DeepLunge_26
       rect:
         serializedVersion: 2
-        x: 464
-        y: 2016
-        width: 464
-        height: 460
-      alignment: 9
-      pivot: {x: 0.5646552, y: 0.006956522}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 06d0ae7e4958ba74e8b4bd429ca0e0b9
-      internalID: 1350004395
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DeepLunge_33
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2004
-        width: 456
-        height: 472
+        x: 2
+        y: 2
+        width: 228
+        height: 236
       alignment: 9
       pivot: {x: 0.59429824, y: 0.011016949}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,8 +712,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d162448e3259244fa4b20868de6529d
-      internalID: 572222325
+      spriteID: c255c96d88cb64c4fa9d69660c36611d
+      internalID: -1591366833
       vertices: []
       indices: 
       edges: []
@@ -887,26 +746,19 @@ TextureImporter:
       DeepLunge_11: -1996162465
       DeepLunge_12: 988528416
       DeepLunge_13: -134225750
-      DeepLunge_14: -1167125345
-      DeepLunge_15: 840691855
-      DeepLunge_16: -1795540118
-      DeepLunge_17: 751336791
-      DeepLunge_18: 312392707
-      DeepLunge_19: 1703391921
-      DeepLunge_20: -1645517851
-      DeepLunge_21: 769125017
-      DeepLunge_22: 843209852
-      DeepLunge_23: -417980421
-      DeepLunge_24: -112919421
-      DeepLunge_25: 1344698625
-      DeepLunge_26: 776929366
-      DeepLunge_27: -712194358
-      DeepLunge_28: 1410980154
-      DeepLunge_29: 739764215
-      DeepLunge_30: -136631651
-      DeepLunge_31: -678060266
-      DeepLunge_32: 1350004395
-      DeepLunge_33: 572222325
+      DeepLunge_14: -1010958734
+      DeepLunge_15: -1340679658
+      DeepLunge_16: -1625731645
+      DeepLunge_17: -692052102
+      DeepLunge_18: 2101816447
+      DeepLunge_19: 943270017
+      DeepLunge_20: 663455495
+      DeepLunge_21: 5581205
+      DeepLunge_22: -304557300
+      DeepLunge_23: -1404358949
+      DeepLunge_24: -687066930
+      DeepLunge_25: -1605508164
+      DeepLunge_26: -1591366833
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

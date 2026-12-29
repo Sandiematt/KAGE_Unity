@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: twin.kick1_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 912
-        width: 472
-        height: 464
+        x: 1272
+        y: 2
+        width: 236
+        height: 232
       alignment: 9
       pivot: {x: 0.53072035, y: 0.011745689}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: twin.kick1_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1380
-        width: 496
-        height: 484
+        x: 2
+        y: 2
+        width: 248
+        height: 242
       alignment: 9
       pivot: {x: 0.61189514, y: 0.009194215}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: twin.kick1_02
       rect:
         serializedVersion: 2
-        x: 940
-        y: 1392
-        width: 532
-        height: 472
+        x: 756
+        y: 2
+        width: 266
+        height: 236
       alignment: 9
       pivot: {x: 0.6513158, y: 0.013665254}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: twin.kick1_03
       rect:
         serializedVersion: 2
-        x: 2036
-        y: 1396
-        width: 540
-        height: 468
+        x: 474
+        y: 2
+        width: 278
+        height: 236
       alignment: 9
-      pivot: {x: 0.62685186, y: 0.013782051}
+      pivot: {x: 0.5872302, y: 0.013665254}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: twin.kick1_04
       rect:
         serializedVersion: 2
-        x: 1476
-        y: 1392
-        width: 556
-        height: 472
+        x: 790
+        y: 248
+        width: 282
+        height: 228
       alignment: 9
-      pivot: {x: 0.5872302, y: 0.013665254}
+      pivot: {x: 0.60195035, y: 0.009758772}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: twin.kick1_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 452
-        width: 564
-        height: 456
+        x: 2
+        y: 248
+        width: 294
+        height: 230
       alignment: 9
-      pivot: {x: 0.60195035, y: 0.009758772}
+      pivot: {x: 0.6232993, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: twin.kick1_06
       rect:
         serializedVersion: 2
-        x: 968
-        y: 916
-        width: 588
-        height: 460
+        x: 458
+        y: 482
+        width: 296
+        height: 220
       alignment: 9
-      pivot: {x: 0.6232993, y: 0.0075}
+      pivot: {x: 0.6461149, y: 0.012386364}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: twin.kick1_07
       rect:
         serializedVersion: 2
-        x: 424
-        y: 8
-        width: 592
-        height: 440
+        x: 1038
+        y: 482
+        width: 282
+        height: 216
       alignment: 9
-      pivot: {x: 0.6461149, y: 0.012386364}
+      pivot: {x: 0.660461, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,32 +304,10 @@ TextureImporter:
       name: twin.kick1_08
       rect:
         serializedVersion: 2
-        x: 1576
-        y: 16
-        width: 564
-        height: 432
-      alignment: 9
-      pivot: {x: 0.660461, y: 0.007986112}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f600e802266b68149809e398a4719916
-      internalID: -474988482
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.kick1_09
-      rect:
-        serializedVersion: 2
-        x: 1020
-        y: 8
-        width: 552
-        height: 440
+        x: 758
+        y: 482
+        width: 276
+        height: 220
       alignment: 9
       pivot: {x: 0.6621377, y: 0.014659091}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,42 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2accd1522b065fe42939ce9d48a9f5d4
-      internalID: -182031946
+      spriteID: b3a4a1d5c636fa942b07c91f40dcf0fd
+      internalID: 324060549
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.kick1_10
+      name: twin.kick1_09
       rect:
         serializedVersion: 2
-        x: 1992
-        y: 464
-        width: 544
-        height: 444
-      alignment: 9
-      pivot: {x: 0.66452205, y: 0.014527027}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e49a249b5b6151145b7169b466540c52
-      internalID: 563075404
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.kick1_11
-      rect:
-        serializedVersion: 2
-        x: 572
-        y: 460
-        width: 532
-        height: 448
+        x: 1076
+        y: 248
+        width: 266
+        height: 224
       alignment: 9
       pivot: {x: 0.6682331, y: 0.014397321}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd79d4b592ee47b4ab108ce7a33fe161
-      internalID: 105924750
+      spriteID: 0e1e44eecce74fe49a0e6f920476e762
+      internalID: -384020527
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.kick1_12
+      name: twin.kick1_10
       rect:
         serializedVersion: 2
-        x: 1560
-        y: 916
-        width: 504
-        height: 460
+        x: 300
+        y: 248
+        width: 252
+        height: 230
       alignment: 9
       pivot: {x: 0.68154764, y: 0.014021739}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da44038136c61bc488a5c4352f0a575a
-      internalID: -1249353136
+      spriteID: e00aced68cbe8b7498ccf1980ace66cc
+      internalID: 338829059
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.kick1_13
+      name: twin.kick1_11
       rect:
         serializedVersion: 2
-        x: 480
-        y: 912
-        width: 484
-        height: 464
+        x: 1026
+        y: 2
+        width: 242
+        height: 232
       alignment: 9
       pivot: {x: 0.6911157, y: 0.011745689}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5ad5763cd25b4e489e892046ee135d7
-      internalID: -1711812971
+      spriteID: ef875009f9052cb44aff6165ee188bc5
+      internalID: -1712595613
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.kick1_14
+      name: twin.kick1_12
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 460
-        width: 480
-        height: 448
+        x: 2
+        y: 482
+        width: 240
+        height: 224
       alignment: 9
       pivot: {x: 0.659375, y: 0.012165179}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b19491b027d47741b6fc467cd3756c7
-      internalID: 1172876084
+      spriteID: 5c4cf03e02ba7e7499bff1b58752206c
+      internalID: -786812452
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.kick1_15
+      name: twin.kick1_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 416
-        height: 444
+        x: 246
+        y: 482
+        width: 208
+        height: 222
       alignment: 9
       pivot: {x: 0.6213942, y: 0.010022523}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dee062252a2a83f46a4bcd9e59203377
-      internalID: 357474400
+      spriteID: 9844c1fb1dbcc084c8ae5e62a46f1c36
+      internalID: -654268494
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.kick1_16
+      name: twin.kick1_14
       rect:
         serializedVersion: 2
-        x: 2144
-        y: 32
-        width: 420
-        height: 416
+        x: 1324
+        y: 482
+        width: 210
+        height: 208
       alignment: 9
       pivot: {x: 0.58690476, y: 0.008293269}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 963bc8382efaefb41b5c305dda930be5
-      internalID: -826247137
+      spriteID: 935a5fae828779949b3df06666772aec
+      internalID: 460659446
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.kick1_17
+      name: twin.kick1_15
       rect:
         serializedVersion: 2
-        x: 1592
-        y: 460
-        width: 396
-        height: 448
-      alignment: 9
-      pivot: {x: 0.5997475, y: 0.012165179}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ecf22565212c4a842a8bb024015dd1d5
-      internalID: 617927726
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.kick1_18
-      rect:
-        serializedVersion: 2
-        x: 504
-        y: 1384
-        width: 432
-        height: 480
+        x: 254
+        y: 2
+        width: 216
+        height: 240
       alignment: 9
       pivot: {x: 0.5405093, y: 0.009270833}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5edfabfb5a5df5e428e4e4675f76cf77
-      internalID: 2041286987
+      spriteID: c660283544f819e4aba91d0754de20c5
+      internalID: 1354263743
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.kick1_19
+      name: twin.kick1_16
       rect:
         serializedVersion: 2
-        x: 2068
-        y: 916
-        width: 460
-        height: 460
+        x: 556
+        y: 248
+        width: 230
+        height: 230
       alignment: 9
       pivot: {x: 0.49891305, y: 0.014021739}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,8 +492,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 54351d316dcc3e540b4d0305f80784b7
-      internalID: -1617662448
+      spriteID: f9f339d0dafe139438904744f3db2fdc
+      internalID: 97880030
       vertices: []
       indices: 
       edges: []
@@ -573,18 +520,15 @@ TextureImporter:
       twin.kick1_05: -848537538
       twin.kick1_06: -828765546
       twin.kick1_07: 2044676243
-      twin.kick1_08: -474988482
-      twin.kick1_09: -182031946
-      twin.kick1_10: 563075404
-      twin.kick1_11: 105924750
-      twin.kick1_12: -1249353136
-      twin.kick1_13: -1711812971
-      twin.kick1_14: 1172876084
-      twin.kick1_15: 357474400
-      twin.kick1_16: -826247137
-      twin.kick1_17: 617927726
-      twin.kick1_18: 2041286987
-      twin.kick1_19: -1617662448
+      twin.kick1_08: 324060549
+      twin.kick1_09: -384020527
+      twin.kick1_10: 338829059
+      twin.kick1_11: -1712595613
+      twin.kick1_12: -786812452
+      twin.kick1_13: -654268494
+      twin.kick1_14: 460659446
+      twin.kick1_15: 1354263743
+      twin.kick1_16: 97880030
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: BearClaw_00
       rect:
         serializedVersion: 2
-        x: 428
-        y: 852
-        width: 376
-        height: 476
+        x: 642
+        y: 2
+        width: 188
+        height: 238
       alignment: 9
       pivot: {x: 0.70212764, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: BearClaw_01
       rect:
         serializedVersion: 2
-        x: 3364
-        y: 436
-        width: 436
-        height: 408
+        x: 626
+        y: 694
+        width: 218
+        height: 204
       alignment: 9
       pivot: {x: 0.58715594, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: BearClaw_02
       rect:
         serializedVersion: 2
-        x: 1504
-        y: 12
-        width: 432
-        height: 392
+        x: 716
+        y: 904
+        width: 216
+        height: 196
       alignment: 9
       pivot: {x: 0.5717593, y: 0.008163265}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: BearClaw_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 428
-        height: 400
+        x: 848
+        y: 694
+        width: 212
+        height: 204
       alignment: 9
-      pivot: {x: 0.57009345, y: 0.0105}
+      pivot: {x: 0.5849057, y: 0.007843138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: BearClaw_04
       rect:
         serializedVersion: 2
-        x: 3804
-        y: 436
-        width: 424
-        height: 408
+        x: 230
+        y: 694
+        width: 208
+        height: 206
       alignment: 9
-      pivot: {x: 0.5849057, y: 0.007843138}
+      pivot: {x: 0.6129808, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: BearClaw_05
       rect:
         serializedVersion: 2
-        x: 2128
-        y: 432
-        width: 416
-        height: 412
+        x: 662
+        y: 472
+        width: 202
+        height: 212
       alignment: 9
-      pivot: {x: 0.6129808, y: 0.0077669905}
+      pivot: {x: 0.64851487, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: BearClaw_06
       rect:
         serializedVersion: 2
-        x: 852
-        y: 420
-        width: 404
-        height: 424
+        x: 614
+        y: 246
+        width: 182
+        height: 222
       alignment: 9
-      pivot: {x: 0.64851487, y: 0.012264151}
+      pivot: {x: 0.77472526, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: BearClaw_07
       rect:
         serializedVersion: 2
-        x: 4372
-        y: 892
-        width: 388
-        height: 436
+        x: 2
+        y: 246
+        width: 218
+        height: 222
       alignment: 9
-      pivot: {x: 0.67783505, y: 0.011926605}
+      pivot: {x: 0.6788991, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: BearClaw_08
       rect:
         serializedVersion: 2
-        x: 2408
-        y: 884
-        width: 364
-        height: 444
+        x: 800
+        y: 246
+        width: 214
+        height: 218
       alignment: 9
-      pivot: {x: 0.77472526, y: 0.009459459}
+      pivot: {x: 0.65654206, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: BearClaw_09
       rect:
         serializedVersion: 2
-        x: 2776
-        y: 884
-        width: 436
-        height: 444
+        x: 868
+        y: 472
+        width: 202
+        height: 208
       alignment: 9
-      pivot: {x: 0.6788991, y: 0.009459459}
+      pivot: {x: 0.5693069, y: 0.0076923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: BearClaw_10
       rect:
         serializedVersion: 2
-        x: 4764
-        y: 892
-        width: 428
-        height: 436
+        x: 442
+        y: 694
+        width: 180
+        height: 206
       alignment: 9
-      pivot: {x: 0.65654206, y: 0.0073394496}
+      pivot: {x: 0.5222222, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: BearClaw_11
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 428
-        width: 404
-        height: 416
+        x: 2
+        y: 904
+        width: 168
+        height: 202
       alignment: 9
-      pivot: {x: 0.5693069, y: 0.0076923077}
+      pivot: {x: 0.5297619, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: BearClaw_12
       rect:
         serializedVersion: 2
-        x: 2548
-        y: 432
-        width: 360
-        height: 412
+        x: 174
+        y: 904
+        width: 162
+        height: 202
       alignment: 9
-      pivot: {x: 0.5222222, y: 0.015048544}
+      pivot: {x: 0.537037, y: 0.015346535}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: BearClaw_13
       rect:
         serializedVersion: 2
-        x: 4232
-        y: 436
-        width: 348
-        height: 408
+        x: 552
+        y: 904
+        width: 160
+        height: 198
       alignment: 9
-      pivot: {x: 0.5229885, y: 0.012745098}
+      pivot: {x: 0.540625, y: 0.010606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: BearClaw_14
       rect:
         serializedVersion: 2
-        x: 4584
-        y: 440
-        width: 336
-        height: 404
+        x: 936
+        y: 904
+        width: 160
+        height: 196
       alignment: 9
-      pivot: {x: 0.5297619, y: 0.007920792}
+      pivot: {x: 0.546875, y: 0.008163265}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: BearClaw_15
       rect:
         serializedVersion: 2
-        x: 4924
-        y: 440
-        width: 324
-        height: 404
+        x: 2
+        y: 1110
+        width: 160
+        height: 192
       alignment: 9
-      pivot: {x: 0.537037, y: 0.015346535}
+      pivot: {x: 0.55625, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: BearClaw_16
       rect:
         serializedVersion: 2
-        x: 436
-        y: 4
-        width: 320
-        height: 400
+        x: 534
+        y: 1110
+        width: 164
+        height: 186
       alignment: 9
-      pivot: {x: 0.534375, y: 0.013}
+      pivot: {x: 0.57012194, y: 0.013978494}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,98 +502,10 @@ TextureImporter:
       name: BearClaw_17
       rect:
         serializedVersion: 2
-        x: 760
-        y: 8
-        width: 320
-        height: 396
-      alignment: 9
-      pivot: {x: 0.540625, y: 0.010606061}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e1c715b54c1ae8343b3eb7d4d7a89748
-      internalID: 1492098344
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BearClaw_18
-      rect:
-        serializedVersion: 2
-        x: 1940
-        y: 12
-        width: 320
-        height: 392
-      alignment: 9
-      pivot: {x: 0.546875, y: 0.008163265}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0478c215fcba9c7429603f67d136b477
-      internalID: 1459922560
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BearClaw_19
-      rect:
-        serializedVersion: 2
-        x: 2660
-        y: 20
-        width: 320
-        height: 384
-      alignment: 9
-      pivot: {x: 0.55625, y: 0.008333334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ba93d638f43bd8d4a8ec80778cca75f9
-      internalID: 1212311466
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BearClaw_20
-      rect:
-        serializedVersion: 2
-        x: 3356
-        y: 32
-        width: 328
-        height: 372
-      alignment: 9
-      pivot: {x: 0.57012194, y: 0.013978494}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8203a9a63e29c514f923bd2652207037
-      internalID: 2071082005
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BearClaw_21
-      rect:
-        serializedVersion: 2
-        x: 4392
-        y: 44
-        width: 352
-        height: 360
+        x: 878
+        y: 1110
+        width: 176
+        height: 180
       alignment: 9
       pivot: {x: 0.59375, y: 0.008888889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 713993902a7cdbd4c8a1b466a0d0b7e6
-      internalID: -2056656209
+      spriteID: f29ec77b6ee5a2e44b72d3b91a71751f
+      internalID: -1200947760
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_22
+      name: BearClaw_18
       rect:
         serializedVersion: 2
-        x: 4748
-        y: 44
-        width: 348
-        height: 360
-      alignment: 9
-      pivot: {x: 0.5804598, y: 0.008888889}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d9b31d780612fa41a0c25433c8c2eda
-      internalID: -1735137786
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BearClaw_23
-      rect:
-        serializedVersion: 2
-        x: 4044
-        y: 40
-        width: 344
-        height: 364
+        x: 702
+        y: 1110
+        width: 172
+        height: 182
       alignment: 9
       pivot: {x: 0.5552326, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b344284a7057ba543bd078d3dc582a50
-      internalID: 153662434
+      spriteID: 4278e1af8db87964c9313462433262ae
+      internalID: -248064204
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_24
+      name: BearClaw_19
       rect:
         serializedVersion: 2
-        x: 3688
-        y: 32
-        width: 352
-        height: 372
+        x: 354
+        y: 1110
+        width: 176
+        height: 186
       alignment: 9
       pivot: {x: 0.53977275, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25d57817a27085d43a3c4016bcf6915a
-      internalID: -1435679988
+      spriteID: 6fd7103f5cd47194891cdb6494d0e493
+      internalID: 656728562
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_25
+      name: BearClaw_20
       rect:
         serializedVersion: 2
-        x: 2984
-        y: 28
-        width: 368
-        height: 376
+        x: 166
+        y: 1110
+        width: 184
+        height: 188
       alignment: 9
       pivot: {x: 0.5407609, y: 0.008510638}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 413b3fb286b2ec64c881db9683b1f59d
-      internalID: -1903143160
+      spriteID: 8f9b6b039ec808a448b60f784710659e
+      internalID: 2042314897
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_26
+      name: BearClaw_21
       rect:
         serializedVersion: 2
-        x: 2264
-        y: 16
-        width: 392
-        height: 388
-      alignment: 9
-      pivot: {x: 0.5382653, y: 0.015979381}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c9f7ae9c5b965f544b2077a83c0f4012
-      internalID: -1055653954
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BearClaw_27
-      rect:
-        serializedVersion: 2
-        x: 1084
-        y: 8
-        width: 416
-        height: 396
+        x: 340
+        y: 904
+        width: 208
+        height: 198
       alignment: 9
       pivot: {x: 0.5264423, y: 0.008080808}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b159681db4f8b364190b8b30d7995728
-      internalID: 1077123052
+      spriteID: a290157e27685b547aefe0e3ff371e8d
+      internalID: -188090828
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_28
+      name: BearClaw_22
       rect:
         serializedVersion: 2
-        x: 2912
-        y: 432
-        width: 448
-        height: 412
+        x: 2
+        y: 694
+        width: 224
+        height: 206
       alignment: 9
       pivot: {x: 0.4955357, y: 0.010194175}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4317e10d4ffdf354b9a72392ecb712d8
-      internalID: 843872321
+      spriteID: 4765f0f01111d7e4495592f8b459e18c
+      internalID: 1593665514
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_29
+      name: BearClaw_23
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 420
-        width: 456
-        height: 424
+        x: 430
+        y: 472
+        width: 228
+        height: 212
       alignment: 9
       pivot: {x: 0.50877196, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b4d001ad1e712cc43a20df3adb3eefe6
-      internalID: -166576692
+      spriteID: 6f26a9512d4abaf40b297181f37fba9f
+      internalID: 384941731
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_30
+      name: BearClaw_24
       rect:
         serializedVersion: 2
-        x: 416
-        y: 412
-        width: 432
-        height: 432
+        x: 210
+        y: 472
+        width: 216
+        height: 216
       alignment: 9
       pivot: {x: 0.5555556, y: 0.014351852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: edb8f03a9f816194e852b06c9d9d3a08
-      internalID: 409866944
+      spriteID: c7821c1af2f2b774b914e97a673a63b1
+      internalID: 1803132698
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_31
+      name: BearClaw_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 408
-        width: 408
-        height: 436
+        x: 2
+        y: 472
+        width: 204
+        height: 218
       alignment: 9
       pivot: {x: 0.5980392, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31b9b967dd400ad42805af8cde7ca51e
-      internalID: 2123658061
+      spriteID: 40a4bc924f7af7341b1594e52f417747
+      internalID: -1752646449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_32
+      name: BearClaw_26
       rect:
         serializedVersion: 2
-        x: 3216
-        y: 884
-        width: 396
-        height: 444
+        x: 224
+        y: 246
+        width: 198
+        height: 222
       alignment: 9
       pivot: {x: 0.63131315, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c180fd327c684c4d992de4a22e1132b
-      internalID: 1290865418
+      spriteID: 20a816d4c83bed24387bfb0e84623d54
+      internalID: 1547906993
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_33
+      name: BearClaw_27
       rect:
         serializedVersion: 2
-        x: 3616
-        y: 884
-        width: 380
-        height: 444
-      alignment: 9
-      pivot: {x: 0.6631579, y: 0.011711712}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c1a39c5934ec8ad498adeafd7da55c98
-      internalID: 540663733
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BearClaw_34
-      rect:
-        serializedVersion: 2
-        x: 4000
-        y: 884
-        width: 368
-        height: 444
+        x: 426
+        y: 246
+        width: 184
+        height: 222
       alignment: 9
       pivot: {x: 0.67391306, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 054882a8636cca64aa04ba7904b5159f
-      internalID: 950491700
+      spriteID: 924b2b45a0d1fae478bb93d2eebf96dc
+      internalID: 480551402
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_35
+      name: BearClaw_28
       rect:
         serializedVersion: 2
-        x: 2036
-        y: 880
-        width: 368
-        height: 448
+        x: 834
+        y: 2
+        width: 184
+        height: 224
       alignment: 9
       pivot: {x: 0.67391306, y: 0.007142857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 958bb9dac79cddd449ced39445cc6cab
-      internalID: -1652566615
+      spriteID: 016a66eca3021594b914e3eede452f18
+      internalID: 230577224
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_36
+      name: BearClaw_29
       rect:
         serializedVersion: 2
-        x: 1652
-        y: 864
-        width: 380
-        height: 464
-      alignment: 9
-      pivot: {x: 0.66842103, y: 0.009051724}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 52abd34719252014d9fbd5809c28a6b5
-      internalID: -798721920
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BearClaw_37
-      rect:
-        serializedVersion: 2
-        x: 808
-        y: 852
-        width: 396
-        height: 476
+        x: 440
+        y: 2
+        width: 198
+        height: 238
       alignment: 9
       pivot: {x: 0.66161615, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ff2303bbe1232d45acf6f581b304119
-      internalID: -1098793835
+      spriteID: 1840b720eb2e5ad429e31f61cfaa7b8e
+      internalID: -1840102851
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_38
+      name: BearClaw_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 848
-        width: 420
-        height: 480
+        x: 2
+        y: 2
+        width: 210
+        height: 240
       alignment: 9
       pivot: {x: 0.63809526, y: 0.010833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4395d897b045098448e2bd0ec151dd77
-      internalID: 1730307367
+      spriteID: bb088dfc02fd72a46b00381d1ee7313f
+      internalID: -1903644352
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BearClaw_39
+      name: BearClaw_31
       rect:
         serializedVersion: 2
-        x: 1208
-        y: 852
-        width: 440
-        height: 476
+        x: 216
+        y: 2
+        width: 220
+        height: 238
       alignment: 9
       pivot: {x: 0.62045455, y: 0.01302521}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,8 +822,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a00f6d48209e22345832d71f6e5154d2
-      internalID: -1063553241
+      spriteID: 7ef65a9777c89b14dbb7c72e194ef011
+      internalID: 1230314492
       vertices: []
       indices: 
       edges: []
@@ -1022,29 +859,21 @@ TextureImporter:
       BearClaw_14: -1072727479
       BearClaw_15: 285519375
       BearClaw_16: 411928219
-      BearClaw_17: 1492098344
-      BearClaw_18: 1459922560
-      BearClaw_19: 1212311466
-      BearClaw_20: 2071082005
-      BearClaw_21: -2056656209
-      BearClaw_22: -1735137786
-      BearClaw_23: 153662434
-      BearClaw_24: -1435679988
-      BearClaw_25: -1903143160
-      BearClaw_26: -1055653954
-      BearClaw_27: 1077123052
-      BearClaw_28: 843872321
-      BearClaw_29: -166576692
-      BearClaw_30: 409866944
-      BearClaw_31: 2123658061
-      BearClaw_32: 1290865418
-      BearClaw_33: 540663733
-      BearClaw_34: 950491700
-      BearClaw_35: -1652566615
-      BearClaw_36: -798721920
-      BearClaw_37: -1098793835
-      BearClaw_38: 1730307367
-      BearClaw_39: -1063553241
+      BearClaw_17: -1200947760
+      BearClaw_18: -248064204
+      BearClaw_19: 656728562
+      BearClaw_20: 2042314897
+      BearClaw_21: -188090828
+      BearClaw_22: 1593665514
+      BearClaw_23: 384941731
+      BearClaw_24: 1803132698
+      BearClaw_25: -1752646449
+      BearClaw_26: 1547906993
+      BearClaw_27: 480551402
+      BearClaw_28: 230577224
+      BearClaw_29: -1840102851
+      BearClaw_30: -1903644352
+      BearClaw_31: 1230314492
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

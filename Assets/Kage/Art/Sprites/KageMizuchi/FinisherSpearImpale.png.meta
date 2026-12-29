@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: FinisherSpearImpale_00
       rect:
         serializedVersion: 2
-        x: 2164
-        y: 4552
-        width: 480
-        height: 512
+        x: 1926
+        y: 1084
+        width: 240
+        height: 256
       alignment: 9
       pivot: {x: 0.57708335, y: 0.008398438}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: FinisherSpearImpale_01
       rect:
         serializedVersion: 2
-        x: 3944
-        y: 4560
-        width: 480
-        height: 504
+        x: 926
+        y: 1356
+        width: 236
+        height: 246
       alignment: 9
-      pivot: {x: 0.58958334, y: 0.0125}
+      pivot: {x: 0.6165254, y: 0.012804878}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: FinisherSpearImpale_02
       rect:
         serializedVersion: 2
-        x: 6028
-        y: 4572
-        width: 472
-        height: 492
+        x: 1166
+        y: 1356
+        width: 236
+        height: 246
       alignment: 9
-      pivot: {x: 0.6165254, y: 0.012804878}
+      pivot: {x: 0.6334746, y: 0.006707317}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: FinisherSpearImpale_03
       rect:
         serializedVersion: 2
-        x: 6504
-        y: 4572
-        width: 472
-        height: 492
+        x: 2
+        y: 1356
+        width: 234
+        height: 250
       alignment: 9
-      pivot: {x: 0.6334746, y: 0.006707317}
+      pivot: {x: 0.64529914, y: 0.0066}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: FinisherSpearImpale_04
       rect:
         serializedVersion: 2
-        x: 4840
-        y: 4564
-        width: 468
-        height: 500
+        x: 1244
+        y: 1084
+        width: 224
+        height: 260
       alignment: 9
-      pivot: {x: 0.64529914, y: 0.0066}
+      pivot: {x: 0.68526787, y: 0.008269231}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: FinisherSpearImpale_05
       rect:
         serializedVersion: 2
-        x: 2648
-        y: 4552
-        width: 460
-        height: 512
+        x: 436
+        y: 1084
+        width: 220
+        height: 264
       alignment: 9
-      pivot: {x: 0.6630435, y: 0.010351563}
+      pivot: {x: 0.68863636, y: 0.008143939}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: FinisherSpearImpale_06
       rect:
         serializedVersion: 2
-        x: 7236
-        y: 5140
-        width: 448
-        height: 520
+        x: 2
+        y: 1084
+        width: 222
+        height: 268
       alignment: 9
-      pivot: {x: 0.68526787, y: 0.008269231}
+      pivot: {x: 0.6756757, y: 0.008022388}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: FinisherSpearImpale_07
       rect:
         serializedVersion: 2
-        x: 5636
-        y: 5132
-        width: 440
-        height: 528
+        x: 2342
+        y: 760
+        width: 222
+        height: 272
       alignment: 9
-      pivot: {x: 0.68863636, y: 0.008143939}
+      pivot: {x: 0.6689189, y: 0.011580883}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: FinisherSpearImpale_08
       rect:
         serializedVersion: 2
-        x: 4776
-        y: 5124
-        width: 444
-        height: 536
+        x: 1898
+        y: 760
+        width: 224
+        height: 274
       alignment: 9
-      pivot: {x: 0.6756757, y: 0.008022388}
+      pivot: {x: 0.66071427, y: 0.007846715}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: FinisherSpearImpale_09
       rect:
         serializedVersion: 2
-        x: 3436
-        y: 5116
-        width: 444
-        height: 544
+        x: 1488
+        y: 760
+        width: 226
+        height: 280
       alignment: 9
-      pivot: {x: 0.6689189, y: 0.011580883}
+      pivot: {x: 0.65486723, y: 0.01125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: FinisherSpearImpale_10
       rect:
         serializedVersion: 2
-        x: 2556
-        y: 5112
-        width: 448
-        height: 548
+        x: 2568
+        y: 760
+        width: 214
+        height: 270
       alignment: 9
-      pivot: {x: 0.66071427, y: 0.007846715}
+      pivot: {x: 0.6682243, y: 0.007962963}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: FinisherSpearImpale_11
       rect:
         serializedVersion: 2
-        x: 2104
-        y: 5104
-        width: 448
-        height: 556
+        x: 1258
+        y: 1610
+        width: 232
+        height: 232
       alignment: 9
-      pivot: {x: 0.66071427, y: 0.011330935}
+      pivot: {x: 0.57974136, y: 0.013577586}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: FinisherSpearImpale_12
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 5100
-        width: 452
-        height: 560
+        x: 1504
+        y: 3162
+        width: 260
+        height: 190
       alignment: 9
-      pivot: {x: 0.65486723, y: 0.01125}
+      pivot: {x: 0.41153845, y: 0.0086842105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: FinisherSpearImpale_13
       rect:
         serializedVersion: 2
-        x: 4344
-        y: 5120
-        width: 428
-        height: 540
+        x: 2332
+        y: 3366
+        width: 262
+        height: 184
       alignment: 9
-      pivot: {x: 0.6682243, y: 0.007962963}
+      pivot: {x: 0.38549617, y: 0.014402173}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: FinisherSpearImpale_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3580
-        width: 464
-        height: 464
+        x: 1446
+        y: 3558
+        width: 260
+        height: 176
       alignment: 9
-      pivot: {x: 0.57974136, y: 0.013577586}
+      pivot: {x: 0.38653848, y: 0.01221591}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: FinisherSpearImpale_15
       rect:
         serializedVersion: 2
-        x: 5368
-        y: 1456
-        width: 512
-        height: 396
+        x: 756
+        y: 3558
+        width: 258
+        height: 180
       alignment: 9
-      pivot: {x: 0.48242188, y: 0.010858586}
+      pivot: {x: 0.4011628, y: 0.0175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: FinisherSpearImpale_16
       rect:
         serializedVersion: 2
-        x: 336
-        y: 1064
-        width: 520
-        height: 380
+        x: 1184
+        y: 3558
+        width: 258
+        height: 178
       alignment: 9
-      pivot: {x: 0.41153845, y: 0.0086842105}
+      pivot: {x: 0.4031008, y: 0.009269663}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: FinisherSpearImpale_17
       rect:
         serializedVersion: 2
-        x: 6028
-        y: 1076
-        width: 524
-        height: 368
+        x: 2140
+        y: 3558
+        width: 254
+        height: 172
       alignment: 9
-      pivot: {x: 0.38549617, y: 0.014402173}
+      pivot: {x: 0.40944883, y: 0.018313954}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: FinisherSpearImpale_18
       rect:
         serializedVersion: 2
-        x: 5780
-        y: 704
-        width: 520
-        height: 352
+        x: 204
+        y: 3746
+        width: 254
+        height: 170
       alignment: 9
-      pivot: {x: 0.38653848, y: 0.01221591}
+      pivot: {x: 0.40944883, y: 0.015588235}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: FinisherSpearImpale_19
       rect:
         serializedVersion: 2
-        x: 4740
-        y: 700
-        width: 516
-        height: 356
+        x: 462
+        y: 3746
+        width: 252
+        height: 170
       alignment: 9
-      pivot: {x: 0.39534885, y: 0.012078651}
+      pivot: {x: 0.4107143, y: 0.015588235}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: FinisherSpearImpale_20
       rect:
         serializedVersion: 2
-        x: 3368
-        y: 696
-        width: 516
-        height: 360
+        x: 718
+        y: 3746
+        width: 252
+        height: 170
       alignment: 9
-      pivot: {x: 0.4011628, y: 0.0175}
+      pivot: {x: 0.4107143, y: 0.015588235}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: FinisherSpearImpale_21
       rect:
         serializedVersion: 2
-        x: 5260
-        y: 700
-        width: 516
-        height: 356
+        x: 974
+        y: 3746
+        width: 252
+        height: 170
       alignment: 9
-      pivot: {x: 0.4031008, y: 0.009269663}
+      pivot: {x: 0.4107143, y: 0.015588235}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: FinisherSpearImpale_22
       rect:
         serializedVersion: 2
-        x: 6304
-        y: 704
-        width: 512
-        height: 352
+        x: 1230
+        y: 3746
+        width: 252
+        height: 170
       alignment: 9
-      pivot: {x: 0.40625, y: 0.017897727}
+      pivot: {x: 0.4107143, y: 0.015588235}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: FinisherSpearImpale_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 340
-        width: 508
-        height: 344
+        x: 1486
+        y: 3746
+        width: 252
+        height: 170
       alignment: 9
-      pivot: {x: 0.40944883, y: 0.018313954}
+      pivot: {x: 0.4107143, y: 0.012647059}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: FinisherSpearImpale_24
       rect:
         serializedVersion: 2
-        x: 1424
-        y: 344
-        width: 508
-        height: 340
+        x: 1742
+        y: 3746
+        width: 252
+        height: 170
       alignment: 9
-      pivot: {x: 0.40944883, y: 0.015588235}
+      pivot: {x: 0.4107143, y: 0.0097058825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: FinisherSpearImpale_25
       rect:
         serializedVersion: 2
-        x: 1936
-        y: 344
-        width: 504
-        height: 340
+        x: 1998
+        y: 3746
+        width: 252
+        height: 170
       alignment: 9
-      pivot: {x: 0.4107143, y: 0.015588235}
+      pivot: {x: 0.4107143, y: 0.0097058825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: FinisherSpearImpale_26
       rect:
         serializedVersion: 2
-        x: 2444
-        y: 344
-        width: 504
-        height: 340
+        x: 2398
+        y: 3558
+        width: 252
+        height: 172
       alignment: 9
-      pivot: {x: 0.4107143, y: 0.015588235}
+      pivot: {x: 0.4107143, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: FinisherSpearImpale_27
       rect:
         serializedVersion: 2
-        x: 2952
-        y: 344
-        width: 504
-        height: 340
+        x: 1710
+        y: 3558
+        width: 258
+        height: 176
       alignment: 9
-      pivot: {x: 0.4107143, y: 0.015588235}
+      pivot: {x: 0.4031008, y: 0.015056818}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: FinisherSpearImpale_28
       rect:
         serializedVersion: 2
-        x: 3460
-        y: 344
-        width: 504
-        height: 340
+        x: 492
+        y: 3558
+        width: 260
+        height: 180
       alignment: 9
-      pivot: {x: 0.4107143, y: 0.015588235}
+      pivot: {x: 0.41923076, y: 0.014722222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: FinisherSpearImpale_29
       rect:
         serializedVersion: 2
-        x: 3968
-        y: 344
-        width: 504
-        height: 340
+        x: 2
+        y: 3558
+        width: 254
+        height: 184
       alignment: 9
-      pivot: {x: 0.4107143, y: 0.015588235}
+      pivot: {x: 0.43700787, y: 0.011684783}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: FinisherSpearImpale_30
       rect:
         serializedVersion: 2
-        x: 4476
-        y: 344
-        width: 504
-        height: 340
+        x: 2
+        y: 3366
+        width: 228
+        height: 188
       alignment: 9
-      pivot: {x: 0.4107143, y: 0.012647059}
+      pivot: {x: 0.46710527, y: 0.008776596}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +810,12 @@ TextureImporter:
       name: FinisherSpearImpale_31
       rect:
         serializedVersion: 2
-        x: 4984
-        y: 344
-        width: 504
-        height: 340
+        x: 2
+        y: 2528
+        width: 212
+        height: 212
       alignment: 9
-      pivot: {x: 0.4107143, y: 0.012647059}
+      pivot: {x: 0.5448113, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +832,12 @@ TextureImporter:
       name: FinisherSpearImpale_32
       rect:
         serializedVersion: 2
-        x: 5492
-        y: 344
-        width: 504
-        height: 340
+        x: 2408
+        y: 2308
+        width: 214
+        height: 212
       alignment: 9
-      pivot: {x: 0.4107143, y: 0.0097058825}
+      pivot: {x: 0.5607477, y: 0.007783019}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -841,12 +854,12 @@ TextureImporter:
       name: FinisherSpearImpale_33
       rect:
         serializedVersion: 2
-        x: 6000
-        y: 344
-        width: 504
-        height: 340
+        x: 524
+        y: 2308
+        width: 220
+        height: 216
       alignment: 9
-      pivot: {x: 0.4107143, y: 0.0097058825}
+      pivot: {x: 0.57045454, y: 0.009953704}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -863,12 +876,12 @@ TextureImporter:
       name: FinisherSpearImpale_34
       rect:
         serializedVersion: 2
-        x: 516
-        y: 340
-        width: 504
-        height: 344
+        x: 1416
+        y: 2086
+        width: 226
+        height: 218
       alignment: 9
-      pivot: {x: 0.4107143, y: 0.0125}
+      pivot: {x: 0.59292036, y: 0.014449541}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -885,12 +898,12 @@ TextureImporter:
       name: FinisherSpearImpale_35
       rect:
         serializedVersion: 2
-        x: 7672
-        y: 708
-        width: 508
-        height: 348
+        x: 948
+        y: 2086
+        width: 230
+        height: 218
       alignment: 9
-      pivot: {x: 0.40748033, y: 0.012356322}
+      pivot: {x: 0.59347826, y: 0.009862386}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -907,12 +920,12 @@ TextureImporter:
       name: FinisherSpearImpale_36
       rect:
         serializedVersion: 2
-        x: 6820
-        y: 704
-        width: 516
-        height: 352
+        x: 240
+        y: 2086
+        width: 232
+        height: 218
       alignment: 9
-      pivot: {x: 0.4031008, y: 0.015056818}
+      pivot: {x: 0.5969828, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -929,12 +942,12 @@ TextureImporter:
       name: FinisherSpearImpale_37
       rect:
         serializedVersion: 2
-        x: 3888
-        y: 696
-        width: 520
-        height: 360
+        x: 476
+        y: 2086
+        width: 232
+        height: 218
       alignment: 9
-      pivot: {x: 0.41923076, y: 0.014722222}
+      pivot: {x: 0.6034483, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -951,12 +964,12 @@ TextureImporter:
       name: FinisherSpearImpale_38
       rect:
         serializedVersion: 2
-        x: 6556
-        y: 1076
-        width: 508
-        height: 368
+        x: 2506
+        y: 1856
+        width: 234
+        height: 218
       alignment: 9
-      pivot: {x: 0.43700787, y: 0.011684783}
+      pivot: {x: 0.6004273, y: 0.009862386}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -973,12 +986,12 @@ TextureImporter:
       name: FinisherSpearImpale_39
       rect:
         serializedVersion: 2
-        x: 860
-        y: 1068
-        width: 456
-        height: 376
+        x: 2
+        y: 2086
+        width: 234
+        height: 218
       alignment: 9
-      pivot: {x: 0.46710527, y: 0.008776596}
+      pivot: {x: 0.6004273, y: 0.009862386}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -995,12 +1008,12 @@ TextureImporter:
       name: FinisherSpearImpale_40
       rect:
         serializedVersion: 2
-        x: 1204
-        y: 1452
-        width: 412
-        height: 400
+        x: 712
+        y: 2086
+        width: 232
+        height: 218
       alignment: 9
-      pivot: {x: 0.5388349, y: 0.01575}
+      pivot: {x: 0.5991379, y: 0.009862386}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1017,12 +1030,12 @@ TextureImporter:
       name: FinisherSpearImpale_41
       rect:
         serializedVersion: 2
-        x: 5652
-        y: 2708
-        width: 424
-        height: 424
+        x: 1182
+        y: 2086
+        width: 230
+        height: 218
       alignment: 9
-      pivot: {x: 0.5448113, y: 0.0125}
+      pivot: {x: 0.59782606, y: 0.009862386}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1039,12 +1052,12 @@ TextureImporter:
       name: FinisherSpearImpale_42
       rect:
         serializedVersion: 2
-        x: 6080
-        y: 2708
-        width: 428
-        height: 424
+        x: 1646
+        y: 2086
+        width: 222
+        height: 218
       alignment: 9
-      pivot: {x: 0.5607477, y: 0.007783019}
+      pivot: {x: 0.6126126, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1061,12 +1074,12 @@ TextureImporter:
       name: FinisherSpearImpale_43
       rect:
         serializedVersion: 2
-        x: 7272
-        y: 3144
-        width: 440
-        height: 432
+        x: 2
+        y: 1856
+        width: 228
+        height: 226
       alignment: 9
-      pivot: {x: 0.57045454, y: 0.009953704}
+      pivot: {x: 0.59210527, y: 0.0139380535}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1083,12 +1096,12 @@ TextureImporter:
       name: FinisherSpearImpale_44
       rect:
         serializedVersion: 2
-        x: 7716
-        y: 3144
-        width: 448
-        height: 432
+        x: 1852
+        y: 2954
+        width: 280
+        height: 200
       alignment: 9
-      pivot: {x: 0.58035713, y: 0.009953704}
+      pivot: {x: 0.5089286, y: 0.00825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1105,12 +1118,12 @@ TextureImporter:
       name: FinisherSpearImpale_45
       rect:
         serializedVersion: 2
-        x: 532
-        y: 3140
-        width: 452
-        height: 436
+        x: 1076
+        y: 2744
+        width: 304
+        height: 206
       alignment: 9
-      pivot: {x: 0.59292036, y: 0.014449541}
+      pivot: {x: 0.50164473, y: 0.0080097085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1127,12 +1140,12 @@ TextureImporter:
       name: FinisherSpearImpale_46
       rect:
         serializedVersion: 2
-        x: 988
-        y: 3140
-        width: 460
-        height: 436
+        x: 1562
+        y: 2744
+        width: 298
+        height: 204
       alignment: 9
-      pivot: {x: 0.59347826, y: 0.009862386}
+      pivot: {x: 0.54362416, y: 0.012990196}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1149,12 +1162,12 @@ TextureImporter:
       name: FinisherSpearImpale_47
       rect:
         serializedVersion: 2
-        x: 1452
-        y: 3140
-        width: 464
-        height: 436
+        x: 1864
+        y: 2744
+        width: 286
+        height: 204
       alignment: 9
-      pivot: {x: 0.5969828, y: 0.0075688073}
+      pivot: {x: 0.5559441, y: 0.008088236}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1171,12 +1184,12 @@ TextureImporter:
       name: FinisherSpearImpale_48
       rect:
         serializedVersion: 2
-        x: 6632
-        y: 3604
-        width: 464
-        height: 440
+        x: 2154
+        y: 2744
+        width: 280
+        height: 204
       alignment: 9
-      pivot: {x: 0.6012931, y: 0.014318182}
+      pivot: {x: 0.5535714, y: 0.008088236}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1193,12 +1206,12 @@ TextureImporter:
       name: FinisherSpearImpale_49
       rect:
         serializedVersion: 2
-        x: 1920
-        y: 3140
-        width: 464
-        height: 436
+        x: 728
+        y: 2744
+        width: 344
+        height: 206
       alignment: 9
-      pivot: {x: 0.6034483, y: 0.0075688073}
+      pivot: {x: 0.45784885, y: 0.010436893}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1215,12 +1228,12 @@ TextureImporter:
       name: FinisherSpearImpale_50
       rect:
         serializedVersion: 2
-        x: 2388
-        y: 3140
-        width: 468
-        height: 436
+        x: 1406
+        y: 2
+        width: 308
+        height: 358
       alignment: 9
-      pivot: {x: 0.6004273, y: 0.009862386}
+      pivot: {x: 0.512987, y: 0.0046089385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1237,12 +1250,12 @@ TextureImporter:
       name: FinisherSpearImpale_51
       rect:
         serializedVersion: 2
-        x: 2860
-        y: 3140
-        width: 468
-        height: 436
+        x: 920
+        y: 2
+        width: 282
+        height: 374
       alignment: 9
-      pivot: {x: 0.6004273, y: 0.009862386}
+      pivot: {x: 0.53368795, y: 0.005748663}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1259,12 +1272,12 @@ TextureImporter:
       name: FinisherSpearImpale_52
       rect:
         serializedVersion: 2
-        x: 3332
-        y: 3140
-        width: 464
-        height: 436
+        x: 466
+        y: 2
+        width: 250
+        height: 396
       alignment: 9
-      pivot: {x: 0.6034483, y: 0.009862386}
+      pivot: {x: 0.536, y: 0.006691919}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1281,12 +1294,12 @@ TextureImporter:
       name: FinisherSpearImpale_53
       rect:
         serializedVersion: 2
-        x: 3800
-        y: 3140
-        width: 464
-        height: 436
+        x: 228
+        y: 2
+        width: 234
+        height: 398
       alignment: 9
-      pivot: {x: 0.5991379, y: 0.009862386}
+      pivot: {x: 0.53205127, y: 0.00540201}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1303,12 +1316,12 @@ TextureImporter:
       name: FinisherSpearImpale_54
       rect:
         serializedVersion: 2
-        x: 4268
-        y: 3140
-        width: 460
-        height: 436
+        x: 2
+        y: 2
+        width: 222
+        height: 400
       alignment: 9
-      pivot: {x: 0.59782606, y: 0.009862386}
+      pivot: {x: 0.5315315, y: 0.006625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1325,12 +1338,12 @@ TextureImporter:
       name: FinisherSpearImpale_55
       rect:
         serializedVersion: 2
-        x: 4732
-        y: 3140
-        width: 444
-        height: 436
+        x: 720
+        y: 2
+        width: 196
+        height: 396
       alignment: 9
-      pivot: {x: 0.6126126, y: 0.0075688073}
+      pivot: {x: 0.59183675, y: 0.006691919}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1347,12 +1360,12 @@ TextureImporter:
       name: FinisherSpearImpale_56
       rect:
         serializedVersion: 2
-        x: 3292
-        y: 3592
-        width: 456
-        height: 452
+        x: 1206
+        y: 2
+        width: 196
+        height: 372
       alignment: 9
-      pivot: {x: 0.59210527, y: 0.0139380535}
+      pivot: {x: 0.60459185, y: 0.004435484}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1369,12 +1382,12 @@ TextureImporter:
       name: FinisherSpearImpale_57
       rect:
         serializedVersion: 2
-        x: 5384
-        y: 4064
-        width: 436
-        height: 476
+        x: 1718
+        y: 2
+        width: 176
+        height: 358
       alignment: 9
-      pivot: {x: 0.61009175, y: 0.011134454}
+      pivot: {x: 0.69034094, y: 0.0074022347}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1391,12 +1404,12 @@ TextureImporter:
       name: FinisherSpearImpale_58
       rect:
         serializedVersion: 2
-        x: 1620
-        y: 1452
-        width: 560
-        height: 400
+        x: 2570
+        y: 2
+        width: 188
+        height: 352
       alignment: 9
-      pivot: {x: 0.5089286, y: 0.00825}
+      pivot: {x: 0.6648936, y: 0.006107955}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1413,12 +1426,12 @@ TextureImporter:
       name: FinisherSpearImpale_59
       rect:
         serializedVersion: 2
-        x: 5164
-        y: 2284
-        width: 608
-        height: 412
+        x: 652
+        y: 406
+        width: 194
+        height: 348
       alignment: 9
-      pivot: {x: 0.50164473, y: 0.0080097085}
+      pivot: {x: 0.6546392, y: 0.0076149427}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1435,12 +1448,12 @@ TextureImporter:
       name: FinisherSpearImpale_60
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 1860
-        width: 596
-        height: 408
+        x: 1486
+        y: 406
+        width: 198
+        height: 344
       alignment: 9
-      pivot: {x: 0.54362416, y: 0.012990196}
+      pivot: {x: 0.6262626, y: 0.009156977}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1457,12 +1470,12 @@ TextureImporter:
       name: FinisherSpearImpale_61
       rect:
         serializedVersion: 2
-        x: 1684
-        y: 1860
-        width: 584
-        height: 408
+        x: 1688
+        y: 406
+        width: 192
+        height: 344
       alignment: 9
-      pivot: {x: 0.55136985, y: 0.010539216}
+      pivot: {x: 0.6197917, y: 0.009156977}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1479,12 +1492,12 @@ TextureImporter:
       name: FinisherSpearImpale_62
       rect:
         serializedVersion: 2
-        x: 2272
-        y: 1860
-        width: 572
-        height: 408
+        x: 2362
+        y: 2
+        width: 204
+        height: 352
       alignment: 9
-      pivot: {x: 0.5559441, y: 0.008088236}
+      pivot: {x: 0.57843137, y: 0.007528409}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1501,12 +1514,12 @@ TextureImporter:
       name: FinisherSpearImpale_63
       rect:
         serializedVersion: 2
-        x: 2848
-        y: 1860
-        width: 560
-        height: 408
+        x: 602
+        y: 1356
+        width: 320
+        height: 246
       alignment: 9
-      pivot: {x: 0.5535714, y: 0.008088236}
+      pivot: {x: 0.3578125, y: 0.010772358}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1523,12 +1536,12 @@ TextureImporter:
       name: FinisherSpearImpale_64
       rect:
         serializedVersion: 2
-        x: 5776
-        y: 2284
-        width: 688
-        height: 412
+        x: 1768
+        y: 3162
+        width: 382
+        height: 188
       alignment: 9
-      pivot: {x: 0.45784885, y: 0.010436893}
+      pivot: {x: 0.29450262, y: 0.01143617}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1545,12 +1558,12 @@ TextureImporter:
       name: FinisherSpearImpale_65
       rect:
         serializedVersion: 2
-        x: 6980
-        y: 4572
-        width: 716
-        height: 492
+        x: 1310
+        y: 3366
+        width: 374
+        height: 184
       alignment: 9
-      pivot: {x: 0.4441341, y: 0.008739837}
+      pivot: {x: 0.2647059, y: 0.017119566}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1567,12 +1580,12 @@ TextureImporter:
       name: FinisherSpearImpale_66
       rect:
         serializedVersion: 2
-        x: 3740
-        y: 6456
-        width: 616
-        height: 716
+        x: 1688
+        y: 3366
+        width: 366
+        height: 184
       alignment: 9
-      pivot: {x: 0.512987, y: 0.0046089385}
+      pivot: {x: 0.2090164, y: 0.011684783}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1589,12 +1602,12 @@ TextureImporter:
       name: FinisherSpearImpale_67
       rect:
         serializedVersion: 2
-        x: 2776
-        y: 6424
-        width: 564
-        height: 748
+        x: 624
+        y: 3366
+        width: 340
+        height: 186
       alignment: 9
-      pivot: {x: 0.53368795, y: 0.005748663}
+      pivot: {x: 0.20882353, y: 0.014247312}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1611,12 +1624,12 @@ TextureImporter:
       name: FinisherSpearImpale_68
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 6400
-        width: 528
-        height: 772
+        x: 968
+        y: 3366
+        width: 338
+        height: 186
       alignment: 9
-      pivot: {x: 0.5378788, y: 0.008160622}
+      pivot: {x: 0.2056213, y: 0.014247312}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1633,12 +1646,12 @@ TextureImporter:
       name: FinisherSpearImpale_69
       rect:
         serializedVersion: 2
-        x: 1344
-        y: 6380
-        width: 500
-        height: 792
+        x: 400
+        y: 2954
+        width: 316
+        height: 202
       alignment: 9
-      pivot: {x: 0.536, y: 0.006691919}
+      pivot: {x: 0.25949368, y: 0.01559406}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1655,12 +1668,12 @@ TextureImporter:
       name: FinisherSpearImpale_70
       rect:
         serializedVersion: 2
-        x: 872
-        y: 6376
-        width: 468
-        height: 796
+        x: 2212
+        y: 2086
+        width: 292
+        height: 216
       alignment: 9
-      pivot: {x: 0.53205127, y: 0.00540201}
+      pivot: {x: 0.38869864, y: 0.007638889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1677,12 +1690,12 @@ TextureImporter:
       name: FinisherSpearImpale_71
       rect:
         serializedVersion: 2
-        x: 424
-        y: 6372
-        width: 444
-        height: 800
+        x: 234
+        y: 1856
+        width: 282
+        height: 224
       alignment: 9
-      pivot: {x: 0.5315315, y: 0.006625}
+      pivot: {x: 0.46631205, y: 0.009598214}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1699,12 +1712,12 @@ TextureImporter:
       name: FinisherSpearImpale_72
       rect:
         serializedVersion: 2
-        x: 4
-        y: 6368
-        width: 416
-        height: 804
+        x: 1686
+        y: 1856
+        width: 288
+        height: 218
       alignment: 9
-      pivot: {x: 0.5504808, y: 0.0053482587}
+      pivot: {x: 0.5260417, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1721,12 +1734,12 @@ TextureImporter:
       name: FinisherSpearImpale_73
       rect:
         serializedVersion: 2
-        x: 1848
-        y: 6380
-        width: 392
-        height: 792
+        x: 740
+        y: 2528
+        width: 196
+        height: 210
       alignment: 9
-      pivot: {x: 0.59183675, y: 0.006691919}
+      pivot: {x: 0.8520408, y: 0.007857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1743,12 +1756,12 @@ TextureImporter:
       name: FinisherSpearImpale_74
       rect:
         serializedVersion: 2
-        x: 3344
-        y: 6428
-        width: 392
-        height: 744
+        x: 1730
+        y: 2528
+        width: 188
+        height: 208
       alignment: 9
-      pivot: {x: 0.60459185, y: 0.004435484}
+      pivot: {x: 0.8324468, y: 0.010336539}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1765,12 +1778,12 @@ TextureImporter:
       name: FinisherSpearImpale_75
       rect:
         serializedVersion: 2
-        x: 4360
-        y: 6456
-        width: 352
-        height: 716
+        x: 1922
+        y: 2528
+        width: 188
+        height: 208
       alignment: 9
-      pivot: {x: 0.69034094, y: 0.0074022347}
+      pivot: {x: 0.7712766, y: 0.015144231}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1787,12 +1800,12 @@ TextureImporter:
       name: FinisherSpearImpale_76
       rect:
         serializedVersion: 2
-        x: 5176
-        y: 6468
-        width: 376
-        height: 704
+        x: 2462
+        y: 3162
+        width: 252
+        height: 188
       alignment: 9
-      pivot: {x: 0.6648936, y: 0.006107955}
+      pivot: {x: 0.78571427, y: 0.01143617}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1809,12 +1822,12 @@ TextureImporter:
       name: FinisherSpearImpale_77
       rect:
         serializedVersion: 2
-        x: 412
-        y: 5668
-        width: 388
-        height: 696
+        x: 2058
+        y: 3366
+        width: 270
+        height: 184
       alignment: 9
-      pivot: {x: 0.6546392, y: 0.0076149427}
+      pivot: {x: 0.8, y: 0.017119566}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1831,12 +1844,12 @@ TextureImporter:
       name: FinisherSpearImpale_78
       rect:
         serializedVersion: 2
-        x: 2068
-        y: 5676
-        width: 400
-        height: 688
+        x: 734
+        y: 3162
+        width: 238
+        height: 194
       alignment: 9
-      pivot: {x: 0.6375, y: 0.009156977}
+      pivot: {x: 0.710084, y: 0.008505154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1853,12 +1866,12 @@ TextureImporter:
       name: FinisherSpearImpale_79
       rect:
         serializedVersion: 2
-        x: 2472
-        y: 5676
-        width: 396
-        height: 688
+        x: 1562
+        y: 2954
+        width: 286
+        height: 200
       alignment: 9
-      pivot: {x: 0.6262626, y: 0.009156977}
+      pivot: {x: 0.4597902, y: 0.01075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1875,12 +1888,12 @@ TextureImporter:
       name: FinisherSpearImpale_80
       rect:
         serializedVersion: 2
-        x: 2872
-        y: 5676
-        width: 384
-        height: 688
+        x: 234
+        y: 3366
+        width: 386
+        height: 186
       alignment: 9
-      pivot: {x: 0.6197917, y: 0.009156977}
+      pivot: {x: 0.32512954, y: 0.014247312}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1897,12 +1910,12 @@ TextureImporter:
       name: FinisherSpearImpale_81
       rect:
         serializedVersion: 2
-        x: 3260
-        y: 5676
-        width: 376
-        height: 688
+        x: 368
+        y: 2744
+        width: 356
+        height: 206
       alignment: 9
-      pivot: {x: 0.6090425, y: 0.009156977}
+      pivot: {x: 0.29213482, y: 0.012864077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1919,12 +1932,12 @@ TextureImporter:
       name: FinisherSpearImpale_82
       rect:
         serializedVersion: 2
-        x: 5556
-        y: 6468
-        width: 408
-        height: 704
+        x: 1872
+        y: 2086
+        width: 336
+        height: 216
       alignment: 9
-      pivot: {x: 0.57843137, y: 0.007528409}
+      pivot: {x: 0.2544643, y: 0.007638889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1941,12 +1954,12 @@ TextureImporter:
       name: FinisherSpearImpale_83
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4048
-        width: 640
-        height: 492
+        x: 2
+        y: 2308
+        width: 260
+        height: 216
       alignment: 9
-      pivot: {x: 0.3578125, y: 0.010772358}
+      pivot: {x: 0.37115383, y: 0.012268518}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1963,12 +1976,12 @@ TextureImporter:
       name: FinisherSpearImpale_84
       rect:
         serializedVersion: 2
-        x: 1320
-        y: 1068
-        width: 764
-        height: 376
+        x: 2166
+        y: 2308
+        width: 238
+        height: 212
       alignment: 9
-      pivot: {x: 0.29450262, y: 0.01143617}
+      pivot: {x: 0.46848738, y: 0.01014151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1985,12 +1998,12 @@ TextureImporter:
       name: FinisherSpearImpale_85
       rect:
         serializedVersion: 2
-        x: 7068
-        y: 1076
-        width: 748
-        height: 368
+        x: 480
+        y: 2528
+        width: 256
+        height: 210
       alignment: 9
-      pivot: {x: 0.2647059, y: 0.017119566}
+      pivot: {x: 0.515625, y: 0.010238095}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2007,12 +2020,12 @@ TextureImporter:
       name: FinisherSpearImpale_86
       rect:
         serializedVersion: 2
-        x: 2648
-        y: 692
-        width: 716
-        height: 364
+        x: 218
+        y: 2528
+        width: 258
+        height: 210
       alignment: 9
-      pivot: {x: 0.24301676, y: 0.009065934}
+      pivot: {x: 0.5368217, y: 0.007857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2029,12 +2042,12 @@ TextureImporter:
       name: FinisherSpearImpale_87
       rect:
         serializedVersion: 2
-        x: 4
-        y: 688
-        width: 732
-        height: 368
+        x: 1638
+        y: 2308
+        width: 260
+        height: 212
       alignment: 9
-      pivot: {x: 0.2090164, y: 0.011684783}
+      pivot: {x: 0.5557692, y: 0.014858491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2051,12 +2064,12 @@ TextureImporter:
       name: FinisherSpearImpale_88
       rect:
         serializedVersion: 2
-        x: 3208
-        y: 1072
-        width: 680
-        height: 372
+        x: 1902
+        y: 2308
+        width: 260
+        height: 212
       alignment: 9
-      pivot: {x: 0.20882353, y: 0.014247312}
+      pivot: {x: 0.5711538, y: 0.007783019}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2073,12 +2086,12 @@ TextureImporter:
       name: FinisherSpearImpale_89
       rect:
         serializedVersion: 2
-        x: 3892
-        y: 1072
-        width: 676
-        height: 372
+        x: 1106
+        y: 2308
+        width: 262
+        height: 214
       alignment: 9
-      pivot: {x: 0.2056213, y: 0.014247312}
+      pivot: {x: 0.5744275, y: 0.014719626}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2095,12 +2108,12 @@ TextureImporter:
       name: FinisherSpearImpale_90
       rect:
         serializedVersion: 2
-        x: 4572
-        y: 1072
-        width: 676
-        height: 372
+        x: 1372
+        y: 2308
+        width: 262
+        height: 214
       alignment: 9
-      pivot: {x: 0.20857988, y: 0.014247312}
+      pivot: {x: 0.5744275, y: 0.0077102804}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2117,12 +2130,12 @@ TextureImporter:
       name: FinisherSpearImpale_91
       rect:
         serializedVersion: 2
-        x: 5748
-        y: 1864
-        width: 632
-        height: 404
+        x: 2508
+        y: 2086
+        width: 262
+        height: 216
       alignment: 9
-      pivot: {x: 0.25949368, y: 0.01559406}
+      pivot: {x: 0.5744275, y: 0.014583333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2139,12 +2152,12 @@ TextureImporter:
       name: FinisherSpearImpale_92
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2700
-        width: 584
-        height: 432
+        x: 1978
+        y: 1856
+        width: 260
+        height: 218
       alignment: 9
-      pivot: {x: 0.38869864, y: 0.007638889}
+      pivot: {x: 0.5557692, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2161,12 +2174,12 @@ TextureImporter:
       name: FinisherSpearImpale_93
       rect:
         serializedVersion: 2
-        x: 3752
-        y: 3596
-        width: 564
-        height: 448
+        x: 2242
+        y: 1856
+        width: 260
+        height: 218
       alignment: 9
-      pivot: {x: 0.46631205, y: 0.009598214}
+      pivot: {x: 0.5365385, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2183,12 +2196,12 @@ TextureImporter:
       name: FinisherSpearImpale_94
       rect:
         serializedVersion: 2
-        x: 5180
-        y: 3140
-        width: 576
-        height: 436
+        x: 1374
+        y: 1856
+        width: 308
+        height: 222
       alignment: 9
-      pivot: {x: 0.5260417, y: 0.0075688073}
+      pivot: {x: 0.42857143, y: 0.0119369365}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2205,12 +2218,12 @@ TextureImporter:
       name: FinisherSpearImpale_95
       rect:
         serializedVersion: 2
-        x: 592
-        y: 2700
-        width: 520
-        height: 432
+        x: 2092
+        y: 1610
+        width: 390
+        height: 228
       alignment: 9
-      pivot: {x: 0.62884617, y: 0.014583333}
+      pivot: {x: 0.36923078, y: 0.011622807}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2227,12 +2240,12 @@ TextureImporter:
       name: FinisherSpearImpale_96
       rect:
         serializedVersion: 2
-        x: 528
-        y: 2276
-        width: 392
-        height: 420
+        x: 940
+        y: 2528
+        width: 424
+        height: 208
       alignment: 9
-      pivot: {x: 0.8520408, y: 0.007857143}
+      pivot: {x: 0.370283, y: 0.012740385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2249,12 +2262,12 @@ TextureImporter:
       name: FinisherSpearImpale_97
       rect:
         serializedVersion: 2
-        x: 2832
-        y: 2280
-        width: 376
-        height: 416
+        x: 2114
+        y: 2528
+        width: 400
+        height: 206
       alignment: 9
-      pivot: {x: 0.8324468, y: 0.010336539}
+      pivot: {x: 0.33875, y: 0.015291262}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2271,12 +2284,12 @@ TextureImporter:
       name: FinisherSpearImpale_98
       rect:
         serializedVersion: 2
-        x: 3212
-        y: 2280
-        width: 376
-        height: 416
+        x: 2
+        y: 2744
+        width: 362
+        height: 206
       alignment: 9
-      pivot: {x: 0.7712766, y: 0.015144231}
+      pivot: {x: 0.27486187, y: 0.015291262}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2293,12 +2306,12 @@ TextureImporter:
       name: FinisherSpearImpale_99
       rect:
         serializedVersion: 2
-        x: 6384
-        y: 1864
-        width: 504
-        height: 404
+        x: 748
+        y: 2308
+        width: 354
+        height: 214
       alignment: 9
-      pivot: {x: 0.78571427, y: 0.013118812}
+      pivot: {x: 0.2542373, y: 0.0077102804}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2315,12 +2328,12 @@ TextureImporter:
       name: FinisherSpearImpale_100
       rect:
         serializedVersion: 2
-        x: 2088
-        y: 1068
-        width: 504
-        height: 376
+        x: 1804
+        y: 1356
+        width: 282
+        height: 244
       alignment: 9
-      pivot: {x: 0.78571427, y: 0.01143617}
+      pivot: {x: 0.3280142, y: 0.010860655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2337,12 +2350,12 @@ TextureImporter:
       name: FinisherSpearImpale_101
       rect:
         serializedVersion: 2
-        x: 740
-        y: 688
-        width: 540
-        height: 368
+        x: 838
+        y: 760
+        width: 208
+        height: 296
       alignment: 9
-      pivot: {x: 0.8, y: 0.017119566}
+      pivot: {x: 0.5769231, y: 0.0106418915}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2359,12 +2372,12 @@ TextureImporter:
       name: FinisherSpearImpale_102
       rect:
         serializedVersion: 2
-        x: 1284
-        y: 688
-        width: 572
-        height: 368
+        x: 2
+        y: 760
+        width: 222
+        height: 320
       alignment: 9
-      pivot: {x: 0.8111888, y: 0.017119566}
+      pivot: {x: 0.6148649, y: 0.00828125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2381,12 +2394,12 @@ TextureImporter:
       name: FinisherSpearImpale_103
       rect:
         serializedVersion: 2
-        x: 6976
-        y: 1464
-        width: 476
-        height: 388
+        x: 2458
+        y: 406
+        width: 236
+        height: 334
       alignment: 9
-      pivot: {x: 0.710084, y: 0.008505154}
+      pivot: {x: 0.6377119, y: 0.009431138}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2403,12 +2416,12 @@ TextureImporter:
       name: FinisherSpearImpale_104
       rect:
         serializedVersion: 2
-        x: 2184
-        y: 1452
-        width: 572
-        height: 400
+        x: 1244
+        y: 406
+        width: 238
+        height: 344
       alignment: 9
-      pivot: {x: 0.4597902, y: 0.01075}
+      pivot: {x: 0.6512605, y: 0.007703488}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2425,12 +2438,12 @@ TextureImporter:
       name: FinisherSpearImpale_105
       rect:
         serializedVersion: 2
-        x: 5252
-        y: 1072
-        width: 772
-        height: 372
+        x: 2
+        y: 406
+        width: 236
+        height: 350
       alignment: 9
-      pivot: {x: 0.32512954, y: 0.014247312}
+      pivot: {x: 0.66101694, y: 0.006142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2447,736 +2460,10 @@ TextureImporter:
       name: FinisherSpearImpale_106
       rect:
         serializedVersion: 2
-        x: 6468
-        y: 2284
-        width: 712
-        height: 412
-      alignment: 9
-      pivot: {x: 0.29213482, y: 0.012864077}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aaa9e17d6dd928e47ada8a52d0df129c
-      internalID: 1286509802
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_107
-      rect:
-        serializedVersion: 2
-        x: 7100
-        y: 3604
-        width: 668
-        height: 440
-      alignment: 9
-      pivot: {x: 0.25898203, y: 0.012045454}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f413fce8188bbae49a88032f4565358e
-      internalID: 2091720131
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_108
-      rect:
-        serializedVersion: 2
-        x: 1116
-        y: 2700
-        width: 672
-        height: 432
-      alignment: 9
-      pivot: {x: 0.2544643, y: 0.007638889}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b019f26873dcd4f4b830a79c750203e6
-      internalID: -232544544
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_109
-      rect:
-        serializedVersion: 2
-        x: 1792
-        y: 2700
-        width: 520
-        height: 432
-      alignment: 9
-      pivot: {x: 0.37115383, y: 0.012268518}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8e3bc287b070c5f4bb1a1cfb58323223
-      internalID: 439598249
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_110
-      rect:
-        serializedVersion: 2
-        x: 6512
-        y: 2708
-        width: 476
-        height: 424
-      alignment: 9
-      pivot: {x: 0.46848738, y: 0.01014151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3be60c79277d61447bdd605372dc1456
-      internalID: 1910276025
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_111
-      rect:
-        serializedVersion: 2
-        x: 924
-        y: 2276
-        width: 500
-        height: 420
-      alignment: 9
-      pivot: {x: 0.498, y: 0.007857143}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 20ad5906c0b0e274aa901c8b420afb3f
-      internalID: -739810304
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_112
-      rect:
-        serializedVersion: 2
-        x: 1428
-        y: 2276
-        width: 512
-        height: 420
-      alignment: 9
-      pivot: {x: 0.515625, y: 0.010238095}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f1900ac29d14fc34bacbe299191b9201
-      internalID: 1364957124
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_113
-      rect:
-        serializedVersion: 2
-        x: 1944
-        y: 2276
-        width: 516
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5368217, y: 0.007857143}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 06e26b01e52f7b74eb9558dffbae561b
-      internalID: -262542713
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_114
-      rect:
-        serializedVersion: 2
-        x: 6992
-        y: 2708
-        width: 520
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5557692, y: 0.014858491}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e9c1aaeae33298442a9d7bb0cd7f3185
-      internalID: -193829394
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_115
-      rect:
-        serializedVersion: 2
-        x: 7516
-        y: 2708
-        width: 520
-        height: 424
-      alignment: 9
-      pivot: {x: 0.56346154, y: 0.01014151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b3f28edc3bc03ac459c6a63e8625e942
-      internalID: 1074564061
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_116
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2272
-        width: 520
-        height: 424
-      alignment: 9
-      pivot: {x: 0.5711538, y: 0.007783019}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d6770d1a46a7b84faeca13759430e92
-      internalID: 1224781708
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_117
-      rect:
-        serializedVersion: 2
-        x: 3884
-        y: 2704
-        width: 524
-        height: 428
-      alignment: 9
-      pivot: {x: 0.5744275, y: 0.014719626}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 280e0c44a3c71dd478aedfb0f85a25cd
-      internalID: 987098228
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_118
-      rect:
-        serializedVersion: 2
-        x: 4412
-        y: 2704
-        width: 524
-        height: 428
-      alignment: 9
-      pivot: {x: 0.5744275, y: 0.0077102804}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d7f1b905dd36a52459ccdfcce320d694
-      internalID: -9965421
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_119
-      rect:
-        serializedVersion: 2
-        x: 2316
-        y: 2700
-        width: 524
-        height: 432
-      alignment: 9
-      pivot: {x: 0.5744275, y: 0.014583333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1adb0bcf541115e438db19ce2482d49c
-      internalID: -179625203
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_120
-      rect:
-        serializedVersion: 2
-        x: 2844
-        y: 2700
-        width: 524
-        height: 432
-      alignment: 9
-      pivot: {x: 0.5744275, y: 0.014583333}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f1bb3b3b61afd28428136aa60ea58880
-      internalID: -1570544121
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_121
-      rect:
-        serializedVersion: 2
-        x: 5760
-        y: 3140
-        width: 520
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5557692, y: 0.0075688073}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6a11190cd32d2a140b1f1aabee79792d
-      internalID: 1920762933
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_122
-      rect:
-        serializedVersion: 2
-        x: 6284
-        y: 3140
-        width: 520
-        height: 436
-      alignment: 9
-      pivot: {x: 0.5365385, y: 0.0075688073}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0560a11b5e6c78f40ae7fbe1906b0f66
-      internalID: 1206314132
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_123
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3136
-        width: 524
-        height: 440
-      alignment: 9
-      pivot: {x: 0.5133588, y: 0.014318182}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4a22b9a830e478c4c86ddaa905b62472
-      internalID: 1761354475
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_124
-      rect:
-        serializedVersion: 2
-        x: 6012
-        y: 3600
-        width: 616
-        height: 444
-      alignment: 9
-      pivot: {x: 0.42857143, y: 0.0119369365}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 406a977eead855248915e05c184bd069
-      internalID: 245856323
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_125
-      rect:
-        serializedVersion: 2
-        x: 2084
-        y: 3588
-        width: 780
-        height: 456
-      alignment: 9
-      pivot: {x: 0.36923078, y: 0.011622807}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 20b10fb00da0bc04cb5ffc1aef8e4cca
-      internalID: 925041944
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_126
-      rect:
-        serializedVersion: 2
-        x: 3592
-        y: 2280
-        width: 848
-        height: 416
-      alignment: 9
-      pivot: {x: 0.370283, y: 0.012740385}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7fb746aedf1deab44b52b74240f40191
-      internalID: -674122426
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_127
-      rect:
-        serializedVersion: 2
-        x: 7184
-        y: 2284
-        width: 800
-        height: 412
-      alignment: 9
-      pivot: {x: 0.33875, y: 0.015291262}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 47098134404a79b4f9c8a34bbcb5fc16
-      internalID: -530331976
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_128
-      rect:
-        serializedVersion: 2
-        x: 3412
-        y: 1860
-        width: 752
-        height: 408
-      alignment: 9
-      pivot: {x: 0.30585107, y: 0.008088236}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a8bf56c49d45bd54395f0a2fed92e9f8
-      internalID: -2077603262
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_129
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1856
-        width: 724
-        height: 412
-      alignment: 9
-      pivot: {x: 0.27486187, y: 0.015291262}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2c4d43aa4878c2e488f8261e0617a771
-      internalID: -125690218
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_130
-      rect:
-        serializedVersion: 2
-        x: 4940
-        y: 2704
-        width: 708
-        height: 428
-      alignment: 9
-      pivot: {x: 0.2542373, y: 0.0077102804}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: da6f30237c0300248997a6b0eb8b97aa
-      internalID: -1587027864
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_131
-      rect:
-        serializedVersion: 2
-        x: 1436
-        y: 4052
-        width: 564
-        height: 488
-      alignment: 9
-      pivot: {x: 0.3280142, y: 0.010860655}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 07dcc2d0ce13b674cb18907c5fe10101
-      internalID: 1039244837
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_132
-      rect:
-        serializedVersion: 2
-        x: 7688
-        y: 5140
-        width: 484
-        height: 520
-      alignment: 9
-      pivot: {x: 0.4194215, y: 0.008269231}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 72f5f7a6dd0ba344caa6e59b1e13210c
-      internalID: 1230717755
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_133
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 5068
-        width: 416
-        height: 592
-      alignment: 9
-      pivot: {x: 0.5769231, y: 0.0106418915}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 624f3a8e94ca32143b33c4d6c17390d3
-      internalID: 810915252
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_134
-      rect:
-        serializedVersion: 2
-        x: 6504
-        y: 5724
-        width: 444
-        height: 640
-      alignment: 9
-      pivot: {x: 0.6148649, y: 0.00828125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fff66e58bffe79044a871193d918a1eb
-      internalID: -991153855
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_135
-      rect:
-        serializedVersion: 2
-        x: 5620
-        y: 5696
-        width: 472
-        height: 668
-      alignment: 9
-      pivot: {x: 0.6377119, y: 0.009431138}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6872e3aaadaa01e4c9c890f2a8e328f7
-      internalID: 1023081522
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_136
-      rect:
-        serializedVersion: 2
-        x: 3640
-        y: 5676
-        width: 476
-        height: 688
-      alignment: 9
-      pivot: {x: 0.6512605, y: 0.007703488}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 58b49e34abbe19a498c5eb169169f6f3
-      internalID: 6028071
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_137
-      rect:
-        serializedVersion: 2
-        x: 804
-        y: 5668
-        width: 480
-        height: 696
-      alignment: 9
-      pivot: {x: 0.65625, y: 0.006178161}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0678ebc23873f834a88ec02f64e061e7
-      internalID: -633555089
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_138
-      rect:
-        serializedVersion: 2
-        x: 6888
-        y: 6472
-        width: 472
-        height: 700
-      alignment: 9
-      pivot: {x: 0.66101694, y: 0.006142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ceb98466d1a14274b9540c1d448623d5
-      internalID: 1761722810
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_139
-      rect:
-        serializedVersion: 2
-        x: 5968
-        y: 6468
-        width: 464
-        height: 704
+        x: 1898
+        y: 2
+        width: 232
+        height: 352
       alignment: 9
       pivot: {x: 0.6594828, y: 0.006107955}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3185,42 +2472,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1e856dee3a592c9498cbe19206a328ba
-      internalID: -59190381
+      spriteID: 0319b2da37cff7d44aff53c634f9a7a2
+      internalID: -1064357916
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_140
+      name: FinisherSpearImpale_107
       rect:
         serializedVersion: 2
-        x: 4716
-        y: 6464
-        width: 456
-        height: 708
-      alignment: 9
-      pivot: {x: 0.65570176, y: 0.008898305}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 411f5712c818f8e4f8f3551adea34a74
-      internalID: -3376810
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_141
-      rect:
-        serializedVersion: 2
-        x: 6436
-        y: 6468
-        width: 448
-        height: 704
+        x: 2134
+        y: 2
+        width: 224
+        height: 352
       alignment: 9
       pivot: {x: 0.6495536, y: 0.0046875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3229,20 +2494,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c047bf1dcc8470147a82bcbaebe3c6fa
-      internalID: -2060737675
+      spriteID: d77b72a10d78b324f8b6d937c1114a85
+      internalID: -1536337618
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_142
+      name: FinisherSpearImpale_108
       rect:
         serializedVersion: 2
-        x: 7312
-        y: 5748
-        width: 440
-        height: 616
+        x: 410
+        y: 760
+        width: 220
+        height: 308
       alignment: 9
       pivot: {x: 0.65, y: 0.0069805193}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3251,20 +2516,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95fec4c6a5e10bf4db92792770006b7d
-      internalID: -232024047
+      spriteID: e54cc73dc31d37d4c95b31dba052c359
+      internalID: 691942492
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_143
+      name: FinisherSpearImpale_109
       rect:
         serializedVersion: 2
-        x: 3372
-        y: 2700
-        width: 508
-        height: 432
+        x: 266
+        y: 2308
+        width: 254
+        height: 216
       alignment: 9
       pivot: {x: 0.5807087, y: 0.012268518}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3273,20 +2538,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41b6e711e3c175b4c880cd3102912271
-      internalID: 630328134
+      spriteID: 3cab72020db94ce49a4b63971a6bb17a
+      internalID: 198859611
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_144
+      name: FinisherSpearImpale_110
       rect:
         serializedVersion: 2
-        x: 6460
-        y: 5136
-        width: 436
-        height: 524
+        x: 852
+        y: 1084
+        width: 218
+        height: 262
       alignment: 9
       pivot: {x: 0.6444954, y: 0.010114504}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3295,42 +2560,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85d74eb02dd54b84b9835ea909bd184a
-      internalID: -950149899
+      spriteID: 7ad5e6168b7c52840a1b1db48f12bb19
+      internalID: -1866389021
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_145
+      name: FinisherSpearImpale_111
       rect:
         serializedVersion: 2
-        x: 3884
-        y: 5116
-        width: 456
-        height: 544
-      alignment: 9
-      pivot: {x: 0.5767544, y: 0.0060661766}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6898ce0646e3cc84cb1c80de8d814f10
-      internalID: -968368546
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_146
-      rect:
-        serializedVersion: 2
-        x: 4320
-        y: 3596
-        width: 564
-        height: 448
+        x: 520
+        y: 1856
+        width: 282
+        height: 224
       alignment: 9
       pivot: {x: 0.45567375, y: 0.009598214}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3339,20 +2582,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a8d14dde948c9443876bcaf3b0627fd
-      internalID: 841652483
+      spriteID: bcd7641d976a93b47a2aa727c6025e77
+      internalID: -731389399
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_147
+      name: FinisherSpearImpale_112
       rect:
         serializedVersion: 2
-        x: 4444
-        y: 2280
-        width: 716
-        height: 416
+        x: 1368
+        y: 2528
+        width: 358
+        height: 208
       alignment: 9
       pivot: {x: 0.3282123, y: 0.012740385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3361,42 +2604,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8344b6ae1dae5d04f8e503df0a8ac62a
-      internalID: 2100771986
+      spriteID: 441184c6bf359f04d8f5d4093aafced7
+      internalID: 1596788565
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_148
+      name: FinisherSpearImpale_113
       rect:
         serializedVersion: 2
-        x: 2760
-        y: 1452
-        width: 688
-        height: 400
-      alignment: 9
-      pivot: {x: 0.30377907, y: 0.00825}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f759ae88d5289ae4cb41cec031f40518
-      internalID: -206704783
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_149
-      rect:
-        serializedVersion: 2
-        x: 2596
-        y: 1068
-        width: 608
-        height: 376
+        x: 2154
+        y: 3162
+        width: 304
+        height: 188
       alignment: 9
       pivot: {x: 0.30756578, y: 0.016755318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3405,20 +2626,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ea14c91d063db541b39cb26831b12d9
-      internalID: -475140561
+      spriteID: c054ec71225fc1c4bb36dfdf5ba4b5fe
+      internalID: 72990028
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_150
+      name: FinisherSpearImpale_114
       rect:
         serializedVersion: 2
-        x: 332
-        y: 8
-        width: 516
-        height: 328
+        x: 164
+        y: 3922
+        width: 258
+        height: 164
       alignment: 9
       pivot: {x: 0.3255814, y: 0.010060975}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3427,20 +2648,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b405d0e40d688994693f95d2d7585617
-      internalID: 137464764
+      spriteID: 486321eed652de94aa505e709b3d94f2
+      internalID: -753052326
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_151
+      name: FinisherSpearImpale_115
       rect:
         serializedVersion: 2
-        x: 852
-        y: 12
-        width: 520
-        height: 324
+        x: 426
+        y: 3922
+        width: 260
+        height: 162
       alignment: 9
       pivot: {x: 0.3, y: 0.013271605}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3449,20 +2670,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a148f3ab1d35d1544824a9c9bb221c14
-      internalID: -44664196
+      spriteID: 67f7a29380105eb4face9fcf13cbde6a
+      internalID: 671229228
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_152
+      name: FinisherSpearImpale_116
       rect:
         serializedVersion: 2
-        x: 6900
-        y: 5136
-        width: 332
-        height: 524
+        x: 1074
+        y: 1084
+        width: 166
+        height: 262
       alignment: 9
       pivot: {x: 0.4548193, y: 0.39942747}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3471,42 +2692,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df6892209964d584fb739d1bebf26bb3
-      internalID: -239397555
+      spriteID: 9edc34d782f59dc4da5e1ab1234cde22
+      internalID: -269995306
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_153
+      name: FinisherSpearImpale_117
       rect:
         serializedVersion: 2
-        x: 860
-        y: 4548
-        width: 332
-        height: 516
-      alignment: 9
-      pivot: {x: 0.4548193, y: 0.40562016}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6be1261235fb6484784ab59e48278ae9
-      internalID: 103179954
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_154
-      rect:
-        serializedVersion: 2
-        x: 1748
-        y: 5100
-        width: 352
-        height: 560
+        x: 1718
+        y: 760
+        width: 176
+        height: 280
       alignment: 9
       pivot: {x: 0.4659091, y: 0.37910715}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3515,20 +2714,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bed5da5277188e249b1ead6b756b5c69
-      internalID: 1858123354
+      spriteID: 2f1c1b4956c721e428ac09002fc60f08
+      internalID: -516909921
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_155
+      name: FinisherSpearImpale_118
       rect:
         serializedVersion: 2
-        x: 6952
-        y: 5740
-        width: 356
-        height: 624
+        x: 228
+        y: 760
+        width: 178
+        height: 312
       alignment: 9
       pivot: {x: 0.502809, y: 0.33701923}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3537,20 +2736,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c28e5cae3eb6e0a4791693b6eb142c2e
-      internalID: -1676370998
+      spriteID: 6f75ea3862a0fc844948233762d4b1b8
+      internalID: -1472268582
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_156
+      name: FinisherSpearImpale_119
       rect:
         serializedVersion: 2
-        x: 4904
-        y: 5688
-        width: 348
-        height: 676
+        x: 2280
+        y: 406
+        width: 174
+        height: 338
       alignment: 9
       pivot: {x: 0.5603448, y: 0.31405327}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3559,42 +2758,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae516b3798fa6ea43a1961eb24500374
-      internalID: 147294366
+      spriteID: d28a71d285fc1e4429c923181a778319
+      internalID: 1180032802
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_157
+      name: FinisherSpearImpale_120
       rect:
         serializedVersion: 2
-        x: 5256
-        y: 5688
-        width: 360
-        height: 676
-      alignment: 9
-      pivot: {x: 0.575, y: 0.31257397}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5dcf2abc63f0d9d43b35e62f3456ca40
-      internalID: 318059051
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_158
-      rect:
-        serializedVersion: 2
-        x: 4120
-        y: 5680
-        width: 372
-        height: 684
+        x: 1884
+        y: 406
+        width: 186
+        height: 342
       alignment: 9
       pivot: {x: 0.5860215, y: 0.30891812}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3603,20 +2780,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fac02b24e0e338d49bab4977d0d991d0
-      internalID: 129994237
+      spriteID: 542cd4324314e39418317c5c2ffbb1da
+      internalID: 537304578
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_159
+      name: FinisherSpearImpale_121
       rect:
         serializedVersion: 2
-        x: 1680
-        y: 5672
-        width: 384
-        height: 692
+        x: 1048
+        y: 406
+        width: 192
+        height: 346
       alignment: 9
       pivot: {x: 0.5911458, y: 0.30534682}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3625,20 +2802,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: efc8b894f012a7a46a74e5b2d74699d5
-      internalID: 1240821418
+      spriteID: 41b2ba8286e9d454a8dbd3b0a2cc7e0a
+      internalID: 438711124
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_160
+      name: FinisherSpearImpale_122
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 5668
-        width: 388
-        height: 696
+        x: 850
+        y: 406
+        width: 194
+        height: 348
       alignment: 9
       pivot: {x: 0.6056701, y: 0.30215517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3647,42 +2824,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0eeb2ca0c1b1d4245beb1c1195850a07
-      internalID: -1951046020
+      spriteID: b62eab63c2b5c1b4196c7f47a30947d9
+      internalID: -1585184444
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_161
+      name: FinisherSpearImpale_123
       rect:
         serializedVersion: 2
-        x: 7364
-        y: 6472
-        width: 396
-        height: 700
-      alignment: 9
-      pivot: {x: 0.6136364, y: 0.30042857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 75003a0149ec1f249a47a805c37763c4
-      internalID: 1548727470
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_162
-      rect:
-        serializedVersion: 2
-        x: 7764
-        y: 6472
-        width: 400
-        height: 700
+        x: 448
+        y: 406
+        width: 200
+        height: 350
       alignment: 9
       pivot: {x: 0.63, y: 0.299}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3691,20 +2846,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a994adb69683a834897460ebd1300133
-      internalID: 1891219878
+      spriteID: 2dd9a84b72baad54da6cb4f326c91f93
+      internalID: -220474538
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_163
+      name: FinisherSpearImpale_124
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5664
-        width: 404
-        height: 700
+        x: 242
+        y: 406
+        width: 202
+        height: 350
       alignment: 9
       pivot: {x: 0.6361386, y: 0.30042857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3713,20 +2868,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 793baf03d66d0184a83fb7ca392fcbaa
-      internalID: 948873383
+      spriteID: 83dd1b04a1a3eab4b9d069dea88cafa2
+      internalID: 2131344455
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_164
+      name: FinisherSpearImpale_125
       rect:
         serializedVersion: 2
-        x: 4496
-        y: 5684
-        width: 404
-        height: 680
+        x: 2074
+        y: 406
+        width: 202
+        height: 340
       alignment: 9
       pivot: {x: 0.6410891, y: 0.27544117}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3735,42 +2890,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 903e4a088a3bf7f4a8a46c61bb9f7901
-      internalID: 698850092
+      spriteID: 658071001d1faca4781c10b93b0d5e43
+      internalID: -1746763321
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_165
+      name: FinisherSpearImpale_126
       rect:
         serializedVersion: 2
-        x: 6096
-        y: 5716
-        width: 404
-        height: 648
-      alignment: 9
-      pivot: {x: 0.64356434, y: 0.24120371}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f62887d74bfcd54389a7566d6d75209
-      internalID: -1149500472
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_166
-      rect:
-        serializedVersion: 2
-        x: 7756
-        y: 5756
-        width: 400
-        height: 608
+        x: 634
+        y: 760
+        width: 200
+        height: 304
       alignment: 9
       pivot: {x: 0.635, y: 0.19457237}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3779,20 +2912,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be3c7849fa254a4488696319df172f1c
-      internalID: -964690347
+      spriteID: acf087c2672cee447ace8530872c6a4f
+      internalID: -999648033
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_167
+      name: FinisherSpearImpale_127
       rect:
         serializedVersion: 2
-        x: 900
-        y: 5092
-        width: 388
-        height: 568
+        x: 1290
+        y: 760
+        width: 194
+        height: 284
       alignment: 9
       pivot: {x: 0.6340206, y: 0.14489436}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3801,20 +2934,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c4c74162bc5d7b498e35e480aadd4a5
-      internalID: 1442602584
+      spriteID: a522a3fc24ab8174dbcce667f57b24ac
+      internalID: 790257046
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_168
+      name: FinisherSpearImpale_128
       rect:
         serializedVersion: 2
-        x: 6080
-        y: 5132
-        width: 376
-        height: 528
+        x: 660
+        y: 1084
+        width: 188
+        height: 264
       alignment: 9
       pivot: {x: 0.625, y: 0.08958333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3823,20 +2956,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 301ae7a81faf3174a8ecf865a0fa97d1
-      internalID: -1216006706
+      spriteID: edbd1e78febdbfb42827d43daf64038b
+      internalID: -791864111
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_169
+      name: FinisherSpearImpale_129
       rect:
         serializedVersion: 2
-        x: 648
-        y: 4048
-        width: 400
-        height: 492
+        x: 1406
+        y: 1356
+        width: 200
+        height: 246
       alignment: 9
       pivot: {x: 0.545, y: 0.03313008}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3845,42 +2978,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 86884ec5ee00bb2459538aeb36d285f0
-      internalID: 757481820
+      spriteID: e815f2248fcbdaa4fbb121b387085fcd
+      internalID: -726313267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_170
+      name: FinisherSpearImpale_130
       rect:
         serializedVersion: 2
-        x: 5824
-        y: 4064
-        width: 420
-        height: 476
-      alignment: 9
-      pivot: {x: 0.48095238, y: 0.013235294}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 890191778431b6b479d50dbd2ca78828
-      internalID: -308226759
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_171
-      rect:
-        serializedVersion: 2
-        x: 7452
-        y: 4072
-        width: 420
-        height: 468
+        x: 1044
+        y: 1610
+        width: 210
+        height: 234
       alignment: 9
       pivot: {x: 0.44047618, y: 0.011324787}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3889,20 +3000,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b1a2c934d54503499ad172d2bf44f9e
-      internalID: -1893256528
+      spriteID: d6fd0bcc9da2b32448f54b5cfbb745ce
+      internalID: -62723653
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_172
+      name: FinisherSpearImpale_131
       rect:
         serializedVersion: 2
-        x: 472
-        y: 3580
-        width: 408
-        height: 464
+        x: 1494
+        y: 1610
+        width: 204
+        height: 232
       alignment: 9
       pivot: {x: 0.41421568, y: 0.011422413}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3911,20 +3022,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aef8ac9ef5059df4a8bdc9a9c56f0632
-      internalID: -248991061
+      spriteID: ddb6f70b1c176bb40a16eb86a69e8ffe
+      internalID: 1182873906
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_173
+      name: FinisherSpearImpale_132
       rect:
         serializedVersion: 2
-        x: 7048
-        y: 4068
-        width: 400
-        height: 472
+        x: 840
+        y: 1610
+        width: 200
+        height: 236
       alignment: 9
       pivot: {x: 0.3925, y: 0.011228814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3933,42 +3044,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b3c76546ab3bbf6418a6b188e4b25a3a
-      internalID: -998213554
+      spriteID: 070e8e25f62411a4695834c8419ad008
+      internalID: 304142613
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_174
+      name: FinisherSpearImpale_133
       rect:
         serializedVersion: 2
-        x: 6248
-        y: 4064
-        width: 400
-        height: 476
-      alignment: 9
-      pivot: {x: 0.3775, y: 0.006932773}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8f214531b821a254baf6604b47daf648
-      internalID: 1285573208
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_175
-      rect:
-        serializedVersion: 2
-        x: 4676
-        y: 4060
-        width: 396
-        height: 480
+        x: 438
+        y: 1610
+        width: 198
+        height: 240
       alignment: 9
       pivot: {x: 0.38131315, y: 0.006875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3977,20 +3066,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc13bdc06d0d1764480f1511ae5c5ac1
-      internalID: 1375447844
+      spriteID: 6c5f04aeaab98ba48a59bd1732bd5f3c
+      internalID: 1577648623
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_176
+      name: FinisherSpearImpale_134
       rect:
         serializedVersion: 2
-        x: 3484
-        y: 4056
-        width: 384
-        height: 484
+        x: 242
+        y: 1610
+        width: 192
+        height: 242
       alignment: 9
       pivot: {x: 0.38802084, y: 0.006818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3999,20 +3088,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dcb24bfbd4ae3bb43a2f542bfd338724
-      internalID: -774957356
+      spriteID: 43be03df23a9ac445b7df4a7696988e3
+      internalID: -2111250887
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_177
+      name: FinisherSpearImpale_135
       rect:
         serializedVersion: 2
-        x: 2004
-        y: 4052
-        width: 368
-        height: 488
+        x: 2090
+        y: 1356
+        width: 184
+        height: 244
       alignment: 9
       pivot: {x: 0.39945653, y: 0.010860655}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4021,20 +3110,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 081d5aa41ef968f479e88abe4f2ea146
-      internalID: -141484730
+      spriteID: 2f100afc4d2c83c4bb7476997f660dfd
+      internalID: 144637934
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_178
+      name: FinisherSpearImpale_136
       rect:
         serializedVersion: 2
-        x: 2376
-        y: 4052
-        width: 364
-        height: 488
+        x: 2466
+        y: 1356
+        width: 182
+        height: 244
       alignment: 9
       pivot: {x: 0.4065934, y: 0.008811476}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4043,42 +3132,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca7058ee9bb2e6d4dbe155f907ecd858
-      internalID: -639923908
+      spriteID: 81a96fd946aa47c43bea2f325cea9316
+      internalID: 1420602326
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_179
+      name: FinisherSpearImpale_137
       rect:
         serializedVersion: 2
-        x: 2744
-        y: 4052
-        width: 364
-        height: 488
-      alignment: 9
-      pivot: {x: 0.42307693, y: 0.008811476}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 91dd473e37989ff43a03c93047e50e1b
-      internalID: 1280165133
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_180
-      rect:
-        serializedVersion: 2
-        x: 3112
-        y: 4052
-        width: 368
-        height: 488
+        x: 2278
+        y: 1356
+        width: 184
+        height: 244
       alignment: 9
       pivot: {x: 0.43206522, y: 0.006762295}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4087,20 +3154,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e2ea364260755b4b81a9376700be81f
-      internalID: 1481553019
+      spriteID: 657e009a91aa75a428d526478ec3beec
+      internalID: -2052478291
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_181
+      name: FinisherSpearImpale_138
       rect:
         serializedVersion: 2
-        x: 4428
-        y: 4560
-        width: 408
-        height: 504
+        x: 2590
+        y: 1084
+        width: 204
+        height: 252
       alignment: 9
       pivot: {x: 0.37745097, y: 0.010515873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4109,20 +3176,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59fddfadad229bb4097de93b8648d667
-      internalID: -1660653509
+      spriteID: 11c8ea1b6eaf6ff409a91266298c6a6a
+      internalID: -112513103
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_182
+      name: FinisherSpearImpale_139
       rect:
         serializedVersion: 2
-        x: 3872
-        y: 4056
-        width: 472
-        height: 484
+        x: 2
+        y: 1610
+        width: 236
+        height: 242
       alignment: 9
       pivot: {x: 0.5720339, y: 0.0109504135}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4131,42 +3198,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 888cd0f4ba5a1cd4786051f1faf20341
-      internalID: -881848497
+      spriteID: ddbc6b84bfd173f4583cd59efb678b98
+      internalID: -1363491732
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_183
+      name: FinisherSpearImpale_140
       rect:
         serializedVersion: 2
-        x: 4348
-        y: 4056
-        width: 324
-        height: 484
-      alignment: 9
-      pivot: {x: 0.595679, y: 0.14524794}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9de71f0fa8c798c458b32a1593d24a74
-      internalID: -320602057
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_184
-      rect:
-        serializedVersion: 2
-        x: 5608
-        y: 4568
-        width: 416
-        height: 496
+        x: 390
+        y: 1356
+        width: 208
+        height: 248
       alignment: 9
       pivot: {x: 0.7067308, y: 0.14778225}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4175,20 +3220,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 056e790c026b08a43b1f936d279e1045
-      internalID: 1114972181
+      spriteID: 6257cbc26ee92924da5bb36560d28a96
+      internalID: -1770638201
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_185
+      name: FinisherSpearImpale_141
       rect:
         serializedVersion: 2
-        x: 3432
-        y: 4556
-        width: 508
-        height: 508
+        x: 2332
+        y: 1084
+        width: 254
+        height: 254
       alignment: 9
       pivot: {x: 0.70866144, y: 0.18956693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4197,20 +3242,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a0688fdbb5ba79d4a9c7ca7d97d6b12d
-      internalID: 64673642
+      spriteID: b5903cb8ab383d348a529d5bb25de18c
+      internalID: -117091554
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_186
+      name: FinisherSpearImpale_142
       rect:
         serializedVersion: 2
-        x: 1196
-        y: 4548
-        width: 580
-        height: 516
+        x: 1632
+        y: 1084
+        width: 290
+        height: 258
       alignment: 9
       pivot: {x: 0.7137931, y: 0.24282946}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4219,42 +3264,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6531c2be10acae47b1acceb2be02b44
-      internalID: 1375764958
+      spriteID: 9a582c9ef8a7e6841b3749f6698b60c5
+      internalID: 756434193
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_187
+      name: FinisherSpearImpale_143
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4544
-        width: 536
-        height: 520
-      alignment: 9
-      pivot: {x: 0.63992536, y: 0.25442308}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 97e6a1331ff43a04b835e888bb245b68
-      internalID: -570940744
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_188
-      rect:
-        serializedVersion: 2
-        x: 424
-        y: 5080
-        width: 472
-        height: 580
+        x: 1050
+        y: 760
+        width: 236
+        height: 290
       alignment: 9
       pivot: {x: 0.5741525, y: 0.36431035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4263,20 +3286,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd94c28c636b443479db7dae49ed0471
-      internalID: 757430286
+      spriteID: 3a22b4315ab63d54a955dbe13332071a
+      internalID: 1779136211
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_189
+      name: FinisherSpearImpale_144
       rect:
         serializedVersion: 2
-        x: 3008
-        y: 5112
-        width: 424
-        height: 548
+        x: 2126
+        y: 760
+        width: 212
+        height: 274
       alignment: 9
       pivot: {x: 0.5896226, y: 0.38740876}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4285,20 +3308,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df15434b9e9166b46b43f34cfcf83f85
-      internalID: 1055783745
+      spriteID: d40771ff41f084f44a7c0fa1cdd5878f
+      internalID: -159569403
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_190
+      name: FinisherSpearImpale_145
       rect:
         serializedVersion: 2
-        x: 5224
-        y: 5124
-        width: 408
-        height: 536
+        x: 228
+        y: 1084
+        width: 204
+        height: 268
       alignment: 9
       pivot: {x: 0.62990195, y: 0.3960821}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4307,42 +3330,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20c4a8a46cde5b1479a2a98cda69622b
-      internalID: -173964206
+      spriteID: 3de42639aaa7f2a4faa5b7361ee0b59f
+      internalID: 2083488063
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_191
+      name: FinisherSpearImpale_146
       rect:
         serializedVersion: 2
-        x: 1780
-        y: 4548
-        width: 380
-        height: 516
-      alignment: 9
-      pivot: {x: 0.69210523, y: 0.4114341}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 94b40a8d4e56e8547b4a5beca67e9300
-      internalID: 1766781896
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_192
-      rect:
-        serializedVersion: 2
-        x: 1052
-        y: 4048
-        width: 380
-        height: 492
+        x: 1610
+        y: 1356
+        width: 190
+        height: 246
       alignment: 9
       pivot: {x: 0.7026316, y: 0.43150407}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4351,20 +3352,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3eb02cb259b5bc94fa3588c6b6971589
-      internalID: 888077290
+      spriteID: d8f374bad7cb84345ae4b6b4b8f646e4
+      internalID: 432458470
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_193
+      name: FinisherSpearImpale_147
       rect:
         serializedVersion: 2
-        x: 6652
-        y: 4064
-        width: 392
-        height: 476
+        x: 640
+        y: 1610
+        width: 196
+        height: 238
       alignment: 9
       pivot: {x: 0.68622446, y: 0.44180673}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4373,42 +3374,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fddd891541044864aa94aa5bbebab124
-      internalID: 1524784406
+      spriteID: 4fc3bc0c183761247b39627e0451f67c
+      internalID: 103323358
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_194
+      name: FinisherSpearImpale_148
       rect:
         serializedVersion: 2
-        x: 884
-        y: 3580
-        width: 424
-        height: 464
-      alignment: 9
-      pivot: {x: 0.6933962, y: 0.45107758}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b95fe2447254dfa42b77fbde74abca88
-      internalID: 978917093
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_195
-      rect:
-        serializedVersion: 2
-        x: 5380
-        y: 84
-        width: 488
-        height: 252
+        x: 2512
+        y: 3922
+        width: 244
+        height: 126
       alignment: 9
       pivot: {x: 0.72540987, y: 0.013095238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4417,20 +3396,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1eedeadd2ddc16549804295e09e3bf69
-      internalID: 1885041506
+      spriteID: b0d3f07d8150fb74181b2be680db6e2a
+      internalID: 540422442
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_196
+      name: FinisherSpearImpale_149
       rect:
         serializedVersion: 2
-        x: 5872
-        y: 84
-        width: 504
-        height: 252
+        x: 2256
+        y: 3922
+        width: 252
+        height: 126
       alignment: 9
       pivot: {x: 0.71031743, y: 0.013095238}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4439,20 +3418,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1cd7b502ce155a245b602499a3c65dd4
-      internalID: -232723198
+      spriteID: 935dde6850dc80c42aa817889d4b7a25
+      internalID: 1076073603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_197
+      name: FinisherSpearImpale_150
       rect:
         serializedVersion: 2
-        x: 3492
-        y: 56
-        width: 496
-        height: 280
+        x: 1758
+        y: 3922
+        width: 248
+        height: 140
       alignment: 9
       pivot: {x: 0.69959676, y: 0.01892857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4461,20 +3440,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a1903a6496bbdf9429e5e2a58e3d059a
-      internalID: -1607055007
+      spriteID: 7b02c2149f7de484d8d3d5f9cbeba6aa
+      internalID: 463917159
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_198
+      name: FinisherSpearImpale_151
       rect:
         serializedVersion: 2
-        x: 4464
-        y: 60
-        width: 484
-        height: 276
+        x: 2010
+        y: 3922
+        width: 242
+        height: 138
       alignment: 9
       pivot: {x: 0.677686, y: 0.022826087}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4483,42 +3462,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bdcf6d9d28eede14391398d67b1201cf
-      internalID: 149470677
+      spriteID: fec3f4866f1b13f4689607e5b8941461
+      internalID: 325148768
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_199
+      name: FinisherSpearImpale_152
       rect:
         serializedVersion: 2
-        x: 3992
-        y: 56
-        width: 468
-        height: 280
-      alignment: 9
-      pivot: {x: 0.6858974, y: 0.01892857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 78575d410d325614b90d346740fd1852
-      internalID: 990804992
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_200
-      rect:
-        serializedVersion: 2
-        x: 1760
-        y: 20
-        width: 460
-        height: 316
+        x: 884
+        y: 3922
+        width: 230
+        height: 158
       alignment: 9
       pivot: {x: 0.6934783, y: 0.013607595}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4527,20 +3484,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e98427b8bcfd5cf4e88cf3ea72d32597
-      internalID: 988204956
+      spriteID: 04fdaf689a9627942ac848aa885dee7d
+      internalID: 559889027
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_201
+      name: FinisherSpearImpale_153
       rect:
         serializedVersion: 2
-        x: 1860
-        y: 688
-        width: 456
-        height: 368
+        x: 260
+        y: 3558
+        width: 228
+        height: 184
       alignment: 9
       pivot: {x: 0.6864035, y: 0.017119566}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4549,20 +3506,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e0d646666ac3454a9d6ba36bc30952d
-      internalID: 547712454
+      spriteID: fec987c1e074a374d89d13f4f69c5059
+      internalID: 849043099
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_202
+      name: FinisherSpearImpale_154
       rect:
         serializedVersion: 2
-        x: 6892
-        y: 1864
-        width: 464
-        height: 404
+        x: 720
+        y: 2954
+        width: 232
+        height: 202
       alignment: 9
       pivot: {x: 0.6788793, y: 0.008168316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4571,42 +3528,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eaa74ddf5965cc0498dc5968204fc07e
-      internalID: 1646171028
+      spriteID: 24af9783fd8d4cd479045aaf3a29d21e
+      internalID: 1819497341
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_203
+      name: FinisherSpearImpale_155
       rect:
         serializedVersion: 2
-        x: 6808
-        y: 3140
-        width: 460
-        height: 436
-      alignment: 9
-      pivot: {x: 0.66086954, y: 0.012155963}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f66be4dcce7c2ce4e8caf2b774f626d0
-      internalID: -953538578
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_204
-      rect:
-        serializedVersion: 2
-        x: 1312
-        y: 3584
-        width: 440
-        height: 460
+        x: 1702
+        y: 1610
+        width: 220
+        height: 230
       alignment: 9
       pivot: {x: 0.6522727, y: 0.009347826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4615,20 +3550,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 536fbcd9a4e47cd4da1e5b034610b937
-      internalID: -5407346
+      spriteID: 5e0daeebfc5f6ae468e80ed3a3c426d2
+      internalID: 722178154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_205
+      name: FinisherSpearImpale_156
       rect:
         serializedVersion: 2
-        x: 2868
-        y: 3588
-        width: 420
-        height: 456
+        x: 2486
+        y: 1610
+        width: 210
+        height: 228
       alignment: 9
       pivot: {x: 0.6142857, y: 0.009429825}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4637,20 +3572,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c692909499f547d488d545677acf6ed3
-      internalID: 1691692466
+      spriteID: fc57871feb7a5154881b8efcf3daf4f0
+      internalID: 660346594
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_206
+      name: FinisherSpearImpale_157
       rect:
         serializedVersion: 2
-        x: 4888
-        y: 3596
-        width: 396
-        height: 448
+        x: 806
+        y: 1856
+        width: 198
+        height: 224
       alignment: 9
       pivot: {x: 0.5833333, y: 0.0140625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4659,20 +3594,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c2584ac6e4749c4bb7e3f9e3c1a9da2
-      internalID: -561303510
+      spriteID: 797e646758663e54fbe7a195ab01618e
+      internalID: -137055121
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_207
+      name: FinisherSpearImpale_158
       rect:
         serializedVersion: 2
-        x: 5288
-        y: 3596
-        width: 368
-        height: 448
+        x: 1008
+        y: 1856
+        width: 184
+        height: 224
       alignment: 9
       pivot: {x: 0.5625, y: 0.0140625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4681,42 +3616,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9cddd7ced72c9d94d8af4ba4db2188b9
-      internalID: -158473380
+      spriteID: 2438bbdd3f431db4f90f7ba506944d11
+      internalID: 9174114
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_208
+      name: FinisherSpearImpale_159
       rect:
         serializedVersion: 2
-        x: 2464
-        y: 2276
-        width: 364
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5467033, y: 0.010238095}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 27fdc3f8ea7ccad479841b6a5a57902b
-      internalID: 376345474
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_209
-      rect:
-        serializedVersion: 2
-        x: 7456
-        y: 1464
-        width: 376
-        height: 388
+        x: 976
+        y: 3162
+        width: 188
+        height: 194
       alignment: 9
       pivot: {x: 0.60638297, y: 0.016237114}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4725,20 +3638,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 063aab4c7626c204c94c445338619a8e
-      internalID: 1258645528
+      spriteID: 52e2e86c536154241902350acc6952b7
+      internalID: -1507847267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_210
+      name: FinisherSpearImpale_160
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 340
-        width: 396
-        height: 344
+        x: 2
+        y: 3746
+        width: 198
+        height: 172
       alignment: 9
       pivot: {x: 0.6060606, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4747,20 +3660,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8e3801d81c79c374ebfaa37d0b25cd7f
-      internalID: 550641663
+      spriteID: c8c0a644f1df4be4e81503da10c6e2e7
+      internalID: -1155124076
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_211
+      name: FinisherSpearImpale_161
       rect:
         serializedVersion: 2
-        x: 2632
-        y: 32
-        width: 424
-        height: 304
+        x: 1324
+        y: 3922
+        width: 212
+        height: 152
       alignment: 9
       pivot: {x: 0.6084906, y: 0.017434211}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4769,42 +3682,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9a96f1e90a13e4b4aabab5108681ebbb
-      internalID: -1588863305
+      spriteID: 1894515694081864db67b264286a37d4
+      internalID: -547848905
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_212
+      name: FinisherSpearImpale_162
       rect:
         serializedVersion: 2
-        x: 4952
-        y: 68
-        width: 424
-        height: 268
-      alignment: 9
-      pivot: {x: 0.6014151, y: 0.023507463}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe89c57c10a80b6479ea743d4cdd7fbc
-      internalID: -1875287923
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_213
-      rect:
-        serializedVersion: 2
-        x: 3060
-        y: 48
-        width: 428
-        height: 288
+        x: 1540
+        y: 3922
+        width: 214
+        height: 144
       alignment: 9
       pivot: {x: 0.61214954, y: 0.011458334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4813,20 +3704,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a98ff37d2a9e3a44daac03a2fc4e4884
-      internalID: 1021811254
+      spriteID: 75ea719b141be7448b146349187bc26e
+      internalID: -1997409581
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_214
+      name: FinisherSpearImpale_163
       rect:
         serializedVersion: 2
-        x: 2224
-        y: 24
-        width: 404
-        height: 312
+        x: 1118
+        y: 3922
+        width: 202
+        height: 156
       alignment: 9
       pivot: {x: 0.60643566, y: 0.01698718}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4835,20 +3726,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5be762fe8d72e24a8f7e0faf8547d3f
-      internalID: -1703589736
+      spriteID: eacb1f79f57f8e741a5900d8abd5f207
+      internalID: -2038176130
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_215
+      name: FinisherSpearImpale_164
       rect:
         serializedVersion: 2
-        x: 1376
-        y: 16
-        width: 380
-        height: 320
+        x: 690
+        y: 3922
+        width: 190
+        height: 160
       alignment: 9
       pivot: {x: 0.61315787, y: 0.0134375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4857,42 +3748,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c0cff9cc774ed841972781a61be152b
-      internalID: 829611365
+      spriteID: c8112bdcb71227f439991b77c7e7dfa5
+      internalID: -1894773900
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_216
+      name: FinisherSpearImpale_165
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 324
-        height: 332
-      alignment: 9
-      pivot: {x: 0.59876543, y: 0.009939759}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 566f2e137ad3edd45a0b583714555c4d
-      internalID: -1435482834
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_217
-      rect:
-        serializedVersion: 2
-        x: 4412
-        y: 696
-        width: 324
-        height: 360
+        x: 1018
+        y: 3558
+        width: 162
+        height: 180
       alignment: 9
       pivot: {x: 0.48765433, y: 0.014722222}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4901,20 +3770,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e15e4186ed8349147a2820b8de314f0b
-      internalID: -1799871170
+      spriteID: f2c19d1647b999d45baf07f4895eb9de
+      internalID: 1136108958
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_218
+      name: FinisherSpearImpale_166
       rect:
         serializedVersion: 2
-        x: 732
-        y: 1856
-        width: 348
-        height: 412
+        x: 1384
+        y: 2744
+        width: 174
+        height: 206
       alignment: 9
       pivot: {x: 0.43678162, y: 0.015291262}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4923,20 +3792,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14728c0820831f14a9f84a0fc741d372
-      internalID: -627519431
+      spriteID: 2372e237f13a50b4fb4242b45668054a
+      internalID: -1992699469
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_219
+      name: FinisherSpearImpale_167
       rect:
         serializedVersion: 2
-        x: 5660
-        y: 3596
-        width: 348
-        height: 448
+        x: 1196
+        y: 1856
+        width: 174
+        height: 224
       alignment: 9
       pivot: {x: 0.43103448, y: 0.009598214}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4945,20 +3814,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 11d7d3c8adcb0454a83fad6f9e384d1b
-      internalID: -847528716
+      spriteID: c23b4b213d627b342bb129cbc5f3ba15
+      internalID: 882939137
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_220
+      name: FinisherSpearImpale_168
       rect:
         serializedVersion: 2
-        x: 1756
-        y: 3584
-        width: 324
-        height: 460
+        x: 1926
+        y: 1610
+        width: 162
+        height: 230
       alignment: 9
       pivot: {x: 0.45679012, y: 0.007173913}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4967,42 +3836,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 812bbda4fc541514d86a2d6753631947
-      internalID: 1053220091
+      spriteID: 1edb977fc4f414d4caa74cdecd06e44a
+      internalID: -1177108911
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_221
+      name: FinisherSpearImpale_169
       rect:
         serializedVersion: 2
-        x: 7876
-        y: 4072
-        width: 284
-        height: 468
-      alignment: 9
-      pivot: {x: 0.50352114, y: 0.009188035}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9b36c5cb017368945a365f59ff8ebbf4
-      internalID: -1667909445
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_222
-      rect:
-        serializedVersion: 2
-        x: 5312
-        y: 4564
-        width: 292
-        height: 500
+        x: 240
+        y: 1356
+        width: 146
+        height: 250
       alignment: 9
       pivot: {x: 0.46232876, y: 0.0086}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5011,20 +3858,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ea773ef58f1b7cb40ad1ae72086735c3
-      internalID: 353352958
+      spriteID: 7a67cd7a691ad054f8ea61a608488e17
+      internalID: 426697550
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_223
+      name: FinisherSpearImpale_170
       rect:
         serializedVersion: 2
-        x: 544
-        y: 4544
-        width: 312
-        height: 520
+        x: 1472
+        y: 1084
+        width: 156
+        height: 260
       alignment: 9
       pivot: {x: 0.41346154, y: 0.010192308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5033,20 +3880,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 529f3e9606b6e8b44b0d69831580e446
-      internalID: 722721332
+      spriteID: f7a7c684edbfe9646b0217b3c302e171
+      internalID: 46242511
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_224
+      name: FinisherSpearImpale_171
       rect:
         serializedVersion: 2
-        x: 3112
-        y: 4552
-        width: 316
-        height: 512
+        x: 2170
+        y: 1084
+        width: 158
+        height: 256
       alignment: 9
       pivot: {x: 0.3892405, y: 0.012304688}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5055,42 +3902,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f2ec37cfff8deb438db04c18fbf3ac4
-      internalID: 1940087840
+      spriteID: 4bff0df0b1add154c9c0c288dadc40f2
+      internalID: 1361570894
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_225
+      name: FinisherSpearImpale_172
       rect:
         serializedVersion: 2
-        x: 5076
-        y: 4060
-        width: 304
-        height: 480
-      alignment: 9
-      pivot: {x: 0.3881579, y: 0.011041666}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe473bd16ee5bf7498e1b1fc36196d4f
-      internalID: 759966347
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_226
-      rect:
-        serializedVersion: 2
-        x: 3452
-        y: 1452
-        width: 308
-        height: 400
+        x: 200
+        y: 3162
+        width: 154
+        height: 200
       alignment: 9
       pivot: {x: 0.39285713, y: 0.01575}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5099,20 +3924,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5eb34a4189203574c926d31adbc0d3e5
-      internalID: -1496372456
+      spriteID: 5d40956929e9fec4d9db8ec165393cc6
+      internalID: -1071904284
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_227
+      name: FinisherSpearImpale_173
       rect:
         serializedVersion: 2
-        x: 6508
-        y: 348
-        width: 316
-        height: 336
+        x: 2
+        y: 3922
+        width: 158
+        height: 168
       alignment: 9
       pivot: {x: 0.41455695, y: 0.01875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5121,20 +3946,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca787a5835b28f94a8bb0280c99017e0
-      internalID: 564625161
+      spriteID: d5ff28328d77b4848b2f80f8389755d2
+      internalID: 302511186
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_228
+      name: FinisherSpearImpale_174
       rect:
         serializedVersion: 2
-        x: 6828
-        y: 348
-        width: 328
-        height: 336
+        x: 2600
+        y: 3746
+        width: 164
+        height: 168
       alignment: 9
       pivot: {x: 0.43292683, y: 0.01875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5143,42 +3968,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a43cea2a0294b7841a673b860d9d5e5e
-      internalID: 1842713167
+      spriteID: 168a5c2d4223b8f4694421e62434907d
+      internalID: -1336667515
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_229
+      name: FinisherSpearImpale_175
       rect:
         serializedVersion: 2
-        x: 7160
-        y: 348
-        width: 336
-        height: 336
-      alignment: 9
-      pivot: {x: 0.44642857, y: 0.012797619}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 99aa63faebcb87c43bd9b79f7af6bb16
-      internalID: -1492121157
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_230
-      rect:
-        serializedVersion: 2
-        x: 7500
-        y: 348
-        width: 340
-        height: 336
+        x: 2254
+        y: 3746
+        width: 170
+        height: 168
       alignment: 9
       pivot: {x: 0.45, y: 0.009821429}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5187,20 +3990,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5d3def2207071445a25e06785e14600
-      internalID: -337557686
+      spriteID: 10c89fd4e343d3045b2056b02428aff5
+      internalID: -735822088
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_231
+      name: FinisherSpearImpale_176
       rect:
         serializedVersion: 2
-        x: 7844
-        y: 348
-        width: 336
-        height: 336
+        x: 2428
+        y: 3746
+        width: 168
+        height: 168
       alignment: 9
       pivot: {x: 0.44940478, y: 0.012797619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5209,20 +4012,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d1a2d7367578a21439a2754715979273
-      internalID: 284314192
+      spriteID: 73d7cc87371f6e24f933987bdf0581b2
+      internalID: 922718438
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_232
+      name: FinisherSpearImpale_177
       rect:
         serializedVersion: 2
-        x: 7340
-        y: 704
-        width: 328
-        height: 352
+        x: 1972
+        y: 3558
+        width: 164
+        height: 176
       alignment: 9
       pivot: {x: 0.4359756, y: 0.01221591}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5231,42 +4034,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8df61a530d99f564daf0df7081d5ff1c
-      internalID: 405645817
+      spriteID: f171a2a96763328428877169e74d12dc
+      internalID: 270842681
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_233
+      name: FinisherSpearImpale_178
       rect:
         serializedVersion: 2
-        x: 2320
-        y: 688
-        width: 324
-        height: 368
-      alignment: 9
-      pivot: {x: 0.43209878, y: 0.008967391}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d4417f1ebfea11a41a02259a162ca330
-      internalID: -236162130
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_234
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1060
-        width: 328
-        height: 384
+        x: 1336
+        y: 3162
+        width: 164
+        height: 192
       alignment: 9
       pivot: {x: 0.4512195, y: 0.011197916}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5275,20 +4056,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9673eb1c98be1a64a8a4851f50e18363
-      internalID: -1367882005
+      spriteID: 303d310ee2d28e840964fe99985b1ef1
+      internalID: -1596312920
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_235
+      name: FinisherSpearImpale_179
       rect:
         serializedVersion: 2
-        x: 7836
-        y: 1464
-        width: 328
-        height: 388
+        x: 1168
+        y: 3162
+        width: 164
+        height: 194
       alignment: 9
       pivot: {x: 0.4512195, y: 0.013659794}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5297,42 +4078,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3839b2e5f8323fc488cddde3db164605
-      internalID: 549562557
+      spriteID: 2b2b51c5ecc91a644ae8cc71ddec7473
+      internalID: 2063882701
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_236
+      name: FinisherSpearImpale_180
       rect:
         serializedVersion: 2
-        x: 6264
-        y: 1460
-        width: 344
-        height: 392
-      alignment: 9
-      pivot: {x: 0.47093022, y: 0.013520408}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cd08b39e0423052469e173f4186fb58d
-      internalID: 272941155
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_237
-      rect:
-        serializedVersion: 2
-        x: 6612
-        y: 1460
-        width: 360
-        height: 392
+        x: 550
+        y: 3162
+        width: 180
+        height: 196
       alignment: 9
       pivot: {x: 0.5, y: 0.010969387}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5341,20 +4100,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1bf174bc941150a4fb5623d8002329ea
-      internalID: -146918177
+      spriteID: 2b4b58d6a33bc074392eef16bd32e5dd
+      internalID: 1592065244
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_238
+      name: FinisherSpearImpale_181
       rect:
         serializedVersion: 2
-        x: 5884
-        y: 1456
-        width: 376
-        height: 396
+        x: 358
+        y: 3162
+        width: 188
+        height: 198
       alignment: 9
       pivot: {x: 0.52393615, y: 0.013383838}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5363,20 +4122,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0d13b306462d764682e5d7c7f129e17
-      internalID: -447086135
+      spriteID: a89b91d4654aea84581d8131c1872071
+      internalID: 122611537
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_239
+      name: FinisherSpearImpale_182
       rect:
         serializedVersion: 2
-        x: 3764
-        y: 1452
-        width: 392
-        height: 400
+        x: 2548
+        y: 2954
+        width: 196
+        height: 200
       alignment: 9
       pivot: {x: 0.53571427, y: 0.01325}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5385,20 +4144,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c7dfb233c3ceb7439e2f774afd023ea
-      internalID: -952485688
+      spriteID: cf3d1500f485c7b499e3e7da1abb49d1
+      internalID: 1253075719
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_240
+      name: FinisherSpearImpale_183
       rect:
         serializedVersion: 2
-        x: 7360
-        y: 1864
-        width: 400
-        height: 404
+        x: 956
+        y: 2954
+        width: 200
+        height: 202
       alignment: 9
       pivot: {x: 0.5475, y: 0.01559406}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5407,42 +4166,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1c26bb9de5dce6749b2a356d504584ba
-      internalID: 702877299
+      spriteID: e7abf0a3000826d418e6ac4452116fbe
+      internalID: -1836372666
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_241
+      name: FinisherSpearImpale_184
       rect:
         serializedVersion: 2
-        x: 7764
-        y: 1864
-        width: 404
-        height: 404
-      alignment: 9
-      pivot: {x: 0.54950494, y: 0.01559406}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e55e709594ae30f4c951623efa861f03
-      internalID: 610712572
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_242
-      rect:
-        serializedVersion: 2
-        x: 4160
-        y: 1452
-        width: 404
-        height: 400
+        x: 2136
+        y: 2954
+        width: 202
+        height: 200
       alignment: 9
       pivot: {x: 0.5519802, y: 0.00825}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5451,20 +4188,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f2b045cac236f547993361e054fc63c
-      internalID: -1715628228
+      spriteID: ab39144ebe80c4d4d8a91fb0ef0720cf
+      internalID: -1164150570
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_243
+      name: FinisherSpearImpale_185
       rect:
         serializedVersion: 2
-        x: 4568
-        y: 1452
-        width: 404
-        height: 400
+        x: 2342
+        y: 2954
+        width: 202
+        height: 200
       alignment: 9
       pivot: {x: 0.54950494, y: 0.00825}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5473,20 +4210,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a7820dbde7b578b4695e3b5e4325c546
-      internalID: -815387914
+      spriteID: 7270214ca6b32944896841b6e6dd6532
+      internalID: -1914430225
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_244
+      name: FinisherSpearImpale_186
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1448
-        width: 400
-        height: 404
+        x: 1160
+        y: 2954
+        width: 200
+        height: 202
       alignment: 9
       pivot: {x: 0.55, y: 0.013118812}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5495,42 +4232,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 791844b0ee468cb489d1e9390bda001d
-      internalID: 985528949
+      spriteID: 8034c64d92bbb6e4b9e5f20eca403535
+      internalID: 777628658
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_245
+      name: FinisherSpearImpale_187
       rect:
         serializedVersion: 2
-        x: 408
-        y: 1448
-        width: 400
-        height: 404
-      alignment: 9
-      pivot: {x: 0.545, y: 0.008168316}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9cabd943ca37a7942a0cb30d6adc15c6
-      internalID: -2035811811
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_246
-      rect:
-        serializedVersion: 2
-        x: 4168
-        y: 1860
-        width: 396
-        height: 408
+        x: 2438
+        y: 2744
+        width: 198
+        height: 204
       alignment: 9
       pivot: {x: 0.54545456, y: 0.012990196}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5539,20 +4254,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d81e1ccb60e713049bb3e0659bd69dca
-      internalID: 757807275
+      spriteID: a577483c437ed2e41bce94f7242b760d
+      internalID: 815018385
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_247
+      name: FinisherSpearImpale_188
       rect:
         serializedVersion: 2
-        x: 4568
-        y: 1860
-        width: 392
-        height: 408
+        x: 2
+        y: 2954
+        width: 196
+        height: 204
       alignment: 9
       pivot: {x: 0.5408163, y: 0.012990196}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5561,20 +4276,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f7c585f52ae0ff4380c9e00f490858c
-      internalID: 1357586853
+      spriteID: 3b36603a37930aa4b8e39242debf3a40
+      internalID: -236746754
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_248
+      name: FinisherSpearImpale_189
       rect:
         serializedVersion: 2
-        x: 4964
-        y: 1860
-        width: 388
-        height: 408
+        x: 202
+        y: 2954
+        width: 194
+        height: 204
       alignment: 9
       pivot: {x: 0.53608245, y: 0.010539216}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5583,42 +4298,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b66e83f1e00491c4b9c9b63f450ef550
-      internalID: -1080043094
+      spriteID: c75f10aff7cf24448ad603dcd0193101
+      internalID: 1524295742
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_249
+      name: FinisherSpearImpale_190
       rect:
         serializedVersion: 2
-        x: 5356
-        y: 1860
-        width: 388
-        height: 408
-      alignment: 9
-      pivot: {x: 0.53350514, y: 0.010539216}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f49ca3ad289a7624e93747f4a8d48ebb
-      internalID: -1055398659
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherSpearImpale_250
-      rect:
-        serializedVersion: 2
-        x: 812
-        y: 1448
-        width: 388
-        height: 404
+        x: 1364
+        y: 2954
+        width: 194
+        height: 202
       alignment: 9
       pivot: {x: 0.53350514, y: 0.010643564}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5627,20 +4320,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d9d1b7a30bb40746b46dc38b8c4527c
-      internalID: 102893768
+      spriteID: 87af2470a03554940a191e28254ac60e
+      internalID: -324247152
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherSpearImpale_251
+      name: FinisherSpearImpale_191
       rect:
         serializedVersion: 2
-        x: 4976
-        y: 1452
-        width: 388
-        height: 400
+        x: 2
+        y: 3162
+        width: 194
+        height: 200
       alignment: 9
       pivot: {x: 0.53350514, y: 0.00825}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5649,8 +4342,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 10805fdd2692e724d9a04785a6d57f8b
-      internalID: -781720244
+      spriteID: 2dc1b1c59b22efc40b8ca273b2ab2f74
+      internalID: 1983634096
       vertices: []
       indices: 
       edges: []
@@ -5686,167 +4379,107 @@ TextureImporter:
       FinisherSpearImpale_103: 946035542
       FinisherSpearImpale_104: 1753831809
       FinisherSpearImpale_105: -1506138880
-      FinisherSpearImpale_106: 1286509802
-      FinisherSpearImpale_107: 2091720131
-      FinisherSpearImpale_108: -232544544
-      FinisherSpearImpale_109: 439598249
+      FinisherSpearImpale_106: -1064357916
+      FinisherSpearImpale_107: -1536337618
+      FinisherSpearImpale_108: 691942492
+      FinisherSpearImpale_109: 198859611
       FinisherSpearImpale_11: 1553383629
-      FinisherSpearImpale_110: 1910276025
-      FinisherSpearImpale_111: -739810304
-      FinisherSpearImpale_112: 1364957124
-      FinisherSpearImpale_113: -262542713
-      FinisherSpearImpale_114: -193829394
-      FinisherSpearImpale_115: 1074564061
-      FinisherSpearImpale_116: 1224781708
-      FinisherSpearImpale_117: 987098228
-      FinisherSpearImpale_118: -9965421
-      FinisherSpearImpale_119: -179625203
+      FinisherSpearImpale_110: -1866389021
+      FinisherSpearImpale_111: -731389399
+      FinisherSpearImpale_112: 1596788565
+      FinisherSpearImpale_113: 72990028
+      FinisherSpearImpale_114: -753052326
+      FinisherSpearImpale_115: 671229228
+      FinisherSpearImpale_116: -269995306
+      FinisherSpearImpale_117: -516909921
+      FinisherSpearImpale_118: -1472268582
+      FinisherSpearImpale_119: 1180032802
       FinisherSpearImpale_12: -1318699954
-      FinisherSpearImpale_120: -1570544121
-      FinisherSpearImpale_121: 1920762933
-      FinisherSpearImpale_122: 1206314132
-      FinisherSpearImpale_123: 1761354475
-      FinisherSpearImpale_124: 245856323
-      FinisherSpearImpale_125: 925041944
-      FinisherSpearImpale_126: -674122426
-      FinisherSpearImpale_127: -530331976
-      FinisherSpearImpale_128: -2077603262
-      FinisherSpearImpale_129: -125690218
+      FinisherSpearImpale_120: 537304578
+      FinisherSpearImpale_121: 438711124
+      FinisherSpearImpale_122: -1585184444
+      FinisherSpearImpale_123: -220474538
+      FinisherSpearImpale_124: 2131344455
+      FinisherSpearImpale_125: -1746763321
+      FinisherSpearImpale_126: -999648033
+      FinisherSpearImpale_127: 790257046
+      FinisherSpearImpale_128: -791864111
+      FinisherSpearImpale_129: -726313267
       FinisherSpearImpale_13: 1240570356
-      FinisherSpearImpale_130: -1587027864
-      FinisherSpearImpale_131: 1039244837
-      FinisherSpearImpale_132: 1230717755
-      FinisherSpearImpale_133: 810915252
-      FinisherSpearImpale_134: -991153855
-      FinisherSpearImpale_135: 1023081522
-      FinisherSpearImpale_136: 6028071
-      FinisherSpearImpale_137: -633555089
-      FinisherSpearImpale_138: 1761722810
-      FinisherSpearImpale_139: -59190381
+      FinisherSpearImpale_130: -62723653
+      FinisherSpearImpale_131: 1182873906
+      FinisherSpearImpale_132: 304142613
+      FinisherSpearImpale_133: 1577648623
+      FinisherSpearImpale_134: -2111250887
+      FinisherSpearImpale_135: 144637934
+      FinisherSpearImpale_136: 1420602326
+      FinisherSpearImpale_137: -2052478291
+      FinisherSpearImpale_138: -112513103
+      FinisherSpearImpale_139: -1363491732
       FinisherSpearImpale_14: -1481906277
-      FinisherSpearImpale_140: -3376810
-      FinisherSpearImpale_141: -2060737675
-      FinisherSpearImpale_142: -232024047
-      FinisherSpearImpale_143: 630328134
-      FinisherSpearImpale_144: -950149899
-      FinisherSpearImpale_145: -968368546
-      FinisherSpearImpale_146: 841652483
-      FinisherSpearImpale_147: 2100771986
-      FinisherSpearImpale_148: -206704783
-      FinisherSpearImpale_149: -475140561
+      FinisherSpearImpale_140: -1770638201
+      FinisherSpearImpale_141: -117091554
+      FinisherSpearImpale_142: 756434193
+      FinisherSpearImpale_143: 1779136211
+      FinisherSpearImpale_144: -159569403
+      FinisherSpearImpale_145: 2083488063
+      FinisherSpearImpale_146: 432458470
+      FinisherSpearImpale_147: 103323358
+      FinisherSpearImpale_148: 540422442
+      FinisherSpearImpale_149: 1076073603
       FinisherSpearImpale_15: 79001147
-      FinisherSpearImpale_150: 137464764
-      FinisherSpearImpale_151: -44664196
-      FinisherSpearImpale_152: -239397555
-      FinisherSpearImpale_153: 103179954
-      FinisherSpearImpale_154: 1858123354
-      FinisherSpearImpale_155: -1676370998
-      FinisherSpearImpale_156: 147294366
-      FinisherSpearImpale_157: 318059051
-      FinisherSpearImpale_158: 129994237
-      FinisherSpearImpale_159: 1240821418
+      FinisherSpearImpale_150: 463917159
+      FinisherSpearImpale_151: 325148768
+      FinisherSpearImpale_152: 559889027
+      FinisherSpearImpale_153: 849043099
+      FinisherSpearImpale_154: 1819497341
+      FinisherSpearImpale_155: 722178154
+      FinisherSpearImpale_156: 660346594
+      FinisherSpearImpale_157: -137055121
+      FinisherSpearImpale_158: 9174114
+      FinisherSpearImpale_159: -1507847267
       FinisherSpearImpale_16: -328712682
-      FinisherSpearImpale_160: -1951046020
-      FinisherSpearImpale_161: 1548727470
-      FinisherSpearImpale_162: 1891219878
-      FinisherSpearImpale_163: 948873383
-      FinisherSpearImpale_164: 698850092
-      FinisherSpearImpale_165: -1149500472
-      FinisherSpearImpale_166: -964690347
-      FinisherSpearImpale_167: 1442602584
-      FinisherSpearImpale_168: -1216006706
-      FinisherSpearImpale_169: 757481820
+      FinisherSpearImpale_160: -1155124076
+      FinisherSpearImpale_161: -547848905
+      FinisherSpearImpale_162: -1997409581
+      FinisherSpearImpale_163: -2038176130
+      FinisherSpearImpale_164: -1894773900
+      FinisherSpearImpale_165: 1136108958
+      FinisherSpearImpale_166: -1992699469
+      FinisherSpearImpale_167: 882939137
+      FinisherSpearImpale_168: -1177108911
+      FinisherSpearImpale_169: 426697550
       FinisherSpearImpale_17: -826392978
-      FinisherSpearImpale_170: -308226759
-      FinisherSpearImpale_171: -1893256528
-      FinisherSpearImpale_172: -248991061
-      FinisherSpearImpale_173: -998213554
-      FinisherSpearImpale_174: 1285573208
-      FinisherSpearImpale_175: 1375447844
-      FinisherSpearImpale_176: -774957356
-      FinisherSpearImpale_177: -141484730
-      FinisherSpearImpale_178: -639923908
-      FinisherSpearImpale_179: 1280165133
+      FinisherSpearImpale_170: 46242511
+      FinisherSpearImpale_171: 1361570894
+      FinisherSpearImpale_172: -1071904284
+      FinisherSpearImpale_173: 302511186
+      FinisherSpearImpale_174: -1336667515
+      FinisherSpearImpale_175: -735822088
+      FinisherSpearImpale_176: 922718438
+      FinisherSpearImpale_177: 270842681
+      FinisherSpearImpale_178: -1596312920
+      FinisherSpearImpale_179: 2063882701
       FinisherSpearImpale_18: 93600350
-      FinisherSpearImpale_180: 1481553019
-      FinisherSpearImpale_181: -1660653509
-      FinisherSpearImpale_182: -881848497
-      FinisherSpearImpale_183: -320602057
-      FinisherSpearImpale_184: 1114972181
-      FinisherSpearImpale_185: 64673642
-      FinisherSpearImpale_186: 1375764958
-      FinisherSpearImpale_187: -570940744
-      FinisherSpearImpale_188: 757430286
-      FinisherSpearImpale_189: 1055783745
+      FinisherSpearImpale_180: 1592065244
+      FinisherSpearImpale_181: 122611537
+      FinisherSpearImpale_182: 1253075719
+      FinisherSpearImpale_183: -1836372666
+      FinisherSpearImpale_184: -1164150570
+      FinisherSpearImpale_185: -1914430225
+      FinisherSpearImpale_186: 777628658
+      FinisherSpearImpale_187: 815018385
+      FinisherSpearImpale_188: -236746754
+      FinisherSpearImpale_189: 1524295742
       FinisherSpearImpale_19: -434362542
-      FinisherSpearImpale_190: -173964206
-      FinisherSpearImpale_191: 1766781896
-      FinisherSpearImpale_192: 888077290
-      FinisherSpearImpale_193: 1524784406
-      FinisherSpearImpale_194: 978917093
-      FinisherSpearImpale_195: 1885041506
-      FinisherSpearImpale_196: -232723198
-      FinisherSpearImpale_197: -1607055007
-      FinisherSpearImpale_198: 149470677
-      FinisherSpearImpale_199: 990804992
+      FinisherSpearImpale_190: -324247152
+      FinisherSpearImpale_191: 1983634096
       FinisherSpearImpale_20: 922123270
-      FinisherSpearImpale_200: 988204956
-      FinisherSpearImpale_201: 547712454
-      FinisherSpearImpale_202: 1646171028
-      FinisherSpearImpale_203: -953538578
-      FinisherSpearImpale_204: -5407346
-      FinisherSpearImpale_205: 1691692466
-      FinisherSpearImpale_206: -561303510
-      FinisherSpearImpale_207: -158473380
-      FinisherSpearImpale_208: 376345474
-      FinisherSpearImpale_209: 1258645528
       FinisherSpearImpale_21: 1202398174
-      FinisherSpearImpale_210: 550641663
-      FinisherSpearImpale_211: -1588863305
-      FinisherSpearImpale_212: -1875287923
-      FinisherSpearImpale_213: 1021811254
-      FinisherSpearImpale_214: -1703589736
-      FinisherSpearImpale_215: 829611365
-      FinisherSpearImpale_216: -1435482834
-      FinisherSpearImpale_217: -1799871170
-      FinisherSpearImpale_218: -627519431
-      FinisherSpearImpale_219: -847528716
       FinisherSpearImpale_22: -821861466
-      FinisherSpearImpale_220: 1053220091
-      FinisherSpearImpale_221: -1667909445
-      FinisherSpearImpale_222: 353352958
-      FinisherSpearImpale_223: 722721332
-      FinisherSpearImpale_224: 1940087840
-      FinisherSpearImpale_225: 759966347
-      FinisherSpearImpale_226: -1496372456
-      FinisherSpearImpale_227: 564625161
-      FinisherSpearImpale_228: 1842713167
-      FinisherSpearImpale_229: -1492121157
       FinisherSpearImpale_23: -847395849
-      FinisherSpearImpale_230: -337557686
-      FinisherSpearImpale_231: 284314192
-      FinisherSpearImpale_232: 405645817
-      FinisherSpearImpale_233: -236162130
-      FinisherSpearImpale_234: -1367882005
-      FinisherSpearImpale_235: 549562557
-      FinisherSpearImpale_236: 272941155
-      FinisherSpearImpale_237: -146918177
-      FinisherSpearImpale_238: -447086135
-      FinisherSpearImpale_239: -952485688
       FinisherSpearImpale_24: -2008179039
-      FinisherSpearImpale_240: 702877299
-      FinisherSpearImpale_241: 610712572
-      FinisherSpearImpale_242: -1715628228
-      FinisherSpearImpale_243: -815387914
-      FinisherSpearImpale_244: 985528949
-      FinisherSpearImpale_245: -2035811811
-      FinisherSpearImpale_246: 757807275
-      FinisherSpearImpale_247: 1357586853
-      FinisherSpearImpale_248: -1080043094
-      FinisherSpearImpale_249: -1055398659
       FinisherSpearImpale_25: 1474063398
-      FinisherSpearImpale_250: 102893768
-      FinisherSpearImpale_251: -781720244
       FinisherSpearImpale_26: 1391961581
       FinisherSpearImpale_27: -664205072
       FinisherSpearImpale_28: -1105279600

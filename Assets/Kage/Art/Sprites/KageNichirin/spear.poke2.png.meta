@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: spear.poke2_00
       rect:
         serializedVersion: 2
-        x: 748
-        y: 548
-        width: 648
-        height: 428
+        x: 2
+        y: 648
+        width: 324
+        height: 214
       alignment: 9
       pivot: {x: 0.37191358, y: 0.010046729}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: spear.poke2_01
       rect:
         serializedVersion: 2
-        x: 920
-        y: 8
-        width: 516
-        height: 416
+        x: 884
+        y: 648
+        width: 258
+        height: 208
       alignment: 9
       pivot: {x: 0.45736435, y: 0.007932693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: spear.poke2_02
       rect:
         serializedVersion: 2
-        x: 1440
-        y: 8
-        width: 480
-        height: 416
+        x: 1146
+        y: 648
+        width: 240
+        height: 208
       alignment: 9
       pivot: {x: 0.475, y: 0.007932693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: spear.poke2_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 464
-        height: 420
+        x: 658
+        y: 648
+        width: 222
+        height: 210
       alignment: 9
-      pivot: {x: 0.48060346, y: 0.015}
+      pivot: {x: 0.48873875, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: spear.poke2_04
       rect:
         serializedVersion: 2
-        x: 472
-        y: 4
-        width: 444
-        height: 420
+        x: 330
+        y: 648
+        width: 324
+        height: 212
       alignment: 9
-      pivot: {x: 0.48873875, y: 0.015}
+      pivot: {x: 0.3472222, y: 0.01014151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: spear.poke2_05
       rect:
         serializedVersion: 2
-        x: 1400
-        y: 552
-        width: 648
-        height: 424
+        x: 1258
+        y: 344
+        width: 370
+        height: 274
       alignment: 9
-      pivot: {x: 0.3472222, y: 0.01014151}
+      pivot: {x: 0.37567568, y: 0.01149635}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: spear.poke2_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 428
-        width: 740
-        height: 548
+        x: 1268
+        y: 2
+        width: 358
+        height: 300
       alignment: 9
-      pivot: {x: 0.37567568, y: 0.01149635}
+      pivot: {x: 0.40642458, y: 0.0071666664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: spear.poke2_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1576
-        width: 716
-        height: 600
+        x: 654
+        y: 2
+        width: 332
+        height: 328
       alignment: 9
-      pivot: {x: 0.40642458, y: 0.0071666664}
+      pivot: {x: 0.4563253, y: 0.006554878}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: spear.poke2_08
       rect:
         serializedVersion: 2
-        x: 672
-        y: 2200
-        width: 688
-        height: 636
+        x: 324
+        y: 2
+        width: 326
+        height: 334
       alignment: 9
-      pivot: {x: 0.43313953, y: 0.0099056605}
+      pivot: {x: 0.4631902, y: 0.0064371256}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,54 +326,10 @@ TextureImporter:
       name: spear.poke2_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2180
-        width: 664
-        height: 656
-      alignment: 9
-      pivot: {x: 0.4563253, y: 0.006554878}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cbb0e8d86c730b84682b20250fdbc4b2
-      internalID: 1347341188
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.poke2_10
-      rect:
-        serializedVersion: 2
-        x: 1272
-        y: 2852
-        width: 652
-        height: 668
-      alignment: 9
-      pivot: {x: 0.4631902, y: 0.0064371256}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 88195b4ad322109458306e569cf5db4a
-      internalID: -1348196595
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.poke2_11
-      rect:
-        serializedVersion: 2
-        x: 632
-        y: 2844
-        width: 636
-        height: 676
+        x: 2
+        y: 2
+        width: 318
+        height: 338
       alignment: 9
       pivot: {x: 0.47327045, y: 0.0063609467}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,42 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84e58935973cf004ca1af0469ec4a606
-      internalID: 958453140
+      spriteID: cb754ae74fba87c4b82ab731623b7a09
+      internalID: -576980015
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.poke2_12
+      name: spear.poke2_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2840
-        width: 624
-        height: 680
-      alignment: 9
-      pivot: {x: 0.4775641, y: 0.0077941176}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eeeaadf3d707dc64e973efbdf5a9bc6b
-      internalID: 928239714
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.poke2_13
-      rect:
-        serializedVersion: 2
-        x: 1364
-        y: 2224
-        width: 548
-        height: 612
+        x: 990
+        y: 2
+        width: 274
+        height: 306
       alignment: 9
       pivot: {x: 0.41788322, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 42f50cf66e4f4434ebf62faf93b8d154
-      internalID: -698550371
+      spriteID: a7f1cda73bee2d3479380ef264059b6d
+      internalID: -65099884
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.poke2_14
+      name: spear.poke2_11
       rect:
         serializedVersion: 2
-        x: 764
-        y: 984
-        width: 488
-        height: 588
+        x: 1010
+        y: 344
+        width: 244
+        height: 294
       alignment: 9
       pivot: {x: 0.46106556, y: 0.005612245}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 19fac66260fff2e49a8e07f61799e3b6
-      internalID: -1450571825
+      spriteID: 9a8642c758a7a1d4fbf1347ed37d2910
+      internalID: -574912098
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.poke2_15
+      name: spear.poke2_12
       rect:
         serializedVersion: 2
-        x: 724
-        y: 1576
-        width: 444
-        height: 600
+        x: 2
+        y: 344
+        width: 222
+        height: 300
       alignment: 9
       pivot: {x: 0.5112613, y: 0.008833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f1647ab1eab2ac545ac96f427142a98b
-      internalID: -918953573
+      spriteID: 8c4c1f7cd2d631d49b275e36885ae65b
+      internalID: -1789366384
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.poke2_16
+      name: spear.poke2_13
       rect:
         serializedVersion: 2
-        x: 1564
-        y: 1584
-        width: 392
-        height: 592
+        x: 426
+        y: 344
+        width: 196
+        height: 296
       alignment: 9
       pivot: {x: 0.5994898, y: 0.0106418915}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb40b54aa1b969c49b182647d0ca66f2
-      internalID: 1305857973
+      spriteID: 71d4dfbeb7ad20a4499bb6b2de792968
+      internalID: -136880935
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.poke2_17
+      name: spear.poke2_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 980
-        width: 368
-        height: 592
+        x: 822
+        y: 344
+        width: 184
+        height: 296
       alignment: 9
       pivot: {x: 0.64402175, y: 0.0106418915}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,42 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67cec5cacb001e74eb82663d533656b6
-      internalID: -1948271967
+      spriteID: c62db76e67f76b94ea338624c80ce1a6
+      internalID: -1361222992
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.poke2_18
+      name: spear.poke2_15
       rect:
         serializedVersion: 2
-        x: 1256
-        y: 984
-        width: 372
-        height: 588
-      alignment: 9
-      pivot: {x: 0.6451613, y: 0.009013605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 49255f817a0141f479926f0d739492ae
-      internalID: -1506251865
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.poke2_19
-      rect:
-        serializedVersion: 2
-        x: 376
-        y: 980
-        width: 384
-        height: 592
+        x: 626
+        y: 344
+        width: 192
+        height: 296
       alignment: 9
       pivot: {x: 0.6380208, y: 0.0106418915}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 624943a4247c825418bbf34d64af56c0
-      internalID: -1390896929
+      spriteID: e35464f3da9b7ed44bb3578a200270d6
+      internalID: -610427011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spear.poke2_20
+      name: spear.poke2_16
       rect:
         serializedVersion: 2
-        x: 1172
-        y: 1576
-        width: 388
-        height: 600
+        x: 228
+        y: 344
+        width: 194
+        height: 300
       alignment: 9
       pivot: {x: 0.6417526, y: 0.0071666664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,8 +492,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 83e1e6e139cd0dd4ebcb6a10ab4e6154
-      internalID: 1684502791
+      spriteID: c9d18cba6db6109488cab61669a75c6a
+      internalID: 1076987300
       vertices: []
       indices: 
       edges: []
@@ -596,18 +521,14 @@ TextureImporter:
       spear.poke2_06: 1838898987
       spear.poke2_07: -1268277188
       spear.poke2_08: -1581726108
-      spear.poke2_09: 1347341188
-      spear.poke2_10: -1348196595
-      spear.poke2_11: 958453140
-      spear.poke2_12: 928239714
-      spear.poke2_13: -698550371
-      spear.poke2_14: -1450571825
-      spear.poke2_15: -918953573
-      spear.poke2_16: 1305857973
-      spear.poke2_17: -1948271967
-      spear.poke2_18: -1506251865
-      spear.poke2_19: -1390896929
-      spear.poke2_20: 1684502791
+      spear.poke2_09: -576980015
+      spear.poke2_10: -65099884
+      spear.poke2_11: -574912098
+      spear.poke2_12: -1789366384
+      spear.poke2_13: -136880935
+      spear.poke2_14: -1361222992
+      spear.poke2_15: -610427011
+      spear.poke2_16: 1076987300
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

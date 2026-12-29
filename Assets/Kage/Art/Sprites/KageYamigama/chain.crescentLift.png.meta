@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.crescentLift_00
       rect:
         serializedVersion: 2
-        x: 852
-        y: 16
-        width: 404
-        height: 496
+        x: 876
+        y: 990
+        width: 202
+        height: 248
       alignment: 9
       pivot: {x: 0.64356434, y: 0.006653226}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.crescentLift_01
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 76
-        width: 428
-        height: 436
+        x: 1082
+        y: 990
+        width: 214
+        height: 218
       alignment: 9
       pivot: {x: 0.69859815, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.crescentLift_02
       rect:
         serializedVersion: 2
-        x: 1692
-        y: 76
-        width: 396
-        height: 436
+        x: 1300
+        y: 990
+        width: 198
+        height: 218
       alignment: 9
       pivot: {x: 0.6691919, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: chain.crescentLift_03
       rect:
         serializedVersion: 2
-        x: 2092
-        y: 80
-        width: 380
-        height: 432
+        x: 912
+        y: 360
+        width: 322
+        height: 310
       alignment: 9
-      pivot: {x: 0.6315789, y: 0.009953704}
+      pivot: {x: 0.41614908, y: 0.006935484}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: chain.crescentLift_04
       rect:
         serializedVersion: 2
-        x: 1164
-        y: 1712
-        width: 644
-        height: 620
+        x: 2
+        y: 360
+        width: 320
+        height: 324
       alignment: 9
-      pivot: {x: 0.41614908, y: 0.006935484}
+      pivot: {x: 0.4328125, y: 0.0050925924}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: chain.crescentLift_05
       rect:
         serializedVersion: 2
-        x: 1200
-        y: 2360
-        width: 640
-        height: 648
+        x: 614
+        y: 2
+        width: 314
+        height: 336
       alignment: 9
-      pivot: {x: 0.4328125, y: 0.0050925924}
+      pivot: {x: 0.45541403, y: 0.0049107145}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: chain.crescentLift_06
       rect:
         serializedVersion: 2
-        x: 1844
-        y: 3048
-        width: 628
-        height: 672
+        x: 2
+        y: 2
+        width: 302
+        height: 354
       alignment: 9
-      pivot: {x: 0.45541403, y: 0.0049107145}
+      pivot: {x: 0.49668875, y: 0.0060734465}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: chain.crescentLift_07
       rect:
         serializedVersion: 2
-        x: 612
-        y: 3028
-        width: 620
-        height: 692
+        x: 308
+        y: 2
+        width: 302
+        height: 344
       alignment: 9
-      pivot: {x: 0.47258064, y: 0.0062138727}
+      pivot: {x: 0.50827813, y: 0.007703488}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: chain.crescentLift_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3012
-        width: 604
-        height: 708
+        x: 932
+        y: 2
+        width: 300
+        height: 336
       alignment: 9
-      pivot: {x: 0.49668875, y: 0.0060734465}
+      pivot: {x: 0.5183333, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -314,11 +327,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1236
-        y: 3032
-        width: 604
-        height: 688
+        y: 2
+        width: 294
+        height: 328
       alignment: 9
-      pivot: {x: 0.50827813, y: 0.007703488}
+      pivot: {x: 0.5323129, y: 0.0050304877}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: chain.crescentLift_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2336
-        width: 600
-        height: 672
+        x: 326
+        y: 360
+        width: 292
+        height: 324
       alignment: 9
-      pivot: {x: 0.5183333, y: 0.009375}
+      pivot: {x: 0.5359589, y: 0.0066358023}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: chain.crescentLift_11
       rect:
         serializedVersion: 2
-        x: 608
-        y: 2352
-        width: 588
-        height: 656
-      alignment: 9
-      pivot: {x: 0.5323129, y: 0.0050304877}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6fbde8cb24b49094c8a29bad2b6708c5
-      internalID: -2133805518
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.crescentLift_12
-      rect:
-        serializedVersion: 2
-        x: 1844
-        y: 2360
-        width: 584
-        height: 648
-      alignment: 9
-      pivot: {x: 0.5359589, y: 0.0066358023}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cb35c40096ad61545ac3935db92407e7
-      internalID: 387538223
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.crescentLift_13
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1692
-        width: 580
-        height: 640
-      alignment: 9
-      pivot: {x: 0.53965515, y: 0.00515625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5114c43f8d1d1d54e9a41e741e27b536
-      internalID: 1789798094
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.crescentLift_14
-      rect:
-        serializedVersion: 2
-        x: 588
-        y: 1700
-        width: 572
-        height: 632
+        x: 622
+        y: 360
+        width: 286
+        height: 316
       alignment: 9
       pivot: {x: 0.54545456, y: 0.009968354}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 276ba7c8259f90e458503c3ae623e12f
-      internalID: -1282643977
+      spriteID: 20a5ad69a4edfee45948ccd00c232bfd
+      internalID: -696818815
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crescentLift_15
+      name: chain.crescentLift_12
       rect:
         serializedVersion: 2
-        x: 1812
-        y: 1736
-        width: 580
-        height: 596
+        x: 2
+        y: 688
+        width: 290
+        height: 298
       alignment: 9
       pivot: {x: 0.5344828, y: 0.01057047}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c3d6d03c9443799469cc72870ba8888f
-      internalID: 1410164123
+      spriteID: 32eac7886062274428e6b41b1d1ad95b
+      internalID: -1222646958
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crescentLift_16
+      name: chain.crescentLift_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1092
-        width: 584
-        height: 596
+        x: 1238
+        y: 360
+        width: 292
+        height: 298
       alignment: 9
       pivot: {x: 0.51541096, y: 0.01057047}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5dc285130add45c4b8a74735bb781c9d
-      internalID: -1923224059
+      spriteID: 94674515e930d264dbe7258aa8f9cc4f
+      internalID: -1685668128
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crescentLift_17
+      name: chain.crescentLift_14
       rect:
         serializedVersion: 2
-        x: 592
-        y: 1096
-        width: 576
-        height: 592
+        x: 296
+        y: 688
+        width: 288
+        height: 296
       alignment: 9
       pivot: {x: 0.5034722, y: 0.0072635133}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2cde511f86e1f8849885000add0c39bc
-      internalID: 553216762
+      spriteID: aa98beb7251d0784ea827e6e32441012
+      internalID: -1941487067
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crescentLift_18
+      name: chain.crescentLift_15
       rect:
         serializedVersion: 2
-        x: 1172
-        y: 1100
-        width: 556
-        height: 588
+        x: 588
+        y: 688
+        width: 278
+        height: 294
       alignment: 9
       pivot: {x: 0.51079136, y: 0.005612245}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b49ddde499223e9408e278c2c703b83a
-      internalID: -1591298630
+      spriteID: b635fb0b3de4fb6418be6f85bf453d5d
+      internalID: -820526510
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crescentLift_19
+      name: chain.crescentLift_16
       rect:
         serializedVersion: 2
-        x: 1732
-        y: 1104
-        width: 560
-        height: 584
-      alignment: 9
-      pivot: {x: 0.49821427, y: 0.009075343}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 932cbe1f5dc184f4495d492006cb5ec7
-      internalID: -936669580
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.crescentLift_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 516
-        width: 544
-        height: 572
+        x: 870
+        y: 688
+        width: 272
+        height: 286
       alignment: 9
       pivot: {x: 0.5018382, y: 0.0075174826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 74a406077c457c041b95a070808364c0
-      internalID: 1831558001
+      spriteID: ff5b3f8b5d08e1242880f572caf43213
+      internalID: 1688527184
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crescentLift_21
+      name: chain.crescentLift_17
       rect:
         serializedVersion: 2
-        x: 552
-        y: 528
-        width: 512
-        height: 560
+        x: 1146
+        y: 688
+        width: 256
+        height: 280
       alignment: 9
       pivot: {x: 0.5234375, y: 0.0076785716}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 921280eb6f06e8f438cf2f3e01a1e355
-      internalID: 229351716
+      spriteID: 7759ccb31e86a5b4d8985ea2d3848d0c
+      internalID: 70918814
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crescentLift_22
+      name: chain.crescentLift_18
       rect:
         serializedVersion: 2
-        x: 1068
-        y: 552
-        width: 464
-        height: 536
+        x: 2
+        y: 990
+        width: 232
+        height: 268
       alignment: 9
       pivot: {x: 0.56681037, y: 0.008022388}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa8a8cf6a79b17641af28653b9f16fb3
-      internalID: 587058846
+      spriteID: c326f81f1af5b2e4a952de92aa1389ae
+      internalID: 219600285
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crescentLift_23
+      name: chain.crescentLift_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 424
-        height: 508
+        x: 660
+        y: 990
+        width: 212
+        height: 254
       alignment: 9
       pivot: {x: 0.6061321, y: 0.008464567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d9c62f1e9b75eb45bc931600a66633a
-      internalID: 823936849
+      spriteID: ec0f7ed8273e3d84eaead6567662bbb2
+      internalID: -1950864203
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crescentLift_24
+      name: chain.crescentLift_20
       rect:
         serializedVersion: 2
-        x: 432
-        y: 8
-        width: 416
-        height: 504
-      alignment: 9
-      pivot: {x: 0.6081731, y: 0.010515873}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7859cbb196747604696a6183efb61c3c
-      internalID: 209483922
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.crescentLift_25
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 572
-        width: 416
-        height: 516
+        x: 238
+        y: 990
+        width: 208
+        height: 258
       alignment: 9
       pivot: {x: 0.60096157, y: 0.010271318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd888a53c0c29b34da746ccac52c94f2
-      internalID: -887717170
+      spriteID: d73b66729b04e6c4dbcfa7a53e6c99d2
+      internalID: -226638118
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.crescentLift_26
+      name: chain.crescentLift_21
       rect:
         serializedVersion: 2
-        x: 1956
-        y: 572
-        width: 412
-        height: 516
+        x: 450
+        y: 990
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.59951454, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,8 +602,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c3b67625413ec104e93e369047b16d30
-      internalID: -1025250534
+      spriteID: 4245dd4a0ccdf5a4596a32b77b3e9128
+      internalID: 433164138
       vertices: []
       indices: 
       edges: []
@@ -730,22 +633,17 @@ TextureImporter:
       chain.crescentLift_08: 225223901
       chain.crescentLift_09: 624689616
       chain.crescentLift_10: 2064519131
-      chain.crescentLift_11: -2133805518
-      chain.crescentLift_12: 387538223
-      chain.crescentLift_13: 1789798094
-      chain.crescentLift_14: -1282643977
-      chain.crescentLift_15: 1410164123
-      chain.crescentLift_16: -1923224059
-      chain.crescentLift_17: 553216762
-      chain.crescentLift_18: -1591298630
-      chain.crescentLift_19: -936669580
-      chain.crescentLift_20: 1831558001
-      chain.crescentLift_21: 229351716
-      chain.crescentLift_22: 587058846
-      chain.crescentLift_23: 823936849
-      chain.crescentLift_24: 209483922
-      chain.crescentLift_25: -887717170
-      chain.crescentLift_26: -1025250534
+      chain.crescentLift_11: -696818815
+      chain.crescentLift_12: -1222646958
+      chain.crescentLift_13: -1685668128
+      chain.crescentLift_14: -1941487067
+      chain.crescentLift_15: -820526510
+      chain.crescentLift_16: 1688527184
+      chain.crescentLift_17: 70918814
+      chain.crescentLift_18: 219600285
+      chain.crescentLift_19: -1950864203
+      chain.crescentLift_20: -226638118
+      chain.crescentLift_21: 433164138
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

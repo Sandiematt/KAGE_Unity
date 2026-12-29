@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1720
-        width: 436
-        height: 388
+        x: 2
+        y: 812
+        width: 218
+        height: 194
       alignment: 9
       pivot: {x: 0.5091743, y: 0.009793814}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_01
       rect:
         serializedVersion: 2
-        x: 1244
-        y: 2988
-        width: 432
-        height: 428
+        x: 2
+        y: 594
+        width: 216
+        height: 214
       alignment: 9
       pivot: {x: 0.5902778, y: 0.011214953}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_02
       rect:
         serializedVersion: 2
-        x: 448
-        y: 2528
-        width: 400
-        height: 404
+        x: 680
+        y: 594
+        width: 200
+        height: 202
       alignment: 9
       pivot: {x: 0.5825, y: 0.014356435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_03
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 2532
-        width: 384
-        height: 400
+        x: 1116
+        y: 594
+        width: 192
+        height: 200
       alignment: 9
       pivot: {x: 0.6458333, y: 0.0145}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_04
       rect:
         serializedVersion: 2
-        x: 464
-        y: 2116
-        width: 452
-        height: 396
+        x: 1312
+        y: 594
+        width: 226
+        height: 198
       alignment: 9
       pivot: {x: 0.7057522, y: 0.007070707}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2112
-        width: 456
-        height: 400
+        x: 884
+        y: 594
+        width: 228
+        height: 200
       alignment: 9
       pivot: {x: 0.7149123, y: 0.0145}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_06
       rect:
         serializedVersion: 2
-        x: 852
-        y: 2528
-        width: 460
-        height: 404
+        x: 446
+        y: 594
+        width: 230
+        height: 202
       alignment: 9
       pivot: {x: 0.7195652, y: 0.014356435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2516
-        width: 440
-        height: 416
+        x: 222
+        y: 594
+        width: 220
+        height: 208
       alignment: 9
       pivot: {x: 0.7295455, y: 0.0067307693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +304,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2936
-        width: 420
-        height: 480
+        x: 896
+        y: 318
+        width: 210
+        height: 240
       alignment: 9
       pivot: {x: 0.75238097, y: 0.0058333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,10 +326,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_09
       rect:
         serializedVersion: 2
-        x: 884
-        y: 3436
-        width: 396
-        height: 528
+        x: 446
+        y: 318
+        width: 198
+        height: 264
       alignment: 9
       pivot: {x: 0.790404, y: 0.0053030304}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,10 +348,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3420
-        width: 424
-        height: 544
+        x: 230
+        y: 318
+        width: 212
+        height: 272
       alignment: 9
       pivot: {x: 0.7146226, y: 0.010661765}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -357,10 +370,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_11
       rect:
         serializedVersion: 2
-        x: 432
-        y: 3420
-        width: 448
-        height: 544
+        x: 2
+        y: 318
+        width: 224
+        height: 272
       alignment: 9
       pivot: {x: 0.65848213, y: 0.010661765}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -379,10 +392,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_12
       rect:
         serializedVersion: 2
-        x: 1348
-        y: 4004
-        width: 456
-        height: 556
+        x: 1332
+        y: 2
+        width: 228
+        height: 278
       alignment: 9
       pivot: {x: 0.6403509, y: 0.0068345326}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -401,10 +414,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_13
       rect:
         serializedVersion: 2
-        x: 896
-        y: 3988
-        width: 448
-        height: 572
+        x: 1104
+        y: 2
+        width: 224
+        height: 286
       alignment: 9
       pivot: {x: 0.64285713, y: 0.0083916085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -423,10 +436,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_14
       rect:
         serializedVersion: 2
-        x: 448
-        y: 3976
-        width: 444
-        height: 584
+        x: 878
+        y: 2
+        width: 222
+        height: 292
       alignment: 9
       pivot: {x: 0.6486486, y: 0.008219178}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -445,10 +458,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3968
-        width: 440
-        height: 592
+        x: 654
+        y: 2
+        width: 220
+        height: 296
       alignment: 9
       pivot: {x: 0.6727273, y: 0.008108108}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -467,12 +480,12 @@ TextureImporter:
       name: iwakudaki.meteorSunder_16
       rect:
         serializedVersion: 2
-        x: 1296
-        y: 4588
-        width: 432
-        height: 600
+        x: 434
+        y: 2
+        width: 216
+        height: 304
       alignment: 9
-      pivot: {x: 0.6990741, y: 0.009666666}
+      pivot: {x: 0.7083333, y: 0.009539474}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: iwakudaki.meteorSunder_17
       rect:
         serializedVersion: 2
-        x: 860
-        y: 4580
-        width: 432
-        height: 608
+        x: 216
+        y: 2
+        width: 214
+        height: 308
       alignment: 9
-      pivot: {x: 0.7083333, y: 0.009539474}
+      pivot: {x: 0.71728975, y: 0.0045454544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: iwakudaki.meteorSunder_18
       rect:
         serializedVersion: 2
-        x: 428
-        y: 4572
-        width: 428
-        height: 616
+        x: 2
+        y: 2
+        width: 210
+        height: 312
       alignment: 9
-      pivot: {x: 0.71728975, y: 0.0045454544}
+      pivot: {x: 0.7214286, y: 0.009294872}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: iwakudaki.meteorSunder_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4564
-        width: 420
-        height: 624
+        x: 648
+        y: 318
+        width: 244
+        height: 260
       alignment: 9
-      pivot: {x: 0.7214286, y: 0.009294872}
+      pivot: {x: 0.5696721, y: 0.0073076924}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,54 +568,10 @@ TextureImporter:
       name: iwakudaki.meteorSunder_20
       rect:
         serializedVersion: 2
-        x: 1284
-        y: 3444
-        width: 488
-        height: 520
-      alignment: 9
-      pivot: {x: 0.5696721, y: 0.0073076924}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f637a517e615e94cb31f1dc99c42847
-      internalID: 628600759
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.meteorSunder_21
-      rect:
-        serializedVersion: 2
-        x: 920
-        y: 2120
-        width: 608
-        height: 392
-      alignment: 9
-      pivot: {x: 0.39967105, y: 0.007142857}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4f0b8cfe6e4d77646935f296bdb3ea2f
-      internalID: -1556208313
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.meteorSunder_22
-      rect:
-        serializedVersion: 2
-        x: 436
-        y: 972
-        width: 600
-        height: 360
+        x: 2
+        y: 1010
+        width: 300
+        height: 180
       alignment: 9
       pivot: {x: 0.34, y: 0.016111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f194613850578c4793f19124d2a15bc
-      internalID: -1204016752
+      spriteID: 6e4a0d012b5418d4f9ce987f10f9fd3d
+      internalID: -307077162
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_23
+      name: iwakudaki.meteorSunder_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 616
-        width: 544
-        height: 336
+        x: 580
+        y: 1010
+        width: 272
+        height: 168
       alignment: 9
       pivot: {x: 0.2977941, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 720e6ed80e6d54c41be18f0474c6d0c9
-      internalID: -1982185135
+      spriteID: 9615ca603d365324693349b92785b081
+      internalID: 1826178186
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_24
+      name: iwakudaki.meteorSunder_22
       rect:
         serializedVersion: 2
-        x: 552
-        y: 628
-        width: 540
-        height: 324
+        x: 1132
+        y: 1010
+        width: 270
+        height: 162
       alignment: 9
       pivot: {x: 0.3074074, y: 0.042592593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8fa4e9876f4253f479e5369ca605e311
-      internalID: -1038639129
+      spriteID: 3579492e3260a2b4680a3bd47c34b334
+      internalID: -782402851
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_25
+      name: iwakudaki.meteorSunder_23
       rect:
         serializedVersion: 2
-        x: 544
-        y: 308
-        width: 552
-        height: 304
+        x: 2
+        y: 1194
+        width: 276
+        height: 152
       alignment: 9
       pivot: {x: 0.33152175, y: 0.06842105}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a7d0f17e607813245bec278c358325f1
-      internalID: 965888270
+      spriteID: 485eaa0a407b1664b9d45063a48e0021
+      internalID: -78339931
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_26
+      name: iwakudaki.meteorSunder_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 548
-        height: 288
+        x: 558
+        y: 1194
+        width: 274
+        height: 144
       alignment: 9
       pivot: {x: 0.34124088, y: 0.079166666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ee8be6eb1d5210747bc9b91b334d0951
-      internalID: -1919233009
+      spriteID: ce447a560e571d841916be1f9e2ad6ea
+      internalID: 785865904
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_27
+      name: iwakudaki.meteorSunder_25
       rect:
         serializedVersion: 2
-        x: 556
-        y: 8
-        width: 544
-        height: 284
+        x: 836
+        y: 1194
+        width: 272
+        height: 142
       alignment: 9
       pivot: {x: 0.34742647, y: 0.08732394}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c5dea1596bc9ec4a89777e178c3a32e
-      internalID: 120693131
+      spriteID: 13c5afcd2fd10a14cbc67f52b5a6f52d
+      internalID: -1176570328
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_28
+      name: iwakudaki.meteorSunder_26
       rect:
         serializedVersion: 2
-        x: 1104
-        y: 8
-        width: 544
-        height: 284
+        x: 1112
+        y: 1194
+        width: 272
+        height: 142
       alignment: 9
       pivot: {x: 0.34742647, y: 0.08380282}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 415b0afe493703d4a8a2b7487c990ecf
-      internalID: -108988459
+      spriteID: 6e612b9a7c9b248479b93508537a8937
+      internalID: -104562833
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_29
+      name: iwakudaki.meteorSunder_27
       rect:
         serializedVersion: 2
-        x: 1100
-        y: 312
-        width: 544
-        height: 300
+        x: 282
+        y: 1194
+        width: 272
+        height: 150
       alignment: 9
       pivot: {x: 0.33088234, y: 0.059333332}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 51d400d288e64114491eaea72d144eb1
-      internalID: -1203389361
+      spriteID: d29cdb59caa3f854480adcf2a1506748
+      internalID: -561971077
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_30
+      name: iwakudaki.meteorSunder_28
       rect:
         serializedVersion: 2
-        x: 4
-        y: 296
-        width: 536
-        height: 316
-      alignment: 9
-      pivot: {x: 0.31902984, y: 0.046835445}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0088ef98ee32a314882e93059ae4cab9
-      internalID: -2009898577
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.meteorSunder_31
-      rect:
-        serializedVersion: 2
-        x: 1096
-        y: 628
-        width: 544
-        height: 324
+        x: 856
+        y: 1010
+        width: 272
+        height: 162
       alignment: 9
       pivot: {x: 0.29411766, y: 0.014814815}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe82ce3d30810f94dafda0616c5c920f
-      internalID: 644245103
+      spriteID: dfa6b35021d42684e9d2a5b5a93a7fcc
+      internalID: 281099655
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_32
+      name: iwakudaki.meteorSunder_29
       rect:
         serializedVersion: 2
-        x: 1040
-        y: 992
-        width: 540
-        height: 340
+        x: 306
+        y: 1010
+        width: 270
+        height: 170
       alignment: 9
       pivot: {x: 0.2777778, y: 0.014117647}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e646fc5527d4d2498f25324be5ac1f1
-      internalID: 626024946
+      spriteID: d3cb338c523c113488ab9434731cd61d
+      internalID: 1243406595
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_33
+      name: iwakudaki.meteorSunder_30
       rect:
         serializedVersion: 2
-        x: 444
-        y: 1724
-        width: 516
-        height: 384
+        x: 224
+        y: 812
+        width: 258
+        height: 192
       alignment: 9
       pivot: {x: 0.26937985, y: 0.015104166}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6bbb6be6925927247ac3c089d1af1277
-      internalID: -527350911
+      spriteID: e48d7b1f7e5ee9b4eb2a91659eec8876
+      internalID: -236512274
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_34
+      name: iwakudaki.meteorSunder_31
       rect:
         serializedVersion: 2
-        x: 428
-        y: 2956
-        width: 464
-        height: 460
+        x: 1110
+        y: 318
+        width: 232
+        height: 230
       alignment: 9
       pivot: {x: 0.32543105, y: 0.012608696}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f0777eb46ac35842ab31fb0cd5133ea
-      internalID: 145449965
+      spriteID: e35a48f90a379cb459eda0279ad9705e
+      internalID: 144537014
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_35
+      name: iwakudaki.meteorSunder_32
       rect:
         serializedVersion: 2
-        x: 896
-        y: 2956
-        width: 344
-        height: 460
+        x: 1346
+        y: 318
+        width: 172
+        height: 230
       alignment: 9
       pivot: {x: 0.49127907, y: 0.0060869567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 02a904f9005a6ac46a45efd309db2fc0
-      internalID: 624026718
+      spriteID: 3ef9837168cd37343a0fddc25c4cb598
+      internalID: -1314002925
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_36
+      name: iwakudaki.meteorSunder_33
       rect:
         serializedVersion: 2
-        x: 964
-        y: 1728
-        width: 424
-        height: 380
-      alignment: 9
-      pivot: {x: 0.44339624, y: 0.015263158}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0607b7a43b9526d459606a688963ad8b
-      internalID: -2055663326
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.meteorSunder_37
-      rect:
-        serializedVersion: 2
-        x: 1392
-        y: 1728
-        width: 436
-        height: 380
+        x: 486
+        y: 812
+        width: 218
+        height: 190
       alignment: 9
       pivot: {x: 0.44954127, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da24402f23317d54a819c5da047c6a66
-      internalID: -2076557455
+      spriteID: 45fe589487f595e41b669dace0247a98
+      internalID: 106575895
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_38
+      name: iwakudaki.meteorSunder_34
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1336
-        width: 436
-        height: 380
+        x: 708
+        y: 812
+        width: 218
+        height: 190
       alignment: 9
       pivot: {x: 0.4587156, y: 0.015263158}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fce356cc5fad5a84ca76dc28bbdaf86a
-      internalID: -1325617391
+      spriteID: d30af5bc7d710a34a97fa5d24ed97263
+      internalID: 653165720
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_39
+      name: iwakudaki.meteorSunder_35
       rect:
         serializedVersion: 2
-        x: 884
-        y: 1340
-        width: 436
-        height: 376
+        x: 1152
+        y: 812
+        width: 218
+        height: 188
       alignment: 9
       pivot: {x: 0.47247708, y: 0.0074468087}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f05dfb3a2ff35b8408b016f5d29fab4e
-      internalID: -1185939596
+      spriteID: 8b0bc72f42aebf04184916412b796e8e
+      internalID: 1199437659
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_40
+      name: iwakudaki.meteorSunder_36
       rect:
         serializedVersion: 2
-        x: 444
-        y: 1336
-        width: 436
-        height: 380
+        x: 930
+        y: 812
+        width: 218
+        height: 190
       alignment: 9
       pivot: {x: 0.4885321, y: 0.015263158}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,42 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: db1415b9c3697d24a9742d121bcbe78d
-      internalID: -196494450
+      spriteID: b5c61d148e156eb41a8e80c4e6713198
+      internalID: -1975906868
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: iwakudaki.meteorSunder_41
+      name: iwakudaki.meteorSunder_37
       rect:
         serializedVersion: 2
-        x: 1324
-        y: 1340
-        width: 432
-        height: 376
-      alignment: 9
-      pivot: {x: 0.5092593, y: 0.010106383}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8d6c28f51375ae74896a4dfc6418280a
-      internalID: 1013392527
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: iwakudaki.meteorSunder_42
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 956
-        width: 428
-        height: 376
+        x: 1374
+        y: 812
+        width: 214
+        height: 188
       alignment: 9
       pivot: {x: 0.5257009, y: 0.015425532}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,8 +954,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ecae57fe95db4349a0ce59feb992105
-      internalID: -1917157451
+      spriteID: 1b56c74ef6f0e1940b25b961069c830b
+      internalID: -1927957006
       vertices: []
       indices: 
       edges: []
@@ -1091,29 +994,24 @@ TextureImporter:
       iwakudaki.meteorSunder_17: 1977740174
       iwakudaki.meteorSunder_18: 652009154
       iwakudaki.meteorSunder_19: 1230167634
-      iwakudaki.meteorSunder_20: 628600759
-      iwakudaki.meteorSunder_21: -1556208313
-      iwakudaki.meteorSunder_22: -1204016752
-      iwakudaki.meteorSunder_23: -1982185135
-      iwakudaki.meteorSunder_24: -1038639129
-      iwakudaki.meteorSunder_25: 965888270
-      iwakudaki.meteorSunder_26: -1919233009
-      iwakudaki.meteorSunder_27: 120693131
-      iwakudaki.meteorSunder_28: -108988459
-      iwakudaki.meteorSunder_29: -1203389361
-      iwakudaki.meteorSunder_30: -2009898577
-      iwakudaki.meteorSunder_31: 644245103
-      iwakudaki.meteorSunder_32: 626024946
-      iwakudaki.meteorSunder_33: -527350911
-      iwakudaki.meteorSunder_34: 145449965
-      iwakudaki.meteorSunder_35: 624026718
-      iwakudaki.meteorSunder_36: -2055663326
-      iwakudaki.meteorSunder_37: -2076557455
-      iwakudaki.meteorSunder_38: -1325617391
-      iwakudaki.meteorSunder_39: -1185939596
-      iwakudaki.meteorSunder_40: -196494450
-      iwakudaki.meteorSunder_41: 1013392527
-      iwakudaki.meteorSunder_42: -1917157451
+      iwakudaki.meteorSunder_20: -307077162
+      iwakudaki.meteorSunder_21: 1826178186
+      iwakudaki.meteorSunder_22: -782402851
+      iwakudaki.meteorSunder_23: -78339931
+      iwakudaki.meteorSunder_24: 785865904
+      iwakudaki.meteorSunder_25: -1176570328
+      iwakudaki.meteorSunder_26: -104562833
+      iwakudaki.meteorSunder_27: -561971077
+      iwakudaki.meteorSunder_28: 281099655
+      iwakudaki.meteorSunder_29: 1243406595
+      iwakudaki.meteorSunder_30: -236512274
+      iwakudaki.meteorSunder_31: 144537014
+      iwakudaki.meteorSunder_32: -1314002925
+      iwakudaki.meteorSunder_33: 106575895
+      iwakudaki.meteorSunder_34: 653165720
+      iwakudaki.meteorSunder_35: 1199437659
+      iwakudaki.meteorSunder_36: -1975906868
+      iwakudaki.meteorSunder_37: -1927957006
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

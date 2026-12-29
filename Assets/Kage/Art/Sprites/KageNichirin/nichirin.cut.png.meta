@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: nichirin.cut_00
       rect:
         serializedVersion: 2
-        x: 2804
-        y: 1528
-        width: 440
-        height: 624
+        x: 960
+        y: 2
+        width: 220
+        height: 312
       alignment: 9
       pivot: {x: 0.6068182, y: 0.0052884617}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: nichirin.cut_01
       rect:
         serializedVersion: 2
-        x: 3248
-        y: 1536
-        width: 448
-        height: 616
+        x: 1184
+        y: 2
+        width: 224
+        height: 308
       alignment: 9
       pivot: {x: 0.65848213, y: 0.005357143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: nichirin.cut_02
       rect:
         serializedVersion: 2
-        x: 1800
-        y: 1444
-        width: 456
-        height: 708
+        x: 454
+        y: 2
+        width: 228
+        height: 354
       alignment: 9
       pivot: {x: 0.6666667, y: 0.007485876}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: nichirin.cut_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1380
-        width: 452
-        height: 772
+        x: 2
+        y: 2
+        width: 222
+        height: 382
       alignment: 9
-      pivot: {x: 0.6637168, y: 0.0055699483}
+      pivot: {x: 0.6599099, y: 0.0043193717}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: nichirin.cut_04
       rect:
         serializedVersion: 2
-        x: 460
-        y: 1388
-        width: 444
-        height: 764
+        x: 228
+        y: 2
+        width: 222
+        height: 378
       alignment: 9
-      pivot: {x: 0.6599099, y: 0.0043193717}
+      pivot: {x: 0.6509009, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: nichirin.cut_05
       rect:
         serializedVersion: 2
-        x: 908
-        y: 1396
-        width: 444
-        height: 756
+        x: 686
+        y: 2
+        width: 270
+        height: 352
       alignment: 9
-      pivot: {x: 0.6509009, y: 0.008333334}
+      pivot: {x: 0.46296296, y: 0.007528409}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: nichirin.cut_06
       rect:
         serializedVersion: 2
-        x: 1356
-        y: 1416
-        width: 440
-        height: 736
+        x: 2
+        y: 690
+        width: 384
+        height: 196
       alignment: 9
-      pivot: {x: 0.6454545, y: 0.0058423914}
+      pivot: {x: 0.3059896, y: 0.01607143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: nichirin.cut_07
       rect:
         serializedVersion: 2
-        x: 2260
-        y: 1448
-        width: 540
-        height: 704
+        x: 390
+        y: 690
+        width: 376
+        height: 194
       alignment: 9
-      pivot: {x: 0.46296296, y: 0.007528409}
+      pivot: {x: 0.30718085, y: 0.016237114}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: nichirin.cut_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 384
-        width: 768
-        height: 392
+        x: 770
+        y: 690
+        width: 368
+        height: 192
       alignment: 9
-      pivot: {x: 0.3059896, y: 0.01607143}
+      pivot: {x: 0.30706522, y: 0.01640625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: nichirin.cut_09
       rect:
         serializedVersion: 2
-        x: 776
-        y: 388
-        width: 752
-        height: 388
+        x: 1142
+        y: 690
+        width: 362
+        height: 190
       alignment: 9
-      pivot: {x: 0.30718085, y: 0.016237114}
+      pivot: {x: 0.30524862, y: 0.013947369}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: nichirin.cut_10
       rect:
         serializedVersion: 2
-        x: 1532
-        y: 392
-        width: 736
-        height: 384
+        x: 2
+        y: 890
+        width: 360
+        height: 188
       alignment: 9
-      pivot: {x: 0.30706522, y: 0.01640625}
+      pivot: {x: 0.3013889, y: 0.008776596}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: nichirin.cut_11
       rect:
         serializedVersion: 2
-        x: 2940
-        y: 396
-        width: 724
-        height: 380
-      alignment: 9
-      pivot: {x: 0.30524862, y: 0.013947369}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 63fcc8e83be42214bbace4ed5a1543f5
-      internalID: 1293607375
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.cut_12
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 720
-        height: 376
-      alignment: 9
-      pivot: {x: 0.3013889, y: 0.008776596}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8188546f37ef61e4b9e0228d0fd38d8a
-      internalID: -999197644
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.cut_13
-      rect:
-        serializedVersion: 2
-        x: 728
-        y: 4
-        width: 716
-        height: 376
-      alignment: 9
-      pivot: {x: 0.2988827, y: 0.01143617}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0f291111e091e2541b594fdfd7e7d973
-      internalID: 1917648470
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.cut_14
-      rect:
-        serializedVersion: 2
-        x: 1448
-        y: 4
-        width: 708
-        height: 376
+        x: 366
+        y: 890
+        width: 354
+        height: 188
       alignment: 9
       pivot: {x: 0.29661018, y: 0.016755318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1e6d55445e9fcdc41ba60d69376b15bd
-      internalID: 1601283062
+      spriteID: ab5e3887ebfb577418f4a6ff6a11323e
+      internalID: -1867887073
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.cut_15
+      name: nichirin.cut_12
       rect:
         serializedVersion: 2
-        x: 2856
-        y: 16
-        width: 720
-        height: 364
+        x: 1074
+        y: 890
+        width: 360
+        height: 182
       alignment: 9
       pivot: {x: 0.29722223, y: 0.017307693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82168b9443651744eafd35da0b19bec5
-      internalID: 866140554
+      spriteID: aaa63a79e0c25ba43bdb7154723602c3
+      internalID: -1796721052
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.cut_16
+      name: nichirin.cut_13
       rect:
         serializedVersion: 2
-        x: 2160
-        y: 12
-        width: 692
-        height: 368
+        x: 724
+        y: 890
+        width: 346
+        height: 184
       alignment: 9
       pivot: {x: 0.30635837, y: 0.017119566}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c3c67cf5453bb594d83d517997bd2189
-      internalID: 1605843848
+      spriteID: 741f7ed4d3b458b44a28f9c1ef0a2945
+      internalID: -355956164
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.cut_17
+      name: nichirin.cut_14
       rect:
         serializedVersion: 2
-        x: 2272
-        y: 392
-        width: 664
-        height: 384
-      alignment: 9
-      pivot: {x: 0.33734939, y: 0.011197916}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8e126ac82dd51c64da9f859b644f2b37
-      internalID: 391490357
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.cut_18
-      rect:
-        serializedVersion: 2
-        x: 2716
-        y: 972
-        width: 604
-        height: 404
+        x: 1160
+        y: 388
+        width: 302
+        height: 202
       alignment: 9
       pivot: {x: 0.37913907, y: 0.010643564}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0452f903d4f31354e9f3b3db5c245294
-      internalID: 636278030
+      spriteID: 8219e6e1e471b124fa879a7d6f667bea
+      internalID: 2116847067
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.cut_19
+      name: nichirin.cut_15
       rect:
         serializedVersion: 2
-        x: 2176
-        y: 908
-        width: 536
-        height: 468
+        x: 888
+        y: 388
+        width: 268
+        height: 234
       alignment: 9
       pivot: {x: 0.4552239, y: 0.011324787}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6cf7e2dffd6d6ae49b386808437ee5a3
-      internalID: 833875552
+      spriteID: a44066cb2161af040a339146d2ab33a7
+      internalID: -1796379299
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.cut_20
+      name: nichirin.cut_16
       rect:
         serializedVersion: 2
-        x: 1700
-        y: 864
-        width: 472
-        height: 512
+        x: 648
+        y: 388
+        width: 236
+        height: 256
       alignment: 9
       pivot: {x: 0.5381356, y: 0.0064453124}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c6f4fd94d0a08b14f92afbf6581112fc
-      internalID: -879585857
+      spriteID: 0f2c98f4ff24a0b4fa917eef6e216455
+      internalID: 1014361178
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.cut_21
+      name: nichirin.cut_17
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 824
-        width: 436
-        height: 552
+        x: 426
+        y: 388
+        width: 218
+        height: 276
       alignment: 9
       pivot: {x: 0.57568806, y: 0.007789855}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59f6069190b3edd4aac411226540386b
-      internalID: 1679195196
+      spriteID: e9c6be702156f0c45995fe0b3bc8bb65
+      internalID: 632135278
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.cut_22
+      name: nichirin.cut_18
       rect:
         serializedVersion: 2
-        x: 824
-        y: 808
-        width: 432
-        height: 568
+        x: 206
+        y: 388
+        width: 216
+        height: 284
       alignment: 9
       pivot: {x: 0.5856481, y: 0.0075704227}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e7bd09a778bd7747bef9c2a6cb68978
-      internalID: 521004364
+      spriteID: a201dd22ee8e2294da67989727b7f844
+      internalID: 1167612879
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: nichirin.cut_23
+      name: nichirin.cut_19
       rect:
         serializedVersion: 2
-        x: 408
-        y: 796
-        width: 412
-        height: 580
-      alignment: 9
-      pivot: {x: 0.61165047, y: 0.010862069}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 61cccdaf0557bbe41bfd06059b21b289
-      internalID: -407112542
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: nichirin.cut_24
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 780
-        width: 400
-        height: 596
+        x: 2
+        y: 388
+        width: 200
+        height: 298
       alignment: 9
       pivot: {x: 0.6275, y: 0.008892617}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c66bb83ea76619447bec259f5a770676
-      internalID: -1658314880
+      spriteID: 552d988a01cb7404fb7290b9a5350b98
+      internalID: 1811220752
       vertices: []
       indices: 
       edges: []
@@ -686,20 +589,15 @@ TextureImporter:
       nichirin.cut_08: 2142015045
       nichirin.cut_09: -558362875
       nichirin.cut_10: -1256434127
-      nichirin.cut_11: 1293607375
-      nichirin.cut_12: -999197644
-      nichirin.cut_13: 1917648470
-      nichirin.cut_14: 1601283062
-      nichirin.cut_15: 866140554
-      nichirin.cut_16: 1605843848
-      nichirin.cut_17: 391490357
-      nichirin.cut_18: 636278030
-      nichirin.cut_19: 833875552
-      nichirin.cut_20: -879585857
-      nichirin.cut_21: 1679195196
-      nichirin.cut_22: 521004364
-      nichirin.cut_23: -407112542
-      nichirin.cut_24: -1658314880
+      nichirin.cut_11: -1867887073
+      nichirin.cut_12: -1796721052
+      nichirin.cut_13: -355956164
+      nichirin.cut_14: 2116847067
+      nichirin.cut_15: -1796379299
+      nichirin.cut_16: 1014361178
+      nichirin.cut_17: 632135278
+      nichirin.cut_18: 1167612879
+      nichirin.cut_19: 1811220752
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

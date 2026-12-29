@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.shadowReap_00
       rect:
         serializedVersion: 2
-        x: 2292
-        y: 3188
-        width: 412
-        height: 516
+        x: 2492
+        y: 2
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.5873786, y: 0.006395349}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.shadowReap_01
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 2144
-        width: 428
-        height: 484
+        x: 820
+        y: 286
+        width: 214
+        height: 242
       alignment: 9
       pivot: {x: 0.5981308, y: 0.006818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -160,9 +173,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2084
-        y: 1656
-        width: 428
-        height: 468
+        y: 286
+        width: 214
+        height: 234
       alignment: 9
       pivot: {x: 0.60046726, y: 0.009188035}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +194,10 @@ TextureImporter:
       name: chain.shadowReap_03
       rect:
         serializedVersion: 2
-        x: 2224
-        y: 1208
-        width: 444
-        height: 432
+        x: 3118
+        y: 286
+        width: 222
+        height: 216
       alignment: 9
       pivot: {x: 0.6126126, y: 0.012268518}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +216,10 @@ TextureImporter:
       name: chain.shadowReap_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 756
-        width: 448
-        height: 416
+        x: 2
+        y: 542
+        width: 224
+        height: 208
       alignment: 9
       pivot: {x: 0.6160714, y: 0.007932693}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +238,10 @@ TextureImporter:
       name: chain.shadowReap_05
       rect:
         serializedVersion: 2
-        x: 2264
-        y: 784
-        width: 432
-        height: 388
+        x: 1154
+        y: 542
+        width: 216
+        height: 194
       alignment: 9
       pivot: {x: 0.6203704, y: 0.011082474}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +260,10 @@ TextureImporter:
       name: chain.shadowReap_06
       rect:
         serializedVersion: 2
-        x: 964
-        y: 380
-        width: 420
-        height: 372
+        x: 1618
+        y: 542
+        width: 210
+        height: 186
       alignment: 9
       pivot: {x: 0.6166667, y: 0.008870968}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +282,10 @@ TextureImporter:
       name: chain.shadowReap_07
       rect:
         serializedVersion: 2
-        x: 1388
-        y: 384
-        width: 412
-        height: 368
+        x: 2086
+        y: 542
+        width: 206
+        height: 184
       alignment: 9
       pivot: {x: 0.6043689, y: 0.014402173}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +304,10 @@ TextureImporter:
       name: chain.shadowReap_08
       rect:
         serializedVersion: 2
-        x: 2308
-        y: 392
-        width: 400
-        height: 360
+        x: 2296
+        y: 542
+        width: 200
+        height: 180
       alignment: 9
       pivot: {x: 0.5975, y: 0.011944445}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,10 +326,10 @@ TextureImporter:
       name: chain.shadowReap_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 388
-        height: 356
+        x: 2500
+        y: 542
+        width: 194
+        height: 178
       alignment: 9
       pivot: {x: 0.5927835, y: 0.017696628}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -335,10 +348,10 @@ TextureImporter:
       name: chain.shadowReap_10
       rect:
         serializedVersion: 2
-        x: 908
-        y: 764
-        width: 392
-        height: 408
+        x: 230
+        y: 542
+        width: 196
+        height: 204
       alignment: 9
       pivot: {x: 0.5969388, y: 0.010539216}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -357,10 +370,10 @@ TextureImporter:
       name: chain.shadowReap_11
       rect:
         serializedVersion: 2
-        x: 544
-        y: 1180
-        width: 456
-        height: 460
+        x: 2574
+        y: 286
+        width: 228
+        height: 230
       alignment: 9
       pivot: {x: 0.6600877, y: 0.009347826}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -379,10 +392,10 @@ TextureImporter:
       name: chain.shadowReap_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1176
-        width: 536
-        height: 464
+        x: 2302
+        y: 286
+        width: 268
+        height: 232
       alignment: 9
       pivot: {x: 0.7257463, y: 0.007112069}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -401,12 +414,12 @@ TextureImporter:
       name: chain.shadowReap_13
       rect:
         serializedVersion: 2
-        x: 1004
-        y: 1196
-        width: 596
-        height: 444
+        x: 2806
+        y: 286
+        width: 308
+        height: 218
       alignment: 9
-      pivot: {x: 0.75, y: 0.0074324324}
+      pivot: {x: 0.7532467, y: 0.0075688073}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: chain.shadowReap_14
       rect:
         serializedVersion: 2
-        x: 1604
-        y: 1204
-        width: 616
-        height: 436
+        x: 1552
+        y: 2
+        width: 276
+        height: 274
       alignment: 9
-      pivot: {x: 0.7532467, y: 0.0075688073}
+      pivot: {x: 0.72282606, y: 0.01149635}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: chain.shadowReap_15
       rect:
         serializedVersion: 2
-        x: 428
-        y: 3156
-        width: 552
-        height: 548
+        x: 2910
+        y: 2
+        width: 274
+        height: 256
       alignment: 9
-      pivot: {x: 0.72282606, y: 0.01149635}
+      pivot: {x: 0.65510947, y: 0.0064453124}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: chain.shadowReap_16
       rect:
         serializedVersion: 2
-        x: 824
-        y: 2636
-        width: 548
-        height: 512
+        x: 2954
+        y: 542
+        width: 316
+        height: 170
       alignment: 9
-      pivot: {x: 0.65510947, y: 0.0064453124}
+      pivot: {x: 0.48892406, y: 0.0097058825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: chain.shadowReap_17
       rect:
         serializedVersion: 2
-        x: 904
-        y: 20
-        width: 632
-        height: 340
+        x: 2698
+        y: 542
+        width: 252
+        height: 172
       alignment: 9
-      pivot: {x: 0.48892406, y: 0.0097058825}
+      pivot: {x: 0.33730158, y: 0.018313954}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: chain.shadowReap_18
       rect:
         serializedVersion: 2
-        x: 1540
-        y: 24
-        width: 568
-        height: 336
+        x: 1374
+        y: 542
+        width: 240
+        height: 188
       alignment: 9
-      pivot: {x: 0.41197184, y: 0.01875}
+      pivot: {x: 0.3125, y: 0.016755318}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: chain.shadowReap_19
       rect:
         serializedVersion: 2
-        x: 396
-        y: 16
-        width: 504
-        height: 344
+        x: 914
+        y: 542
+        width: 236
+        height: 194
       alignment: 9
-      pivot: {x: 0.33730158, y: 0.018313954}
+      pivot: {x: 0.30932203, y: 0.011082474}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: chain.shadowReap_20
       rect:
         serializedVersion: 2
-        x: 480
-        y: 376
-        width: 480
-        height: 376
+        x: 680
+        y: 542
+        width: 230
+        height: 200
       alignment: 9
-      pivot: {x: 0.3125, y: 0.016755318}
+      pivot: {x: 0.3152174, y: 0.00825}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: chain.shadowReap_21
       rect:
         serializedVersion: 2
-        x: 4
-        y: 364
-        width: 472
-        height: 388
+        x: 1832
+        y: 542
+        width: 250
+        height: 184
       alignment: 9
-      pivot: {x: 0.30932203, y: 0.011082474}
+      pivot: {x: 0.284, y: 0.014402173}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: chain.shadowReap_22
       rect:
         serializedVersion: 2
-        x: 1304
-        y: 772
-        width: 460
-        height: 400
+        x: 430
+        y: 542
+        width: 246
+        height: 200
       alignment: 9
-      pivot: {x: 0.3152174, y: 0.00825}
+      pivot: {x: 0.31707317, y: 0.01325}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: chain.shadowReap_23
       rect:
         serializedVersion: 2
-        x: 456
-        y: 760
-        width: 448
-        height: 412
+        x: 1858
+        y: 286
+        width: 222
+        height: 236
       alignment: 9
-      pivot: {x: 0.32142857, y: 0.0080097085}
+      pivot: {x: 0.4256757, y: 0.0091101695}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,98 +656,10 @@ TextureImporter:
       name: chain.shadowReap_24
       rect:
         serializedVersion: 2
-        x: 1804
-        y: 384
-        width: 500
-        height: 368
-      alignment: 9
-      pivot: {x: 0.284, y: 0.014402173}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 91c66dae24fdc7d41a2f7777d49b046f
-      internalID: -1281801473
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowReap_25
-      rect:
-        serializedVersion: 2
-        x: 1768
-        y: 772
-        width: 492
-        height: 400
-      alignment: 9
-      pivot: {x: 0.31707317, y: 0.01325}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 94fd40ef811eb3b4bbc93a7b97f0b282
-      internalID: -1524617805
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowReap_26
-      rect:
-        serializedVersion: 2
-        x: 1636
-        y: 1652
-        width: 444
-        height: 472
-      alignment: 9
-      pivot: {x: 0.4256757, y: 0.0091101695}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 186d2bf8bef191f4693f279905355aad
-      internalID: 580426632
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowReap_27
-      rect:
-        serializedVersion: 2
-        x: 1376
-        y: 2636
-        width: 452
-        height: 512
-      alignment: 9
-      pivot: {x: 0.47566372, y: 0.0064453124}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fb217d3af6d48214590313c6eea8cf9a
-      internalID: 35848075
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowReap_28
-      rect:
-        serializedVersion: 2
-        x: 1412
-        y: 3160
-        width: 452
-        height: 544
+        x: 2048
+        y: 2
+        width: 226
+        height: 272
       alignment: 9
       pivot: {x: 0.5265487, y: 0.013419118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd044fe80d021e34d88c66c760488445
-      internalID: 2054233776
+      spriteID: ec7b2fa758c7b384ab02262cb115273a
+      internalID: 2074498578
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_29
+      name: chain.shadowReap_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3708
-        width: 448
-        height: 560
+        x: 2
+        y: 2
+        width: 224
+        height: 280
       alignment: 9
       pivot: {x: 0.578125, y: 0.01125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 558c0c104f1cc074280251ab269ade82
-      internalID: 937948773
+      spriteID: d5ec4a7c9bb89d347a7d6c7a0ee7f62f
+      internalID: -1361515877
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_30
+      name: chain.shadowReap_26
       rect:
         serializedVersion: 2
-        x: 456
-        y: 3708
-        width: 448
-        height: 560
+        x: 230
+        y: 2
+        width: 224
+        height: 280
       alignment: 9
       pivot: {x: 0.60491073, y: 0.009464285}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e79977cfbe4d574fabfcfceb26a614c
-      internalID: -1579600771
+      spriteID: 596bdbbbf31ff524caf52edc87319669
+      internalID: 603772106
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_31
+      name: chain.shadowReap_27
       rect:
         serializedVersion: 2
-        x: 908
-        y: 3708
-        width: 448
-        height: 560
+        x: 458
+        y: 2
+        width: 224
+        height: 280
       alignment: 9
       pivot: {x: 0.62053573, y: 0.0076785716}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 278e95e81cf95ab4bb01eda84d51cf0e
-      internalID: -211560720
+      spriteID: 8271f9d5a8339304ba0d8f33e5439a75
+      internalID: 993226403
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_32
+      name: chain.shadowReap_28
       rect:
         serializedVersion: 2
-        x: 1360
-        y: 3708
-        width: 440
-        height: 560
+        x: 686
+        y: 2
+        width: 220
+        height: 280
       alignment: 9
       pivot: {x: 0.6318182, y: 0.005892857}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61367af841379384ab738529175d834f
-      internalID: -1078877783
+      spriteID: 7a7cce4832d264e4e8130c10b33f7020
+      internalID: -178844987
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_33
+      name: chain.shadowReap_29
       rect:
         serializedVersion: 2
-        x: 1804
-        y: 3708
-        width: 424
-        height: 560
+        x: 910
+        y: 2
+        width: 212
+        height: 280
       alignment: 9
       pivot: {x: 0.620283, y: 0.0076785716}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 16aa08d13ed3bb94a93082779a923972
-      internalID: -892192491
+      spriteID: e59f075ebd646194592367bb0b2fa080
+      internalID: -371470388
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_34
+      name: chain.shadowReap_30
       rect:
         serializedVersion: 2
-        x: 2232
-        y: 3708
-        width: 416
-        height: 560
+        x: 1126
+        y: 2
+        width: 208
+        height: 280
       alignment: 9
       pivot: {x: 0.61778843, y: 0.0076785716}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 781b70f955d636445bf21d3b4b22bb17
-      internalID: 416512275
+      spriteID: 72fc23e4302299c4f9ebd0dcd546a638
+      internalID: 785161734
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_35
+      name: chain.shadowReap_31
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3152
-        width: 420
-        height: 552
+        x: 1338
+        y: 2
+        width: 210
+        height: 276
       alignment: 9
       pivot: {x: 0.6142857, y: 0.0059782607}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c9ca6dae3c3c784f9940c319ad11c83
-      internalID: 611230116
+      spriteID: 8610dcc22335c93498ca3d7db0532b28
+      internalID: -1009572108
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_36
+      name: chain.shadowReap_32
       rect:
         serializedVersion: 2
-        x: 984
-        y: 3156
-        width: 424
-        height: 548
+        x: 1832
+        y: 2
+        width: 212
+        height: 274
       alignment: 9
       pivot: {x: 0.6179245, y: 0.007846715}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 16a61f845ce128b4e953ee99b90ced91
-      internalID: -524960379
+      spriteID: 1633c778881c2f44da38e07861e1d007
+      internalID: -1611949302
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_37
+      name: chain.shadowReap_33
       rect:
         serializedVersion: 2
-        x: 1868
-        y: 3168
-        width: 420
-        height: 536
+        x: 2278
+        y: 2
+        width: 210
+        height: 268
       alignment: 9
       pivot: {x: 0.6333333, y: 0.011753731}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4eaece090e8511d45a86616362505055
-      internalID: 1007424491
+      spriteID: d4b44172919d05844ad2f0fa30f0dc5b
+      internalID: -998791417
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_38
+      name: chain.shadowReap_34
       rect:
         serializedVersion: 2
-        x: 1832
-        y: 2636
-        width: 452
-        height: 512
+        x: 3188
+        y: 2
+        width: 226
+        height: 256
       alignment: 9
       pivot: {x: 0.59513277, y: 0.010351563}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,42 +888,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 610979d681fcea641b72f1eb5dde67b7
-      internalID: 306291110
+      spriteID: c81064185e65a754cba4662762a28d18
+      internalID: -1212846237
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_39
+      name: chain.shadowReap_35
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2128
-        width: 436
-        height: 500
-      alignment: 9
-      pivot: {x: 0.61926603, y: 0.0106}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8bdc7a6f59cfba24881c2dd25b0e5302
-      internalID: -118813480
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowReap_40
-      rect:
-        serializedVersion: 2
-        x: 844
-        y: 2140
-        width: 420
-        height: 488
+        x: 406
+        y: 286
+        width: 210
+        height: 244
       alignment: 9
       pivot: {x: 0.6333333, y: 0.012909836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +910,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6229fc831a91d134989c6d07b6fb3298
-      internalID: -1537663255
+      spriteID: 6077370974008984ba42b8786c6677b5
+      internalID: 1359946752
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_41
+      name: chain.shadowReap_36
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1644
-        width: 416
-        height: 480
+        x: 1238
+        y: 286
+        width: 208
+        height: 240
       alignment: 9
       pivot: {x: 0.62259614, y: 0.013125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,20 +932,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 721f5b43745fc234781ae7338ff9ef01
-      internalID: -1701457801
+      spriteID: 833d10fad5b92724ab670185c01b87cd
+      internalID: 1191765555
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_42
+      name: chain.shadowReap_37
       rect:
         serializedVersion: 2
-        x: 1224
-        y: 1648
-        width: 408
-        height: 476
+        x: 1650
+        y: 286
+        width: 204
+        height: 238
       alignment: 9
       pivot: {x: 0.6127451, y: 0.006932773}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,42 +954,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ef908c6cd4636cb438f454ab9a9bd465
-      internalID: 530532629
+      spriteID: 4a9617828b8c31f4aad362064fe14a8a
+      internalID: -584590166
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_43
+      name: chain.shadowReap_38
       rect:
         serializedVersion: 2
-        x: 424
-        y: 1644
-        width: 400
-        height: 480
-      alignment: 9
-      pivot: {x: 0.595, y: 0.011041666}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7991ac52b8dc7b54d8ce08bfc45a33b6
-      internalID: 1254504197
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowReap_44
-      rect:
-        serializedVersion: 2
-        x: 828
-        y: 1644
-        width: 392
-        height: 480
+        x: 1450
+        y: 286
+        width: 196
+        height: 240
       alignment: 9
       pivot: {x: 0.5867347, y: 0.011041666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,20 +976,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d78ebac099bc39b4a813495d4039c3a2
-      internalID: -2102606266
+      spriteID: dc0a5069e60a758479a01526aada7455
+      internalID: -597790218
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_45
+      name: chain.shadowReap_39
       rect:
         serializedVersion: 2
-        x: 2096
-        y: 2144
-        width: 392
-        height: 484
+        x: 1038
+        y: 286
+        width: 196
+        height: 242
       alignment: 9
       pivot: {x: 0.5714286, y: 0.006818182}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1117,20 +998,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8616724dcfa55f443a47d73615fe8441
-      internalID: 1995987722
+      spriteID: ef1a5cc03a5945d4bb8deae48a156e34
+      internalID: 1367167962
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_46
+      name: chain.shadowReap_40
       rect:
         serializedVersion: 2
-        x: 1268
-        y: 2140
-        width: 392
-        height: 488
+        x: 620
+        y: 286
+        width: 196
+        height: 244
       alignment: 9
       pivot: {x: 0.56632656, y: 0.006762295}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1139,20 +1020,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50a18997a831a0a4ab20d9b3aa472099
-      internalID: 1568172891
+      spriteID: c6bc6637c3b2c4e4d8225dfbc5a1e5ed
+      internalID: 1353054645
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_47
+      name: chain.shadowReap_41
       rect:
         serializedVersion: 2
-        x: 444
-        y: 2132
-        width: 396
-        height: 496
+        x: 204
+        y: 286
+        width: 198
+        height: 248
       alignment: 9
       pivot: {x: 0.5707071, y: 0.012701613}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1161,20 +1042,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b9844079cbe62a448f13907954a27db
-      internalID: 407572318
+      spriteID: 49f4df8a0ee41fc4db17e595700a5e10
+      internalID: -1145160174
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_48
+      name: chain.shadowReap_42
       rect:
         serializedVersion: 2
-        x: 2288
-        y: 2644
-        width: 396
-        height: 504
+        x: 2
+        y: 286
+        width: 198
+        height: 252
       alignment: 9
       pivot: {x: 0.57828283, y: 0.008531746}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1183,42 +1064,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28e56aac6946cdc4c81b40fd1520d3e5
-      internalID: 17533569
+      spriteID: bf4fcaabacc97af438d4258be29cc845
+      internalID: 1890751716
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.shadowReap_49
+      name: chain.shadowReap_43
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2632
-        width: 404
-        height: 516
-      alignment: 9
-      pivot: {x: 0.5767327, y: 0.010271318}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8aec1006e4265f549ac249151eae9c44
-      internalID: -535234790
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.shadowReap_50
-      rect:
-        serializedVersion: 2
-        x: 412
-        y: 2632
-        width: 408
-        height: 516
+        x: 2702
+        y: 2
+        width: 204
+        height: 258
       alignment: 9
       pivot: {x: 0.5857843, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1227,8 +1086,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc880828f7297924ba0a1d8b7b02f7ba
-      internalID: 1440110988
+      spriteID: 0d2bb1ca711d8f94b8030d820a4729f1
+      internalID: 913047600
       vertices: []
       indices: 
       edges: []
@@ -1271,33 +1130,26 @@ TextureImporter:
       chain.shadowReap_21: -987089076
       chain.shadowReap_22: -95162017
       chain.shadowReap_23: -821709443
-      chain.shadowReap_24: -1281801473
-      chain.shadowReap_25: -1524617805
-      chain.shadowReap_26: 580426632
-      chain.shadowReap_27: 35848075
-      chain.shadowReap_28: 2054233776
-      chain.shadowReap_29: 937948773
-      chain.shadowReap_30: -1579600771
-      chain.shadowReap_31: -211560720
-      chain.shadowReap_32: -1078877783
-      chain.shadowReap_33: -892192491
-      chain.shadowReap_34: 416512275
-      chain.shadowReap_35: 611230116
-      chain.shadowReap_36: -524960379
-      chain.shadowReap_37: 1007424491
-      chain.shadowReap_38: 306291110
-      chain.shadowReap_39: -118813480
-      chain.shadowReap_40: -1537663255
-      chain.shadowReap_41: -1701457801
-      chain.shadowReap_42: 530532629
-      chain.shadowReap_43: 1254504197
-      chain.shadowReap_44: -2102606266
-      chain.shadowReap_45: 1995987722
-      chain.shadowReap_46: 1568172891
-      chain.shadowReap_47: 407572318
-      chain.shadowReap_48: 17533569
-      chain.shadowReap_49: -535234790
-      chain.shadowReap_50: 1440110988
+      chain.shadowReap_24: 2074498578
+      chain.shadowReap_25: -1361515877
+      chain.shadowReap_26: 603772106
+      chain.shadowReap_27: 993226403
+      chain.shadowReap_28: -178844987
+      chain.shadowReap_29: -371470388
+      chain.shadowReap_30: 785161734
+      chain.shadowReap_31: -1009572108
+      chain.shadowReap_32: -1611949302
+      chain.shadowReap_33: -998791417
+      chain.shadowReap_34: -1212846237
+      chain.shadowReap_35: 1359946752
+      chain.shadowReap_36: 1191765555
+      chain.shadowReap_37: -584590166
+      chain.shadowReap_38: -597790218
+      chain.shadowReap_39: 1367167962
+      chain.shadowReap_40: 1353054645
+      chain.shadowReap_41: -1145160174
+      chain.shadowReap_42: 1890751716
+      chain.shadowReap_43: 913047600
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: HighKick_00
       rect:
         serializedVersion: 2
-        x: 2628
-        y: 1400
-        width: 460
-        height: 476
+        x: 1130
+        y: 2
+        width: 230
+        height: 238
       alignment: 9
       pivot: {x: 0.6086956, y: 0.006722689}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: HighKick_01
       rect:
         serializedVersion: 2
-        x: 784
-        y: 1388
-        width: 488
-        height: 488
+        x: 462
+        y: 2
+        width: 244
+        height: 244
       alignment: 9
       pivot: {x: 0.6086066, y: 0.012704918}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: HighKick_02
       rect:
         serializedVersion: 2
-        x: 1276
-        y: 1388
-        width: 516
-        height: 488
+        x: 200
+        y: 2
+        width: 258
+        height: 244
       alignment: 9
       pivot: {x: 0.61627907, y: 0.012704918}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: HighKick_03
       rect:
         serializedVersion: 2
-        x: 3092
-        y: 1400
-        width: 536
-        height: 476
+        x: 2
+        y: 260
+        width: 272
+        height: 232
       alignment: 9
-      pivot: {x: 0.6324627, y: 0.006722689}
+      pivot: {x: 0.64705884, y: 0.0068965517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: HighKick_04
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 896
-        width: 544
-        height: 464
+        x: 278
+        y: 260
+        width: 270
+        height: 232
       alignment: 9
-      pivot: {x: 0.64705884, y: 0.0068965517}
+      pivot: {x: 0.6259259, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: HighKick_05
       rect:
         serializedVersion: 2
-        x: 1668
-        y: 896
-        width: 540
-        height: 464
+        x: 1364
+        y: 2
+        width: 276
+        height: 234
       alignment: 9
-      pivot: {x: 0.6259259, y: 0.009051724}
+      pivot: {x: 0.6032609, y: 0.013247863}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: HighKick_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 892
-        width: 552
-        height: 468
+        x: 1644
+        y: 2
+        width: 280
+        height: 232
       alignment: 9
-      pivot: {x: 0.6032609, y: 0.013247863}
+      pivot: {x: 0.58214283, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: HighKick_07
       rect:
         serializedVersion: 2
-        x: 560
-        y: 892
-        width: 556
-        height: 468
+        x: 1136
+        y: 260
+        width: 280
+        height: 228
       alignment: 9
-      pivot: {x: 0.58992803, y: 0.008974359}
+      pivot: {x: 0.58928573, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: HighKick_08
       rect:
         serializedVersion: 2
-        x: 2212
-        y: 896
-        width: 560
-        height: 464
+        x: 850
+        y: 260
+        width: 282
+        height: 228
       alignment: 9
-      pivot: {x: 0.58214283, y: 0.009051724}
+      pivot: {x: 0.6028369, y: 0.009210526}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: HighKick_09
       rect:
         serializedVersion: 2
-        x: 3368
-        y: 904
-        width: 560
-        height: 456
+        x: 552
+        y: 260
+        width: 294
+        height: 230
       alignment: 9
-      pivot: {x: 0.58928573, y: 0.009210526}
+      pivot: {x: 0.622449, y: 0.006956522}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: HighKick_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 432
-        width: 564
-        height: 456
+        x: 712
+        y: 496
+        width: 282
+        height: 212
       alignment: 9
-      pivot: {x: 0.6028369, y: 0.009210526}
+      pivot: {x: 0.6613475, y: 0.00754717}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: HighKick_11
       rect:
         serializedVersion: 2
-        x: 2776
-        y: 900
-        width: 588
-        height: 460
+        x: 998
+        y: 496
+        width: 276
+        height: 212
       alignment: 9
-      pivot: {x: 0.622449, y: 0.006956522}
+      pivot: {x: 0.6630435, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: HighKick_12
       rect:
         serializedVersion: 2
-        x: 1912
-        y: 448
-        width: 592
-        height: 440
+        x: 1278
+        y: 496
+        width: 272
+        height: 212
       alignment: 9
-      pivot: {x: 0.6452703, y: 0.014090909}
+      pivot: {x: 0.66360295, y: 0.0099056605}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,98 +414,10 @@ TextureImporter:
       name: HighKick_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 564
-        height: 424
-      alignment: 9
-      pivot: {x: 0.6613475, y: 0.00754717}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1666479cfe2fcd840a2792e8d575884a
-      internalID: -384098897
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HighKick_14
-      rect:
-        serializedVersion: 2
-        x: 572
-        y: 4
-        width: 552
-        height: 424
-      alignment: 9
-      pivot: {x: 0.6630435, y: 0.0099056605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b85c512e610e0624b902bde31ee8978e
-      internalID: 79329191
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HighKick_15
-      rect:
-        serializedVersion: 2
-        x: 1128
-        y: 4
-        width: 544
-        height: 424
-      alignment: 9
-      pivot: {x: 0.66360295, y: 0.0099056605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9fb78d915ba541744818b593d65b7459
-      internalID: 675040937
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HighKick_16
-      rect:
-        serializedVersion: 2
-        x: 1676
-        y: 4
-        width: 532
-        height: 424
-      alignment: 9
-      pivot: {x: 0.66729325, y: 0.0099056605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 85268c5ea8e6ef0418f639a88b1dec09
-      internalID: 1203009399
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HighKick_17
-      rect:
-        serializedVersion: 2
-        x: 2212
-        y: 4
-        width: 512
-        height: 424
+        x: 1554
+        y: 496
+        width: 256
+        height: 212
       alignment: 9
       pivot: {x: 0.67578125, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40bae24313aadc142a9b9c0f00119ae4
-      internalID: 2095247751
+      spriteID: a8fbeaf6247f58948811548055d03d3e
+      internalID: 729654141
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HighKick_18
+      name: HighKick_14
       rect:
         serializedVersion: 2
-        x: 3420
-        y: 460
-        width: 492
-        height: 428
+        x: 462
+        y: 496
+        width: 246
+        height: 214
       alignment: 9
       pivot: {x: 0.6910569, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 33f002157053a674daec89ec4aaf411f
-      internalID: -1572896643
+      spriteID: 6012ec0f9947c3d468d7dc642b51ec83
+      internalID: 1841992763
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HighKick_19
+      name: HighKick_15
       rect:
         serializedVersion: 2
-        x: 2932
-        y: 452
-        width: 484
-        height: 436
+        x: 216
+        y: 496
+        width: 242
+        height: 218
       alignment: 9
       pivot: {x: 0.6859504, y: 0.0073394496}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd457d76c0f2a72418379d3d20404e39
-      internalID: -1096639697
+      spriteID: 69c4df9dcfe99704aba0c3689dd98902
+      internalID: 506214297
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HighKick_20
+      name: HighKick_16
       rect:
         serializedVersion: 2
-        x: 1036
-        y: 440
-        width: 480
-        height: 448
+        x: 1654
+        y: 260
+        width: 240
+        height: 224
       alignment: 9
       pivot: {x: 0.65833336, y: 0.009375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d0aced1d88292324db548a340243f7b6
-      internalID: -880896784
+      spriteID: 3a139dcfc9a031f4099793f973ac426d
+      internalID: 11214068
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HighKick_21
+      name: HighKick_17
       rect:
         serializedVersion: 2
-        x: 572
-        y: 436
-        width: 460
-        height: 452
+        x: 1420
+        y: 260
+        width: 230
+        height: 226
       alignment: 9
       pivot: {x: 0.62391305, y: 0.011504425}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6589649bf94a8f24c8b4cee4b92563c4
-      internalID: 323418326
+      spriteID: 8ffa12e1a271487488e36f1633cb5696
+      internalID: 1215228841
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HighKick_22
+      name: HighKick_18
       rect:
         serializedVersion: 2
-        x: 1520
-        y: 444
-        width: 388
-        height: 444
+        x: 1898
+        y: 260
+        width: 194
+        height: 222
       alignment: 9
       pivot: {x: 0.6443299, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4c9d293e16097d1428519a0a31f71f80
-      internalID: 620152548
+      spriteID: 22697b10c4ee5364d8b1de1b08d42e42
+      internalID: 584232791
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HighKick_23
+      name: HighKick_19
       rect:
         serializedVersion: 2
-        x: 3156
-        y: 8
-        width: 408
-        height: 420
-      alignment: 9
-      pivot: {x: 0.6004902, y: 0.014761905}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1ab1da4d473828d47abc83a995869910
-      internalID: 634183907
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HighKick_24
-      rect:
-        serializedVersion: 2
-        x: 2728
-        y: 4
-        width: 424
-        height: 424
+        x: 1814
+        y: 496
+        width: 212
+        height: 212
       alignment: 9
       pivot: {x: 0.5778302, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6e704427ae2a4b4cabc3c7c71dc6f74
-      internalID: 1379776293
+      spriteID: 08d81dc3c315cb24f827c33ca6615372
+      internalID: -1635412531
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HighKick_25
+      name: HighKick_20
       rect:
         serializedVersion: 2
-        x: 2508
-        y: 448
-        width: 420
-        height: 440
+        x: 2
+        y: 496
+        width: 210
+        height: 220
       alignment: 9
       pivot: {x: 0.5761905, y: 0.014090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cdb2cda786a9fc5468ddb71b9b56eec0
-      internalID: -2027756301
+      spriteID: d26ca70d799118d468110d86bc918c6f
+      internalID: 1276748939
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HighKick_26
+      name: HighKick_21
       rect:
         serializedVersion: 2
-        x: 2224
-        y: 1396
-        width: 400
-        height: 480
+        x: 926
+        y: 2
+        width: 200
+        height: 240
       alignment: 9
       pivot: {x: 0.6225, y: 0.012916666}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ecd6b46b5b7d8c438ac91a368f630d4
-      internalID: 178425936
+      spriteID: 4f71d486a214b76449e9614807d28049
+      internalID: -605639542
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HighKick_27
+      name: HighKick_22
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1364
-        width: 384
-        height: 512
-      alignment: 9
-      pivot: {x: 0.671875, y: 0.012109375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 892f1d42a48c58641b166e9c386c5c7b
-      internalID: -897399620
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HighKick_28
-      rect:
-        serializedVersion: 2
-        x: 392
-        y: 1368
-        width: 388
-        height: 508
+        x: 2
+        y: 2
+        width: 194
+        height: 254
       alignment: 9
       pivot: {x: 0.685567, y: 0.0062992126}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 96ea3e389c086dd4caf691b134d79ff4
-      internalID: -167208829
+      spriteID: 4c071e72338991f45835263e2c4269e3
+      internalID: -91439548
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HighKick_29
+      name: HighKick_23
       rect:
         serializedVersion: 2
-        x: 1796
-        y: 1392
-        width: 424
-        height: 484
+        x: 710
+        y: 2
+        width: 212
+        height: 242
       alignment: 9
       pivot: {x: 0.6415094, y: 0.0066115703}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,8 +646,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e2aa6a403ff5d948afaf6879fe2f125
-      internalID: -1663806456
+      spriteID: 23ef33cf914a34f41879de3c007843ac
+      internalID: -287212290
       vertices: []
       indices: 
       edges: []
@@ -798,23 +679,17 @@ TextureImporter:
       HighKick_10: 409623984
       HighKick_11: -2023984603
       HighKick_12: 2038283144
-      HighKick_13: -384098897
-      HighKick_14: 79329191
-      HighKick_15: 675040937
-      HighKick_16: 1203009399
-      HighKick_17: 2095247751
-      HighKick_18: -1572896643
-      HighKick_19: -1096639697
-      HighKick_20: -880896784
-      HighKick_21: 323418326
-      HighKick_22: 620152548
-      HighKick_23: 634183907
-      HighKick_24: 1379776293
-      HighKick_25: -2027756301
-      HighKick_26: 178425936
-      HighKick_27: -897399620
-      HighKick_28: -167208829
-      HighKick_29: -1663806456
+      HighKick_13: 729654141
+      HighKick_14: 1841992763
+      HighKick_15: 506214297
+      HighKick_16: 11214068
+      HighKick_17: 1215228841
+      HighKick_18: 584232791
+      HighKick_19: -1635412531
+      HighKick_20: 1276748939
+      HighKick_21: -605639542
+      HighKick_22: -91439548
+      HighKick_23: -287212290
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: SwallowRun_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 784
-        width: 396
-        height: 476
+        x: 2
+        y: 2
+        width: 198
+        height: 238
       alignment: 9
       pivot: {x: 0.63383836, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: SwallowRun_01
       rect:
         serializedVersion: 2
-        x: 2896
-        y: 828
-        width: 396
-        height: 432
+        x: 228
+        y: 244
+        width: 198
+        height: 216
       alignment: 9
       pivot: {x: 0.5681818, y: 0.012037037}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: SwallowRun_02
       rect:
         serializedVersion: 2
-        x: 4188
-        y: 844
-        width: 424
-        height: 416
+        x: 654
+        y: 244
+        width: 214
+        height: 208
       alignment: 9
-      pivot: {x: 0.5542453, y: 0.0125}
+      pivot: {x: 0.5794392, y: 0.014903846}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: SwallowRun_03
       rect:
         serializedVersion: 2
-        x: 4616
-        y: 844
-        width: 428
-        height: 416
+        x: 2
+        y: 464
+        width: 266
+        height: 206
       alignment: 9
-      pivot: {x: 0.5794392, y: 0.014903846}
+      pivot: {x: 0.48120302, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: SwallowRun_04
       rect:
         serializedVersion: 2
-        x: 5048
-        y: 848
-        width: 532
-        height: 412
+        x: 872
+        y: 244
+        width: 284
+        height: 206
       alignment: 9
-      pivot: {x: 0.48120302, y: 0.0077669905}
+      pivot: {x: 0.45774648, y: 0.0077669905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: SwallowRun_05
       rect:
         serializedVersion: 2
-        x: 5584
-        y: 848
-        width: 568
-        height: 412
+        x: 1160
+        y: 244
+        width: 280
+        height: 206
       alignment: 9
-      pivot: {x: 0.45774648, y: 0.0077669905}
+      pivot: {x: 0.46785715, y: 0.012621359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: SwallowRun_06
       rect:
         serializedVersion: 2
-        x: 6156
-        y: 848
-        width: 560
-        height: 412
+        x: 272
+        y: 464
+        width: 266
+        height: 206
       alignment: 9
-      pivot: {x: 0.46785715, y: 0.012621359}
+      pivot: {x: 0.4943609, y: 0.010194175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: SwallowRun_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 368
-        width: 548
-        height: 412
+        x: 542
+        y: 464
+        width: 260
+        height: 206
       alignment: 9
-      pivot: {x: 0.479927, y: 0.012621359}
+      pivot: {x: 0.50769234, y: 0.010194175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: SwallowRun_08
       rect:
         serializedVersion: 2
-        x: 556
-        y: 368
-        width: 532
-        height: 412
+        x: 806
+        y: 464
+        width: 254
+        height: 206
       alignment: 9
-      pivot: {x: 0.4943609, y: 0.010194175}
+      pivot: {x: 0.51968503, y: 0.012621359}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: SwallowRun_09
       rect:
         serializedVersion: 2
-        x: 1092
-        y: 368
-        width: 520
-        height: 412
+        x: 890
+        y: 2
+        width: 180
+        height: 222
       alignment: 9
-      pivot: {x: 0.50769234, y: 0.010194175}
+      pivot: {x: 0.7361111, y: 0.009459459}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: SwallowRun_10
       rect:
         serializedVersion: 2
-        x: 1616
-        y: 368
-        width: 508
-        height: 412
+        x: 1074
+        y: 2
+        width: 156
+        height: 222
       alignment: 9
-      pivot: {x: 0.51968503, y: 0.012621359}
+      pivot: {x: 0.8397436, y: 0.013963964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: SwallowRun_11
       rect:
         serializedVersion: 2
-        x: 2128
-        y: 368
-        width: 484
-        height: 412
+        x: 1064
+        y: 464
+        width: 162
+        height: 204
       alignment: 9
-      pivot: {x: 0.54545456, y: 0.015048544}
+      pivot: {x: 0.75617284, y: 0.012745098}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: SwallowRun_12
       rect:
         serializedVersion: 2
-        x: 1764
-        y: 816
-        width: 360
-        height: 444
+        x: 1230
+        y: 464
+        width: 212
+        height: 202
       alignment: 9
-      pivot: {x: 0.7361111, y: 0.009459459}
+      pivot: {x: 0.5919811, y: 0.012871287}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: SwallowRun_13
       rect:
         serializedVersion: 2
-        x: 2128
-        y: 816
-        width: 312
-        height: 444
+        x: 2
+        y: 674
+        width: 220
+        height: 200
       alignment: 9
-      pivot: {x: 0.8397436, y: 0.013963964}
+      pivot: {x: 0.4909091, y: 0.0105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: SwallowRun_14
       rect:
         serializedVersion: 2
-        x: 3052
-        y: 372
-        width: 324
-        height: 408
+        x: 444
+        y: 674
+        width: 224
+        height: 192
       alignment: 9
-      pivot: {x: 0.75617284, y: 0.012745098}
+      pivot: {x: 0.49776787, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: SwallowRun_15
       rect:
         serializedVersion: 2
-        x: 3380
-        y: 376
-        width: 424
-        height: 404
+        x: 672
+        y: 674
+        width: 246
+        height: 184
       alignment: 9
-      pivot: {x: 0.5919811, y: 0.012871287}
+      pivot: {x: 0.4593496, y: 0.014130435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: SwallowRun_16
       rect:
         serializedVersion: 2
-        x: 3808
-        y: 380
-        width: 440
-        height: 400
+        x: 1144
+        y: 674
+        width: 280
+        height: 180
       alignment: 9
-      pivot: {x: 0.4909091, y: 0.0105}
+      pivot: {x: 0.4, y: 0.017222222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: SwallowRun_17
       rect:
         serializedVersion: 2
-        x: 4252
-        y: 384
-        width: 448
-        height: 396
+        x: 456
+        y: 878
+        width: 284
+        height: 178
       alignment: 9
-      pivot: {x: 0.484375, y: 0.010606061}
+      pivot: {x: 0.38908452, y: 0.011797753}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: SwallowRun_18
       rect:
         serializedVersion: 2
-        x: 5136
-        y: 396
-        width: 448
-        height: 384
+        x: 744
+        y: 878
+        width: 280
+        height: 176
       alignment: 9
-      pivot: {x: 0.49776787, y: 0.008333334}
+      pivot: {x: 0.3857143, y: 0.011931818}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,120 +546,10 @@ TextureImporter:
       name: SwallowRun_19
       rect:
         serializedVersion: 2
-        x: 5588
-        y: 412
-        width: 492
-        height: 368
-      alignment: 9
-      pivot: {x: 0.4593496, y: 0.014130435}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f38db37fcbd66b4488de95f40605fd17
-      internalID: 861718703
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SwallowRun_20
-      rect:
-        serializedVersion: 2
-        x: 6524
-        y: 420
-        width: 560
-        height: 360
-      alignment: 9
-      pivot: {x: 0.4, y: 0.017222222}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bdc534cf04a5e1f4bb1a39ad650086c4
-      internalID: 510328862
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SwallowRun_21
-      rect:
-        serializedVersion: 2
-        x: 1368
-        y: 8
-        width: 568
-        height: 356
-      alignment: 9
-      pivot: {x: 0.38908452, y: 0.011797753}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 04332742fe2c7844697f9099d06230c3
-      internalID: 1688923644
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SwallowRun_22
-      rect:
-        serializedVersion: 2
-        x: 1940
-        y: 8
-        width: 564
-        height: 356
-      alignment: 9
-      pivot: {x: 0.38652483, y: 0.01741573}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ddb243c070d02b74ab527e0fd22ad6d6
-      internalID: 273479745
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SwallowRun_23
-      rect:
-        serializedVersion: 2
-        x: 2508
-        y: 12
-        width: 560
-        height: 352
-      alignment: 9
-      pivot: {x: 0.3857143, y: 0.011931818}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e0a0666c6660ad3479190cae92ccbc13
-      internalID: -2040623886
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SwallowRun_24
-      rect:
-        serializedVersion: 2
-        x: 3072
-        y: 12
-        width: 552
-        height: 352
+        x: 1028
+        y: 878
+        width: 276
+        height: 176
       alignment: 9
       pivot: {x: 0.38949275, y: 0.014772727}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 24b5ce13095ea1043b4035406e17bf97
-      internalID: -91283621
+      spriteID: e03698ed1e3b0294dab4367f7d7c3f2b
+      internalID: -403512999
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_25
+      name: SwallowRun_20
       rect:
         serializedVersion: 2
-        x: 4064
-        y: 16
-        width: 540
-        height: 348
+        x: 222
+        y: 1062
+        width: 270
+        height: 174
       alignment: 9
       pivot: {x: 0.3962963, y: 0.009195402}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6170302c380e8bc4393b7e9fb39f1e85
-      internalID: 1744061657
+      spriteID: e379c75a6164b5f4084dad7ae585136d
+      internalID: -1361971346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_26
+      name: SwallowRun_21
       rect:
         serializedVersion: 2
-        x: 4608
-        y: 16
-        width: 528
-        height: 348
-      alignment: 9
-      pivot: {x: 0.40151516, y: 0.014942529}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0fd05db60a761154b881d9ff5f64d0ad
-      internalID: -768438678
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SwallowRun_27
-      rect:
-        serializedVersion: 2
-        x: 5524
-        y: 20
-        width: 504
-        height: 344
+        x: 690
+        y: 1062
+        width: 252
+        height: 172
       alignment: 9
       pivot: {x: 0.41666666, y: 0.015116279}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd1e89a7b4b16e44897d54829b276595
-      internalID: -764149762
+      spriteID: 8cc44f92147b73048a62b1b8405d33df
+      internalID: 1678276573
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_28
+      name: SwallowRun_22
       rect:
         serializedVersion: 2
-        x: 6440
-        y: 28
-        width: 452
-        height: 336
+        x: 1152
+        y: 1062
+        width: 226
+        height: 168
       alignment: 9
       pivot: {x: 0.46460176, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 47f737baba3c6c04680d8a0807994a0d
-      internalID: 2024886193
+      spriteID: 2cd359eea37cf494a814290ca34e4382
+      internalID: 310897368
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_29
+      name: SwallowRun_23
       rect:
         serializedVersion: 2
-        x: 6032
-        y: 24
-        width: 404
-        height: 340
+        x: 946
+        y: 1062
+        width: 202
+        height: 170
       alignment: 9
       pivot: {x: 0.5346535, y: 0.015294118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93d97e602e6d0374b94c581de0657efa
-      internalID: -1690228786
+      spriteID: 7486e6d6dcbab2c4a94664145181a0f1
+      internalID: -262925983
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_30
+      name: SwallowRun_24
       rect:
         serializedVersion: 2
-        x: 5140
-        y: 16
-        width: 380
-        height: 348
+        x: 496
+        y: 1062
+        width: 190
+        height: 174
       alignment: 9
       pivot: {x: 0.57631576, y: 0.014942529}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 800e761313c524a45844cd27a6722c56
-      internalID: 1100172266
+      spriteID: cc159e3d15833f74489dadbe496009aa
+      internalID: -1587871011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_31
+      name: SwallowRun_25
       rect:
         serializedVersion: 2
-        x: 3628
-        y: 12
-        width: 432
-        height: 352
+        x: 2
+        y: 1062
+        width: 216
+        height: 176
       alignment: 9
       pivot: {x: 0.49537036, y: 0.009090909}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe51b228d72e38545a96db286f4d506a
-      internalID: -881637135
+      spriteID: 8e61838b13770f14c826c67d873daa71
+      internalID: 1893142381
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_32
+      name: SwallowRun_26
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 460
-        height: 360
-      alignment: 9
-      pivot: {x: 0.45217392, y: 0.008888889}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b1650486b255b804e9dccbed1cc4db84
-      internalID: 1556780147
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SwallowRun_33
-      rect:
-        serializedVersion: 2
-        x: 468
-        y: 4
-        width: 448
-        height: 360
+        x: 2
+        y: 878
+        width: 224
+        height: 180
       alignment: 9
       pivot: {x: 0.4799107, y: 0.017222222}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 822c5b6aaf0701b4eb4caceaea9859f0
-      internalID: -536891190
+      spriteID: 3010bb6e62501c14e98885259e2ff95f
+      internalID: 864036126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_34
+      name: SwallowRun_27
       rect:
         serializedVersion: 2
-        x: 920
-        y: 4
-        width: 444
-        height: 360
+        x: 230
+        y: 878
+        width: 222
+        height: 180
       alignment: 9
       pivot: {x: 0.5112613, y: 0.017222222}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1bdbc695724087943a01228ad0bb1258
-      internalID: 927533808
+      spriteID: 62586acddfea73745a3f28720b1ecdb4
+      internalID: 1599037210
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_35
+      name: SwallowRun_28
       rect:
         serializedVersion: 2
-        x: 6084
-        y: 412
-        width: 436
-        height: 368
+        x: 922
+        y: 674
+        width: 218
+        height: 184
       alignment: 9
       pivot: {x: 0.5275229, y: 0.008695652}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ebb06ea8aaeb99d4f87e5cad7b0ada7f
-      internalID: -644084800
+      spriteID: a135af064da70c04f95d6871126150c9
+      internalID: -939784004
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_36
+      name: SwallowRun_29
       rect:
         serializedVersion: 2
-        x: 4704
-        y: 388
-        width: 428
-        height: 392
+        x: 226
+        y: 674
+        width: 214
+        height: 196
       alignment: 9
       pivot: {x: 0.53504676, y: 0.008163265}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f7cbdbf8bc3e7b7468274cd7a7ab1f69
-      internalID: 1323278012
+      spriteID: 37a26931a235d7845924664080eb005d
+      internalID: -1091271212
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_37
+      name: SwallowRun_30
       rect:
         serializedVersion: 2
-        x: 2616
-        y: 368
-        width: 432
-        height: 412
-      alignment: 9
-      pivot: {x: 0.5532407, y: 0.010194175}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e5b4a7f8432b1db40ae7b258034706fd
-      internalID: -2070197806
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SwallowRun_38
-      rect:
-        serializedVersion: 2
-        x: 3744
-        y: 836
-        width: 440
-        height: 424
+        x: 430
+        y: 244
+        width: 220
+        height: 212
       alignment: 9
       pivot: {x: 0.5681818, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 42ce7d3a7426b834793a45fcb74592b9
-      internalID: -366243941
+      spriteID: 581d1d44db5537d4797e8f03533b86c0
+      internalID: -445255894
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_39
+      name: SwallowRun_31
       rect:
         serializedVersion: 2
-        x: 3296
-        y: 828
-        width: 444
-        height: 432
+        x: 2
+        y: 244
+        width: 222
+        height: 216
       alignment: 9
       pivot: {x: 0.5743243, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec2e822d77c554948a1b0374634cc84a
-      internalID: 119665751
+      spriteID: 619bd1cebbf9c244aa1bbd3416ec513a
+      internalID: 1800211502
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_40
+      name: SwallowRun_32
       rect:
         serializedVersion: 2
-        x: 2444
-        y: 816
-        width: 448
-        height: 444
+        x: 662
+        y: 2
+        width: 224
+        height: 222
       alignment: 9
       pivot: {x: 0.578125, y: 0.0072072074}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8946d8c61a271bf4c9678b0ea1fed68d
-      internalID: 790331423
+      spriteID: aeb995967cd244e448f276367414cff8
+      internalID: -16278426
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_41
+      name: SwallowRun_33
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 800
-        width: 448
-        height: 460
-      alignment: 9
-      pivot: {x: 0.58928573, y: 0.0134782605}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7009dccc24c7bd14c8bd215a60f54c66
-      internalID: -605722445
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SwallowRun_42
-      rect:
-        serializedVersion: 2
-        x: 856
-        y: 792
-        width: 452
-        height: 468
+        x: 432
+        y: 2
+        width: 226
+        height: 234
       alignment: 9
       pivot: {x: 0.59513277, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1051,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d085158f4153fd429050dee9c550d95
-      internalID: -1131455184
+      spriteID: 7d3d8a8a23b26334f9036bc38ee9bc14
+      internalID: 212678970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SwallowRun_43
+      name: SwallowRun_34
       rect:
         serializedVersion: 2
-        x: 404
-        y: 788
-        width: 448
-        height: 472
+        x: 204
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.609375, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,8 +888,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 977d7e26a1c072c4a863b73c1d71f35d
-      internalID: 1266122036
+      spriteID: ceec37f18b88d3b40a8e51daebc54ac4
+      internalID: -1309711238
       vertices: []
       indices: 
       edges: []
@@ -1112,31 +927,22 @@ TextureImporter:
       SwallowRun_16: 1568656019
       SwallowRun_17: -815267255
       SwallowRun_18: 1510685678
-      SwallowRun_19: 861718703
-      SwallowRun_20: 510328862
-      SwallowRun_21: 1688923644
-      SwallowRun_22: 273479745
-      SwallowRun_23: -2040623886
-      SwallowRun_24: -91283621
-      SwallowRun_25: 1744061657
-      SwallowRun_26: -768438678
-      SwallowRun_27: -764149762
-      SwallowRun_28: 2024886193
-      SwallowRun_29: -1690228786
-      SwallowRun_30: 1100172266
-      SwallowRun_31: -881637135
-      SwallowRun_32: 1556780147
-      SwallowRun_33: -536891190
-      SwallowRun_34: 927533808
-      SwallowRun_35: -644084800
-      SwallowRun_36: 1323278012
-      SwallowRun_37: -2070197806
-      SwallowRun_38: -366243941
-      SwallowRun_39: 119665751
-      SwallowRun_40: 790331423
-      SwallowRun_41: -605722445
-      SwallowRun_42: -1131455184
-      SwallowRun_43: 1266122036
+      SwallowRun_19: -403512999
+      SwallowRun_20: -1361971346
+      SwallowRun_21: 1678276573
+      SwallowRun_22: 310897368
+      SwallowRun_23: -262925983
+      SwallowRun_24: -1587871011
+      SwallowRun_25: 1893142381
+      SwallowRun_26: 864036126
+      SwallowRun_27: 1599037210
+      SwallowRun_28: -939784004
+      SwallowRun_29: -1091271212
+      SwallowRun_30: -445255894
+      SwallowRun_31: 1800211502
+      SwallowRun_32: -16278426
+      SwallowRun_33: 212678970
+      SwallowRun_34: -1309711238
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.counterReap_00
       rect:
         serializedVersion: 2
-        x: 404
-        y: 2608
-        width: 400
-        height: 532
+        x: 204
+        y: 2
+        width: 200
+        height: 266
       alignment: 9
       pivot: {x: 0.615, y: 0.009962406}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.counterReap_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2584
-        width: 396
-        height: 556
+        x: 2
+        y: 2
+        width: 198
+        height: 278
       alignment: 9
       pivot: {x: 0.60353535, y: 0.011330935}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.counterReap_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1636
-        width: 532
-        height: 428
+        x: 2
+        y: 284
+        width: 266
+        height: 214
       alignment: 9
       pivot: {x: 0.4473684, y: 0.0077102804}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: chain.counterReap_03
       rect:
         serializedVersion: 2
-        x: 540
-        y: 1636
-        width: 528
-        height: 428
+        x: 272
+        y: 284
+        width: 264
+        height: 214
       alignment: 9
-      pivot: {x: 0.44507575, y: 0.0077102804}
+      pivot: {x: 0.4431818, y: 0.014719626}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: chain.counterReap_04
       rect:
         serializedVersion: 2
-        x: 1072
-        y: 1636
-        width: 528
-        height: 428
+        x: 774
+        y: 284
+        width: 264
+        height: 210
       alignment: 9
-      pivot: {x: 0.4431818, y: 0.014719626}
+      pivot: {x: 0.4469697, y: 0.007857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: chain.counterReap_05
       rect:
         serializedVersion: 2
-        x: 468
-        y: 1212
-        width: 528
-        height: 420
+        x: 1290
+        y: 284
+        width: 268
+        height: 206
       alignment: 9
-      pivot: {x: 0.4469697, y: 0.007857143}
+      pivot: {x: 0.44402984, y: 0.012864077}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: chain.counterReap_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 788
-        width: 536
-        height: 412
+        x: 2
+        y: 502
+        width: 268
+        height: 202
       alignment: 9
-      pivot: {x: 0.44402984, y: 0.012864077}
+      pivot: {x: 0.4402985, y: 0.01559406}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: chain.counterReap_07
       rect:
         serializedVersion: 2
-        x: 544
-        y: 796
-        width: 536
-        height: 404
+        x: 274
+        y: 502
+        width: 266
+        height: 196
       alignment: 9
-      pivot: {x: 0.4402985, y: 0.01559406}
+      pivot: {x: 0.42857143, y: 0.010969387}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: chain.counterReap_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 392
-        width: 532
-        height: 392
+        x: 804
+        y: 502
+        width: 258
+        height: 192
       alignment: 9
-      pivot: {x: 0.42857143, y: 0.010969387}
+      pivot: {x: 0.4127907, y: 0.00859375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: chain.counterReap_09
       rect:
         serializedVersion: 2
-        x: 540
-        y: 396
-        width: 524
-        height: 388
+        x: 1066
+        y: 502
+        width: 254
+        height: 192
       alignment: 9
-      pivot: {x: 0.41984734, y: 0.011082474}
+      pivot: {x: 0.40944883, y: 0.013802083}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,54 +348,10 @@ TextureImporter:
       name: chain.counterReap_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 516
-        height: 384
-      alignment: 9
-      pivot: {x: 0.4127907, y: 0.00859375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2f2b4cca4c180a143bd9ba1b0a6a59ff
-      internalID: -2120335903
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.counterReap_11
-      rect:
-        serializedVersion: 2
-        x: 524
-        y: 4
-        width: 508
-        height: 384
-      alignment: 9
-      pivot: {x: 0.40944883, y: 0.013802083}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 23a28f89afbec2649bea3feb0a1a238a
-      internalID: -1936150187
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.counterReap_12
-      rect:
-        serializedVersion: 2
-        x: 1036
-        y: 4
-        width: 504
-        height: 384
+        x: 1324
+        y: 502
+        width: 252
+        height: 192
       alignment: 9
       pivot: {x: 0.40674603, y: 0.01640625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f11220edef7f604429649dbae690c1a5
-      internalID: -1551360591
+      spriteID: d3f5634cb195e4d448005ccee96d6364
+      internalID: -340665064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.counterReap_13
+      name: chain.counterReap_11
       rect:
         serializedVersion: 2
-        x: 1068
-        y: 396
-        width: 512
-        height: 388
+        x: 544
+        y: 502
+        width: 256
+        height: 194
       alignment: 9
       pivot: {x: 0.40234375, y: 0.013659794}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a349a5245cca5e409254dba27f6e3c7
-      internalID: -1264755291
+      spriteID: 585f370c3d6b600469869164751e4b37
+      internalID: -1694279525
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.counterReap_14
+      name: chain.counterReap_12
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 800
-        width: 496
-        height: 400
-      alignment: 9
-      pivot: {x: 0.4173387, y: 0.01075}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b5503ebe1e4e63d46bc38acaffc92ea9
-      internalID: 483441647
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.counterReap_15
-      rect:
-        serializedVersion: 2
-        x: 1000
-        y: 1216
-        width: 488
-        height: 416
+        x: 1042
+        y: 284
+        width: 244
+        height: 208
       alignment: 9
       pivot: {x: 0.4487705, y: 0.012740385}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69ec6039b5c6b2f4991dd5f4d06e334d
-      internalID: 1113415989
+      spriteID: 40d663a2c2cfdd24899c4c96a5e59426
+      internalID: 1642100602
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.counterReap_16
+      name: chain.counterReap_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1204
-        width: 460
-        height: 428
+        x: 540
+        y: 284
+        width: 230
+        height: 214
       alignment: 9
       pivot: {x: 0.49347827, y: 0.014719626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe57e2d70444fa64c99d3745c14dea1c
-      internalID: -611557821
+      spriteID: ae10554f270e17345af2d233809fe5e1
+      internalID: -519657991
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.counterReap_17
+      name: chain.counterReap_14
       rect:
         serializedVersion: 2
-        x: 1240
-        y: 2140
-        width: 392
-        height: 440
+        x: 1244
+        y: 2
+        width: 196
+        height: 220
       alignment: 9
       pivot: {x: 0.5969388, y: 0.009772727}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 26d814434b9c7c9489403eda62eaf06e
-      internalID: 190992816
+      spriteID: e370c7d004f11c349ae216d4bde4d0e2
+      internalID: -1722338432
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.counterReap_18
+      name: chain.counterReap_15
       rect:
         serializedVersion: 2
-        x: 828
-        y: 2100
-        width: 408
-        height: 480
+        x: 1036
+        y: 2
+        width: 204
+        height: 240
       alignment: 9
       pivot: {x: 0.59313726, y: 0.013125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b06dc4b1e0188164d9bab74fb7adca16
-      internalID: 686292651
+      spriteID: 8a18e20c85493774f84ce0a2f01031c5
+      internalID: -1535358436
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.counterReap_19
+      name: chain.counterReap_16
       rect:
         serializedVersion: 2
-        x: 416
-        y: 2076
-        width: 408
-        height: 504
+        x: 828
+        y: 2
+        width: 204
+        height: 252
       alignment: 9
       pivot: {x: 0.6004902, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cbef1ebe994434546ad2ca1c093b610e
-      internalID: -964289829
+      spriteID: d9946a04ca2468d4eb9d46ce35cdca05
+      internalID: -1439875088
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.counterReap_20
+      name: chain.counterReap_17
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2068
-        width: 408
-        height: 512
-      alignment: 9
-      pivot: {x: 0.6004902, y: 0.008398438}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9021b4b1c83e0fc4eaf17e213c0fedf5
-      internalID: -976698932
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.counterReap_21
-      rect:
-        serializedVersion: 2
-        x: 808
-        y: 2624
-        width: 412
-        height: 516
+        x: 408
+        y: 2
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.5946602, y: 0.006395349}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f3a1fb9711a0f94db8fc2ad771e3614
-      internalID: -499069522
+      spriteID: 04e80034ab1f49943a9bfa6369012ea5
+      internalID: 1228141771
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.counterReap_22
+      name: chain.counterReap_18
       rect:
         serializedVersion: 2
-        x: 1224
-        y: 2624
-        width: 412
-        height: 516
+        x: 618
+        y: 2
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.5970874, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,8 +536,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d22ece447c5667a4595a4b6cdb22980a
-      internalID: -432868614
+      spriteID: a2e8c35d1b6c16a42a267ff38bafadf6
+      internalID: 1294755689
       vertices: []
       indices: 
       edges: []
@@ -641,19 +566,15 @@ TextureImporter:
       chain.counterReap_07: -1802090802
       chain.counterReap_08: 1611133942
       chain.counterReap_09: -2105106286
-      chain.counterReap_10: -2120335903
-      chain.counterReap_11: -1936150187
-      chain.counterReap_12: -1551360591
-      chain.counterReap_13: -1264755291
-      chain.counterReap_14: 483441647
-      chain.counterReap_15: 1113415989
-      chain.counterReap_16: -611557821
-      chain.counterReap_17: 190992816
-      chain.counterReap_18: 686292651
-      chain.counterReap_19: -964289829
-      chain.counterReap_20: -976698932
-      chain.counterReap_21: -499069522
-      chain.counterReap_22: -432868614
+      chain.counterReap_10: -340665064
+      chain.counterReap_11: -1694279525
+      chain.counterReap_12: 1642100602
+      chain.counterReap_13: -519657991
+      chain.counterReap_14: -1722338432
+      chain.counterReap_15: -1535358436
+      chain.counterReap_16: -1439875088
+      chain.counterReap_17: 1228141771
+      chain.counterReap_18: 1294755689
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

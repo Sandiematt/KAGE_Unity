@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: twin.dashThrough_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 436
-        width: 348
-        height: 468
+        x: 2
+        y: 2
+        width: 174
+        height: 234
       alignment: 9
       pivot: {x: 0.6135057, y: 0.007371795}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: twin.dashThrough_01
       rect:
         serializedVersion: 2
-        x: 3420
-        y: 28
-        width: 400
-        height: 404
+        x: 1470
+        y: 240
+        width: 200
+        height: 202
       alignment: 9
       pivot: {x: 0.55125, y: 0.011014852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: twin.dashThrough_02
       rect:
         serializedVersion: 2
-        x: 4688
-        y: 52
-        width: 424
-        height: 380
+        x: 1892
+        y: 240
+        width: 212
+        height: 190
       alignment: 9
       pivot: {x: 0.5294811, y: 0.011710526}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: twin.dashThrough_03
       rect:
         serializedVersion: 2
-        x: 4256
-        y: 44
-        width: 428
-        height: 388
+        x: 1674
+        y: 240
+        width: 214
+        height: 198
       alignment: 9
-      pivot: {x: 0.52453274, y: 0.016623711}
+      pivot: {x: 0.52219623, y: 0.016287878}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: twin.dashThrough_04
       rect:
         serializedVersion: 2
-        x: 3824
-        y: 36
-        width: 428
-        height: 396
+        x: 1254
+        y: 240
+        width: 212
+        height: 210
       alignment: 9
-      pivot: {x: 0.52219623, y: 0.016287878}
+      pivot: {x: 0.5200472, y: 0.015357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: twin.dashThrough_05
       rect:
         serializedVersion: 2
-        x: 1980
-        y: 12
-        width: 424
-        height: 420
+        x: 1748
+        y: 2
+        width: 244
+        height: 216
       alignment: 9
-      pivot: {x: 0.5200472, y: 0.015357143}
+      pivot: {x: 0.43135247, y: 0.007986112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: twin.dashThrough_06
       rect:
         serializedVersion: 2
-        x: 3916
-        y: 472
-        width: 488
-        height: 432
+        x: 2
+        y: 240
+        width: 244
+        height: 214
       alignment: 9
-      pivot: {x: 0.43135247, y: 0.007986112}
+      pivot: {x: 0.42315573, y: 0.015070094}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: twin.dashThrough_07
       rect:
         serializedVersion: 2
-        x: 4848
-        y: 476
-        width: 488
-        height: 428
+        x: 1000
+        y: 240
+        width: 250
+        height: 210
       alignment: 9
-      pivot: {x: 0.42315573, y: 0.015070094}
+      pivot: {x: 0.423, y: 0.01297619}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: twin.dashThrough_08
       rect:
         serializedVersion: 2
-        x: 980
-        y: 8
-        width: 492
-        height: 424
+        x: 744
+        y: 240
+        width: 252
+        height: 210
       alignment: 9
-      pivot: {x: 0.42174795, y: 0.012853773}
+      pivot: {x: 0.42162699, y: 0.008214286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: twin.dashThrough_09
       rect:
         serializedVersion: 2
-        x: 2408
-        y: 12
-        width: 500
-        height: 420
+        x: 490
+        y: 240
+        width: 250
+        height: 212
       alignment: 9
-      pivot: {x: 0.423, y: 0.01297619}
+      pivot: {x: 0.423, y: 0.010495283}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,54 +348,10 @@ TextureImporter:
       name: twin.dashThrough_10
       rect:
         serializedVersion: 2
-        x: 2912
-        y: 12
-        width: 504
-        height: 420
-      alignment: 9
-      pivot: {x: 0.42162699, y: 0.008214286}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 30330f1eafc91ca4bb40492c12ad9a11
-      internalID: 1960031931
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.dashThrough_11
-      rect:
-        serializedVersion: 2
-        x: 1476
-        y: 8
-        width: 500
-        height: 424
-      alignment: 9
-      pivot: {x: 0.423, y: 0.010495283}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5a885389b016f6643aa2ceb5b32672a2
-      internalID: -1568723722
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.dashThrough_12
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 496
-        height: 428
+        x: 1996
+        y: 2
+        width: 248
+        height: 214
       alignment: 9
       pivot: {x: 0.41834676, y: 0.015070094}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 342fb928909ef9a4ea65fc88a6edfff1
-      internalID: 1905888818
+      spriteID: 43ef114f0d4fe7447ac630706948f541
+      internalID: 113627249
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dashThrough_13
+      name: twin.dashThrough_11
       rect:
         serializedVersion: 2
-        x: 504
-        y: 4
-        width: 472
-        height: 428
+        x: 250
+        y: 240
+        width: 236
+        height: 214
       alignment: 9
       pivot: {x: 0.43538135, y: 0.008060748}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,42 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b8afb1c8e83ec240935da9289131844
-      internalID: 590963325
+      spriteID: 7725a77d0999e3d408c5cb3fb06faca2
+      internalID: 1366966616
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dashThrough_14
+      name: twin.dashThrough_12
       rect:
         serializedVersion: 2
-        x: 4408
-        y: 472
-        width: 436
-        height: 432
-      alignment: 9
-      pivot: {x: 0.4690367, y: 0.007986112}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 192111ccf0b4d8f48be2c1482af78e59
-      internalID: -178972600
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.dashThrough_15
-      rect:
-        serializedVersion: 2
-        x: 3484
-        y: 468
-        width: 428
-        height: 436
+        x: 1530
+        y: 2
+        width: 214
+        height: 218
       alignment: 9
       pivot: {x: 0.47313085, y: 0.007912844}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a27c4b024eb9234a9b910fb3d56184f
-      internalID: -540358349
+      spriteID: 2f5a55da8b8f4eb48b48a322c5a083c4
+      internalID: -1761614826
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dashThrough_16
+      name: twin.dashThrough_13
       rect:
         serializedVersion: 2
-        x: 1676
-        y: 464
-        width: 424
-        height: 440
+        x: 1314
+        y: 2
+        width: 212
+        height: 220
       alignment: 9
       pivot: {x: 0.47995284, y: 0.014659091}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e724b06eaa97a4d4a9119cc9f54bd5f4
-      internalID: 1519301713
+      spriteID: 51222329c4caac346afc9a61a553fa7d
+      internalID: -561071543
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dashThrough_17
+      name: twin.dashThrough_14
       rect:
         serializedVersion: 2
-        x: 356
-        y: 440
-        width: 428
-        height: 464
+        x: 402
+        y: 2
+        width: 214
+        height: 232
       alignment: 9
       pivot: {x: 0.49415886, y: 0.013900862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e3c91ad1abd0224f8e8740dce0ad4bf
-      internalID: -1733850411
+      spriteID: c8d7c7cac87e2df40b8fe598890c0d49
+      internalID: 1532478456
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dashThrough_18
+      name: twin.dashThrough_15
       rect:
         serializedVersion: 2
-        x: 788
-        y: 440
-        width: 436
-        height: 464
+        x: 180
+        y: 2
+        width: 218
+        height: 232
       alignment: 9
       pivot: {x: 0.48738533, y: 0.013900862}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b2309c4054411141831f5924a13f765
-      internalID: -1646173485
+      spriteID: ba3c26b29fdf394468e2574a063f3267
+      internalID: 1795778840
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dashThrough_19
+      name: twin.dashThrough_16
       rect:
         serializedVersion: 2
-        x: 1228
-        y: 460
-        width: 444
-        height: 444
+        x: 620
+        y: 2
+        width: 222
+        height: 222
       alignment: 9
       pivot: {x: 0.4695946, y: 0.012274775}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 552af54560775d44ea6c424ebabbe33f
-      internalID: 2041961770
+      spriteID: 2b1d3cdfd9d24464db59477d5ba7c730
+      internalID: 1255355691
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dashThrough_20
+      name: twin.dashThrough_17
       rect:
         serializedVersion: 2
-        x: 2104
-        y: 464
-        width: 448
-        height: 440
-      alignment: 9
-      pivot: {x: 0.4765625, y: 0.007840909}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8e87b9e416dcfa94c816ddcd416afb17
-      internalID: 808488017
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.dashThrough_21
-      rect:
-        serializedVersion: 2
-        x: 2556
-        y: 464
-        width: 456
-        height: 440
+        x: 1082
+        y: 2
+        width: 228
+        height: 220
       alignment: 9
       pivot: {x: 0.48135966, y: 0.012386364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a2055ef5f2e1b2408978f3316ad5c87
-      internalID: -697328171
+      spriteID: b34264d5f394fd34084db2596a45c2e9
+      internalID: 775454310
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dashThrough_22
+      name: twin.dashThrough_18
       rect:
         serializedVersion: 2
-        x: 3016
-        y: 464
-        width: 464
-        height: 440
+        x: 846
+        y: 2
+        width: 232
+        height: 220
       alignment: 9
       pivot: {x: 0.4838362, y: 0.012386364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,8 +536,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64bdeec2c17c7d0488c7202590a9c3da
-      internalID: -1248386445
+      spriteID: 551b406c2a06eb94f980944aae229c85
+      internalID: 588131010
       vertices: []
       indices: 
       edges: []
@@ -641,19 +566,15 @@ TextureImporter:
       twin.dashThrough_07: 604633259
       twin.dashThrough_08: 203410368
       twin.dashThrough_09: 1567609640
-      twin.dashThrough_10: 1960031931
-      twin.dashThrough_11: -1568723722
-      twin.dashThrough_12: 1905888818
-      twin.dashThrough_13: 590963325
-      twin.dashThrough_14: -178972600
-      twin.dashThrough_15: -540358349
-      twin.dashThrough_16: 1519301713
-      twin.dashThrough_17: -1733850411
-      twin.dashThrough_18: -1646173485
-      twin.dashThrough_19: 2041961770
-      twin.dashThrough_20: 808488017
-      twin.dashThrough_21: -697328171
-      twin.dashThrough_22: -1248386445
+      twin.dashThrough_10: 113627249
+      twin.dashThrough_11: 1366966616
+      twin.dashThrough_12: -1761614826
+      twin.dashThrough_13: -561071543
+      twin.dashThrough_14: 1532478456
+      twin.dashThrough_15: 1795778840
+      twin.dashThrough_16: 1255355691
+      twin.dashThrough_17: 775454310
+      twin.dashThrough_18: 588131010
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

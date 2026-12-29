@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: spear.skewer_00
       rect:
         serializedVersion: 2
-        x: 592
-        y: 868
-        width: 452
-        height: 552
+        x: 2
+        y: 360
+        width: 226
+        height: 276
       alignment: 9
       pivot: {x: 0.61946905, y: 0.0059782607}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,12 +150,12 @@ TextureImporter:
       name: spear.skewer_01
       rect:
         serializedVersion: 2
-        x: 3292
-        y: 1468
-        width: 464
-        height: 664
+        x: 470
+        y: 2
+        width: 238
+        height: 348
       alignment: 9
-      pivot: {x: 0.64224136, y: 0.007981928}
+      pivot: {x: 0.6533613, y: 0.009051724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +172,12 @@ TextureImporter:
       name: spear.skewer_02
       rect:
         serializedVersion: 2
-        x: 2812
-        y: 1444
-        width: 476
-        height: 688
+        x: 234
+        y: 2
+        width: 232
+        height: 350
       alignment: 9
-      pivot: {x: 0.64495796, y: 0.00625}
+      pivot: {x: 0.6637931, y: 0.0047142855}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: spear.skewer_03
       rect:
         serializedVersion: 2
-        x: 1856
-        y: 1436
-        width: 476
-        height: 696
+        x: 2
+        y: 2
+        width: 228
+        height: 354
       alignment: 9
-      pivot: {x: 0.6533613, y: 0.009051724}
+      pivot: {x: 0.65570176, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: spear.skewer_04
       rect:
         serializedVersion: 2
-        x: 2336
-        y: 1436
-        width: 472
-        height: 696
+        x: 2
+        y: 874
+        width: 350
+        height: 202
       alignment: 9
-      pivot: {x: 0.65677965, y: 0.0076149427}
+      pivot: {x: 0.30285713, y: 0.008168316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: spear.skewer_05
       rect:
         serializedVersion: 2
-        x: 1388
-        y: 1432
-        width: 464
-        height: 700
+        x: 356
+        y: 874
+        width: 358
+        height: 194
       alignment: 9
-      pivot: {x: 0.6637931, y: 0.0047142855}
+      pivot: {x: 0.25977653, y: 0.016237114}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: spear.skewer_06
       rect:
         serializedVersion: 2
-        x: 464
-        y: 1428
-        width: 460
-        height: 704
+        x: 2
+        y: 1080
+        width: 358
+        height: 194
       alignment: 9
-      pivot: {x: 0.66086954, y: 0.006107955}
+      pivot: {x: 0.25977653, y: 0.016237114}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: spear.skewer_07
       rect:
         serializedVersion: 2
-        x: 928
-        y: 1428
-        width: 456
-        height: 704
+        x: 364
+        y: 1080
+        width: 350
+        height: 194
       alignment: 9
-      pivot: {x: 0.6622807, y: 0.0046875}
+      pivot: {x: 0.26714286, y: 0.016237114}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: spear.skewer_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1424
-        width: 456
-        height: 708
+        x: 282
+        y: 640
+        width: 354
+        height: 204
       alignment: 9
-      pivot: {x: 0.65570176, y: 0.008898305}
+      pivot: {x: 0.2881356, y: 0.012990196}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: spear.skewer_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 832
-        width: 584
-        height: 588
+        x: 2
+        y: 640
+        width: 276
+        height: 230
       alignment: 9
-      pivot: {x: 0.4178082, y: 0.007312925}
+      pivot: {x: 0.48007247, y: 0.009347826}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,318 +348,10 @@ TextureImporter:
       name: spear.skewer_10
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 424
-        width: 700
-        height: 404
-      alignment: 9
-      pivot: {x: 0.30285713, y: 0.008168316}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9889ae63e959f744dbcc529e713542c8
-      internalID: -1641165379
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_11
-      rect:
-        serializedVersion: 2
-        x: 2108
-        y: 432
-        width: 704
-        height: 396
-      alignment: 9
-      pivot: {x: 0.2755682, y: 0.010858586}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3ab837fab92f1c241a9a98af4c820ef6
-      internalID: 2129514221
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_12
-      rect:
-        serializedVersion: 2
-        x: 2816
-        y: 436
-        width: 708
-        height: 392
-      alignment: 9
-      pivot: {x: 0.2641243, y: 0.01607143}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d63bab33b7f5d1a4fa456ad8caa99fb9
-      internalID: -388211443
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_13
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4
-        width: 716
-        height: 388
-      alignment: 9
-      pivot: {x: 0.25977653, y: 0.016237114}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ae32588aff664754ea1ad077828306e1
-      internalID: -1534559037
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_14
-      rect:
-        serializedVersion: 2
-        x: 724
-        y: 4
-        width: 716
-        height: 388
-      alignment: 9
-      pivot: {x: 0.25977653, y: 0.016237114}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6cfa0876ffa0b2e4b95be3a7eb8d0a23
-      internalID: 1124345424
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_15
-      rect:
-        serializedVersion: 2
-        x: 1444
-        y: 4
-        width: 712
-        height: 388
-      alignment: 9
-      pivot: {x: 0.26123595, y: 0.016237114}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b515912404c276a48838ea318e640fe9
-      internalID: -587199625
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_16
-      rect:
-        serializedVersion: 2
-        x: 2864
-        y: 8
-        width: 712
-        height: 384
-      alignment: 9
-      pivot: {x: 0.26123595, y: 0.00859375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d4e16a4250de5a04aaaaf1c02a21aff4
-      internalID: 2000623228
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_17
-      rect:
-        serializedVersion: 2
-        x: 2160
-        y: 4
-        width: 700
-        height: 388
-      alignment: 9
-      pivot: {x: 0.26714286, y: 0.016237114}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c0d18008f6ee74e4087d3f2091bb70e2
-      internalID: -506083342
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_18
-      rect:
-        serializedVersion: 2
-        x: 692
-        y: 420
-        width: 708
-        height: 408
-      alignment: 9
-      pivot: {x: 0.2881356, y: 0.012990196}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b9b820b1107fe384bb33956f9e51f252
-      internalID: 1767806512
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 396
-        width: 684
-        height: 432
-      alignment: 9
-      pivot: {x: 0.33040935, y: 0.009953704}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b33cc3e3d6ba9b7429e89500f70becad
-      internalID: -1327853465
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_20
-      rect:
-        serializedVersion: 2
-        x: 3080
-        y: 976
-        width: 632
-        height: 444
-      alignment: 9
-      pivot: {x: 0.38291138, y: 0.0074324324}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e2c80daf024a254448ed7a8faa2f814b
-      internalID: -11701608
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_21
-      rect:
-        serializedVersion: 2
-        x: 2524
-        y: 960
-        width: 552
-        height: 460
-      alignment: 9
-      pivot: {x: 0.48007247, y: 0.009347826}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: de3d409eba9e7b7478f4dbf56db23a79
-      internalID: -347611825
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_22
-      rect:
-        serializedVersion: 2
-        x: 2028
-        y: 924
-        width: 492
-        height: 496
-      alignment: 9
-      pivot: {x: 0.5406504, y: 0.012701613}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f3ed009681b243142861585677e56529
-      internalID: 399605054
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_23
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 912
-        width: 488
-        height: 508
-      alignment: 9
-      pivot: {x: 0.5532787, y: 0.010433071}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c1ec049e58d5a794bac1fe4b0bcba68d
-      internalID: 1925554774
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spear.skewer_24
-      rect:
-        serializedVersion: 2
-        x: 1048
-        y: 908
-        width: 484
-        height: 512
+        x: 232
+        y: 360
+        width: 242
+        height: 256
       alignment: 9
       pivot: {x: 0.5640496, y: 0.0064453124}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +360,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b5837809f34b214290ce31c6b22b548
-      internalID: -52639731
+      spriteID: 9889ae63e959f744dbcc529e713542c8
+      internalID: -1641165379
       vertices: []
       indices: 
       edges: []
@@ -686,20 +391,6 @@ TextureImporter:
       spear.skewer_08: 717595688
       spear.skewer_09: 59052031
       spear.skewer_10: -1641165379
-      spear.skewer_11: 2129514221
-      spear.skewer_12: -388211443
-      spear.skewer_13: -1534559037
-      spear.skewer_14: 1124345424
-      spear.skewer_15: -587199625
-      spear.skewer_16: 2000623228
-      spear.skewer_17: -506083342
-      spear.skewer_18: 1767806512
-      spear.skewer_19: -1327853465
-      spear.skewer_20: -11701608
-      spear.skewer_21: -347611825
-      spear.skewer_22: 399605054
-      spear.skewer_23: 1925554774
-      spear.skewer_24: -52639731
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

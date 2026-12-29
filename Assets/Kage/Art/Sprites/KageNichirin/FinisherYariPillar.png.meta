@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: FinisherYariPillar_00
       rect:
         serializedVersion: 2
-        x: 3020
-        y: 6560
-        width: 440
-        height: 676
+        x: 440
+        y: 400
+        width: 220
+        height: 338
       alignment: 9
       pivot: {x: 0.57272726, y: 0.0048816567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: FinisherYariPillar_01
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 5292
-        width: 584
-        height: 584
+        x: 1110
+        y: 748
+        width: 292
+        height: 292
       alignment: 9
       pivot: {x: 0.43835616, y: 0.0056506847}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: FinisherYariPillar_02
       rect:
         serializedVersion: 2
-        x: 2028
-        y: 3704
-        width: 692
-        height: 444
+        x: 1674
+        y: 1618
+        width: 328
+        height: 210
       alignment: 9
-      pivot: {x: 0.3800578, y: 0.0074324324}
+      pivot: {x: 0.40091464, y: 0.007857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: FinisherYariPillar_03
       rect:
         serializedVersion: 2
-        x: 696
-        y: 3256
-        width: 656
-        height: 420
+        x: 692
+        y: 1344
+        width: 296
+        height: 248
       alignment: 9
-      pivot: {x: 0.40091464, y: 0.007857143}
+      pivot: {x: 0.4510135, y: 0.008669355}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: FinisherYariPillar_04
       rect:
         serializedVersion: 2
-        x: 3644
-        y: 4204
-        width: 592
-        height: 496
+        x: 1968
+        y: 748
+        width: 254
+        height: 288
       alignment: 9
-      pivot: {x: 0.4510135, y: 0.008669355}
+      pivot: {x: 0.53346455, y: 0.009201389}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: FinisherYariPillar_05
       rect:
         serializedVersion: 2
-        x: 3008
-        y: 5300
-        width: 508
-        height: 576
+        x: 208
+        y: 400
+        width: 228
+        height: 340
       alignment: 9
-      pivot: {x: 0.53346455, y: 0.009201389}
+      pivot: {x: 0.6052632, y: 0.0077941176}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: FinisherYariPillar_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5880
-        width: 456
-        height: 640
+        x: 2370
+        y: 2
+        width: 226
+        height: 354
       alignment: 9
-      pivot: {x: 0.6030702, y: 0.00828125}
+      pivot: {x: 0.6061947, y: 0.004661017}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: FinisherYariPillar_07
       rect:
         serializedVersion: 2
-        x: 2112
-        y: 6556
-        width: 456
-        height: 680
+        x: 1362
+        y: 2
+        width: 222
+        height: 362
       alignment: 9
-      pivot: {x: 0.6052632, y: 0.0077941176}
+      pivot: {x: 0.5923423, y: 0.004558011}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: FinisherYariPillar_08
       rect:
         serializedVersion: 2
-        x: 420
-        y: 6528
-        width: 452
-        height: 708
+        x: 2600
+        y: 2
+        width: 216
+        height: 350
       alignment: 9
-      pivot: {x: 0.6061947, y: 0.004661017}
+      pivot: {x: 0.5833333, y: 0.0047142855}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: FinisherYariPillar_09
       rect:
         serializedVersion: 2
-        x: 2632
-        y: 7300
-        width: 448
-        height: 728
+        x: 882
+        y: 400
+        width: 210
+        height: 332
       alignment: 9
-      pivot: {x: 0.6026786, y: 0.004532967}
+      pivot: {x: 0.5714286, y: 0.0049698795}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: FinisherYariPillar_10
       rect:
         serializedVersion: 2
-        x: 3468
-        y: 7304
-        width: 444
-        height: 724
+        x: 1548
+        y: 400
+        width: 202
+        height: 318
       alignment: 9
-      pivot: {x: 0.5923423, y: 0.004558011}
+      pivot: {x: 0.5470297, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: FinisherYariPillar_11
       rect:
         serializedVersion: 2
-        x: 876
-        y: 6536
-        width: 432
-        height: 700
+        x: 196
+        y: 1056
+        width: 188
+        height: 284
       alignment: 9
-      pivot: {x: 0.5833333, y: 0.0047142855}
+      pivot: {x: 0.4893617, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: FinisherYariPillar_12
       rect:
         serializedVersion: 2
-        x: 3896
-        y: 6572
-        width: 420
-        height: 664
+        x: 956
+        y: 1056
+        width: 182
+        height: 284
       alignment: 9
-      pivot: {x: 0.5714286, y: 0.0049698795}
+      pivot: {x: 0.4697802, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: FinisherYariPillar_13
       rect:
         serializedVersion: 2
-        x: 464
-        y: 5884
-        width: 404
-        height: 636
+        x: 1510
+        y: 1056
+        width: 178
+        height: 284
       alignment: 9
-      pivot: {x: 0.5470297, y: 0.008333334}
+      pivot: {x: 0.45786518, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: FinisherYariPillar_14
       rect:
         serializedVersion: 2
-        x: 4148
-        y: 5916
-        width: 392
-        height: 604
+        x: 1692
+        y: 1056
+        width: 176
+        height: 284
       alignment: 9
-      pivot: {x: 0.5153061, y: 0.010430464}
+      pivot: {x: 0.45170453, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: FinisherYariPillar_15
       rect:
         serializedVersion: 2
-        x: 4872
-        y: 5308
-        width: 376
-        height: 568
+        x: 1142
+        y: 1056
+        width: 180
+        height: 284
       alignment: 9
-      pivot: {x: 0.4893617, y: 0.0058098594}
+      pivot: {x: 0.46388888, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: FinisherYariPillar_16
       rect:
         serializedVersion: 2
-        x: 5252
-        y: 5308
-        width: 364
-        height: 568
+        x: 768
+        y: 1056
+        width: 184
+        height: 284
       alignment: 9
-      pivot: {x: 0.4697802, y: 0.0058098594}
+      pivot: {x: 0.4728261, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: FinisherYariPillar_17
       rect:
         serializedVersion: 2
-        x: 5620
-        y: 5308
-        width: 356
-        height: 568
+        x: 388
+        y: 1056
+        width: 186
+        height: 284
       alignment: 9
-      pivot: {x: 0.45786518, y: 0.0058098594}
+      pivot: {x: 0.48387095, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: FinisherYariPillar_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4704
-        width: 352
-        height: 568
+        x: 2
+        y: 1056
+        width: 190
+        height: 284
       alignment: 9
-      pivot: {x: 0.45170453, y: 0.0058098594}
+      pivot: {x: 0.49210528, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +546,12 @@ TextureImporter:
       name: FinisherYariPillar_19
       rect:
         serializedVersion: 2
-        x: 360
-        y: 4704
-        width: 356
-        height: 568
+        x: 2
+        y: 748
+        width: 192
+        height: 304
       alignment: 9
-      pivot: {x: 0.4550562, y: 0.0058098594}
+      pivot: {x: 0.6640625, y: 0.008717106}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +568,12 @@ TextureImporter:
       name: FinisherYariPillar_20
       rect:
         serializedVersion: 2
-        x: 720
-        y: 4704
-        width: 360
-        height: 568
+        x: 1810
+        y: 748
+        width: 154
+        height: 290
       alignment: 9
-      pivot: {x: 0.46388888, y: 0.0058098594}
+      pivot: {x: 0.7564935, y: 0.005689655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +590,12 @@ TextureImporter:
       name: FinisherYariPillar_21
       rect:
         serializedVersion: 2
-        x: 1084
-        y: 4704
-        width: 368
-        height: 568
+        x: 2772
+        y: 1344
+        width: 188
+        height: 216
       alignment: 9
-      pivot: {x: 0.4728261, y: 0.0058098594}
+      pivot: {x: 0.62234044, y: 0.007638889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +612,12 @@ TextureImporter:
       name: FinisherYariPillar_22
       rect:
         serializedVersion: 2
-        x: 1456
-        y: 4704
-        width: 372
-        height: 568
+        x: 194
+        y: 1618
+        width: 214
+        height: 214
       alignment: 9
-      pivot: {x: 0.48387095, y: 0.0058098594}
+      pivot: {x: 0.6051402, y: 0.0077102804}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +634,12 @@ TextureImporter:
       name: FinisherYariPillar_23
       rect:
         serializedVersion: 2
-        x: 1832
-        y: 4704
-        width: 376
-        height: 568
+        x: 2526
+        y: 1344
+        width: 242
+        height: 216
       alignment: 9
-      pivot: {x: 0.4893617, y: 0.0058098594}
+      pivot: {x: 0.59090906, y: 0.007638889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +656,12 @@ TextureImporter:
       name: FinisherYariPillar_24
       rect:
         serializedVersion: 2
-        x: 2212
-        y: 4704
-        width: 380
-        height: 568
+        x: 1178
+        y: 2046
+        width: 284
+        height: 194
       alignment: 9
-      pivot: {x: 0.49210528, y: 0.0058098594}
+      pivot: {x: 0.55985916, y: 0.008505154}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +678,12 @@ TextureImporter:
       name: FinisherYariPillar_25
       rect:
         serializedVersion: 2
-        x: 3760
-        y: 5912
-        width: 384
-        height: 608
+        x: 2378
+        y: 2246
+        width: 286
+        height: 180
       alignment: 9
-      pivot: {x: 0.6640625, y: 0.008717106}
+      pivot: {x: 0.55944055, y: 0.0175}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +700,12 @@ TextureImporter:
       name: FinisherYariPillar_26
       rect:
         serializedVersion: 2
-        x: 2696
-        y: 5296
-        width: 308
-        height: 580
+        x: 190
+        y: 2792
+        width: 282
+        height: 150
       alignment: 9
-      pivot: {x: 0.7564935, y: 0.005689655}
+      pivot: {x: 0.55496454, y: 0.017666666}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +722,12 @@ TextureImporter:
       name: FinisherYariPillar_27
       rect:
         serializedVersion: 2
-        x: 3416
-        y: 3712
-        width: 364
-        height: 436
+        x: 2
+        y: 2948
+        width: 282
+        height: 88
       alignment: 9
-      pivot: {x: 0.5824176, y: 0.009862386}
+      pivot: {x: 0.54964536, y: 0.013068181}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +744,12 @@ TextureImporter:
       name: FinisherYariPillar_28
       rect:
         serializedVersion: 2
-        x: 3784
-        y: 3716
-        width: 376
-        height: 432
+        x: 288
+        y: 2948
+        width: 270
+        height: 88
       alignment: 9
-      pivot: {x: 0.62234044, y: 0.007638889}
+      pivot: {x: 0.5888889, y: 0.030113636}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +766,12 @@ TextureImporter:
       name: FinisherYariPillar_29
       rect:
         serializedVersion: 2
-        x: 5032
-        y: 3720
-        width: 428
-        height: 428
+        x: 2688
+        y: 2948
+        width: 240
+        height: 86
       alignment: 9
-      pivot: {x: 0.6051402, y: 0.0077102804}
+      pivot: {x: 0.66041666, y: 0.013372093}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +788,12 @@ TextureImporter:
       name: FinisherYariPillar_30
       rect:
         serializedVersion: 2
-        x: 4164
-        y: 3716
-        width: 484
-        height: 432
+        x: 806
+        y: 2948
+        width: 228
+        height: 88
       alignment: 9
-      pivot: {x: 0.59090906, y: 0.007638889}
+      pivot: {x: 0.6798246, y: 0.030113636}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +810,12 @@ TextureImporter:
       name: FinisherYariPillar_31
       rect:
         serializedVersion: 2
-        x: 4056
-        y: 3260
-        width: 540
-        height: 416
+        x: 1494
+        y: 2948
+        width: 186
+        height: 88
       alignment: 9
-      pivot: {x: 0.5685185, y: 0.010336539}
+      pivot: {x: 0.60215056, y: 0.030113636}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +832,12 @@ TextureImporter:
       name: FinisherYariPillar_32
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2052
-        width: 568
-        height: 388
+        x: 584
+        y: 3040
+        width: 184
+        height: 84
       alignment: 9
-      pivot: {x: 0.55985916, y: 0.008505154}
+      pivot: {x: 0.6494565, y: 0.025595238}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -841,12 +854,12 @@ TextureImporter:
       name: FinisherYariPillar_33
       rect:
         serializedVersion: 2
-        x: 4116
-        y: 1688
-        width: 572
-        height: 360
+        x: 1136
+        y: 3040
+        width: 206
+        height: 82
       alignment: 9
-      pivot: {x: 0.55944055, y: 0.0175}
+      pivot: {x: 0.6286408, y: 0.026219511}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -863,12 +876,12 @@ TextureImporter:
       name: FinisherYariPillar_34
       rect:
         serializedVersion: 2
-        x: 2664
-        y: 668
-        width: 564
-        height: 300
+        x: 960
+        y: 3040
+        width: 172
+        height: 84
       alignment: 9
-      pivot: {x: 0.55496454, y: 0.017666666}
+      pivot: {x: 0.54651165, y: 0.0375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -885,12 +898,12 @@ TextureImporter:
       name: FinisherYariPillar_35
       rect:
         serializedVersion: 2
-        x: 3640
-        y: 408
-        width: 560
-        height: 240
+        x: 1936
+        y: 3040
+        width: 138
+        height: 82
       alignment: 9
-      pivot: {x: 0.5517857, y: 0.022083333}
+      pivot: {x: 0.5326087, y: 0.032317072}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -907,12 +920,12 @@ TextureImporter:
       name: FinisherYariPillar_36
       rect:
         serializedVersion: 2
-        x: 4204
-        y: 472
-        width: 564
-        height: 176
+        x: 2078
+        y: 3040
+        width: 116
+        height: 82
       alignment: 9
-      pivot: {x: 0.54964536, y: 0.013068181}
+      pivot: {x: 0.6336207, y: 0.02012195}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -929,12 +942,12 @@ TextureImporter:
       name: FinisherYariPillar_37
       rect:
         serializedVersion: 2
-        x: 4772
-        y: 472
-        width: 540
-        height: 176
+        x: 1038
+        y: 2948
+        width: 228
+        height: 88
       alignment: 9
-      pivot: {x: 0.5888889, y: 0.030113636}
+      pivot: {x: 0.52412283, y: 0.02443182}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -951,12 +964,12 @@ TextureImporter:
       name: FinisherYariPillar_38
       rect:
         serializedVersion: 2
-        x: 3428
-        y: 180
-        width: 480
-        height: 172
+        x: 2158
+        y: 2948
+        width: 280
+        height: 86
       alignment: 9
-      pivot: {x: 0.66041666, y: 0.013372093}
+      pivot: {x: 0.54464287, y: 0.025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -973,12 +986,12 @@ TextureImporter:
       name: FinisherYariPillar_39
       rect:
         serializedVersion: 2
-        x: 5316
-        y: 472
-        width: 456
-        height: 176
+        x: 2
+        y: 3040
+        width: 308
+        height: 84
       alignment: 9
-      pivot: {x: 0.6798246, y: 0.030113636}
+      pivot: {x: 0.5827922, y: 0.019642858}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -995,12 +1008,12 @@ TextureImporter:
       name: FinisherYariPillar_40
       rect:
         serializedVersion: 2
-        x: 4
-        y: 176
-        width: 420
-        height: 176
+        x: 314
+        y: 3040
+        width: 266
+        height: 84
       alignment: 9
-      pivot: {x: 0.64761907, y: 0.013068181}
+      pivot: {x: 0.6898496, y: 0.025595238}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1017,12 +1030,12 @@ TextureImporter:
       name: FinisherYariPillar_41
       rect:
         serializedVersion: 2
-        x: 428
-        y: 176
-        width: 372
-        height: 176
+        x: 2442
+        y: 2948
+        width: 242
+        height: 86
       alignment: 9
-      pivot: {x: 0.60215056, y: 0.030113636}
+      pivot: {x: 0.7004132, y: 0.030813953}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1039,12 +1052,12 @@ TextureImporter:
       name: FinisherYariPillar_42
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 368
-        height: 168
+        x: 1270
+        y: 2948
+        width: 220
+        height: 88
       alignment: 9
-      pivot: {x: 0.6494565, y: 0.025595238}
+      pivot: {x: 0.66818184, y: 0.02443182}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1061,12 +1074,12 @@ TextureImporter:
       name: FinisherYariPillar_43
       rect:
         serializedVersion: 2
-        x: 2852
-        y: 8
-        width: 412
-        height: 164
+        x: 772
+        y: 3040
+        width: 184
+        height: 84
       alignment: 9
-      pivot: {x: 0.6286408, y: 0.026219511}
+      pivot: {x: 0.6494565, y: 0.025595238}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1083,12 +1096,12 @@ TextureImporter:
       name: FinisherYariPillar_44
       rect:
         serializedVersion: 2
-        x: 3268
-        y: 8
-        width: 400
-        height: 164
+        x: 1346
+        y: 3040
+        width: 206
+        height: 82
       alignment: 9
-      pivot: {x: 0.5925, y: 0.026219511}
+      pivot: {x: 0.6286408, y: 0.026219511}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1105,12 +1118,12 @@ TextureImporter:
       name: FinisherYariPillar_45
       rect:
         serializedVersion: 2
-        x: 376
-        y: 4
-        width: 344
-        height: 168
+        x: 1556
+        y: 3040
+        width: 200
+        height: 82
       alignment: 9
-      pivot: {x: 0.54651165, y: 0.0375}
+      pivot: {x: 0.5925, y: 0.026219511}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1127,12 +1140,12 @@ TextureImporter:
       name: FinisherYariPillar_46
       rect:
         serializedVersion: 2
-        x: 3672
-        y: 8
-        width: 276
-        height: 164
+        x: 1760
+        y: 3040
+        width: 172
+        height: 82
       alignment: 9
-      pivot: {x: 0.5326087, y: 0.032317072}
+      pivot: {x: 0.54651165, y: 0.032317072}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1149,10 +1162,10 @@ TextureImporter:
       name: FinisherYariPillar_47
       rect:
         serializedVersion: 2
-        x: 3952
-        y: 8
-        width: 232
-        height: 164
+        x: 2198
+        y: 3040
+        width: 116
+        height: 82
       alignment: 9
       pivot: {x: 0.6336207, y: 0.02012195}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1171,12 +1184,12 @@ TextureImporter:
       name: FinisherYariPillar_48
       rect:
         serializedVersion: 2
-        x: 804
-        y: 176
-        width: 312
-        height: 176
+        x: 1684
+        y: 2948
+        width: 172
+        height: 88
       alignment: 9
-      pivot: {x: 0.5576923, y: 0.02443182}
+      pivot: {x: 0.59011626, y: 0.02443182}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1193,12 +1206,12 @@ TextureImporter:
       name: FinisherYariPillar_49
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 176
-        width: 456
-        height: 176
+        x: 562
+        y: 2948
+        width: 240
+        height: 88
       alignment: 9
-      pivot: {x: 0.52412283, y: 0.02443182}
+      pivot: {x: 0.5541667, y: 0.013068181}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1215,12 +1228,12 @@ TextureImporter:
       name: FinisherYariPillar_50
       rect:
         serializedVersion: 2
-        x: 3912
-        y: 180
-        width: 560
-        height: 172
+        x: 1860
+        y: 2948
+        width: 294
+        height: 86
       alignment: 9
-      pivot: {x: 0.54464287, y: 0.025}
+      pivot: {x: 0.5697279, y: 0.013372093}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1237,12 +1250,12 @@ TextureImporter:
       name: FinisherYariPillar_51
       rect:
         serializedVersion: 2
-        x: 724
-        y: 4
-        width: 616
-        height: 168
+        x: 2580
+        y: 2792
+        width: 286
+        height: 132
       alignment: 9
-      pivot: {x: 0.5827922, y: 0.019642858}
+      pivot: {x: 0.5944056, y: 0.023863636}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1259,12 +1272,12 @@ TextureImporter:
       name: FinisherYariPillar_52
       rect:
         serializedVersion: 2
-        x: 1344
-        y: 4
-        width: 596
-        height: 168
+        x: 626
+        y: 2442
+        width: 256
+        height: 172
       alignment: 9
-      pivot: {x: 0.6291946, y: 0.025595238}
+      pivot: {x: 0.6269531, y: 0.009593023}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1281,12 +1294,12 @@ TextureImporter:
       name: FinisherYariPillar_53
       rect:
         serializedVersion: 2
-        x: 1944
-        y: 4
-        width: 532
-        height: 168
+        x: 886
+        y: 2442
+        width: 240
+        height: 172
       alignment: 9
-      pivot: {x: 0.6898496, y: 0.025595238}
+      pivot: {x: 0.60833335, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1303,12 +1316,12 @@ TextureImporter:
       name: FinisherYariPillar_54
       rect:
         serializedVersion: 2
-        x: 4476
-        y: 180
-        width: 484
-        height: 172
+        x: 2156
+        y: 2246
+        width: 218
+        height: 182
       alignment: 9
-      pivot: {x: 0.7004132, y: 0.030813953}
+      pivot: {x: 0.58715594, y: 0.009065934}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1325,12 +1338,12 @@ TextureImporter:
       name: FinisherYariPillar_55
       rect:
         serializedVersion: 2
-        x: 1580
-        y: 176
-        width: 440
-        height: 176
+        x: 1466
+        y: 2046
+        width: 192
+        height: 194
       alignment: 9
-      pivot: {x: 0.66818184, y: 0.02443182}
+      pivot: {x: 0.5520833, y: 0.011082474}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1347,12 +1360,12 @@ TextureImporter:
       name: FinisherYariPillar_56
       rect:
         serializedVersion: 2
-        x: 4964
-        y: 180
-        width: 388
-        height: 172
+        x: 1236
+        y: 2246
+        width: 156
+        height: 190
       alignment: 9
-      pivot: {x: 0.61340207, y: 0.019186046}
+      pivot: {x: 0.42948717, y: 0.013947369}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1369,12 +1382,12 @@ TextureImporter:
       name: FinisherYariPillar_57
       rect:
         serializedVersion: 2
-        x: 2480
-        y: 4
-        width: 368
-        height: 168
+        x: 2
+        y: 2442
+        width: 152
+        height: 178
       alignment: 9
-      pivot: {x: 0.6494565, y: 0.025595238}
+      pivot: {x: 0.41118422, y: 0.009269663}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1391,12 +1404,12 @@ TextureImporter:
       name: FinisherYariPillar_58
       rect:
         serializedVersion: 2
-        x: 4188
-        y: 8
-        width: 412
-        height: 164
+        x: 2192
+        y: 2624
+        width: 150
+        height: 158
       alignment: 9
-      pivot: {x: 0.6286408, y: 0.026219511}
+      pivot: {x: 0.44, y: 0.013607595}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1413,12 +1426,12 @@ TextureImporter:
       name: FinisherYariPillar_59
       rect:
         serializedVersion: 2
-        x: 4604
-        y: 8
-        width: 400
-        height: 164
+        x: 2032
+        y: 2624
+        width: 156
+        height: 158
       alignment: 9
-      pivot: {x: 0.5925, y: 0.026219511}
+      pivot: {x: 0.4679487, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1435,12 +1448,12 @@ TextureImporter:
       name: FinisherYariPillar_60
       rect:
         serializedVersion: 2
-        x: 5008
-        y: 8
-        width: 344
-        height: 164
+        x: 1864
+        y: 2624
+        width: 164
+        height: 158
       alignment: 9
-      pivot: {x: 0.54651165, y: 0.032317072}
+      pivot: {x: 0.5, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1457,12 +1470,12 @@ TextureImporter:
       name: FinisherYariPillar_61
       rect:
         serializedVersion: 2
-        x: 5592
-        y: 12
-        width: 276
-        height: 160
+        x: 1688
+        y: 2624
+        width: 172
+        height: 158
       alignment: 9
-      pivot: {x: 0.5326087, y: 0.026875}
+      pivot: {x: 0.5232558, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1479,12 +1492,12 @@ TextureImporter:
       name: FinisherYariPillar_62
       rect:
         serializedVersion: 2
-        x: 5356
-        y: 8
-        width: 232
-        height: 164
+        x: 1142
+        y: 2624
+        width: 180
+        height: 158
       alignment: 9
-      pivot: {x: 0.6336207, y: 0.02012195}
+      pivot: {x: 0.5361111, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1501,12 +1514,12 @@ TextureImporter:
       name: FinisherYariPillar_63
       rect:
         serializedVersion: 2
-        x: 2024
-        y: 176
-        width: 344
-        height: 176
+        x: 1326
+        y: 2624
+        width: 178
+        height: 158
       alignment: 9
-      pivot: {x: 0.59011626, y: 0.02443182}
+      pivot: {x: 0.53089887, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1523,12 +1536,12 @@ TextureImporter:
       name: FinisherYariPillar_64
       rect:
         serializedVersion: 2
-        x: 2372
-        y: 176
-        width: 480
-        height: 176
+        x: 1508
+        y: 2624
+        width: 176
+        height: 158
       alignment: 9
-      pivot: {x: 0.5541667, y: 0.013068181}
+      pivot: {x: 0.5198864, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1545,12 +1558,12 @@ TextureImporter:
       name: FinisherYariPillar_65
       rect:
         serializedVersion: 2
-        x: 2856
-        y: 176
-        width: 568
-        height: 176
+        x: 2346
+        y: 2624
+        width: 178
+        height: 156
       alignment: 9
-      pivot: {x: 0.5492958, y: 0.02443182}
+      pivot: {x: 0.50842696, y: 0.010576923}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1567,12 +1580,12 @@ TextureImporter:
       name: FinisherYariPillar_66
       rect:
         serializedVersion: 2
-        x: 5356
-        y: 180
-        width: 588
-        height: 172
+        x: 2
+        y: 2792
+        width: 184
+        height: 152
       alignment: 9
-      pivot: {x: 0.5697279, y: 0.013372093}
+      pivot: {x: 0.5027174, y: 0.010855263}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1589,12 +1602,12 @@ TextureImporter:
       name: FinisherYariPillar_67
       rect:
         serializedVersion: 2
-        x: 3064
-        y: 384
-        width: 572
-        height: 264
+        x: 158
+        y: 2442
+        width: 190
+        height: 174
       alignment: 9
-      pivot: {x: 0.5944056, y: 0.023863636}
+      pivot: {x: 0.50526315, y: 0.0152298855}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1611,12 +1624,12 @@ TextureImporter:
       name: FinisherYariPillar_68
       rect:
         serializedVersion: 2
-        x: 5180
-        y: 1332
-        width: 532
-        height: 332
+        x: 758
+        y: 2624
+        width: 194
+        height: 158
       alignment: 9
-      pivot: {x: 0.62969923, y: 0.015963856}
+      pivot: {x: 0.5154639, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1633,12 +1646,12 @@ TextureImporter:
       name: FinisherYariPillar_69
       rect:
         serializedVersion: 2
-        x: 1244
-        y: 1320
-        width: 512
-        height: 344
+        x: 2148
+        y: 2792
+        width: 206
+        height: 144
       alignment: 9
-      pivot: {x: 0.6269531, y: 0.009593023}
+      pivot: {x: 0.5873786, y: 0.021875}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1655,12 +1668,12 @@ TextureImporter:
       name: FinisherYariPillar_70
       rect:
         serializedVersion: 2
-        x: 1760
-        y: 1320
-        width: 480
-        height: 344
+        x: 2358
+        y: 2792
+        width: 218
+        height: 142
       alignment: 9
-      pivot: {x: 0.60833335, y: 0.0125}
+      pivot: {x: 0.5963303, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1677,12 +1690,12 @@ TextureImporter:
       name: FinisherYariPillar_71
       rect:
         serializedVersion: 2
-        x: 3676
-        y: 1684
-        width: 436
-        height: 364
+        x: 530
+        y: 2624
+        width: 224
+        height: 158
       alignment: 9
-      pivot: {x: 0.58715594, y: 0.009065934}
+      pivot: {x: 0.59821427, y: 0.013607595}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1699,12 +1712,12 @@ TextureImporter:
       name: FinisherYariPillar_72
       rect:
         serializedVersion: 2
-        x: 576
-        y: 2052
-        width: 384
-        height: 388
+        x: 754
+        y: 2046
+        width: 210
+        height: 196
       alignment: 9
-      pivot: {x: 0.5520833, y: 0.011082474}
+      pivot: {x: 0.5761905, y: 0.01607143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1721,12 +1734,12 @@ TextureImporter:
       name: FinisherYariPillar_73
       rect:
         serializedVersion: 2
-        x: 3660
-        y: 2856
-        width: 340
-        height: 392
+        x: 616
+        y: 1618
+        width: 198
+        height: 212
       alignment: 9
-      pivot: {x: 0.49411765, y: 0.01607143}
+      pivot: {x: 0.56565654, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1743,12 +1756,12 @@ TextureImporter:
       name: FinisherYariPillar_74
       rect:
         serializedVersion: 2
-        x: 4328
-        y: 2060
-        width: 312
-        height: 380
+        x: 2
+        y: 1618
+        width: 188
+        height: 216
       alignment: 9
-      pivot: {x: 0.42948717, y: 0.013947369}
+      pivot: {x: 0.55851066, y: 0.009953704}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1765,12 +1778,12 @@ TextureImporter:
       name: FinisherYariPillar_75
       rect:
         serializedVersion: 2
-        x: 5300
-        y: 1692
-        width: 304
-        height: 356
+        x: 1834
+        y: 1344
+        width: 178
+        height: 234
       alignment: 9
-      pivot: {x: 0.41118422, y: 0.009269663}
+      pivot: {x: 0.55898875, y: 0.013461539}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1787,12 +1800,12 @@ TextureImporter:
       name: FinisherYariPillar_76
       rect:
         serializedVersion: 2
-        x: 728
-        y: 976
-        width: 300
-        height: 328
+        x: 1650
+        y: 1344
+        width: 180
+        height: 234
       alignment: 9
-      pivot: {x: 0.41666666, y: 0.019207317}
+      pivot: {x: 0.5611111, y: 0.009188035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1809,12 +1822,12 @@ TextureImporter:
       name: FinisherYariPillar_77
       rect:
         serializedVersion: 2
-        x: 2780
-        y: 988
-        width: 300
-        height: 316
+        x: 1266
+        y: 1344
+        width: 172
+        height: 238
       alignment: 9
-      pivot: {x: 0.44, y: 0.013607595}
+      pivot: {x: 0.5377907, y: 0.009033614}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1831,12 +1844,12 @@ TextureImporter:
       name: FinisherYariPillar_78
       rect:
         serializedVersion: 2
-        x: 3084
-        y: 988
-        width: 312
-        height: 316
+        x: 2016
+        y: 1344
+        width: 156
+        height: 232
       alignment: 9
-      pivot: {x: 0.4679487, y: 0.010443038}
+      pivot: {x: 0.5032051, y: 0.011422413}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1853,12 +1866,12 @@ TextureImporter:
       name: FinisherYariPillar_79
       rect:
         serializedVersion: 2
-        x: 3400
-        y: 988
-        width: 328
-        height: 316
+        x: 2366
+        y: 1344
+        width: 156
+        height: 222
       alignment: 9
-      pivot: {x: 0.5, y: 0.010443038}
+      pivot: {x: 0.43589744, y: 0.014189189}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1875,12 +1888,12 @@ TextureImporter:
       name: FinisherYariPillar_80
       rect:
         serializedVersion: 2
-        x: 3732
-        y: 988
-        width: 344
-        height: 316
+        x: 2210
+        y: 1056
+        width: 156
+        height: 284
       alignment: 9
-      pivot: {x: 0.5232558, y: 0.010443038}
+      pivot: {x: 0.39423078, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1897,12 +1910,12 @@ TextureImporter:
       name: FinisherYariPillar_81
       rect:
         serializedVersion: 2
-        x: 4080
-        y: 988
-        width: 360
-        height: 316
+        x: 2048
+        y: 1056
+        width: 158
+        height: 284
       alignment: 9
-      pivot: {x: 0.5416667, y: 0.010443038}
+      pivot: {x: 0.39556962, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1919,12 +1932,12 @@ TextureImporter:
       name: FinisherYariPillar_82
       rect:
         serializedVersion: 2
-        x: 4444
-        y: 988
-        width: 360
-        height: 316
+        x: 1872
+        y: 1056
+        width: 172
+        height: 284
       alignment: 9
-      pivot: {x: 0.5361111, y: 0.010443038}
+      pivot: {x: 0.4360465, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1941,12 +1954,12 @@ TextureImporter:
       name: FinisherYariPillar_83
       rect:
         serializedVersion: 2
-        x: 4808
-        y: 988
-        width: 356
-        height: 316
+        x: 1326
+        y: 1056
+        width: 180
+        height: 284
       alignment: 9
-      pivot: {x: 0.53089887, y: 0.010443038}
+      pivot: {x: 0.4611111, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1963,12 +1976,12 @@ TextureImporter:
       name: FinisherYariPillar_84
       rect:
         serializedVersion: 2
-        x: 5168
-        y: 988
-        width: 352
-        height: 316
+        x: 578
+        y: 1056
+        width: 186
+        height: 284
       alignment: 9
-      pivot: {x: 0.5198864, y: 0.010443038}
+      pivot: {x: 0.48118278, y: 0.0058098594}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1985,12 +1998,12 @@ TextureImporter:
       name: FinisherYariPillar_85
       rect:
         serializedVersion: 2
-        x: 824
-        y: 656
-        width: 356
-        height: 312
+        x: 2370
+        y: 1056
+        width: 186
+        height: 282
       alignment: 9
-      pivot: {x: 0.50842696, y: 0.010576923}
+      pivot: {x: 0.48924732, y: 0.009397163}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2007,12 +2020,12 @@ TextureImporter:
       name: FinisherYariPillar_86
       rect:
         serializedVersion: 2
-        x: 1184
-        y: 660
-        width: 360
-        height: 308
+        x: 2560
+        y: 1056
+        width: 184
+        height: 278
       alignment: 9
-      pivot: {x: 0.50555557, y: 0.010714286}
+      pivot: {x: 0.47554347, y: 0.009532374}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2029,12 +2042,12 @@ TextureImporter:
       name: FinisherYariPillar_87
       rect:
         serializedVersion: 2
-        x: 1912
-        y: 664
-        width: 368
-        height: 304
+        x: 2748
+        y: 1056
+        width: 182
+        height: 272
       alignment: 9
-      pivot: {x: 0.5027174, y: 0.010855263}
+      pivot: {x: 0.48626372, y: 0.007904412}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2051,12 +2064,12 @@ TextureImporter:
       name: FinisherYariPillar_88
       rect:
         serializedVersion: 2
-        x: 860
-        y: 1316
-        width: 380
-        height: 348
+        x: 464
+        y: 1344
+        width: 224
+        height: 250
       alignment: 9
-      pivot: {x: 0.50526315, y: 0.0152298855}
+      pivot: {x: 0.4799107, y: 0.0126}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2073,12 +2086,12 @@ TextureImporter:
       name: FinisherYariPillar_89
       rect:
         serializedVersion: 2
-        x: 5524
-        y: 988
-        width: 388
-        height: 316
+        x: 2442
+        y: 1618
+        width: 290
+        height: 208
       alignment: 9
-      pivot: {x: 0.5154639, y: 0.010443038}
+      pivot: {x: 0.43448275, y: 0.007932693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2095,12 +2108,12 @@ TextureImporter:
       name: FinisherYariPillar_90
       rect:
         serializedVersion: 2
-        x: 1828
-        y: 360
-        width: 376
-        height: 288
+        x: 964
+        y: 1618
+        width: 364
+        height: 210
       alignment: 9
-      pivot: {x: 0.5611702, y: 0.014930556}
+      pivot: {x: 0.4162088, y: 0.015}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2117,12 +2130,12 @@ TextureImporter:
       name: FinisherYariPillar_91
       rect:
         serializedVersion: 2
-        x: 2208
-        y: 360
-        width: 412
-        height: 288
+        x: 2
+        y: 2
+        width: 294
+        height: 394
       alignment: 9
-      pivot: {x: 0.5873786, y: 0.021875}
+      pivot: {x: 0.5697279, y: 0.0054568527}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2139,12 +2152,12 @@ TextureImporter:
       name: FinisherYariPillar_92
       rect:
         serializedVersion: 2
-        x: 2624
-        y: 364
-        width: 436
-        height: 284
+        x: 2000
+        y: 400
+        width: 306
+        height: 314
       alignment: 9
-      pivot: {x: 0.5963303, y: 0.011619719}
+      pivot: {x: 0.47875816, y: 0.008439491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2161,12 +2174,12 @@ TextureImporter:
       name: FinisherYariPillar_93
       rect:
         serializedVersion: 2
-        x: 4
-        y: 652
-        width: 448
-        height: 316
+        x: 2176
+        y: 1344
+        width: 186
+        height: 222
       alignment: 9
-      pivot: {x: 0.59821427, y: 0.013607595}
+      pivot: {x: 0.63709676, y: 0.0119369365}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2183,12 +2196,12 @@ TextureImporter:
       name: FinisherYariPillar_94
       rect:
         serializedVersion: 2
-        x: 5608
-        y: 1692
-        width: 436
-        height: 356
+        x: 818
+        y: 1618
+        width: 142
+        height: 212
       alignment: 9
-      pivot: {x: 0.5825688, y: 0.012078651}
+      pivot: {x: 0.77816904, y: 0.014858491}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2205,12 +2218,12 @@ TextureImporter:
       name: FinisherYariPillar_95
       rect:
         serializedVersion: 2
-        x: 4004
-        y: 2856
-        width: 420
-        height: 392
+        x: 1092
+        y: 1838
+        width: 154
+        height: 200
       alignment: 9
-      pivot: {x: 0.5761905, y: 0.01607143}
+      pivot: {x: 0.737013, y: 0.01575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2227,12 +2240,12 @@ TextureImporter:
       name: FinisherYariPillar_96
       rect:
         serializedVersion: 2
-        x: 5464
-        y: 3724
-        width: 396
-        height: 424
+        x: 2694
+        y: 2046
+        width: 220
+        height: 192
       alignment: 9
-      pivot: {x: 0.56565654, y: 0.0125}
+      pivot: {x: 0.775, y: 0.00859375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2249,12 +2262,12 @@ TextureImporter:
       name: FinisherYariPillar_97
       rect:
         serializedVersion: 2
-        x: 4652
-        y: 3716
-        width: 376
-        height: 432
+        x: 2450
+        y: 2046
+        width: 240
+        height: 192
       alignment: 9
-      pivot: {x: 0.55851066, y: 0.009953704}
+      pivot: {x: 0.77916664, y: 0.013802083}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2271,12 +2284,12 @@ TextureImporter:
       name: FinisherYariPillar_98
       rect:
         serializedVersion: 2
-        x: 1660
-        y: 3700
-        width: 364
-        height: 448
+        x: 984
+        y: 2246
+        width: 248
+        height: 190
       alignment: 9
-      pivot: {x: 0.5576923, y: 0.0073660715}
+      pivot: {x: 0.78629035, y: 0.0086842105}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2293,692 +2306,10 @@ TextureImporter:
       name: FinisherYariPillar_99
       rect:
         serializedVersion: 2
-        x: 5492
-        y: 4232
-        width: 356
-        height: 468
-      alignment: 9
-      pivot: {x: 0.55898875, y: 0.013461539}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 68442e8bf1641864394e4bd21b57e502
-      internalID: 1019067527
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_100
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3680
-        width: 360
-        height: 468
-      alignment: 9
-      pivot: {x: 0.5611111, y: 0.009188035}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ffa2a1794481e384ebb64a39d466cd0b
-      internalID: -1537088836
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_101
-      rect:
-        serializedVersion: 2
-        x: 4784
-        y: 4224
-        width: 356
-        height: 476
-      alignment: 9
-      pivot: {x: 0.5505618, y: 0.011134454}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cf73fde97756d5146901d113e12ddb44
-      internalID: -1446207029
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_102
-      rect:
-        serializedVersion: 2
-        x: 5144
-        y: 4224
-        width: 344
-        height: 476
-      alignment: 9
-      pivot: {x: 0.5377907, y: 0.009033614}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 34226f7f3d7bac14d88b5fc090c384ff
-      internalID: 1825939868
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_103
-      rect:
-        serializedVersion: 2
-        x: 780
-        y: 3684
-        width: 312
-        height: 464
-      alignment: 9
-      pivot: {x: 0.5032051, y: 0.011422413}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d90a175c020f0124e821ee7111a38069
-      internalID: 988005534
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_104
-      rect:
-        serializedVersion: 2
-        x: 2724
-        y: 3704
-        width: 312
-        height: 444
-      alignment: 9
-      pivot: {x: 0.43589744, y: 0.014189189}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d5c719117b6e85b41a673c4bf427d411
-      internalID: 1427845220
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_105
-      rect:
-        serializedVersion: 2
-        x: 2596
-        y: 4704
-        width: 312
-        height: 568
-      alignment: 9
-      pivot: {x: 0.39423078, y: 0.0058098594}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f174d2b9f941d944293d4e73a7d9aa1e
-      internalID: -1063464372
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_106
-      rect:
-        serializedVersion: 2
-        x: 2912
-        y: 4704
-        width: 316
-        height: 568
-      alignment: 9
-      pivot: {x: 0.39556962, y: 0.0058098594}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e1b565fb7ef1d3d49bb62603eb45fbd3
-      internalID: -1241373830
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_107
-      rect:
-        serializedVersion: 2
-        x: 3232
-        y: 4704
-        width: 324
-        height: 568
-      alignment: 9
-      pivot: {x: 0.41358024, y: 0.0058098594}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 432096cfa336cf840b78c0daf3804028
-      internalID: -607900927
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_108
-      rect:
-        serializedVersion: 2
-        x: 3560
-        y: 4704
-        width: 344
-        height: 568
-      alignment: 9
-      pivot: {x: 0.4360465, y: 0.0058098594}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ee70189489e4a15498cc4818254115c9
-      internalID: -1663037855
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_109
-      rect:
-        serializedVersion: 2
-        x: 3908
-        y: 4704
-        width: 360
-        height: 568
-      alignment: 9
-      pivot: {x: 0.4611111, y: 0.0058098594}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1326096eba5423644af0f0f83608167d
-      internalID: -726596143
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_110
-      rect:
-        serializedVersion: 2
-        x: 4272
-        y: 4704
-        width: 372
-        height: 568
-      alignment: 9
-      pivot: {x: 0.48118278, y: 0.0058098594}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9884d06a53cb6de4a966a82acf59ceaf
-      internalID: 1460389614
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_111
-      rect:
-        serializedVersion: 2
-        x: 4648
-        y: 4704
-        width: 380
-        height: 568
-      alignment: 9
-      pivot: {x: 0.49210528, y: 0.0058098594}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1a51e91d734ac9c4187bc8773b269a4d
-      internalID: 467744004
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_112
-      rect:
-        serializedVersion: 2
-        x: 5032
-        y: 4708
-        width: 372
-        height: 564
-      alignment: 9
-      pivot: {x: 0.48924732, y: 0.009397163}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d4d33bb3960b91a4ab3d32981abf27d2
-      internalID: -1549595437
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_113
-      rect:
-        serializedVersion: 2
-        x: 5408
-        y: 4716
-        width: 368
-        height: 556
-      alignment: 9
-      pivot: {x: 0.47554347, y: 0.009532374}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fe137a447398b9743adbed90c9212651
-      internalID: -154959641
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_114
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 4152
-        width: 360
-        height: 548
-      alignment: 9
-      pivot: {x: 0.46388888, y: 0.009671533}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e4f6a465f204cee478066a9e77ec07ab
-      internalID: 787810413
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_115
-      rect:
-        serializedVersion: 2
-        x: 884
-        y: 4156
-        width: 364
-        height: 544
-      alignment: 9
-      pivot: {x: 0.48626372, y: 0.007904412}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f3c9a45adebc424f8339cf780c98f30
-      internalID: -1121379388
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_116
-      rect:
-        serializedVersion: 2
-        x: 3192
-        y: 4200
-        width: 448
-        height: 500
-      alignment: 9
-      pivot: {x: 0.4799107, y: 0.0126}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d63cfd994528193479b87c63da43d74a
-      internalID: 1280015995
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_117
-      rect:
-        serializedVersion: 2
-        x: 4600
-        y: 3260
-        width: 580
-        height: 416
-      alignment: 9
-      pivot: {x: 0.43448275, y: 0.007932693}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 65d39b8b8fde77d41b03ce3ec45da538
-      internalID: -303041377
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_118
-      rect:
-        serializedVersion: 2
-        x: 1356
-        y: 3256
-        width: 728
-        height: 420
-      alignment: 9
-      pivot: {x: 0.4162088, y: 0.015}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 819fb3836bd093c46abfba7a7a052551
-      internalID: -1680987145
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_119
-      rect:
-        serializedVersion: 2
-        x: 5216
-        y: 6592
-        width: 676
-        height: 644
-      alignment: 9
-      pivot: {x: 0.48964497, y: 0.0051242234}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d8bcd9ef99d92b04dbb27428c0a00db4
-      internalID: 493335781
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_120
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 7240
-        width: 588
-        height: 788
-      alignment: 9
-      pivot: {x: 0.5697279, y: 0.0054568527}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 48bf2e4e30df7414b87c6fef81b500ef
-      internalID: 213217880
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_121
-      rect:
-        serializedVersion: 2
-        x: 1360
-        y: 5892
-        width: 612
-        height: 628
-      alignment: 9
-      pivot: {x: 0.47875816, y: 0.008439491}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c6ea5c110bcf6dc4793e6fae2820a4a4
-      internalID: 2091572813
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_122
-      rect:
-        serializedVersion: 2
-        x: 1096
-        y: 3684
-        width: 560
-        height: 464
-      alignment: 9
-      pivot: {x: 0.4625, y: 0.013577586}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 760fdcb2363c43c46ad363d23d42c1d6
-      internalID: 2073024533
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_123
-      rect:
-        serializedVersion: 2
-        x: 3040
-        y: 3704
-        width: 372
-        height: 444
-      alignment: 9
-      pivot: {x: 0.63709676, y: 0.0119369365}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f415eb18628221f4a97ef71eab826f14
-      internalID: -1675516155
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_124
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3252
-        width: 284
-        height: 424
-      alignment: 9
-      pivot: {x: 0.77816904, y: 0.014858491}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 31b5d5b0bac96ae498f9d83f1131fd6f
-      internalID: -1502547216
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_125
-      rect:
-        serializedVersion: 2
-        x: 3348
-        y: 2848
-        width: 308
-        height: 400
-      alignment: 9
-      pivot: {x: 0.737013, y: 0.01575}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6f4283ac512315443b4e4fc98f8f5e33
-      internalID: -76984748
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_126
-      rect:
-        serializedVersion: 2
-        x: 964
-        y: 2056
-        width: 440
-        height: 384
-      alignment: 9
-      pivot: {x: 0.775, y: 0.00859375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 80342ee45a3bf09489d13afd56f82eca
-      internalID: -1359478696
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_127
-      rect:
-        serializedVersion: 2
-        x: 1408
-        y: 2056
-        width: 460
-        height: 384
-      alignment: 9
-      pivot: {x: 0.7782609, y: 0.011197916}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cb2ced76ca4c7bf4daabcfc105685e99
-      internalID: 1372706425
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_128
-      rect:
-        serializedVersion: 2
-        x: 1872
-        y: 2056
-        width: 480
-        height: 384
-      alignment: 9
-      pivot: {x: 0.77916664, y: 0.013802083}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: db7130ed88ba7f64a806e4da04abc328
-      internalID: -1846525013
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_129
-      rect:
-        serializedVersion: 2
-        x: 4644
-        y: 2060
-        width: 496
-        height: 380
-      alignment: 9
-      pivot: {x: 0.78629035, y: 0.0086842105}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 40c54b173c1c22749a2a9d356a458ffe
-      internalID: 1765706652
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_130
-      rect:
-        serializedVersion: 2
-        x: 4428
-        y: 2856
-        width: 456
-        height: 392
+        x: 522
+        y: 2046
+        width: 228
+        height: 196
       alignment: 9
       pivot: {x: 0.6995614, y: 0.010969387}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2987,42 +2318,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2cf65a47a4d9a8741ac63a8eb3d5aeb7
-      internalID: 1141099398
+      spriteID: 87109e7e5952ad94aa31017258e84569
+      internalID: -209383134
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_131
+      name: FinisherYariPillar_100
       rect:
         serializedVersion: 2
-        x: 4692
-        y: 1688
-        width: 604
-        height: 360
-      alignment: 9
-      pivot: {x: 0.49668875, y: 0.014722222}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2c08e5b266583b748a6752dc1f5d62af
-      internalID: 167802917
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_132
-      rect:
-        serializedVersion: 2
-        x: 4400
-        y: 1328
-        width: 776
-        height: 336
+        x: 1750
+        y: 2442
+        width: 388
+        height: 168
       alignment: 9
       pivot: {x: 0.33891752, y: 0.01875}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3031,20 +2340,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 194e2f776707a4247aad2f1966ae3c50
-      internalID: -1975392370
+      spriteID: 1a5c032dc73768f45a2278ea54384fdf
+      internalID: -1949663459
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_133
+      name: FinisherYariPillar_101
       rect:
         serializedVersion: 2
-        x: 2088
-        y: 3256
-        width: 676
-        height: 420
+        x: 1332
+        y: 1618
+        width: 338
+        height: 210
       alignment: 9
       pivot: {x: 0.31213018, y: 0.010238095}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3053,20 +2362,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d34b79d00d46c364a909695bcecc7900
-      internalID: -1333780849
+      spriteID: cec4d866cc28cbd41be1689e64570979
+      internalID: -1205243125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_134
+      name: FinisherYariPillar_102
       rect:
         serializedVersion: 2
-        x: 596
-        y: 7264
-        width: 324
-        height: 764
+        x: 300
+        y: 2
+        width: 162
+        height: 382
       alignment: 9
       pivot: {x: 0.52160496, y: 0.0082460735}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3075,20 +2384,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d939680af02d7749a20f4807dee524a
-      internalID: -1191754944
+      spriteID: 0bb51b80e08103d43a75144e749027f1
+      internalID: 540908358
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_135
+      name: FinisherYariPillar_103
       rect:
         serializedVersion: 2
-        x: 924
-        y: 7280
-        width: 292
-        height: 748
+        x: 466
+        y: 2
+        width: 146
+        height: 374
       alignment: 9
       pivot: {x: 0.64041096, y: 0.0084224595}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3097,42 +2406,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62482d68301986741b0e1a7579946fc5
-      internalID: -1314604721
+      spriteID: f1242abf35b1495469746851408bf596
+      internalID: -924016934
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_136
+      name: FinisherYariPillar_104
       rect:
         serializedVersion: 2
-        x: 1624
-        y: 7292
-        width: 316
-        height: 736
-      alignment: 9
-      pivot: {x: 0.6075949, y: 0.0044836956}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ee2352043949b91469ad2daa33c5bbc4
-      internalID: -1134124968
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_137
-      rect:
-        serializedVersion: 2
-        x: 2300
-        y: 7296
-        width: 328
-        height: 732
+        x: 1000
+        y: 2
+        width: 164
+        height: 366
       alignment: 9
       pivot: {x: 0.5914634, y: 0.008606558}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3141,20 +2428,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4892ebd99e049ff4b88e090f0f06937b
-      internalID: 190547450
+      spriteID: c98f46755148bd140b4526536a040613
+      internalID: -1627317577
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_138
+      name: FinisherYariPillar_105
       rect:
         serializedVersion: 2
-        x: 3916
-        y: 7304
-        width: 356
-        height: 724
+        x: 1978
+        y: 2
+        width: 178
+        height: 362
       alignment: 9
       pivot: {x: 0.60955054, y: 0.007320442}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3163,20 +2450,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e9fd1fcba3d5ca4eb82cf06d263a92b
-      internalID: 1001017915
+      spriteID: 5cfdc891df21ce6449f346005be5b782
+      internalID: -50043571
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_139
+      name: FinisherYariPillar_106
       rect:
         serializedVersion: 2
-        x: 4276
-        y: 7304
-        width: 376
-        height: 724
+        x: 1786
+        y: 2
+        width: 188
+        height: 362
       alignment: 9
       pivot: {x: 0.63297874, y: 0.007320442}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3185,42 +2472,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: db4741b2eb2b859489969ce54ce06d4e
-      internalID: 1760620355
+      spriteID: 801cb7708ab1e2248a0bad7e8bea7426
+      internalID: -1457842448
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_140
+      name: FinisherYariPillar_107
       rect:
         serializedVersion: 2
-        x: 4656
-        y: 7304
-        width: 388
-        height: 724
-      alignment: 9
-      pivot: {x: 0.63917524, y: 0.007320442}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4c0200adf6d773a4785160bc1c3a3a72
-      internalID: -1341566407
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_141
-      rect:
-        serializedVersion: 2
-        x: 5048
-        y: 7304
-        width: 388
-        height: 724
+        x: 1588
+        y: 2
+        width: 194
+        height: 362
       alignment: 9
       pivot: {x: 0.63659793, y: 0.007320442}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3229,20 +2494,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3d25e347646bfa044881990151be6b87
-      internalID: -1247697936
+      spriteID: ec7c00bd81d1f8d40a221036ca6371eb
+      internalID: 152647698
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_142
+      name: FinisherYariPillar_108
       rect:
         serializedVersion: 2
-        x: 1220
-        y: 7288
-        width: 400
-        height: 740
+        x: 616
+        y: 2
+        width: 200
+        height: 370
       alignment: 9
       pivot: {x: 0.5975, y: 0.0044594593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3251,42 +2516,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af227a3e4d4d9c0499fe048a5a98fe3a
-      internalID: -1021964690
+      spriteID: 4aed4468f8109074a882adc5f4827001
+      internalID: 70599902
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_143
+      name: FinisherYariPillar_109
       rect:
         serializedVersion: 2
-        x: 2036
-        y: 4168
-        width: 620
-        height: 532
-      alignment: 9
-      pivot: {x: 0.3548387, y: 0.009962406}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 48ff610051482544e979f516e2b27716
-      internalID: -38119111
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_144
-      rect:
-        serializedVersion: 2
-        x: 2788
-        y: 1324
-        width: 736
-        height: 340
+        x: 1130
+        y: 2442
+        width: 368
+        height: 170
       alignment: 9
       pivot: {x: 0.2798913, y: 0.0097058825}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3295,20 +2538,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc3d1e2e6926c5b4a8eaacc35ce2b26b
-      internalID: -1923014419
+      spriteID: c578fb1070b8d374ba40b91f930cdad1
+      internalID: 755066765
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_145
+      name: FinisherYariPillar_110
       rect:
         serializedVersion: 2
-        x: 4
-        y: 972
-        width: 720
-        height: 332
+        x: 2142
+        y: 2442
+        width: 360
+        height: 166
       alignment: 9
       pivot: {x: 0.25138888, y: 0.018975904}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3317,20 +2560,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d379650070abf5048b822c10b37e6c23
-      internalID: -94691939
+      spriteID: 101c90f200671c3459d92a2dc5fd72ad
+      internalID: 382771024
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_146
+      name: FinisherYariPillar_111
       rect:
         serializedVersion: 2
-        x: 1032
-        y: 976
-        width: 696
-        height: 328
+        x: 2506
+        y: 2442
+        width: 348
+        height: 164
       alignment: 9
       pivot: {x: 0.22844827, y: 0.016158536}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3339,20 +2582,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de0e590aaec203c45a24f9603bd8452c
-      internalID: 1945641737
+      spriteID: 4c905b851ac214b43902bbb7c98f8a01
+      internalID: 2027802054
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_147
+      name: FinisherYariPillar_112
       rect:
         serializedVersion: 2
-        x: 1732
-        y: 976
-        width: 672
-        height: 328
+        x: 2
+        y: 2624
+        width: 336
+        height: 164
       alignment: 9
       pivot: {x: 0.21130952, y: 0.010060975}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3361,42 +2604,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c1152f1d4ddfe845b1f352ee9e83b75
-      internalID: -1463542286
+      spriteID: b6379dbd028d29c4b91cbe1eda6bb17c
+      internalID: 1193089301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_148
+      name: FinisherYariPillar_113
       rect:
         serializedVersion: 2
-        x: 2608
-        y: 1680
-        width: 668
-        height: 368
-      alignment: 9
-      pivot: {x: 0.2260479, y: 0.014402173}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4556c0fd78a23c1459ee1d3a9fa53d16
-      internalID: -1294189901
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_149
-      rect:
-        serializedVersion: 2
-        x: 4888
-        y: 2856
-        width: 520
-        height: 392
+        x: 2
+        y: 2046
+        width: 260
+        height: 196
       alignment: 9
       pivot: {x: 0.2673077, y: 0.010969387}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3405,20 +2626,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 17d9780566ce8b349bbc06d138b8266c
-      internalID: 1005603053
+      spriteID: 6c41ea2b34d0b0b43ad2928644a99869
+      internalID: 229979910
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_150
+      name: FinisherYariPillar_114
       rect:
         serializedVersion: 2
-        x: 368
-        y: 3680
-        width: 408
-        height: 468
+        x: 1442
+        y: 1344
+        width: 204
+        height: 234
       alignment: 9
       pivot: {x: 0.45588234, y: 0.013461539}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3427,20 +2648,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5cc0abc7a3fc35d4ca657c336ed58938
-      internalID: 177394769
+      spriteID: bef99b55fed037446a3f03dfa74befff
+      internalID: -583928428
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_151
+      name: FinisherYariPillar_115
       rect:
         serializedVersion: 2
-        x: 2768
-        y: 3256
-        width: 448
-        height: 420
+        x: 2006
+        y: 1618
+        width: 224
+        height: 210
       alignment: 9
       pivot: {x: 0.48660713, y: 0.010238095}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3449,20 +2670,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a15b621e8c3e20841a4c5c6cf027057f
-      internalID: -757599144
+      spriteID: d0079f74d1c0b044ba649a99383d50a2
+      internalID: -1253052736
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_152
+      name: FinisherYariPillar_116
       rect:
         serializedVersion: 2
-        x: 5412
-        y: 2856
-        width: 504
-        height: 392
+        x: 266
+        y: 2046
+        width: 252
+        height: 196
       alignment: 9
       pivot: {x: 0.51785713, y: 0.013520408}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3471,42 +2692,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f71fae758f2edc458ea97f2fd5e2205
-      internalID: -176442217
+      spriteID: d0c1aecfb38fd6d47a9fddd7e9d982aa
+      internalID: 1266427127
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_153
+      name: FinisherYariPillar_117
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2444
-        width: 528
-        height: 392
-      alignment: 9
-      pivot: {x: 0.5568182, y: 0.01607143}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 44aba7d69a408a84b93fa505d2a84543
-      internalID: -194392937
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_154
-      rect:
-        serializedVersion: 2
-        x: 536
-        y: 2444
-        width: 532
-        height: 392
+        x: 1610
+        y: 1838
+        width: 266
+        height: 196
       alignment: 9
       pivot: {x: 0.5714286, y: 0.013520408}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3515,20 +2714,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce5bc0c8a35bc414083eef59bba7fc0b
-      internalID: -1695706227
+      spriteID: 60c5f700299b3fd4295fae6a51156216
+      internalID: 443812787
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_155
+      name: FinisherYariPillar_118
       rect:
         serializedVersion: 2
-        x: 1072
-        y: 2444
-        width: 532
-        height: 392
+        x: 1880
+        y: 1838
+        width: 266
+        height: 196
       alignment: 9
       pivot: {x: 0.5883459, y: 0.010969387}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3537,20 +2736,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5f479faefdc96b4485153f36d11014d
-      internalID: -762232123
+      spriteID: ae11dc04f2a36994cae830fb505dafae
+      internalID: -1146128892
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_156
+      name: FinisherYariPillar_119
       rect:
         serializedVersion: 2
-        x: 1608
-        y: 2444
-        width: 532
-        height: 392
+        x: 2150
+        y: 1838
+        width: 266
+        height: 196
       alignment: 9
       pivot: {x: 0.6052632, y: 0.008418367}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3559,20 +2758,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ea6ded4e36bcc9478550aeb0235fef8
-      internalID: -549513298
+      spriteID: 38da2b69ed6a3bd42a552402b47c2c91
+      internalID: -591228656
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_157
+      name: FinisherYariPillar_120
       rect:
         serializedVersion: 2
-        x: 2144
-        y: 2444
-        width: 532
-        height: 392
+        x: 2420
+        y: 1838
+        width: 266
+        height: 196
       alignment: 9
       pivot: {x: 0.6052632, y: 0.008418367}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3581,20 +2780,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a259cd52750b3448b0d995b8f39f302
-      internalID: 1561237394
+      spriteID: 3cf2d2a5c45cfa6468bd0b17b5c9c24b
+      internalID: 148595918
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_158
+      name: FinisherYariPillar_121
       rect:
         serializedVersion: 2
-        x: 2680
-        y: 2444
-        width: 532
-        height: 392
+        x: 2690
+        y: 1838
+        width: 266
+        height: 196
       alignment: 9
       pivot: {x: 0.6052632, y: 0.008418367}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3603,42 +2802,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c9579bfa1ae3fd46a32b3d097e2e02a
-      internalID: -221176996
+      spriteID: 7531ad7a76e913b499eed73268b1ca21
+      internalID: 1169825735
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_159
+      name: FinisherYariPillar_122
       rect:
         serializedVersion: 2
-        x: 3216
-        y: 2444
-        width: 532
-        height: 392
-      alignment: 9
-      pivot: {x: 0.6052632, y: 0.008418367}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2da88ca5832278e4b969c919985b95c0
-      internalID: 149861172
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_160
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2840
-        width: 536
-        height: 408
+        x: 2
+        y: 1838
+        width: 268
+        height: 204
       alignment: 9
       pivot: {x: 0.46268657, y: 0.010539216}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3647,42 +2824,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91256b5712dfe5d47a47e85dcf777865
-      internalID: 883811051
+      spriteID: 347378e6527a3e94abc01c837a320899
+      internalID: -1537723833
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_161
+      name: FinisherYariPillar_123
       rect:
         serializedVersion: 2
-        x: 996
-        y: 2844
-        width: 744
-        height: 404
-      alignment: 9
-      pivot: {x: 0.3669355, y: 0.01559406}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e05d63f2ba55bb408fdc66d9624d39e
-      internalID: -628801698
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_162
-      rect:
-        serializedVersion: 2
-        x: 2356
-        y: 2056
-        width: 844
-        height: 384
+        x: 1662
+        y: 2046
+        width: 422
+        height: 192
       alignment: 9
       pivot: {x: 0.38151658, y: 0.013802083}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3691,20 +2846,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8bac22eef9b63784baab5fdd6c248ab9
-      internalID: -264960330
+      spriteID: 6f8747c35f7d73e46b120de5443ecfcb
+      internalID: -919549151
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_163
+      name: FinisherYariPillar_124
       rect:
         serializedVersion: 2
-        x: 5144
-        y: 2060
-        width: 796
-        height: 380
+        x: 206
+        y: 2246
+        width: 398
+        height: 190
       alignment: 9
       pivot: {x: 0.34924623, y: 0.0086842105}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3713,42 +2868,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4cb9ee9e348b48c41b1c46ab44b79cfb
-      internalID: 804359798
+      spriteID: c94c0e3762149f24092084f9bc55efcd
+      internalID: -1187685023
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_164
+      name: FinisherYariPillar_125
       rect:
         serializedVersion: 2
-        x: 3752
-        y: 2444
-        width: 752
-        height: 392
-      alignment: 9
-      pivot: {x: 0.31781915, y: 0.013520408}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b42a9c63e73ab324abdab02bfe39a420
-      internalID: 949117172
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_165
-      rect:
-        serializedVersion: 2
-        x: 1744
-        y: 2844
-        width: 724
-        height: 404
+        x: 502
+        y: 1838
+        width: 362
+        height: 202
       alignment: 9
       pivot: {x: 0.28867403, y: 0.01559406}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3757,20 +2890,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a7af8333e3c3a34aa8cc6c8c60cd63b
-      internalID: 618907083
+      spriteID: dd620c640d230b146beb598c75f9fb18
+      internalID: -1799192368
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_166
+      name: FinisherYariPillar_126
       rect:
         serializedVersion: 2
-        x: 4508
-        y: 2444
-        width: 712
-        height: 392
+        x: 1250
+        y: 1838
+        width: 356
+        height: 196
       alignment: 9
       pivot: {x: 0.2766854, y: 0.008418367}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3779,20 +2912,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5b7bad55fa3c5f44a7431647d454ad1
-      internalID: 436680271
+      spriteID: c615a98c717857d4d98b9ff045b4bb18
+      internalID: -1957191778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_167
+      name: FinisherYariPillar_127
       rect:
         serializedVersion: 2
-        x: 3204
-        y: 2056
-        width: 716
-        height: 384
+        x: 2088
+        y: 2046
+        width: 358
+        height: 192
       alignment: 9
       pivot: {x: 0.2821229, y: 0.01640625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3801,42 +2934,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 22079ce5dc1daa94894aefe17e2dc564
-      internalID: -1502129008
+      spriteID: e4f6f712cdeb0e2498a5cf9d680e069f
+      internalID: 963723689
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_168
+      name: FinisherYariPillar_128
       rect:
         serializedVersion: 2
-        x: 752
-        y: 1672
-        width: 740
-        height: 376
-      alignment: 9
-      pivot: {x: 0.30405405, y: 0.01143617}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a6750c0b5e286344f8c3ed8c9ba32feb
-      internalID: 1225092221
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_169
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1668
-        width: 744
-        height: 380
+        x: 608
+        y: 2246
+        width: 372
+        height: 190
       alignment: 9
       pivot: {x: 0.32795697, y: 0.0086842105}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3845,20 +2956,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67eb517119cd3ce47884424ad14e01c9
-      internalID: -926484919
+      spriteID: 99088b678bbadf141afc0829a82358ea
+      internalID: 1734653714
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_170
+      name: FinisherYariPillar_129
       rect:
         serializedVersion: 2
-        x: 1944
-        y: 1676
-        width: 660
-        height: 372
+        x: 1622
+        y: 2246
+        width: 330
+        height: 186
       alignment: 9
       pivot: {x: 0.38333333, y: 0.016935484}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3867,20 +2978,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4ddbd846c171991499d0d70b3c64959c
-      internalID: 1796023726
+      spriteID: 921c04873d7489f4da1937cb619ed334
+      internalID: 591999313
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_171
+      name: FinisherYariPillar_130
       rect:
         serializedVersion: 2
-        x: 2244
-        y: 1320
-        width: 540
-        height: 344
+        x: 352
+        y: 2442
+        width: 270
+        height: 172
       alignment: 9
       pivot: {x: 0.47407407, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3889,20 +3000,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3fd0b9dd15c8b4145aeede84f871d960
-      internalID: -1977174944
+      spriteID: ff8edda9fefc868448d7f4dcad7701f8
+      internalID: 690468498
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_172
+      name: FinisherYariPillar_131
       rect:
         serializedVersion: 2
-        x: 3528
-        y: 1324
-        width: 488
-        height: 340
+        x: 1502
+        y: 2442
+        width: 244
+        height: 170
       alignment: 9
       pivot: {x: 0.46516395, y: 0.018529411}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3911,42 +3022,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0cfb10ec2ae1fc34f95e1a577f95fe1f
-      internalID: 204405078
+      spriteID: 15e9ceb18919a7648957a66d8b896fe6
+      internalID: -193222979
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_173
+      name: FinisherYariPillar_132
       rect:
         serializedVersion: 2
-        x: 388
-        y: 1312
-        width: 468
-        height: 352
-      alignment: 9
-      pivot: {x: 0.48931623, y: 0.009375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 640900dab5768a74a8a4bbe14de138f7
-      internalID: -1500445621
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_174
-      rect:
-        serializedVersion: 2
-        x: 1496
-        y: 1672
-        width: 444
-        height: 376
+        x: 1396
+        y: 2246
+        width: 222
+        height: 188
       alignment: 9
       pivot: {x: 0.518018, y: 0.016755318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3955,20 +3044,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f5b45889dbeef149bd8e5a5f73baa9e
-      internalID: -76856933
+      spriteID: cbc08c705bb62a34c9683a833db0f4b0
+      internalID: -302620682
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_175
+      name: FinisherYariPillar_133
       rect:
         serializedVersion: 2
-        x: 3220
-        y: 3256
-        width: 408
-        height: 420
+        x: 2234
+        y: 1618
+        width: 204
+        height: 210
       alignment: 9
       pivot: {x: 0.3970588, y: 0.012619047}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3977,20 +3066,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f086ca35febf674448b55a688f3729d8
-      internalID: -1316658144
+      spriteID: 9391dd21b1f00ce49b576f529145e11c
+      internalID: -1895037494
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_176
+      name: FinisherYariPillar_134
       rect:
         serializedVersion: 2
-        x: 3520
-        y: 5300
-        width: 492
-        height: 576
+        x: 2226
+        y: 748
+        width: 246
+        height: 288
       alignment: 9
       pivot: {x: 0.32723576, y: 0.007465278}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3999,20 +3088,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e9bd7eb00e635e46ba6677d5a84bf70
-      internalID: -1000376326
+      spriteID: b5e004ad976825447879c18258f1c032
+      internalID: -653659760
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_177
+      name: FinisherYariPillar_135
       rect:
         serializedVersion: 2
-        x: 3464
-        y: 6560
-        width: 428
-        height: 676
+        x: 664
+        y: 400
+        width: 214
+        height: 338
       alignment: 9
       pivot: {x: 0.38785046, y: 0.0048816567}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4021,42 +3110,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e02a9b07840809549a681fdff5848095
-      internalID: 884913372
+      spriteID: 2eeed08238c82244298ec65df9d891fa
+      internalID: -308352940
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_178
+      name: FinisherYariPillar_136
       rect:
         serializedVersion: 2
-        x: 5440
-        y: 7312
-        width: 356
-        height: 716
-      alignment: 9
-      pivot: {x: 0.51123595, y: 0.0060055866}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 11e299ddc8987ab46a792ba3eab5ad56
-      internalID: -1227793327
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_179
-      rect:
-        serializedVersion: 2
-        x: 1944
-        y: 7292
-        width: 352
-        height: 736
+        x: 820
+        y: 2
+        width: 176
+        height: 368
       alignment: 9
       pivot: {x: 0.57670456, y: 0.008559783}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4065,20 +3132,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 74de0946f0a41cc41afff3b1164ad822
-      internalID: -774619520
+      spriteID: 902c78207608e1246b72363eb845f213
+      internalID: 1103139751
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_180
+      name: FinisherYariPillar_137
       rect:
         serializedVersion: 2
-        x: 3084
-        y: 7300
-        width: 380
-        height: 728
+        x: 1168
+        y: 2
+        width: 190
+        height: 364
       alignment: 9
       pivot: {x: 0.6052632, y: 0.0059065935}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4087,20 +3154,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c5285fa5cc5d2854e9147d300de7f273
-      internalID: -1093533258
+      spriteID: 172d04c1cbbce6e4bb7c0e73369e00d8
+      internalID: -137567651
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_181
+      name: FinisherYariPillar_138
       rect:
         serializedVersion: 2
-        x: 4
-        y: 6524
-        width: 412
-        height: 712
+        x: 2160
+        y: 2
+        width: 206
+        height: 356
       alignment: 9
       pivot: {x: 0.63834953, y: 0.00744382}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4109,42 +3176,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 24b1826c5e6668944a6ecaae3cc1e69a
-      internalID: -1601289240
+      spriteID: 04a4c63b1c604554aa1757e37cf358f9
+      internalID: -1540466884
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_182
+      name: FinisherYariPillar_139
       rect:
         serializedVersion: 2
-        x: 2572
-        y: 6556
-        width: 444
-        height: 680
-      alignment: 9
-      pivot: {x: 0.6621622, y: 0.0048529413}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7773db163a0cea046ab72946a792eed2
-      internalID: 1497397932
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_183
-      rect:
-        serializedVersion: 2
-        x: 4320
-        y: 6584
-        width: 472
-        height: 652
+        x: 1096
+        y: 400
+        width: 236
+        height: 326
       alignment: 9
       pivot: {x: 0.68432206, y: 0.009662577}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4153,20 +3198,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69b05a9382bc4ae44a80a8ac41384122
-      internalID: 2131937222
+      spriteID: 35493f04ae1a90d43960e869a3f7272a
+      internalID: 1210707352
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_184
+      name: FinisherYariPillar_140
       rect:
         serializedVersion: 2
-        x: 872
-        y: 5888
-        width: 484
-        height: 632
+        x: 1754
+        y: 400
+        width: 242
+        height: 316
       alignment: 9
       pivot: {x: 0.69214875, y: 0.0068037976}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4175,42 +3220,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62c281ab99e3f774d8e4d90b18a837ca
-      internalID: -1690642993
+      spriteID: 469a6c6689662334ba1862b243e624a9
+      internalID: 528660479
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_185
+      name: FinisherYariPillar_141
       rect:
         serializedVersion: 2
-        x: 2824
-        y: 5908
-        width: 488
-        height: 612
-      alignment: 9
-      pivot: {x: 0.6967213, y: 0.005392157}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 10a4f09ede7c2774bbbf2c5fffc49934
-      internalID: -196089632
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_186
-      rect:
-        serializedVersion: 2
-        x: 4920
-        y: 5920
-        width: 484
-        height: 600
+        x: 388
+        y: 748
+        width: 242
+        height: 300
       alignment: 9
       pivot: {x: 0.696281, y: 0.008833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4219,20 +3242,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6320b5b6fb7983547bb5a684caa5f4e6
-      internalID: 1507097438
+      spriteID: a3ba123266a8d66459190966eb7474e4
+      internalID: 452196323
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_187
+      name: FinisherYariPillar_142
       rect:
         serializedVersion: 2
-        x: 5408
-        y: 5920
-        width: 472
-        height: 600
+        x: 634
+        y: 748
+        width: 236
+        height: 300
       alignment: 9
       pivot: {x: 0.6885593, y: 0.008833333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4241,20 +3264,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d81f0319a8597eb4aae6ee745784a8ea
-      internalID: 1749933564
+      spriteID: c3e5b21b07a5c8a41b0df748d0d80d02
+      internalID: 1744614484
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_188
+      name: FinisherYariPillar_143
       rect:
         serializedVersion: 2
-        x: 4
-        y: 5276
-        width: 464
-        height: 600
+        x: 874
+        y: 748
+        width: 232
+        height: 300
       alignment: 9
       pivot: {x: 0.6788793, y: 0.0071666664}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4263,42 +3286,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82ba2b69ddcaca148bd901a23881b98f
-      internalID: -2029456426
+      spriteID: fb8a5ad1e6ab49f4ea0c4fce20ba4602
+      internalID: 1123565353
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_189
+      name: FinisherYariPillar_144
       rect:
         serializedVersion: 2
-        x: 472
-        y: 5276
-        width: 456
-        height: 600
-      alignment: 9
-      pivot: {x: 0.67763156, y: 0.0055}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b9270a9b5cfdeca48bff636c18e926a0
-      internalID: 1126091491
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_190
-      rect:
-        serializedVersion: 2
-        x: 3316
-        y: 5908
-        width: 440
-        height: 612
+        x: 2738
+        y: 400
+        width: 220
+        height: 306
       alignment: 9
       pivot: {x: 0.6659091, y: 0.008660131}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4307,20 +3308,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d04001bca373e64d839ac3485fc6a1e
-      internalID: 2065807712
+      spriteID: 5eef74197c88ef14ebc6204df8ed9863
+      internalID: 105713503
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_191
+      name: FinisherYariPillar_145
       rect:
         serializedVersion: 2
-        x: 1976
-        y: 5892
-        width: 424
-        height: 628
+        x: 2310
+        y: 400
+        width: 212
+        height: 314
       alignment: 9
       pivot: {x: 0.6485849, y: 0.006847134}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4329,20 +3330,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f3a09f492359ca4e97ddb3fc69b14bb
-      internalID: 417017513
+      spriteID: ca5bdd16d269f8e49b21d2bfcf071393
+      internalID: 1820191464
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_192
+      name: FinisherYariPillar_146
       rect:
         serializedVersion: 2
-        x: 4796
-        y: 6588
-        width: 416
-        height: 648
+        x: 1336
+        y: 400
+        width: 208
+        height: 324
       alignment: 9
       pivot: {x: 0.6394231, y: 0.008179013}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4351,20 +3352,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84442b4ea7a89f240b24e1a79f4f2de4
-      internalID: -1187883861
+      spriteID: 675d8f82c6df15548bcc4972c2c8ea09
+      internalID: 376779142
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_193
+      name: FinisherYariPillar_147
       rect:
         serializedVersion: 2
-        x: 1312
-        y: 6548
-        width: 404
-        height: 688
+        x: 2
+        y: 400
+        width: 202
+        height: 344
       alignment: 9
       pivot: {x: 0.6311881, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4373,42 +3374,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 21ac30e46c99a2f46bc5bcaf8ebdf07d
-      internalID: -1534119446
+      spriteID: 608076b3088380543ae3ec849cff6def
+      internalID: -727321704
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_194
+      name: FinisherYariPillar_148
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 6548
-        width: 388
-        height: 688
-      alignment: 9
-      pivot: {x: 0.62113404, y: 0.009156977}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 130b1b125de7db849b5024785e2a4364
-      internalID: -600856936
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_195
-      rect:
-        serializedVersion: 2
-        x: 2404
-        y: 5904
-        width: 416
-        height: 616
+        x: 2526
+        y: 400
+        width: 208
+        height: 308
       alignment: 9
       pivot: {x: 0.5432692, y: 0.0069805193}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4417,20 +3396,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9626b746296eed0439ad6e2657eaced3
-      internalID: 577677981
+      spriteID: 09a8948518b38374880bb80622091b0b
+      internalID: 870516019
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_196
+      name: FinisherYariPillar_149
       rect:
         serializedVersion: 2
-        x: 2660
-        y: 4180
-        width: 528
-        height: 520
+        x: 196
+        y: 1344
+        width: 264
+        height: 260
       alignment: 9
       pivot: {x: 0.42613637, y: 0.010192308}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4439,20 +3418,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c5d196e6f1fc8314fa9ec241273368cc
-      internalID: 1811851690
+      spriteID: 1e565c4968ebaf348805ba4e7d4692c0
+      internalID: -899043476
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_197
+      name: FinisherYariPillar_150
       rect:
         serializedVersion: 2
-        x: 4240
-        y: 4204
-        width: 540
-        height: 496
+        x: 992
+        y: 1344
+        width: 270
+        height: 248
       alignment: 9
       pivot: {x: 0.3611111, y: 0.006653226}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4461,42 +3440,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88e87ae544f7b034ea52073af03edc22
-      internalID: -1956845339
+      spriteID: b956179a11a8c6a4590673635462fd22
+      internalID: -478690622
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_198
+      name: FinisherYariPillar_151
       rect:
         serializedVersion: 2
-        x: 368
-        y: 4152
-        width: 512
-        height: 548
-      alignment: 9
-      pivot: {x: 0.359375, y: 0.009671533}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: de18285badbad6547b53ba4ed76fc338
-      internalID: 165458045
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_199
-      rect:
-        serializedVersion: 2
-        x: 4016
-        y: 5300
-        width: 456
-        height: 576
+        x: 2476
+        y: 748
+        width: 228
+        height: 288
       alignment: 9
       pivot: {x: 0.39254385, y: 0.009201389}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4505,20 +3462,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 516c94613dcd53c4fbc23385b7c06c9d
-      internalID: 886850394
+      spriteID: af43fe3e0dd842440b0cbafe43848379
+      internalID: 1300291574
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_200
+      name: FinisherYariPillar_152
       rect:
         serializedVersion: 2
-        x: 1896
-        y: 5292
-        width: 412
-        height: 584
+        x: 1406
+        y: 748
+        width: 206
+        height: 292
       alignment: 9
       pivot: {x: 0.42718446, y: 0.007363014}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4527,20 +3484,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7607b5441ed46024e9528c02326ad040
-      internalID: -1307233089
+      spriteID: 65c5eaed700c5e74da27e9057d8bbb34
+      internalID: 1948290399
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_201
+      name: FinisherYariPillar_153
       rect:
         serializedVersion: 2
-        x: 4476
-        y: 5300
-        width: 392
-        height: 576
+        x: 2708
+        y: 748
+        width: 196
+        height: 288
       alignment: 9
       pivot: {x: 0.44642857, y: 0.007465278}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4549,20 +3506,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c768ddc04710db6418c1e08a74747421
-      internalID: 1768098882
+      spriteID: e2c7547d1af8b2e42b0369563e237d5d
+      internalID: -1361342714
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_202
+      name: FinisherYariPillar_154
       rect:
         serializedVersion: 2
-        x: 2312
-        y: 5292
-        width: 380
-        height: 584
+        x: 1616
+        y: 748
+        width: 190
+        height: 292
       alignment: 9
       pivot: {x: 0.46578947, y: 0.0056506847}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4571,42 +3528,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c9763d84d4af9684f957e76ba6895443
-      internalID: 924491744
+      spriteID: 8b64624a7649d9248a6f961127da1b93
+      internalID: 1754402477
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_203
+      name: FinisherYariPillar_155
       rect:
         serializedVersion: 2
-        x: 932
-        y: 5280
-        width: 372
-        height: 596
-      alignment: 9
-      pivot: {x: 0.48387095, y: 0.01057047}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 16bfce1344d1a90489a0cddc91b65e45
-      internalID: -1900317136
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_204
-      rect:
-        serializedVersion: 2
-        x: 4544
-        y: 5916
-        width: 372
-        height: 604
+        x: 198
+        y: 748
+        width: 186
+        height: 302
       alignment: 9
       pivot: {x: 0.4919355, y: 0.008774835}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4615,20 +3550,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 843a7bda5d588054fa4976ebb8e5d85e
-      internalID: 305613941
+      spriteID: f35c7fc4d6eaf0649ba7b6f752bcd81a
+      internalID: 135678550
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_205
+      name: FinisherYariPillar_156
       rect:
         serializedVersion: 2
-        x: 1252
-        y: 4160
-        width: 380
-        height: 540
+        x: 2
+        y: 1344
+        width: 190
+        height: 270
       alignment: 9
       pivot: {x: 0.4868421, y: 0.04314815}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4637,42 +3572,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfe681c8b75883746aa911dc50c2ddde
-      internalID: 172914444
+      spriteID: ad69b8c82e63997498599ec31f3fd252
+      internalID: -832488940
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_206
+      name: FinisherYariPillar_157
       rect:
         serializedVersion: 2
-        x: 1636
-        y: 4160
-        width: 396
-        height: 540
-      alignment: 9
-      pivot: {x: 0.46969697, y: 0.15240741}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 445e0d66385db5b4391fd29a636b8743
-      internalID: 642548878
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_207
-      rect:
-        serializedVersion: 2
-        x: 2284
-        y: 664
-        width: 376
-        height: 304
+        x: 2712
+        y: 2624
+        width: 188
+        height: 152
       alignment: 9
       pivot: {x: 0.4893617, y: 0.020723684}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4681,20 +3594,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88d23692b3065754f8a8eba875c314af
-      internalID: 364021007
+      spriteID: 8eb1f156b01f7bb4b9bde26a6b163ab4
+      internalID: -20307590
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_208
+      name: FinisherYariPillar_158
       rect:
         serializedVersion: 2
-        x: 5072
-        y: 676
-        width: 372
-        height: 292
+        x: 1220
+        y: 2792
+        width: 186
+        height: 146
       alignment: 9
       pivot: {x: 0.48118278, y: 0.014726028}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4703,20 +3616,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d97c34d2d8549d4094e725d67d13053
-      internalID: 122120321
+      spriteID: e9edbf1d7d1e45f4cb28e2be239d7cf0
+      internalID: 2089903263
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_209
+      name: FinisherYariPillar_159
       rect:
         serializedVersion: 2
-        x: 5448
-        y: 676
-        width: 364
-        height: 292
+        x: 1410
+        y: 2792
+        width: 182
+        height: 146
       alignment: 9
       pivot: {x: 0.4752747, y: 0.018150685}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4725,20 +3638,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61da9233d46b34145a799aa5803dc066
-      internalID: 1344873186
+      spriteID: 899a1e6a5c014624a9e5d98d7ebfc73a
+      internalID: 886673664
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_210
+      name: FinisherYariPillar_160
       rect:
         serializedVersion: 2
-        x: 4
-        y: 356
-        width: 360
-        height: 292
+        x: 1596
+        y: 2792
+        width: 180
+        height: 146
       alignment: 9
       pivot: {x: 0.46388888, y: 0.021575343}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4747,42 +3660,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0a66f8bef6e9e4499f4e1300ba560c7
-      internalID: 131901517
+      spriteID: a080e32a5058ba9479a9ce8a32ce9855
+      internalID: 1928308095
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_211
+      name: FinisherYariPillar_161
       rect:
         serializedVersion: 2
-        x: 368
-        y: 356
-        width: 360
-        height: 292
-      alignment: 9
-      pivot: {x: 0.4611111, y: 0.021575343}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d7eea483c676cd2459498ec3106f67d2
-      internalID: 257807829
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_212
-      rect:
-        serializedVersion: 2
-        x: 732
-        y: 356
-        width: 360
-        height: 292
+        x: 1780
+        y: 2792
+        width: 180
+        height: 146
       alignment: 9
       pivot: {x: 0.4611111, y: 0.018150685}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4791,20 +3682,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0bab9a6bbbfdd8b4f897866a5571f44c
-      internalID: 164362901
+      spriteID: 2a3323ad72d780549bcb70d56aa63a13
+      internalID: 833966310
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_213
+      name: FinisherYariPillar_162
       rect:
         serializedVersion: 2
-        x: 1096
-        y: 356
-        width: 360
-        height: 292
+        x: 1964
+        y: 2792
+        width: 180
+        height: 146
       alignment: 9
       pivot: {x: 0.46666667, y: 0.018150685}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4813,42 +3704,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 272c8fd421178b14a98bef7a47f6be42
-      internalID: -300636274
+      spriteID: 281ab9ad202cd004293e323af68b7eec
+      internalID: -1249475251
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_214
+      name: FinisherYariPillar_163
       rect:
         serializedVersion: 2
-        x: 1460
-        y: 356
-        width: 364
-        height: 292
-      alignment: 9
-      pivot: {x: 0.4697802, y: 0.014726028}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: df97a8d0c7c65a24989b00d324937fcf
-      internalID: -1811700854
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_215
-      rect:
-        serializedVersion: 2
-        x: 3964
-        y: 672
-        width: 364
-        height: 296
+        x: 848
+        y: 2792
+        width: 182
+        height: 148
       alignment: 9
       pivot: {x: 0.4752747, y: 0.021283783}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4857,20 +3726,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 279524bcfcbcea4429f8467c52ccebbe
-      internalID: 49624722
+      spriteID: 2e52960deeb9f0344a6ce1c91f47f596
+      internalID: 518803537
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_216
+      name: FinisherYariPillar_164
       rect:
         serializedVersion: 2
-        x: 4332
-        y: 672
-        width: 368
-        height: 296
+        x: 660
+        y: 2792
+        width: 184
+        height: 148
       alignment: 9
       pivot: {x: 0.4728261, y: 0.017905405}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4879,20 +3748,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 061a3dfb7ebaf3b45a47ea64859cd8ae
-      internalID: -1062227394
+      spriteID: 74c12a4a4eb56104d9b116b4a1dd7505
+      internalID: 785270028
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_217
+      name: FinisherYariPillar_165
       rect:
         serializedVersion: 2
-        x: 4704
-        y: 672
-        width: 364
-        height: 296
+        x: 1034
+        y: 2792
+        width: 182
+        height: 148
       alignment: 9
       pivot: {x: 0.4752747, y: 0.014527027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4901,42 +3770,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84d8e36d9eab48244977a72bf526a862
-      internalID: -1719812774
+      spriteID: dadf2dcd52fabf24887cc3924d082a9f
+      internalID: 1881362608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_218
+      name: FinisherYariPillar_166
       rect:
         serializedVersion: 2
-        x: 3232
-        y: 668
-        width: 364
-        height: 300
-      alignment: 9
-      pivot: {x: 0.4697802, y: 0.021}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e4680117c7792eb409ec33f4e568b808
-      internalID: 1864629556
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_219
-      rect:
-        serializedVersion: 2
-        x: 3600
-        y: 668
-        width: 360
-        height: 300
+        x: 476
+        y: 2792
+        width: 180
+        height: 150
       alignment: 9
       pivot: {x: 0.46944445, y: 0.014333333}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4945,20 +3792,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a8f8e034317a52f46bf7b9b69e9c52cb
-      internalID: 1272239750
+      spriteID: 46efb237d03859141b4e990e5a172614
+      internalID: 1183807041
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_220
+      name: FinisherYariPillar_167
       rect:
         serializedVersion: 2
-        x: 1548
-        y: 660
-        width: 360
-        height: 308
+        x: 2528
+        y: 2624
+        width: 180
+        height: 154
       alignment: 9
       pivot: {x: 0.46944445, y: 0.013961039}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4967,20 +3814,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8fcb863e5ceb868419bfebfe34a2c867
-      internalID: -1911923765
+      spriteID: d1048dd3794c29642951c1a785bc1c77
+      internalID: -1838462356
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_221
+      name: FinisherYariPillar_168
       rect:
         serializedVersion: 2
-        x: 456
-        y: 652
-        width: 364
-        height: 316
+        x: 956
+        y: 2624
+        width: 182
+        height: 158
       alignment: 9
       pivot: {x: 0.4697802, y: 0.010443038}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4989,20 +3836,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 35afff157e7d8ef4189d1b537ed75dee
-      internalID: 2043685178
+      spriteID: 74d739303395c3541ac0bbc0d12d67a0
+      internalID: -74580984
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_222
+      name: FinisherYariPillar_169
       rect:
         serializedVersion: 2
-        x: 2408
-        y: 976
-        width: 368
-        height: 328
+        x: 342
+        y: 2624
+        width: 184
+        height: 164
       alignment: 9
       pivot: {x: 0.47826087, y: 0.019207317}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5011,42 +3858,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 442c2369b19a72943acf09b17ae30ee3
-      internalID: 1803595303
+      spriteID: be4eb2e9b35b8f74396b7935e1055d75
+      internalID: 345955957
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_223
+      name: FinisherYariPillar_170
       rect:
         serializedVersion: 2
-        x: 4020
-        y: 1324
-        width: 376
-        height: 340
-      alignment: 9
-      pivot: {x: 0.49468085, y: 0.0097058825}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7d2d46c8458438a408caf51a3c4d47e3
-      internalID: 1473639380
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_224
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1308
-        width: 380
-        height: 356
+        x: 2668
+        y: 2246
+        width: 190
+        height: 178
       alignment: 9
       pivot: {x: 0.51578945, y: 0.01488764}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5055,20 +3880,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e87e3be5b547e0b4082b5f1c164bc131
-      internalID: 996268564
+      spriteID: 58cf3af0c3e092649965c18de6b74a08
+      internalID: 1821548846
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_225
+      name: FinisherYariPillar_171
       rect:
         serializedVersion: 2
-        x: 3280
-        y: 1680
-        width: 392
-        height: 368
+        x: 1956
+        y: 2246
+        width: 196
+        height: 184
       alignment: 9
       pivot: {x: 0.53316325, y: 0.008967391}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5077,20 +3902,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 970019f2d637a3f49a355feb5a2928e0
-      internalID: 1693279144
+      spriteID: 8cd0d998e2328024c959ac01f335892c
+      internalID: 638015125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_226
+      name: FinisherYariPillar_172
       rect:
         serializedVersion: 2
-        x: 3924
-        y: 2056
-        width: 400
-        height: 384
+        x: 2
+        y: 2246
+        width: 200
+        height: 192
       alignment: 9
       pivot: {x: 0.5525, y: 0.011197916}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5099,20 +3924,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e79282fa45e37bf489ff0279ff74c513
-      internalID: 1284868117
+      spriteID: b24a8f7e1c3a3074792b1424b1e4805f
+      internalID: -1135306602
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_227
+      name: FinisherYariPillar_173
       rect:
         serializedVersion: 2
-        x: 5224
-        y: 2444
-        width: 412
-        height: 392
+        x: 968
+        y: 2046
+        width: 206
+        height: 196
       alignment: 9
       pivot: {x: 0.56796116, y: 0.008418367}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5121,42 +3946,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 920a26856ab5b5e43ac1623a08e49f58
-      internalID: 124380324
+      spriteID: c1bc9ee5fe440174c8da013c27fca701
+      internalID: -981271971
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_228
+      name: FinisherYariPillar_174
       rect:
         serializedVersion: 2
-        x: 2472
-        y: 2844
-        width: 428
-        height: 404
-      alignment: 9
-      pivot: {x: 0.5771028, y: 0.01559406}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b8ef278000a97f545a140c4df1601257
-      internalID: -1858443983
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_229
-      rect:
-        serializedVersion: 2
-        x: 2904
-        y: 2844
-        width: 440
-        height: 404
+        x: 868
+        y: 1838
+        width: 220
+        height: 202
       alignment: 9
       pivot: {x: 0.5931818, y: 0.008168316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5165,20 +3968,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9dc815acdc6309142ae428d2343830bf
-      internalID: -898100799
+      spriteID: 8fbc8afa0f2267a4186589e85ccd0939
+      internalID: 396877680
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_230
+      name: FinisherYariPillar_175
       rect:
         serializedVersion: 2
-        x: 544
-        y: 2840
-        width: 448
-        height: 408
+        x: 274
+        y: 1838
+        width: 224
+        height: 204
       alignment: 9
       pivot: {x: 0.59821427, y: 0.0154411765}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5187,20 +3990,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe5b37510d9efde478ee641eeedfaf24
-      internalID: 1671719294
+      spriteID: 434e1c7c38529894893f7ce5184f88bc
+      internalID: -1415354746
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_231
+      name: FinisherYariPillar_176
       rect:
         serializedVersion: 2
-        x: 5184
-        y: 3264
-        width: 440
-        height: 412
+        x: 2736
+        y: 1618
+        width: 220
+        height: 206
       alignment: 9
       pivot: {x: 0.6090909, y: 0.010436893}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5209,42 +4012,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a88fb12779b23147a3d8bda50cc49f5
-      internalID: -642637351
+      spriteID: d3e1ab8c900a5454aae40627475763c4
+      internalID: 514525638
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinisherYariPillar_232
+      name: FinisherYariPillar_177
       rect:
         serializedVersion: 2
-        x: 3632
-        y: 3256
-        width: 420
-        height: 420
-      alignment: 9
-      pivot: {x: 0.62142855, y: 0.010238095}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 36eb6c2652e9228418a8aeeaf9a22c7b
-      internalID: -243601056
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinisherYariPillar_233
-      rect:
-        serializedVersion: 2
-        x: 292
-        y: 3252
-        width: 400
-        height: 424
+        x: 412
+        y: 1618
+        width: 200
+        height: 212
       alignment: 9
       pivot: {x: 0.635, y: 0.007783019}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5253,8 +4034,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a19998ce0e28d9439a8b87e0ecf1bf7
-      internalID: 267711705
+      spriteID: 1382ad78eaf3dc242850053d92d100b8
+      internalID: -1473091048
       vertices: []
       indices: 
       edges: []
@@ -5284,153 +4065,97 @@ TextureImporter:
       FinisherYariPillar_08: 965461335
       FinisherYariPillar_09: -906820376
       FinisherYariPillar_10: 2076287034
-      FinisherYariPillar_100: -1537088836
-      FinisherYariPillar_101: -1446207029
-      FinisherYariPillar_102: 1825939868
-      FinisherYariPillar_103: 988005534
-      FinisherYariPillar_104: 1427845220
-      FinisherYariPillar_105: -1063464372
-      FinisherYariPillar_106: -1241373830
-      FinisherYariPillar_107: -607900927
-      FinisherYariPillar_108: -1663037855
-      FinisherYariPillar_109: -726596143
+      FinisherYariPillar_100: -1949663459
+      FinisherYariPillar_101: -1205243125
+      FinisherYariPillar_102: 540908358
+      FinisherYariPillar_103: -924016934
+      FinisherYariPillar_104: -1627317577
+      FinisherYariPillar_105: -50043571
+      FinisherYariPillar_106: -1457842448
+      FinisherYariPillar_107: 152647698
+      FinisherYariPillar_108: 70599902
+      FinisherYariPillar_109: 755066765
       FinisherYariPillar_11: -1824687694
-      FinisherYariPillar_110: 1460389614
-      FinisherYariPillar_111: 467744004
-      FinisherYariPillar_112: -1549595437
-      FinisherYariPillar_113: -154959641
-      FinisherYariPillar_114: 787810413
-      FinisherYariPillar_115: -1121379388
-      FinisherYariPillar_116: 1280015995
-      FinisherYariPillar_117: -303041377
-      FinisherYariPillar_118: -1680987145
-      FinisherYariPillar_119: 493335781
+      FinisherYariPillar_110: 382771024
+      FinisherYariPillar_111: 2027802054
+      FinisherYariPillar_112: 1193089301
+      FinisherYariPillar_113: 229979910
+      FinisherYariPillar_114: -583928428
+      FinisherYariPillar_115: -1253052736
+      FinisherYariPillar_116: 1266427127
+      FinisherYariPillar_117: 443812787
+      FinisherYariPillar_118: -1146128892
+      FinisherYariPillar_119: -591228656
       FinisherYariPillar_12: -1521642797
-      FinisherYariPillar_120: 213217880
-      FinisherYariPillar_121: 2091572813
-      FinisherYariPillar_122: 2073024533
-      FinisherYariPillar_123: -1675516155
-      FinisherYariPillar_124: -1502547216
-      FinisherYariPillar_125: -76984748
-      FinisherYariPillar_126: -1359478696
-      FinisherYariPillar_127: 1372706425
-      FinisherYariPillar_128: -1846525013
-      FinisherYariPillar_129: 1765706652
+      FinisherYariPillar_120: 148595918
+      FinisherYariPillar_121: 1169825735
+      FinisherYariPillar_122: -1537723833
+      FinisherYariPillar_123: -919549151
+      FinisherYariPillar_124: -1187685023
+      FinisherYariPillar_125: -1799192368
+      FinisherYariPillar_126: -1957191778
+      FinisherYariPillar_127: 963723689
+      FinisherYariPillar_128: 1734653714
+      FinisherYariPillar_129: 591999313
       FinisherYariPillar_13: -516359379
-      FinisherYariPillar_130: 1141099398
-      FinisherYariPillar_131: 167802917
-      FinisherYariPillar_132: -1975392370
-      FinisherYariPillar_133: -1333780849
-      FinisherYariPillar_134: -1191754944
-      FinisherYariPillar_135: -1314604721
-      FinisherYariPillar_136: -1134124968
-      FinisherYariPillar_137: 190547450
-      FinisherYariPillar_138: 1001017915
-      FinisherYariPillar_139: 1760620355
+      FinisherYariPillar_130: 690468498
+      FinisherYariPillar_131: -193222979
+      FinisherYariPillar_132: -302620682
+      FinisherYariPillar_133: -1895037494
+      FinisherYariPillar_134: -653659760
+      FinisherYariPillar_135: -308352940
+      FinisherYariPillar_136: 1103139751
+      FinisherYariPillar_137: -137567651
+      FinisherYariPillar_138: -1540466884
+      FinisherYariPillar_139: 1210707352
       FinisherYariPillar_14: 308695117
-      FinisherYariPillar_140: -1341566407
-      FinisherYariPillar_141: -1247697936
-      FinisherYariPillar_142: -1021964690
-      FinisherYariPillar_143: -38119111
-      FinisherYariPillar_144: -1923014419
-      FinisherYariPillar_145: -94691939
-      FinisherYariPillar_146: 1945641737
-      FinisherYariPillar_147: -1463542286
-      FinisherYariPillar_148: -1294189901
-      FinisherYariPillar_149: 1005603053
+      FinisherYariPillar_140: 528660479
+      FinisherYariPillar_141: 452196323
+      FinisherYariPillar_142: 1744614484
+      FinisherYariPillar_143: 1123565353
+      FinisherYariPillar_144: 105713503
+      FinisherYariPillar_145: 1820191464
+      FinisherYariPillar_146: 376779142
+      FinisherYariPillar_147: -727321704
+      FinisherYariPillar_148: 870516019
+      FinisherYariPillar_149: -899043476
       FinisherYariPillar_15: 1029590948
-      FinisherYariPillar_150: 177394769
-      FinisherYariPillar_151: -757599144
-      FinisherYariPillar_152: -176442217
-      FinisherYariPillar_153: -194392937
-      FinisherYariPillar_154: -1695706227
-      FinisherYariPillar_155: -762232123
-      FinisherYariPillar_156: -549513298
-      FinisherYariPillar_157: 1561237394
-      FinisherYariPillar_158: -221176996
-      FinisherYariPillar_159: 149861172
+      FinisherYariPillar_150: -478690622
+      FinisherYariPillar_151: 1300291574
+      FinisherYariPillar_152: 1948290399
+      FinisherYariPillar_153: -1361342714
+      FinisherYariPillar_154: 1754402477
+      FinisherYariPillar_155: 135678550
+      FinisherYariPillar_156: -832488940
+      FinisherYariPillar_157: -20307590
+      FinisherYariPillar_158: 2089903263
+      FinisherYariPillar_159: 886673664
       FinisherYariPillar_16: 1645715772
-      FinisherYariPillar_160: 883811051
-      FinisherYariPillar_161: -628801698
-      FinisherYariPillar_162: -264960330
-      FinisherYariPillar_163: 804359798
-      FinisherYariPillar_164: 949117172
-      FinisherYariPillar_165: 618907083
-      FinisherYariPillar_166: 436680271
-      FinisherYariPillar_167: -1502129008
-      FinisherYariPillar_168: 1225092221
-      FinisherYariPillar_169: -926484919
+      FinisherYariPillar_160: 1928308095
+      FinisherYariPillar_161: 833966310
+      FinisherYariPillar_162: -1249475251
+      FinisherYariPillar_163: 518803537
+      FinisherYariPillar_164: 785270028
+      FinisherYariPillar_165: 1881362608
+      FinisherYariPillar_166: 1183807041
+      FinisherYariPillar_167: -1838462356
+      FinisherYariPillar_168: -74580984
+      FinisherYariPillar_169: 345955957
       FinisherYariPillar_17: 519113062
-      FinisherYariPillar_170: 1796023726
-      FinisherYariPillar_171: -1977174944
-      FinisherYariPillar_172: 204405078
-      FinisherYariPillar_173: -1500445621
-      FinisherYariPillar_174: -76856933
-      FinisherYariPillar_175: -1316658144
-      FinisherYariPillar_176: -1000376326
-      FinisherYariPillar_177: 884913372
-      FinisherYariPillar_178: -1227793327
-      FinisherYariPillar_179: -774619520
+      FinisherYariPillar_170: 1821548846
+      FinisherYariPillar_171: 638015125
+      FinisherYariPillar_172: -1135306602
+      FinisherYariPillar_173: -981271971
+      FinisherYariPillar_174: 396877680
+      FinisherYariPillar_175: -1415354746
+      FinisherYariPillar_176: 514525638
+      FinisherYariPillar_177: -1473091048
       FinisherYariPillar_18: -905573756
-      FinisherYariPillar_180: -1093533258
-      FinisherYariPillar_181: -1601289240
-      FinisherYariPillar_182: 1497397932
-      FinisherYariPillar_183: 2131937222
-      FinisherYariPillar_184: -1690642993
-      FinisherYariPillar_185: -196089632
-      FinisherYariPillar_186: 1507097438
-      FinisherYariPillar_187: 1749933564
-      FinisherYariPillar_188: -2029456426
-      FinisherYariPillar_189: 1126091491
       FinisherYariPillar_19: -1300687897
-      FinisherYariPillar_190: 2065807712
-      FinisherYariPillar_191: 417017513
-      FinisherYariPillar_192: -1187883861
-      FinisherYariPillar_193: -1534119446
-      FinisherYariPillar_194: -600856936
-      FinisherYariPillar_195: 577677981
-      FinisherYariPillar_196: 1811851690
-      FinisherYariPillar_197: -1956845339
-      FinisherYariPillar_198: 165458045
-      FinisherYariPillar_199: 886850394
       FinisherYariPillar_20: -1049693689
-      FinisherYariPillar_200: -1307233089
-      FinisherYariPillar_201: 1768098882
-      FinisherYariPillar_202: 924491744
-      FinisherYariPillar_203: -1900317136
-      FinisherYariPillar_204: 305613941
-      FinisherYariPillar_205: 172914444
-      FinisherYariPillar_206: 642548878
-      FinisherYariPillar_207: 364021007
-      FinisherYariPillar_208: 122120321
-      FinisherYariPillar_209: 1344873186
       FinisherYariPillar_21: -1920222411
-      FinisherYariPillar_210: 131901517
-      FinisherYariPillar_211: 257807829
-      FinisherYariPillar_212: 164362901
-      FinisherYariPillar_213: -300636274
-      FinisherYariPillar_214: -1811700854
-      FinisherYariPillar_215: 49624722
-      FinisherYariPillar_216: -1062227394
-      FinisherYariPillar_217: -1719812774
-      FinisherYariPillar_218: 1864629556
-      FinisherYariPillar_219: 1272239750
       FinisherYariPillar_22: -882053750
-      FinisherYariPillar_220: -1911923765
-      FinisherYariPillar_221: 2043685178
-      FinisherYariPillar_222: 1803595303
-      FinisherYariPillar_223: 1473639380
-      FinisherYariPillar_224: 996268564
-      FinisherYariPillar_225: 1693279144
-      FinisherYariPillar_226: 1284868117
-      FinisherYariPillar_227: 124380324
-      FinisherYariPillar_228: -1858443983
-      FinisherYariPillar_229: -898100799
       FinisherYariPillar_23: 2076669529
-      FinisherYariPillar_230: 1671719294
-      FinisherYariPillar_231: -642637351
-      FinisherYariPillar_232: -243601056
-      FinisherYariPillar_233: 267711705
       FinisherYariPillar_24: 1831673867
       FinisherYariPillar_25: -895869758
       FinisherYariPillar_26: -129606055
@@ -5506,7 +4231,7 @@ TextureImporter:
       FinisherYariPillar_96: -107820397
       FinisherYariPillar_97: -321200940
       FinisherYariPillar_98: -199803935
-      FinisherYariPillar_99: 1019067527
+      FinisherYariPillar_99: -209383134
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

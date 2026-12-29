@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: cleaver.slam_00
       rect:
         serializedVersion: 2
-        x: 1812
-        y: 448
-        width: 444
-        height: 440
+        x: 994
+        y: 334
+        width: 222
+        height: 220
       alignment: 9
       pivot: {x: 0.5788288, y: 0.013181818}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: cleaver.slam_01
       rect:
         serializedVersion: 2
-        x: 4220
-        y: 452
-        width: 424
-        height: 436
+        x: 1994
+        y: 334
+        width: 212
+        height: 218
       alignment: 9
       pivot: {x: 0.5778302, y: 0.011009174}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: cleaver.slam_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 496
-        height: 416
+        x: 1004
+        y: 562
+        width: 254
+        height: 204
       alignment: 9
-      pivot: {x: 0.671371, y: 0.013942308}
+      pivot: {x: 0.7007874, y: 0.014215686}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: cleaver.slam_03
       rect:
         serializedVersion: 2
-        x: 3480
-        y: 12
-        width: 508
-        height: 408
+        x: 1772
+        y: 562
+        width: 254
+        height: 202
       alignment: 9
-      pivot: {x: 0.7007874, y: 0.014215686}
+      pivot: {x: 0.7007874, y: 0.009405941}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: cleaver.slam_04
       rect:
         serializedVersion: 2
-        x: 5004
-        y: 16
-        width: 508
-        height: 404
+        x: 2030
+        y: 562
+        width: 254
+        height: 202
       alignment: 9
-      pivot: {x: 0.7007874, y: 0.009405941}
+      pivot: {x: 0.6988189, y: 0.0118811885}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: cleaver.slam_05
       rect:
         serializedVersion: 2
-        x: 5516
-        y: 16
-        width: 508
-        height: 404
+        x: 2288
+        y: 562
+        width: 252
+        height: 202
       alignment: 9
-      pivot: {x: 0.6988189, y: 0.0118811885}
+      pivot: {x: 0.70039684, y: 0.009405941}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: cleaver.slam_06
       rect:
         serializedVersion: 2
-        x: 6028
-        y: 16
-        width: 504
-        height: 404
+        x: 1262
+        y: 562
+        width: 252
+        height: 204
       alignment: 9
-      pivot: {x: 0.70238096, y: 0.009405941}
+      pivot: {x: 0.70039684, y: 0.014215686}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: cleaver.slam_07
       rect:
         serializedVersion: 2
-        x: 6536
-        y: 16
-        width: 504
-        height: 404
+        x: 1518
+        y: 562
+        width: 250
+        height: 204
       alignment: 9
-      pivot: {x: 0.70039684, y: 0.009405941}
+      pivot: {x: 0.706, y: 0.009313726}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: cleaver.slam_08
       rect:
         serializedVersion: 2
-        x: 3992
-        y: 12
-        width: 504
-        height: 408
+        x: 752
+        y: 562
+        width: 248
+        height: 206
       alignment: 9
-      pivot: {x: 0.70039684, y: 0.014215686}
+      pivot: {x: 0.7096774, y: 0.009223301}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: cleaver.slam_09
       rect:
         serializedVersion: 2
-        x: 4500
-        y: 12
-        width: 500
-        height: 408
+        x: 2
+        y: 562
+        width: 248
+        height: 208
       alignment: 9
-      pivot: {x: 0.706, y: 0.009313726}
+      pivot: {x: 0.7096774, y: 0.013942308}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: cleaver.slam_10
       rect:
         serializedVersion: 2
-        x: 2476
-        y: 8
-        width: 500
-        height: 412
+        x: 254
+        y: 562
+        width: 246
+        height: 208
       alignment: 9
-      pivot: {x: 0.704, y: 0.01407767}
+      pivot: {x: 0.7134146, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: cleaver.slam_11
       rect:
         serializedVersion: 2
-        x: 2980
-        y: 8
-        width: 496
-        height: 412
+        x: 504
+        y: 562
+        width: 244
+        height: 208
       alignment: 9
-      pivot: {x: 0.7096774, y: 0.009223301}
+      pivot: {x: 0.7192623, y: 0.009134616}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: cleaver.slam_12
       rect:
         serializedVersion: 2
-        x: 504
-        y: 4
-        width: 496
-        height: 416
+        x: 2404
+        y: 334
+        width: 226
+        height: 210
       alignment: 9
-      pivot: {x: 0.7096774, y: 0.013942308}
+      pivot: {x: 0.71681416, y: 0.013809524}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: cleaver.slam_13
       rect:
         serializedVersion: 2
-        x: 1004
-        y: 4
-        width: 492
-        height: 416
+        x: 2634
+        y: 334
+        width: 198
+        height: 210
       alignment: 9
-      pivot: {x: 0.7134146, y: 0.011538462}
+      pivot: {x: 0.7020202, y: 0.006666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: cleaver.slam_14
       rect:
         serializedVersion: 2
-        x: 1500
-        y: 4
-        width: 488
-        height: 416
+        x: 2210
+        y: 334
+        width: 190
+        height: 214
       alignment: 9
-      pivot: {x: 0.7192623, y: 0.009134616}
+      pivot: {x: 0.70789474, y: 0.011214953}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: cleaver.slam_15
       rect:
         serializedVersion: 2
-        x: 1992
-        y: 4
-        width: 480
-        height: 416
+        x: 686
+        y: 334
+        width: 304
+        height: 220
       alignment: 9
-      pivot: {x: 0.71875, y: 0.0067307693}
+      pivot: {x: 0.44407895, y: 0.013181818}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +480,12 @@ TextureImporter:
       name: cleaver.slam_16
       rect:
         serializedVersion: 2
-        x: 6100
-        y: 468
-        width: 452
-        height: 420
+        x: 1672
+        y: 334
+        width: 318
+        height: 218
       alignment: 9
-      pivot: {x: 0.71681416, y: 0.013809524}
+      pivot: {x: 0.42295596, y: 0.008715596}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +502,12 @@ TextureImporter:
       name: cleaver.slam_17
       rect:
         serializedVersion: 2
-        x: 6556
-        y: 468
-        width: 396
-        height: 420
+        x: 1944
+        y: 2
+        width: 250
+        height: 292
       alignment: 9
-      pivot: {x: 0.7020202, y: 0.006666667}
+      pivot: {x: 0.55, y: 0.0065068495}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +524,12 @@ TextureImporter:
       name: cleaver.slam_18
       rect:
         serializedVersion: 2
-        x: 5716
-        y: 460
-        width: 380
-        height: 428
+        x: 1296
+        y: 2
+        width: 220
+        height: 310
       alignment: 9
-      pivot: {x: 0.70789474, y: 0.011214953}
+      pivot: {x: 0.6340909, y: 0.004516129}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,120 +546,10 @@ TextureImporter:
       name: cleaver.slam_19
       rect:
         serializedVersion: 2
-        x: 4648
-        y: 452
-        width: 424
-        height: 436
-      alignment: 9
-      pivot: {x: 0.6391509, y: 0.008715596}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fffdd4db5bbd86c4b92dc7b06ecc3700
-      internalID: -2088855049
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.slam_20
-      rect:
-        serializedVersion: 2
-        x: 2260
-        y: 448
-        width: 608
-        height: 440
-      alignment: 9
-      pivot: {x: 0.44407895, y: 0.013181818}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2200d6051a2205148aca806449e190da
-      internalID: -212256481
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.slam_21
-      rect:
-        serializedVersion: 2
-        x: 5076
-        y: 452
-        width: 636
-        height: 436
-      alignment: 9
-      pivot: {x: 0.42295596, y: 0.008715596}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dce622bbe148b8a47a3d69c7ebbacb81
-      internalID: 607863810
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.slam_22
-      rect:
-        serializedVersion: 2
-        x: 4696
-        y: 964
-        width: 500
-        height: 584
-      alignment: 9
-      pivot: {x: 0.55, y: 0.0065068495}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5a137bb5784e3a64383207325aaf3b08
-      internalID: 273811436
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.slam_23
-      rect:
-        serializedVersion: 2
-        x: 3412
-        y: 928
-        width: 440
-        height: 620
-      alignment: 9
-      pivot: {x: 0.6340909, y: 0.004516129}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 29b7dbdb46f0ba5439054bde44095cdd
-      internalID: 192391205
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.slam_24
-      rect:
-        serializedVersion: 2
-        x: 2972
-        y: 920
-        width: 436
-        height: 628
+        x: 1074
+        y: 2
+        width: 218
+        height: 314
       alignment: 9
       pivot: {x: 0.63990825, y: 0.0060509555}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,42 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 19baf607c49806849ad1e31cedeec0ea
-      internalID: -1644321734
+      spriteID: 4772382165de3b24da73384d583c0288
+      internalID: 1478172030
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_25
+      name: cleaver.slam_20
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 916
-        width: 436
-        height: 632
-      alignment: 9
-      pivot: {x: 0.63990825, y: 0.006012658}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0f79fbae3d432514e9b6f51fa34c65ec
-      internalID: 454116735
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.slam_26
-      rect:
-        serializedVersion: 2
-        x: 1664
-        y: 908
-        width: 432
-        height: 640
+        x: 636
+        y: 2
+        width: 216
+        height: 320
       alignment: 9
       pivot: {x: 0.6481481, y: 0.0090625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a335964a589560542b495c92beb160b6
-      internalID: -1507203442
+      spriteID: 4960c8595832b1b439cb65a97a284b6f
+      internalID: -1253001951
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_27
+      name: cleaver.slam_21
       rect:
         serializedVersion: 2
-        x: 1236
-        y: 904
-        width: 424
-        height: 644
+        x: 420
+        y: 2
+        width: 212
+        height: 322
       alignment: 9
       pivot: {x: 0.6556604, y: 0.0090062115}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c72e26316ee71054d88fb128bf435281
-      internalID: 970283800
+      spriteID: 4c3cfeca2a930834590f18c8699f6ddf
+      internalID: 816352089
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_28
+      name: cleaver.slam_22
       rect:
         serializedVersion: 2
-        x: 820
-        y: 900
-        width: 412
-        height: 648
+        x: 210
+        y: 2
+        width: 206
+        height: 324
       alignment: 9
       pivot: {x: 0.6674757, y: 0.0074074073}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ac8518969c4cf3041ac4777eb3b27343
-      internalID: -1348120467
+      spriteID: 7b2615996762fca4e9adf7dc48090187
+      internalID: 2063069151
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_29
+      name: cleaver.slam_23
       rect:
         serializedVersion: 2
-        x: 4
-        y: 892
-        width: 400
-        height: 656
-      alignment: 9
-      pivot: {x: 0.685, y: 0.008841463}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5068f0f6617a6ab429b9c2d09b07197c
-      internalID: 18738844
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.slam_30
-      rect:
-        serializedVersion: 2
-        x: 408
-        y: 892
-        width: 408
-        height: 656
+        x: 2
+        y: 2
+        width: 204
+        height: 328
       alignment: 9
       pivot: {x: 0.6813725, y: 0.004268293}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67f18095e6ad81e429623d843889473c
-      internalID: -698137511
+      spriteID: 067fb686e4bbe5946b32b52a78d7ddd3
+      internalID: -237431961
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_31
+      name: cleaver.slam_24
       rect:
         serializedVersion: 2
-        x: 2100
-        y: 908
-        width: 428
-        height: 640
+        x: 856
+        y: 2
+        width: 214
+        height: 320
       alignment: 9
       pivot: {x: 0.67523366, y: 0.0059375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec5e1f738e2a98f43b858aeb94964237
-      internalID: -1900008712
+      spriteID: 03b6a96ac39e2ec4bbc2d67d957db3b3
+      internalID: -1218190366
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_32
+      name: cleaver.slam_25
       rect:
         serializedVersion: 2
-        x: 3856
-        y: 936
-        width: 424
-        height: 612
+        x: 1520
+        y: 2
+        width: 212
+        height: 306
       alignment: 9
       pivot: {x: 0.6745283, y: 0.007843138}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eaad8906af6ab5449bb87556c5e566e0
-      internalID: -395160035
+      spriteID: da3df2dfff4ec13479aefea98026ed8b
+      internalID: -1921901795
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_33
+      name: cleaver.slam_26
       rect:
         serializedVersion: 2
-        x: 4284
-        y: 956
-        width: 408
-        height: 592
+        x: 1736
+        y: 2
+        width: 204
+        height: 296
       alignment: 9
       pivot: {x: 0.6960784, y: 0.0047297296}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 710c3033cff7aad47962837ddf10d6dd
-      internalID: -1702754895
+      spriteID: 2604167859d537545a88849aea0b4796
+      internalID: 1542983008
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_34
+      name: cleaver.slam_27
       rect:
         serializedVersion: 2
-        x: 5200
-        y: 964
-        width: 460
-        height: 584
-      alignment: 9
-      pivot: {x: 0.65434784, y: 0.008219178}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d67d271554d231347a68033de9371ce7
-      internalID: -1816454879
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.slam_35
-      rect:
-        serializedVersion: 2
-        x: 5664
-        y: 976
-        width: 468
-        height: 572
+        x: 2198
+        y: 2
+        width: 234
+        height: 286
       alignment: 9
       pivot: {x: 0.6282051, y: 0.004895105}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d623a77ca70505a4580e7572f9f19cb1
-      internalID: 1591989557
+      spriteID: 5a2e9dc37eac2eb48a80a281e45fb5a9
+      internalID: 2019629536
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_36
+      name: cleaver.slam_28
       rect:
         serializedVersion: 2
-        x: 6136
-        y: 1008
-        width: 460
-        height: 540
+        x: 2436
+        y: 2
+        width: 230
+        height: 270
       alignment: 9
       pivot: {x: 0.62391305, y: 0.008888889}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 927fb6d09f4494a4d87f20155a89de4e
-      internalID: -588411112
+      spriteID: 1d5d9e5ddd21fbb4ca502de42ee389b8
+      internalID: 663456414
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_37
+      name: cleaver.slam_29
       rect:
         serializedVersion: 2
-        x: 6600
-        y: 1048
-        width: 456
-        height: 500
+        x: 2670
+        y: 2
+        width: 228
+        height: 250
       alignment: 9
       pivot: {x: 0.625, y: 0.0116}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -941,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e545208e1a8bd941936fca55e35236f
-      internalID: -1853067502
+      spriteID: 4430ae4029fa36f4895e8f59d6107011
+      internalID: 1008016595
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_38
+      name: cleaver.slam_30
       rect:
         serializedVersion: 2
-        x: 4
-        y: 424
-        width: 448
-        height: 464
-      alignment: 9
-      pivot: {x: 0.625, y: 0.0060344827}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 224c0a079b4f10d44afef847e558e50c
-      internalID: 829182713
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.slam_39
-      rect:
-        serializedVersion: 2
-        x: 456
-        y: 440
-        width: 444
-        height: 448
+        x: 2
+        y: 334
+        width: 222
+        height: 224
       alignment: 9
       pivot: {x: 0.6193694, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -985,20 +800,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 224fa473bb6cd1244af964dfaeace947
-      internalID: -893485697
+      spriteID: 9fd392dc1cdfa9f44b1b069c6c172a2d
+      internalID: -975591834
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_40
+      name: cleaver.slam_31
       rect:
         serializedVersion: 2
-        x: 904
-        y: 444
-        width: 452
-        height: 444
+        x: 228
+        y: 334
+        width: 226
+        height: 222
       alignment: 9
       pivot: {x: 0.6017699, y: 0.008558558}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1007,20 +822,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b94f5ae3925c3f441a2dae19e7078fc9
-      internalID: -1060958163
+      spriteID: 7cf3647c294c00847925d20b06fa00b5
+      internalID: -732411238
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_41
+      name: cleaver.slam_32
       rect:
         serializedVersion: 2
-        x: 1360
-        y: 444
-        width: 448
-        height: 444
+        x: 458
+        y: 334
+        width: 224
+        height: 222
       alignment: 9
       pivot: {x: 0.59821427, y: 0.013063063}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1029,42 +844,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bdc0e1b2437b0c64a8605cbe477d0346
-      internalID: -351171179
+      spriteID: 5e5c174d252f66a47878ebe89f01433f
+      internalID: -1951842967
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_42
+      name: cleaver.slam_33
       rect:
         serializedVersion: 2
-        x: 2872
-        y: 448
-        width: 448
-        height: 440
-      alignment: 9
-      pivot: {x: 0.59151787, y: 0.0063636363}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8c0d979632bab3f4bb6e5d926256cbc5
-      internalID: -83589630
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.slam_43
-      rect:
-        serializedVersion: 2
-        x: 3324
-        y: 448
-        width: 444
-        height: 440
+        x: 1220
+        y: 334
+        width: 222
+        height: 220
       alignment: 9
       pivot: {x: 0.5900901, y: 0.008636364}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1073,20 +866,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 17ff6f285939bf5458c64b6ad08b0948
-      internalID: -736942812
+      spriteID: d7253754c174d9e4088ea9de0793ae4f
+      internalID: -2077361155
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.slam_44
+      name: cleaver.slam_34
       rect:
         serializedVersion: 2
-        x: 3772
-        y: 448
-        width: 444
-        height: 440
+        x: 1446
+        y: 334
+        width: 222
+        height: 220
       alignment: 9
       pivot: {x: 0.5855856, y: 0.010909091}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1095,8 +888,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 659a8ac3e5d8b124b80c37996e9d4c57
-      internalID: 1006968681
+      spriteID: d3a9788ae9c31b448aa60b1fc3490c7a
+      internalID: -1209361813
       vertices: []
       indices: 
       edges: []
@@ -1134,32 +927,22 @@ TextureImporter:
       cleaver.slam_16: 66815495
       cleaver.slam_17: -1446439996
       cleaver.slam_18: 1250733552
-      cleaver.slam_19: -2088855049
-      cleaver.slam_20: -212256481
-      cleaver.slam_21: 607863810
-      cleaver.slam_22: 273811436
-      cleaver.slam_23: 192391205
-      cleaver.slam_24: -1644321734
-      cleaver.slam_25: 454116735
-      cleaver.slam_26: -1507203442
-      cleaver.slam_27: 970283800
-      cleaver.slam_28: -1348120467
-      cleaver.slam_29: 18738844
-      cleaver.slam_30: -698137511
-      cleaver.slam_31: -1900008712
-      cleaver.slam_32: -395160035
-      cleaver.slam_33: -1702754895
-      cleaver.slam_34: -1816454879
-      cleaver.slam_35: 1591989557
-      cleaver.slam_36: -588411112
-      cleaver.slam_37: -1853067502
-      cleaver.slam_38: 829182713
-      cleaver.slam_39: -893485697
-      cleaver.slam_40: -1060958163
-      cleaver.slam_41: -351171179
-      cleaver.slam_42: -83589630
-      cleaver.slam_43: -736942812
-      cleaver.slam_44: 1006968681
+      cleaver.slam_19: 1478172030
+      cleaver.slam_20: -1253001951
+      cleaver.slam_21: 816352089
+      cleaver.slam_22: 2063069151
+      cleaver.slam_23: -237431961
+      cleaver.slam_24: -1218190366
+      cleaver.slam_25: -1921901795
+      cleaver.slam_26: 1542983008
+      cleaver.slam_27: 2019629536
+      cleaver.slam_28: 663456414
+      cleaver.slam_29: 1008016595
+      cleaver.slam_30: -975591834
+      cleaver.slam_31: -732411238
+      cleaver.slam_32: -1951842967
+      cleaver.slam_33: -2077361155
+      cleaver.slam_34: -1209361813
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

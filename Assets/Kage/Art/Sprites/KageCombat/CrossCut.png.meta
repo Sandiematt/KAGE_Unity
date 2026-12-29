@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: CrossCut_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2128
-        width: 452
-        height: 472
+        x: 2
+        y: 2
+        width: 226
+        height: 236
       alignment: 9
       pivot: {x: 0.58849555, y: 0.006779661}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: CrossCut_01
       rect:
         serializedVersion: 2
-        x: 2256
-        y: 2156
-        width: 484
-        height: 444
+        x: 910
+        y: 2
+        width: 242
+        height: 222
       alignment: 9
       pivot: {x: 0.5929752, y: 0.011711712}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: CrossCut_02
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1692
-        width: 520
-        height: 432
+        x: 1380
+        y: 2
+        width: 254
+        height: 214
       alignment: 9
-      pivot: {x: 0.61923075, y: 0.014351852}
+      pivot: {x: 0.61614174, y: 0.014485981}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: CrossCut_03
       rect:
         serializedVersion: 2
-        x: 972
-        y: 1696
-        width: 508
-        height: 428
+        x: 280
+        y: 242
+        width: 244
+        height: 212
       alignment: 9
-      pivot: {x: 0.61614174, y: 0.014485981}
+      pivot: {x: 0.60655737, y: 0.012264151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: CrossCut_04
       rect:
         serializedVersion: 2
-        x: 1924
-        y: 1700
-        width: 488
-        height: 424
+        x: 256
+        y: 672
+        width: 230
+        height: 210
       alignment: 9
-      pivot: {x: 0.60655737, y: 0.012264151}
+      pivot: {x: 0.59565216, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: CrossCut_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1268
-        width: 460
-        height: 420
+        x: 1638
+        y: 242
+        width: 292
+        height: 210
       alignment: 9
-      pivot: {x: 0.59565216, y: 0.01}
+      pivot: {x: 0.46575344, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: CrossCut_06
       rect:
         serializedVersion: 2
-        x: 468
-        y: 1268
-        width: 444
-        height: 420
+        x: 732
+        y: 242
+        width: 300
+        height: 210
       alignment: 9
-      pivot: {x: 0.6058559, y: 0.014761905}
+      pivot: {x: 0.45, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: CrossCut_07
       rect:
         serializedVersion: 2
-        x: 916
-        y: 1268
-        width: 584
-        height: 420
+        x: 1036
+        y: 242
+        width: 300
+        height: 210
       alignment: 9
-      pivot: {x: 0.46575344, y: 0.0076190475}
+      pivot: {x: 0.44666666, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: CrossCut_08
       rect:
         serializedVersion: 2
-        x: 1504
-        y: 1268
-        width: 600
-        height: 420
+        x: 1340
+        y: 242
+        width: 294
+        height: 210
       alignment: 9
-      pivot: {x: 0.45, y: 0.01}
+      pivot: {x: 0.45238096, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: CrossCut_09
       rect:
         serializedVersion: 2
-        x: 2108
-        y: 1268
-        width: 600
-        height: 420
+        x: 874
+        y: 458
+        width: 284
+        height: 210
       alignment: 9
-      pivot: {x: 0.44666666, y: 0.01}
+      pivot: {x: 0.46478873, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: CrossCut_10
       rect:
         serializedVersion: 2
-        x: 2712
-        y: 1268
-        width: 588
-        height: 420
+        x: 1446
+        y: 458
+        width: 268
+        height: 210
       alignment: 9
-      pivot: {x: 0.45238096, y: 0.01}
+      pivot: {x: 0.48880598, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: CrossCut_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 844
-        width: 580
-        height: 420
+        x: 938
+        y: 672
+        width: 192
+        height: 206
       alignment: 9
-      pivot: {x: 0.45689654, y: 0.01}
+      pivot: {x: 0.5625, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: CrossCut_12
       rect:
         serializedVersion: 2
-        x: 588
-        y: 844
-        width: 568
-        height: 420
+        x: 528
+        y: 242
+        width: 200
+        height: 212
       alignment: 9
-      pivot: {x: 0.46478873, y: 0.01}
+      pivot: {x: 0.58, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: CrossCut_13
       rect:
         serializedVersion: 2
-        x: 1160
-        y: 844
-        width: 536
-        height: 420
+        x: 1718
+        y: 458
+        width: 262
+        height: 210
       alignment: 9
-      pivot: {x: 0.48880598, y: 0.012380952}
+      pivot: {x: 0.5591603, y: 0.014761905}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: CrossCut_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 384
-        height: 412
+        x: 1162
+        y: 458
+        width: 280
+        height: 210
       alignment: 9
-      pivot: {x: 0.5625, y: 0.015048544}
+      pivot: {x: 0.5392857, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: CrossCut_15
       rect:
         serializedVersion: 2
-        x: 2416
-        y: 1700
-        width: 400
-        height: 424
+        x: 294
+        y: 458
+        width: 286
+        height: 210
       alignment: 9
-      pivot: {x: 0.58, y: 0.014622642}
+      pivot: {x: 0.5367133, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,98 +480,10 @@ TextureImporter:
       name: CrossCut_16
       rect:
         serializedVersion: 2
-        x: 528
-        y: 1692
-        width: 440
-        height: 432
-      alignment: 9
-      pivot: {x: 0.5954546, y: 0.02824074}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 41db8af4379d31a43a8208b83edc2dec
-      internalID: -1881986325
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CrossCut_17
-      rect:
-        serializedVersion: 2
-        x: 1700
-        y: 844
-        width: 524
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5591603, y: 0.014761905}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2acb7e57f5e16644096724a828ed2bb9
-      internalID: -2029475713
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CrossCut_18
-      rect:
-        serializedVersion: 2
-        x: 2228
-        y: 844
-        width: 560
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5392857, y: 0.012380952}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 426a42772e9156d4da5310d5deaef57c
-      internalID: 1762334106
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CrossCut_19
-      rect:
-        serializedVersion: 2
-        x: 2792
-        y: 844
-        width: 572
-        height: 420
-      alignment: 9
-      pivot: {x: 0.5367133, y: 0.012380952}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6e4ee1212bf740a47a972e86acd4eaa7
-      internalID: -910041083
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CrossCut_20
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 420
-        width: 576
-        height: 420
+        x: 2
+        y: 458
+        width: 288
+        height: 210
       alignment: 9
       pivot: {x: 0.5381944, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9da81029f3ab5084387092833297444f
-      internalID: -888905314
+      spriteID: 488eca917faa2dc4f96be607e467d991
+      internalID: -959361194
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_21
+      name: CrossCut_17
       rect:
         serializedVersion: 2
         x: 584
-        y: 420
-        width: 572
-        height: 420
+        y: 458
+        width: 286
+        height: 210
       alignment: 9
       pivot: {x: 0.54545456, y: 0.0076190475}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,42 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 00525faa98d461543a11b93863fcf17a
-      internalID: 190519272
+      spriteID: f10d8cd74280c5f4bb9dacbb7a8202ec
+      internalID: 50716823
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_22
+      name: CrossCut_18
       rect:
         serializedVersion: 2
-        x: 1160
-        y: 420
-        width: 564
-        height: 420
-      alignment: 9
-      pivot: {x: 0.55496454, y: 0.0076190475}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d921dfc30077e7e498da91eff7bc074b
-      internalID: -1654997181
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CrossCut_23
-      rect:
-        serializedVersion: 2
-        x: 2820
-        y: 1700
-        width: 548
-        height: 424
+        x: 2
+        y: 242
+        width: 274
+        height: 212
       alignment: 9
       pivot: {x: 0.5693431, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b917523520a9a154cb36072a363e3a6e
-      internalID: -137018078
+      spriteID: a1c3a0f439897ae4aa06267a7e717510
+      internalID: -1530341668
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_24
+      name: CrossCut_19
       rect:
         serializedVersion: 2
-        x: 1728
-        y: 420
-        width: 500
-        height: 420
+        x: 2
+        y: 672
+        width: 250
+        height: 210
       alignment: 9
       pivot: {x: 0.61, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f5a4d638ff03494ea7e9a655abfa312
-      internalID: -1292592557
+      spriteID: 4609252169d52804a81deeaf407169a7
+      internalID: 271180244
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_25
+      name: CrossCut_20
       rect:
         serializedVersion: 2
-        x: 392
-        y: 4
-        width: 452
-        height: 412
+        x: 708
+        y: 672
+        width: 226
+        height: 206
       alignment: 9
       pivot: {x: 0.6106195, y: 0.015048544}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d4ea744c6289f374ebfb24efbe1e5439
-      internalID: -1517051022
+      spriteID: 5042c0f1f8a57734cb9489f25baf1c3a
+      internalID: 1144075383
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_26
+      name: CrossCut_21
       rect:
         serializedVersion: 2
-        x: 1284
-        y: 12
-        width: 420
-        height: 404
+        x: 1570
+        y: 672
+        width: 210
+        height: 202
       alignment: 9
       pivot: {x: 0.56904763, y: 0.007920792}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,42 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f4cf8db7fc196b459c5f2fd35fd683a
-      internalID: -143632667
+      spriteID: b377680154844354dbcc37e03a0431cd
+      internalID: -1554202336
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_27
+      name: CrossCut_22
       rect:
         serializedVersion: 2
-        x: 2136
-        y: 16
-        width: 404
-        height: 400
-      alignment: 9
-      pivot: {x: 0.5420792, y: 0.008}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e3817a5f6e4419d40a5446ed4a697437
-      internalID: 2057564740
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CrossCut_28
-      rect:
-        serializedVersion: 2
-        x: 2232
-        y: 420
-        width: 428
-        height: 420
+        x: 490
+        y: 672
+        width: 214
+        height: 210
       alignment: 9
       pivot: {x: 0.5630841, y: 0.012380952}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d731e3a92c5cf184e99eaf6f6861ec48
-      internalID: -904837813
+      spriteID: 3484d1f8b5c53964e9fc20f656bede96
+      internalID: -51361905
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_29
+      name: CrossCut_23
       rect:
         serializedVersion: 2
-        x: 848
-        y: 8
-        width: 432
-        height: 408
+        x: 1134
+        y: 672
+        width: 216
+        height: 204
       alignment: 9
       pivot: {x: 0.5763889, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0dfa8db3cb2f754ba6efa72989dfa14
-      internalID: 1178429457
+      spriteID: 7bcde8a5447766f4c85c01266b9c58bb
+      internalID: -1880511691
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_30
+      name: CrossCut_24
       rect:
         serializedVersion: 2
-        x: 2544
-        y: 28
-        width: 424
-        height: 388
+        x: 1784
+        y: 672
+        width: 212
+        height: 194
       alignment: 9
       pivot: {x: 0.5707547, y: 0.010824743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62592597786ff0744870648e34adc0b5
-      internalID: -425602082
+      spriteID: aec2235d8c91d5b4db1cf701524be4d8
+      internalID: -907275338
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_31
+      name: CrossCut_25
       rect:
         serializedVersion: 2
-        x: 1708
-        y: 12
-        width: 424
-        height: 404
+        x: 1354
+        y: 672
+        width: 212
+        height: 202
       alignment: 9
       pivot: {x: 0.5731132, y: 0.012871287}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,42 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d05d99f665719a4c9193400cd052efb
-      internalID: 247476919
+      spriteID: 5352ff6700a5c674883a8aaf7183a923
+      internalID: -712481690
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_32
+      name: CrossCut_26
       rect:
         serializedVersion: 2
-        x: 2664
-        y: 424
-        width: 428
-        height: 416
-      alignment: 9
-      pivot: {x: 0.5794392, y: 0.0076923077}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2b920c25f84d64e4e8552f9e763fb16d
-      internalID: -1935050652
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CrossCut_33
-      rect:
-        serializedVersion: 2
-        x: 1484
-        y: 1696
-        width: 436
-        height: 428
+        x: 1638
+        y: 2
+        width: 218
+        height: 214
       alignment: 9
       pivot: {x: 0.5825688, y: 0.009813084}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,20 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5dca7d4398a22d74d9451e488efdc219
-      internalID: -136364727
+      spriteID: 3adec22c6dbaaa745a6ddf753f7adf6b
+      internalID: 917981547
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_34
+      name: CrossCut_27
       rect:
         serializedVersion: 2
-        x: 2744
-        y: 2164
-        width: 440
-        height: 436
+        x: 1156
+        y: 2
+        width: 220
+        height: 218
       alignment: 9
       pivot: {x: 0.58863634, y: 0.009633028}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -875,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4bbe9c292ff20d44ea0c1c4b56639d7e
-      internalID: 1553071061
+      spriteID: d258b970f4695a444bb413ecc2aab26d
+      internalID: 1787964190
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_35
+      name: CrossCut_28
       rect:
         serializedVersion: 2
-        x: 1812
-        y: 2152
-        width: 440
-        height: 448
+        x: 686
+        y: 2
+        width: 220
+        height: 224
       alignment: 9
       pivot: {x: 0.5954546, y: 0.013839286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +756,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fcb2e47f07baaf04a95421cc5efb166d
-      internalID: -1376420340
+      spriteID: 303a64d6b3ba59444b45e2886c207ebc
+      internalID: -1854157890
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_36
+      name: CrossCut_29
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 2140
-        width: 444
-        height: 460
+        x: 460
+        y: 2
+        width: 222
+        height: 230
       alignment: 9
       pivot: {x: 0.5968468, y: 0.009130435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,42 +778,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab44bcae8d769e04e92dc7a328af44b2
-      internalID: -70843506
+      spriteID: d43df88efe320d748811e9600993d1c4
+      internalID: -1696106466
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CrossCut_37
+      name: CrossCut_30
       rect:
         serializedVersion: 2
-        x: 460
-        y: 2128
-        width: 448
-        height: 472
-      alignment: 9
-      pivot: {x: 0.6004464, y: 0.013135593}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a08ce661874c9a947a7d706c55586d6a
-      internalID: -2104472380
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CrossCut_38
-      rect:
-        serializedVersion: 2
-        x: 912
-        y: 2128
-        width: 448
-        height: 472
+        x: 232
+        y: 2
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.609375, y: 0.008898305}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -963,8 +800,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f6cbf7c7a71cdc34bb9e8ff7f866859e
-      internalID: -2085498327
+      spriteID: 30c6659e597b9d24d9b3e425c9a354e1
+      internalID: 2008731703
       vertices: []
       indices: 
       edges: []
@@ -999,29 +836,21 @@ TextureImporter:
       CrossCut_13: 700521999
       CrossCut_14: -138282120
       CrossCut_15: -1307148691
-      CrossCut_16: -1881986325
-      CrossCut_17: -2029475713
-      CrossCut_18: 1762334106
-      CrossCut_19: -910041083
-      CrossCut_20: -888905314
-      CrossCut_21: 190519272
-      CrossCut_22: -1654997181
-      CrossCut_23: -137018078
-      CrossCut_24: -1292592557
-      CrossCut_25: -1517051022
-      CrossCut_26: -143632667
-      CrossCut_27: 2057564740
-      CrossCut_28: -904837813
-      CrossCut_29: 1178429457
-      CrossCut_30: -425602082
-      CrossCut_31: 247476919
-      CrossCut_32: -1935050652
-      CrossCut_33: -136364727
-      CrossCut_34: 1553071061
-      CrossCut_35: -1376420340
-      CrossCut_36: -70843506
-      CrossCut_37: -2104472380
-      CrossCut_38: -2085498327
+      CrossCut_16: -959361194
+      CrossCut_17: 50716823
+      CrossCut_18: -1530341668
+      CrossCut_19: 271180244
+      CrossCut_20: 1144075383
+      CrossCut_21: -1554202336
+      CrossCut_22: -51361905
+      CrossCut_23: -1880511691
+      CrossCut_24: -907275338
+      CrossCut_25: -712481690
+      CrossCut_26: 917981547
+      CrossCut_27: 1787964190
+      CrossCut_28: -1854157890
+      CrossCut_29: -1696106466
+      CrossCut_30: 2008731703
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

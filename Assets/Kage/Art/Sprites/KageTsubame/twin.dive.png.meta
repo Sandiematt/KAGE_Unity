@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: twin.dive_00
       rect:
         serializedVersion: 2
-        x: 1420
-        y: 892
-        width: 408
-        height: 404
+        x: 258
+        y: 2
+        width: 204
+        height: 202
       alignment: 9
       pivot: {x: 0.57965684, y: 0.013490099}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: twin.dive_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 812
-        width: 504
-        height: 484
+        x: 2
+        y: 2
+        width: 252
+        height: 242
       alignment: 9
       pivot: {x: 0.546627, y: 0.0133264465}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: twin.dive_02
       rect:
         serializedVersion: 2
-        x: 512
-        y: 828
-        width: 424
-        height: 468
+        x: 578
+        y: 452
+        width: 186
+        height: 200
       alignment: 9
-      pivot: {x: 0.6261792, y: 0.007371795}
+      pivot: {x: 0.6922043, y: 0.003625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: twin.dive_03
       rect:
         serializedVersion: 2
-        x: 1832
-        y: 896
-        width: 372
-        height: 400
+        x: 196
+        y: 248
+        width: 188
+        height: 200
       alignment: 9
-      pivot: {x: 0.6922043, y: 0.003625}
+      pivot: {x: 0.6875, y: 0.003625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: twin.dive_04
       rect:
         serializedVersion: 2
-        x: 2208
-        y: 896
-        width: 376
-        height: 400
+        x: 388
+        y: 248
+        width: 188
+        height: 200
       alignment: 9
-      pivot: {x: 0.6875, y: 0.003625}
+      pivot: {x: 0.69015956, y: 0.003625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: twin.dive_05
       rect:
         serializedVersion: 2
-        x: 2588
-        y: 896
-        width: 376
-        height: 400
+        x: 580
+        y: 248
+        width: 188
+        height: 200
       alignment: 9
-      pivot: {x: 0.69015956, y: 0.003625}
+      pivot: {x: 0.69547874, y: 0.003625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: twin.dive_06
       rect:
         serializedVersion: 2
-        x: 2968
-        y: 896
-        width: 376
-        height: 400
+        x: 772
+        y: 248
+        width: 188
+        height: 200
       alignment: 9
-      pivot: {x: 0.6928192, y: 0.003625}
+      pivot: {x: 0.69547874, y: 0.006125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: twin.dive_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 408
-        width: 376
-        height: 400
+        x: 466
+        y: 2
+        width: 190
+        height: 200
       alignment: 9
-      pivot: {x: 0.69547874, y: 0.003625}
+      pivot: {x: 0.6881579, y: 0.006125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: twin.dive_08
       rect:
         serializedVersion: 2
-        x: 384
-        y: 408
-        width: 376
-        height: 400
+        x: 660
+        y: 2
+        width: 190
+        height: 200
       alignment: 9
-      pivot: {x: 0.69547874, y: 0.006125}
+      pivot: {x: 0.6881579, y: 0.003625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: twin.dive_09
       rect:
         serializedVersion: 2
-        x: 764
-        y: 408
-        width: 380
-        height: 400
+        x: 854
+        y: 2
+        width: 190
+        height: 200
       alignment: 9
-      pivot: {x: 0.6881579, y: 0.006125}
+      pivot: {x: 0.6881579, y: 0.003625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,10 +348,10 @@ TextureImporter:
       name: twin.dive_10
       rect:
         serializedVersion: 2
-        x: 1148
-        y: 408
-        width: 380
-        height: 400
+        x: 2
+        y: 248
+        width: 190
+        height: 200
       alignment: 9
       pivot: {x: 0.6881579, y: 0.003625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -357,76 +370,10 @@ TextureImporter:
       name: twin.dive_11
       rect:
         serializedVersion: 2
-        x: 1532
-        y: 408
-        width: 380
-        height: 400
-      alignment: 9
-      pivot: {x: 0.6881579, y: 0.003625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f2b53385cb5d96e43b5070e906f5099e
-      internalID: -1542501376
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.dive_12
-      rect:
-        serializedVersion: 2
-        x: 1916
-        y: 408
-        width: 380
-        height: 400
-      alignment: 9
-      pivot: {x: 0.6881579, y: 0.003625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0475967e8308d2e489de0c830518f4f5
-      internalID: -1589641520
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.dive_13
-      rect:
-        serializedVersion: 2
-        x: 2300
-        y: 408
-        width: 380
-        height: 400
-      alignment: 9
-      pivot: {x: 0.68289477, y: 0.003625}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5250da52e26d59c43bc27b807378f391
-      internalID: 377920327
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.dive_14
-      rect:
-        serializedVersion: 2
-        x: 2684
-        y: 408
-        width: 376
-        height: 400
+        x: 2
+        y: 452
+        width: 188
+        height: 200
       alignment: 9
       pivot: {x: 0.6821808, y: 0.003625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 87b55841681f3284886b8ee69e2b9fee
-      internalID: -1029596705
+      spriteID: 031948f8b9dd6c246a8b2d806415b5fb
+      internalID: -112986893
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dive_15
+      name: twin.dive_12
       rect:
         serializedVersion: 2
-        x: 3064
-        y: 408
-        width: 376
-        height: 400
+        x: 194
+        y: 452
+        width: 188
+        height: 200
       alignment: 9
       pivot: {x: 0.6768617, y: 0.006125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ac6659e21c506d0438e57cb29012d39f
-      internalID: 1464040541
+      spriteID: ba70130f8ea9b9541a96866473ad3bba
+      internalID: 537127621
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dive_16
+      name: twin.dive_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 376
-        height: 400
+        x: 386
+        y: 452
+        width: 188
+        height: 200
       alignment: 9
       pivot: {x: 0.66888297, y: 0.008625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b1cbcfbddd0ff08408bd3aea6e2b156a
-      internalID: 1408463668
+      spriteID: 3db1e9f180004f443aea93a72bd3dc31
+      internalID: 1230190690
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dive_17
+      name: twin.dive_14
       rect:
         serializedVersion: 2
-        x: 384
-        y: 4
-        width: 372
-        height: 400
-      alignment: 9
-      pivot: {x: 0.6680108, y: 0.011125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4ffb86b5003cc364db434605771f99b7
-      internalID: -1356777886
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.dive_18
-      rect:
-        serializedVersion: 2
-        x: 760
-        y: 8
-        width: 368
-        height: 396
+        x: 2
+        y: 656
+        width: 184
+        height: 198
       alignment: 9
       pivot: {x: 0.6644022, y: 0.0061868685}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f34cd9d60879e7540a730410d33fead4
-      internalID: 126440182
+      spriteID: 4c4a17cb5beff3743bc45e7355bacbd0
+      internalID: -1116689613
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dive_19
+      name: twin.dive_15
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 12
-        width: 368
-        height: 392
+        x: 388
+        y: 656
+        width: 184
+        height: 196
       alignment: 9
       pivot: {x: 0.65625, y: 0.00625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5548534f17208e42aab420ea4e54baf
-      internalID: 2022768752
+      spriteID: 981edba21bccf5542921e8965804f5e3
+      internalID: -82304853
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dive_20
+      name: twin.dive_16
       rect:
         serializedVersion: 2
-        x: 2348
-        y: 16
-        width: 368
-        height: 388
+        x: 576
+        y: 656
+        width: 184
+        height: 194
       alignment: 9
       pivot: {x: 0.6508152, y: 0.011469072}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 71576d91bb2cd494a851472d35a17590
-      internalID: 1268385985
+      spriteID: 8829ced7d2d07574cafaee35ce0109c5
+      internalID: -1997061595
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dive_21
+      name: twin.dive_17
       rect:
         serializedVersion: 2
-        x: 2720
-        y: 20
-        width: 364
-        height: 384
+        x: 764
+        y: 656
+        width: 182
+        height: 192
       alignment: 9
       pivot: {x: 0.64972526, y: 0.011588542}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40469e7391e55d84c8fb1082a09486d8
-      internalID: -1901006837
+      spriteID: e512c3903dc737a4e991030a60f2f967
+      internalID: -307809979
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dive_22
+      name: twin.dive_18
       rect:
         serializedVersion: 2
-        x: 1956
-        y: 12
-        width: 388
-        height: 392
+        x: 190
+        y: 656
+        width: 194
+        height: 196
       alignment: 9
       pivot: {x: 0.59149486, y: 0.011352041}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 16c42b9f7574ce44884fcf6d38bc9ebd
-      internalID: 2007492785
+      spriteID: 63b8c9b1c603c944c8a0e576f0043da7
+      internalID: 1965890529
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.dive_23
+      name: twin.dive_19
       rect:
         serializedVersion: 2
-        x: 940
-        y: 876
-        width: 476
-        height: 420
-      alignment: 9
-      pivot: {x: 0.4737395, y: 0.015357143}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e0420f7f37f37f498c150f368d89711
-      internalID: 1240904641
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.dive_24
-      rect:
-        serializedVersion: 2
-        x: 1132
-        y: 8
-        width: 448
-        height: 396
+        x: 768
+        y: 452
+        width: 224
+        height: 198
       alignment: 9
       pivot: {x: 0.47433037, y: 0.008712121}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,8 +558,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8eebd4aa34514cd4aa4538e7631fd156
-      internalID: -512972457
+      spriteID: a3a213c3cad35b84c8156354967a0901
+      internalID: -1557409877
       vertices: []
       indices: 
       edges: []
@@ -686,20 +589,15 @@ TextureImporter:
       twin.dive_08: -66430721
       twin.dive_09: 1435171411
       twin.dive_10: 645421713
-      twin.dive_11: -1542501376
-      twin.dive_12: -1589641520
-      twin.dive_13: 377920327
-      twin.dive_14: -1029596705
-      twin.dive_15: 1464040541
-      twin.dive_16: 1408463668
-      twin.dive_17: -1356777886
-      twin.dive_18: 126440182
-      twin.dive_19: 2022768752
-      twin.dive_20: 1268385985
-      twin.dive_21: -1901006837
-      twin.dive_22: 2007492785
-      twin.dive_23: 1240904641
-      twin.dive_24: -512972457
+      twin.dive_11: -112986893
+      twin.dive_12: 537127621
+      twin.dive_13: 1230190690
+      twin.dive_14: -1116689613
+      twin.dive_15: -82304853
+      twin.dive_16: -1997061595
+      twin.dive_17: -307809979
+      twin.dive_18: 1965890529
+      twin.dive_19: -1557409877
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.cyclone_00
       rect:
         serializedVersion: 2
-        x: 1916
-        y: 3364
-        width: 412
-        height: 516
+        x: 510
+        y: 2
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.61893207, y: 0.010271318}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.cyclone_01
       rect:
         serializedVersion: 2
-        x: 784
-        y: 2124
-        width: 416
-        height: 488
+        x: 2
+        y: 640
+        width: 208
+        height: 244
       alignment: 9
       pivot: {x: 0.62740386, y: 0.006762295}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: chain.cyclone_02
       rect:
         serializedVersion: 2
-        x: 1672
-        y: 2140
-        width: 420
-        height: 472
+        x: 214
+        y: 640
+        width: 232
+        height: 242
       alignment: 9
-      pivot: {x: 0.62857145, y: 0.011228814}
+      pivot: {x: 0.56681037, y: 0.008884298}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: chain.cyclone_03
       rect:
         serializedVersion: 2
-        x: 1204
-        y: 2128
-        width: 464
-        height: 484
+        x: 234
+        y: 1112
+        width: 232
+        height: 202
       alignment: 9
-      pivot: {x: 0.56681037, y: 0.008884298}
+      pivot: {x: 0.60560346, y: 0.013118812}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: chain.cyclone_04
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 1236
-        width: 464
-        height: 404
+        x: 470
+        y: 1112
+        width: 226
+        height: 200
       alignment: 9
-      pivot: {x: 0.60560346, y: 0.013118812}
+      pivot: {x: 0.63274336, y: 0.01075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: chain.cyclone_05
       rect:
         serializedVersion: 2
-        x: 1784
-        y: 1240
-        width: 452
-        height: 400
+        x: 2
+        y: 1112
+        width: 228
+        height: 204
       alignment: 9
-      pivot: {x: 0.63274336, y: 0.01075}
+      pivot: {x: 0.64254385, y: 0.0154411765}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: chain.cyclone_06
       rect:
         serializedVersion: 2
-        x: 856
-        y: 1232
-        width: 456
-        height: 408
+        x: 2
+        y: 888
+        width: 270
+        height: 220
       alignment: 9
-      pivot: {x: 0.64254385, y: 0.0154411765}
+      pivot: {x: 0.57222223, y: 0.0075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: chain.cyclone_07
       rect:
         serializedVersion: 2
-        x: 824
-        y: 1648
-        width: 460
-        height: 456
+        x: 532
+        y: 888
+        width: 236
+        height: 214
       alignment: 9
-      pivot: {x: 0.65434784, y: 0.009429825}
+      pivot: {x: 0.6885593, y: 0.014719626}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: chain.cyclone_08
       rect:
         serializedVersion: 2
-        x: 1288
-        y: 1664
-        width: 540
-        height: 440
+        x: 276
+        y: 888
+        width: 252
+        height: 220
       alignment: 9
-      pivot: {x: 0.57222223, y: 0.0075}
+      pivot: {x: 0.7222222, y: 0.009772727}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: chain.cyclone_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1212
-        width: 472
-        height: 428
+        x: 248
+        y: 2
+        width: 258
+        height: 266
       alignment: 9
-      pivot: {x: 0.6885593, y: 0.014719626}
+      pivot: {x: 0.7364341, y: 0.011842106}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: chain.cyclone_10
       rect:
         serializedVersion: 2
-        x: 1832
-        y: 1664
-        width: 504
-        height: 440
+        x: 2
+        y: 2
+        width: 242
+        height: 372
       alignment: 9
-      pivot: {x: 0.7222222, y: 0.009772727}
+      pivot: {x: 0.71694213, y: 0.00577957}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: chain.cyclone_11
       rect:
         serializedVersion: 2
-        x: 1028
-        y: 3348
-        width: 516
-        height: 532
+        x: 628
+        y: 640
+        width: 408
+        height: 230
       alignment: 9
-      pivot: {x: 0.7364341, y: 0.011842106}
+      pivot: {x: 0.38112745, y: 0.013695653}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: chain.cyclone_12
       rect:
         serializedVersion: 2
-        x: 492
-        y: 3248
-        width: 532
-        height: 632
+        x: 2
+        y: 1320
+        width: 422
+        height: 174
       alignment: 9
-      pivot: {x: 0.66729325, y: 0.009968354}
+      pivot: {x: 0.3507109, y: 0.0152298855}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: chain.cyclone_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3136
-        width: 484
-        height: 744
+        x: 428
+        y: 1320
+        width: 426
+        height: 154
       alignment: 9
-      pivot: {x: 0.71694213, y: 0.00577957}
+      pivot: {x: 0.33450705, y: 0.013961039}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +436,12 @@ TextureImporter:
       name: chain.cyclone_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1644
-        width: 816
-        height: 460
+        x: 2
+        y: 1498
+        width: 412
+        height: 146
       alignment: 9
-      pivot: {x: 0.38112745, y: 0.013695653}
+      pivot: {x: 0.342233, y: 0.018150685}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +458,12 @@ TextureImporter:
       name: chain.cyclone_15
       rect:
         serializedVersion: 2
-        x: 444
-        y: 860
-        width: 844
-        height: 348
+        x: 668
+        y: 1498
+        width: 394
+        height: 142
       alignment: 9
-      pivot: {x: 0.3507109, y: 0.0152298855}
+      pivot: {x: 0.35406092, y: 0.018661972}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,98 +480,10 @@ TextureImporter:
       name: chain.cyclone_16
       rect:
         serializedVersion: 2
-        x: 1292
-        y: 880
-        width: 856
-        height: 328
-      alignment: 9
-      pivot: {x: 0.33761683, y: 0.016158536}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 59b0e708c465d27499ec18ec711001f3
-      internalID: -121413833
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.cyclone_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 544
-        width: 852
-        height: 308
-      alignment: 9
-      pivot: {x: 0.33450705, y: 0.013961039}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a8b7f98119d85a845b8a4cace042dacc
-      internalID: 1638652244
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.cyclone_18
-      rect:
-        serializedVersion: 2
-        x: 860
-        y: 560
-        width: 824
-        height: 292
-      alignment: 9
-      pivot: {x: 0.342233, y: 0.018150685}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cff5281d724ba6f4ba32c2c174e9a39b
-      internalID: -584445005
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.cyclone_19
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 256
-        width: 788
-        height: 284
-      alignment: 9
-      pivot: {x: 0.35406092, y: 0.018661972}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2154165e6e5987147b9467ddcd91826d
-      internalID: 804364659
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.cyclone_20
-      rect:
-        serializedVersion: 2
-        x: 796
-        y: 264
-        width: 748
-        height: 276
+        x: 2
+        y: 1648
+        width: 374
+        height: 138
       alignment: 9
       pivot: {x: 0.36898395, y: 0.01557971}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 557ddac5f6a76a543a8fffcd706672a9
-      internalID: 1337153478
+      spriteID: e5be06065a03d5942986ff0fba9eb982
+      internalID: 1186030650
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_21
+      name: chain.cyclone_17
       rect:
         serializedVersion: 2
-        x: 1548
-        y: 268
-        width: 712
-        height: 272
-      alignment: 9
-      pivot: {x: 0.38483146, y: 0.026838236}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a5d3fdeee51f3934c952074e0574aacd
-      internalID: 407369360
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.cyclone_22
-      rect:
-        serializedVersion: 2
-        x: 552
-        y: 8
-        width: 656
-        height: 244
+        x: 380
+        y: 1648
+        width: 328
+        height: 122
       alignment: 9
       pivot: {x: 0.4070122, y: 0.02172131}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c0a5335f29f38b4280423fdfdbaaf68
-      internalID: -928483173
+      spriteID: 98ca587c6f20cb148ba8a73b5c4b5fae
+      internalID: 604740950
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_23
+      name: chain.cyclone_18
       rect:
         serializedVersion: 2
-        x: 1212
-        y: 20
-        width: 596
-        height: 232
+        x: 712
+        y: 1648
+        width: 298
+        height: 116
       alignment: 9
       pivot: {x: 0.4395973, y: 0.018534483}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3027db6e33c2be94eb34585ec8ea206a
-      internalID: -585798786
+      spriteID: 1ed387c38c9eb14439794d894d0b34ec
+      internalID: -102387298
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_24
+      name: chain.cyclone_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 544
-        height: 248
-      alignment: 9
-      pivot: {x: 0.47610295, y: 0.01733871}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6f406d94c13ad6b4285db885bc5fdf12
-      internalID: -1313338413
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.cyclone_25
-      rect:
-        serializedVersion: 2
-        x: 1688
-        y: 560
-        width: 492
-        height: 292
+        x: 418
+        y: 1498
+        width: 246
+        height: 146
       alignment: 9
       pivot: {x: 0.51626015, y: 0.011301369}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 265c3aeeabfc89f48b37bd835df1b19c
-      internalID: -1618442675
+      spriteID: 2143870bf9b307e47a3b4874c816e2bb
+      internalID: -1722925998
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_26
+      name: chain.cyclone_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 856
-        width: 436
-        height: 352
+        x: 700
+        y: 1112
+        width: 218
+        height: 176
       alignment: 9
       pivot: {x: 0.55733943, y: 0.017897727}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8193ce836de247a4f918a2a40f03fe4a
-      internalID: 1777629317
+      spriteID: 23f6d11d1b208284ebf6e14337cd6372
+      internalID: -1848561346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_27
+      name: chain.cyclone_21
       rect:
         serializedVersion: 2
-        x: 480
-        y: 1228
-        width: 372
-        height: 412
+        x: 772
+        y: 888
+        width: 186
+        height: 206
       alignment: 9
       pivot: {x: 0.6155914, y: 0.010436893}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e777783d935b244995ed2a1f8db0a75
-      internalID: 1687041523
+      spriteID: 846b29be6a006eb4ebe0fe3bd60b97b1
+      internalID: -374821883
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_28
+      name: chain.cyclone_22
       rect:
         serializedVersion: 2
-        x: 2096
-        y: 2140
-        width: 348
-        height: 472
+        x: 450
+        y: 640
+        width: 174
+        height: 236
       alignment: 9
       pivot: {x: 0.61206895, y: 0.013347457}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b169cfcb71301554eb5a9506f5f231c1
-      internalID: 1476297921
+      spriteID: 72616651797354e43a7241d80db9d907
+      internalID: -2130924669
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_29
+      name: chain.cyclone_23
       rect:
         serializedVersion: 2
-        x: 424
-        y: 2112
-        width: 356
-        height: 500
+        x: 834
+        y: 378
+        width: 178
+        height: 250
       alignment: 9
       pivot: {x: 0.6235955, y: 0.0066}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,42 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f95e53652ecb2d41918064749673412
-      internalID: 1697518740
+      spriteID: f3cd5632eb5664e4797e15b2eb9fa065
+      internalID: -895460328
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_30
+      name: chain.cyclone_24
       rect:
         serializedVersion: 2
-        x: 1548
-        y: 3356
-        width: 364
-        height: 524
-      alignment: 9
-      pivot: {x: 0.6318681, y: 0.0120229}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 26e8ec97cc16973459654980d964ea4b
-      internalID: -1739718350
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.cyclone_31
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2616
-        width: 392
-        height: 516
+        x: 212
+        y: 378
+        width: 196
+        height: 258
       alignment: 9
       pivot: {x: 0.61989796, y: 0.006395349}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -809,20 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c2fb87ac94141dc4c8635489b5a99ed4
-      internalID: -1883696382
+      spriteID: a68670f8f981bac42a70154d1fc20c06
+      internalID: 1241045198
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_32
+      name: chain.cyclone_25
       rect:
         serializedVersion: 2
-        x: 1648
-        y: 2628
-        width: 412
-        height: 504
+        x: 624
+        y: 378
+        width: 206
+        height: 252
       alignment: 9
       pivot: {x: 0.6092233, y: 0.006547619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,20 +690,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7661b078daa41294e8fa77a99941c5b3
-      internalID: 2147380681
+      spriteID: 9ca65028947237047b8746d478774588
+      internalID: -1117227720
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_33
+      name: chain.cyclone_26
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2108
-        width: 416
-        height: 504
+        x: 412
+        y: 378
+        width: 208
+        height: 252
       alignment: 9
       pivot: {x: 0.61778843, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -853,42 +712,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 431e2b4c3193f8342a6e21aecfacce6c
-      internalID: 2018737449
+      spriteID: a14830e654300cf459107764d96b6efb
+      internalID: 20766139
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_34
+      name: chain.cyclone_27
       rect:
         serializedVersion: 2
-        x: 1232
-        y: 2624
-        width: 412
-        height: 508
-      alignment: 9
-      pivot: {x: 0.6262136, y: 0.008464567}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6ade4890683f5354fbae3592e39ddd11
-      internalID: 591904693
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.cyclone_35
-      rect:
-        serializedVersion: 2
-        x: 400
-        y: 2616
-        width: 412
-        height: 516
+        x: 720
+        y: 2
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.6213592, y: 0.006395349}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -897,20 +734,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 79e77d4ea0c36224cb112f2d8eee7357
-      internalID: 42625077
+      spriteID: 4f7ccc9dd1b8a7340b764ae1984ca6e7
+      internalID: 1756121624
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.cyclone_36
+      name: chain.cyclone_28
       rect:
         serializedVersion: 2
-        x: 816
-        y: 2616
-        width: 412
-        height: 516
+        x: 2
+        y: 378
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.61650485, y: 0.006395349}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -919,8 +756,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38c0410139d47a74f81897a611dbcd0c
-      internalID: -1934500802
+      spriteID: 596b18e9ea2012846bac75d469b7c562
+      internalID: 1461246167
       vertices: []
       indices: 
       edges: []
@@ -955,27 +792,19 @@ TextureImporter:
       chain.cyclone_13: -1580245022
       chain.cyclone_14: 789975781
       chain.cyclone_15: -416194779
-      chain.cyclone_16: -121413833
-      chain.cyclone_17: 1638652244
-      chain.cyclone_18: -584445005
-      chain.cyclone_19: 804364659
-      chain.cyclone_20: 1337153478
-      chain.cyclone_21: 407369360
-      chain.cyclone_22: -928483173
-      chain.cyclone_23: -585798786
-      chain.cyclone_24: -1313338413
-      chain.cyclone_25: -1618442675
-      chain.cyclone_26: 1777629317
-      chain.cyclone_27: 1687041523
-      chain.cyclone_28: 1476297921
-      chain.cyclone_29: 1697518740
-      chain.cyclone_30: -1739718350
-      chain.cyclone_31: -1883696382
-      chain.cyclone_32: 2147380681
-      chain.cyclone_33: 2018737449
-      chain.cyclone_34: 591904693
-      chain.cyclone_35: 42625077
-      chain.cyclone_36: -1934500802
+      chain.cyclone_16: 1186030650
+      chain.cyclone_17: 604740950
+      chain.cyclone_18: -102387298
+      chain.cyclone_19: -1722925998
+      chain.cyclone_20: -1848561346
+      chain.cyclone_21: -374821883
+      chain.cyclone_22: -2130924669
+      chain.cyclone_23: -895460328
+      chain.cyclone_24: 1241045198
+      chain.cyclone_25: -1117227720
+      chain.cyclone_26: 20766139
+      chain.cyclone_27: 1756121624
+      chain.cyclone_28: 1461246167
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

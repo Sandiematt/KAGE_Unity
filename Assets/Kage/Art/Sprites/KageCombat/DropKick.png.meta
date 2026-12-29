@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: DropKick_00
       rect:
         serializedVersion: 2
-        x: 464
-        y: 3356
-        width: 404
-        height: 460
+        x: 234
+        y: 2
+        width: 202
+        height: 230
       alignment: 9
       pivot: {x: 0.6831683, y: 0.009130435}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: DropKick_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 412
-        height: 304
+        x: 210
+        y: 1392
+        width: 206
+        height: 152
       alignment: 9
       pivot: {x: 0.78640777, y: 0.010526316}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: DropKick_02
       rect:
         serializedVersion: 2
-        x: 420
-        y: 4
-        width: 416
-        height: 304
+        x: 558
+        y: 1208
+        width: 272
+        height: 176
       alignment: 9
-      pivot: {x: 0.78125, y: 0.017105263}
+      pivot: {x: 0.66360295, y: 0.011931818}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: DropKick_03
       rect:
         serializedVersion: 2
-        x: 556
-        y: 316
-        width: 544
-        height: 352
+        x: 280
+        y: 1208
+        width: 274
+        height: 178
       alignment: 9
-      pivot: {x: 0.66360295, y: 0.011931818}
+      pivot: {x: 0.6605839, y: 0.014606741}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: DropKick_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 312
-        width: 548
-        height: 356
+        x: 2
+        y: 1208
+        width: 274
+        height: 180
       alignment: 9
-      pivot: {x: 0.6605839, y: 0.014606741}
+      pivot: {x: 0.66240877, y: 0.017222222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: DropKick_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 672
-        width: 548
-        height: 360
+        x: 282
+        y: 1022
+        width: 276
+        height: 180
       alignment: 9
-      pivot: {x: 0.66240877, y: 0.017222222}
+      pivot: {x: 0.6594203, y: 0.011666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: DropKick_06
       rect:
         serializedVersion: 2
-        x: 556
-        y: 672
-        width: 552
-        height: 360
+        x: 562
+        y: 1022
+        width: 276
+        height: 180
       alignment: 9
-      pivot: {x: 0.6594203, y: 0.011666667}
+      pivot: {x: 0.6612319, y: 0.008888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: DropKick_07
       rect:
         serializedVersion: 2
-        x: 1112
-        y: 672
-        width: 552
-        height: 360
+        x: 566
+        y: 832
+        width: 276
+        height: 182
       alignment: 9
-      pivot: {x: 0.6612319, y: 0.008888889}
+      pivot: {x: 0.6630435, y: 0.011538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: DropKick_08
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1036
-        width: 552
-        height: 364
+        x: 2
+        y: 1022
+        width: 276
+        height: 182
       alignment: 9
-      pivot: {x: 0.6612319, y: 0.017032968}
+      pivot: {x: 0.6630435, y: 0.008791209}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: DropKick_09
       rect:
         serializedVersion: 2
-        x: 560
-        y: 1036
-        width: 552
-        height: 364
+        x: 284
+        y: 832
+        width: 278
+        height: 184
       alignment: 9
-      pivot: {x: 0.6630435, y: 0.011538462}
+      pivot: {x: 0.66007197, y: 0.014130435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: DropKick_10
       rect:
         serializedVersion: 2
-        x: 1116
-        y: 1036
-        width: 552
-        height: 364
+        x: 2
+        y: 832
+        width: 278
+        height: 186
       alignment: 9
-      pivot: {x: 0.6630435, y: 0.008791209}
+      pivot: {x: 0.66366905, y: 0.016666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: DropKick_11
       rect:
         serializedVersion: 2
-        x: 568
-        y: 1408
-        width: 556
-        height: 368
+        x: 558
+        y: 640
+        width: 280
+        height: 186
       alignment: 9
-      pivot: {x: 0.66007197, y: 0.014130435}
+      pivot: {x: 0.66071427, y: 0.008602151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: DropKick_12
       rect:
         serializedVersion: 2
-        x: 1128
-        y: 1408
-        width: 556
-        height: 368
+        x: 2
+        y: 640
+        width: 280
+        height: 188
       alignment: 9
-      pivot: {x: 0.6618705, y: 0.011413043}
+      pivot: {x: 0.6625, y: 0.013829787}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,76 +414,10 @@ TextureImporter:
       name: DropKick_13
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 1784
-        width: 556
-        height: 372
-      alignment: 9
-      pivot: {x: 0.66366905, y: 0.016666668}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: db8ac633dea570645b8929d377b32dd7
-      internalID: 1502086762
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropKick_14
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1404
-        width: 560
-        height: 372
-      alignment: 9
-      pivot: {x: 0.66071427, y: 0.008602151}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 40523dca0b31de349a6ecb558bcc2e9b
-      internalID: -142588351
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropKick_15
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1780
-        width: 560
-        height: 376
-      alignment: 9
-      pivot: {x: 0.6625, y: 0.013829787}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a1a3783e4190f8548afd8bf6726af7e8
-      internalID: 643293385
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropKick_16
-      rect:
-        serializedVersion: 2
-        x: 572
-        y: 2164
-        width: 564
-        height: 380
+        x: 574
+        y: 442
+        width: 282
+        height: 190
       alignment: 9
       pivot: {x: 0.65957445, y: 0.01631579}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc8d9f15595894949ad1b1e02e37ea01
-      internalID: -131737187
+      spriteID: 855633109c65bdd4e9177dcbb8cd2500
+      internalID: -1853253492
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropKick_17
+      name: DropKick_14
       rect:
         serializedVersion: 2
-        x: 1140
-        y: 2164
-        width: 564
-        height: 380
-      alignment: 9
-      pivot: {x: 0.6613475, y: 0.008421052}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0056a5addd12f954e9231b77d99cdbbc
-      internalID: 904862182
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropKick_18
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2160
-        width: 564
-        height: 384
+        x: 288
+        y: 442
+        width: 282
+        height: 192
       alignment: 9
       pivot: {x: 0.66312057, y: 0.0109375}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a2aa91190eae4e45b9f673f3c780030
-      internalID: 163005616
+      spriteID: b8c71d5ffff61f6468494019e03fca16
+      internalID: -322256976
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropKick_19
+      name: DropKick_15
       rect:
         serializedVersion: 2
-        x: 576
-        y: 2552
-        width: 564
-        height: 388
+        x: 2
+        y: 442
+        width: 282
+        height: 194
       alignment: 9
       pivot: {x: 0.6648936, y: 0.010824743}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d8e9fe330e478f4588f6571ca39d4d2
-      internalID: 323518566
+      spriteID: 5351d476e3fce8d418df53d6b43de51c
+      internalID: -126889583
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropKick_20
+      name: DropKick_16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2548
-        width: 568
-        height: 392
+        x: 578
+        y: 238
+        width: 284
+        height: 196
       alignment: 9
       pivot: {x: 0.6619718, y: 0.010714286}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85d8884d24b82ad428d79371f7335632
-      internalID: -1654925105
+      spriteID: cdd79ca23d103f04f8d6eaf723213be9
+      internalID: -2011021314
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropKick_21
+      name: DropKick_17
       rect:
         serializedVersion: 2
-        x: 1148
-        y: 2952
-        width: 568
-        height: 396
+        x: 290
+        y: 238
+        width: 284
+        height: 198
       alignment: 9
       pivot: {x: 0.6637324, y: 0.013131313}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b9f3a15e6da4b244a683edf716eb3c2
-      internalID: -1355303623
+      spriteID: e00c8afc52307294db7ad2234193e8bb
+      internalID: 1387764182
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropKick_22
+      name: DropKick_18
       rect:
         serializedVersion: 2
-        x: 576
-        y: 2948
-        width: 568
-        height: 400
+        x: 2
+        y: 238
+        width: 284
+        height: 200
       alignment: 9
       pivot: {x: 0.66549295, y: 0.013}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7596c99dabb352e44bfe0b51e2856299
-      internalID: 1934168507
+      spriteID: 9777101f7fe56e1448c06c04eab53c2c
+      internalID: 277436280
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropKick_23
+      name: DropKick_19
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2944
-        width: 568
-        height: 404
-      alignment: 9
-      pivot: {x: 0.6672535, y: 0.015346535}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6f2d72d572cd263499017c29bba63635
-      internalID: -1574429609
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropKick_24
-      rect:
-        serializedVersion: 2
-        x: 568
-        y: 1780
-        width: 536
-        height: 376
+        x: 286
+        y: 640
+        width: 268
+        height: 188
       alignment: 9
       pivot: {x: 0.6772388, y: 0.013829787}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 83e8682482397a64c813082dc37e45c5
-      internalID: -243693904
+      spriteID: 84e3d726dc6a12540b2386361bb0984c
+      internalID: -857592596
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropKick_25
+      name: DropKick_20
       rect:
         serializedVersion: 2
-        x: 1220
-        y: 44
-        width: 476
-        height: 264
+        x: 612
+        y: 1392
+        width: 238
+        height: 132
       alignment: 9
       pivot: {x: 0.7079832, y: 0.01969697}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe6689420dc54694abe2c71aae04aea8
-      internalID: -132300957
+      spriteID: 1ebd42df2d29af245add6a4bce5f9654
+      internalID: 582116594
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropKick_26
+      name: DropKick_21
       rect:
         serializedVersion: 2
-        x: 840
-        y: 40
-        width: 376
-        height: 268
+        x: 420
+        y: 1392
+        width: 188
+        height: 134
       alignment: 9
       pivot: {x: 0.48404256, y: 0.011940299}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2813db1344fcf46488aa0714773c1cb3
-      internalID: 1375058177
+      spriteID: 86580e108235a494c80dd799e8f8e457
+      internalID: -1728873486
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropKick_27
+      name: DropKick_22
       rect:
         serializedVersion: 2
-        x: 1104
-        y: 344
-        width: 408
-        height: 324
+        x: 2
+        y: 1392
+        width: 204
+        height: 162
       alignment: 9
       pivot: {x: 0.46813726, y: 0.019135803}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,42 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64fc34e12da1da246816d9f8ff967a0b
-      internalID: -297586979
+      spriteID: 9f76625554656f44fad81402760bc008
+      internalID: 60063972
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropKick_28
+      name: DropKick_23
       rect:
         serializedVersion: 2
-        x: 1144
-        y: 2552
-        width: 452
-        height: 388
-      alignment: 9
-      pivot: {x: 0.49336284, y: 0.015979381}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d551076a1eaa29c49821e3f0f5361aaf
-      internalID: -1880108702
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DropKick_29
-      rect:
-        serializedVersion: 2
-        x: 872
-        y: 3384
-        width: 464
-        height: 432
+        x: 440
+        y: 2
+        width: 232
+        height: 216
       alignment: 9
       pivot: {x: 0.5258621, y: 0.009722223}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a3a2882c9d1dab4ab5b1a4682c5e3f2
-      internalID: -916286834
+      spriteID: 315830e1188892a43bea727329bfc27c
+      internalID: 267375995
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DropKick_30
+      name: DropKick_24
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3352
-        width: 456
-        height: 464
+        x: 2
+        y: 2
+        width: 228
+        height: 232
       alignment: 9
       pivot: {x: 0.57894737, y: 0.0068965517}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,8 +668,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e444b36110491474ba946efc24569fb5
-      internalID: 133061474
+      spriteID: 74f9a4c9a8d346c4cb8511416006484d
+      internalID: -914957717
       vertices: []
       indices: 
       edges: []
@@ -820,24 +701,18 @@ TextureImporter:
       DropKick_10: 2072322575
       DropKick_11: 589863340
       DropKick_12: -290340443
-      DropKick_13: 1502086762
-      DropKick_14: -142588351
-      DropKick_15: 643293385
-      DropKick_16: -131737187
-      DropKick_17: 904862182
-      DropKick_18: 163005616
-      DropKick_19: 323518566
-      DropKick_20: -1654925105
-      DropKick_21: -1355303623
-      DropKick_22: 1934168507
-      DropKick_23: -1574429609
-      DropKick_24: -243693904
-      DropKick_25: -132300957
-      DropKick_26: 1375058177
-      DropKick_27: -297586979
-      DropKick_28: -1880108702
-      DropKick_29: -916286834
-      DropKick_30: 133061474
+      DropKick_13: -1853253492
+      DropKick_14: -322256976
+      DropKick_15: -126889583
+      DropKick_16: -2011021314
+      DropKick_17: 1387764182
+      DropKick_18: 277436280
+      DropKick_19: -857592596
+      DropKick_20: 582116594
+      DropKick_21: -1728873486
+      DropKick_22: 60063972
+      DropKick_23: 267375995
+      DropKick_24: -914957717
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

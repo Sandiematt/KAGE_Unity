@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: chain.graveHook_00
       rect:
         serializedVersion: 2
-        x: 1244
-        y: 872
-        width: 420
-        height: 504
+        x: 628
+        y: 2
+        width: 210
+        height: 252
       alignment: 9
       pivot: {x: 0.57857144, y: 0.010515873}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: chain.graveHook_01
       rect:
         serializedVersion: 2
-        x: 3760
-        y: 920
-        width: 420
-        height: 456
+        x: 462
+        y: 264
+        width: 210
+        height: 228
       alignment: 9
       pivot: {x: 0.55, y: 0.0138157895}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: chain.graveHook_02
       rect:
         serializedVersion: 2
-        x: 1160
-        y: 428
-        width: 420
-        height: 428
+        x: 314
+        y: 506
+        width: 210
+        height: 214
       alignment: 9
       pivot: {x: 0.5452381, y: 0.014719626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: chain.graveHook_03
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 396
-        height: 404
+        x: 702
+        y: 932
+        width: 200
+        height: 198
       alignment: 9
-      pivot: {x: 0.5252525, y: 0.01559406}
+      pivot: {x: 0.54, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: chain.graveHook_04
       rect:
         serializedVersion: 2
-        x: 2480
-        y: 12
-        width: 400
-        height: 396
+        x: 906
+        y: 932
+        width: 190
+        height: 198
       alignment: 9
-      pivot: {x: 0.54, y: 0.008333334}
+      pivot: {x: 0.5131579, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: chain.graveHook_05
       rect:
         serializedVersion: 2
-        x: 2884
-        y: 12
-        width: 380
-        height: 396
+        x: 2
+        y: 932
+        width: 346
+        height: 198
       alignment: 9
-      pivot: {x: 0.5131579, y: 0.008333334}
+      pivot: {x: 0.27023122, y: 0.010858586}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: chain.graveHook_06
       rect:
         serializedVersion: 2
-        x: 3268
-        y: 12
-        width: 692
-        height: 396
+        x: 352
+        y: 932
+        width: 346
+        height: 198
       alignment: 9
-      pivot: {x: 0.27023122, y: 0.010858586}
+      pivot: {x: 0.26878613, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: chain.graveHook_07
       rect:
         serializedVersion: 2
-        x: 3964
-        y: 12
-        width: 692
-        height: 396
+        x: 684
+        y: 724
+        width: 346
+        height: 200
       alignment: 9
-      pivot: {x: 0.26878613, y: 0.008333334}
+      pivot: {x: 0.26878613, y: 0.01075}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: chain.graveHook_08
       rect:
         serializedVersion: 2
-        x: 1088
-        y: 8
-        width: 692
-        height: 400
+        x: 340
+        y: 724
+        width: 340
+        height: 202
       alignment: 9
-      pivot: {x: 0.26878613, y: 0.01325}
+      pivot: {x: 0.275, y: 0.008168316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: chain.graveHook_09
       rect:
         serializedVersion: 2
-        x: 1784
-        y: 8
-        width: 692
-        height: 400
+        x: 2
+        y: 724
+        width: 334
+        height: 204
       alignment: 9
-      pivot: {x: 0.26878613, y: 0.01075}
+      pivot: {x: 0.28143713, y: 0.008088236}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: chain.graveHook_10
       rect:
         serializedVersion: 2
-        x: 404
-        y: 4
-        width: 680
-        height: 404
+        x: 848
+        y: 506
+        width: 326
+        height: 208
       alignment: 9
-      pivot: {x: 0.275, y: 0.008168316}
+      pivot: {x: 0.2929448, y: 0.015144231}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,76 +370,10 @@ TextureImporter:
       name: chain.graveHook_11
       rect:
         serializedVersion: 2
-        x: 4144
-        y: 448
-        width: 668
-        height: 408
-      alignment: 9
-      pivot: {x: 0.28143713, y: 0.008088236}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 531916bc5af76604f8a5b9a0cfac1693
-      internalID: 641974003
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.graveHook_12
-      rect:
-        serializedVersion: 2
-        x: 3488
-        y: 440
-        width: 652
-        height: 416
-      alignment: 9
-      pivot: {x: 0.2929448, y: 0.015144231}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4749c64e313c9f342b4dc26147ceed69
-      internalID: 1359644049
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.graveHook_13
-      rect:
-        serializedVersion: 2
-        x: 2840
-        y: 436
-        width: 644
-        height: 420
-      alignment: 9
-      pivot: {x: 0.30279502, y: 0.012619047}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d2bbf068fa0b0945b9680f7e160754b
-      internalID: -1614737337
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.graveHook_14
-      rect:
-        serializedVersion: 2
-        x: 2204
-        y: 432
-        width: 632
-        height: 424
+        x: 528
+        y: 506
+        width: 316
+        height: 212
       alignment: 9
       pivot: {x: 0.3164557, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 10495fc42710b7b44b56cdf77a0cd854
-      internalID: 1070990908
+      spriteID: 6119b0fe24c2f5343b81d2011f33575b
+      internalID: -404890910
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.graveHook_15
+      name: chain.graveHook_12
       rect:
         serializedVersion: 2
-        x: 1584
-        y: 428
-        width: 616
-        height: 428
+        x: 2
+        y: 506
+        width: 308
+        height: 214
       alignment: 9
       pivot: {x: 0.33279222, y: 0.010046729}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 805b5cf7412f0ee4b89564383f1ab460
-      internalID: -1608767640
+      spriteID: 3b3b5f6f07c43b9488b4b5debdf47b0e
+      internalID: -1211240116
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.graveHook_16
+      name: chain.graveHook_13
       rect:
         serializedVersion: 2
-        x: 560
-        y: 420
-        width: 596
-        height: 436
+        x: 956
+        y: 264
+        width: 298
+        height: 218
       alignment: 9
       pivot: {x: 0.3557047, y: 0.014449541}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -479,20 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f494a7a036f64c4f9be6c826dc8b9a4
-      internalID: -1793541729
+      spriteID: b1ee9edc3e100bc4fb64f8d7dcb3ae13
+      internalID: 564505946
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.graveHook_17
+      name: chain.graveHook_14
       rect:
         serializedVersion: 2
-        x: 4
-        y: 412
-        width: 552
-        height: 444
+        x: 676
+        y: 264
+        width: 276
+        height: 222
       alignment: 9
       pivot: {x: 0.39311594, y: 0.009684685}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 584b8a43266f561479e75f214aa7ddea
-      internalID: -766231500
+      spriteID: 0025e9fe103aa2141bda1cd9742b6a93
+      internalID: -545829301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.graveHook_18
+      name: chain.graveHook_15
       rect:
         serializedVersion: 2
-        x: 4184
-        y: 920
-        width: 488
-        height: 456
+        x: 214
+        y: 264
+        width: 244
+        height: 228
       alignment: 9
       pivot: {x: 0.44672132, y: 0.009429825}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,42 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf4b49da29e0af3409bbc6f0ffe7b2fd
-      internalID: -1191627359
+      spriteID: 87ad39ed9b4e41641bca0d26d5abf4c8
+      internalID: -925118927
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.graveHook_19
+      name: chain.graveHook_16
       rect:
         serializedVersion: 2
-        x: 3324
-        y: 908
-        width: 432
-        height: 468
-      alignment: 9
-      pivot: {x: 0.5138889, y: 0.011324787}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f678e23d61a7b1d4ba71b5b06a752d95
-      internalID: 707112308
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.graveHook_20
-      rect:
-        serializedVersion: 2
-        x: 2904
-        y: 900
-        width: 416
-        height: 476
+        x: 2
+        y: 264
+        width: 208
+        height: 238
       alignment: 9
       pivot: {x: 0.5432692, y: 0.009033614}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,20 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c2f95b5a08446944b956409e3afdb8f
-      internalID: -587880770
+      spriteID: 1e324b7d32ce11245865e67b9651b068
+      internalID: -1281955394
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.graveHook_21
+      name: chain.graveHook_17
       rect:
         serializedVersion: 2
-        x: 2492
-        y: 888
-        width: 408
-        height: 488
+        x: 1050
+        y: 2
+        width: 204
+        height: 244
       alignment: 9
       pivot: {x: 0.5710784, y: 0.012909836}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -589,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1603c2da5c90f574b9421c6eff973567
-      internalID: -1176117880
+      spriteID: d1476918424d50945b1b8a09f7ec087d
+      internalID: 271163363
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.graveHook_22
+      name: chain.graveHook_18
       rect:
         serializedVersion: 2
-        x: 2080
-        y: 884
-        width: 408
-        height: 492
+        x: 842
+        y: 2
+        width: 204
+        height: 246
       alignment: 9
       pivot: {x: 0.5857843, y: 0.006707317}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,42 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7220c20b76978724c8b4679240c92f44
-      internalID: 1503969380
+      spriteID: b550817471e29564791b8978212e1103
+      internalID: 1171203681
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.graveHook_23
+      name: chain.graveHook_19
       rect:
         serializedVersion: 2
-        x: 1668
-        y: 872
-        width: 408
-        height: 504
-      alignment: 9
-      pivot: {x: 0.5955882, y: 0.0125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dc6aa4b0a43e3314f9ef53d2155098f2
-      internalID: 1728782121
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chain.graveHook_24
-      rect:
-        serializedVersion: 2
-        x: 832
-        y: 864
-        width: 408
-        height: 512
+        x: 420
+        y: 2
+        width: 204
+        height: 256
       alignment: 9
       pivot: {x: 0.5955882, y: 0.008398438}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c8b61f208983507418520ce768bb3ca2
-      internalID: 1468624055
+      spriteID: 29d17a4b5c247e94a82b0fc0d21ca169
+      internalID: 938071672
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.graveHook_25
+      name: chain.graveHook_20
       rect:
         serializedVersion: 2
-        x: 4
-        y: 860
-        width: 408
-        height: 516
+        x: 212
+        y: 2
+        width: 204
+        height: 258
       alignment: 9
       pivot: {x: 0.5980392, y: 0.006395349}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,20 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50a5ac21d02bc9042bca14f855c1ba76
-      internalID: -289959869
+      spriteID: d38507ff8a0bf1844b9ee8b1f9b932ac
+      internalID: 707353258
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chain.graveHook_26
+      name: chain.graveHook_21
       rect:
         serializedVersion: 2
-        x: 416
-        y: 860
-        width: 412
-        height: 516
+        x: 2
+        y: 2
+        width: 206
+        height: 258
       alignment: 9
       pivot: {x: 0.5946602, y: 0.008333334}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -699,8 +602,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27ff32e88a7383a40bf16f25c28d62d6
-      internalID: 113508078
+      spriteID: c16d14e9964e517479040f34190d09df
+      internalID: -82655793
       vertices: []
       indices: 
       edges: []
@@ -730,22 +633,17 @@ TextureImporter:
       chain.graveHook_08: -655935184
       chain.graveHook_09: -1721045615
       chain.graveHook_10: -1071309125
-      chain.graveHook_11: 641974003
-      chain.graveHook_12: 1359644049
-      chain.graveHook_13: -1614737337
-      chain.graveHook_14: 1070990908
-      chain.graveHook_15: -1608767640
-      chain.graveHook_16: -1793541729
-      chain.graveHook_17: -766231500
-      chain.graveHook_18: -1191627359
-      chain.graveHook_19: 707112308
-      chain.graveHook_20: -587880770
-      chain.graveHook_21: -1176117880
-      chain.graveHook_22: 1503969380
-      chain.graveHook_23: 1728782121
-      chain.graveHook_24: 1468624055
-      chain.graveHook_25: -289959869
-      chain.graveHook_26: 113508078
+      chain.graveHook_11: -404890910
+      chain.graveHook_12: -1211240116
+      chain.graveHook_13: 564505946
+      chain.graveHook_14: -545829301
+      chain.graveHook_15: -925118927
+      chain.graveHook_16: -1281955394
+      chain.graveHook_17: 271163363
+      chain.graveHook_18: 1171203681
+      chain.graveHook_19: 938071672
+      chain.graveHook_20: 707353258
+      chain.graveHook_21: -82655793
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

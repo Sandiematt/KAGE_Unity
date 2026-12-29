@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: TurningSideKick_00
       rect:
         serializedVersion: 2
-        x: 1940
-        y: 1828
-        width: 440
-        height: 544
+        x: 802
+        y: 312
+        width: 220
+        height: 272
       alignment: 9
       pivot: {x: 0.5772727, y: 0.008455883}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: TurningSideKick_01
       rect:
         serializedVersion: 2
-        x: 2400
-        y: 2412
-        width: 396
-        height: 580
+        x: 952
+        y: 2
+        width: 198
+        height: 290
       alignment: 9
       pivot: {x: 0.68434346, y: 0.0062068966}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,12 +172,12 @@ TextureImporter:
       name: TurningSideKick_02
       rect:
         serializedVersion: 2
-        x: 1128
-        y: 1816
-        width: 432
-        height: 556
+        x: 572
+        y: 312
+        width: 226
+        height: 272
       alignment: 9
-      pivot: {x: 0.6574074, y: 0.008273382}
+      pivot: {x: 0.6526549, y: 0.010294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +194,12 @@ TextureImporter:
       name: TurningSideKick_03
       rect:
         serializedVersion: 2
-        x: 2384
-        y: 1828
-        width: 452
-        height: 544
+        x: 198
+        y: 606
+        width: 262
+        height: 256
       alignment: 9
-      pivot: {x: 0.6526549, y: 0.010294118}
+      pivot: {x: 0.60877866, y: 0.00703125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: TurningSideKick_04
       rect:
         serializedVersion: 2
-        x: 392
-        y: 1276
-        width: 524
-        height: 512
+        x: 660
+        y: 606
+        width: 280
+        height: 242
       alignment: 9
-      pivot: {x: 0.60877866, y: 0.00703125}
+      pivot: {x: 0.6142857, y: 0.009504132}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: TurningSideKick_05
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 1304
-        width: 560
-        height: 484
+        x: 2
+        y: 872
+        width: 300
+        height: 214
       alignment: 9
-      pivot: {x: 0.6142857, y: 0.009504132}
+      pivot: {x: 0.6333333, y: 0.013084112}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: TurningSideKick_06
       rect:
         serializedVersion: 2
-        x: 2284
-        y: 1336
-        width: 588
-        height: 452
+        x: 820
+        y: 1090
+        width: 292
+        height: 204
       alignment: 9
-      pivot: {x: 0.6241497, y: 0.0123893805}
+      pivot: {x: 0.62157536, y: 0.00882353}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: TurningSideKick_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 832
-        width: 600
-        height: 428
+        x: 594
+        y: 872
+        width: 286
+        height: 208
       alignment: 9
-      pivot: {x: 0.6333333, y: 0.013084112}
+      pivot: {x: 0.60314685, y: 0.015865386}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +304,12 @@ TextureImporter:
       name: TurningSideKick_08
       rect:
         serializedVersion: 2
-        x: 1748
-        y: 420
-        width: 584
-        height: 408
+        x: 528
+        y: 1090
+        width: 288
+        height: 206
       alignment: 9
-      pivot: {x: 0.62157536, y: 0.00882353}
+      pivot: {x: 0.5954861, y: 0.008737864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +326,12 @@ TextureImporter:
       name: TurningSideKick_09
       rect:
         serializedVersion: 2
-        x: 1180
-        y: 844
-        width: 572
-        height: 416
+        x: 234
+        y: 1090
+        width: 290
+        height: 206
       alignment: 9
-      pivot: {x: 0.60314685, y: 0.015865386}
+      pivot: {x: 0.58793104, y: 0.016019417}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +348,12 @@ TextureImporter:
       name: TurningSideKick_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 416
-        width: 576
-        height: 412
+        x: 2
+        y: 1302
+        width: 290
+        height: 204
       alignment: 9
-      pivot: {x: 0.5954861, y: 0.008737864}
+      pivot: {x: 0.5844827, y: 0.01127451}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +370,12 @@ TextureImporter:
       name: TurningSideKick_11
       rect:
         serializedVersion: 2
-        x: 584
-        y: 416
-        width: 576
-        height: 412
+        x: 296
+        y: 1302
+        width: 290
+        height: 204
       alignment: 9
-      pivot: {x: 0.59375, y: 0.011165049}
+      pivot: {x: 0.5827586, y: 0.016176471}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +392,12 @@ TextureImporter:
       name: TurningSideKick_12
       rect:
         serializedVersion: 2
-        x: 1164
-        y: 416
-        width: 580
-        height: 412
+        x: 590
+        y: 1302
+        width: 290
+        height: 202
       alignment: 9
-      pivot: {x: 0.58793104, y: 0.016019417}
+      pivot: {x: 0.57758623, y: 0.016336633}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +414,12 @@ TextureImporter:
       name: TurningSideKick_13
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 580
-        height: 408
+        x: 306
+        y: 872
+        width: 284
+        height: 214
       alignment: 9
-      pivot: {x: 0.5844827, y: 0.01127451}
+      pivot: {x: 0.6056338, y: 0.015420561}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,98 +436,10 @@ TextureImporter:
       name: TurningSideKick_14
       rect:
         serializedVersion: 2
-        x: 588
-        y: 4
-        width: 580
-        height: 408
-      alignment: 9
-      pivot: {x: 0.5827586, y: 0.016176471}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d484adadfbb41c044be14dbcae1810c3
-      internalID: 243662984
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TurningSideKick_15
-      rect:
-        serializedVersion: 2
-        x: 1172
-        y: 8
-        width: 580
-        height: 404
-      alignment: 9
-      pivot: {x: 0.57758623, y: 0.016336633}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8c8c60be80acd7f498fe652f2a859aec
-      internalID: -493647561
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TurningSideKick_16
-      rect:
-        serializedVersion: 2
-        x: 1756
-        y: 12
-        width: 580
-        height: 400
-      alignment: 9
-      pivot: {x: 0.57931036, y: 0.014}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8f9b1a0116d8fba4a98ce19eab286d27
-      internalID: -1757069175
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TurningSideKick_17
-      rect:
-        serializedVersion: 2
-        x: 608
-        y: 832
-        width: 568
-        height: 428
-      alignment: 9
-      pivot: {x: 0.6056338, y: 0.015420561}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bb91b5c65b51cc3479d45caf412671de
-      internalID: 1086051781
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TurningSideKick_18
-      rect:
-        serializedVersion: 2
-        x: 1756
-        y: 844
-        width: 512
-        height: 416
+        x: 884
+        y: 872
+        width: 256
+        height: 208
       alignment: 9
       pivot: {x: 0.6894531, y: 0.013461539}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7759fecacc5402f4487dc0fb4409c3ce
-      internalID: 1210105815
+      spriteID: e0437ce63b04145418104de559bf0216
+      internalID: -1084827691
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TurningSideKick_19
+      name: TurningSideKick_15
       rect:
         serializedVersion: 2
-        x: 2340
-        y: 32
-        width: 492
-        height: 380
+        x: 884
+        y: 1302
+        width: 246
+        height: 190
       alignment: 9
       pivot: {x: 0.7113821, y: 0.009473684}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -545,20 +470,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df5874b9ccf89be43b78486e81aef91a
-      internalID: 1309126434
+      spriteID: e0f8e18f62a9092468ec4df091e4d589
+      internalID: -2059462457
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TurningSideKick_20
+      name: TurningSideKick_16
       rect:
         serializedVersion: 2
-        x: 2272
-        y: 844
-        width: 456
-        height: 416
+        x: 2
+        y: 1090
+        width: 228
+        height: 208
       alignment: 9
       pivot: {x: 0.7302632, y: 0.008653847}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -567,42 +492,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4cccaec6db3aeda4882f78b3f8d4c666
-      internalID: -1088882282
+      spriteID: 5498c60f8ad40c54faa3c340e323d71c
+      internalID: 291414860
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TurningSideKick_21
+      name: TurningSideKick_17
       rect:
         serializedVersion: 2
-        x: 1872
-        y: 1328
-        width: 408
-        height: 460
-      alignment: 9
-      pivot: {x: 0.74264705, y: 0.012173913}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b817f8b25bdbf5049b79ab17c4376d6c
-      internalID: 332196355
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TurningSideKick_22
-      rect:
-        serializedVersion: 2
-        x: 920
-        y: 1292
-        width: 384
-        height: 496
+        x: 464
+        y: 606
+        width: 192
+        height: 248
       alignment: 9
       pivot: {x: 0.734375, y: 0.011290323}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -611,20 +514,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b54c17dcbb415bf438fa1f684977b870
-      internalID: 1306335999
+      spriteID: 314538d79a7270c4db8281a3f6d25568
+      internalID: 202036816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TurningSideKick_23
+      name: TurningSideKick_18
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1264
-        width: 384
-        height: 524
+        x: 2
+        y: 606
+        width: 192
+        height: 262
       alignment: 9
       pivot: {x: 0.6979167, y: 0.008778626}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -633,20 +536,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 66c3c2814099e614b8289db0612386a2
-      internalID: 1762798083
+      spriteID: 88f527970c3faa9499ce188962ba470f
+      internalID: -1694057477
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TurningSideKick_24
+      name: TurningSideKick_19
       rect:
         serializedVersion: 2
-        x: 1564
-        y: 1824
-        width: 372
-        height: 548
+        x: 382
+        y: 312
+        width: 186
+        height: 274
       alignment: 9
       pivot: {x: 0.66129035, y: 0.00839416}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -655,20 +558,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a657173b71adad04a850761db4981aa5
-      internalID: 1006770036
+      spriteID: 78538a720f50313478debb247e67873d
+      internalID: 26120047
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TurningSideKick_25
+      name: TurningSideKick_20
       rect:
         serializedVersion: 2
-        x: 760
-        y: 1804
-        width: 364
-        height: 568
+        x: 196
+        y: 312
+        width: 182
+        height: 284
       alignment: 9
       pivot: {x: 0.6318681, y: 0.011619719}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -677,42 +580,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e5fcc026cff43d94c9752fca774fc969
-      internalID: -1747715615
+      spriteID: e264bc1f8d94df448993df7aa24b7bdb
+      internalID: -109543684
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TurningSideKick_26
+      name: TurningSideKick_21
       rect:
         serializedVersion: 2
-        x: 388
-        y: 1796
-        width: 368
-        height: 576
-      alignment: 9
-      pivot: {x: 0.61413044, y: 0.011458334}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cce85afabc02e894a83941539d0497be
-      internalID: -1944120204
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TurningSideKick_27
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1792
-        width: 380
-        height: 580
+        x: 2
+        y: 312
+        width: 190
+        height: 290
       alignment: 9
       pivot: {x: 0.59210527, y: 0.01137931}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -721,20 +602,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 791a8e5774c35c848b9428f0a94eb3f2
-      internalID: -182573458
+      spriteID: aad67c76fdbefaa4db63984b44645e20
+      internalID: -1113317552
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TurningSideKick_28
+      name: TurningSideKick_22
       rect:
         serializedVersion: 2
-        x: 1984
-        y: 2404
-        width: 412
-        height: 588
+        x: 742
+        y: 2
+        width: 206
+        height: 294
       alignment: 9
       pivot: {x: 0.5436893, y: 0.00952381}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -743,20 +624,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d58a6b80f6a9d644896ac8b12511e0e
-      internalID: -796307317
+      spriteID: 12fcd89349b0779488a536be25e30a5e
+      internalID: 802098267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TurningSideKick_29
+      name: TurningSideKick_23
       rect:
         serializedVersion: 2
-        x: 1524
-        y: 2400
-        width: 456
-        height: 592
+        x: 510
+        y: 2
+        width: 228
+        height: 296
       alignment: 9
       pivot: {x: 0.49342105, y: 0.00777027}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -765,20 +646,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4164ab261cc8b334db51c7473c2f28b4
-      internalID: -410296625
+      spriteID: c19d069e6cd427748bdb6c776d64dedc
+      internalID: -1285904508
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TurningSideKick_30
+      name: TurningSideKick_24
       rect:
         serializedVersion: 2
-        x: 516
-        y: 2380
-        width: 484
-        height: 612
+        x: 2
+        y: 2
+        width: 242
+        height: 306
       alignment: 9
       pivot: {x: 0.4731405, y: 0.00751634}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,42 +668,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 34583451fba99f64785601a9b25a0657
-      internalID: 80524120
+      spriteID: 743a86a8693fcf04b88afe6f971e5020
+      internalID: -613706301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TurningSideKick_31
+      name: TurningSideKick_25
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2376
-        width: 508
-        height: 616
-      alignment: 9
-      pivot: {x: 0.46850392, y: 0.010714286}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7379f971b283e9744b6c590440f3b9f0
-      internalID: -484074688
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TurningSideKick_32
-      rect:
-        serializedVersion: 2
-        x: 1004
-        y: 2392
-        width: 516
-        height: 600
+        x: 248
+        y: 2
+        width: 258
+        height: 300
       alignment: 9
       pivot: {x: 0.48255813, y: 0.011}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -831,8 +690,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9550789f2aa29a240be995dfa9420912
-      internalID: -966388267
+      spriteID: fe3a44ee24dd06b49823842d1475d0fb
+      internalID: -1838407083
       vertices: []
       indices: 
       edges: []
@@ -865,25 +724,18 @@ TextureImporter:
       TurningSideKick_11: 340932409
       TurningSideKick_12: -493719709
       TurningSideKick_13: 460031998
-      TurningSideKick_14: 243662984
-      TurningSideKick_15: -493647561
-      TurningSideKick_16: -1757069175
-      TurningSideKick_17: 1086051781
-      TurningSideKick_18: 1210105815
-      TurningSideKick_19: 1309126434
-      TurningSideKick_20: -1088882282
-      TurningSideKick_21: 332196355
-      TurningSideKick_22: 1306335999
-      TurningSideKick_23: 1762798083
-      TurningSideKick_24: 1006770036
-      TurningSideKick_25: -1747715615
-      TurningSideKick_26: -1944120204
-      TurningSideKick_27: -182573458
-      TurningSideKick_28: -796307317
-      TurningSideKick_29: -410296625
-      TurningSideKick_30: 80524120
-      TurningSideKick_31: -484074688
-      TurningSideKick_32: -966388267
+      TurningSideKick_14: -1084827691
+      TurningSideKick_15: -2059462457
+      TurningSideKick_16: 291414860
+      TurningSideKick_17: 202036816
+      TurningSideKick_18: -1694057477
+      TurningSideKick_19: 26120047
+      TurningSideKick_20: -109543684
+      TurningSideKick_21: -1113317552
+      TurningSideKick_22: 802098267
+      TurningSideKick_23: -1285904508
+      TurningSideKick_24: -613706301
+      TurningSideKick_25: -1838407083
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

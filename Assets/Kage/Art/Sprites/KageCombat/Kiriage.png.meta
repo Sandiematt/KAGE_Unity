@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: Kiriage_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 864
-        width: 444
-        height: 456
+        x: 2
+        y: 1698
+        width: 222
+        height: 228
       alignment: 9
       pivot: {x: 0.5810811, y: 0.0114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: Kiriage_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 480
-        height: 416
+        x: 228
+        y: 1930
+        width: 240
+        height: 208
       alignment: 9
       pivot: {x: 0.5416667, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: Kiriage_02
       rect:
         serializedVersion: 2
-        x: 452
-        y: 1820
-        width: 460
-        height: 496
+        x: 228
+        y: 1196
+        width: 230
+        height: 248
       alignment: 9
       pivot: {x: 0.6456522, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: Kiriage_03
       rect:
         serializedVersion: 2
-        x: 452
-        y: 2348
-        width: 452
-        height: 548
+        x: 224
+        y: 902
+        width: 222
+        height: 288
       alignment: 9
-      pivot: {x: 0.65707964, y: 0.0076642334}
+      pivot: {x: 0.6599099, y: 0.0055555557}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: Kiriage_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2320
-        width: 444
-        height: 576
+        x: 2
+        y: 604
+        width: 218
+        height: 294
       alignment: 9
-      pivot: {x: 0.6599099, y: 0.0055555557}
+      pivot: {x: 0.6651376, y: 0.005442177}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: Kiriage_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3492
-        width: 436
-        height: 588
+        x: 2
+        y: 2
+        width: 214
+        height: 298
       alignment: 9
-      pivot: {x: 0.6651376, y: 0.005442177}
+      pivot: {x: 0.67523366, y: 0.00704698}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: Kiriage_06
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4680
-        width: 428
-        height: 596
+        x: 2
+        y: 304
+        width: 214
+        height: 296
       alignment: 9
-      pivot: {x: 0.67523366, y: 0.00704698}
+      pivot: {x: 0.67523366, y: 0.0070945946}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +282,12 @@ TextureImporter:
       name: Kiriage_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4084
-        width: 428
-        height: 592
+        x: 224
+        y: 604
+        width: 214
+        height: 294
       alignment: 9
-      pivot: {x: 0.67523366, y: 0.0070945946}
+      pivot: {x: 0.6775701, y: 0.005442177}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,54 +304,10 @@ TextureImporter:
       name: Kiriage_08
       rect:
         serializedVersion: 2
-        x: 444
-        y: 3492
-        width: 428
-        height: 588
-      alignment: 9
-      pivot: {x: 0.6775701, y: 0.005442177}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5f3fe2f6481d4124e88d7099e66532ba
-      internalID: 1652353309
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Kiriage_09
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 2900
-        width: 428
-        height: 588
-      alignment: 9
-      pivot: {x: 0.6775701, y: 0.005442177}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: db81d65410b3e5a47b093cb4d262f3fa
-      internalID: 894984942
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Kiriage_10
-      rect:
-        serializedVersion: 2
-        x: 436
-        y: 4084
-        width: 428
-        height: 592
+        x: 220
+        y: 304
+        width: 214
+        height: 296
       alignment: 9
       pivot: {x: 0.67523366, y: 0.008783784}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,20 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d32ea86473998954e89f4de03069ba8a
-      internalID: 1029724539
+      spriteID: 373af6ea170286e45aa1abba7772d55a
+      internalID: -1199771080
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kiriage_11
+      name: Kiriage_09
       rect:
         serializedVersion: 2
-        x: 436
-        y: 4680
-        width: 428
-        height: 596
+        x: 220
+        y: 2
+        width: 214
+        height: 298
       alignment: 9
       pivot: {x: 0.67523366, y: 0.008724832}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5399986dbfcfa64d883dc2837923131
-      internalID: -436941640
+      spriteID: b12a8f2bb3ae3a846b73ac72a7431942
+      internalID: -726592064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kiriage_12
+      name: Kiriage_10
       rect:
         serializedVersion: 2
-        x: 436
-        y: 2908
-        width: 436
-        height: 580
+        x: 2
+        y: 902
+        width: 218
+        height: 290
       alignment: 9
       pivot: {x: 0.6536697, y: 0.010689655}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,20 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53594861861fae04c95fb91b7efe4a58
-      internalID: -418212446
+      spriteID: 43eeb34f53304e449b9dedfff102c806
+      internalID: 1643131659
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kiriage_13
+      name: Kiriage_11
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1800
-        width: 444
-        height: 516
+        x: 2
+        y: 1196
+        width: 222
+        height: 258
       alignment: 9
       pivot: {x: 0.6306306, y: 0.010077519}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 210ca44d7775a53429508a978ec8659a
-      internalID: 1758814855
+      spriteID: 2f4e185694afe874c95d2c09ab9cbe54
+      internalID: -1534093627
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kiriage_14
+      name: Kiriage_12
       rect:
         serializedVersion: 2
-        x: 4
-        y: 424
-        width: 444
-        height: 436
+        x: 228
+        y: 1698
+        width: 222
+        height: 218
       alignment: 9
       pivot: {x: 0.6216216, y: 0.014220184}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 84521b29425a7bf4ebcda9290fa61057
-      internalID: -1787825206
+      spriteID: 5907d99a54b9cad438e8fdbfbc76c997
+      internalID: -886709424
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kiriage_15
+      name: Kiriage_13
       rect:
         serializedVersion: 2
-        x: 452
-        y: 436
-        width: 444
-        height: 424
+        x: 2
+        y: 1930
+        width: 222
+        height: 212
       alignment: 9
       pivot: {x: 0.6171171, y: 0.014622642}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,42 +426,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4277e5d791b9e6c4db59f76249014857
-      internalID: 916848080
+      spriteID: b275a44ba545c5f4fbaadfe412d874c7
+      internalID: 2099967959
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kiriage_16
+      name: Kiriage_14
       rect:
         serializedVersion: 2
-        x: 452
-        y: 876
-        width: 440
-        height: 444
-      alignment: 9
-      pivot: {x: 0.6227273, y: 0.013963964}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: df703761666acca40ae5c7a04e415955
-      internalID: 1702804883
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Kiriage_17
-      rect:
-        serializedVersion: 2
-        x: 456
-        y: 1336
-        width: 448
-        height: 460
+        x: 230
+        y: 1458
+        width: 224
+        height: 230
       alignment: 9
       pivot: {x: 0.61160713, y: 0.006956522}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -501,20 +448,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1445177537f06854c8cebe9cbf6274f5
-      internalID: -1264644903
+      spriteID: 5ad6efd9a1e726045a6a7608bc7e92a6
+      internalID: 99788825
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Kiriage_18
+      name: Kiriage_15
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1324
-        width: 448
-        height: 472
+        x: 2
+        y: 1458
+        width: 224
+        height: 236
       alignment: 9
       pivot: {x: 0.61160713, y: 0.013135593}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -523,8 +470,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bcee1d67b9c52234f9df3d185087a112
-      internalID: -1455545702
+      spriteID: ef5594b5ff9599d42a2820a8295b806b
+      internalID: -1531406551
       vertices: []
       indices: 
       edges: []
@@ -551,17 +498,14 @@ TextureImporter:
       Kiriage_05: 164879643
       Kiriage_06: 954201264
       Kiriage_07: -1059103587
-      Kiriage_08: 1652353309
-      Kiriage_09: 894984942
-      Kiriage_10: 1029724539
-      Kiriage_11: -436941640
-      Kiriage_12: -418212446
-      Kiriage_13: 1758814855
-      Kiriage_14: -1787825206
-      Kiriage_15: 916848080
-      Kiriage_16: 1702804883
-      Kiriage_17: -1264644903
-      Kiriage_18: -1455545702
+      Kiriage_08: -1199771080
+      Kiriage_09: -726592064
+      Kiriage_10: 1643131659
+      Kiriage_11: -1534093627
+      Kiriage_12: -886709424
+      Kiriage_13: 2099967959
+      Kiriage_14: 99788825
+      Kiriage_15: -1531406551
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

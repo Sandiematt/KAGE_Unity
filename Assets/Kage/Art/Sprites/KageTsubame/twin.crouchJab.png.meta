@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 75
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -71,7 +71,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 8192
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -84,27 +84,40 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 25
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
+    textureFormat: 50
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -115,10 +128,10 @@ TextureImporter:
       name: twin.crouchJab_00
       rect:
         serializedVersion: 2
-        x: 4
-        y: 776
-        width: 472
-        height: 440
+        x: 710
+        y: 2
+        width: 236
+        height: 220
       alignment: 9
       pivot: {x: 0.5370763, y: 0.014659091}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,10 +150,10 @@ TextureImporter:
       name: twin.crouchJab_01
       rect:
         serializedVersion: 2
-        x: 480
-        y: 796
-        width: 468
-        height: 420
+        x: 950
+        y: 2
+        width: 234
+        height: 210
       alignment: 9
       pivot: {x: 0.62286323, y: 0.015357143}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +172,10 @@ TextureImporter:
       name: twin.crouchJab_02
       rect:
         serializedVersion: 2
-        x: 952
-        y: 812
-        width: 460
-        height: 404
+        x: 1188
+        y: 2
+        width: 230
+        height: 202
       alignment: 9
       pivot: {x: 0.6445652, y: 0.011014852}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,12 +194,12 @@ TextureImporter:
       name: twin.crouchJab_03
       rect:
         serializedVersion: 2
-        x: 1416
-        y: 828
-        width: 444
-        height: 388
+        x: 2
+        y: 232
+        width: 224
+        height: 190
       alignment: 9
-      pivot: {x: 0.643018, y: 0.008891753}
+      pivot: {x: 0.60602677, y: 0.016973684}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +216,12 @@ TextureImporter:
       name: twin.crouchJab_04
       rect:
         serializedVersion: 2
-        x: 408
-        y: 392
-        width: 448
-        height: 380
+        x: 230
+        y: 232
+        width: 222
+        height: 190
       alignment: 9
-      pivot: {x: 0.60602677, y: 0.016973684}
+      pivot: {x: 0.6047297, y: 0.016973684}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +238,12 @@ TextureImporter:
       name: twin.crouchJab_05
       rect:
         serializedVersion: 2
-        x: 860
-        y: 392
-        width: 444
-        height: 380
+        x: 456
+        y: 232
+        width: 222
+        height: 188
       alignment: 9
-      pivot: {x: 0.6047297, y: 0.016973684}
+      pivot: {x: 0.6002252, y: 0.009175532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +260,12 @@ TextureImporter:
       name: twin.crouchJab_06
       rect:
         serializedVersion: 2
-        x: 1308
-        y: 396
-        width: 444
-        height: 376
+        x: 682
+        y: 232
+        width: 220
+        height: 188
       alignment: 9
-      pivot: {x: 0.6002252, y: 0.009175532}
+      pivot: {x: 0.59886366, y: 0.009175532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,32 +282,10 @@ TextureImporter:
       name: twin.crouchJab_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 440
-        height: 376
-      alignment: 9
-      pivot: {x: 0.59886366, y: 0.009175532}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 52e7830efb67ab54184d7b74c351b738
-      internalID: 338152615
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.crouchJab_08
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 4
-        width: 432
-        height: 376
+        x: 906
+        y: 232
+        width: 216
+        height: 188
       alignment: 9
       pivot: {x: 0.6053241, y: 0.011835107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,20 +294,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 782eebde9715c5f4aa733a0f708aae9a
-      internalID: -190693929
+      spriteID: e58758aa6b3d73d4a9cb6ab84012cb61
+      internalID: 2003888422
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.crouchJab_09
+      name: twin.crouchJab_08
       rect:
         serializedVersion: 2
-        x: 884
-        y: 4
-        width: 428
-        height: 376
+        x: 1126
+        y: 232
+        width: 214
+        height: 188
       alignment: 9
       pivot: {x: 0.6063084, y: 0.011835107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,20 +316,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9593711a722bbe849b66ceb92e6a047b
-      internalID: 1651881285
+      spriteID: f1c97d2e29b588d48a6a2b695279816a
+      internalID: -1416783932
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.crouchJab_10
+      name: twin.crouchJab_09
       rect:
         serializedVersion: 2
-        x: 1316
-        y: 4
-        width: 416
-        height: 376
+        x: 1344
+        y: 232
+        width: 208
+        height: 188
       alignment: 9
       pivot: {x: 0.6141827, y: 0.011835107}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,20 +338,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e0116329231514408d93cb434207d73
-      internalID: 797864668
+      spriteID: a50fb3ed6edf3674e8d70513f34b3020
+      internalID: 1860502621
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.crouchJab_11
+      name: twin.crouchJab_10
       rect:
         serializedVersion: 2
-        x: 4
-        y: 384
-        width: 400
-        height: 388
+        x: 1422
+        y: 2
+        width: 200
+        height: 194
       alignment: 9
       pivot: {x: 0.60625, y: 0.016623711}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,42 +360,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc45297c8038cd547a056d9cf9e88443
-      internalID: 1294964883
+      spriteID: eb2fa179241335340886bb2f7b3ee5a2
+      internalID: 1365397171
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.crouchJab_12
+      name: twin.crouchJab_11
       rect:
         serializedVersion: 2
-        x: 940
-        y: 1224
-        width: 460
-        height: 448
-      alignment: 9
-      pivot: {x: 0.57934785, y: 0.012165179}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3d50819aef1ec634a9fc16dd13b90062
-      internalID: 1519563986
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: twin.crouchJab_13
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1220
-        width: 464
-        height: 452
+        x: 2
+        y: 2
+        width: 232
+        height: 226
       alignment: 9
       pivot: {x: 0.52693963, y: 0.0076327436}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -413,20 +382,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07cedc1da3191ab48ac5b5ff485231a7
-      internalID: 851276838
+      spriteID: 5d2d1e40ee5432847ba75335097f5f53
+      internalID: 1355638820
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.crouchJab_14
+      name: twin.crouchJab_12
       rect:
         serializedVersion: 2
-        x: 472
-        y: 1220
-        width: 464
-        height: 452
+        x: 238
+        y: 2
+        width: 232
+        height: 226
       alignment: 9
       pivot: {x: 0.5096983, y: 0.012057522}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -435,20 +404,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc3e700ae2ea0df49bf3a2cdb293aa75
-      internalID: -651019908
+      spriteID: deb49988918528a4090708e08f0c1925
+      internalID: 355680824
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: twin.crouchJab_15
+      name: twin.crouchJab_13
       rect:
         serializedVersion: 2
-        x: 1404
-        y: 1228
-        width: 464
-        height: 444
+        x: 474
+        y: 2
+        width: 232
+        height: 222
       alignment: 9
       pivot: {x: 0.49676725, y: 0.012274775}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -457,8 +426,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 51479ee6575bf9d4b8ecb313a8e52184
-      internalID: 352935577
+      spriteID: d3727794aa16f5740b4f76ccdd71e6f9
+      internalID: -236605914
       vertices: []
       indices: 
       edges: []
@@ -484,15 +453,13 @@ TextureImporter:
       twin.crouchJab_04: -377274212
       twin.crouchJab_05: -1656342192
       twin.crouchJab_06: 1668379371
-      twin.crouchJab_07: 338152615
-      twin.crouchJab_08: -190693929
-      twin.crouchJab_09: 1651881285
-      twin.crouchJab_10: 797864668
-      twin.crouchJab_11: 1294964883
-      twin.crouchJab_12: 1519563986
-      twin.crouchJab_13: 851276838
-      twin.crouchJab_14: -651019908
-      twin.crouchJab_15: 352935577
+      twin.crouchJab_07: 2003888422
+      twin.crouchJab_08: -1416783932
+      twin.crouchJab_09: 1860502621
+      twin.crouchJab_10: 1365397171
+      twin.crouchJab_11: 1355638820
+      twin.crouchJab_12: 355680824
+      twin.crouchJab_13: -236605914
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
