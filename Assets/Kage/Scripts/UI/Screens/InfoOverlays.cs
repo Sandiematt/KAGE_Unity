@@ -250,7 +250,7 @@ namespace Kage
             var k = ProfileKage.Ensure(ref kage, flow.transform, Root, s, PortW, PortH);
             var pic = Ui.Node(port, "Kage", 0, 0, PortW, PortH).gameObject.AddComponent<RawImage>();
             pic.raycastTarget = false;
-            pic.texture = k.Texture;
+            ProfilePicture.Show(pic, k, PortW, PortH);
 
             Ui.Label(port, "影", UiFont.Kanji, 40, Ui.A(Ui.Bone, 0.16f), 14, 10, 60, 60, TextAnchor.UpperLeft);
             Ui.Box(card, Pad, TopY, PortW, 2, Ui.Gold);

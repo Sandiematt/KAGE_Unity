@@ -314,13 +314,6 @@ namespace Kage
 
         // ---------------- settings and dev mode ----------------
 
-        public void SetDifficulty(string id)
-        {
-            GameRules.SetDifficulty(Save, id);
-            Persist();
-            Raise();
-        }
-
         /// <summary>Changes the player's settings (shake, flashing, sound, music) and saves.</summary>
         public void UpdateSettings(Action<SaveSettings> change)
         {

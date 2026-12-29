@@ -163,7 +163,7 @@ namespace Kage.Tests
             var m = Ability("vanguardBreak").move;
             Assert.IsNotNull(m);
             var slam = m.hits.Single();
-            Assert.AreEqual(40, slam.from, "the spear lands on frame 40: 0.68 x Normal 1 x the sub-boss role's 0.98 = 0.666 s");
+            Assert.AreEqual(40, slam.from, "the spear lands on frame 40: 0.68 x the sub-boss role's 0.98 = 0.666 s");
             Assert.AreEqual(85, m.total, "the wind-up + the JS 0.75 s");
             Assert.AreEqual(12, slam.dmg, "19 x the variant's 0.8 = 15.2 JS, x 0.8");
             Assert.AreEqual(HitLevel.Overhead, slam.level);

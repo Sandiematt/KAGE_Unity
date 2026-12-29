@@ -26,9 +26,6 @@ namespace Kage
         /// <summary>From here on the shared AI would shoot by itself (<see cref="AiTuning.shotRange"/>).</summary>
         const float Shoots = 1.9f;
 
-        /// <summary>A chance the difficulty can't bring under one.</summary>
-        const float Always = 2f;
-
         /// <summary>Another foe this near Kage has him, metres.</summary>
         const float AtHisThroat = 1.5f;
 
@@ -42,7 +39,7 @@ namespace Kage
             {
                 if (_of == thing) return _yes;
                 _of = thing;
-                return _yes = v.Chance(chance * v.Edge);
+                return _yes = v.Chance(chance);
             }
         }
 
@@ -156,26 +153,26 @@ namespace Kage
             Rule("knife range: a step in", StyleResponse.StepIn(9))
                 .Within(2.6f, 3.6f).When(KunaiReady).Chance(0.5f).Cooldown(40);
             Rule("knife range: it watches him", StyleResponse.String(StyleStep.Wait(8)))
-                .Within(Shoots, 99f).When(KunaiReady).Chance(Always);
+                .Within(Shoots, 99f).When(KunaiReady);
 
             // ---- the knives are gone ----
             Rule("nothing left to throw: the stolen step", StyleResponse.Move(Btn.S, fwd: 1))
                 .Within(1.4f, 2.3f).When(v => !KunaiReady(v) && Standing(v)).Chance(0.3f).Cooldown(150);
             Rule("nothing left to throw: it comes in", StyleResponse.StepIn(14))
-                .Within(1.3f, 99f).When(v => !KunaiReady(v)).Chance(Always);
+                .Within(1.3f, 99f).When(v => !KunaiReady(v));
             Rule("nothing left to throw: three from memory", StyleResponse.Move(Btn.S))
                 .Within(0f, 1.3f).When(v => !KunaiReady(v) && Standing(v)).Chance(0.45f).Cooldown(110);
         }
 
         /// <summary>
-        /// Every second of the cuts it knows it turns aside on Normal, one in seven on Easy, never more than seven in ten. He takes that away by throwing something
+        /// It turns aside half the cuts it knows. He takes that away by throwing something
         /// else. A flurry doesn't always find it there. Any other blow it leaves to the shared AI.
         /// </summary>
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
             if (!Guardable(blow, v.Reader.CurrentWindow)) return BlowRead.Pass;
-            if (Knows(v.Reader, blow) && v.Chance(Mathf.Min(0.7f, 0.5f + 1.4f * (v.Edge - 1f)))) return BlowRead.Parry;
-            return v.Mash >= ActTwoReader.NormalPlay && v.Chance(0.25f * v.Edge) ? BlowRead.Dodge : BlowRead.Pass;
+            if (Knows(v.Reader, blow) && v.Chance(0.5f)) return BlowRead.Parry;
+            return v.Mash >= ActTwoReader.NormalPlay && v.Chance(0.25f) ? BlowRead.Dodge : BlowRead.Pass;
         }
 
         /// <summary>What it turned aside it gives back, on one of two beats.</summary>

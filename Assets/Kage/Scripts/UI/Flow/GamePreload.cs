@@ -51,6 +51,19 @@ namespace Kage
         }
 
         /// <summary>
+        /// What the splash reads on top of <see cref="StartupSets"/> on a desktop: Raikon's set, once the way to him is open. It is the largest of all, and his fight opened with a second and a half
+        /// of reading (the owner, 2026-12-29). It stays in the session's cache like any other. A phone and a browser have no room to keep it, and read it behind the loading bar.
+        /// </summary>
+        public static List<string> AheadSets(SaveData save)
+        {
+            var list = new List<string>();
+            if (PlatformQuality.Constrained || save == null) return list;
+            foreach (var stage in GameRules.Stages)
+                if (stage.Enemy == Raikon.Id && !stage.ComingSoon && GameRules.IsStageUnlocked(save, stage.Id)) { list.Add(Raikon.Id); break; }
+            return list;
+        }
+
+        /// <summary>
         /// Everything to load, in order, for the player with <paramref name="save"/>. What is built goes under <paramref name="parent"/>;
         /// <paramref name="panels"/> are the flow's screens and overlays that can be drawn from the title.
         /// When <paramref name="sessionSprites"/> is supplied, Kage's bare set is read into and kept resident in that session cache

@@ -71,6 +71,23 @@ namespace Kage.Tests
             Assert.AreEqual(1, opened.Save.owned.weapons["mumei"]);
         }
 
+        [Test]
+        public void An_old_save_keeps_progress_and_settings_but_drops_retired_keys()
+        {
+            var opened = GameRules.OpenSave("{\"v\":2,\"difficulty\":\"hard\",\"difficultyPicked\":true,\"coins\":917," +
+                "\"cleared\":{\"act1.sub4\":true},\"settings\":{\"music\":false},\"futureThing\":42}");
+            Assert.IsNull(opened.Error);
+            Assert.IsFalse(opened.Fresh);
+            var saved = SaveSerializer.Serialize(opened.Save);
+            StringAssert.DoesNotContain("difficulty", saved);
+            StringAssert.Contains("futureThing", saved);
+            var s = Open(saved);
+            Assert.AreEqual(2, s.v);
+            Assert.AreEqual(917, s.coins);
+            Assert.IsTrue(s.cleared["act1.sub4"]);
+            Assert.IsFalse(s.settings.music);
+        }
+
         // ---- normalising ----
 
         [Test]
@@ -80,7 +97,6 @@ namespace Kage.Tests
             Assert.AreEqual(900, s.coins);
             Assert.AreEqual(5, s.gems);
             Assert.AreEqual(1, s.level);
-            Assert.AreEqual("normal", s.difficulty);
             Assert.AreEqual("full", s.settings.shake);
             Assert.IsTrue(s.settings.sound);
             Assert.AreEqual(1, s.owned.weapons["mumei"]);

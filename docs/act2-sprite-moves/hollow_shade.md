@@ -27,7 +27,7 @@ Every clip that a move or a state shows is timed for 45 drawings a second (read 
 
 ## Its plans
 
-Its answers to a spent blow, a jump, a landing and a retreat are asked on every frame it is free, even in the middle of a walk. The other plans are asked at its decision points: first room (he is down, another foe, a wall, its own posture), then a held guard, then the duel, then its feet. When none fires, the shared AI decides and plays the strings of its book. The chances are for Normal.
+Its answers to a spent blow, a jump, a landing and a retreat are asked on every frame it is free, even in the middle of a walk. The other plans are asked at its decision points: first room (he is down, another foe, a wall, its own posture), then a held guard, then the duel, then its feet. When none fires, the shared AI decides and plays the strings of its book.
 
 | When | What it does | Chance | Rests (frames) | How the player beats it |
 |---|---|---|---|---|

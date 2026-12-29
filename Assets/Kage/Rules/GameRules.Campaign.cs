@@ -28,7 +28,7 @@ namespace Kage.Rules
 
     // The pure rules of the JS game's Logic module (src/js/15-logic.js) for the Prologue and Act I: stage unlocks, rewards,
     // rating, buy / upgrade / equip, gear stats. No Unity types: it works on plain SaveData, the stage table and the generated JS tables.
-    // Out of scope (ADR-0009, spec): New Game+, difficulties other than Normal, Echo Trials, Boss Rush, scenes, clues.
+    // Out of scope (ADR-0009, spec): New Game+, Echo Trials, Boss Rush, scenes, clues.
     public static partial class GameRules
     {
         // ---------------- save ----------------

@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Kage
 {
     /// <summary>
@@ -26,9 +24,6 @@ namespace Kage
         /// <summary>From here on the shared AI would walk, or jump, up to him by itself. It has nothing to do in the air, so its own steps come first.</summary>
         const float OutOfReach = HollowWard.FightRange + 0.07f;
 
-        /// <summary>A chance no difficulty brings under one.</summary>
-        const float Always = 2f;
-
         /// <summary>Two jumps within so many frames, and the next one is expected.</summary>
         const int JumpMemory = 600;
 
@@ -42,7 +37,7 @@ namespace Kage
             {
                 if (_of == thing) return _yes;
                 _of = thing;
-                return _yes = v.Chance(chance * v.Edge);
+                return _yes = v.Chance(chance);
             }
         }
 
@@ -70,8 +65,8 @@ namespace Kage
                 .Within(Point, 3.1f).When(v => v.Kage.Grounded && Spent(v.Kage, 14) && _spent.Takes(v, v.Reader.AttacksSeen, 0.45f)).Cooldown(110).EveryFrame();
 
             // ---- a Kage who lies there may rise
-            Rule("he is down: room to rise", StyleResponse.StepOut(16)).Within(0f, 1.5f).When(v => v.Kage.IsDown).Chance(Always);
-            Rule("he is down and the wall is behind it: behind the guard", StyleResponse.Guard(24)).Within(0f, 1.5f).OwnCornered().When(v => v.Kage.IsDown).Chance(Always);
+            Rule("he is down: room to rise", StyleResponse.StepOut(16)).Within(0f, 1.5f).When(v => v.Kage.IsDown);
+            Rule("he is down and the wall is behind it: behind the guard", StyleResponse.Guard(24)).Within(0f, 1.5f).OwnCornered().When(v => v.Kage.IsDown);
             Rule("he is down: it waits for him", StyleResponse.String(StyleStep.Wait(14))).Within(1.5f, 99f).When(v => v.Kage.IsDown).Chance(0.8f);
 
             // ---- past the point: out with him
@@ -117,8 +112,8 @@ namespace Kage
             // ---- it does not chase: one long line after him, and else it walks up on its feet
             Rule("a retreat: the far threshold after him", StyleResponse.Move(Btn.S, fwd: 1))
                 .Within(1.9f, 3.2f).When(Withdrawing).Chance(0.35f).Cooldown(160);
-            Rule("he is far off: up to him", StyleResponse.StepIn(20)).Within(2.4f, 99f).Chance(Always);
-            Rule("just out of reach: a short step", StyleResponse.StepIn(9)).Within(OutOfReach, 2.4f).Chance(Always);
+            Rule("he is far off: up to him", StyleResponse.StepIn(20)).Within(2.4f, 99f);
+            Rule("just out of reach: a short step", StyleResponse.StepIn(9)).Within(OutOfReach, 2.4f);
         }
 
         /// <summary>A step or a wait is never so important that a jump or a spent blow goes unanswered.</summary>
@@ -187,8 +182,7 @@ namespace Kage
             v.Mash >= ActTwoReader.NormalPlay || (v.Reader.LastAttack != null && v.Reader.TimesSeen(v.Reader.LastAttack.id) >= 3);
 
         /// <summary>
-        /// The cut he keeps throwing it parries from the third time on: one in five on Easy, every second one on Normal, three in four at the very most. A blow
-        /// it has never seen it only guards.
+        /// From the third time it sees a cut, it parries half the attempts. It only guards a new blow.
         /// </summary>
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
@@ -196,13 +190,13 @@ namespace Kage
             if (!Guardable(blow, v.Reader.CurrentWindow)) return BlowRead.Pass;
             if (Knows(v.Reader, blow))
             {
-                if (v.Chance(Mathf.Min(0.75f, 0.5f * v.Edge * v.Edge * v.Edge))) return BlowRead.Parry;
+                if (v.Chance(0.5f)) return BlowRead.Parry;
                 return v.Chance(0.3f) ? BlowRead.Guard : BlowRead.Pass;
             }
             // expecting his jump it reads at once, and what it then says is done for certain: a blow from the air it doesn't know gets past it half the time
-            if (!v.Kage.Grounded && !UsesDelayedReads) return v.Chance(0.5f * v.Edge) ? BlowRead.Guard : BlowRead.Pass;
+            if (!v.Kage.Grounded && !UsesDelayedReads) return v.Chance(0.5f) ? BlowRead.Guard : BlowRead.Pass;
             if (v.Mash >= ActTwoReader.NormalPlay || v.Reader.TimesSeen(blow.id) < 2) return BlowRead.Guard;
-            return v.Chance(0.4f * v.Edge) ? BlowRead.Parry : BlowRead.Guard;
+            return v.Chance(0.4f) ? BlowRead.Parry : BlowRead.Guard;
         }
 
         /// <summary>Whatever it turned the blow aside with, the answer is the same: Kage has seen the staff roll under before.</summary>

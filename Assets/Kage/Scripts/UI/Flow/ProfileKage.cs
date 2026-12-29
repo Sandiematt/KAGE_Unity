@@ -8,7 +8,9 @@ namespace Kage
     /// <summary>Cached loadout, opponent and location snapshots. Redraw only when the
     /// framing, location or dressed Idle changes. Each fighter owns one preview handle.
     /// Once its picture is taken a studio sleeps: no fight steps, no weather falls and no camera draws in it. A card that closes leaves it
-    /// asleep (<see cref="Rest"/>), so the next card takes the same camera and the same card again takes the same picture.</summary>
+    /// asleep (<see cref="Rest"/>), so the next card takes the same camera and the same card again takes the same picture.
+    /// A location and a fighter take long enough to build that a card stopped halfway up as it opened: in the game they are built once it has risen, a piece a frame, and
+    /// <see cref="ProfilePicture"/> has a loading bar in the picture's place until then.</summary>
     public sealed class ProfileKage : MonoBehaviour
     {
         /// <summary>Where the studio stands: far off every stage and the Armory, so no other camera sees him and no other body touches him.</summary>
@@ -37,6 +39,16 @@ namespace Kage
         StudioSprites sheets;
         (string sig, CharacterDef def, float face, float minHalf)? waiting;
         bool dirty, asleep, resting;
+        // the card's rise, and what is to be built after it
+        const float CardRises = 0.26f;
+        float buildAt;
+        bool backdropDue, taken;
+
+        /// <summary>How far the picture is, 0 to 1: the place, then who stands in it, then the taking.</summary>
+        public float Progress => Ready ? 1f : backdropDue ? 0.15f : waiting != null ? 0.45f : 0.8f;
+
+        /// <summary>The picture shows what was last asked for.</summary>
+        public bool Ready => taken && !dirty && !backdropDue && waiting == null;
         // Frames drawn for one picture: petals, rain and the light of an armour appear with their first updates.
         const int Shots = 3;
         const float LightAt = 1.4f;         // seconds into the light of a Legendary armour that are shown, as in the story portraits
@@ -61,6 +73,7 @@ namespace Kage
             existing.Resize();
             existing.Show(save);
             existing.FrameHim();
+            existing.AfterTheRise();
             return existing;
         }
 
@@ -87,6 +100,7 @@ namespace Kage
             existing.Resize();
             existing.BuildBackdrop();
             existing.ShowFoe(enemyId, def, stageId, minHalf);
+            existing.AfterTheRise();
             return existing;
         }
 
@@ -109,6 +123,7 @@ namespace Kage
             existing.Frame(size, size * 0.64f);
             existing.Resize();
             existing.BuildBackdrop();
+            existing.AfterTheRise();
             return existing;
         }
 
@@ -120,6 +135,11 @@ namespace Kage
             k.studioX = x;
             k.Init();
             return k;
+        }
+
+        void AfterTheRise()
+        {
+            if (Application.isPlaying && UiClock.Animate && !Ready) buildAt = Time.unscaledTime + CardRises;
         }
 
         /// <summary>Points the camera at the studio; a new framing redraws the backdrop to fit it.</summary>
@@ -177,7 +197,16 @@ namespace Kage
         void BuildBackdrop()
         {
             if (Texture == null) return;
-            string sig = (place.HasValue ? place.Value.ToString() : "sun") + "|" + halfHeight + "|" + centreY + "|" + cam.aspect + "|" + hideForeground;
+            if (Application.isPlaying) { if (BackdropSignature != builtBackdrop || backdrop == null) backdropDue = true; }
+            else PaintBackdrop();
+        }
+
+        string BackdropSignature => (place.HasValue ? place.Value.ToString() : "sun") + "|" + halfHeight + "|" + centreY + "|" + cam.aspect + "|" + hideForeground;
+
+        void PaintBackdrop()
+        {
+            backdropDue = false;
+            string sig = BackdropSignature;
             if (sig == builtBackdrop && backdrop != null) return;
             builtBackdrop = sig;
             dirty = true;
@@ -244,7 +273,7 @@ namespace Kage
                 sheets?.Begin(id);
             }
             waiting = (sig, def, face, minHalf);
-            TrySpawn();
+            if (!Application.isPlaying) TrySpawn();
         }
 
         void TrySpawn()
@@ -337,12 +366,15 @@ namespace Kage
         {
             // the card was closed (or rebuilt without him): put the studio away
             if (owner == null || !owner.gameObject.activeInHierarchy) { Destroy(gameObject); return; }
-            if (resting) return;
+            if (resting || Time.unscaledTime < buildAt) return;
+            if (backdropDue) { PaintBackdrop(); return; }
+            bool came = waiting != null;
             TrySpawn();
+            if (backdropDue || came && waiting == null) return;         // he was built in this frame, and may want a wider view
             if (!Texture.IsCreated()) { Texture.Create(); dirty = true; }
             if (dirty)
             {
-                dirty = false;
+                dirty = taken = false;
                 shots = Shots;
                 Sleep(false);
             }
@@ -350,6 +382,7 @@ namespace Kage
             if (shots == 0)
             {
                 if (!asleep) Sleep(true);           // drawn for the last time in the frame before
+                taken = waiting == null;
                 return;
             }
             shots--;
@@ -377,6 +410,40 @@ namespace Kage
             sheets?.Close();
             if (cam != null) cam.targetTexture = null;
             if (Texture != null) { Texture.Release(); Destroy(Texture); Texture = null; }
+        }
+    }
+
+    /// <summary>A studio's picture in a card: a loading bar in its place until it is taken, and then it fades in.</summary>
+    [AddComponentMenu("")]
+    public sealed class ProfilePicture : MonoBehaviour
+    {
+        const float FadeSeconds = 0.16f;
+        ProfileKage from;
+        UnityEngine.UI.RawImage image;
+        Color tint;
+        float alpha;
+
+        /// <summary>Shows <paramref name="from"/>'s picture in <paramref name="image"/>, a box <paramref name="w"/> x <paramref name="h"/> px large, in the colour the image has.</summary>
+        public static void Show(UnityEngine.UI.RawImage image, ProfileKage from, float w, float h)
+        {
+            image.texture = from.Texture;
+            if (!Application.isPlaying || from.Ready) return;
+            var p = image.gameObject.AddComponent<ProfilePicture>();
+            (p.from, p.image, p.tint) = (from, image, image.color);
+            image.color = Color.clear;
+            LoadingBar.Build(image.transform, w * 0.2f, h * 0.5f, w * 0.6f).Follow(() => from == null || from.Ready ? 1f : from.Progress);
+        }
+
+        void LateUpdate()
+        {
+            if (from != null)
+            {
+                image.texture = from.Texture;           // a window of another size has a new one
+                if (!from.Ready && alpha <= 0f) return;
+            }
+            alpha = Mathf.MoveTowards(alpha, 1f, Time.unscaledDeltaTime / FadeSeconds);
+            image.color = new Color(tint.r, tint.g, tint.b, tint.a * alpha);
+            if (alpha >= 1f) Destroy(this);
         }
     }
 }

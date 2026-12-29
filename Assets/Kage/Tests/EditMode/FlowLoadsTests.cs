@@ -90,13 +90,52 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void The_loading_bar_eases_up_to_what_it_is_told_and_never_goes_back()
+        {
+            NewWipe();
+            var screen = LoadingScreen.Create((RectTransform)root.transform);
+            Assert.IsFalse(screen.Visible);
+            Assert.IsTrue(screen.Full, "one that is not up holds nobody up");
+            screen.Show("Act I", "The Gate Bridge");
+            Assert.IsTrue(screen.Visible);
+            Assert.IsFalse(screen.Full);
+            var bar = screen.GetComponentInChildren<LoadingBar>(true);
+            screen.Set(0.7f);
+            bar.Tick(2f);
+            Assert.That(bar.Shown, Is.InRange(0.05f, 0.5f), "a long frame does not make it leap");
+            for (int i = 0; i < 120; i++) bar.Tick(1f / 60f);
+            Assert.AreEqual(0.7f, bar.Shown, 1e-3f);
+            screen.Set(0.3f);
+            bar.Tick(1f / 60f);
+            Assert.AreEqual(0.7f, bar.Shown, 1e-3f);
+            screen.Set(1f);
+            for (int i = 0; i < 60; i++) bar.Tick(1f / 60f);
+            Assert.IsTrue(screen.Full);
+            screen.Show("Kage", "Armory");
+            Assert.AreEqual(0f, bar.Shown, "the next load starts empty");
+        }
+
+        [Test]
+        public void The_camera_stands_a_little_further_back_and_loses_nothing_of_the_view()
+        {
+            foreach (var (y, size) in new[] { (1.44f, 2.25f), (2.69f, 4.2f), (1.05f, 1.5f), (3.45f, 4.35f), (3f, 2f), (-0.25f, 2.75f) })
+            {
+                var (center, back) = CameraRig.Back(new Vector2(1f, y), size);
+                Assert.AreEqual(size * CameraRig.PullBack, back, 1e-4f);
+                Assert.LessOrEqual(center.y - back, y - size + 1e-4f, "the foot of the picture");
+                Assert.GreaterOrEqual(center.y + back, y + size - 1e-4f, "its top");
+                if (Mathf.Abs(y) <= size) Assert.AreEqual(-y / size, -center.y / back, 1e-4f, "the floor stays at its height");
+            }
+        }
+
+        [Test]
         public void A_held_stroke_covers_after_its_slide_and_waits_for_release()
         {
             var w = NewWipe();
             w.BeginHold();
             Assert.IsTrue(w.Holding);
             Assert.IsFalse(w.Covered, "the old screen shows while the stroke slides in");
-            Assert.IsEmpty(w.GetComponentsInChildren<UnityEngine.UI.Text>(true), "the stroke is bare ink: the splash is the only loading screen");
+            Assert.IsEmpty(w.GetComponentsInChildren<UnityEngine.UI.Text>(true), "the stroke is bare ink: the loading bar is a screen of its own over it");
             UiClock.Advance(UiWipe.SlideSeconds);
             Assert.IsTrue(w.Covered);
             UiClock.Advance(5f);

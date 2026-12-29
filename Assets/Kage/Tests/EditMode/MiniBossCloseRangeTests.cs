@@ -50,7 +50,7 @@ namespace Kage.Tests
             var kit = Kit(_foe).ToList();
             Assert.GreaterOrEqual(kit.Count, 2, id);
             Assert.IsTrue(_foe.AbilityIds.Any(a => AbilityCatalog.Get(a).pushAway), id + " has a way out when he is held down");
-            int floor = BossTuning.Current.modes.First(m => m.id == "normal").reactionFloor;
+            int floor = BossTuning.Current.reactionFloor;
             foreach (var a in kit)
             {
                 var move = _foe.AbilityMove(a.id);
@@ -128,7 +128,7 @@ namespace Kage.Tests
             var used = new HashSet<string>();
             for (int seed = 0; seed < 6; seed++)
             {
-                Fight(id, new FoePressureReport.Still(), new AIInputSource { level = .57f, difficulty = "normal", chapter = chapter }, .95f, 77 + seed);
+                Fight(id, new FoePressureReport.Still(), new AIInputSource { level = .57f, chapter = chapter }, .95f, 77 + seed);
                 for (int i = 0; i < 60 * 20; i++)
                 {
                     _loop.StepHeadless();

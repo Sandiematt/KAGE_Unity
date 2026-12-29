@@ -333,9 +333,9 @@ namespace Kage
             Rule(CornerStormRule, StyleResponse.Ability(AkariFight.PetalStormId))
                 .KageCornered().Within(0f, M(900)).When(v => Update(v) && v.Phase >= 1 && !Fresh(v)).Chance(0.5f).Cooldown(300);
             Rule(CoverRule + " into Rising Bloom", Behind(20, true))
-                .KageMashing(CoverMash).Within(0f, M(185)).When(v => Update(v) && !NeedsRoom(v) && Off(v, AkariFight.RisingBloomId) && v.Chance(CoverRoll[Tier(v)] * v.Edge)).Cooldown(60);
+                .KageMashing(CoverMash).Within(0f, M(185)).When(v => Update(v) && !NeedsRoom(v) && Off(v, AkariFight.RisingBloomId) && v.Chance(CoverRoll[Tier(v)])).Cooldown(60);
             Rule(CoverRule, Behind(20, false))
-                .KageMashing(CoverMash).Within(0f, M(185)).When(v => Update(v) && !NeedsRoom(v) && v.Chance(CoverRoll[Tier(v)] * 0.5f * v.Edge)).Cooldown(60);
+                .KageMashing(CoverMash).Within(0f, M(185)).When(v => Update(v) && !NeedsRoom(v) && v.Chance(CoverRoll[Tier(v)] * 0.5f)).Cooldown(60);
 
             // ---- rest: open the gap, maybe a ranged try, else hold
             Rule(RestOpenRule, StyleResponse.DashOut())
@@ -425,14 +425,14 @@ namespace Kage
         {
             Update(v);
             int now = Now(v), t = Tier(v);
-            if (v.Distance <= M(230) && now >= _evadeReadyAt && v.Chance(EvadeRoll[t] * v.Edge))
+            if (v.Distance <= M(230) && now >= _evadeReadyAt && v.Chance(EvadeRoll[t]))
             {
                 _evadeReadyAt = now + F(EvadeCd[t]);
                 _evadedAt = now;
                 return BlowRead.Dodge;
             }
             float parry = Mathf.Min(ParryCap, ParryRoll[t] + ParryPerRepeat * v.Reader.Repeats(blow.id, 4));
-            return v.Chance(parry * v.Edge) ? BlowRead.Parry : BlowRead.Pass;
+            return v.Chance(parry) ? BlowRead.Parry : BlowRead.Pass;
         }
 
         /// <summary>A parried blow is answered at once: the counter cut.</summary>
@@ -474,7 +474,7 @@ namespace Kage
             Update(v);
             var k = v.Kage;
             if (!k.IsAttacking || k.move == null || k.move.hits.Count == 0) { _readMove = null; return false; }
-            if (k.move != _readMove || k.moveFrame < _readFrame) _punish = v.Chance(PunishRoll[Tier(v)] * v.Edge);
+            if (k.move != _readMove || k.moveFrame < _readFrame) _punish = v.Chance(PunishRoll[Tier(v)]);
             _readMove = k.move;
             _readFrame = k.moveFrame;
             return _punish;
@@ -484,7 +484,7 @@ namespace Kage
         bool KawarimiRead(StyleView v)
         {
             var k = v.Kage;
-            if (k.move != _kawarimiMove || k.moveFrame < _kawarimiFrame) _kawarimiRoll = v.Chance(KawarimiRoll * v.Edge);
+            if (k.move != _kawarimiMove || k.moveFrame < _kawarimiFrame) _kawarimiRoll = v.Chance(KawarimiRoll);
             _kawarimiMove = k.move;
             _kawarimiFrame = k.moveFrame;
             return _kawarimiRoll;
@@ -496,7 +496,7 @@ namespace Kage
             if (_crossRolledFor != _evadedAt)
             {
                 _crossRolledFor = _evadedAt;
-                _crossAfter = v.Chance(CrossAfterEvade[Tier(v)] * v.Edge);
+                _crossAfter = v.Chance(CrossAfterEvade[Tier(v)]);
             }
             return _crossAfter;
         }
@@ -521,7 +521,7 @@ namespace Kage
             _answeredHurt = _hurtAt;
             _answerAt = now;
             _answer = Answer.None;
-            if (now - _hurtAt >= 90 || v.Distance > M(230) || !v.Chance(AnswerRoll[Tier(v)] * v.Edge)) return _answer;
+            if (now - _hurtAt >= 90 || v.Distance > M(230) || !v.Chance(AnswerRoll[Tier(v)])) return _answer;
             float Open(Answer a, string id, float weight) =>
                 a == _lastAnswer || (id != null && !Off(v, id)) ? 0f : weight;
             var weights = new List<float>
@@ -631,7 +631,7 @@ namespace Kage
             if (now - _guardReadAt >= F(0.75))
             {
                 _guardReadAt = now;
-                _guardRead = v.Chance(0.7f * v.Edge);
+                _guardRead = v.Chance(0.7f);
             }
             return _guardRead && now == _guardReadAt;
         }

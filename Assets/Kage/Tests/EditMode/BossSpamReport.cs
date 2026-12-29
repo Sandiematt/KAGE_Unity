@@ -105,7 +105,7 @@ namespace Kage.Tests
                 $"foe reeling {100f * stunned / frames,3:0}%  Kage within 1.2 m {100f * close / frames,3:0}%  dealt {dealt / Min,5:0} taken {taken / Min,5:0} foe blows {foeBlows / Min,4:0.0}";
         }
 
-        internal static Tally Measure(string id, System.Func<int, IInputSource> player, int seeds, int seconds, int phase = 0, float level = .7f, System.Action<CharacterDef> change = null, string mode = "normal")
+        internal static Tally Measure(string id, System.Func<int, IInputSource> player, int seeds, int seconds, int phase = 0, float level = .7f, System.Action<CharacterDef> change = null)
         {
             var t = new Tally();
             for (int seed = 0; seed < seeds; seed++)
@@ -119,7 +119,7 @@ namespace Kage.Tests
                     var def = CharacterCatalog.Get(id);
                     change?.Invoke(def);
                     var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, player(seed));
-                    var foe = b.Spawn(def, 1, new AIInputSource { level = level, difficulty = mode });
+                    var foe = b.Spawn(def, 1, new AIInputSource { level = level });
                     var ctx = b.Build();
                     ctx.Begin();
                     kage.ResetForRound(-1f, 1f); kage.BeginFight();
@@ -204,7 +204,7 @@ namespace Kage.Tests
                             var b = new FightBuilder(root.transform, 700 + fight, manualClock: true);
                             b.AddGround();
                             var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, keys == "mixed" ? new Mixer(900 + fight) : new Spammer(keys));
-                            var foe = b.Spawn(CharacterCatalog.Get(id), 1, new AIInputSource { level = id is Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or Akari.Id ? .8f : .7f, difficulty = "normal" });
+                            var foe = b.Spawn(CharacterCatalog.Get(id), 1, new AIInputSource { level = id is Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or Akari.Id ? .8f : .7f });
                             var ctx = b.Build();
                             ctx.Begin();
                             kage.ResetForRound(-1f, 1f); kage.BeginFight();

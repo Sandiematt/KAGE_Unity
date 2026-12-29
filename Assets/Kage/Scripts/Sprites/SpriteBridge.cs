@@ -40,6 +40,10 @@ namespace Kage
         float _ran, _runs;                          // seconds this run has lasted, and that its drawings stay on show
         float _highest;
         bool Kage => _f.CharacterId == KageCharacter.Id;
+        /// <summary>His breath while he stands: Kage's, young Kage's and Raikon's. Null for everybody else, whose Idle breathes by its drawings.</summary>
+        public readonly IdleBreath Breath;
+        /// <summary>His own sprite is drawn with the breath in it. Raikon has a material of his own for that (<see cref="RaikonCloth"/>).</summary>
+        bool Breathes => Breath != null && _f.CharacterId != Raikon.Id;
         readonly SpriteFall _fall;
         SpriteClip _clip;
         Vector2 _feet;
@@ -72,7 +76,14 @@ namespace Kage
             _view = root.GetComponent<SpriteFighterView>();
             _view.set = set;
             _view.body = picture.GetComponent<SpriteRenderer>();
-            _view.body.sharedMaterial = MeshKit.Alpha;
+            Breath = f.CharacterId switch
+            {
+                KageCharacter.Id => new IdleBreath(1f, true),
+                YoungKage.Id => new IdleBreath(.8f, false),
+                Raikon.Id => new IdleBreath(.8f, false),
+                _ => null,
+            };
+            _view.body.sharedMaterial = Breathes && IdleBreath.Material != null ? IdleBreath.Material : MeshKit.Alpha;
             _fall = new SpriteFall(f);
             MakeDresser();
             _lastX = f.transform.position.x;
@@ -123,7 +134,7 @@ namespace Kage
                 Vector2 at = _f.transform.position;
                 float moved = (at.x - _lastX) * Facing;
                 _lastX = at.x;
-                if (Set.idleOnly) (_clip, Exposure) = Once(Set.Clips[SpriteClips.Idle], _clock);
+                if (Set.idleOnly) (_clip, Exposure) = Stand(_clock);
                 else if (_fall.On && !_f.Kneeling && !_f.Impaled) (_clip, Exposure, at) = _fall.Picture(Set, size);
                 else (_clip, Exposure) = Pick(moved);
                 if (Kage && _clip.id == "Jump" && _f.state != FState.Land)
@@ -140,19 +151,31 @@ namespace Kage
                 Slip(dt);
                 _feet = at + new Vector2(_slide * rig.facing, 0f);
                 _fall.Drawn(_feet + Vector2.up * SpriteFall.Hips(_clip, Exposure, size), _feet.y);
+                Breath?.Step(dt, SpriteClips.Base(_clip.id) == SpriteClips.Idle && _f.state != FState.Ultimate && !_fall.On, Works);
             }
             _view.Show(_clip, Exposure, _feet + rig.PaintOffset, Facing);
+
+            Breath?.Place(_clip, _clip.images[_clip.At(Exposure)], _view.transform.position, Facing, Scale);
 
             var (colour, flash, alpha) = rig.Tint;
             Body.sortingOrder = rig.baseOrder;
             bool dressed = Dress(dt, alpha);
             Body.enabled = alpha > 0f && !dressed;
-            _dresser?.Show(dressed, colour, flash, alpha);
+            bool upright = Body.transform.rotation == Quaternion.identity;
+            _dresser?.Show(dressed, colour, flash, alpha, upright ? Breath : null);
             _block.SetVector(MeshKit.PropColor, new Vector4(1f, 1f, 1f, alpha));
             _block.SetColor(MeshKit.PropFlashColor, colour);
             _block.SetFloat(MeshKit.PropFlash, flash);
+            if (Breathes)
+            {
+                Breath.Give(_block, upright);
+                Breath.GiveCell(_block, Body);
+            }
             Body.SetPropertyBlock(_block);
         }
+
+        /// <summary>What takes his breath away: anything but standing, walking and holding his guard.</summary>
+        bool Works => _f.state is FState.Attack or FState.Run or FState.Dash or FState.Air or FState.Hitstun or FState.Blockstun or FState.Launched or FState.Thrown or FState.Ultimate;
 
         /// <summary>The middle of his head in a picture, metres forward of his feet and up; null for a clip whose manifest has none.</summary>
         Vector2? HeadIn(SpriteClip clip, float exposure) => clip.images[clip.At(exposure)].head is { Length: 4 } h
@@ -433,9 +456,19 @@ namespace Kage
                 case FState.Victory when Has("Noto", out var noto): return (noto, Mathf.Min(NotoFrom + _clock * WinExposures, NotoTo - .01f));
                 case FState.Victory when Has("IronGuard", out var salute): return (salute, Mathf.Min(_clock * WinExposures, salute.frameCount - .01f));
                 default:
-                    var idle = Set.Clips[SpriteClips.Idle];
-                    return IdleAt != null ? (idle, IdleAt(idle, _clock)) : Once(idle, _clock);
+                    return Stand(_clock);
             }
+        }
+
+        /// <summary>
+        /// Kage stands in the first drawing of his Idle, and the breath alone moves it (<see cref="IdleBreath"/>). The others' drawings go on under theirs: a headband flutters in
+        /// young Kage's, a cloak in Raikon's.
+        /// </summary>
+        (SpriteClip, float) Stand(float seconds)
+        {
+            var idle = Set.Clips[SpriteClips.Idle];
+            if (IdleAt != null) return (idle, IdleAt(idle, seconds));
+            return Kage ? (idle, 0f) : Once(idle, seconds);
         }
 
         /// <summary>

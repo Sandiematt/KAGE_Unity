@@ -32,7 +32,7 @@ namespace Kage
 
         /// <summary>
         /// The blow a plan began with has just ended: time for its second. A rule of its own, for a string gives up on a step after
-        /// <see cref="AIInputSource.StyleStepMaxWait"/> frames, and on Easy the wind-ups are long enough to pass that.
+        /// <see cref="AIInputSource.StyleStepMaxWait"/> frames.
         /// </summary>
         bool Began(StyleView v, string plan, string blow) => Bout(v).Threw(blow, 2) && AIInputSource.Of(v.Self)?.LastStyleRule == plan;
 

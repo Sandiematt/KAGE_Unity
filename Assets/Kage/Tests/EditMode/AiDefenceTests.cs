@@ -355,7 +355,7 @@ namespace Kage.Tests
             });
             Tuning.Override(new CombatFlowTuning { consumeRejectedLinks = false });
             var bosses = JsonUtility.FromJson<BossTuning>(JsonUtility.ToJson(BossTuning.Current));
-            bosses.difficulty = bosses.delayedReads = bosses.whiffOpenings = false;
+            bosses.delayedReads = bosses.whiffOpenings = false;
             bosses.borrowedFace = bosses.clinchPressure = bosses.risingKnifeGate = false;
             Tuning.Override(bosses);
             Assert.AreEqual(trace, RoninTrace());

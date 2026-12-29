@@ -155,16 +155,16 @@ namespace Kage
                 }
                 else _stepUntil = now + Step - 2;       // the next step takes over from this one while it still moves
             }
-            if (cut && v.Chance(0.6f * v.Edge)) _leaveUntil = now + 8;
+            if (cut && v.Chance(0.6f)) _leaveUntil = now + 8;
             _health = v.Self.health;
         }
 
-        /// <summary>Frames it paces between two plans: short, middling or long. Longer with others there, and on an easier fight.</summary>
+        /// <summary>Frames it paces between two plans: short, middling or long. Longer with others there.</summary>
         static int Rest(StyleView v)
         {
             int rest = v.Chance(0.34f) ? 16 : v.Chance(0.5f) ? 30 : 48;
             if (Crowded(v)) rest += 22;
-            return Mathf.RoundToInt(rest / Mathf.Max(0.5f, v.Edge));
+            return rest;
         }
 
         void Mark(Fighter self)
@@ -248,7 +248,7 @@ namespace Kage
 
         /// <summary>
         /// Kage is throwing a blow it has been waiting for: two of his six before it were the same, there is time to go through it, and the one roll for it came up. That is somewhat over half
-        /// of them on Normal (its guard takes some of those back), one in ten on Easy.
+        /// of them (its guard takes some of those back).
         /// </summary>
         bool Anticipates
         {
@@ -260,7 +260,7 @@ namespace Kage
                 {
                     _known = v.Reader.AttacksSeen;
                     _waitsForIt = blow == v.Kage.move && v.Kage.Grounded && v.Reader.Repeats(blow.id, 6) >= 2 && !AIInputSource.ReadsProjectile(blow) && CanPass(v) &&
-                        v.Chance(Mathf.Clamp(0.6f + 1.9f * (v.Edge - 1f), 0f, 0.75f));
+                        v.Chance(0.6f);
                 }
                 return _waitsForIt;
             }
@@ -282,7 +282,7 @@ namespace Kage
             }
             if (blow.hits.Count == 0 || AIInputSource.ReadsProjectile(blow)) return BlowRead.Pass;
             bool habit = Habit(v, blow);
-            if (CanPass(v) && v.Chance((habit ? 0.7f : 0.3f) * v.Edge))
+            if (CanPass(v) && v.Chance(habit ? 0.7f : 0.3f))
             {
                 _read = v.Reader.AttacksSeen;       // the first of its rules, this very frame
                 return BlowRead.Pass;

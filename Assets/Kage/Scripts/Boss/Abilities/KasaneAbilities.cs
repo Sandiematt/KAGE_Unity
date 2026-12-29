@@ -16,7 +16,7 @@ namespace Kage
     /// away that is paid for, one string through all three heights, five answers chest to chest, and The Account Is Closed.</item>
     /// </list>
     /// Frames are the move's own. He plays them 1.18 times as fast in his first phase and 1.23 in his second (<see cref="ActTwoSubBossLadder.Kasane"/>), and a
-    /// windup a little faster still, so they are longer than the rule asks: what is left of them is never under it on Normal.
+    /// windup a little faster still, so they are longer than the rule asks: what is left of them is never under it.
     /// </summary>
     public static class KasaneAbilities
     {
@@ -455,7 +455,7 @@ namespace Kage
             .Chain(79, 0.40f, -90f, spinDeg: -720f)
             .Hit(34, 39, Blade, 8, HitLevel.Overhead, new Vector2(1.6f, 0.6f), stun: 28, hitstop: 11, shake: 0.42f, knockdown: true, heavy: true, radius: 0.16f, postureMul: 2.2f)
             .ChainWhip(0.36f).Vector(StrikeVector.HighOverhead)
-            .HazardAlso(1, Shock, 1.95f)        // not Hazard: that would end the windup on frame 1, and on Hard the deck would break before the weight is down
+            .HazardAlso(1, Shock, 1.95f)        // Hazard would end the windup on frame 1, before the weight lands
             .Gust(34, new Vector2(4f, -11f), 0.20f).Fx(6, 6, FxKind.Glint).Fx(34, 34, FxKind.Dust).Sword();
 
         /// <summary>The deck round the weight. It stands marked from the first frame of the windup, and it never breaks when he is knocked out of the blow.</summary>

@@ -246,7 +246,7 @@ namespace Kage.Tests
             Assert.Less(akari.reeling / (akari.seconds * 60f), .42f, "she is not beaten on for half the fight: " + akari);
         }
 
-        [Test, Explicit("576 full campaign fights on Normal"), Timeout(600000)]
+        [Test, Explicit("576 full campaign fights"), Timeout(600000)]
         public void Act_II_sub_bosses_sit_between_Act_I_and_Akari()
         {
             var players = new[] { "masher", "average", "careful", "expert" };

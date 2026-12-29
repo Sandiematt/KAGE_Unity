@@ -7,7 +7,7 @@ namespace Kage
 {
     /// <summary>
     /// The home screen's own parts, for every other menu screen (pause, settings, the title's Records / Trophies / Profile / Controls,
-    /// the results): the Continue card's crimson panel with its moon, hills and blowing petals; the side menu's rows (a kanji diamond, a
+    /// the results): the Continue card's crimson panel with its moon and hills; the side menu's rows (a kanji diamond, a
     /// Cinzel label and the crimson pennant that grows under the focused row); small tiles like the Armory tile; toggles that light in
     /// the menu's crimson; and the eyebrow "A › B" line and Mincho title of the Continue card. A screen built from these looks like it
     /// belongs to the home screen.
@@ -18,9 +18,6 @@ namespace Kage
         public static Color Edge { get { return Ui.Mix(Ui.Hot, Ui.Gold, 0.55f); } }
 
         // ---------------- backdrops ----------------
-
-        /// <summary>The blossoms by the red light of the home's sky.</summary>
-        static readonly Color Dusk = Ui.Hex("#ffdcd8");
 
         /// <summary>The screen behind an overlay: dimmed, with a faint crimson bloom in the middle so the card sits in light, not in a hole.</summary>
         public static void Dim(Transform root, float alpha = 0.74f)
@@ -37,7 +34,7 @@ namespace Kage
 
         /// <summary>
         /// A full-screen home sky for a screen of its own (settings): the crimson gradient, the breathing sun, two hill lines, the dark
-        /// ground and falling petals, with the dark side on the left. No hero: the screen's panels take his place.
+        /// ground, with the dark side on the left. No hero: the screen's panels take his place.
         /// </summary>
         public static void Ambience(Transform root, bool fresh, float sunX = 1180f, float sunY = 330f)
         {
@@ -47,9 +44,6 @@ namespace Kage
             Ui.Ground2(root, Hills(1600, 560, 70, 3), 900, Ui.A(Ui.Mix(Ui.Acc, Ui.Sky1, 0.22f), 0.8f), Ui.A(Ui.Ground, 0.85f));
             Ui.Ground2(root, Hills(1600, 660, 50, 11), 900, Ui.Mix(Ui.Ground, Color.black, 0.55f));
             Ui.Ground2(root, Hills(1600, 760, 30, 23), 900, Ui.Mix(Ui.Ground, Color.black, 0.85f));
-            // the title's cherry branch goes on into the screens behind it: in from the top right, over the free sky beside the screen's name
-            SakuraSprites.Branch(SakuraSprites.Window(root), 1624, 132, 560, true, 8f, Dusk, 4);
-            SakuraSprites.Petals(root, "Petals", 1600, 900, 22, PetalField.Direction.Fall, 14f, 10f, Ui.Hot, Ui.Hex("#d9302a"), Dusk);
             SideShade(root, 760f, 0.82f);
         }
 
@@ -73,10 +67,10 @@ namespace Kage
 
         /// <summary>
         /// A home panel (the Continue card, grown): the crimson gradient, a moon breathing in the top right, three hill lines along the
-        /// foot, petals on the wind, a dark veil over the left two thirds so text reads, and the warm gold edge. With
-        /// <paramref name="art"/> false the moon, hills and petals are left out (a plain dark crimson card for small parts).
+        /// foot, a dark veil over the left two thirds so text reads, and the warm gold edge. With
+        /// <paramref name="art"/> false the moon and hills are left out (a plain dark crimson card for small parts).
         /// </summary>
-        public static RectTransform Panel(Transform parent, float x, float y, float w, float h, bool enter, bool art = true, string name = "Panel", bool moon = true, bool petals = true)
+        public static RectTransform Panel(Transform parent, float x, float y, float w, float h, bool enter, bool art = true, string name = "Panel", bool moon = true)
         {
             var card = Ui.Node(parent, name, x, y, w, h);
             if (enter) UiFx.In(card, UiAnims.CardIn(.45f));
@@ -97,9 +91,6 @@ namespace Kage
                 Ui.Ground2(paint, Hills(w, h - foot * 0.62f, foot * 0.28f, 5), h, Ui.A(Ui.Mix(Ui.Acc, Ui.Sky1, 0.42f), 0.5f));
                 Ui.Ground2(paint, Hills(w, h - foot * 0.38f, foot * 0.2f, 9), h, Ui.Mix(Ui.Acc, Ui.Ground, 0.3f));
                 Ui.Ground2(paint, Hills(w, h - foot * 0.14f, foot * 0.12f, 17), h, Ui.Mix(Ui.Ground, Color.black, 0.62f));
-                // a branch across the moon, under the veil and the panel's text; a small panel has no room for one
-                if (moon && w >= 500f && h >= 180f) SakuraSprites.Branch(paint, w + 18f, my + 10f, Mathf.Min(230f, w * 0.37f), true, -3f, Ui.A(Dusk, 0.8f), 5);
-                if (petals) SakuraSprites.Petals(paint, "Petals", w, h, Mathf.Clamp(Mathf.RoundToInt(w / 80f), 5, 14), PetalField.Direction.Wind, 13f, 10f, Ui.Hot, Ui.Hex("#d9302a"), Dusk);
             }
             // the veil: the Continue card's left-to-right darkening, kept over most of the panel because a panel holds more text
             Ui.Grad(paint, 0, 0, w, h, Ui.PanelA(0.9f), Ui.PanelA(art ? 0.22f : 0.6f), true, Ui.PanelA(0.78f));

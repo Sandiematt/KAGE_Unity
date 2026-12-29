@@ -60,7 +60,7 @@ namespace Kage.Tests
             var kit = Kit(id, phase).ToList();
             Assert.GreaterOrEqual(kit.Count, 4, string.Join(", ", kit));
             float speed = BossCatalog.Get(CharacterCatalog.Get(id).bossId).phases[phase].moveRateMul;
-            int need = BossTuning.Current.modes.First(m => m.id == "normal").reactionFloor;
+            int need = BossTuning.Current.reactionFloor;
             var levels = new HashSet<HitLevel>();
             foreach (string ability in kit)
             {
@@ -180,7 +180,7 @@ namespace Kage.Tests
             var used = new HashSet<string>();
             for (int seed = 0; seed < 8; seed++)
             {
-                Fight(id, new BossSpamReport.Mixer(400 + seed), new AIInputSource { level = .8f, difficulty = "normal" }, .95f, phase, 77 + seed);
+                Fight(id, new BossSpamReport.Mixer(400 + seed), new AIInputSource { level = .8f }, .95f, phase, 77 + seed);
                 float hold = phase == 0 ? _boss.maxHealth : _boss.maxHealth * _boss.Phases.Current.at;
                 for (int i = 0; i < 60 * 25; i++)
                 {

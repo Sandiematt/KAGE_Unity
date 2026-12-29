@@ -33,7 +33,7 @@ namespace Kage
             {
                 if (_of == thing) return _yes;
                 _of = thing;
-                return _yes = v.Chance(chance * v.Edge);
+                return _yes = v.Chance(chance);
             }
         }
 

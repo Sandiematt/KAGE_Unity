@@ -25,7 +25,7 @@ namespace Kage
         static bool Stands(Fighter kage) => !kage.IsDown && kage.state is not (FState.Launched or FState.Thrown or FState.KO);
 
         /// <summary>
-        /// He has struck at nothing for <paramref name="frames"/> frames (longer on Easy, <see cref="StyleView.Edge"/>), Kage stands there and has no blow on its way. A Kage who reels
+        /// He has struck at nothing for <paramref name="frames"/> frames, Kage stands there and has no blow on its way. A Kage who reels
         /// is left to the strings, which wait for him.
         /// </summary>
         internal static bool Late(ref ActTwoTempo tempo, StyleView v, int frames)
@@ -33,7 +33,7 @@ namespace Kage
             if (v.Self.ctx == null) return false;
             tempo ??= new ActTwoTempo(v.Self);
             if (!Open(v)) return false;
-            return v.Self.ctx.Clock.Frame - tempo._last >= frames / UnityEngine.Mathf.Max(.5f, v.Edge);
+            return v.Self.ctx.Clock.Frame - tempo._last >= frames;
         }
 
         /// <summary>Kage stands on his feet, does not reel, and no blow of his is on its way.</summary>

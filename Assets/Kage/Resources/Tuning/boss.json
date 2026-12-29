@@ -1,36 +1,10 @@
 {
-    "difficulty": true,
     "delayedReads": true,
     "whiffOpenings": true,
     "borrowedFace": true,
     "clinchPressure": true,
     "risingKnifeGate": true,
-    "modes": [
-        {
-            "id": "easy",
-            "levelOffset": -0.22,
-            "reactionFloor": 15,
-            "styleMul": 0.74
-        },
-        {
-            "id": "normal",
-            "levelOffset": 0,
-            "reactionFloor": 10,
-            "styleMul": 1
-        },
-        {
-            "id": "hard",
-            "levelOffset": 0.08,
-            "reactionFloor": 8,
-            "styleMul": 1.08
-        },
-        {
-            "id": "impossible",
-            "levelOffset": 0.16,
-            "reactionFloor": 6,
-            "styleMul": 1.15
-        }
-    ],
+    "reactionFloor": 10,
     "slowRead": 22,
     "fastRead": 12,
     "wideError": 7,

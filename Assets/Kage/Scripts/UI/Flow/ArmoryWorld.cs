@@ -31,6 +31,10 @@ namespace Kage
         /// <summary>What the fighters were built from; changes when a rebuild is due.</summary>
         public string Signature { get; private set; }
 
+        /// <summary>How much of what the screen last asked for stands, 0 to 1, and whether all of it does: for its loading bar.</summary>
+        public float Progress { get; private set; } = 1f;
+        public bool Settled { get { return waiting == null; } }
+
         /// <summary>Times fighters were built, for tests.</summary>
         public int Builds { get; private set; }
 
@@ -50,8 +54,10 @@ namespace Kage
         StudioSprites displayed;
         StudioSprites sheets;
         // what is to stand on the stage once his sheets are read, and how solid those who came late are by now
-        System.Action waiting;
+        IEnumerator<float> waiting;
+        System.Action whenUp;
         string waitingFor;
+        bool aRow;
         double swapStart;
         float solid = 1f;
         Wind hairWind;
@@ -146,9 +152,8 @@ namespace Kage
             string wantSet = SpriteRoster.KageSet(save.equipped.weapon) ?? SpriteRoster.KageBare;
             EnsureSet(wantSet);
             if (Signature != key) SetFrame(WeaponFrame(null));
-            Stand(key, () =>
+            Stand(key, () => Raise(new List<SaveData> { save }, new List<float> { 0f }, key, density: 1, unarmed: false), () =>
             {
-                BuildFighters(new List<SaveData> { save }, new List<float> { 0f }, key, density: 1, unarmed: false);
                 SetFrame(WeaponFrame(fighters.Count > 0 ? fighters[0] : null));
                 snap = true;
             });
@@ -173,7 +178,7 @@ namespace Kage
             var list = new List<SaveData>(saves);
             var xs = new List<float>();
             foreach (float px in stageX) xs.Add((px - 800f) * K(frameRow) + (Behind - Ahead) * 0.5f);
-            Stand(sig, () => BuildFighters(list, xs, sig));
+            Stand(sig, () => Raise(list, xs, sig), row: true);
         }
 
         public void ShowHairstyle(SaveData save, Wind previewWind)
@@ -183,9 +188,8 @@ namespace Kage
             string key = "hairstyle|" + KageCharacter.LoadoutKey(save);
             hairWind = previewWind;
             SetFrame(HairFrame);
-            Stand(key, () =>
+            Stand(key, () => Raise(new List<SaveData> { save }, new List<float> { 0f }, key, density: 2), () =>
             {
-                BuildFighters(new List<SaveData> { save }, new List<float> { 0f }, key, density: 2);
                 snap = true;
                 fighters[0].rig.wind = hairWind;
             });
@@ -196,8 +200,7 @@ namespace Kage
         void EnsureSet(string want)
         {
             if (sheets?.SetId == want && want != null) return;
-            waiting = null;
-            waitingFor = null;
+            DropWaiting();
             if (sheets != displayed) sheets?.Close();
             sheets = null;
             if (string.IsNullOrEmpty(want))
@@ -218,41 +221,58 @@ namespace Kage
             return ia > 0 && ia == ib && string.CompareOrdinal(a, 0, b, 0, ia) == 0;
         }
 
-        /// <summary>Builds what the signature names, now or as soon as his Idle sheet is read. The same again changes nothing.</summary>
-        void Stand(string sig, System.Action build)
+        void DropWaiting()
         {
-            if (sig == Signature) { waiting = null; waitingFor = null; return; }
-            swapStart = TransitionTiming.Now;
-            bool ready = sheets == null || sheets.Ready;
-            if (ready)
-            {
-                waiting = null;
-                waitingFor = null;
-                solid = 1f;
-                build();
-                TransitionTiming.Log("Armory preview (resident)", swapStart, sheets?.SetId ?? sig);
-                return;
-            }
+            waiting = null;
+            waitingFor = null;
+            whenUp = null;
+        }
+
+        /// <summary>
+        /// Builds what the signature names, now or as soon as his Idle sheet is read; <paramref name="up"/> once it stands. The same again changes nothing. One Kage is built at once. A row
+        /// of them takes a fifth of a second, so in the game it is stood up a Kage a frame, unseen until the last one is there, and the screen shows a loading bar meanwhile.
+        /// </summary>
+        void Stand(string sig, System.Func<IEnumerator<float>> raise, System.Action up = null, bool row = false)
+        {
+            if (sig == Signature) { DropWaiting(); return; }
             if (sig == waitingFor) return;
+            swapStart = TransitionTiming.Now;
             // Keep the old weapon Kage standing during a weapon->weapon switch so there is no blank gap;
             // clear only when switching between different tab layouts (e.g. 10-card armor row -> weapon preview).
-            if (Signature != null && !SamePreviewKind(Signature, sig)) Clear();
-            waiting = build;
+            bool ready = sheets == null || sheets.Ready;
+            if (Signature != null && !ready && !SamePreviewKind(Signature, sig)) Clear();
+            DropWaiting();
             waitingFor = sig;
+            whenUp = up;
+            waiting = raise();
+            aRow = row && Application.isPlaying;
+            Progress = 0f;
+            if (!ready) return;
+            solid = aRow ? 0f : 1f;
+            Advance("resident");
         }
 
         void Update()
         {
-            if (waiting == null) return;
-            bool ready = sheets == null || sheets.Ready;
-            if (!ready) return;
-            var build = waiting;
-            waiting = null;
-            waitingFor = null;
+            if (waiting == null || (sheets != null && !sheets.Ready)) return;
             // If an old weapon Kage stayed on screen while Idle streamed in, swap crisply without dipping to alpha 0.
-            solid = fighters.Count > 0 ? 1f : 0f;
-            build();
-            TransitionTiming.Log("Armory preview (async Idle)", swapStart, sheets?.SetId ?? Signature);
+            if (Progress <= 0f) solid = fighters.Count > 0 && !aRow ? 1f : 0f;
+            Advance("async Idle");
+        }
+
+        /// <summary>One more Kage of what is being stood up, or all of them outside the game.</summary>
+        void Advance(string how)
+        {
+            while (waiting.MoveNext())
+            {
+                Progress = waiting.Current;
+                if (aRow && Progress < 1f) return;
+            }
+            var up = whenUp;
+            DropWaiting();
+            Progress = 1f;
+            up?.Invoke();
+            TransitionTiming.Log($"Armory preview ({how})", swapStart, sheets?.SetId ?? Signature);
         }
 
         /// <summary>Kage in what the save has him wear, his sword in its scabbard: the one set of drawings every gallery shares.</summary>
@@ -272,7 +292,8 @@ namespace Kage
 
         /// <param name="density">2 draws his gear twice as fine as his sheets, for the one gallery that shows him larger than a fight does.</param>
         /// <remarks>A phone or a browser draws it at 1 all the same (<see cref="PlatformQuality.MostGearDensity"/>).</remarks>
-        void BuildFighters(List<SaveData> saves, List<float> xs, string sig, int density = 1, bool unarmed = true)
+        /// <returns>The share of them that stands, after each one.</returns>
+        IEnumerator<float> Raise(List<SaveData> saves, List<float> xs, string sig, int density = 1, bool unarmed = true)
         {
             Clear();
             if (displayed != sheets) displayed?.Close();
@@ -298,16 +319,13 @@ namespace Kage
             var collider = floor.AddComponent<BoxCollider2D>();
             collider.size = new Vector2(right - left, 2f);
             collider.offset = new Vector2((left + right) * 0.5f, -1f);
+            // the fight begins empty and each one joins it, as a wave joins a road
+            fight.Build().Begin();
             for (int i = 0; i < saves.Count; i++)
             {
                 var f = fight.Spawn(unarmed ? Unarmed(saves[i]) : KageCharacter.Def(saves[i]), 0, new ScriptedInput());
                 if (f.TryGetComponent<ArmorAura>(out var aura)) aura.PreviewInput = true;
                 fighters.Add(f);
-            }
-            var ctx = fight.Build();
-            ctx.Begin();
-            for (int i = 0; i < fighters.Count; i++)
-            {
                 fighters[i].ResetForRound(xs[i], 1f);
                 fighters[i].BeginFight();
                 if (fighters[i].rig != null)
@@ -323,9 +341,9 @@ namespace Kage
                     drawn.Draw(i * 0.41f);                  // a row that breathes in step looks like one Kage copied
                 }
                 shadows.Add(MakeShadow(studio.transform));
+                if (i == saves.Count - 1) { Signature = sig; Builds++; }
+                yield return (i + 1f) / saves.Count;
             }
-            Signature = sig;
-            Builds++;
         }
 
         /// <summary>True when the fighter at this index is on show (a row fighter whose card is outside the window is not).</summary>
@@ -441,7 +459,7 @@ namespace Kage
             }
             Apply(frame);
             bool fading = solid < 1f && fighters.Count > 0;
-            if (fading) solid = Mathf.MoveTowards(solid, 1f, dt / FadeIn);
+            if (fading && Progress >= 1f) solid = Mathf.MoveTowards(solid, 1f, dt / FadeIn);
             for (int i = 0; i < fighters.Count && i < shadows.Count; i++)
             {
                 if (fighters[i] == null || shadows[i] == null) continue;
@@ -459,7 +477,7 @@ namespace Kage
 
         void OnDestroy()
         {
-            waiting = null;
+            DropWaiting();
             Clear();
             if (displayed != sheets) displayed?.Close();
             sheets?.Close();

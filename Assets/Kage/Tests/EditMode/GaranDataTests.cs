@@ -114,7 +114,6 @@ namespace Kage.Tests
             CollectionAssert.AreEqual(new[] { 0.06, 0.08, 0.3 }, grab.T);
             Assert.AreEqual(5, Kage.Rules.JsTables.Move("p1").Dmg, 1e-9, "the JS jab");
             Assert.AreEqual(0.98, Kage.Rules.JsTables.AiRole("sub").Windup, 1e-9);
-            Assert.AreEqual(1, Kage.Rules.JsTables.Difficulty("normal").Windup, 1e-9);
 
             var style = Kage.Rules.JsTables.FightStyle(Id);
             Assert.IsNotNull(style);
@@ -160,7 +159,7 @@ namespace Kage.Tests
             var m = Ability("stormFist").move;
             Assert.IsNotNull(m);
             var slam = m.hits.Single();
-            Assert.AreEqual(46, slam.from + 1, "the wind-up: 0.78 x Normal 1 x the sub-boss role's 0.98 = 0.764 s, the fists land on frame 46");
+            Assert.AreEqual(46, slam.from + 1, "the wind-up: 0.78 x the sub-boss role's 0.98 = 0.764 s, the fists land on frame 46");
             Assert.IsTrue(slam.knockdown && slam.heavy, "a crushing slam (JS kd)");
             Assert.AreNotEqual(HitLevel.Unblockable, slam.level, "it can be guarded (JS: no unb)...");
             Assert.Greater(slam.postureMul, 5f, "...but it leans on a guard like nothing else (JS gb 110 on a 12.35 blow)");

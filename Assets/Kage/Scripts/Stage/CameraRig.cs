@@ -29,6 +29,20 @@ namespace Kage
         public float groupMaxSize = 4.2f;
         /// <summary>How far ahead of Kage (metres, in his facing) the camera looks while he has nobody to fight: the road (SAN-89).</summary>
         public float lookAhead;
+        /// <summary>
+        /// How much further back the camera stands than every framing of the game asks for (the owner, 2026-12-29: "a little bit back, so that I can feel a difference but not too much"). The one
+        /// number for it: the duel, a group fight, the road, the story scenes, the rage arts, the loadout and the results all go through <see cref="Back"/>.
+        /// </summary>
+        public const float PullBack = 1.12f;
+
+        /// <summary>
+        /// A framing seen from further back. The floor stays at its height in the picture, so nothing of what was in view leaves it. An override set by hand is not touched: it is shown as it is.
+        /// </summary>
+        public static (Vector2 center, float size) Back(Vector2 center, float size)
+        {
+            center.y += (PullBack - 1f) * size * Mathf.Clamp(center.y / size, -1f, 1f);
+            return (center, size * PullBack);
+        }
         float _size = 2.3f;
         float _look;
 
@@ -40,11 +54,12 @@ namespace Kage
 
         /// <summary>
         /// The override, held by <paramref name="by"/> until <see cref="Give"/>: call it again to aim somewhere else. <paramref name="pace"/> times the
-        /// speed of the follow.
+        /// speed of the follow. Seen from as far back as everything else (<see cref="Back"/>).
         /// </summary>
         internal void Take(object by, Vector2 center, float size, float pace)
         {
             if (_taker == null) (_wasUsed, _wasCenter, _wasSize) = (useOverride, overrideCenter, overrideSize);
+            (center, size) = Back(center, size);
             _taker = by;
             useOverride = true;
             overrideCenter = _takenCenter = center;
@@ -130,7 +145,7 @@ namespace Kage
                 foreach (var e in _fight.Engagement.Engaged) if (e.opponent == _focus) Include(Hips(e));
             }
             else foreach (var t in targets) Include(t);
-            if (n == 0) { center = new Vector2(0f, 1.4f); size = minSize; return; }
+            if (n == 0) { (center, size) = Back(new Vector2(0f, 1.4f), minSize); return; }
             float spread = maxX - minX;
             float aspect = Mathf.Max(0.5f, cam.aspect);
             size = Mathf.Clamp((spread + 2.8f) / (2f * aspect), minSize, group ? Mathf.Max(maxSize, groupMaxSize) : maxSize);
@@ -146,9 +161,8 @@ namespace Kage
                 cy = Mathf.Max(cy, 1.86f);
             }
             else { _crossing = null; _crossingMove = null; }
-            float half = size * aspect;
-            cx = ClampX(cx, half);
-            center = new Vector2(cx, cy);
+            (center, size) = Back(new Vector2(cx, cy), size);
+            center.x = ClampX(cx, size * aspect);
         }
 
         // ---- bounds (SAN-89) ----

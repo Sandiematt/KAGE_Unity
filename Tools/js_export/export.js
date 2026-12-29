@@ -39,7 +39,7 @@ const SKIP_ENEMIES = ['akari'];
 
 const { loadSim } = require(path.join(JS_DIR, 'tests', 'helpers', 'load-sim.js'));
 const js = loadSim({ seed: 1, exports: ['HELMETS', 'ARMORS', 'GEAR_MAX', 'GEAR_TIERS', 'CAMPAIGN', 'AI_PROFILES', 'TUTORIAL_STEPS', 'DEV', 'RAIKON_VARIANTS',
-  'PROJ', 'BUDO', 'DIFFICULTIES', 'FIGHT_STYLES', 'SHIDEN_BRACE', 'RAIKON_SKYFALL', 'RAIKON_STYLE', 'AKARI_VARIANTS', 'SPAR'] });
+  'PROJ', 'BUDO', 'FIGHT_STYLES', 'SHIDEN_BRACE', 'RAIKON_SKYFALL', 'RAIKON_STYLE', 'AKARI_VARIANTS', 'SPAR'] });
 // The basic moves the sub-boss abilities are measured against or built from (SAN-104): the jab (the damage scale) and the grab (the clinch);
 // and the twin blades' first cut (SAN-105: Hisame's Kocho ends in it).
 const MOVE_IDS = ['p1', 'grab', 'tw1'];
@@ -225,7 +225,6 @@ member('JsBossAbility', 'BossAbilities', abilityIds.map((id) => bossAbilityRow(i
 member('JsMove', 'Moves', MOVE_IDS.map((id) => moveRow(id, js.MOVES[id], L + 1)));
 member('JsProjectile', 'Projectiles', Object.entries(js.PROJ).map(([id, p]) => projRow(id, p, L + 1)));
 member('JsAiRole', 'AiRoles', Object.entries(js.BUDO.roles).map(([id, r]) => obj('JsAiRole', [['Id', str(id)], ...pick(r, ['hp', 'dmg', 'aggr', 'guard', 'parry', 'react', 'punish', 'idle', 'windup', 'recovery'])], L + 1)));
-member('JsDifficulty', 'Difficulties', Object.entries(js.DIFFICULTIES).map(([id, d]) => obj('JsDifficulty', [['Id', str(id)], ...pick(d, ['hp', 'dmg', 'bossHp', 'bossDmg', 'windup', 'recovery'])], L + 1)));
 member('JsFightStyle', 'FightStyles', enemyIds.filter((id) => js.FIGHT_STYLES[id]).map((id) => styleRow(id, js.FIGHT_STYLES[id], L + 1)));
 // Shiden's Braced Spear (SAN-106): its numbers are a const of 41-styles/shiden.js, not a BOSS_ABILITIES field.
 out.push(`        public static readonly JsBrace ShidenBrace = ${obj('JsBrace', pick(js.SHIDEN_BRACE, ['hold', 'reach', 'trigger', 'dmg', 'open']), L)};

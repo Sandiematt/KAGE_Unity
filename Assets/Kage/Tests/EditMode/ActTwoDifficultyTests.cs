@@ -28,16 +28,13 @@ namespace Kage.Tests
             CollectionAssert.AreEqual(new[] { 1, 2, 3, 4 }, ladder.Select(t => t.rank).ToArray());
         }
 
-        [TestCase("easy")]
-        [TestCase("normal")]
-        [TestCase("hard")]
-        [TestCase("impossible")]
-        public void Each_sub_boss_has_a_higher_AI_level_than_the_last_but_lower_than_Akari(string difficulty)
+        [Test]
+        public void Each_sub_boss_has_a_higher_AI_level_than_the_last_but_lower_than_Akari()
         {
             float Level(string stageId)
             {
                 var stage = GameRules.Stage(stageId);
-                var ai = new AIInputSource { level = StageWorld.FoeLevel(GameRules.WorldKindOf(stageId), stage.Chapter), difficulty = difficulty };
+                var ai = new AIInputSource { level = StageWorld.FoeLevel(GameRules.WorldKindOf(stageId), stage.Chapter) };
                 ai.Configure(CharacterCatalog.Get(stage.Enemy));
                 return ai.Level;
             }

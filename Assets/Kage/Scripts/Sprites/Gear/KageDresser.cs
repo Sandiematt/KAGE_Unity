@@ -314,8 +314,8 @@ namespace Kage
             _texture = null;
         }
 
-        /// <summary>Shows the picture, or hides it, with the flash, the tint and the place in the order that the sprite has.</summary>
-        internal void Show(bool shown, Color flashColour, float flash, float alpha)
+        /// <summary>Shows the picture, or hides it, with the flash, the tint and the place in the order that the sprite has, and with his breath in it, null for none.</summary>
+        internal void Show(bool shown, Color flashColour, float flash, float alpha, IdleBreath breath = null)
         {
             if (_picture == null) return;
             _picture.enabled = shown;
@@ -330,6 +330,7 @@ namespace Kage
             _tint.SetVector(MeshKit.PropColor, new Vector4(1f, 1f, 1f, alpha));
             _tint.SetColor(MeshKit.PropFlashColor, flashColour);
             _tint.SetFloat(MeshKit.PropFlash, flash);
+            breath?.Give(_tint, true);
             _picture.SetPropertyBlock(_tint);
         }
 

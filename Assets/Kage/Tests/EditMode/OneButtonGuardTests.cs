@@ -88,7 +88,7 @@ namespace Kage.Tests
         [TestCaseSource(nameof(Who))]
         public void TheSwordButtonAlone_IsReadAndGuarded(string id)
         {
-            BossDifficultyTests.WithoutDeflects();
+            BossTuningTests.WithoutDeflects();
             float guard = CharacterCatalog.Get(id).oneButtonGuard;
             int with = 0, without = 0;
             for (int seed = 0; seed < 4; seed++)

@@ -174,7 +174,7 @@ From the length of a throw, from its road style (`EchoMimicStyle`), by what Kage
 | walks away | chases him up to 2.9 m, throws at him beyond |
 | whiffs | the stolen step up to 2.4 m, a knife beyond |
 | jumps at it | moon up |
-| repeats a cut | from the third time on parries about every second one on Normal, one in seven on Easy, or holds up the mirror for it |
+| repeats a cut | from the third time on parries about every second one, or holds up the mirror for it |
 | mashes | is now and then no longer there |
 | gets close | kicks off him and throws. With a wall behind it, comes out along the deck or throws from there |
 | has another foe at his throat | gets out of the way, and keeps the crescent |

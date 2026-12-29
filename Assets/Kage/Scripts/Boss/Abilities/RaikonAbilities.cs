@@ -30,7 +30,7 @@ namespace Kage
     /// <b>Numbers.</b> As the sub-bosses': cooldown, range and chance from <see cref="JsTables.BossAbility"/> (the Raikon-style overrides are
     /// already in the generated row), Skyfall's from <see cref="JsTables.RaikonSkyfall"/>, Redline's stance from
     /// <see cref="JsTables.RaikonRedline"/>, the Thunder Swing wave and the Storm Break shock from the JS projectiles, the tells scaled by the JS
-    /// <c>ai.p.windup</c> for a boss on Normal (<see cref="Windup"/>). What 40-ai.js writes only in its code is a named constant here. Damage is the
+    /// <c>ai.p.windup</c> for a boss (<see cref="Windup"/>). What 40-ai.js writes only in its code is a named constant here. Damage is the
     /// JS damage × <see cref="GaranAbilities.UnityPerJsDamage"/>. Posture is Hisame's rule (<see cref="HisameAbilities.PostureMul"/>): a JS
     /// <c>gb</c> takes the same share of Kage's posture as of the JS guard (out of 100).
     /// </para>
@@ -78,7 +78,7 @@ namespace Kage
 
         static float _scale = 1.24f;
 
-        /// <summary>JS <c>ai.p.windup</c> for a boss on Normal: the mode's wind-up times the boss role's (1 x 0.93).</summary>
+        /// <summary>JS <c>ai.p.windup</c> for the boss role (0.93).</summary>
         public static double Windup => JsTables.AiRole("boss").Windup;
 
         /// <summary>Registers the four abilities in the <see cref="AbilityCatalog"/> for a Raikon of build scale <paramref name="scale"/>. Idempotent.</summary>

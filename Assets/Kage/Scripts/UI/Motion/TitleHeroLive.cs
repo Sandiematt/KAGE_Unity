@@ -87,14 +87,12 @@ namespace Kage
         {
             charMesh.SetTime(t, animate);
 
-            // Keep eye & katana pommel synced to Kage's breathing offset
-            float breath = animate ? 0.5f + 0.5f * Mathf.Sin(t * (Mathf.PI * 2f / 3.6f) - Mathf.PI * 0.5f) : 0f;
-            float headDy = animate ? -4.2f * breath : 0f;
-            float hipDy = animate ? -1.8f * breath : 0f;
+            // The eye and the pommel go where the mesh carries the picture under them, to the pixel
+            Vector2 eyeBy = charMesh.Carries(EyeU, EyeV), pommelBy = charMesh.Carries(PommelU, PommelV);
 
             if (eyeRoot != null)
             {
-                eyeRoot.anchoredPosition = new Vector2(EyeU * width, -(EyeV * height + headDy));
+                eyeRoot.anchoredPosition = new Vector2(EyeU * width + eyeBy.x, -(EyeV * height + eyeBy.y));
                 float pulse = animate ? 0.18f + 0.16f * (0.5f + 0.5f * Mathf.Sin(t * 2.1f)) : 0.14f;
                 float blink = 0f;
                 if (animate)
@@ -108,7 +106,7 @@ namespace Kage
 
             if (glintRt != null)
             {
-                glintRt.anchoredPosition = new Vector2(PommelU * width, -(PommelV * height + hipDy));
+                glintRt.anchoredPosition = new Vector2(PommelU * width + pommelBy.x, -(PommelV * height + pommelBy.y));
                 float glint = 0f;
                 if (animate)
                 {
@@ -150,14 +148,14 @@ namespace Kage
         [SerializeField] bool animate;
         bool weightsReady;
 
-        // Precomputed per-vertex normalized coords and smooth character-only weights
-        readonly float[] vu = new float[VertCount];
-        readonly float[] vv = new float[VertCount]; // y-down 0..1
-        readonly float[] wBreath = new float[VertCount];
-        readonly float[] wScarf = new float[VertCount];
-        readonly float[] scarfDist = new float[VertCount];
-        readonly float[] wHair = new float[VertCount];
-        readonly float[] wCoat = new float[VertCount];
+        /// <summary>A place on the picture, 0 to 1 with y down, and how far each motion moves it.</summary>
+        struct Weights
+        {
+            public float u, y, breath, scarf, scarfDist, hair, coat;
+        }
+
+        // Precomputed per-vertex coords and smooth character-only weights
+        readonly Weights[] weights = new Weights[VertCount];
 
         public override Texture mainTexture { get { return tex != null ? tex : s_WhiteTexture; } }
 
@@ -182,47 +180,88 @@ namespace Kage
             for (int r = 0; r <= Rows; r++)
             {
                 float y = r / (float)Rows; // 0 = top, 1 = bottom
-                for (int c = 0; c <= Cols; c++)
-                {
-                    float u = c / (float)Cols; // 0 = left, 1 = right
-                    int idx = r * (Cols + 1) + c;
-                    vu[idx] = u;
-                    vv[idx] = y;
-
-                    // 1. Heroic upper-body breathing (head, collar, chest, shoulders, arms; pinned strictly to 0 at boots/lower legs)
-                    // Ramps smoothly upward from waist (y=0.60) so the whole upper body breathes naturally as one
-                    float upperBody = Smooth(0.66f, 0.44f, y);
-                    float onTorso = Smooth(0.24f, 0.10f, Mathf.Abs(u - 0.56f));
-                    wBreath[idx] = upperBody * onTorso;
-
-                    // 2. Flowing crimson scarf tails (from collar knot (0.62, 0.435) out to trailing tips (0.955, 0.63))
-                    float dA = DistSeg(u, y, 0.625f, 0.435f, 0.775f, 0.455f, out float tA);
-                    float dB = DistSeg(u, y, 0.775f, 0.455f, 0.950f, 0.585f, out float tB);
-                    float dC = DistSeg(u, y, 0.640f, 0.435f, 0.740f, 0.395f, out float tC);
-                    float dScarf = Mathf.Min(dA, Mathf.Min(dB, dC));
-                    float along = dA <= dB && dA <= dC ? tA * 0.48f
-                                : dB <= dC ? 0.48f + tB * 0.52f
-                                : tC * 0.38f;
-                    float rightOfCollar = Smooth(0.610f, 0.675f, u);
-                    float scarfBand = Smooth(0.115f, 0.030f, dScarf);
-                    scarfDist[idx] = along;
-                    wScarf[idx] = scarfBand * rightOfCollar * Mathf.Pow(Mathf.Clamp01(along * 1.15f), 0.85f);
-
-                    // 3. Spiky hair wind rustle (u: 0.46..0.75, y: 0.23..0.37; pinned near face/eye)
-                    float hx = (u - 0.595f) / 0.165f;
-                    float hy = (y - 0.300f) / 0.085f;
-                    float hField = Smooth(1.0f, 0.25f, Mathf.Sqrt(hx * hx + hy * hy));
-                    float awayFromEye = Smooth(0.045f, 0.125f, Vector2.Distance(new Vector2(u, y), new Vector2(0.565f, 0.372f)));
-                    wHair[idx] = hField * awayFromEye;
-
-                    // 4. Flared kimono coat skirt & hanging crimson tassels (y: 0.56..0.89; pinned at waist & zero at boots)
-                    float coatY = Smooth(0.555f, 0.69f, y) * Smooth(0.905f, 0.840f, y);
-                    float halfW = Mathf.Lerp(0.12f, 0.30f, Mathf.Clamp01((y - 0.54f) / 0.30f));
-                    float coatX = Smooth(halfW + 0.06f, halfW * 0.50f, Mathf.Abs(u - 0.535f));
-                    float hemBias = 0.45f + 0.55f * Mathf.Clamp01((y - 0.58f) / 0.26f);
-                    wCoat[idx] = coatY * coatX * hemBias;
-                }
+                for (int c = 0; c <= Cols; c++) weights[r * (Cols + 1) + c] = WeightsAt(c / (float)Cols, y);
             }
+        }
+
+        static Weights WeightsAt(float u, float y)
+        {
+            var w = new Weights { u = u, y = y };
+
+            // 1. Heroic upper-body breathing (head, collar, chest, shoulders, arms; pinned strictly to 0 at boots/lower legs)
+            // Ramps smoothly upward from waist (y=0.60) so the whole upper body breathes naturally as one
+            float upperBody = Smooth(0.66f, 0.44f, y);
+            float onTorso = Smooth(0.24f, 0.10f, Mathf.Abs(u - 0.56f));
+            w.breath = upperBody * onTorso;
+
+            // 2. Flowing crimson scarf tails (from collar knot (0.62, 0.435) out to trailing tips (0.955, 0.63))
+            float dA = DistSeg(u, y, 0.625f, 0.435f, 0.775f, 0.455f, out float tA);
+            float dB = DistSeg(u, y, 0.775f, 0.455f, 0.950f, 0.585f, out float tB);
+            float dC = DistSeg(u, y, 0.640f, 0.435f, 0.740f, 0.395f, out float tC);
+            float dScarf = Mathf.Min(dA, Mathf.Min(dB, dC));
+            float along = dA <= dB && dA <= dC ? tA * 0.48f
+                        : dB <= dC ? 0.48f + tB * 0.52f
+                        : tC * 0.38f;
+            float rightOfCollar = Smooth(0.610f, 0.675f, u);
+            float scarfBand = Smooth(0.115f, 0.030f, dScarf);
+            w.scarfDist = along;
+            w.scarf = scarfBand * rightOfCollar * Mathf.Pow(Mathf.Clamp01(along * 1.15f), 0.85f);
+
+            // 3. Spiky hair wind rustle (u: 0.46..0.75, y: 0.23..0.37; pinned near face/eye)
+            float hx = (u - 0.595f) / 0.165f;
+            float hy = (y - 0.300f) / 0.085f;
+            float hField = Smooth(1.0f, 0.25f, Mathf.Sqrt(hx * hx + hy * hy));
+            float awayFromEye = Smooth(0.045f, 0.125f, Vector2.Distance(new Vector2(u, y), new Vector2(0.565f, 0.372f)));
+            w.hair = hField * awayFromEye;
+
+            // 4. Flared kimono coat skirt & hanging crimson tassels (y: 0.56..0.89; pinned at waist & zero at boots)
+            float coatY = Smooth(0.555f, 0.69f, y) * Smooth(0.905f, 0.840f, y);
+            float halfW = Mathf.Lerp(0.12f, 0.30f, Mathf.Clamp01((y - 0.54f) / 0.30f));
+            float coatX = Smooth(halfW + 0.06f, halfW * 0.50f, Mathf.Abs(u - 0.535f));
+            float hemBias = 0.45f + 0.55f * Mathf.Clamp01((y - 0.58f) / 0.26f);
+            w.coat = coatY * coatX * hemBias;
+            return w;
+        }
+
+        /// <summary>How full his chest is and how the wind stands at the moment on show. The breath is the one he has in a fight (<see cref="IdleBreath"/>): in, slower out, and a rest.</summary>
+        (float breath, float gust) Air => (IdleBreath.Full(time / IdleBreath.Calm), 0.5f * Mathf.Sin(time * 0.85f) + 0.5f * Mathf.Sin(time * 1.45f + 1.1f));
+
+        /// <summary>Pixels the picture under a place (0 to 1, y down) is carried by now, x right and y down.</summary>
+        public Vector2 Carries(float u, float y) => animate ? Offset(WeightsAt(u, y), time, Air) : Vector2.zero;
+
+        static Vector2 Offset(in Weights w, float t, (float breath, float gust) air)
+        {
+            float dx = 0f, dy = 0f;
+            // Breathing: heroic chest/shoulder lift & subtle breadth expansion
+            if (w.breath > 0.001f)
+            {
+                dy -= 4.2f * air.breath * w.breath;
+                dx += (w.u - 0.56f) * 12.0f * air.breath * w.breath;
+            }
+
+            // Scarf: silky travelling S-wave blowing freely across the static moon
+            if (w.scarf > 0.001f)
+            {
+                float ph = w.scarfDist * 9.0f - t * 3.2f;
+                dy += (Mathf.Sin(ph) * 12.5f + Mathf.Sin(ph * 1.85f + 0.8f) * 4.0f) * w.scarf;
+                dx += (Mathf.Cos(ph * 0.85f) * 5.8f + air.gust * 6.5f) * w.scarf;
+            }
+
+            // Hair spikes: crisp wind sway
+            if (w.hair > 0.001f)
+            {
+                dx += (Mathf.Sin(t * 2.4f - w.y * 15f) * 4.6f + air.gust * 2.8f) * w.hair;
+                dy += Mathf.Cos(t * 2.0f - w.u * 11f) * 2.6f * w.hair;
+            }
+
+            // Flared kimono coat hem & tassels: fluid cloth billowing
+            if (w.coat > 0.001f)
+            {
+                float ph = t * 2.0f - w.y * 11.0f - w.u * 4.0f;
+                dx += (Mathf.Sin(ph) * 8.5f + air.gust * 4.5f) * w.coat;
+                dy += Mathf.Cos(ph * 0.9f + 0.5f) * 2.8f * w.coat;
+            }
+            return new Vector2(dx, dy);
         }
 
         static float Smooth(float edge0, float edge1, float x)
@@ -250,9 +289,7 @@ namespace Kage
             float w = r.width, h = r.height;
             if (w <= 0.1f || h <= 0.1f) return;
 
-            float t = animate ? time : 0f;
-            float breath = animate ? 0.5f + 0.5f * Mathf.Sin(t * (Mathf.PI * 2f / 3.6f) - Mathf.PI * 0.5f) : 0f;
-            float gust = animate ? 0.5f * Mathf.Sin(t * 0.85f) + 0.5f * Mathf.Sin(t * 1.45f + 1.1f) : 0f;
+            var air = Air;
             Color32 col32 = color;
 
             var vert = UIVertex.simpleVert;
@@ -262,51 +299,10 @@ namespace Kage
             {
                 for (int col = 0; col <= Cols; col++)
                 {
-                    int idx = row * (Cols + 1) + col;
-                    float u = vu[idx], y = vv[idx];
-                    float dx = 0f, dy = 0f;
-
-                    if (animate)
-                    {
-                        // Breathing: heroic chest/shoulder lift & subtle breadth expansion
-                        float wb = wBreath[idx];
-                        if (wb > 0.001f)
-                        {
-                            dy -= 4.2f * breath * wb;
-                            dx += (u - 0.56f) * 12.0f * breath * wb;
-                        }
-
-                        // Scarf: silky travelling S-wave blowing freely across the static moon
-                        float ws = wScarf[idx];
-                        if (ws > 0.001f)
-                        {
-                            float ph = scarfDist[idx] * 9.0f - t * 3.2f;
-                            dy += (Mathf.Sin(ph) * 12.5f + Mathf.Sin(ph * 1.85f + 0.8f) * 4.0f) * ws;
-                            dx += (Mathf.Cos(ph * 0.85f) * 5.8f + gust * 6.5f) * ws;
-                        }
-
-                        // Hair spikes: crisp wind sway
-                        float wh = wHair[idx];
-                        if (wh > 0.001f)
-                        {
-                            dx += (Mathf.Sin(t * 2.4f - y * 15f) * 4.6f + gust * 2.8f) * wh;
-                            dy += Mathf.Cos(t * 2.0f - u * 11f) * 2.6f * wh;
-                        }
-
-                        // Flared kimono coat hem & tassels: fluid cloth billowing
-                        float wc = wCoat[idx];
-                        if (wc > 0.001f)
-                        {
-                            float ph = t * 2.0f - y * 11.0f - u * 4.0f;
-                            dx += (Mathf.Sin(ph) * 8.5f + gust * 4.5f) * wc;
-                            dy += Mathf.Cos(ph * 0.9f + 0.5f) * 2.8f * wc;
-                        }
-                    }
-
-                    float px = r.xMin + u * w + dx;
-                    float py = r.yMax - (y * h + dy);
-                    vert.position = new Vector3(px, py, 0f);
-                    vert.uv0 = new Vector2(u, 1f - y);
+                    ref readonly var at = ref weights[row * (Cols + 1) + col];
+                    Vector2 by = animate ? Offset(at, time, air) : Vector2.zero;
+                    vert.position = new Vector3(r.xMin + at.u * w + by.x, r.yMax - (at.y * h + by.y), 0f);
+                    vert.uv0 = new Vector2(at.u, 1f - at.y);
                     vh.AddVert(vert);
                 }
             }

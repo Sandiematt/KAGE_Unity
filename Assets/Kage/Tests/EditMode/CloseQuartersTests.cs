@@ -69,7 +69,7 @@ namespace Kage.Tests
                     Assert.LessOrEqual(a.range.x, 0f, who + " works at touching distance");
                     Assert.LessOrEqual(a.range.y, Tuning.Get<AiTuning>().insideReach, who);
                     Assert.AreEqual(-1, move.invulnFrom, who + ": he can be hit out of it");
-                    int need = BossTuning.Current.modes.First(m => m.id == "normal").reactionFloor, last = -1, before = 0;
+                    int need = BossTuning.Current.reactionFloor, last = -1, before = 0;
                     foreach (var w in move.hits)
                     {
                         float shown = (w.from - before) / speed;        // from the start, then from one blow to the next: the time to press the guard again
@@ -212,7 +212,7 @@ namespace Kage.Tests
                 Dictionary<string, int> used = new(), others = new();
                 for (int seed = 0; seed < 8; seed++)
                 {
-                    Fight(id, new FoePressureReport.Still(), new AIInputSource { level = .7f, difficulty = "normal" }, .95f, phase, 77 + seed);
+                    Fight(id, new FoePressureReport.Still(), new AIInputSource { level = .7f }, .95f, phase, 77 + seed);
                     var kit = Kit(_boss).ToDictionary(a => _boss.AbilityMove(a.id).id);
                     float hold = phase == 0 ? _boss.maxHealth : _boss.maxHealth * _boss.Phases.Current.at;
                     MoveDef was = null;

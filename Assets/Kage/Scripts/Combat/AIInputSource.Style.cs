@@ -61,7 +61,6 @@ namespace Kage
         {
             _styleRng ??= StyleStream(self, "style/");
             _view.Refresh(self, opp, dist, Reader, _styleRng);
-            _view.Edge = StyleMultiplier;
             return _view;
         }
 
@@ -71,13 +70,12 @@ namespace Kage
         Fighter _readTarget;
 
         float ReadChance => Mathf.Clamp01(Mathf.LerpUnclamped(BossTuning.Current.readMin,
-            BossTuning.Current.readMax, Level) * StyleMultiplier);
+            BossTuning.Current.readMax, Level));
 
         int ReadDelay()
         {
             var t = BossTuning.Current;
-            float role = Scaled ? (float)(_role.React * Difficulty.Windup) : 1f;
-            return Mathf.Max(ReactionFloor, Mathf.RoundToInt(Mathf.LerpUnclamped(t.slowRead, t.fastRead, Level) * role));
+            return Mathf.Max(ReactionFloor, Mathf.RoundToInt(Mathf.LerpUnclamped(t.slowRead, t.fastRead, Level) * RoleReaction));
         }
 
         // Count the attack immediately for history, but do not ask the style until it could react.
@@ -191,7 +189,7 @@ namespace Kage
                 if (!r.Holds(v) || !r.response.CanStart(self, opp)) continue;
                 if (!r.ownRisk && WouldBeCut(self, opp, dist, r.response)) continue;       // not now: he would be first (AIInputSource.Defence.cs)
                 if (antiAir) _airSpent = true;
-                if (!v.Chance(r.chance * StyleMultiplier)) continue;
+                if (!v.Chance(r.chance)) continue;
                 r.readyAt = now + r.cooldownFrames;
                 if (!RunsInstead(r.response, dist)) PlayStyle(self, r.response);
                 StyleRulesFired++;

@@ -108,7 +108,8 @@ namespace Kage
             t = new GameObject(((int)l) + "_" + l).transform;
             t.SetParent(Root, false);
             bool camFixed = l == BackdropLayer.Sky || l == BackdropLayer.Particles;
-            t.position = new Vector3(0f, camFixed ? 1.4f : 0f, 0f);
+            // what stands in front was painted for the foot of the closest view, 0.36 of its 2.25 m under the floor. It went down with it when the camera went back.
+            t.position = new Vector3(0f, camFixed ? 1.4f : l == BackdropLayer.Foreground ? -0.36f * 2.25f * (CameraRig.PullBack - 1f) : 0f, 0f);
             if (_cam != null) _cam.AddParallax(t, FactorOf(l), YFactorOf(l));
             _layers[l] = t;
             return t;

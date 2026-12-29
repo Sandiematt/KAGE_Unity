@@ -133,7 +133,7 @@ namespace Kage
 
         /// <summary>
         /// The blow the plan <paramref name="plan"/> began with has just run out. Its second half is a rule of its own, for a string gives up on a step after
-        /// <see cref="AIInputSource.StyleStepMaxWait"/> frames. On Easy, where windups are longer, Mirror Crescent takes 64 and Said Twice 61.
+        /// <see cref="AIInputSource.StyleStepMaxWait"/> frames.
         /// </summary>
         bool Began(StyleView v, string plan, string move) =>
             (_last ??= UtsushiLast.On(v.Self)).Ended(move) && AIInputSource.Of(v.Self)?.LastStyleRule == plan;
@@ -164,7 +164,7 @@ namespace Kage
             if (_slipAsked != v.Reader.AttacksSeen)
             {
                 _slipAsked = v.Reader.AttacksSeen;
-                _slips = v.Chance(.45f * v.Edge);
+                _slips = v.Chance(.45f);
             }
             return _slips;
         }

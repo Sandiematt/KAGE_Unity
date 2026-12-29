@@ -217,8 +217,7 @@ namespace Kage
             if (Framed.Count == 0) { Release(); return; }
             float half = FrameHalfHeight(maxX - minX, top);
             _cam.useOverride = true;
-            _cam.overrideSize = half;
-            _cam.overrideCenter = new Vector2((minX + maxX) * 0.5f, FrameCentreY(half));
+            (_cam.overrideCenter, _cam.overrideSize) = CameraRig.Back(new Vector2((minX + maxX) * 0.5f, FrameCentreY(half)), half);
             _framing = true;
         }
 

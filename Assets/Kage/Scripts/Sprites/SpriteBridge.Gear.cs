@@ -164,11 +164,15 @@ namespace Kage
             model.Pose(on.place, on.turn);
         }
 
-        /// <summary>The world place of a point of the drawing on show, given in cell space (<see cref="GearSpace"/>).</summary>
+        /// <summary>
+        /// The world place of a point of the drawing on show, given in cell space (<see cref="GearSpace"/>), with his breath in it: the fire of a helmet and the light of
+        /// a plate stay on them.
+        /// </summary>
         internal Vector2 World(Vector3 cell)
         {
             Vector2 at = GearSpace.Picture(cell) * (GearSpace.Unit * Scale), stands = _view.transform.position;
-            return new Vector2(stands.x + Facing * at.x, stands.y + at.y);
+            at = new Vector2(stands.x + Facing * at.x, stands.y + at.y);
+            return Breath != null ? at + Breath.Carries(at) : at;
         }
 
         /// <summary>

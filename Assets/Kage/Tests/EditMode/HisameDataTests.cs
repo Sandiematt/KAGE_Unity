@@ -161,7 +161,7 @@ namespace Kage.Tests
             Assert.IsNotNull(m);
             var cut = m.hits.Single();
             var dash = m.motions.Single();
-            Assert.AreEqual(33, dash.from, "the tell: 0.56 x Normal 1 x the sub-boss role's 0.98 = 0.549 s");
+            Assert.AreEqual(33, dash.from, "the tell: 0.56 x the sub-boss role's 0.98 = 0.549 s");
             Assert.AreEqual(10, dash.to - dash.from + 1, "the dash runs the JS 0.16 s");
             Assert.AreEqual(900f * Px, dash.vel.x, 1e-3, "at 900 px/s");
             Assert.IsTrue(cut.from <= 37 && cut.to >= 37, "the cut is live 0.06 s into the dash");

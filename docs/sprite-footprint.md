@@ -62,6 +62,8 @@ The original baseline and rebuilt desktop columns use BC7 colour and half-resolu
 
 **Heaviest stage: Raikon, Kage and KageBare.** With the sheets KageBare borrows from Kage counted once, it takes 321.98 MiB on desktop (1,602.61 before) and 164.12 MiB in ASTC/R8, which is 64% of the 256 MiB budget for mobile and WebGL and leaves 91.88 MiB.
 
+**Raikon's standing maps.** `Resources/Kage/RaikonIdle.bytes` (0.59 MB) holds the way from each of his standing drawings to the next. It becomes two small textures, 0.56 MiB together on every platform, once he is on a stage. It goes by the number of a drawing: after his Idle sheets were packed again, run `python Tools/kage_combat/idle_flow.py`.
+
 ## Rebuild and verification
 
 Use Python with Pillow and NumPy. Close Unity before applying a new conversion. The default run is read-only. A backup destination must be new and outside Assets.

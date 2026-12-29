@@ -276,6 +276,20 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void Raikons_set_is_read_behind_the_splash_once_the_way_to_him_is_open()
+        {
+            try
+            {
+                PlatformQuality.Override = false;
+                CollectionAssert.IsEmpty(GamePreload.AheadSets(GameRules.DefaultSave(false)), "a new game is far from him");
+                CollectionAssert.AreEqual(new[] { Raikon.Id }, GamePreload.AheadSets(GameRules.DefaultSave(true)), "dev mode opens every stage");
+                PlatformQuality.Override = true;
+                CollectionAssert.IsEmpty(GamePreload.AheadSets(GameRules.DefaultSave(true)), "a phone has no room to keep him");
+            }
+            finally { PlatformQuality.Override = null; }
+        }
+
+        [Test]
         public void Session_preload_keeps_kage_bare_resident_in_the_shared_cache()
         {
             var loads = new List<string>();

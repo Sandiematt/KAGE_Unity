@@ -150,7 +150,7 @@ What changed is how she fights, in the AI section above: the `boss` profile, the
 - Don't swing at air inside her reach.
 - Petal Burst, the Requiem and a missed signature still leave her open.
 
-To tune it, use the phase tables at the top of `AkariStyle.cs` (press, rest and every roll), `KawarimiAfterHits`, and `PhaseCooldown` and `PhaseDamage` in `AkariFight.cs`. The explicit `AkariDifficultyTests.Report` writes the full breakdown to `Temp/akari-difficulty.txt` in about a minute. The difficulty setting scales her rules, and the punish, answer and parry rolls with them (`StyleView.Edge`): ×0.74 on Easy, ×1.08 on Hard, ×1.15 on Impossible.
+To tune it, use the phase tables at the top of `AkariStyle.cs` (press, rest and every roll), `KawarimiAfterHits`, and `PhaseCooldown` and `PhaseDamage` in `AkariFight.cs`. The explicit `AkariDifficultyTests.Report` writes the full breakdown to `Temp/akari-difficulty.txt` in about a minute. Her rules, punish, answer and parry rolls use the phase values directly.
 
 ## Systems
 

@@ -220,8 +220,6 @@ namespace Kage
             Ui.Grad(p, 0, 0, 1600, 900, Ui.Sky1, Ui.Sky3, false, Ui.Sky2);
             Ui.Glow(p, 1320, 180, 420, Ui.A(Ui.Acc, 0.35f), 1.2f);
             Ui.Disc(p, 1320, 180, 130, Ui.A(Ui.Deep, 0.55f));
-            // a cherry branch across the red moon, behind the map and its card
-            SakuraSprites.Branch(SakuraSprites.Window(p), 1622, 372, 640, true, -4f, Ui.Hex("#ffd2cf"), 6);
             Ui.Ground2(p, BackdropGround, 900, Ui.Ground);
         }
 
@@ -765,9 +763,9 @@ namespace Kage
             var k = ProfileKage.EnsureFoe(ref foe, flow.transform, Root, c.PortraitFoe, w, h, placed ? location : (Location?)null, c.StageId);
             var pic = Ui.Node(port, "Foe", 0, 0, w, h).gameObject.AddComponent<RawImage>();
             pic.raycastTarget = false;
-            pic.texture = k != null ? k.Texture : null;
             // locked: only his shape shows through the dark
             pic.color = k == null ? Color.clear : c.Locked ? new Color(0.2f, 0.13f, 0.12f, 1f) : Color.white;
+            if (k != null) ProfilePicture.Show(pic, k, w, h);
 
             // the kanji of the sub-boss, faint behind the plate
             Ui.Label(port, "鬼", UiFont.Mincho, 64, Ui.A(Ui.Bone, c.Locked ? 0.08f : 0.14f), 16, 38, 90, 90, TextAnchor.UpperLeft);      // under the place's tag, not behind it
@@ -886,8 +884,7 @@ namespace Kage
             var k = ProfileKage.EnsurePlace(ref place, flow.transform, Root, location, w, h);
             var pic = Ui.Node(rt, "Scene", 0, 0, w, h).gameObject.AddComponent<RawImage>();
             pic.raycastTarget = false;
-            pic.texture = k != null ? k.Texture : null;
-            pic.color = k != null ? Color.white : Color.clear;
+            ProfilePicture.Show(pic, k, w, h);
             Ui.Grad(rt, 0, 0, w, 70, Ui.PanelA(0.55f), Ui.PanelA(0f));
             PlaceTag(rt, location, 28, 22, w - 56);
             Ui.Grad(rt, 0, h - 60, w, 60, Ui.PanelA(0f), Ui.PanelA(0.95f));

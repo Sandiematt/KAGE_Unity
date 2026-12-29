@@ -239,6 +239,8 @@ namespace Kage.Tests
             {
                 // the guard behind the blade (2026-12-29): a stance he holds, three pictures of it swaying there and back (SpriteSplice.Hold), until it can be rendered
                 if (clip.sources != null && clip.loop) continue;
+                // he stands in one drawing of it, and the shader breathes at the screen's own rate (IdleBreathTests)
+                if (clip.id == SpriteClips.Idle) continue;
                 var (whole, slowest, at, still, stillAt) = Measure(clip, stay);
                 if (whole < 45f * .99f) slow.Add($"{clip.id}: {whole:0.0} drawings a second");
                 if (slowest < 60f / 2.1f) slow.Add($"{clip.id}: {slowest:0.0} drawings a second at exposure {at}");

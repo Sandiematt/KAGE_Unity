@@ -8,7 +8,7 @@ namespace Kage
     /// The title screen (JS "Home Screen", wonder.css .hm-*): the key art over the lake, the side menu, the Continue card, the Armory tile, the
     /// four utility diamonds and the Codex button. The painted hero and the wordmark are the JS images; the sky, hills, castle and water are
     /// drawn here from the JS SVG's shapes. It moves like the JS screen: the key art fades in, the brand and the menu rows rise one after another,
-    /// the red moon breathes, clouds and sakura petals drift, the Continue card's hills slide and its petals blow by, hovering a row grows its
+    /// the red moon breathes, clouds drift, the Continue card's hills slide, hovering a row grows its
     /// wedge, a tile lifts. Echo Trials and Boss Rush are out of scope (spec) and left out.
     /// </summary>
     public sealed class TitleScreen : FlowPanel
@@ -115,21 +115,9 @@ namespace Kage
                 Cloud(560, 520, 95, -20, 0.28f, false), Cloud(650, 640, 110, -70, 0.24f, false),
             }, dark, lit);
 
-            // cherry branches frame the scene (the owner, 2026-12-29): one hanging in from the right between the purse and the card, clear of Kage, one up from the bottom left under the menu.
-            // Everything after this, the pills, the card and the menu, lies over them.
-            var sakura = SakuraSprites.Window(p);
-            SakuraSprites.Branch(sakura, 1622, 226, 470, true, -25f, DuskRose, 1);
-            // sakura petals falling across the whole stage, between the painted scene and Kage: none passes in front of him
-            var petals = SakuraSprites.Petals(hero, "Petals", 1600, 900, 26, PetalField.Direction.Fall, 14f, 10f, Ui.Hot, Ui.Hex("#d9302a"), DuskRose);
-            Ui.Place(petals, -340, -20, 1600, 900);
-            petals.SetSiblingIndex(hero.Find("HeroBg") != null ? 1 : 0);
             // the dark side behind the menu
             Ui.Grad(p, 0, 0, 620, 900, Ui.A(Ui.Sky3, 0.88f), Color.clear, true, Ui.A(Ui.Sky3, 0.56f));
-            SakuraSprites.Branch(SakuraSprites.Window(p), -26, 868, 430, false, 10f, DuskRose, 2);
         }
-
-        /// <summary>The blossoms by the light of the title's red moon.</summary>
-        static readonly Color DuskRose = Ui.Hex("#ffdcd8");
 
         static CloudBand Cloud(float y, float w, float seconds, float delay, float opacity, bool lit)
         {
@@ -199,9 +187,6 @@ namespace Kage
             h2.rectTransform.sizeDelta = new Vector2(556, 214);
             UiFx.Loop(h2.transform, new UiAnim("hmHill2", 10f).Eased(UiEase.EaseInOut).FromTo(UiProp.X, 10, -10).Repeat(true).Delayed(-4f));
             Ui.Ground2(rt, new float[] { 0, 196, 110, 174, 230, 186, 350, 172, 450, 182, 556, 178 }, 214, Ui.Mix(Ui.Ground, Color.black, 0.62f)).rectTransform.sizeDelta = new Vector2(556, 214);
-            // a branch across the moon, and petals blowing from the right (the wind variant)
-            SakuraSprites.Branch(rt, 574, 72, 158, true, -3f, DuskRose, 3);        // clear of the title, which wraps at 416
-            SakuraSprites.Petals(rt, "Petals", 556, 214, 12, PetalField.Direction.Wind, 14f, 10f, Ui.Hot, Ui.Hex("#d9302a"), DuskRose);
             Ui.Grad(rt, 0, 0, 420, 214, Ui.PanelA(0.92f), Ui.PanelA(0f), true, Ui.PanelA(0.62f));
             HomeKit.Crumb(rt, 36, 24, 420, "Continue", eyebrow);
             var ttl = Ui.Label(rt, title, UiFont.Mincho, 38, Ui.Bone, 36, 54, 380, 100, TextAnchor.UpperLeft, 0, true, 0.95f);

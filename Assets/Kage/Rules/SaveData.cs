@@ -4,7 +4,7 @@ using Newtonsoft.Json.Linq;
 
 namespace Kage.Rules
 {
-    // The save object (ADR-0009): the JS default save, field for field, with the JS JSON names, plus `devMode`.
+    // The save object (ADR-0009) uses the JS JSON names, plus `devMode`.
     // It is a plain object: the rules (GameRules) read and change it, SaveSerializer (SAN-64) turns it into JSON.
     // Fields of out-of-scope features (clues, scenes, story flags, boss fates, New Game+, trials, boss rush) are kept
     // and round-tripped but unused here.
@@ -82,8 +82,6 @@ namespace Kage.Rules
         public Dictionary<string, bool> seenScenes = new Dictionary<string, bool>();
         public Dictionary<string, bool> storyFlags = new Dictionary<string, bool>();
         public Dictionary<string, string> bossFates = new Dictionary<string, string>();
-        public string difficulty = "normal";
-        public bool difficultyPicked;
         public int trialsBest;
         public BossRushBest bossRushBest = new BossRushBest();
         public SaveStats stats = new SaveStats();

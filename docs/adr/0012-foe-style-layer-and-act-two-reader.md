@@ -3,6 +3,8 @@
 - Status: Accepted (2026-12-03, SAN-155). Addendum of 2026-12-25 (SAN-214): [the styles after the sprite run](#addendum-2026-12-25-the-styles-after-the-sprite-run)
 - Affects: SAN-153 (Act II spec), the Act II sub-boss tickets (Tsugumi, Sayo, Utsushi, Kasane) and the Interlude's Young Rem, each of which adds one style
 
+> **2026-12-29** — All fights use [one tuning](../combat-flow.md#2e-boss-tuning). Styles use their authored chances directly. The shared reaction floor is 10 frames.
+
 ## Phase 5 amendment
 
 The [boss difficulty rules](../combat-flow.md#2e-bosses-and-difficulty) supersede the immediate Act II answer below. Observation still records a start immediately. For styles using delayed reads, the AI schedules the decision, rolls success and timing error on `style/read/<FighterId>`, and hands the result to the reader. This keeps extra draws separate from the style's offensive choices. Each jump allows one anti-air attempt. The original timing remains available through the tuning switches.

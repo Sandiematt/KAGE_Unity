@@ -258,13 +258,13 @@ Sub-boss I is the gentlest and sub-boss IV the hardest, and every rung is harder
 
 The Act II road level rounds `0.50 × (0.80 / 0.70)` to two decimal places. The Interlude spar uses 0.50.
 
-`ActTwoSubBossLadder` starts above Shiden (0.90 on Normal) and ends below Akari (1.20). Campaign AI profiles support levels above 1.0. Each difficulty setting adds the same level offset to all six fighters. Effective walk/run speed, damage and health also climb after applying the JS base stats.
+`ActTwoSubBossLadder` starts above Shiden (0.90) and ends below Akari (1.20). Campaign AI profiles support levels above 1.0. All six fighters share one tuning. Add each fighter's skill to the stage level. Effective walk/run speed, damage and health also climb after applying the JS base stats.
 
 | Knob | Tsugumi (I) | Sayo (II) | Utsushi (III) | Kasane (IV) |
 |---|---|---|---|---|
 | Walk/run speed (× JS speed) | 1.56 (→ 1.78) | 1.80 (→ 1.80) | 1.82 (→ 2.00) | 2.02 (→ 2.02) |
 | Runs in beyond | 2.2 m | 2.1 m | 2.0 m | 1.9 m |
-| AI skill (→ Normal level) | +0.20 (→ 1.00) | +0.24 (→ 1.04) | +0.28 (→ 1.08) | +0.32 (→ 1.12) |
+| AI skill (→ AI level) | +0.20 (→ 1.00) | +0.24 (→ 1.04) | +0.28 (→ 1.08) | +0.32 (→ 1.12) |
 | Attack speed P1 / P2 | 1.12 / 1.17 | 1.14 / 1.19 | 1.16 / 1.21 | 1.18 / 1.23 |
 | Damage P1 / P2 (× JS dmg) | 1.46 / 1.64 | 1.48 / 1.66 | 1.41 / 1.64 | 1.86 / 2.08 |
 | Ability cooldowns P1 / P2 | ×0.72 / ×0.62 | ×0.68 / ×0.58 | ×0.64 / ×0.54 | ×0.60 / ×0.50 |
@@ -282,7 +282,7 @@ The Act II styles put more pressure on a predictable approach without shortening
 - Utsushi sweeps repeated attacks and moves back after a knockdown to set up Echo Step.
 - Kasane casts Ledger Chain from a distance and answers close pressure with a short guard and a reap.
 
-The explicit EditMode test `AkariDifficultyTests.Act_II_sub_bosses_sit_between_Act_I_and_Akari` compares 16 seeds for each of four scripted play styles on Normal. Kage enters each stage with the gear earned from earlier clears. The test averages the [danger scores](akari-fans-combat.md#difficulty) across play styles and checks each Act II sub-boss against the highest Act I sub-boss score and Akari.
+The explicit EditMode test `AkariDifficultyTests.Act_II_sub_bosses_sit_between_Act_I_and_Akari` compares 16 seeds for each of four scripted play styles. Kage enters each stage with the gear earned from earlier clears. The test averages the [danger scores](akari-fans-combat.md#difficulty) across play styles and checks each Act II sub-boss against the highest Act I sub-boss score and Akari.
 
 ## 6. Attack patterns (boss strings)
 

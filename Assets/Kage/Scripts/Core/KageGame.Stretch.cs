@@ -64,7 +64,7 @@ namespace Kage
         }
 
         /// <summary>Awake, after Kage is spawned: the rest of the stretch arena. <paramref name="fight"/> still builds the foes the session brings.</summary>
-        void BuildStretch(FightBuilder fight, StretchData data, string difficulty)
+        void BuildStretch(FightBuilder fight, StretchData data)
         {
             mode = Mode.Stretch;
             player.onHit += OnFighterHit;
@@ -80,7 +80,7 @@ namespace Kage
             Fight.Events.Published += OnCombatEvent;
             Fight.Begin();
 
-            Stretch = new StretchSession(Fight, fight, data, player, difficulty: difficulty);
+            Stretch = new StretchSession(Fight, fight, data, player);
             Road.Bind(Stretch);
             Cam.SetBounds(Stretch);
             Cam.lookAhead = 2.0f;

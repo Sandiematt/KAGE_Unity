@@ -19,7 +19,7 @@ namespace Kage
         {
             this.flow = flow;
             Root = Ui.Fill(stage, name);
-            // each screen and overlay batches on its own canvas: a redraw or an animation on one (a focus tween, the title's petals, a
+            // each screen and overlay batches on its own canvas: a redraw or an animation on one (a focus tween, the title's clouds, a
             // pulse) no longer makes the whole flow canvas, every other screen and overlay with it, rebuild its batches
             Root.gameObject.AddComponent<Canvas>();
             Nav = new NavGroup(stage);
@@ -49,6 +49,12 @@ namespace Kage
         protected virtual string FocusAfterBuild(string key) { return key; }
 
         protected abstract void Build();
+
+        /// <summary>
+        /// What the panel shows is always the same, so it is built once and only shown again after that. The controls guide is hundreds of parts, and opening it stopped the menu for a fifth of a
+        /// second each time; now the splash builds it (<see cref="GamePreload"/>).
+        /// </summary>
+        protected virtual bool Keeps { get { return false; } }
 
         /// <summary>True while the panel is built for the moment it opens: entrances (the JS <c>animation: rise</c>) play only then, not on every redraw.</summary>
         protected bool Fresh { get; private set; }
@@ -115,6 +121,7 @@ namespace Kage
         public void Rebuild(string focusKey = null)
         {
             if (focusKey == null && Nav.Focus != null) focusKey = Nav.Focus.key;
+            if (Keeps && Root.childCount > 0) { Nav.SetFocus(FocusAfterBuild(focusKey)); return; }
             for (int i = Root.childCount - 1; i >= 0; i--)
             {
                 var child = Root.GetChild(i).gameObject;

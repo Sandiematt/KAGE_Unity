@@ -202,9 +202,6 @@ namespace Kage
         public int Mash => Reader.Mash;
         /// <summary>The foe's boss phase index (0 without phases).</summary>
         public int Phase { get; private set; }
-        /// <summary>The fight's difficulty as a factor on a style's chances (<see cref="BossTuning.Mode.styleMul"/>: 0.74 on Easy, 1 on Normal, up to 1.15).
-        /// The AI applies it to each rule's own chance; a roll a style makes inside a rule's test multiplies it in itself.</summary>
-        public float Edge { get; internal set; } = 1f;
         /// <summary>The shared Act II reader watching Kage for this foe.</summary>
         public ActTwoReader Reader { get; private set; }
 

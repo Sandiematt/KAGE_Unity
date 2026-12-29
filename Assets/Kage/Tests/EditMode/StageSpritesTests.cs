@@ -478,6 +478,21 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void The_loading_bars_share_grows_with_every_set_that_is_in()
+        {
+            var sprites = new StageSprites(Load, budgetBytes: 1000) { EstimateBytesOverride = id => id == "raikon" ? 300 : 100 };
+            float before = sprites.StageProgress("act1.boss");
+            Assert.AreEqual(0f, before);
+            sprites.RequestAsync("raikon");
+            while (!sprites.StepAll("raikon", 1.0)) { }
+            float his = sprites.StageProgress("act1.boss");
+            Assert.That(his, Is.InRange(0.5f, 0.95f), "the largest set is most of the way");
+            var reads = sprites.Prefetch("act1.boss");
+            while (reads.MoveNext()) { }
+            Assert.AreEqual(1f, sprites.StageProgress("act1.boss"), 1e-4f);
+        }
+
+        [Test]
         public void Background_preloader_respects_priority_budget_and_reprioritisation()
         {
             const long Unit = 100;

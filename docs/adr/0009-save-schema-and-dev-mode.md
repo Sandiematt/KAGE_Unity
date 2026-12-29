@@ -3,6 +3,8 @@
 - Status: Accepted (2026-11-17, SAN-111)
 - Affects: SAN-62, SAN-64 (builds it), SAN-67, SAN-73, SAN-84, SAN-90, SAN-109
 
+> **2026-12-29** — The save stays at version 2. Loading drops the retired `difficulty` and `difficultyPicked` keys while preserving progress and other extension data. All fights use one tuning.
+
 ## Context
 
 The spec says: the JS save schema as JSON in the persistent data path; a fresh save starts with Kagetsu, the starter helmet and the starter armour at level 1; dev mode is a **save-level flag**, on by default for now, that unlocks every stage, owns every weapon, helmet and armour and gives enough coins; turning it off starts the real JS economy **from a fresh save**.

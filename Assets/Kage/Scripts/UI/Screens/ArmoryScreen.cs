@@ -93,7 +93,12 @@ namespace Kage
                 Tiles(v, save);
             }
             Header(v);
-            if (world != null) Fighters(world, v, save);
+            if (world != null)
+            {
+                Fighters(world, v, save);
+                // the row of ten takes a moment to stand up, and a weapon's sheet one to be read
+                if (!world.Settled) LoadingBar.Build(Root, armor ? 560f : 300f, armor ? 470f : 610f, armor ? 480f : 360f).Follow(() => world == null || world.Settled ? 1f : world.Progress);
+            }
             if (back != null) SetLayer(back, 0);
         }
 

@@ -15,7 +15,7 @@ Her pauses deceive. Her sword doesn't.
 
 So her idle, Slow Hand's wait and the first frames of every draw may look alike, and should. What must never happen is a click with no cut 18 frames later, or a draw without a click. Draw the thumb and the sliver of steel big enough to see at game size.
 
-18 frames of a move are 15.5 frames of the fight in her first phase and 14.8 in the second (a quarter of a second), on Normal.
+18 frames of a move are 15.5 frames of the fight in her first phase and 14.8 in the second (a quarter of a second).
 
 ## How to read the tables
 
@@ -203,7 +203,7 @@ A beat of a move is the cue `VFX_Kage_<id with _ for .>_<beat>`, such as `VFX_Ka
 
 ## The rules, counted
 
-Frames of the fight on Normal: Quiet Hand at 1.14 (1.163 before the first blow, a sub-boss's windup), Second Hand at 1.19 (1.214).
+Fight frames at each phase speed. Quiet Hand at 1.14 (1.163 before the first blow, a sub-boss's windup), Second Hand at 1.19 (1.214).
 
 | Move | First blow after | Each next blow after the last one ended | Open at the end |
 | --- | --- | --- | --- |

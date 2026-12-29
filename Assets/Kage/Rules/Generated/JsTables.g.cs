@@ -2412,50 +2412,6 @@ namespace Kage.Rules
             }
         };
 
-        public static readonly JsDifficulty[] Difficulties = new JsDifficulty[]
-        {
-            new JsDifficulty
-            {
-                Id = "easy",
-                Hp = 0.7,
-                Dmg = 0.6,
-                BossHp = 0.75,
-                BossDmg = 0.65,
-                Windup = 1.35,
-                Recovery = 1.3
-            },
-            new JsDifficulty
-            {
-                Id = "normal",
-                Hp = 1,
-                Dmg = 1,
-                BossHp = 1,
-                BossDmg = 1,
-                Windup = 1,
-                Recovery = 1
-            },
-            new JsDifficulty
-            {
-                Id = "hard",
-                Hp = 1.3,
-                Dmg = 1.25,
-                BossHp = 1.25,
-                BossDmg = 1.2,
-                Windup = 0.85,
-                Recovery = 0.8
-            },
-            new JsDifficulty
-            {
-                Id = "impossible",
-                Hp = 1.6,
-                Dmg = 1.5,
-                BossHp = 1.5,
-                BossDmg = 1.4,
-                Windup = 0.72,
-                Recovery = 0.65
-            }
-        };
-
         public static readonly JsFightStyle[] FightStyles = new JsFightStyle[]
         {
             new JsFightStyle

@@ -17,7 +17,7 @@ namespace Kage.Tests
         const string Id = "raikon";
         const float Px = 1f / 115f;      // metres per JS pixel (ADR-0010)
         const float Scale = 1.24f;       // his JS build scale
-        const double Tell = 0.93;        // JS ai.p.windup for a boss on Normal: Normal 1 x the boss role's 0.93
+        const double Tell = 0.93;        // JS ai.p.windup for the boss role
 
         static CharacterDef Def() => CharacterCatalog.Get(Id);
 
@@ -221,7 +221,7 @@ namespace Kage.Tests
         {
             var m = Ability("thunderSwing").move;
             int w = F(0.66 * Tell);
-            Assert.AreEqual(37, w, "0.66 x Normal 1 x the boss role's 0.93");
+            Assert.AreEqual(37, w, "0.66 x the boss role's 0.93");
             var cut = m.hits.Single();
             Assert.AreEqual(w, cut.from, "released after the wind-up");
             Assert.AreEqual(w + F(0.6), m.total, "the wind-up + the JS 0.6 s");

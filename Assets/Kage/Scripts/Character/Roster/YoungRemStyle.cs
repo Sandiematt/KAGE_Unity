@@ -107,14 +107,14 @@ namespace Kage
             {
                 // without a sword he would rather not be there than stop it
                 if (!v.Self.Grounded || v.Self.state == FState.Land || v.Distance > 1.7f || blow == null || blow.hits.Count == 0) return BlowRead.Pass;
-                if (!v.OwnCornered && v.Chance((v.OwnPosture > .6f ? .5f : .3f) * v.Edge)) return BlowRead.Dodge;
-                if (v.Chance(.3f * v.Edge)) return BlowRead.Parry;
+                if (!v.OwnCornered && v.Chance(v.OwnPosture > .6f ? .5f : .3f)) return BlowRead.Dodge;
+                if (v.Chance(.3f)) return BlowRead.Parry;
                 return v.Chance(.42f) ? BlowRead.Guard : BlowRead.Pass;
             }
             if (v.Self == null || !v.Self.Grounded || v.Self.state == FState.Land ||
                 v.Distance > 1.8f || blow == null || blow.hits.Count == 0 || !blow.hits[0].sword) return BlowRead.Pass;
             if (v.OwnPosture > .7f && !v.OwnCornered && v.Chance(.55f)) return BlowRead.Dodge;
-            if (v.Chance(.58f * v.Edge)) return BlowRead.Parry;
+            if (v.Chance(.58f)) return BlowRead.Parry;
             return v.Chance(.48f) ? BlowRead.Guard : BlowRead.Pass;
         }
 

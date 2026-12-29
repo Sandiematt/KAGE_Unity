@@ -182,7 +182,7 @@ namespace Kage
             var camera = PresentsCombat && ctx != null ? ctx.Camera : null;
             if (camera == null || camera.cam == null) return;
             _artCamera = camera;
-            camera.Take(this, new Vector2(camera.ClampX(x, size * Mathf.Max(.5f, camera.cam.aspect)), y), size, pace);
+            camera.Take(this, new Vector2(camera.ClampX(x, size * CameraRig.PullBack * Mathf.Max(.5f, camera.cam.aspect)), y), size, pace);
         }
 
         /// <summary>The world runs again, if this art holds it.</summary>

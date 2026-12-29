@@ -216,7 +216,7 @@ namespace Kage.Tests
                 var b = new FightBuilder(root.transform, 1700 + seed, manualClock: true);
                 b.AddGround();
                 var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, player);
-                var foes = ids.Select(id => b.Spawn(CharacterCatalog.Get(id), 1, new AIInputSource { level = level, difficulty = "normal", chapter = chapter })).ToList();
+                var foes = ids.Select(id => b.Spawn(CharacterCatalog.Get(id), 1, new AIInputSource { level = level, chapter = chapter })).ToList();
                 var ctx = b.Build();
                 ctx.Begin();
                 kage.ResetForRound(ids.Length > 1 ? 0f : -apart / 2f, 1f); kage.BeginFight();

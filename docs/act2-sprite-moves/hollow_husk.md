@@ -25,7 +25,7 @@ Exposures 6 and 7 of `husk.barge` stay 4 frames for the Clutch where Dead Weight
 
 ## Its plans
 
-Asked from the top. `E`: on any free frame; the ones about a missed or a light blow roll once for each blow of his. The others: where it decides. Chances are Normal's.
+Asked from the top. `E`: on any free frame; the ones about a missed or a light blow roll once for each blow of his. The others: where it decides.
 
 | When | Range, m | What it does | Chance | Rest, frames | The answer |
 |---|---|---|---|---|---|

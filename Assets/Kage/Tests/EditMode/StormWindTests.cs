@@ -50,36 +50,52 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void His_clips_that_go_there_and_back_are_told_from_the_ones_that_go_round()
+        public void He_drifts_through_his_standing_drawings_softly_and_never_twice_alike()
         {
-            Assert.IsTrue(RaikonCloth.BackAndForth(new SpriteClip { drawings = new[] { 0, 1, 2, 3, 2, 1 } }));
-            Assert.IsFalse(RaikonCloth.BackAndForth(new SpriteClip { drawings = new[] { 0, 1, 2, 3, 4, 5 } }));
-        }
-
-        [Test]
-        public void He_never_breathes_twice_alike_and_never_skips_a_drawing()
-        {
-            var go = new GameObject("Raikon's breath");
+            var go = new GameObject("Raikon's drift");
             try
             {
                 var cloth = go.AddComponent<RaikonCloth>();
+                // there and back, and some drawings only on one of the ways, as his thinned sheets have them
                 var there = Enumerable.Range(0, 61);
-                var clip = new SpriteClip { loop = true, fps = 12, frameCount = 32, drawings = there.Concat(Enumerable.Range(1, 59).Reverse()).ToArray() };
-                Assert.AreEqual(0f, cloth.Idle(clip, 0f), 0.35f, "from the first drawing, as he always stood");
-                var turns = new List<float>();
-                float last = cloth.Idle(clip, 1f / 60f), way = 1f;
-                for (int i = 2; i < 60 * 60; i++)
+                var clip = new SpriteClip
                 {
-                    float at = cloth.Idle(clip, i / 60f);
-                    Assert.That(at, Is.InRange(0f, 16f), "on the way there: the way back is the same drawings");
-                    Assert.Less(Mathf.Abs(at - last), 0.8f, "at most three of his 45 drawings a second at once");
-                    if (Mathf.Abs(at - last) > 1e-4f && Mathf.Sign(at - last) != way) { turns.Add(last); way = -way; }
-                    last = at;
+                    loop = true, fps = 12, frameCount = 32,
+                    drawings = there.Select(i => i % 5 == 3 ? i - 1 : i).Concat(Enumerable.Range(1, 59).Reverse().Select(i => i % 5 == 1 ? i + 1 : i)).ToArray(),
+                };
+                float at = cloth.Idle(clip, 0f);
+                Assert.AreEqual(0, clip.At(at), "from the first drawing, as he always stood");
+                Assert.AreEqual(0f, cloth.Drift, 1e-4f);
+                var path = new List<float>();
+                float last = 0f, pace = 0f;
+                for (int i = 1; i < 60 * 60; i++)
+                {
+                    at = cloth.Idle(clip, i / 60f);
+                    int image = clip.At(at);
+                    Assert.AreEqual(cloth.Drift * 60f, image + cloth.Between, 0.01f, "the drawing on show and the way to the next say where he is");
+                    float now = (cloth.Drift - last) * 60f;
+                    Assert.Less(Mathf.Abs(now), 0.9f, "never a whole drawing in one frame");
+                    Assert.Less(Mathf.Abs(now - pace), 0.05f, "he never stops or turns round at once");
+                    (last, pace) = (cloth.Drift, now);
+                    if (i % 6 == 0) path.Add(cloth.Drift);
                 }
-                Assert.Greater(turns.Count, 20, "he does breathe");
-                Assert.Greater(turns.Select(t => Mathf.Round(t * 4f)).Distinct().Count(), 5, "and turns round at different drawings");
+                Assert.Greater(path.Max() - path.Min(), 0.8f, "he goes through nearly all of them");
+                for (int lag = 20; lag < 300; lag++) Assert.Less(Likeness(path, lag), 0.6f, $"the same again after {lag * 0.1f} s");
             }
             finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void His_maps_fit_his_sheets()
+        {
+            var set = SpriteRoster.Get(Raikon.Id);
+            foreach (string id in new[] { "Idle", "Idle@storm" })
+            {
+                var flow = RaikonIdleFlow.Of(id, set.Clips[id].images.Length);
+                Assert.IsNotNull(flow, $"{id}: run Tools/kage_combat/idle_flow.py");
+                Assert.AreEqual((0f, 1f), (flow.times[0], flow.times[^1]));
+                for (int i = 1; i < flow.times.Length; i++) Assert.Greater(flow.times[i], flow.times[i - 1], "the drawings lie on the sheet in the order they were drawn");
+            }
         }
 
         [Test]

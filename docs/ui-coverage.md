@@ -18,7 +18,7 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | --- | --- | --- | --- |
 | Opening splash: moon scene fading up, K-A-G-E written stroke by stroke, slashes, final cut, subtitle, tagline, pulsing prompt | `65-splash.js` `Splash` | `SplashPanel`, `SplashTimeline` | ported now |
 | Boot overlay: any key, click or button opens the title (fade .5 s) | `70-ui.js` `UIManager.init` (`start`), `index.html` `#boot` | `SplashPanel.Dismiss`, `GameFlow.Update` | ported now |
-| No loading screen in the JS | none | `GamePreload`, `SplashPanel.BeginLoad`, `GameFlow.BuildUnderStroke` | Unity only: the splash's bar loads everything before the prompt shows; later screens build their world under the plain ink wipe, with no loading card |
+| No loading screen in the JS | none | `GamePreload`, `SplashPanel.BeginLoad`, `GameFlow.ChangeUnderInk`, `LoadingScreen`, `LoadingBar` | Unity only: the splash's bar loads what every session needs before the prompt shows. Later the ink covers the old screen at once, and a screen that needs a world has a loading bar on the ink while it is read and built (the owner, 2026-12-29). The Armory's row and the pictures in the map's cards have a small bar in their place |
 | Ink wipe between screens (brush stroke in .225 s, swap at 235 ms, out .225 s) | `70-ui.js` `UIManager.go`, `styles.css` `#wipe` | `ScreenWipe`, `UiWipe`, `GameFlow.Sync` | ported now |
 | Toasts (drop in with a pop, stay 2.6 s, slip away) | `70-ui.js` `UIManager.toast`, `#toasts` | `ToastLayer`, `FlowController.Toasted` | ported now |
 | Overlay card pop (`cardIn2`) | `styles.css` `.ov-card` | `OverlayKit.Card` | ported now |
@@ -27,7 +27,7 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | Gold and ghost buttons (overlays): hover, sheen, press dip | `styles.css` `.btn-primary`, `.btn-ghost` | `UiParts.Plate`, `ButtonSheen` | ported now (hover tween, sheen, press) |
 | Segmented control | `wonder.css` `.w-seg` | `UiParts.Seg` | ported |
 | Keyboard, gamepad and mouse menu navigation (arrows, Enter, Esc, Q/E) | `70-ui.js` `UIManager.onKey`, `onPad` | `NavGroup`, `MenuInput`, `GameFlow.Send` | ported |
-| Drifting sakura petals, drifting clouds | `70-ui.js` `wPetals`, `wClouds`; `wonder.css` `.w-petals`, `.w-cloud` | `PetalField`, `UiPetalView`, `UiCloudView` | ported now. Changed after the port (2026-12-29, the owner): with their pictures the petals are `SakuraPetals` on a `SakuraDrift`, and cherry branches frame the title, the settings and the campaign (`SakuraSprites`); `UiPetalView` is what is left without them |
+| Drifting sakura petals, drifting clouds | `70-ui.js` `wPetals`, `wClouds`; `wonder.css` `.w-petals`, `.w-cloud` | `PetalField`, `UiPetalView`, `UiCloudView` | ported now. Changed after the port (2026-12-29, the owner): with their pictures the petals are `SakuraPetals` on a `SakuraDrift`, and they are on Act II's campaign map alone (`SakuraSprites`): the title, the menus and the other maps have no blossoms (the owner); `UiPetalView` is what is left without them |
 | Swaying maple leaves | `70-ui.js` `wLeaves`; `wonder.css` `.w-leaves` | `ArmoryScreen.Leaves` | ported now |
 | Act palettes and the ink bloom between acts | `71-theme.js` `ActTheme` | none (`Ui` holds the crimson palette) | not ported: the JS pins every screen to Raikon's crimson (`MENU_THEME_PIN`), so the bloom and the other palettes never show |
 | Canvas title scene (parallax key art, embers, scarf) | `55-title.js` `TitleScene` | none | not ported: dead code in the JS; `Game.setScene('title')` is never called, the Wonder home screen replaced it |
@@ -40,14 +40,14 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | --- | --- | --- | --- |
 | Sky, hills, castle with glowing windows, lake and trees | `70-ui.js` `renderTitle` (`.w-bd`) | `TitleScreen.Backdrop` | ported; castle windows and the sun's glow breathe (`wGlow`): ported now |
 | Painted hero and the red moon behind him | `renderTitle` (`.hm-hero`, `.hm-moon`) | `TitleScreen.Backdrop` | ported; the hero fades in (.9 s) and the moon breathes (6 s): ported now |
-| Drifting clouds far and near, falling petals | `renderTitle` (`wClouds`, `wPetals`) | `TitleScreen.Backdrop` | ported now |
+| Drifting clouds far and near | `renderTitle` (`wClouds`, `wPetals`) | `TitleScreen.Backdrop` | ported now |
 | Kage wordmark and subtitle | `renderTitle` (`.hm-brand`) | `TitleScreen` | ported; rises in (.8 s): ported now |
 | Seal, name, level, experience bar | `renderTitle` (`.hm-top`) | `TitleScreen` | ported |
 | Coin and jade pills | `wPills` | `UiParts.Pills` | ported |
 | Codex button (controls guide) | `renderTitle` (`data-a="help"`) | `TitleScreen.CodexButton` | ported now |
 | Menu rows Home, Campaign, Armory, Settings: wedge grows on hover, label slides, rows rise in turn | `renderTitle` (`.hm-row`) | `TitleScreen.Row` | ported; hover tween and the staggered rise: ported now (the rows carry kanji in place of the JS SVG icons). Changed after the port (2026-12-02): Home reads Play, and only the focused row is lit |
 | Menu rows Echo Trials and Boss Rush | `renderTitle` | none | not ported: Echo Trials and Boss Rush are out of scope in the Act I spec (they need the echoes of later bosses) |
-| Continue card: scene, hills, petals, text, play button | `renderTitle` (`.hm-cont`) | `TitleScreen.ContinueCard` | ported; hills slide, moon and play button breathe, petals blow past, hover lift, rise: ported now |
+| Continue card: scene, hills, text, play button | `renderTitle` (`.hm-cont`) | `TitleScreen.ContinueCard` | ported; hills slide, moon and play button breathe, hover lift, rise: ported now |
 | Mode tile Armory | `renderTitle` (`.hm-tile`) | `TitleScreen.ArmoryTile` | ported; rise and hover lift: ported now |
 | Mode tiles Echo Trials and Boss Rush | `renderTitle` | none | not ported: out of scope, as the rows |
 | Utility diamonds: Records, Trophies, Profile, sound toggle | `renderTitle` (`.hm-util`) | `TitleScreen.Utilities` | ported now. Added after the port (2026-12-02): the focused diamond turns crimson and shows its name over it; the speaker mutes effects, music and voices together |
@@ -129,7 +129,7 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | --- | --- | --- | --- |
 | Backdrop: sunset over the torii, swaying leaves | `renderSettings` (`.w-bd`) | `SettingsScreen` | ported; leaves added: ported now |
 | Panel with the Feel & Sound rows (shake, flashing, sound, music) | `renderSettings` (`.sg-panel`) | `SettingsScreen` | ported; the panel rises (.5 s): ported now. Reworked after the port (2026-12-02): Audio (effects, music and voices as volume sliders), Comfort (shake, flashing) and Development, built by `SettingsRows`, which the pause menu shares; left and right change the focused row; every setting is applied by `GameFlow.ApplySettings` |
-| Challenge row (difficulty) and the new-game mode picker | `settingsRows`, `openModePicker` | none (a Dev Mode row stands in) | not ported: difficulties other than Normal are out of scope; the JS row is replaced by the dev-mode switch (ADR-0009) |
+| Challenge row and new-game picker | `settingsRows`, `openModePicker` | none | All fights share one tuning. The Development section contains only Dev Mode. |
 | Touch controls and touch stick rows | `renderSettings` | none | not ported: touch is out of scope |
 | New Game+ card | `renderSettings` (`.sg-ng`) | none | not ported: New Game+ is out of scope |
 | Help card: controls guide | `renderSettings` (`.sg-help`) | `SettingsScreen` | ported; rises after .16 s: ported now |
@@ -146,7 +146,6 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | Records (duels won, defeats, bosses broken, flawless wins, cycle, experience) | `openProfile` | `RecordsOverlay` | ported now. Changed after the port (2026-12-02): Stages cleared and Weapons owned stand in for Echo Trials and the New Game+ cycle, which this game does not have |
 | Trophies (fallen foes) | `openTrophies` | `TrophiesOverlay` | ported now |
 | Profile (level, experience, gear, health, Open Armory) | `openLoadout` | `ProfileOverlay` | ported now (the gear drawn in a row; the JS draws Kage himself in a canvas) |
-| Mode picker (new game difficulty) | `openModePicker` | none | not ported: difficulties other than Normal are out of scope |
 | Story player: dialogue panel with portrait medallion and typewriter text, skip button, video placeholder card, full-screen illustrations | `68-story.js` `StoryPlayer`, `52-story-art.js`, `12-scenes.js` | none | not ported: the Act I spec leaves the story out (scenes, dialogue, the story player); it is a ticket of its own (the scene tables, 926 lines of canvas illustrations and the stage hooks) |
 
 ## Fight HUD (SAN-108)

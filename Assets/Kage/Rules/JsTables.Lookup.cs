@@ -12,7 +12,6 @@ namespace Kage.Rules
         static Dictionary<string, JsMove> moveById;
         static Dictionary<string, JsProjectile> projectileById;
         static Dictionary<string, JsAiRole> aiRoleById;
-        static Dictionary<string, JsDifficulty> difficultyById;
         static Dictionary<string, JsFightStyle> fightStyleById;
         static Dictionary<string, JsTier> tierById;
 
@@ -146,13 +145,6 @@ namespace Kage.Rules
         {
             if (aiRoleById == null) aiRoleById = Index(AiRoles, r => r.Id);
             return Find(aiRoleById, id);
-        }
-
-        /// <summary>The difficulty mode with this id (<c>easy</c>, <c>normal</c>, <c>hard</c>, <c>impossible</c>), or null.</summary>
-        public static JsDifficulty Difficulty(string id)
-        {
-            if (difficultyById == null) difficultyById = Index(Difficulties, d => d.Id);
-            return Find(difficultyById, id);
         }
 
         /// <summary>The fighting style of the foe with this id (the exported foes that have one), or null.</summary>

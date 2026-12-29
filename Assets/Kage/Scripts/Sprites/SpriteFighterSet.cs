@@ -120,6 +120,9 @@ namespace Kage.CombatLab
         // In the Editor a slice can be loaded while its sheet is still on disk.
         public bool AllSheetsRead => _clips != null && _idleRead && _nextSlice >= Slices.Length && (depths == null || _nextDepth >= depths.Length);
 
+        /// <summary>The share of its sheets that are in, 0 to 1.</summary>
+        internal float SheetsShare => AllSheetsRead ? 1f : _clips == null ? 0f : (_nextSlice + _nextDepth) / (float)Mathf.Max(1, Slices.Length + (depths?.Length ?? 0));
+
         /// <summary>
         /// Reads one sheet needed to display <see cref="SpriteClips.Idle"/> (colour first, then its depth sheet).
         /// Returns false once Idle is completely resident and ready to draw.

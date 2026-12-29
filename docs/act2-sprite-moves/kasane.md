@@ -192,7 +192,7 @@ His wind and the first effect of the phase (`SubBossAura.EnterKasane`) come with
 
 ## The rules, against these frames
 
-Real frames are at his speed on Normal, 60 a second.
+Real frames account for his speed at 60 frames per second.
 
 | Rule | Shortest in phase 1 | Shortest in phase 2 |
 | --- | --- | --- |

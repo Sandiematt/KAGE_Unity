@@ -97,7 +97,7 @@ namespace Kage
             float parry = lvl == HitLevel.Unblockable ? 0f : ParryChance(self, m, false), guard = Rate(profile.guardRate), dodge = profile.dodgeRate;
             if (SpamStage > 0 && Style?.StepsAside != true) guard = Mathf.Max(guard, t.spamGuard * oneButtonGuard);
             if (lvl == HitLevel.Unblockable || m.isThrow) { parry = guard = 0f; dodge += t.unblockableDodgeBonus; }
-            int age = Scaled ? _polls - _attackSeenAt : opp.moveFrame;
+            int age = UsesRole ? _polls - _attackSeenAt : opp.moveFrame;
             int wait = Mathf.Max(0, ReactFrames() - age);
             float r = R();
             bool covering = _guardFrames > 0 && lvl != HitLevel.Unblockable;
@@ -132,7 +132,7 @@ namespace Kage
             else if (SharedPresses && dist < t.closeReach + t.tradeMargin && R() < Aggression(self) * t.tradeChance * attackRate)
             {
                 _plan.Clear(); _curLeft = 0;
-                if (Scaled && wait > 0) Enqueue(wait, 0, 0, Btn.None);
+                if (UsesRole && wait > 0) Enqueue(wait, 0, 0, Btn.None);
                 Enqueue(2, 0, 0, Btn.P);                                // trade with a quick punch
                 _comboLeft = 0;
             }
@@ -198,7 +198,7 @@ namespace Kage
         {
             if (!_stance || (_parryTry && !PerWindow) || !NextBlow(self, opp, dist, out int ahead, out var lvl)) return;
             var m = opp.move;
-            if (Scaled && _polls - _attackSeenAt < ReactionFloor) return;
+            if (UsesRole && _polls - _attackSeenAt < ReactionFloor) return;
             _decidedFor = m;
             bool parry = lvl != HitLevel.Unblockable && !m.isThrow && R() < ParryChance(self, m, true);
             if (!PerWindow && !parry) return;
@@ -360,7 +360,7 @@ namespace Kage
 
             // Anticipate pressure between attacks. A defensive foe cannot react to a jab inside the floor.
             // Against a Kage who does nothing he only shows it, and never for long: he used to stand behind it for ten seconds.
-            if (Scaled && p.id == "defensive" && !presses && !opp.InAttackMove && dist <= t.lungeRange && self.PostureFill < t.patternPosture)
+            if (UsesRole && p.id == "defensive" && !presses && !opp.InAttackMove && dist <= t.lungeRange && self.PostureFill < t.patternPosture)
             {
                 bool calm = Eager && !Threatened;
                 if (R() < Rate(p.guardRate + parryRate) * (calm ? t.calmGuard : 1f))

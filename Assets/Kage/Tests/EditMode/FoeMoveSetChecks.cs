@@ -177,7 +177,7 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------------------------------------- one move
         static int Floor(HitWindow blow) => blow.level is HitLevel.Overhead or HitLevel.Unblockable || blow.unguardable
-            ? Tuning.Get<AiTuning>().overheadTell : BossTuning.Current.modes.First(m => m.id == "normal").reactionFloor;
+            ? Tuning.Get<AiTuning>().overheadTell : BossTuning.Current.reactionFloor;
 
         static void Play(Ring ring, MoveDef move, List<HashSet<MoveDef>> phases, List<(string, FoeCheck, string)> found, List<string> lines)
         {

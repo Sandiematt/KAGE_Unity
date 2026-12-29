@@ -218,7 +218,7 @@ namespace Kage
             Player = fight.Spawn(Kind == StageWorldKind.Spar ? YoungKage.Def() : KageCharacter.Def(save), 0, new PlayerInputSource());
             if (!road)
             {
-                Foe = fight.Spawn(foeDef, 1, new AIInputSource { level = foeLevel, difficulty = save.difficulty });
+                Foe = fight.Spawn(foeDef, 1, new AIInputSource { level = foeLevel });
                 if (Kind == StageWorldKind.Spar)
                     Player.rig.wind = Foe.rig.wind = YoungPartSet.DojoDraft;
                 Player.onKO += OnKO;
@@ -246,7 +246,7 @@ namespace Kage
             if (road)
             {
                 _stats = new FightStatsRecorder(Fight.Events, Player, stretch: true);
-                Stretch = new StretchSession(Fight, fight, roadData, Player, foeLevel: foeLevel, difficulty: save.difficulty);
+                Stretch = new StretchSession(Fight, fight, roadData, Player, foeLevel: foeLevel);
                 Road.Bind(Stretch);
                 Stretch.GateChanged += (i, closed) => _bystanders.OnGate((float)Stretch.Data.Encounters[i].Gate, closed);
                 Cam.SetBounds(Stretch);
@@ -301,6 +301,40 @@ namespace Kage
             // the foe's fight lines (SAN-140): listening from now, the start line said when play begins (after the before-scene)
             if (Foe != null) Lines = new FightLines(Fight, Foe, script);
             Hud.SetFightLineSpeakers(_portraits, script);
+        }
+
+        bool _warm;
+
+        /// <summary>
+        /// Makes what the fight would otherwise make in the middle of play, one piece a step, while the loading bar is up (<see cref="GameFlow"/>): the portraits of everybody who speaks in this
+        /// stage's scenes and fight lines. Each is a studio with a fighter of its own, built for one picture. Without this they are made as each one first speaks.
+        /// </summary>
+        public System.Collections.IEnumerator WarmUp()
+        {
+            if (_warm || _portraits == null) yield break;
+            _warm = true;
+            foreach (string id in Speakers())
+            {
+                try { _portraits.Get(id); }
+                catch (Exception e) { Debug.LogException(e); }
+                yield return null;
+            }
+        }
+
+        /// <summary>Who speaks in the scenes this visit still plays, and the foe if he has fight lines.</summary>
+        List<string> Speakers()
+        {
+            var found = new List<string>();
+            StoryScript script;
+            try { script = StoryScripts.Main; }
+            catch (FormatException) { return found; }           // said when the story was built
+            void Add(string id) { if (!string.IsNullOrEmpty(id) && !found.Contains(id)) found.Add(id); }
+            foreach (var scene in script.scenes)
+                if (scene != null && scene.stage == StageId && Story.Plays(scene))
+                    foreach (var step in scene.steps)
+                        if (step != null && step.kind != StoryStepKind.Cue) Add(step.speaker);
+            if (Foe != null && Array.Exists(script.fightLines, l => l != null && l.speaker == Foe.CharacterId)) Add(Foe.CharacterId);
+            return found;
         }
 
         /// <summary>The boss fight's fight lines (null on a road).</summary>
@@ -736,11 +770,10 @@ namespace Kage
             if (Foe != null) { float fx = Foe.rig.Bone(B.Hips).position.x; lo = Mathf.Min(lo, fx); hi = Mathf.Max(hi, fx); }
             lo -= ResultsBodyHalf; hi += ResultsBodyHalf;
             float size = Mathf.Max(2.2f, (hi - lo) * 900f / (2f * (ResultsFreePx - 40f)));
-            float perUnit = 900f / (2f * size);
+            float perUnit = 900f / (2f * size * CameraRig.PullBack);
             float centerX = (lo + hi) * 0.5f + (800f - ResultsFreePx * 0.5f) / perUnit;
             Cam.useOverride = true;
-            Cam.overrideSize = size;
-            Cam.overrideCenter = new Vector2(centerX, size - 0.75f);
+            (Cam.overrideCenter, Cam.overrideSize) = CameraRig.Back(new Vector2(centerX, size - 0.75f), size);
         }
 
         /// <summary>The results screen's free width for the fighters (its column and wash take the rest) and half a fighter's width with his blade, in metres.</summary>
@@ -791,8 +824,7 @@ namespace Kage
         void SetTableauCamera()
         {
             Cam.useOverride = true;
-            Cam.overrideSize = 2.2f;
-            Cam.overrideCenter = new Vector2(Kind == StageWorldKind.Road ? Player.Pos.x + 1.25f : 0f, 1.45f);
+            (Cam.overrideCenter, Cam.overrideSize) = CameraRig.Back(new Vector2(Kind == StageWorldKind.Road ? Player.Pos.x + 1.25f : 0f, 1.45f), 2.2f);
         }
 
         void BuildVolume()

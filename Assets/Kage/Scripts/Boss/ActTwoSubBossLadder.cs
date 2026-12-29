@@ -2,7 +2,7 @@ namespace Kage
 {
     /// <summary>
     /// The four Act II sub-boss rungs (SAN-162, docs/act1-subbosses-vfx.md §5). Skill is added to the Act II stage's 0.8,
-    /// so Normal AI levels sit between Shiden (0.90) and Akari (1.20). Keep the move tells and the openings after a miss.
+    /// so AI levels sit between Shiden (0.90) and Akari (1.20). Keep the move tells and the openings after a miss.
     /// Phase 2 deals a tenth more since 2026-12-29: the close-range strings took time from its heaviest blows, and it has to stay the wilder phase.
     /// </summary>
     public static class ActTwoSubBossLadder

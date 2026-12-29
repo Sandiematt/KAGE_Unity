@@ -165,7 +165,7 @@ namespace Kage.Tests
         [Test]
         public void Original_reader_An_Act_II_Shade_learns_the_cut_Kage_repeats_and_parries_it()
         {
-            BossDifficultyTests.UseOriginalReader();
+            BossTuningTests.UseOriginalReader();
             // it knows a cut from the third time on (EchoShadeStyle.Knows), it is out of reach of some of the others, and it turns seven in ten aside:
             // about two in each of these fights, and one in six in Act I's
             int actTwo = 0, actOne = 0;

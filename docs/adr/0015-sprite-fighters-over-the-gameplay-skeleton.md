@@ -27,6 +27,8 @@ A **sprite set** replaces only the drawing. The fighter still builds its rig: th
 
 - Kage's falls go the way the skeleton does, over backwards, and his drawn hips follow the body's arc (2026-12-24). A picture stands on its lowest part, so in the air it is placed by its hips instead.
 
+- Standing still, the picture is bent in the shader at the screen's own rate (2026-12-29). Kage holds one drawing and breathes, and Raikon drifts through his with pictures made in between. The points of a drawing stay where the sheet has them, so what is seen may lie up to three pixels of the sheet from them ([README](../../Tools/kage_combat/README.md#standing-still)).
+
 Rejected:
 
 - **Hit shapes read from the sheets.** Every combat system and test reads the skeleton, and a character would hit differently depending on how it is drawn.

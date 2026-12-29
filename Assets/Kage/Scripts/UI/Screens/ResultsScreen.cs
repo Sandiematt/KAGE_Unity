@@ -203,7 +203,7 @@ namespace Kage
             probe.gameObject.SetActive(false);
             if (Application.isPlaying) Object.Destroy(probe.gameObject); else Object.DestroyImmediate(probe.gameObject);
             float h = textY + th + TipPad + 4f;
-            // a small home panel: the crimson card with its hills and petals, no moon (the text runs the whole width)
+            // a small home panel: the crimson card with its hills, no moon (the text runs the whole width)
             var card = HomeKit.Panel(Root, ColX, y, ColW, h, false, true, "TipCard", moon: false);
             Enter(card, UiAnims.WRise(.5f, .5f));
             Ui.Diamond(card, TipPad + 5, TipPad + 11, 7, Ui.Gold, Ui.Gold, 0);

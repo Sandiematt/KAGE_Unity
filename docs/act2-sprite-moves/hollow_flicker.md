@@ -81,7 +81,7 @@ These come whatever it had in mind. Each whiff is rolled for once, at 80 %.
 | Misses, 10 frames or more left, up to 1.05 | Split Second, dash out | Don't miss. Guard as soon as he can |
 | Misses, 10 frames or more left, 0.85–1.8 | Needle Rush, dash out | The same |
 | Misses a great blow, 19 or more left, up to 1.3 | Rising Splinter, then stands open for 12 | Save the great blows for when it stands open |
-| Throws a blow for at least the third time in seven, 6 frames or more before it lands | Vacant Step through it at once: about every second time on Normal, seldom on Easy | Mix his blows. Turn to the glint |
+| Throws a blow for at least the third time in seven, 6 frames or more before it lands | 60% chance to use Vacant Step through it at once | Mix his blows. Turn to the glint |
 | Starts a slow blow it has read | Vacant Step through it, 30 % (70 % for one he repeats) | Mix his blows. Turn after a miss |
 | Starts any other blow it has read | Steps back, 20 % (60 % for one he repeats) | Follow it with a dash |
 | Jumps, 0.9–2.4 | Vacant Step, and the cut as he lands | Turn in the air, guard as he lands |

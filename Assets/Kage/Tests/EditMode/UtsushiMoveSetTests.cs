@@ -224,7 +224,7 @@ namespace Kage.Tests
         [Test]
         public void Original_reader_UtsushiStyle_parries_or_dodges_a_cut_seen_twice_in_four_starts()
         {
-            BossDifficultyTests.UseOriginalReader();
+            BossTuningTests.UseOriginalReader();
             var ai = new AIInputSource { passive = true };
             Fight(6f, ai, seed: 305);
             var blow = ((KatanaMoves)kage.moves).cleave;

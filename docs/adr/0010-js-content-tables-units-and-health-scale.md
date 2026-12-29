@@ -3,6 +3,8 @@
 - Status: Accepted (2026-11-17, SAN-111). The `Campaign` part is **superseded by ADR-0011** (SAN-137, 2026-11-28): the stage table is Unity's own data (`Assets/Kage/Rules/StageTable.cs`) and the export no longer writes `Campaign`. Everything else here (the other tables, the units, the health scale) stands.
 - Affects: SAN-62 (builds the export), SAN-64, SAN-66, SAN-70, SAN-84, SAN-89, SAN-95, SAN-96, SAN-102 to SAN-110
 
+> **2026-12-29** — Unity uses one combat tuning. The exporter no longer generates `Difficulties`. Unity has removed the corresponding lookup. The `AiRoles` table still supplies reaction and wind-up multipliers.
+
 ## Context
 
 Many tickets need JS numbers: weapon, helmet and armour stats and prices, enemy health and multipliers, boss phases, the Prologue and Act I stage list with stretch encounters and rewards, AI archetypes. Typing them by hand invites mistakes, and the JS `10-data.js` file isn't the final word: later modules change entries at load time (Garan's health is 420 in `10-data.js` and 395 once the game has loaded; sub-boss ability lists grow in `41-styles/*.js`). The JS game uses pixels and seconds; Unity uses metres and 60 Hz frames. Unity health today is 100 for Kage, and the JS player starts at 232.

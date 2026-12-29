@@ -6,20 +6,15 @@ namespace Kage
     [Serializable, TuningFile("boss")]
     public sealed class BossTuning
     {
-        public bool difficulty = true, delayedReads = true, whiffOpenings = true, borrowedFace = true, clinchPressure = true, risingKnifeGate = true;
+        public bool delayedReads = true, whiffOpenings = true, borrowedFace = true, clinchPressure = true, risingKnifeGate = true;
+
+        /// <summary>Minimum frames before a profiled foe reacts to a new attack.</summary>
+        public int reactionFloor = 10;
         public int slowRead = 22, fastRead = 12, wideError = 7, narrowError = 3, whiffBeat = 16, clinchCooldown = 180;
         public float readMin = 0.48f, readMax = 0.9f, unfamiliarMul = 0.52f, antiAirChance = 0.86f, whiffChainMul = 0.25f, risingKnifeChance = 0.65f;
         public float copyRange = 1.6f, copyChance = 0.72f, echoChance = 0.58f;
         public int copyCooldown = 150, echoCooldown = 210, echoWait = 12, copyWait = 6;
         public float echoNear = 1.25f, echoRange = 2.6f, echoSpeed = 5.2f;
-
-        public Mode[] modes =
-        {
-            new Mode { id = "easy", levelOffset = -0.22f, reactionFloor = 15, styleMul = 0.74f },
-            new Mode { id = "normal", levelOffset = 0, reactionFloor = 10, styleMul = 1 },
-            new Mode { id = "hard", levelOffset = 0.08f, reactionFloor = 8, styleMul = 1.08f },
-            new Mode { id = "impossible", levelOffset = 0.16f, reactionFloor = 6, styleMul = 1.15f },
-        };
 
         public StringTable[] strings =
         {
@@ -41,7 +36,7 @@ namespace Kage
 
         /// <summary>
         /// How often a sub-boss is ready for a blow of Kage's that comes too fast to react to (AIInputSource.Deflect.cs): the share of them he turns aside with a parry and the share he steps out
-        /// of, on Normal, while he stands free. By rank through both acts; Act II's dodge and deflect more than half of what comes at them. <see cref="Mode.styleMul"/> scales it.
+        /// of while he stands free. The chances increase by rank across both acts.
         /// </summary>
         public bool deflect = true;
         public Deflect[] deflects =
@@ -73,14 +68,6 @@ namespace Kage
         {
             foreach (var row in deflects) if (row.id == id) return row;
             return null;
-        }
-
-        [Serializable]
-        public class Mode
-        {
-            public string id;
-            public float levelOffset, styleMul;
-            public int reactionFloor;
         }
 
         [Serializable]

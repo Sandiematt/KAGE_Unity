@@ -273,6 +273,18 @@ The owner's rule (2026-12-24): Kage runs at 45 drawings a second as the game pla
 python Tools/kage_test.py . KageDrawingRateTests.Write_WhatTheRendererReads played
 ```
 
+## Standing still
+
+The owner's order (2026-12-29): Kage's breath was shaky, and Raikon's idle was a loop one could see. No sheet was changed for it.
+
+- **Kage stands in the first drawing of `Idle`.** The clip was one breath in 0.5 to 0.67 s, and half the frames of a 60 Hz screen showed no change while the others jumped by up to 3 px. Now `IdleBreath.cs` and `Resources/Kage/Breath.hlsl` bend the finished picture, gear and weapon with it: one breath in about 3.6 s, 2.3 s when he is spent. His other drawings of the clip are still used by the rage arts and the sandbox.
+- **Young Kage and Raikon** breathe in the same way on top of their drawings.
+- **Raikon drifts through his drawings** (`RaikonCloth.Idle`), slowly and never the same way twice. `RaikonIdle.bytes` says where each piece of one drawing goes in the next, and the shader shows him in between.
+- `python Tools/kage_combat/idle_flow.py` measures that file again. **Run it after Raikon's `Idle` or `Idle@storm` was packed or thinned again.** With another number of drawings the game warns and shows him without the pictures in between. `--check` only compares.
+- `python Tools/kage_combat/breath.py OUT` draws Kage's breath on the sheets of every weapon and prints how far feet, chest and head move. It has the shader's sums in Python: change both.
+
+Both need `opencv-python` beside Pillow and numpy.
+
 ## Kage's falls
 
 The game's body is thrown back and lies on its back, so his drawings fall that way (2026-12-24). They used to pitch him onto his face while he flew backwards.

@@ -3,10 +3,8 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// The settings screen, in the home screen's look: the home sky (the crimson gradient, the sun low on the right, the hills and the
-    /// petals), the settings in a home panel on the left (Audio, Comfort, then Development at the foot), and on the right a Continue-style
-    /// card that opens the controls guide, a small card about the menus and the save, and Restore defaults. Difficulty takes effect next fight. Turning dev mode off asks first (the flow's confirm
-    /// overlay) because it replaces the save with a fresh one, so that switch alone is pressed, never changed by left and right.
+    /// Audio, Comfort and Development share the left panel. The controls guide, help and defaults sit on the right.
+    /// Turning dev mode off replaces the save, so it requires a press and confirmation.
     /// </summary>
     public sealed class SettingsScreen : FlowPanel
     {
@@ -14,11 +12,11 @@ namespace Kage
 
         protected override string DefaultFocus { get { return SettingsRows.FirstKey; } }
 
-        const float PanelX = 40f, PanelY = 112f, PanelW = 920f, Pad = 44f, RowH = 64f, SideX = 996f, SideW = 564f;
-        const float Top = 28f, HeadH = 32f, Gap = 22f, Foot = 18f, SideGap = 22f, GuideH = 214f;
+        const float PanelX = 40f, PanelY = 112f, PanelW = 920f, Pad = 44f, RowH = 72f, SideX = 996f, SideW = 564f;
+        const float Top = 28f, HeadH = 32f, Gap = 30f, Foot = 18f, SideGap = 22f, GuideH = 214f;
 
         /// <summary>As tall as its three sections; the cards on the right end level with it.</summary>
-        const float PanelH = Top + HeadH * 3 + Gap * 2 + RowH * (SettingsRows.AudioCount + SettingsRows.ComfortCount + 2) + Foot;
+        const float PanelH = Top + HeadH * 3 + Gap * 2 + RowH * (SettingsRows.AudioCount + SettingsRows.ComfortCount + 1) + Foot;
 
         protected override void Build()
         {
@@ -33,19 +31,13 @@ namespace Kage
             // the settings panel rises as one (JS .sg-panel: wRise .5 s)
             var layer = Ui.Node(Root, "PanelLayer", 0, 0, 1600, 900);
             Enter(layer, UiAnims.WRise(.5f));
-            var panel = HomeKit.Panel(layer, PanelX, PanelY, PanelW, PanelH, false, true, "Settings", moon: false, petals: false);
+            var panel = HomeKit.Panel(layer, PanelX, PanelY, PanelW, PanelH, false, true, "Settings", moon: false);
             float w = PanelW - Pad * 2, y = Top;
             HomeKit.Section(panel, Pad, y, w, "Audio");
             y = SettingsRows.Audio(panel, Nav, C, Pad, y + HeadH, w, RowH, false) + Gap;
             HomeKit.Section(panel, Pad, y, w, "Comfort");
             y = SettingsRows.Comfort(panel, Nav, C, Pad, y + HeadH, w, RowH, false) + Gap;
-            var modes = Rules.JsTables.Difficulties;
-            var labels = System.Array.ConvertAll(modes, mode => char.ToUpperInvariant(mode.Id[0]) + mode.Id.Substring(1));
-            HomeKit.Section(panel, Pad, y, w, "Game");
-            HomeKit.SettingRow(panel, Nav, Pad, y + HeadH, w, RowH, "Difficulty", "Applies from the next fight.",
-                "difficulty", labels, System.Array.FindIndex(modes, mode => mode.Id == Rules.GameRules.Difficulty(s.difficulty).Id),
-                i => C.SetDifficulty(modes[i].Id), false, true);
-            y += RowH;
+            HomeKit.Section(panel, Pad, y, w, "Development");
             HomeKit.SettingRow(panel, Nav, Pad, y + HeadH, w, RowH, "Dev Mode", "On unlocks every stage and item and grants coins. Off starts a fresh save.",
                 "devmode", new[] { "On", "Off" }, s.devMode ? 0 : 1, i => C.SetDevMode(i == 0), false, instant: false);
 
@@ -56,7 +48,7 @@ namespace Kage
             UiParts.Keys(Root, 40, 820, new[] { "↑ / ↓", "Move" }, new[] { "← / →", "Change" }, new[] { "ENTER", "Select" }, new[] { "ESC", "Back" });
         }
 
-        /// <summary>The controls guide as the home's Continue card: the moon, the hills, the petals, "Codex › Controls", the title and the play disc.</summary>
+        /// <summary>The controls guide as the home's Continue card: the moon, the hills, "Codex › Controls", the title and the play disc.</summary>
         void GuideCard()
         {
             const float h = GuideH;

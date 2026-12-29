@@ -19,9 +19,8 @@ namespace Kage
     }
 
     /// <summary>
-    /// Which screen changes build or tear down a 3D world. The flow makes those under a held ink stroke (<see cref="ScreenWipe.BeginHold"/>),
-    /// so the few hundredths of a second they take (the splash's <see cref="GamePreload"/> did the slow part) never freeze a screen in view.
-    /// Everything else changes under the plain ink wipe.
+    /// Which screen changes build or tear down a 3D world. Every change is made under a held ink stroke (<see cref="ScreenWipe.BeginHold"/>). The ones that build a world have the
+    /// loading bar on it as well (<see cref="LoadingScreen"/>), so neither the sheets that are read nor the world that is built freezes a screen in view.
     /// Mirrors what <see cref="GameFlow"/> creates and destroys for each screen.
     /// </summary>
     public static class FlowLoads

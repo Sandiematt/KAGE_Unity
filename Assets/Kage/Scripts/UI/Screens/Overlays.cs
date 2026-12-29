@@ -82,7 +82,7 @@ namespace Kage
             // the right: the settings in a home panel, where the home has its Continue card
             const float top = 132f;
             const float h = top + (SettingsRows.AudioCount + SettingsRows.ComfortCount) * RowH + 26f;
-            var card = HomeKit.Panel(Root, CardX, 450f - h / 2f + 20f, CardW, h, Fresh, petals: false);
+            var card = HomeKit.Panel(Root, CardX, 450f - h / 2f + 20f, CardW, h, Fresh);
             HomeKit.Header(card, CardPad, 30, "Settings", "In battle", "Sound & Comfort", 34, CardW - CardPad * 2);
             const float w = CardW - CardPad * 2;
             float y = SettingsRows.Audio(card, Nav, C, CardPad, top, w, RowH, true, lastRule: true);
@@ -124,6 +124,8 @@ namespace Kage
     {
         public ControlsOverlay(GameFlow flow, RectTransform stage) : base(flow, stage, "Controls") { }
 
+        protected override bool Keeps { get { return true; } }
+
         protected override string DefaultFocus { get { return "close"; } }
 
         public override bool Handle(MenuCommand cmd)
@@ -133,7 +135,7 @@ namespace Kage
         }
 
         // a home panel 1360 wide: three columns (keyboard and gamepad in a fight; the menus and story scenes), the way out along the foot
-        const float W = 1360f, Pad = 48f, ColGap = 40f, LabelW = 112f, Pitch = 32f, HeadH = 36f, SectionGap = 22f;
+        const float W = 1360f, Pad = 48f, ColGap = 40f, LabelW = 112f, Pitch = 28f, HeadH = 36f, SectionGap = 22f;
         const float TopY = 136f;
 
         static string Join(List<string> parts) { return string.Join("  ·  ", parts.ToArray()); }

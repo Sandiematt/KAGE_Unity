@@ -6,7 +6,7 @@ namespace Kage
     /// How a sub-boss meets Kage's blade (the owner, 2026-12-29, after playing: "the sub bosses are not even deflecting our attacks. in act 2 the sub bosses should do dodge,
     /// deflect and avoid spam attacks as well").
     /// <para>
-    /// Why they did not. A foe answers what it has seen, no sooner than <see cref="BossTuning.Mode.reactionFloor"/> frames after (10 on Normal; Act II's readers 10 or 11), and Kage's
+    /// Why they did not. A foe answers what it has seen, no sooner than <see cref="BossTuning.reactionFloor"/> frames after (10 frames, or 10 to 11 for Act II readers), and Kage's
     /// jab, first cut and kick land 5 to 9 frames after they begin. So the guard went up behind the blow, however high the parry rate was, and the parry of a player who
     /// repeats himself came just as late. Only a slow cleave could be parried at all.
     /// </para>
@@ -58,12 +58,12 @@ namespace Kage
             BlowsMet++;
             _metRun++;
             int rest = SpamStage >= 2 ? T.spamRest : BossTuning.Current.deflectRest;
-            _nextReady = _polls + Mathf.RoundToInt(rest / Mathf.Max(.5f, StyleMultiplier));
+            _nextReady = _polls + rest;
         }
 
         /// <summary>
         /// The chance that he is ready for <paramref name="m"/>, to parry it and to step out of it: his own, more for a blow he has just seen (<see cref="BossTuning.deflectRepeat"/>) and
-        /// for each one he has taken without striking back (<see cref="BossTuning.deflectPressed"/>), on the difficulty's scale. Not the lockout, the rest or the room.
+        /// for each one he has taken without striking back (<see cref="BossTuning.deflectPressed"/>).
         /// </summary>
         public (float parry, float dodge) MeetingChance(Fighter self, MoveDef m, bool heavy)
         {
@@ -71,7 +71,7 @@ namespace Kage
             if (row == null) return (0f, 0f);
             var t = BossTuning.Current;
             float more = t.deflectRepeat * Mathf.Min(3, Repeats(m)) + t.deflectPressed * Mathf.Min(4, _beaten), all = row.parry + row.dodge;
-            float scale = StyleMultiplier * (1f + more / Mathf.Max(.05f, all));         // what comes on top is shared out as he shares it himself
+            float scale = 1f + more / Mathf.Max(.05f, all);         // what comes on top is shared out as he shares it himself
             float parry = row.parry * scale * (heavy ? t.deflectHeavy : 1f), dodge = row.dodge * scale;
             if (SpamStage >= 2 && Style?.StepsAside != true) parry = Mathf.Max(parry, T.SpamParryFor(self.Tier) * oneButtonGuard * (heavy ? t.deflectHeavy : 1f));
             float over = (parry + dodge) / Mathf.Max(.05f, t.deflectCap);

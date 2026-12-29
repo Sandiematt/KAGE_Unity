@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Kage.Tests
 {
-    public class BossDifficultyTests
+    public class BossTuningTests
     {
         GameObject root;
         SimulationMode2D simulation;
@@ -19,7 +19,8 @@ namespace Kage.Tests
         {
             CharacterCatalog.Get(Tsugumi.Id); // initialise shared ability definitions before the per-test override
             var t = JsonUtility.FromJson<BossTuning>(JsonUtility.ToJson(BossTuning.Current));
-            t.delayedReads = t.difficulty = t.risingKnifeGate = t.deflect = false;
+            t.delayedReads = t.risingKnifeGate = t.deflect = false;
+            t.reactionFloor = 0;
             Tuning.Override(t);
         }
 
@@ -47,7 +48,7 @@ namespace Kage.Tests
         void Fight(string id, float distance = 1f, int seed = 505)
         {
             if (root) Object.DestroyImmediate(root);
-            root = new GameObject("Boss difficulty");
+            root = new GameObject("Boss tuning");
             var builder = new FightBuilder(root.transform, seed, manualClock: true);
             builder.AddGround();
             ai = new AIInputSource { level = 0.85f, passive = true };
@@ -137,12 +138,6 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Unknown_difficulty_repairs_to_normal()
-        {
-            Assert.AreEqual("normal", GameRules.NormalizeSave(new SaveData { difficulty = "other" }).difficulty);
-        }
-
-        [Test]
         public void Boss_skill_still_distinguishes_Akari_from_Raikon()
         {
             Fight(Raikon.Id);
@@ -159,28 +154,19 @@ namespace Kage.Tests
             Assert.GreaterOrEqual(boss.AbilityIds.Count, 4);
         }
 
-        [TestCase("easy")]
-        [TestCase("normal")]
-        [TestCase("hard")]
-        [TestCase("impossible")]
-        public void Selection_survives_save_and_applies_to_sub_boss_windup(string id)
+        [Test]
+        public void Sub_boss_windup_uses_the_role_once()
         {
-            var save = GameRules.DefaultSave(false);
-            GameRules.SetDifficulty(save, id);
-            var reopened = GameRules.OpenSave(SaveSerializer.Serialize(save)).Save;
-            Assert.IsTrue(reopened.difficultyPicked);
-            Assert.AreEqual(id, reopened.difficulty);
             Fight(Kasane.Id, 5f);
-            ai.difficulty = reopened.difficulty;
             var move = AbilityCatalog.Get(KasaneAbilities.Hook).move;
             boss.StartMove(move);
             loop.StepHeadless();
-            float scale = (float)(JsTables.Difficulty(id).Windup * JsTables.AiRole("sub").Windup);
+            float scale = (float)JsTables.AiRole("sub").Windup;
             Assert.AreEqual(boss.PlaybackRate / scale, boss.MoveTime, 0.001f);
         }
 
         [Test]
-        public void Normal_floors_a_fast_profile_at_ten_ticks()
+        public void A_fast_profile_cannot_react_before_ten_ticks()
         {
             WithoutDeflects();
             Fight(Garan.Id);

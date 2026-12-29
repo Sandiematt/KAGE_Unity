@@ -101,7 +101,7 @@ The fixed-seed EditMode cases live in `Assets/Kage/Tests/EditMode/AiDefenceTests
 
 ### Sub-bosses meet what they can't react to (2026-12-29)
 
-The owner, after playing: "the sub bosses are not even deflecting our attacks. in act 2 the sub bosses should do dodge, deflect and avoid spam attacks as well". A foe answers a blow 10 frames after it began at the soonest (Normal), and Kage's jab, first cut and kick land after 5 to 9. So the chance to turn one aside was 0, whatever the parry rate, for a masher's blows too. Only a slow cleave could be parried.
+The owner, after playing: "the sub bosses are not even deflecting our attacks. in act 2 the sub bosses should do dodge, deflect and avoid spam attacks as well". A foe answers a blow 10 frames after it began at the soonest, and Kage's jab, first cut and kick land after 5 to 9. So the chance to turn one aside was 0, whatever the parry rate, for a masher's blows too. Only a slow cleave could be parried.
 
 A sub-boss now also *expects* blows (`AIInputSource.Deflect.cs`). Once for each attack of Kage's that reaches him while he stands free he rolls whether he was ready for it, and then the press or the back step is timed by the blow. `boss.json`:
 
@@ -110,7 +110,7 @@ A sub-boss now also *expects* blows (`AIInputSource.Deflect.cs`). Once for each 
 | parried | .24 | .28 | .20 | .36 | .24 | .44 | .32 | .42 |
 | dodged | 0 | 0 | .16 | .05 | .24 | .08 | .22 | .14 |
 
-- On top: `deflectRepeat` for each time he has just seen the same blow, `deflectPressed` for each he has taken without striking back, never more than `deflectCap` together. Difficulty scales it (`styleMul`). A player who has been read (`SpamStage` 2) is parried at least at `spamParrySub`.
+- On top: `deflectRepeat` for each time he has just seen the same blow, `deflectPressed` for each he has taken without striking back, never more than `deflectCap` together. A player who has been read (`SpamStage` 2) is parried at least at `spamParrySub`.
 - **No wall.** Not while he strikes, reels or lies open after a miss. After a blow he has met he is ready for none for `deflectRest` (75) frames (14 against spam), and after two in a row he has to strike or be hit first. A heavy blow is parried `deflectHeavy` (.6) as often. A throw, a shot and an unblockable blow are never met.
 - A deflect costs Kage `deflectPosture` (.6) of the posture any other foe's parry does. After a dodge he comes straight back `slipAnswer` (.65) of the time.
 - **It shows.** Kuroe, Hisame and Shiden had no `Parry` clip and got one (`SpriteSplices.ActOne.cs`); Garan holds his guard up. White steel over the crimson, a wider ring and a camera kick come on top of a foe's usual parry.
@@ -273,39 +273,35 @@ The frame snapshot adds only the three fists techniques. Each group is the move 
 
 `GroupFightTests` exercises these rules with seed 438. Playtest the gap and both answer windows in the F6 arena. This phase adds no family moves or snapshot entries.
 
-## 2e. Bosses and difficulty
+<a id="2e-bosses-and-difficulty"></a>
 
-**Settings → Game → Difficulty** saves the choice for the next fight, including road encounters. Missing or unknown values open on Normal. The fight owns its setting, so the same move definition can be used at different speeds. The legacy Ronin ignores these changes.
+## 2e. Boss tuning
 
-| Difficulty | Added AI level | Minimum reaction (frames) | Wind-up time | Style rule chance |
-| --- | ---: | ---: | ---: | ---: |
-| Easy | −0.22 | 15 | ×1.35 | ×0.74 |
-| Normal | 0 | 10 | ×1 | ×1 |
-| Hard | +0.08 | 8 | ×0.85 | ×1.08 |
-| Impossible | +0.16 | 6 | ×0.72 | ×1.15 |
+All fights, including road encounters, use one tuning. A profiled foe's AI level is the stage level plus its own skill. Late bosses can exceed level 1. Pattern eligibility stays within the original 0–1 bands. Each style uses its own chances directly. The legacy Ronin keeps its original timing.
 
-The JS difficulty rows supply wind-up time. The JS role multiplies reaction time by 1.32 for regular fighters, 0.93 for sub-bosses and 0.82 for bosses. Apply the floor last. Zero-delay test profiles remain immediate. AI skill above level 1 still distinguishes late bosses. Pattern eligibility stays within the original 0–1 bands. All sub-bosses use the ×0.98 role wind-up once, including techniques where it was already built into the timeline. Difficulty scales startup until the first attack, grab, shot or hazard. Damage, health and recovery keep their existing settings.
+The role multiplies reaction time by 1.32 for regular fighters, 0.93 for sub-bosses and 0.82 for bosses. Apply the 10-frame `reactionFloor` in [boss.json](../Assets/Kage/Resources/Tuning/boss.json) last. Zero-delay test profiles remain immediate. A defensive foe can already be holding guard when a quick cut starts.
+
+Every sub-boss gets the ×0.98 role wind-up once. Techniques that already include it in their timeline skip the runtime adjustment.
 
 ### Playtest and rollback
 
 The switches below default to true in [boss.json](../Assets/Kage/Resources/Tuning/boss.json). Change the desired switch to false and restart the game so the ability catalog and styles are rebuilt. Phase 5 has no items marked **[owner]**. These are the defaults to try before recording new baselines.
 
-- **`difficulty`** controls the table above. Try the Normal floor against a quick cut. A defensive profile can already be holding guard. Between attacks inside lunge range, it rolls its combined guard and parry rate for a full stance (42 frames), provided posture is under 80%.
-- **`delayedReads`** records a move start immediately, then asks the style after a delay. From level 0 to 1 the base delay falls from 22 to 12 frames, success rises from 48% to 90% and timing error narrows from ±7 to ±3 frames. Role and difficulty adjust these values. Tsugumi and Kasane get ×0.52 success against an unfamiliar blow. A miss spends the window. Jump responses get one attempt per jump at ×0.86 success, followed by the rule's own chance. Try mixing attacks, repeating a cut and jumping in from different ranges.
+- **`delayedReads`** records a move start immediately, then asks the style after a delay. From level 0 to 1 the base delay falls from 22 to 12 frames, success rises from 48% to 90% and timing error narrows from ±7 to ±3 frames. The role and reaction floor adjust the delay. Tsugumi and Kasane get ×0.52 success against an unfamiliar blow. A miss spends the window. Jump responses get one attempt per jump at ×0.86 success, followed by the rule's own chance. Try mixing attacks, repeating a cut and jumping in from different ranges.
 - **`whiffOpenings`** gives a missed string starter at least 16 frames before another attack, even when no follow-up wins the roll. Its chain chance is multiplied by 0.25, or 0.55 for Tsuba Press. Hitting a guard keeps the normal phase chance and beat. Try punishing the last phases of Raikon and Kasane.
 - **`borrowedFace`** adds two Utsushi slots in both phases. Borrowed Cut starts in place within 1.6 m (72%, 6-frame tell, 150-frame cooldown). Echo Step advances at 5.2 m/s from 1.25–2.6 m (58%, 12-frame tell, 210-frame cooldown). Each locks Kage's latest move when pressed. It must be a grounded, meter-free strike or shot without a throw, counter or scripted steps. A broken sword disables copying.
 - **`clinchPressure`** gives Garan's Clinch a 180-frame cooldown and lets him use it on a throwable opponent as well as a guarding one. All five martial attacks may pressure guard.
 - **`risingKnifeGate`** gives Rising Knife a 65% chance against jumps and airborne attacks. It excludes a launched target.
 
-Akari uses the boss role explicitly because she has no imported enemy row, and the `boss` profile since 2026-12-15. A style that rolls inside a rule's test multiplies the roll by `StyleView.Edge`, the style rule chance in the table above. Her own signature picker is unchanged. A follow-up can look at sharing it with the other bosses.
+Akari uses the boss role explicitly because she has no imported enemy row. She uses the `boss` profile and her own signature picker.
 
 ### Adding a boss attack
 
-Use `BossAbility.Def` for JS rows or `BossAbility.Reg` for authored slots. Register the cues, list the slot in `CharacterDef.abilities` and enable it in the intended phases. `BossDef.Validate` checks the completed roster, including chain targets, linked moves, shots and hazards. `BossTuning.Chain` reads phase chances and beats from `strings`, with per-starter overrides in `whiffOverrides`. Run `BossDifficultyTests` after changing a kit.
+Use `BossAbility.Def` for JS rows or `BossAbility.Reg` for authored slots. Register the cues, list the slot in `CharacterDef.abilities` and enable it in the intended phases. `BossDef.Validate` checks the completed roster, including chain targets, linked moves, shots and hazards. `BossTuning.Chain` reads phase chances and beats from `strings`, with per-starter overrides in `whiffOverrides`. Run `BossTuningTests` after changing a kit.
 
 ### Phase 5 verification
 
-The same seed 327 and 3,600 advancing frames as Phase 3 gave the following on Normal. All eight kits blocked Crown Wheel's second hit in the opening guard drill. The juggle cap is five.
+The same seed 327 and 3,600 advancing frames as Phase 3 gave the following results. All eight kits blocked Crown Wheel's second hit in the opening guard drill. The juggle cap is five.
 
 | Kit | Distinct patterns | Follow-ups after block | Longest juggle |
 | --- | ---: | ---: | ---: |

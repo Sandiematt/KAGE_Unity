@@ -36,7 +36,7 @@ namespace Kage.Tests
             _root = new GameObject("Deflect");
             var b = new FightBuilder(_root.transform, seed, manualClock: true);
             b.AddGround();
-            _ai = new AIInputSource { level = ActTwo.Contains(id) ? .8f : .7f, difficulty = "normal", passive = true };
+            _ai = new AIInputSource { level = ActTwo.Contains(id) ? .8f : .7f, passive = true };
             _kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new ScriptedInput());
             _foe = b.Spawn(CharacterCatalog.Get(id), 1, _ai);
             b.Build().Begin();
@@ -80,7 +80,7 @@ namespace Kage.Tests
                 if (e.Type == CombatEventType.Hit) hit++;
             };
             var cut = ((KatanaMoves)_kage.moves).iai;
-            Assert.LessOrEqual(cut.hits[0].from, BossTuning.Current.modes.First(m => m.id == "normal").reactionFloor, "faster than he may react");
+            Assert.LessOrEqual(cut.hits[0].from, BossTuning.Current.reactionFloor, "faster than he may react");
             _kage.StartMove(cut);
             for (int i = 0; i < 40; i++) _loop.StepHeadless();
             Assert.AreEqual((1, 0), (parried, hit), id);

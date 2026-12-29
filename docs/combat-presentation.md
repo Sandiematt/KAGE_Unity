@@ -33,7 +33,7 @@ Paths in this table are relative to `Assets/Kage/Scripts/` unless otherwise indi
 | `VFX/Vfx.cs` | Draws directional hit bursts, graded shock rings, crossed steel, radial posture shards and spline trails with an ink rim. Owns transient impact meshes. |
 | `VFX/SubBoss/CombatLook.cs` | Exposes a short contact flare on additive trail layers. The generic trail now shares the sub-bosses' stroke-separated Catmull–Rom sampler. |
 | `Core/GameFeel.cs` | Adds a damped directional kick, unscaled bloom and vignette pulses, a capped impact frame and shared post-processing for both fight hosts. |
-| `Stage/CameraRig.cs` | Adds the kick to the final camera position after computing normal framing. |
+| `Stage/CameraRig.cs` | Adds the kick to the final camera position after computing normal framing. `CameraRig.PullBack` (1.12) is how much further back the camera stands than every framing asks for; change that one number to move it for the whole game. |
 | `VFX/Vfx.WeaponStyles.cs` | Briefly shows a layer behind the fighters for an impact tint. |
 | `Core/KageGame.cs` | Connects the Dev Arena audio service and updates its post-processing. |
 | `UI/Flow/StageWorld.cs` | Connects the campaign fight audio service and the same post-processing. |

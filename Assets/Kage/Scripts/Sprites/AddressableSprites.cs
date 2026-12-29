@@ -28,6 +28,12 @@ namespace Kage
             false;
 #endif
 
+        /// <summary>
+        /// True where a set comes with its sheets, read on another thread. The Editor reads the project's own assets: there a sheet is read when it is first asked for, on the main thread, tens of
+        /// milliseconds each. So nothing may be read ahead there while a screen is in use.
+        /// </summary>
+        public static bool SheetsComeAlong => !Application.isEditor;
+
         public static string Address(string id) => SpriteRoster.Folder + id;
 
         static AsyncOperationHandle<IResourceLocator> _catalog;

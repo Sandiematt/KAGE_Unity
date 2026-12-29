@@ -91,7 +91,7 @@ namespace Kage.Tests
             rig.Follow(1f / 60f);
             CollectionAssert.IsEmpty(_fight.Ctx.Engagement.Engaged);
             AssertOnScreen(rig.cam, _fight.Kage, "alone");
-            Assert.AreEqual(rig.minSize, rig.cam.orthographicSize, 1e-3f, "the closest framing");
+            Assert.AreEqual(rig.minSize * CameraRig.PullBack, rig.cam.orthographicSize, 1e-3f, "the closest framing");
         }
     }
 }

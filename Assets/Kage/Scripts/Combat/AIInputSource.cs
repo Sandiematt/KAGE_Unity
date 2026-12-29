@@ -14,7 +14,7 @@ namespace Kage
     /// </summary>
     public partial class AIInputSource : IInputSource
     {
-        public float level = 0.6f;     // 0 easy … 1 hard: the stage's difficulty; the profile's own numbers at the default 0.6
+        public float level = 0.6f;     // The stage sets the base AI level. At 0.6 the profile uses its own numbers.
         public bool passive;           // training: just stands and guards sometimes
         /// <summary>How often a chosen attack is actually thrown (<see cref="CharacterDef.attackRate"/>): 1 is the profile as is, 0.3 holds back seven times in ten.</summary>
         public float attackRate = 1f;
@@ -36,7 +36,7 @@ namespace Kage
         public float oneButtonGuard;
 
         // Preserve the difference between late bosses above 1. Range bands still use the normalised level.
-        public float Level => Scaled ? Mathf.Max(0f, level + skill + Mode.levelOffset) : Mathf.Clamp01(level + skill);
+        public float Level => UsesRole ? Mathf.Max(0f, level + skill) : Mathf.Clamp01(level + skill);
 
         /// <summary>
         /// Takes the character's AI knobs (ADR-0005): its <see cref="CharacterDef.aiProfile"/> (<see cref="AiProfiles"/>), <see cref="CharacterDef.attackRate"/>

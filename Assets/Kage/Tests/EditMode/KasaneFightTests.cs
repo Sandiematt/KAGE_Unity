@@ -220,7 +220,7 @@ namespace Kage.Tests
         [TestCase(true, true, BlowRead.Guard)]
         public void Original_reader_The_timed_read_parries_a_repeated_cut_but_guards_the_weight(bool repeat, bool weight, BlowRead expected)
         {
-            BossDifficultyTests.UseOriginalReader();
+            BossTuningTests.UseOriginalReader();
             // At six metres the reader sees each start, but keeps its answer armed until the blow is in reach.
             // Seed 170's first style roll lies between the fresh-cut and familiar-cut parry chances.
             var ai = new AIInputSource { passive = true };

@@ -311,35 +311,20 @@ namespace Kage
             return sum;
         }
 
-        /// <summary>
-        /// Rough bytes still left to stream or warm for <paramref name="stageId"/>. Used by <see cref="GameFlow"/> to overlap
-        /// small remaining reads directly with the ink wipe instead of showing a button spinner first.
-        /// </summary>
-        public long EstimateRemainingBytes(string stageId, SaveData save = null)
+        /// <summary>How much of what <paramref name="stageId"/> needs is in, 0 to 1, a large set for more than a small one: for the loading bar.</summary>
+        public float StageProgress(string stageId, SaveData save = null)
         {
-            var needed = Needed(stageId, save);
-            bool kageCounted = _sets.TryGetValue(KageCharacter.Id, out var ks) && ks != null;
-            long sum = 0;
-            foreach (string id in needed)
+            // a set's share that is done when the set itself is here and its sheets are still to be read
+            float fetched = AddressableSprites.SheetsComeAlong ? 0.95f : 0.2f;
+            double have = 0.0, all = 0.0;
+            foreach (string id in Needed(stageId, save))
             {
-                if (_sets.TryGetValue(id, out var set))
-                {
-                    if (set == null || set.AllSheetsRead) continue;
-                    // Already loaded in memory; only Editor incremental texture warming remains.
-                    sum += Math.Max(1L, EstimateSetTotal(id, kageCounted) / 4);
-                }
-                else if (_inflight.TryGetValue(id, out var req))
-                {
-                    float left = Mathf.Clamp01(1f - req.Progress);
-                    sum += (long)(EstimateSetTotal(id, kageCounted) * left);
-                }
-                else
-                {
-                    sum += EstimateSetTotal(id, kageCounted);
-                }
-                if (id == KageCharacter.Id) kageCounted = true;
+                double size = Math.Max(1L, EstimateSetTotal(id, false));
+                all += size;
+                if (_sets.TryGetValue(id, out var set)) have += size * (set == null ? 1f : fetched + (1f - fetched) * set.SheetsShare);
+                else if (_inflight.TryGetValue(id, out var load)) have += size * fetched * Mathf.Clamp01(load.Progress);
             }
-            return sum;
+            return all > 0.0 ? (float)(have / all) : 1f;
         }
 
         long EstimateSetTotal(string id, bool kageCounted) =>
@@ -666,7 +651,7 @@ namespace Kage
                 if (_sets.TryGetValue(id, out var set))
                 {
                     if (set == null || set.AllSheetsRead) sum += 1f;
-                    else sum += set.IdleSheetsRead ? 0.65f : 0.45f;
+                    else sum += set.IdleSheetsRead ? 0.5f + 0.5f * set.SheetsShare : 0.45f;
                 }
                 else if (_inflight.TryGetValue(id, out var req))
                 {

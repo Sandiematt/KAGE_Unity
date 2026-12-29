@@ -224,7 +224,7 @@ namespace Kage.Tests
         [Test]
         public void Original_reader_She_answers_a_jump_as_soon_as_she_sees_it()
         {
-            BossDifficultyTests.UseOriginalReader();
+            BossTuningTests.UseOriginalReader();
             Fight(-0.6f, 0.6f, useAi: true);
             _player.next.dy = 1;
             _ai.passive = true;     // or she might decide on something else before he has left the ground
@@ -242,7 +242,7 @@ namespace Kage.Tests
         [TestCase(1.05f)]
         public void As_the_Sender_she_answers_a_jump_with_the_homing_knee(float half)
         {
-            BossDifficultyTests.UseOriginalReader();
+            BossTuningTests.UseOriginalReader();
             Fight(-half, half, useAi: true);
             _ai.passive = true;
             _courier.health = _courier.maxHealth * .5f;
@@ -311,7 +311,7 @@ namespace Kage.Tests
         [Test]
         public void Original_reader_She_steps_aside_on_the_beat_then_parries_the_seen_cut()
         {
-            BossDifficultyTests.UseOriginalReader();
+            BossTuningTests.UseOriginalReader();
             Fight(-0.45f, 0.45f, useAi: true);
             _ai.passive = true;     // she begins nothing before the cut
             Run(1);     // Kage is grounded from his first tick on: a cut started before it reads as a jump attack

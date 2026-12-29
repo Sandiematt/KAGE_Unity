@@ -84,7 +84,7 @@ python Tools/kage_test.py . "FoeMoveSetTests|SubBossMoveSetTests" moves         
 python Tools/kage_test.py . "Tsugumi|Sayo|Utsushi|Kasane|HollowWardMimic" fights
 python Tools/kage_test.py . "ActTwoRoadStylesTests|HollowShade|HollowFlicker|HollowHusk" roads
 python Tools/kage_test.py . "ActTwoSubBossVfxTests|ActTwoStrikeTests" effects
-python Tools/kage_test.py . "FoeStyleTests|BossDifficultyTests|BossAntiSpamTests|FoePressureTests|PacingTuningTests|MoveFrameDataTests" shared      # Act I, Kage and Akari as before
+python Tools/kage_test.py . "FoeStyleTests|BossTuningTests|BossAntiSpamTests|FoePressureTests|PacingTuningTests|MoveFrameDataTests" shared      # Act I, Kage and Akari as before
 python Tools/kage_test.py . ALL everything
 ```
 

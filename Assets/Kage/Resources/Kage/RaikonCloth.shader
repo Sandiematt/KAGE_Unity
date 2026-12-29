@@ -2,6 +2,8 @@
 // what lies away from his body (cloak, coat tails, plume, tassels) is carried along by waves that run out from him, and what lies on it (limbs, armour, face, blade) stands still.
 // _Outline 0 is his sprite. Its four corners are pushed out so bent cloth is not cut off at the cell's edge, and the bend is worked out for every pixel.
 // _Outline 1 is the grid of shifted copies that RaikonAura's line and glow are made of: the same bend, worked out for every corner of the grid.
+// While he stands, the picture is one between two drawings: each is carried its share of the way to the other by a map of that way (RaikonIdleFlow.cs), and the two are mixed. And he breathes
+// (Breath.hlsl).
 // What it lacks, his bones, the clip's cell and the wind, comes from the script every frame. Without them (_Cloth 0) it draws like Kage/Unlit.
 Shader "Kage/RaikonCloth"
 {
@@ -11,6 +13,7 @@ Shader "Kage/RaikonCloth"
         [HDR] _Color ("Tint", Color) = (1,1,1,1)
         [HDR] _FlashColor ("Flash Colour", Color) = (1,1,1,1)
         _Flash ("Flash Amount", Range(0,1)) = 0
+        _Flow ("The way to the next drawing", 2D) = "gray" {}
         _Cloth ("Wind in the cloth", Float) = 0
         _Outline ("Shifted copies", Float) = 0
         [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src Blend", Float) = 5
@@ -31,6 +34,7 @@ Shader "Kage/RaikonCloth"
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Breath.hlsl"
 
             #define BONES 13
 
@@ -52,6 +56,8 @@ Shader "Kage/RaikonCloth"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
+            TEXTURE2D(_Flow);
+            SAMPLER(sampler_Flow);
 
             float4 _Color, _FlashColor, _MainTex_ST;
             float _Flash, _Cloth, _Outline;
@@ -62,6 +68,11 @@ Shader "Kage/RaikonCloth"
             float4 _Middle;         // xy: his chest, where the waves run out from
             float4 _Gust;           // x: which way it blows, y: how far it leans the cloth, m, z: the height of the waves, m, w: the deck
             float4 _Wave;           // the clocks of the three waves; w: the lift of a gust, m
+            float4 _Swell;          // how high each of the three waves goes now
+            float4 _Next, _NextUv;  // the cell of the drawing he is on the way to, as _Cell and _CellUv; nothing when he is not between two
+            float4 _FlowCell;       // xy: the corner of the clip's whole cell in the world, zw: 1 over its size
+            float4 _FlowTile;       // the map of this pair among the others: its corner and its size
+            float4 _FlowBy;         // xy: metres of the furthest way, z: how far he is on it, 0 to 1, w: half a texel of the map
             float _Width, _Deck;    // of the copies: how far they are shifted, and where they are cut off
 
             float Apart(float2 p, float2 a, float2 b)
@@ -89,15 +100,39 @@ Shader "Kage/RaikonCloth"
                 float2 loose = Loose(p);
                 float2 out_ = p - _Middle.xy;
                 float run = length(out_ * float2(1, .8));
-                float a = sin(run * 7.4 - _Wave.x + p.y * 1.9);
-                float b = sin(run * 11.7 - _Wave.y - p.y * 3.1);
-                float c = sin(out_.y * 6.3 - _Wave.z + run * 2.7);
+                float a = _Swell.x * sin(run * 7.4 - _Wave.x + p.y * 1.9);
+                float b = _Swell.y * sin(run * 11.7 - _Wave.y - p.y * 3.1);
+                float c = _Swell.z * sin(out_.y * 6.3 - _Wave.z + run * 2.7);
                 float2 along = out_ / max(run, .05), across = float2(-along.y, along.x);
                 float2 by = across * (_Gust.z * (a + .45 * b)) + along * (_Gust.z * .5 * c);
                 by += float2(_Gust.x * _Gust.y, _Wave.w);
                 by *= loose.x * saturate(run * 1.6);
                 // never as far as to the next limb or the blade, or a second one would show beside it
                 return by * min(1, .55 * loose.y / max(length(by), 1e-4));
+            }
+
+            // The whole way from what is seen at p to where it is in the next drawing, metres.
+            float2 Way(float2 p)
+            {
+                float2 at = clamp((p - _FlowCell.xy) * _FlowCell.zw, _FlowBy.w, 1 - _FlowBy.w);
+                float2 code = SAMPLE_TEXTURE2D_LOD(_Flow, sampler_Flow, _FlowTile.xy + at * _FlowTile.zw, 0).rg;
+                return (code * 255 - 128) / 127 * _FlowBy.xy;
+            }
+
+            float2 Still(float2 p)
+            {
+                p -= Breathe(p);
+                return p - Bend(p) * _Cloth;
+            }
+
+            // The sheet at a place in the world, colour times alpha. Beside the cell there is nothing: the neighbour on the sheet is not his.
+            float4 Drawn(float2 p, float4 cell, float4 cellUv)
+            {
+                float2 at = (p - cell.xy) / (cell.zw - cell.xy);
+                // no mipmaps on his sheets, so the level is plain
+                float4 c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, lerp(cellUv.xy, cellUv.zw, at), 0);
+                c.a *= all(at == saturate(at));
+                return float4(c.rgb * c.a, c.a);
             }
 
             Varyings vert (Attributes v)
@@ -108,7 +143,8 @@ Shader "Kage/RaikonCloth"
                 {
                     float2 cell = v.positionOS.xy;          // 0 to 1 over the cell, and a margin round it
                     float2 p = lerp(_Cell.xy, _Cell.zw, cell);
-                    float2 from = p - Bend(p) * _Cloth;
+                    float2 from = Still(p);
+                    if (any(_Next)) from -= Way(from) * _FlowBy.z;
                     float2 q = (from - _Cell.xy) / (_Cell.zw - _Cell.xy);
                     float3 world = float3(p + v.way * _Width, TransformObjectToWorld(float3(0, 0, 0)).z);
                     o.positionCS = TransformWorldToHClip(world);
@@ -133,16 +169,21 @@ Shader "Kage/RaikonCloth"
 
             half4 frag (Varyings i) : SV_Target
             {
-                float2 uv = i.uv, cell = i.at.xy;
+                float4 c;
                 if (_Outline < .5 && _Cloth > 0)
                 {
-                    cell = (i.at.xy - Bend(i.at.xy) * _Cloth - _Cell.xy) / (_Cell.zw - _Cell.xy);
-                    uv = lerp(_CellUv.xy, _CellUv.zw, cell);
+                    float2 from = Still(i.at.xy);
+                    if (any(_Next))
+                    {
+                        float2 way = Way(from);
+                        c = lerp(Drawn(from - way * _FlowBy.z, _Cell, _CellUv), Drawn(from + way * (1 - _FlowBy.z), _Next, _NextUv), _FlowBy.z);
+                    }
+                    else c = Drawn(from, _Cell, _CellUv);
+                    c.rgb /= max(c.a, 1e-4);
                 }
-                // no mipmaps on his sheets, so the level is plain
-                half4 c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv, 0) * i.color;
-                if (_Outline > .5 || _Cloth > 0) c.a *= all(cell == saturate(cell));         // the neighbour on the sheet is not his
-                if (_Outline > .5) c.a *= i.at.z >= _Deck;
+                else c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, i.uv, 0);
+                c *= i.color;
+                if (_Outline > .5) c.a *= all(i.at.xy == saturate(i.at.xy)) * (i.at.z >= _Deck);         // the neighbour on the sheet is not his
                 c.rgb = lerp(c.rgb, _FlashColor.rgb, _Flash);
                 return c * _Color;
             }

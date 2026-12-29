@@ -4,14 +4,16 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// The wind in Raikon's cloak, coat and plume (the owner, 2026-12-29: "raikon wind physics feels like a loop, make it flowyyy"). His sheets can't be drawn again, and standing he plays 2.7
-    /// seconds of drawings forwards and then the same ones backwards, so his cloth came back to the same place twice in every breath. Two things break that up, both by the stage's own wind
+    /// The wind in Raikon's cloak, coat and plume (the owner, 2026-12-29: "raikon wind physics feels like a loop, make it flowyyy"). His sheets can't be drawn again, and standing he played 1.3
+    /// seconds of drawings forwards and then the same ones backwards, so his cloth came back to the same place twice in every breath. Three things break that up, by the stage's own wind
     /// (<see cref="StageWind"/>):
     /// <list type="bullet">
     /// <item><b>The bend</b> (Kage/RaikonCloth): waves run out from his chest through whatever lies away from his body, and a gust lifts and leans it. Their clocks are turned by the wind, so
-    /// they never fall in step with the drawings or with each other. His limbs, face, armour, blade and scabbard stand exactly where they are drawn: the points of his manifest say where they
-    /// are, and the bend dies out before them. Nothing of the fight reads the picture, so no blow and no hurt circle moves.</item>
-    /// <item><b>The breath</b> (<see cref="Idle"/>): how fast the standing drawings go by follows the gusts, and they turn round somewhere else each time.</item>
+    /// they never fall in step with the drawings or with each other, and each swells and dies away by itself. The bend dies out before his limbs, face, armour, blade and scabbard: the points of
+    /// his manifest say where they are. Nothing of the fight reads the picture, so no blow and no hurt circle moves.</item>
+    /// <item><b>The drift</b> (<see cref="Idle"/>): he wanders through the standing drawings, slowly and never twice the same way. What is between two of them is made from both
+    /// (<see cref="RaikonIdleFlow"/>), so no step from one to the next is seen.</item>
+    /// <item><b>The breath</b> (<see cref="IdleBreath"/>): chest, head and blade rise and sink by a pixel or two.</item>
     /// </list>
     /// Smaller in a blow, so the drawn stroke reads as it was drawn. It does nothing headless, without the shader, or while his picture lies turned in a fall.
     /// </summary>
@@ -22,20 +24,25 @@ namespace Kage
         const int Bones = 13;           // as in the shader
 
         static readonly int CellId = Shader.PropertyToID("_Cell"), CellUvId = Shader.PropertyToID("_CellUv"), BoneId = Shader.PropertyToID("_Bone"), GirthId = Shader.PropertyToID("_Girth"),
-            MiddleId = Shader.PropertyToID("_Middle"), GustId = Shader.PropertyToID("_Gust"), WaveId = Shader.PropertyToID("_Wave"), ClothId = Shader.PropertyToID("_Cloth");
+            MiddleId = Shader.PropertyToID("_Middle"), GustId = Shader.PropertyToID("_Gust"), WaveId = Shader.PropertyToID("_Wave"), ClothId = Shader.PropertyToID("_Cloth"),
+            SwellId = Shader.PropertyToID("_Swell"), NextId = Shader.PropertyToID("_Next"), NextUvId = Shader.PropertyToID("_NextUv"), FlowId = Shader.PropertyToID("_Flow"),
+            FlowCellId = Shader.PropertyToID("_FlowCell"), FlowTileId = Shader.PropertyToID("_FlowTile"), FlowById = Shader.PropertyToID("_FlowBy");
 
         Fighter _f;
         Material _mat;
         bool _tried;
         readonly Vector4[] _bone = new Vector4[Bones], _girth = new Vector4[Bones];
-        Vector4 _cell, _cellUv, _middle, _gust, _wave;
+        Vector4 _cell, _cellUv, _middle, _gust, _wave, _swell, _next, _nextUv, _flowCell, _flowTile, _flowBy;
         Vector2 _clocksA;
         float _clockB, _pull = 0.4f, _calm = 1f, _lastX;
         bool _hasLast;
         System.Func<SpriteClip, float, float> _idle;
-        float _idleClock, _breath;
+        float _idleClock, _swingA, _swingB, _between, _blown;
         SpriteClip _asked;
-        bool _backAndForth;
+        RaikonIdleFlow _flow;
+        float[] _due;
+        int[] _slot;
+        int _image;
 
         /// <summary>Whether his picture is bent now: what is drawn round it has to bend with it.</summary>
         public bool Live { get; private set; }
@@ -70,6 +77,18 @@ namespace Kage
             m.SetVector(MiddleId, _middle);
             m.SetVector(GustId, _gust);
             m.SetVector(WaveId, _wave);
+            m.SetVector(SwellId, _swell);
+            // the way to the next drawing: _Next is nothing when he is drawn as he is
+            m.SetVector(NextId, _next);
+            if (_next != default)
+            {
+                m.SetVector(NextUvId, _nextUv);
+                m.SetTexture(FlowId, _flow.map);
+                m.SetVector(FlowCellId, _flowCell);
+                m.SetVector(FlowTileId, _flowTile);
+                m.SetVector(FlowById, _flowBy);
+            }
+            _f.Sprites.Breath?.Give(m);
             m.SetFloat(ClothId, 1f);
         }
 
@@ -95,7 +114,11 @@ namespace Kage
 
             Move(dt);
             Live = s.Body.sprite != null && s.Body.transform.rotation == Quaternion.identity && Place(s);
-            if (Live) ApplyTo(_mat);
+            if (Live)
+            {
+                Morph(s);
+                ApplyTo(_mat);
+            }
             else _mat.SetFloat(ClothId, 0f);
         }
 
@@ -114,6 +137,10 @@ namespace Kage
             _clocksA.x = Mathf.Repeat(_clocksA.x + dt * (2.6f + 5.2f * _pull), turn);
             _clocksA.y = Mathf.Repeat(_clocksA.y + dt * (3.7f + 8.1f * _pull), turn);
             _clockB = Mathf.Repeat(_clockB + dt * (1.7f + 3.1f * _pull), turn);
+            // and each wave swells and dies away by itself, so no beat of theirs is ever heard twice
+            _blown = Mathf.Repeat(_blown + dt * (0.6f + 0.5f * _pull), 3600f);
+            float Swell(int seed, float pace) => 0.35f + 1.2f * Wind.Noise(seed, _blown * pace);
+            _swell = new Vector4(Swell(921, 0.53f), Swell(923, 0.71f), Swell(927, 0.61f), 0f);
             _wave = new Vector4(_clocksA.x, _clocksA.y, _clockB, 0.07f * (_pull - 0.4f) * _calm);
             _gust = new Vector4(1f, (0.012f + 0.075f * (_pull - 0.35f)) * _calm, (0.014f + 0.042f * _pull) * _calm, 0f);
         }
@@ -123,13 +150,9 @@ namespace Kage
         {
             if (!s.Point(SpritePoint.Eyes, out var eyes, out _) || !s.Point(SpritePoint.Chest, out var chest, out _) || !s.Point(SpritePoint.Hips, out var hips, out _)) return false;
             var sprite = s.Body.sprite;
-            var texture = sprite.texture;
-            Rect rect = sprite.rect;
-            Vector2 pivot = sprite.pivot;
-            float unit = 1f / sprite.pixelsPerUnit;
+            if (sprite.texture == null) return false;
             Vector3 at = s.Body.transform.position, size = s.Body.transform.lossyScale;
-            _cell = new Vector4(at.x - pivot.x * unit * size.x, at.y - pivot.y * unit * size.y, at.x + (rect.width - pivot.x) * unit * size.x, at.y + (rect.height - pivot.y) * unit * size.y);
-            _cellUv = new Vector4(rect.xMin / texture.width, rect.yMin / texture.height, rect.xMax / texture.width, rect.yMax / texture.height);
+            (_cell, _cellUv) = IdleBreath.Cell(sprite, s.Body.transform);
             _middle = chest;
             _gust.w = at.y;
 
@@ -181,37 +204,62 @@ namespace Kage
         }
 
         /// <summary>
-        /// Where in his standing clip he is after <paramref name="seconds"/> of standing, in exposures: <see cref="SpriteBridge.IdleAt"/>. The clip is a breath there and back. Its pace follows the wind and
-        /// a slow noise, and it turns round a little earlier or later each time, so no two breaths are alike. It starts at the clip's first drawing, as before.
+        /// Where in his standing clip he is after <paramref name="seconds"/> of standing, in exposures: <see cref="SpriteBridge.IdleAt"/>. It names the drawing he has just passed, and
+        /// <see cref="Between"/> how far he is on the way to the next. The clip was played there and back in 2.7 seconds, as fast as it goes, and the whole of him ran backwards every time it
+        /// turned round. He drifts through it now, over some four seconds and never by the same way: two slow swings that never fall in step, each at the pace of the wind, and he comes to
+        /// rest softly wherever he turns. It starts at the clip's first drawing, as before.
         /// </summary>
         public float Idle(SpriteClip clip, float seconds)
         {
-            if (!clip.loop) return Mathf.Min(seconds * clip.fps, clip.frameCount - .01f);
-            if (!ReferenceEquals(clip, _asked)) (_asked, _backAndForth) = (clip, BackAndForth(clip));
-            if (seconds < _idleClock) (_idleClock, _breath) = (0f, 0f);
+            if (!clip.loop) { _between = -1f; return Mathf.Min(seconds * clip.fps, clip.frameCount - .01f); }
+            if (!ReferenceEquals(clip, _asked)) Take(clip);
+            if (seconds < _idleClock) (_idleClock, _swingA, _swingB) = (0f, 0f, 0f);
             float dt = seconds - _idleClock;
             _idleClock = seconds;
-            float pace = 0.62f + 0.7f * Wind.Noise(911, seconds * 0.43f) + 0.18f * _pull;
-            if (!_backAndForth)
-            {
-                _breath = Mathf.Repeat(_breath + dt * clip.fps * pace, clip.frameCount);
-                return _breath;
-            }
-            float half = clip.frameCount * 0.5f;
-            _breath += dt * clip.fps / half * Mathf.PI * pace;
-            const float soft = 0.95f;           // there and back in a straight line, its corners rounded
-            float there = 0.5f - Mathf.Asin(soft * Mathf.Cos(_breath)) / (2f * Mathf.Asin(soft));
-            float settled = Mathf.Min(1f, seconds / 3f);
-            float from = 0.34f * Wind.Noise(917, seconds * 0.29f) * settled, to = 1f - 0.34f * Wind.Noise(919, seconds * 0.23f) * settled;
-            return half * Mathf.Lerp(from, to, there);
+            const float turn = Mathf.PI * 2f;
+            _swingA = Mathf.Repeat(_swingA + dt * turn / 9.4f * (0.25f + 1.4f * Wind.Noise(953, seconds * 0.19f) + 0.2f * _pull), turn);
+            _swingB = Mathf.Repeat(_swingB + dt * turn / 4.1f * (0.25f + 1.4f * Wind.Noise(967, seconds * 0.27f) + 0.2f * _pull), turn);
+            Drift = 0.5f - 0.35f * Mathf.Cos(_swingA) - 0.15f * Mathf.Cos(_swingB);
+
+            while (_image > 0 && Drift < _due[_image]) _image--;
+            while (_image < _due.Length - 2 && Drift >= _due[_image + 1]) _image++;
+            _between = _due.Length < 2 ? 0f : Mathf.InverseLerp(_due[_image], _due[_image + 1], Drift);
+            return (_slot[_image] + 0.5f) * clip.frameCount / clip.drawings.Length;
         }
 
-        /// <summary>Whether a clip plays its drawings there and then back again.</summary>
-        public static bool BackAndForth(SpriteClip clip)
+        /// <summary>How far through the drawings of his standing clip he is, 0 the first to 1 the last.</summary>
+        public float Drift { get; private set; }
+        /// <summary>How far he is from the drawing on show to the next, 0 to 1.</summary>
+        public float Between => Mathf.Max(0f, _between);
+
+        /// <summary>The drawings of a clip in the order they lie on its sheet, which is the order they were drawn in, a place in it that shows each, and when each is due.</summary>
+        void Take(SpriteClip clip)
         {
-            var d = clip.drawings;
-            for (int i = 1; i < d.Length; i++) if (d[i] != d[d.Length - i]) return false;
-            return d.Length > 2;
+            (_asked, _image, _between) = (clip, 0, 0f);
+            int last = 0;
+            foreach (int image in clip.drawings) last = Mathf.Max(last, image);
+            _slot = new int[last + 1];
+            for (int i = clip.drawings.Length - 1; i >= 0; i--) _slot[clip.drawings[i]] = i;
+            _flow = RaikonIdleFlow.Of(clip.id, last + 1);
+            _due = _flow?.times;
+            if (_due != null) return;
+            _due = new float[last + 1];
+            for (int i = 0; i <= last; i++) _due[i] = i / Mathf.Max(1f, last);
+        }
+
+        /// <summary>The drawing he is on the way to and the map of the way, for the shader. Nothing in any other clip.</summary>
+        void Morph(SpriteBridge s)
+        {
+            _next = default;
+            if (_flow == null || _between <= 0f || !ReferenceEquals(s.Clip, _asked) || _image + 1 >= _due.Length) return;
+            var to = _asked.sprites[_image + 1];
+            if (to == null || to.texture != s.Body.sprite.texture || s.Clip.At(s.Exposure) != _image) return;
+            (_next, _nextUv) = IdleBreath.Cell(to, s.Body.transform);
+            Vector3 at = s.Body.transform.position, size = s.Body.transform.lossyScale;
+            float unit = 1f / to.pixelsPerUnit, wide = _asked.cellWidth * unit * size.x, high = _asked.cellHeight * unit * size.y;
+            _flowCell = new Vector4(at.x - _asked.pivotNormalized[0] * wide, at.y - _asked.pivotNormalized[1] * high, 1f / wide, 1f / high);
+            _flowTile = _flow.Tile(_image);
+            _flowBy = new Vector4(wide * _flow.furthest, high * _flow.furthest, _between, _flow.Rim);
         }
 
         void OnDisable()

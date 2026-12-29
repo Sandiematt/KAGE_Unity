@@ -114,7 +114,7 @@ namespace Kage.Rules
 
     /// <summary>
     /// Raikon's Skyfall (JS <c>RAIKON_SKYFALL</c>, 10-data.js; SAN-107): its cooldown (s), the distance band he calls it from (px), the chance, how
-    /// long the mark follows his foe while the storm gathers (s, x the mode's wind-up), how long from the lock to the bolt (s: the dodge window), the
+    /// long the mark follows his foe while the storm gathers (s, x the boss role's wind-up), how long from the lock to the bolt (s: the dodge window), the
     /// strike's width (px), its damage, how long a struck foe stays electrified (s) and the lightning's colour.
     /// </summary>
     public sealed class JsSkyfall
@@ -126,7 +126,7 @@ namespace Kage.Rules
 
     /// <summary>
     /// Raikon's Redline Counter stance (JS <c>RAIKON_STYLE.redline</c>, 41-styles/raikon.js; SAN-107): its cooldown (s), how long before the stance can
-    /// catch a blow (s), how long it is held in phase two and in phase three (s), the punish's delay (s x the mode's wind-up) and damage, how long he
+    /// catch a blow (s), how long it is held in phase two and in phase three (s), the punish's delay (s x the boss role's wind-up) and damage, how long he
     /// stands open once the stance is spent (s), the share of the JS guard (out of 100) the spent stance costs him, and what each blow into the spent
     /// stance costs him on top.
     /// </summary>
@@ -159,13 +159,6 @@ namespace Kage.Rules
     {
         public string Id;
         public double Hp = 1, Dmg = 1, Aggr = 1, Guard = 1, Parry = 1, React = 1, Punish = 1, Idle = 1, Windup = 1, Recovery = 1;
-    }
-
-    /// <summary>A difficulty mode (JS DIFFICULTIES): multipliers on today's tuning; Normal is all 1 (SAN-104 reads its wind-up).</summary>
-    public sealed class JsDifficulty
-    {
-        public string Id;
-        public double Hp = 1, Dmg = 1, BossHp = 1, BossDmg = 1, Windup = 1, Recovery = 1;
     }
 
     /// <summary>One string of a fighting style: the moves in order, the distance band in pixels, its weight, its tell in seconds, and whether it plays only in a situation (code).</summary>
