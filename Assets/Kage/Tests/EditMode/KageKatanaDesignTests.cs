@@ -112,9 +112,10 @@ namespace Kage.Tests
             foreach (string id in new[] { SpriteClips.Idle, SpriteClips.Block, "Parry", "LightCut1", "LightCut2", "Thrust", "HeavyOverhead" })
             {
                 var clip = set.Clips[id];
-                var sheet = Sheet(clip);
                 for (int i = 0; i < clip.images.Length; i++)
                 {
+                    // Parry crosses sheets. The rectangle belongs to the source of this particular drawing.
+                    var sheet = Sheet(clip.sources == null ? clip : clip.sources[i].clip);
                     var image = clip.images[i];
                     var r = image.rect;
                     Vector2 At(float[] uv) => new(r[0] + image.anchor[0] * r[2] + (uv[0] - clip.pivotNormalized[0]) * clip.cellWidth,

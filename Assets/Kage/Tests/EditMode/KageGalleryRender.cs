@@ -46,6 +46,7 @@ namespace Kage.Tests
         static readonly string[] Armors =
         {
             "tachibana_yoroi", "ronin_yoroi", "yami_yoroi", "shinsen_yoroi", "raiko_yoroi", "kagehira_yoroi", "yurei_yoroi", "mugen_yoroi",
+            "ikazuchi_do", "shiden_yoroi",
         };
 
         public static void CommandLine()

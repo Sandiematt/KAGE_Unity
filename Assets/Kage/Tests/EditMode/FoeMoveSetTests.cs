@@ -19,7 +19,11 @@ namespace Kage.Tests
         [Test] public void Garan_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Garan.Id,
             allowed: ("garan.fallingGate", FoeCheck.Travel, "he comes down in front of Kage wherever he stands, so the ground he covers is his distance and not his drawing's"));
         [Test] public void Hisame_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Hisame.Id,
-            allowed: ("hisame.kocho", FoeCheck.Travel, "she comes down behind him wherever he stands, so the ground she covers is his distance and not her drawing's"));
+            allowed: new[]
+        {
+            ("hisame.kocho", FoeCheck.Travel, "she comes down behind him wherever he stands, so the ground she covers is his distance and not her drawing's"),
+            (CloseQuarters.PassingShower, FoeCheck.Travel, "she comes out behind him wherever he stands, so the ground she covers is his distance and not her drawing's"),
+        });
         [Test] public void Shiden_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Shiden.Id, allowed: new[]
         {
             ("shiden.skyfall", FoeCheck.Travel, "he comes down a spear's length from Kage wherever he stands"),
@@ -50,6 +54,7 @@ namespace Kage.Tests
             ("courierStep", FoeCheck.Travel, HeldStride),
             ("tsugumi.undelivered.answer", FoeCheck.Travel, HeldStride),
             ("tsugumi.lunge", FoeCheck.Travel, HeldStride),
+            ("tsugumi.risingKnife.sender", FoeCheck.Used, "her answer to a jump: since she presses on (2026-12-29) this Kage never gets to jump at her. TsugumiFightTests has him jump"),
             ("tsugumi.stoop.air", FoeCheck.Used, "what she does on a press in the air: she leaps with her abilities, and the shared AI makes her jump at him less than once in twelve minutes"),
             ("tsugumi.falseAddress", FoeCheck.Cast, "the stance is her shut wings, drawn from the fourth picture on; the clip's strike is the burst that ends it"),
         });
@@ -73,9 +78,11 @@ namespace Kage.Tests
             ("utsushi.maskThrust", FoeCheck.Travel, DrawnSteps),
             ("utsushi.backToFront", FoeCheck.Travel, DrawnSteps),
             ("stolenFang", FoeCheck.Travel, DrawnSteps),
+            ("utsushi.takenHand.fall", FoeCheck.Used, "it gives back a blow from above or a throw, and this Kage hardly has the time for either. UtsushiMoveSetTests has him strike one"),
         });
         [Test] public void Kasane_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Kasane.Id, allowed: new[]
         {
+            (KasaneAbilities.ContraAnswer, FoeCheck.Used, "for a Kage who strikes into the taut chain, which this one learns not to. KasaneFightTests has him do it"),
             (KasaneAbilities.Step, FoeCheck.Travel, "he vaults over Kage and comes down behind him wherever he stands"),
             (KasaneAbilities.Fang, FoeCheck.Travel, DrawnSteps),
             (KasaneAbilities.Closed, FoeCheck.Cast, "his seal opens on the floor while the third cast is still to come, and his heel brings it down long after it: the heel is no blow of the move"),

@@ -22,6 +22,10 @@ namespace Kage
     {
         public readonly MoveDef ram, kick, overhead, swing, spin, rise, wall;
 
+        /// <summary>Chest to chest (<see cref="CloseString"/>): the boot into his belly and the hammer hauled round behind it; or the haft in his chest, the boot, and the hammer from over the horns.</summary>
+        public readonly MoveDef bootAndHaul, haftAndHammer;
+        public const string BootAndHaul = "ironclad.bootAndHaul", HaftAndHammer = "ironclad.haftAndHammer";
+
         static readonly HitPoint[] Hammer = { HitPoint.Blade };
         static readonly HitPoint[] Boot = { HitPoint.FootN, HitPoint.ShinN };
 
@@ -130,6 +134,9 @@ namespace Kage
             ram.chain[Btn.P] = swing;
             ram.chain[Btn.K] = kick;
             ram.chain[Btn.S] = spin;
+
+            bootAndHaul = CloseString.Make(BootAndHaul, "Boot and Haul", 80, new(kick, 17, 4), new(swing, 45, 8, .16f));
+            haftAndHammer = CloseString.Make(HaftAndHammer, "Haft and Hammer", 102, new(ram, 17, 3, .60f), new(kick, 36, 3), new(overhead, 66, 9, .10f));
         }
 
         /// <summary>
@@ -166,7 +173,7 @@ namespace Kage
             }
         }
 
-        public override MoveDef Ability(string abilityId) => abilityId == OrderIronclad.BootId ? kick : null;
+        public override MoveDef Ability(string abilityId) => abilityId == OrderIronclad.BootId ? kick : CloseString.Find(abilityId, bootAndHaul, haftAndHammer);
 
         public override IEnumerable<MoveDef> Own => new[] { ram, kick, overhead, swing, spin, rise, wall };
 

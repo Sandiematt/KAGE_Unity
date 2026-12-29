@@ -5,7 +5,7 @@ namespace Kage
 {
     /// <summary>
     /// Draws a <see cref="Fighter"/> from a sprite set in place of his rig's parts (ADR-0015). It only reads: his state picks the clip and
-    /// his move's own frames pick the drawing. Hits, hurt circles, the push body, parry contact and clashes stay on the hidden skeleton.
+    /// his move's own frames pick the drawing. Hits, hurt circles, the push body and clashes stay on the hidden skeleton.
     /// </summary>
     public sealed partial class SpriteBridge
     {
@@ -170,6 +170,42 @@ namespace Kage
         {
             var image = _clip.images[_clip.At(Exposure)];
             return Vector2.LerpUnclamped(World(image.Blade_Hilt), World(image.Blade_Tip), along);
+        }
+
+        /// <summary>
+        /// The sparks and the call-out go up before the next Draw. Show the catch now so the hit-stop holds the very
+        /// blade they sit on, even on a turn. A sub-boss without a Parry catches with its raised guard.
+        /// The solver still locks the two skeletons together at its own crossing.
+        /// </summary>
+        internal Vector2 ParryContact(Vector2 solved)
+        {
+            if (!Kage && _f.Tier != CombatTier.Sub) return solved;
+            if (!Has("Parry", out _) && Has(SpriteClips.Block, out var block) && !block.loop)
+                _guard = block.frameCount / (float)block.fps;
+            Draw(0f);
+            if (SpriteClips.Base(_clip.id) is not ("Parry" or SpriteClips.Block)) return solved;
+            // Garan fights with his gauntlets until Storm. His cleaver hangs behind him.
+            if (_clip.weapon == "sheathed" && (Kage || _f.CharacterId == Garan.Id)) return solved;
+            var a = Weapon(0f);
+            var b = Weapon(1f);
+            if (OffWeapon(0f, out var grip) && OffWeapon(1f, out var tip))
+            {
+                // In Second Hand the scabbard intercepts the blow while the kodachi stays over her shoulder.
+                if (_f.CharacterId == Sayo.Id && Set.Stance == "second") (a, b) = (grip, tip);
+                else if (Kage)   // Tsubame catches at the crossing of the two knives.
+                {
+                    // where the two lines cross, kept on the steel of the near one: the ends alone (ParryContactSolver.ClosestPoints) would answer with his grip
+                    Vector2 near = b - a, off = tip - grip, apart = grip - a;
+                    float lean = near.x * off.y - near.y * off.x;
+                    return a + near * Mathf.Clamp(Mathf.Abs(lean) > 1e-5f ? (apart.x * off.y - apart.y * off.x) / lean : .5f, .2f, .9f);
+                }
+            }
+            // The chord of a sickle passes through air. Use the hook itself.
+            if (_f.CharacterId == Kasane.Id || Set.Library.id == "KageYamigama") return b;
+            Vector2 blade = b - a;
+            if (blade.sqrMagnitude < .001f) return solved;
+            float along = Vector2.Dot(solved - a, blade) / blade.sqrMagnitude;
+            return a + blade * Mathf.Clamp(along, .25f, .9f);
         }
 
         /// <summary>The same on the weapon in his left hand. False when the drawing on show has none there.</summary>
@@ -371,6 +407,9 @@ namespace Kage
             {
                 case FState.Ultimate when _f.ArtPicture(Set) is { } art: return art;        // his weapon's rage art shows its own
                 case FState.Attack when _f.move != null: return Move(_f.move, moved);
+                case FState.Idle or FState.Crouch or FState.Walk or FState.Land or FState.Skid
+                    when Has("Parry", out var parry) && _sinceParry * parry.fps < parry.frameCount && (_sinceParry == 0f || _f.state is FState.Idle or FState.Crouch):
+                    return Once(parry, _sinceParry);
                 case FState.Idle or FState.Crouch or FState.Walk when _guard > 0f && !_f.InGuardStance: return Guard(_guard);     // coming down
                 case FState.Walk or FState.Run or FState.Skid when !Kage: return Steps(Set.Clips[_runs > 0f ? SpriteClips.Run : SpriteClips.Walk], moved);
                 case FState.Walk: return Steps(Set.Clips[SpriteClips.Walk], moved);
@@ -385,7 +424,6 @@ namespace Kage
                 case FState.Blockstun: return Guard(Kage ? float.MaxValue : _guard);
                 case FState.Hitstun: return Stagger();
                 case FState.Thrown: return Once(Set.Clips[SpriteClips.HitRecoil], _clock);      // taken hold of; off his feet he falls (SpriteFall)
-                case FState.Idle or FState.Crouch when Has("Parry", out var parry) && _sinceParry * parry.fps < parry.frameCount: return Once(parry, _sinceParry);
                 case FState.Idle or FState.Crouch when _f.InGuardStance: return Guard(Kage ? _clock : _guard);
                 case FState.Crouch when Has("Crouch", out var crouch): return Once(crouch, _clock);
                 case FState.Victory when Has("Noto", out var noto): return (noto, Mathf.Min(NotoFrom + _clock * WinExposures, NotoTo - .01f));

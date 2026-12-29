@@ -1,9 +1,13 @@
 """Shinsen Armor: a shrine warrior's white haori over black, dan-dara teeth, three silver eaves on the near shoulder.
 
 Units are mm. Everything but the plates of the hands is modelled in bind space, from the hips: +x his left, -y ahead, +z up.
+
+A whole outfit (Gear.undress): under the haori indigo travelling trousers with one row of the crimson teeth where they are tied below the knee, white wrapped
+shins, white split-toed socks in dark sandals, and a white sash with a silver cord. The scarf keeps his crimson, the colour of the teeth.
 """
 from math import asin
 from gearkit import *
+import outfit as wear
 
 # The whites are always unlit: which plane is snow and which is fold is painted on, so there are two whites and never a third, and no edge of the light
 # crawls over the facets from one drawing to the next. The metal takes the light.
@@ -11,7 +15,8 @@ PAINT = dict(
     snow='#f2eee8', fold='#b9b4c4', deep='#8b859c', lining='#3d0c15',
     crimson='#c41a2c', scarlet='#dc2b3d', wine='#7a1218',
     silver='#a9aec0', glint='#f8f9fd', steel='#666b80',
-    lacquer='#1b1922', lacquerlit='#34313e', ink='#0a080c')
+    lacquer='#1b1922', lacquerlit='#34313e', ink='#0a080c',
+    indigo='#28304f', indigolit='#3e4a75', indigodeep='#171c33', boot='#8f8b9c')
 
 # The joints in the upright bind pose, from the hips (his right side; the left one mirrors x).
 SPINE = [(0.,0.),(.77,4.42),(1.67,9.59),(2.71,15.49),(3.87,22.12)]      # y, z of Hips, Spine, Spine1, Spine2, Neck
@@ -327,8 +332,24 @@ def tail(g, name, front, back, base, folds, tooth, teeth):
             leash=9,floor=True,legs=False)
 
 
+def dress(g):
+    wear.trunk(g,'Shirt',[(-5,0),(-1,0),(3,0),(7,-.4),(11,-.6),(15,-.4),(18,0),(20.4,0),(22.4,0)],lambda i,j: 'indigo' if i<4 else 'lacquerlit' if j==3 else 'lacquer')
+    wear.arm(g,'Under sleeve',[(-.12,2.2,2.2),(.05,2.7,2.7),(.6,2.6,2.6),(1,2.4,2.4),(1.35,2.2,2.2),(1.86,1.8,1.8)],'lacquer')
+    wear.loose(g,'Trousers','indigo','indigolit','indigodeep',full=6.4,end=1.14,cuff='snow!')
+    # the teeth along the hem of the trousers
+    hem = lambda t: (mix(6.4,6.2,wear.clamp((t-.7)/.25)),)*2+(4.5,)
+    for k in range(6):
+        a = radians(-150+60*k)
+        wear.leg_plate(g,f'Tooth {k}',[(-3.1,.975),(0,.76),(3.1,.975)],hem,a=a,thick=.18,lift=.12,line=0,paint='crimson!')
+    wear.wraps(g,'Kyahan',1.24,1.93,3.4,2.5,4,('snow!','snow!','fold!'))
+    wear.belt(g,'Sash',[(5.4,.1),(5.1,.7),(3.9,1.0),(3.5,.75),(3.1,.95),(1.9,1.1),(1.5,.8),(1.2,1.0),(-.9,.85),(-1.2,.1)],
+              ['snow!','snow!','fold!','silver','glint^','steel','snow!','snow!','fold!'])
+    wear.boots(g,'Tabi',lambda i,j: 'snow!' if j<4 else 'fold!','lacquer')
+
+
 def build():
     g = Gear('shinsen_yoroi',rim='#ff5a62',paint=PAINT)
+    g.undress(boots='boot')
     spine = trunk_weights()
     for name,side in (('Right',-1),('Left',1)):
         n = name[0]
@@ -342,6 +363,7 @@ def build():
     # All the way: a share of it goes astray where his hips spin right round (AirDiveSlash).
     g.bone('Waist',at='Hips',turn=('Head','Head',0))
 
+    dress(g)
     g.skin('Under armour',under(),spine)
     cloth, folds = coat()
     g.skin('Coat',cloth,spine)

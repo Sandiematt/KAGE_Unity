@@ -3,19 +3,21 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Yūrei Armor's light. A broken halo of gold turns behind his head; an ink dragon with a golden back lies in one coil round him, behind his
-    /// shoulder and in front of his thighs; feathers come loose from the mantle when he moves and sail down; a seal lies on the ground under his feet.
-    /// Everything gold is painted solid on a rim of ink, so it is gold on a bright stage and on a dark one. Only the hottest line of each is light.
+    /// Yūrei Armor's light: the ghost that will not leave it. A broken halo of cold fire turns behind his head; a spirit dragon the colour of his soul lies in
+    /// one coil round him, behind his shoulder and in front of his thighs; scraps of the shroud come loose when he moves and sail down; a seal lies on the
+    /// ground under his feet. It is painted solid on a rim of ink, so it shows on a bright stage and on a dark one. Only the hottest line of each is light.
+    /// (It was gold while the armour was a crane's; the armour is a ghost since 2026-12-29.)
     /// </summary>
     public sealed partial class ArmorAura
     {
-        static readonly Color YureiInk = new(0.035f, 0.024f, 0.020f);
-        static readonly Color YureiGold = new(0.91f, 0.66f, 0.28f);
-        static readonly Color YureiPale = new(1f, 0.89f, 0.64f);
-        static readonly Color YureiBronze = new(0.66f, 0.39f, 0.17f);
-        static readonly Color YureiHot = new(1f, 0.97f, 0.88f);
-        static readonly Color YureiIvory = new(1f, 0.973f, 0.922f);
-        static readonly Color YureiMist = new(0.765f, 0.741f, 0.812f);
+        static readonly Color YureiInk = new(0.020f, 0.028f, 0.055f);
+        static readonly Color YureiSoul = new(0.42f, 0.80f, 0.98f);
+        static readonly Color YureiFrost = new(0.86f, 0.97f, 1f);
+        static readonly Color YureiDeep = new(0.19f, 0.42f, 0.74f);
+        static readonly Color YureiHot = new(0.95f, 1f, 1f);
+        static readonly Color YureiVeil = new(0.93f, 0.975f, 1f);
+        static readonly Color YureiShade = new(0.62f, 0.76f, 0.88f);
+        static readonly Color YureiGlow = new(0.30f, 0.72f, 1f);
 
         const float YureiRound = Mathf.PI * 2f;
 
@@ -41,13 +43,13 @@ namespace Kage
             Vector2 Ray(float a) => across * Mathf.Cos(a) + over * Mathf.Sin(a);
             float live = Mathf.Lerp(0.62f, 1f, awake) * (1f + 0.2f * surge), solid = Mathf.Min(1f, live), burst = YureiBurst(5f);
             float turned = time * 0.22f;
-            Vfx.SoftBlob(back, c, Mathf.Abs(across.x) * 1.42f, over.y * 1.42f, Gold.WithA(0.10f * live), 0.35f, 40);
+            Vfx.SoftBlob(back, c, Mathf.Abs(across.x) * 1.42f, over.y * 1.42f, YureiGlow.WithA(0.10f * live), 0.35f, 40);
 
             // two rails, each on its ink, that run out into points at the opening
-            Color deep = YureiInk.WithA(0.86f), thin = YureiInk.WithA(0.70f), rail = YureiGold.WithA(0.9f * solid);
+            Color deep = YureiInk.WithA(0.86f), thin = YureiInk.WithA(0.70f), rail = YureiSoul.WithA(0.9f * solid);
             YureiArc(backInk, c, across, over, 0.905f, 1.125f, YureiOpen - 0.05f, deep, deep);
             YureiArc(backInk, c, across, over, 0.775f, 0.850f, YureiOpen + 0.16f, thin, thin);
-            YureiArc(backInk, c, across, over, 0.945f, 1.085f, YureiOpen, YureiGold.WithA(solid), YureiBronze.WithA(solid));
+            YureiArc(backInk, c, across, over, 0.945f, 1.085f, YureiOpen, YureiSoul.WithA(solid), YureiDeep.WithA(solid));
             YureiArc(backInk, c, across, over, 0.795f, 0.832f, YureiOpen + 0.20f, rail, rail);
 
             // the white-hot line: a light that walks round the ring
@@ -74,10 +76,10 @@ namespace Kage
                 float length = (great ? 0.25f : middle ? 0.15f : 0.085f) * open * (Mathf.Lerp(0.72f, 1f, awake) + 0.25f * burst);
                 float half = great ? 0.030f : middle ? 0.021f : 0.015f;
                 Vector2 ray = Ray(a), side = Ray(a + Mathf.PI * 0.5f), foot = c + ray * 1.115f;
-                Color gold = YureiGold.WithA(solid);
+                Color gold = YureiSoul.WithA(solid);
                 backInk.AddTriangle(foot - ray * 0.03f - side * (half + 0.016f), foot - ray * 0.03f + side * (half + 0.016f), foot + ray * (length + 0.05f),
                                     deep, deep, deep);
-                backInk.AddTriangle(foot - side * half, foot + side * half, foot + ray * length, gold, gold, YureiPale.WithA(solid));
+                backInk.AddTriangle(foot - side * half, foot + side * half, foot + ray * length, gold, gold, YureiFrost.WithA(solid));
             }
 
             // twelve beads between the rails, turning the other way
@@ -87,7 +89,7 @@ namespace Kage
                 if (open <= 0f) continue;
                 Vector2 ray = Ray(a), side = Ray(a + Mathf.PI * 0.5f) * 0.8f, p = c + ray * 0.88f;
                 float size = 0.028f * open, rim = size + 0.018f;
-                Color ink = YureiInk.WithA(0.8f), pale = YureiPale.WithA(solid), gold = YureiGold.WithA(solid);
+                Color ink = YureiInk.WithA(0.8f), pale = YureiFrost.WithA(solid), gold = YureiSoul.WithA(solid);
                 backInk.AddTriangle(p - side * rim, p + ray * rim, p + side * rim, ink, ink, ink);
                 backInk.AddTriangle(p - side * rim, p - ray * rim, p + side * rim, ink, ink, ink);
                 backInk.AddTriangle(p - side * size, p + ray * size, p + side * size, pale, pale, pale);
@@ -197,7 +199,7 @@ namespace Kage
         /// <summary>The parts of the dragon behind him, or those in front of him, into one pair of layers.</summary>
         void YureiBeast(Ribbon ink, Ribbon light, bool ahead, float alpha, float size)
         {
-            Color dark = YureiInk.WithA(0.92f * alpha), gold = YureiGold.WithA(0.95f * alpha), pale = YureiPale.WithA(alpha), bronze = YureiBronze.WithA(0.95f * alpha);
+            Color dark = YureiInk.WithA(0.92f * alpha), gold = YureiSoul.WithA(0.95f * alpha), pale = YureiFrost.WithA(alpha), bronze = YureiDeep.WithA(0.95f * alpha);
             // flames along its back, under the body
             for (int i = 4; i < YureiParts - 6; i += 3)
             {
@@ -285,7 +287,7 @@ namespace Kage
             yureiAt = yureiLine[0];
             yureiAlong = along * (0.135f * size);
             yureiOver = yureiSpine[1] * (0.135f * size);
-            Color dark = YureiInk.WithA(0.95f * alpha), gold = YureiGold.WithA(0.97f * alpha), pale = YureiPale.WithA(alpha), bronze = YureiBronze.WithA(0.97f * alpha);
+            Color dark = YureiInk.WithA(0.95f * alpha), gold = YureiSoul.WithA(0.97f * alpha), pale = YureiFrost.WithA(alpha), bronze = YureiDeep.WithA(0.97f * alpha);
 
             float breath = 0.05f * Mathf.Sin(time * 1.7f);
             for (int i = 0; i < YureiMane.Length; i += 3)
@@ -354,8 +356,8 @@ namespace Kage
             if (near <= 0.01f) return;
             float burst = YureiBurst(3.2f), shine = near * (Mathf.Lerp(0.34f, 0.62f, awake) + 0.25f * surge + 0.9f * burst), solid = Mathf.Min(1f, shine);
             Vector2 c = new(Feet.x, Deck), half = new(0.70f * size, 0.098f * size);
-            Color ink = YureiInk.WithA(0.34f * near), gold = YureiGold.WithA(solid), pale = YureiPale.WithA(solid);
-            Vfx.SoftBlob(back, c, half.x * 1.02f, half.y * 1.02f, Gold.WithA(0.13f * shine), 0.2f, 40);
+            Color ink = YureiInk.WithA(0.34f * near), gold = YureiSoul.WithA(solid), pale = YureiFrost.WithA(solid);
+            Vfx.SoftBlob(back, c, half.x * 1.02f, half.y * 1.02f, YureiGlow.WithA(0.13f * shine), 0.2f, 40);
             YureiEllipse(backInk, c, half, 1f, 0.030f, ink);
             YureiEllipse(backInk, c, half, 1f, 0.014f, gold);
             YureiEllipse(backInk, c, half, 0.90f, 0.022f, ink);
@@ -377,7 +379,7 @@ namespace Kage
             if (sinceParry < 0.55f)
             {
                 float q = 1f - sinceParry / 0.55f;
-                YureiEllipse(back, c, half, 1f + 0.42f * (1f - q * q), 0.03f * q, Gold.WithA(q * near * (GameFeel.reduceFlash ? 0.4f : 1f)));
+                YureiEllipse(back, c, half, 1f + 0.42f * (1f - q * q), 0.03f * q, YureiGlow.WithA(q * near * (GameFeel.reduceFlash ? 0.4f : 1f)));
             }
             // A foot that comes down hard leaves a small ring where it stood.
             if (sinceStep < 0.42f && stepWeight > 0.4f)
@@ -385,7 +387,7 @@ namespace Kage
                 float q = 1f - sinceStep / 0.42f, r = (0.12f + 0.24f * stepWeight * (1f - q * q)) * size;
                 Vector2 small = new(r, r * 0.15f);
                 YureiEllipse(backInk, stepAt, small, 1f, 0.09f * q, YureiInk.WithA(0.40f * q));
-                YureiEllipse(backInk, stepAt, small, 1f, 0.05f * q, YureiPale.WithA(0.85f * q));
+                YureiEllipse(backInk, stepAt, small, 1f, 0.05f * q, YureiFrost.WithA(0.85f * q));
             }
         }
 
@@ -401,7 +403,7 @@ namespace Kage
             layer.Break();
         }
 
-        // ---------------------------------------------------------------- the feathers
+        // ---------------------------------------------------------------- the scraps of the shroud
         struct YureiPlume
         {
             public Vector2 at, speed;
@@ -414,7 +416,7 @@ namespace Kage
         int yureiCount;
         Vector2 yureiHem;
 
-        // A number between 0 and 1 for the n-th feather, the same every time.
+        // A number between 0 and 1 for the n-th scrap, the same every time.
         static float YureiChance(int n, float salt) => Mathf.Repeat(Mathf.Sin(n * 12.9898f + salt * 78.233f) * 437.5453f, 1f);
 
         void YureiPlumes()
@@ -491,9 +493,9 @@ namespace Kage
             };
         }
 
-        // Its outline above and below the quill, root to tip.
-        static readonly Vector2[] YureiVaneOver = { new(-0.5f,0f), new(-0.38f,0.13f), new(-0.05f,0.23f), new(0.25f,0.20f), new(0.5f,0f) };
-        static readonly Vector2[] YureiVaneUnder = { new(-0.5f,0f), new(-0.30f,-0.12f), new(0f,-0.17f), new(0.28f,-0.12f), new(0.5f,0f) };
+        // Its outline above and below the fold down its middle, end to end: torn, so no two bays are alike.
+        static readonly Vector2[] YureiVaneOver = { new(-0.5f,0f), new(-0.40f,0.17f), new(-0.04f,0.11f), new(0.20f,0.24f), new(0.5f,0f) };
+        static readonly Vector2[] YureiVaneUnder = { new(-0.5f,0f), new(-0.28f,-0.06f), new(0.02f,-0.20f), new(0.26f,-0.07f), new(0.5f,0f) };
 
         static void YureiFeather(Ribbon ink, Ribbon light, Vector2 at, float angle, float size, float open, float alpha)
         {
@@ -505,7 +507,7 @@ namespace Kage
                 for (int side = 0; side < 2; side++)
                 {
                     var edge = side == 0 ? YureiVaneOver : YureiVaneUnder;
-                    Color colour = pass == 0 ? YureiInk.WithA(0.9f * alpha) : (side == 0 ? YureiIvory : YureiMist).WithA(alpha);
+                    Color colour = pass == 0 ? YureiInk.WithA(0.9f * alpha) : (side == 0 ? YureiVeil : YureiShade).WithA(alpha);
                     ink.Break();
                     for (int k = 0; k < edge.Length; k++)
                     {
@@ -515,7 +517,7 @@ namespace Kage
                     ink.Break();
                 }
             }
-            Color gold = YureiGold.WithA(alpha), pale = YureiPale.WithA(alpha), hot = YureiHot.WithA(0.5f * alpha);
+            Color gold = YureiSoul.WithA(alpha), pale = YureiFrost.WithA(alpha), hot = YureiHot.WithA(0.5f * alpha);
             ink.AddTriangle(at - along * 0.72f, at - along * 0.3f + over * 0.03f, at + along * 0.42f, gold, gold, pale);
             ink.AddTriangle(at - along * 0.72f, at - along * 0.3f - over * 0.03f, at + along * 0.42f, gold, gold, pale);
             light.AddTriangle(at - along * 0.3f, at + over * 0.02f, at + along * 0.42f, hot, hot, hot);

@@ -66,7 +66,7 @@ namespace Kage.CombatLab.Editor
                 Assert.IsNotNull(foe, "HeavyFoe not found in Prototype.unity");
 
                 var manifestAttacks = ironclad.Clips.Values
-                    .Where(c => SpriteClips.IsAttack(c.id))
+                    .Where(c => SpriteClips.IsAttack(c.id) && c.sources == null)      // the drawn ones: the game cuts its splices together, the sandbox has no use for them
                     .Select(c => c.id)
                     .ToList();
                 var wiredAttacks = (foe.attacks ?? Array.Empty<HeavyFoe.Attack>())
@@ -201,7 +201,7 @@ namespace Kage.CombatLab.Editor
             }
 
             var drifts = new List<string>();
-            foreach (var clip in ironcladSet.Clips.Values.Where(c => SpriteClips.IsAttack(c.id)))
+            foreach (var clip in ironcladSet.Clips.Values.Where(c => SpriteClips.IsAttack(c.id) && c.sources == null))
             {
                 // the first of his moves the clip shows: its own, else the first it names
                 var move = new[] { clip.id }.Concat(clip.moves ?? Array.Empty<string>()).Select(id => runtimeMoves.TryGetValue(id, out var m) ? m : null).FirstOrDefault(m => m != null);

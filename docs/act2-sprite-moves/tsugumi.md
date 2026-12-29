@@ -83,7 +83,7 @@ The knives are reversed in the stance. In a stab they come round point first; ho
 | `tsugumi.risingKnife.sender`<br>Homing Knee | `tsugumi.flyingKnee`, attacks | 56 | 18–25 Mid 7 | near knee | 0.72, 1.07 → 0.67, 1.15 | +0.55 on 15–25 | `RiseTell` 4, `KneeLeap` 15, `RiseCut` 18, `Fade` 42 |
 | `tsugumi.stoop`<br>Stoop | `tsugumi.stoop`, attacks | 72 | 32–36 Overhead 10 | both knives | 1.02, 0.54 → 1.15, 0.20 | leaps 12–35, 1.90 high, lands 0.72 in front of where he stood | `StoopTell` 5, `StoopWings` 20, `StoopFall` 29, `StoopLand` 35, `Fade` 48 |
 | `tsugumi.stoop.air`<br>Falling Post | `tsugumi.stoop`, attacks | 66 | 22–33 Overhead 8 | both knives | 1.02, 0.54 | +0.74 on 21–33 | `StoopTell` 3, `StoopFall` 22, `Fade` 40 |
-| `tsugumi.express`<br>Express | `tsugumi.express`, attacks | 102 | 18–20 Mid 2<br>33–35 High 2<br>50–53 Low 3<br>69–73 Mid 5 | near knife<br>far knife<br>near knife<br>both knives | 1.34, 1.05<br>1.32, 1.55<br>1.28, 0.32 → 1.31, 0.41<br>1.46, 1.19 → 1.48, 1.44 | +0.20 on 9–17<br>+0.08 on 26–32<br>+0.10 on 42–49<br>+0.16 on 60–68 | `ExpressTell` 4, `ExpressStab` 18, `ExpressStab` 33, `ExpressStab` 50, `ExpressStab` 69, `Fade` 78 |
+| `tsugumi.express`<br>Express | `tsugumi.express`, attacks | 96 | 18–20 Mid 2<br>33–35 High 2<br>50–53 Low 3<br>69–73 Mid 5 | near knife<br>far knife<br>near knife<br>both knives | 1.34, 1.05<br>1.32, 1.55<br>1.28, 0.32 → 1.31, 0.41<br>1.46, 1.19 → 1.48, 1.44 | +0.20 on 9–17<br>+0.08 on 26–32<br>+0.10 on 42–49<br>+0.16 on 60–68 | `ExpressTell` 4, `ExpressStab` 18, `ExpressStab` 33, `ExpressStab` 50, `ExpressStab` 69, `Fade` 78 |
 | `tsugumi.wingbeat`<br>Wingbeat | `tsugumi.wingbeat`, attacks | 53 | 18–23 Mid 5 | both hands | 1.04, 1.32 | +0.20 on 12–19<br>−0.20 on 32–44 | `WingFold` 3, `WingBurst` 18, `Fade` 30 |
 | `tsugumi.falseAddress`<br>False Address | `tsugumi.wingbeat`, attacks | 68 | – | no blow | – | – | `WingFold` 3, `VialLive` 14, `Fade` 46 |
 | `tsugumi.falseAddress.answer`<br>False Address | `tsugumi.stoop`, attacks | 72 | 32–36 Overhead 8 | both knives | 1.02, 0.54 → 1.15, 0.20 | leaps 12–35, 1.90 high, lands 0.72 in front of where he stood | `HuskShatter` 0, `StoopWings` 20, `StoopFall` 29, `StoopLand` 35, `Fade` 48 |
@@ -198,3 +198,24 @@ Both are asked only when he has thrown two blows in the last two seconds, or wal
 
 A name without a folder lies directly in the library. Strips: `Screenshots/review/act2-motions/<pack>/<take>.png`. "Mirrored" means the take's right arm is her far one: aim the arms with `point` where the take cannot be turned. `backflip` and `roll` stay the family's: a flat glide back of 1.3 m in 34 frames, untouchable from 2 to 16, and a low glide through him in 30 (`tsugumi_states.py`). `Jump`, `Roll`, `BackStep` and every other clip between the blows is drawn for both stances (`Jump@sender`).
 
+## Chest to chest: the strings of 2026-12-29
+
+The owner: "they rarely fight at all; add more close-range combat mechanics to the sub-bosses". Three more in each phase for a Kage within 1.1 m, cut from blows of the moves above, poses, hit points and drawings alike, so they land where those do. `TsugumiInside.cs`. Knock Twice leads into Signed For, that into Door Shut, and Door Shut into the fan. In the second phase Express, Postage Due, Home Address and Small Print go on into each other, and end in Overflight, Glass Scissor or the lunge.
+
+After a string of his that her guard has stopped she knocks (Postage Due in the second phase). When he crowds her and keeps swinging, Door Shut or Small Print puts him back. When she has struck at nothing for 70 frames (45), she signs for it, knocks, or comes in with the dart (the knee). Holes in the fight are measured by `FoePressureReport`; `ActTwoCloseQuartersTests` holds these rules.
+
+### Delivery
+
+| Move | Frames | Blows: frames, level, damage | Strikes with | Travel (m, frames) | Cues and their frames | Drawn with (clip, exposures) | How it is beaten |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Knock Twice**<br>`tsugumi.knockTwice` | 78, open 35 | 18–21 High 3<br>38–43 Low 6, heavy | near elbow, near heel | +0.24 on 9–17, +0.34 on 26–38, −0.45 on 56–70 | `ColdCallTell` 4, `ColdCallBlow` 18, `SweepCut` 38, `Fade` 47 | `coldCall` 0–9, `doorstep` 1–16, `returned` 14–16 | Guard standing, then low. The elbow is short: a step back makes both miss. |
+| **Signed For**<br>`tsugumi.signedFor` | 88, open 28 | 17–21 Low 2<br>36–40 Mid 3<br>57–60 Mid 6, heavy | near heel, both rings, far knife | +0.24 on 9–16, +0.18 on 26–35, +0.32 on 47–57, −0.50 on 68–82 | `ColdCallTell` 4, `ColdCallBlow` 17, `ColdCallBlow` 36, `SlitCut` 57, `Fade` 64 | `coldCall` 0–1, `coldCall` 9–23, `slit` 3–15 | Guard low, then standing. The pull is light; the knife comes late, so do not let go of the guard. |
+| **Door Shut**<br>`tsugumi.doorShut` | 74, open 31 | 18–21 High 3<br>37–43 Mid 5, heavy | near elbow, near boot | +0.24 on 9–17, +0.20 on 29–37, −1.10 on 48–60 | `ReturnedTell` 4, `ColdCallBlow` 18, `ReturnedHeel` 37, `Fade` 47 | `coldCall` 0–11, `returned` 4–16 | Guard both standing. She goes off his chest and lands 31 frames open: follow her in. |
+
+### Return to Sender
+
+| Move | Frames | Blows: frames, level, damage | Strikes with | Travel (m, frames) | Cues and their frames | Drawn with (clip, exposures) | How it is beaten |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Postage Due**<br>`tsugumi.postageDue` | 84, open 24 | 19–22 High 3<br>35–38 Low 3<br>54–60 Mid 8, heavy | near knife, near knife, near knee | +0.34 on 9–19, +0.10 on 27–34, +0.40 on 50–60, +0.04 on 50–50 | `TalonTell` 4, `TalonCut` 19, `ExpressStab` 35, `KneeHit` 54, `Fade` 64 | `talon` 0–14, `express` 20–25, `flyingKnee` 3–18 | Standing, low, standing. She lands from the knee with 24 frames to go. |
+| **Small Print**<br>`tsugumi.smallPrint` | 88, open 23 | 16–19 Low 3<br>34–38 Mid 3<br>60–65 Mid 8, heavy | near knife, far knife, both forearms | +0.10 on 8–15, +0.26 on 26–34, +0.20 on 54–61 | `ExpressTell` 4, `ExpressStab` 16, `TalonCut` 34, `WingFold` 48, `WingBurst` 60, `Fade` 69 | `express` 0–3, `express` 19–25, `talon` 12–22, `wingbeat` 7–16 | Low, then standing. The shut mantle is the pause before the last. |
+| **Home Address**<br>`tsugumi.homeAddress` | 72, open 23 | 18–24 Mid 4<br>45–49 Mid 9, heavy | near knee, both knives | +0.40 on 14–24, +0.04 on 14–14, +0.16 on 36–44 | `KneeTell` 4, `KneeHit` 18, `ExpressStab` 45, `Fade` 53 | `flyingKnee` 0–14, `express` 26–39 | Guard standing, and hold it: the knives come a breath after the knee. |

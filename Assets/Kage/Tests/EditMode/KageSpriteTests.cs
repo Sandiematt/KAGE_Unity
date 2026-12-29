@@ -140,6 +140,8 @@ namespace Kage.Tests
             // the knockout finishers are moves of their own (Finishers.cs), shown by the clips of the same name
             [SpriteClips.FinisherLegCombo] = SpriteClips.FinisherLegCombo, [SpriteClips.FinisherSpinKick] = SpriteClips.FinisherSpinKick, [SpriteClips.FinisherKnockoutBlow] = SpriteClips.FinisherKnockoutBlow,
             [SpriteClips.FinisherPunchBarrage] = SpriteClips.FinisherPunchBarrage, [SpriteClips.FinisherBladeCut] = SpriteClips.FinisherBladeCut,
+            [Finishers.BreakingWave] = Finishers.BreakingWave, [Finishers.RisingReed] = Finishers.RisingReed,
+            [Finishers.IronGate] = Finishers.IronGate, [Finishers.TurningSky] = Finishers.TurningSky,
         };
 
         /// <summary>Every move he can do with what is in his hand: the move set's, his style's iai counter and the kunai, which no set holds.</summary>
@@ -187,7 +189,7 @@ namespace Kage.Tests
         public void HisClips_AreTheGamesSet_AndEachAttackShowsOnAMove()
         {
             var set = SpriteRoster.Get(KageCharacter.Id);
-            Assert.AreEqual(28 + 14 + 5 + 13, set.Clips.Count, "the approved clips, those of SAN-181, the five knockout finishers and his own techniques");
+            Assert.AreEqual(28 + 14 + 5 + 13 + 4, set.Clips.Count, "the original clips plus four mixed knockout finishers");
             Assert.AreEqual("Assets/Kage/Art/Sprites/KageCombat/kage_combat_anims.json", UnityEditor.AssetDatabase.GetAssetPath(set.timing));
             CollectionAssert.IsEmpty(set.Clips.Keys.Where(SpriteClips.IsAttack).Except(ClipOf.Values), "attacks no move shows");
         }
@@ -322,6 +324,34 @@ namespace Kage.Tests
             StepUntil(loop, () => kage.Sprites.Clip.id == "Parry", "the parry", 20);       // the hit-stop holds some frames
             StepUntil(loop, () => kage.Sprites.Clip.id != "Parry", "its end", 40);
             Assert.AreEqual(SpriteClips.Block, kage.Sprites.Clip.id, "back behind his guard");
+        }
+
+        /// <summary>The impact is published before the next frame. It must already sit on the raised weapon,
+        /// including when Down is held, and the new katana guard must put both hands behind the blade.</summary>
+        [TestCase("mumei", 0), TestCase("kagetsu", -1), TestCase("shizuka", 0)]
+        [TestCase("tsubame", 0), TestCase("onikiri", -1), TestCase("mizuchi", 0), TestCase("yamigama", 0)]
+        [TestCase("nichirin", 0), TestCase("iwakudaki", 0), TestCase("raiko_no_tachi", 0), TestCase("vanguard_yari", 0)]
+        public void Parry_CatchesOnTheWeapon(string weapon, int down)
+        {
+            var (loop, kage, foe) = Fight(With(weapon), 1.6f);
+            kage.input = new ScriptedInput().Add(60, dy: down, buttons: "G");
+            Step(loop, 3);
+            var view = kage.Sprites;
+            Assert.AreEqual(SpriteClips.Block, view.Clip.id);
+            if (SpriteRoster.KageKatanas.ContainsKey(weapon))
+            {
+                Assert.Greater(view.Weapon(0).x, kage.Pos.x + .35f);
+                Assert.Greater(view.Weapon(1).y, view.Weapon(0).y + .3f);
+            }
+            var cut = new HitWindow { dmg = 5, level = HitLevel.Mid, stun = 20, kb = Vector2.right, sword = true };
+            Assert.AreEqual(HitResult.Parried, kage.ReceiveHit(new HitInfo { attacker = foe, w = cut, dmg = 5,
+                kb = Vector2.left, contact = kage.Pos + Vector2.up, moveId = "test", window = -1 }));
+            Assert.AreEqual("Parry", view.Clip.id);
+            Vector2 at = kage.LastParryContact;
+            ParryContactSolver.ClosestPoints(view.Weapon(0), view.Weapon(1), at, at, out var point, out _);
+            Assert.Less(Vector2.Distance(at, point), .001f, weapon);
+            Assert.That(at.x, Is.InRange(kage.Pos.x + .1f, foe.Pos.x));
+            Assert.Greater(Vector2.Distance(at, view.Weapon(0)), .04f, "clear of his grip");
         }
 
         [Test]

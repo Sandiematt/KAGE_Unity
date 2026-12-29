@@ -10,10 +10,11 @@ namespace Kage
     /// <summary>
     /// The speakers' portraits in the dialogue box (SAN-135, GLOSSARY: story scene). A <see cref="PortraitKind.Rig"/> portrait is a
     /// head-and-shoulders render of the speaker's in-game character, built as the fights build it (<see cref="FightBuilder.Spawn"/>) in a studio
-    /// far off every stage, drawn once by a small camera into a transparent texture and put away. Kage is the one of the fights: his sprites in
-    /// the armour, hair or helmet he wears (<see cref="Shoot"/>, which takes the HUD medal's picture too). Everyone else stands as his part set
-    /// in its reference pose. Any character can have one. A <see cref="PortraitKind.Card"/> portrait is a UI image (Raikon's boss card);
-    /// a <see cref="PortraitKind.Machine"/> portrait has no picture yet, only its waveform colour (the recordings, a later ticket).
+    /// far off every stage, drawn once by a small camera into a transparent texture and put away. Kage and every sprite fighter (Act I and Act II
+    /// foes) are drawn from their current sprite sets (<see cref="Shoot"/>, which takes Kage's HUD medal too), with Kage wearing his equipped
+    /// armour and headwear. Non-fighting speakers (<see cref="StoryActor"/>) and part-set characters (Akari, young Kage, young Rem) stand as
+    /// their part sets in their reference pose. A <see cref="PortraitKind.Card"/> portrait is a UI image (Raikon's boss card);
+    /// a <see cref="PortraitKind.Machine"/> portrait has no picture yet, only its waveform colour.
     /// Render on the main thread outside a camera's render (an Update), as <see cref="HudPortrait"/> does.
     /// </summary>
     public sealed class StoryPortraits : IDisposable
@@ -27,15 +28,18 @@ namespace Kage
 
         readonly StoryScript _script;
         readonly Func<string, CharacterDef> _defOf;
+        readonly StageSprites _sprites;
         readonly Dictionary<string, Texture> _textures = new();
         /// <summary>What the speakers drawn from the stage world's own characters wore for their picture.</summary>
         readonly Dictionary<string, (string armor, string head)> _worn = new();
 
         /// <param name="defOf">The character a rig portrait draws, by catalog id (the stage world gives Kage's loadout); null: the catalog's.</param>
-        public StoryPortraits(StoryScript script, Func<string, CharacterDef> defOf = null)
+        /// <param name="sprites">The stage's loaded sprite bank so portraits reuse already-loaded sets without reloading; null outside a stage.</param>
+        public StoryPortraits(StoryScript script, Func<string, CharacterDef> defOf = null, StageSprites sprites = null)
         {
             _script = script;
             _defOf = defOf;
+            _sprites = sprites;
         }
 
         /// <summary>
@@ -59,7 +63,7 @@ namespace Kage
                 {
                     case PortraitKind.Rig:
                         var def = own ?? DefOf(sp.portrait.character);
-                        if (def != null) t = Render(def, sp.Left ? 1f : -1f);
+                        if (def != null) t = Render(def, sp.Left ? 1f : -1f, _sprites);
                         break;
                     case PortraitKind.Card:
                         t = Ui.Tex(sp.portrait.card);
@@ -89,11 +93,11 @@ namespace Kage
         /// <summary>
         /// Draws <paramref name="def"/> head and shoulders, facing <paramref name="face"/> (Kage on the left looks right, into the box).
         /// </summary>
-        public static RenderTexture Render(CharacterDef def, float face)
+        public static RenderTexture Render(CharacterDef def, float face, StageSprites sprites = null)
         {
             var rt = new RenderTexture(Width, Height, 16, RenderTextureFormat.ARGB32) { name = "StoryPortrait_" + def.id, antiAliasing = 4 };
             rt.Create();
-            Shoot(def, face, rt, KageBust);
+            Shoot(def, face, rt, KageBust, sprites: sprites);
             return rt;
         }
 
@@ -116,9 +120,41 @@ namespace Kage
         // His hair in the Idle: .39 m above his eyes, .46 behind them and .12 ahead. The chest and both shoulder guards end .55 below.
         static readonly Crop KageBust = new() { Down = .55f, Up = .39f, Back = .46f, Ahead = .24f, LeastUp = .36f, LeastBack = .42f, Margin = .03f, Sharp = true };
 
-        // His eyes in the first drawing of the Idle of the two sets that have his hair in their sheets (SpriteRoster.WithHair) and so no such point, in cell
-        // coordinates. The edges of the drawing tell nothing: the weapon stands higher than his head.
-        static readonly float[] EyesWithTachi = { .5395f, .6305f }, EyesWithYari = { .5193f, .6352f };
+        // Eye cell UV (u left-to-right, v bottom-to-top) in Idle frame 0 for sprite sets whose manifests have no eyes point:
+        // Kage's two hair-in-sheet sets (SpriteRoster.WithHair) and Act I's roster sheets (measured on their 768x768 Idle cells).
+        static readonly Dictionary<string, float[]> IdleEyesUv = new()
+        {
+            ["KageTachi"] = new[] { .5395f, .6305f },
+            ["KageYari"] = new[] { .5193f, .6352f },
+            ["Kuroe"] = new[] { .540f, .765f },
+            ["Garan"] = new[] { .575f, .735f },
+            ["Hisame"] = new[] { .560f, .755f },
+            ["Shiden"] = new[] { .545f, .765f },
+            ["HollowShade"] = new[] { .570f, .580f },
+            ["HollowHusk"] = new[] { .590f, .630f },
+            ["HollowFlicker"] = new[] { .595f, .520f },
+            ["OrderFootman"] = new[] { .570f, .585f },
+            ["OrderRunner"] = new[] { .595f, .535f },
+            ["OrderShieldbearer"] = new[] { .545f, .595f },
+            ["OrderChainthrower"] = new[] { .565f, .545f },
+            ["OrderIronclad"] = new[] { .570f, .655f },
+        };
+
+        /// <summary>
+        /// Eye/head anchor of <paramref name="clip"/> frame <paramref name="index"/> in local coordinates relative to <paramref name="feet"/>:
+        /// uses the manifest's eyes point when present, the measured cell UV for Act I sets, or the upper-center of the sprite bounds as fallback.
+        /// </summary>
+        internal static Vector2 IdleEyes(SpriteFighterSet set, SpriteClip clip, int index, Vector2 feet, float face, float scale)
+        {
+            var image = clip.images[index];
+            if (image.Point(SpritePoint.Eyes, out _, out _))
+                return SpriteFighterView.Anchor(clip, image.eyes, feet, face, scale);
+            string libId = set?.Library?.id;
+            if (libId != null && IdleEyesUv.TryGetValue(libId, out var uv))
+                return SpriteFighterView.Anchor(clip, uv, feet, face, scale);
+            var sprite = clip.sprites[index];
+            return feet + new Vector2(sprite.bounds.center.x * face, sprite.bounds.max.y - sprite.bounds.size.y * .2f) * scale;
+        }
 
         const float LightAt = 1.4f;                 // seconds into the light of a Legendary armour that are shown
         // The middle of the halo (ArmorAura's middle of his head) from his eyes, and how far from them the picture may go for what he wears on it, metres.
@@ -127,12 +163,12 @@ namespace Kage
 
         /// <summary>
         /// Takes the picture of <paramref name="def"/> into <paramref name="into"/>. A fighter stands in its reference pose
-        /// (<see cref="Fighter.ResetForRound"/>) for the one frame of it, Kage at ease in his Idle as the fights draw him, in his gear and its light;
-        /// <paramref name="kage"/> is what of him it shows. A speaker who never fights (<see cref="CharacterFlags.NonFighter"/>) stands as a
+        /// (<see cref="Fighter.ResetForRound"/>) for the one frame of it, Kage and every sprite foe in their Idle as the fights draw them;
+        /// <paramref name="kage"/> is what of Kage it shows. A speaker who never fights (<see cref="CharacterFlags.NonFighter"/>) stands as a
         /// <see cref="StoryActor"/>.
         /// </summary>
         /// <param name="weapon">The weapon Kage holds now, when it may not be the one of his loadout: only a set that is on show already is read.</param>
-        internal static void Shoot(CharacterDef def, float face, RenderTexture into, Crop kage, string weapon = null)
+        internal static void Shoot(CharacterDef def, float face, RenderTexture into, Crop kage, string weapon = null, StageSprites sprites = null)
         {
             var root = new GameObject("StoryPortraitStudio");
             root.transform.position = new Vector3(StudioX, 0f, 0f);
@@ -145,6 +181,7 @@ namespace Kage
             {
                 Transform head;
                 Fighter dressed = null;
+                Fighter spriteFoe = null;
                 if ((def.flags & CharacterFlags.NonFighter) != 0)
                 {
                     var a = StoryActor.Spawn(root.transform, def, StudioX, 0f, face);
@@ -156,9 +193,12 @@ namespace Kage
                     fight.Context.SpriteFighters = false;
                     fight.Context.Bounds.Set(StudioX - StageBounds.DefaultHalf, StudioX + StageBounds.DefaultHalf);
                     var f = fight.Spawn(def, 0, HeldInput.Instance);
-                    if (def.id == KageCharacter.Id)       // young Kage and everyone else keep their part sets here
+                    bool isKage = def.id == KageCharacter.Id;
+                    if (isKage || SpriteRoster.SetId(def.id) != null)
                     {
-                        if (weapon != null && weapon != def.weaponId) f.EquipWeapon(weapon, 1);
+                        if (isKage && weapon != null && weapon != def.weaponId) f.EquipWeapon(weapon, 1);
+                        string setId = isKage ? (SpriteRoster.KageSet(f.WeaponId) ?? SpriteRoster.KageBare) : SpriteRoster.SetId(def.id);
+                        if (sprites != null && setId != null && sprites.Get(setId) != null) fight.Context.StageSprites = sprites;
                         fight.Context.SpriteFighters = true;
                         f.RefreshSprites();
                     }
@@ -167,11 +207,19 @@ namespace Kage
                     head = f.rig != null ? f.rig.Bone(B.Head) : null;
                     if (f.Sprites != null)
                     {
-                        dressed = f;
-                        if (kage.Sharp) f.Sprites.Density = 2;
-                        f.Sprites.Draw(0f);
-                        if (f.TryGetComponent<ArmorAura>(out var light)) light.Still(LightAt);
-                        LegendaryHelmetFire.Still(f);
+                        if (isKage)
+                        {
+                            dressed = f;
+                            if (kage.Sharp) f.Sprites.Density = 2;
+                            f.Sprites.Draw(0f);
+                            if (f.TryGetComponent<ArmorAura>(out var light)) light.Still(LightAt);
+                            LegendaryHelmetFire.Still(f);
+                        }
+                        else
+                        {
+                            spriteFoe = f;
+                            f.Sprites.Draw(0f);
+                        }
                     }
                 }
 
@@ -187,6 +235,12 @@ namespace Kage
                         ground = MeshKit.Disc(Vector2.zero, half * 1.42f * Mathf.Max(1f, aspect), kage.Middle, kage.Edge, 48);
                         MeshKit.MakeRenderer("PortraitGround", root.transform, ground, MeshKit.Alpha, -3000).transform.position = at;
                     }
+                }
+                else if (spriteFoe != null && spriteFoe.Sprites.Clip != null)
+                {
+                    var s = spriteFoe.Sprites;
+                    var eyes = IdleEyes(s.Set.Whole, s.Clip, s.Clip.At(0), s.Stands, s.Facing, s.Scale);
+                    at = new Vector2(eyes.x - face * 0.04f * scale, eyes.y - 0.08f * scale);
                 }
                 foreach (var r in root.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = Layer;
 
@@ -222,7 +276,7 @@ namespace Kage
         static Vector2 Frame(Fighter f, float face, Crop crop, float aspect, out float half)
         {
             if (!f.Sprites.Point(SpritePoint.Eyes, out var eyes, out _))
-                eyes = SpriteFighterView.Anchor(f.Sprites.Clip, f.Sprites.Set.Library.id == "KageYari" ? EyesWithYari : EyesWithTachi, f.Sprites.Stands, f.Sprites.Facing, f.Sprites.Scale);
+                eyes = IdleEyes(f.Sprites.Set.Whole, f.Sprites.Clip, f.Sprites.Clip.At(0), f.Sprites.Stands, f.Sprites.Facing, f.Sprites.Scale);
             string worn = Hairstyles.Resolve(f.Character?.hairstyle);
             float up = crop.Up, back = crop.Back, ahead = crop.Ahead, fire = Hairstyles.HelmetTier(worn) == "legendary" ? Flames : 0f;
             void Hold(float x, float y)

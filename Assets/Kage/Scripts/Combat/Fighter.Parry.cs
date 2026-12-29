@@ -87,7 +87,7 @@ namespace Kage
         internal void NoteParryContact(in ParryContactSolution sol)
         {
             LastParrySolution = sol;
-            LastParryContact = sol.clashWorld;
+            LastParryContact = Sprites?.ParryContact(sol.clashWorld) ?? sol.clashWorld;
             HasParryContact = true;
         }
 
@@ -284,7 +284,7 @@ namespace Kage
                     _parryLockExtension = info.hasStrikeGeometry && info.strikeTime >= 0f && move.id == info.moveId ? move.ExtensionAt(info.strikeTime) * Weapon.reach : BladeExtension;
                 }
             }
-            float taken = GetParriedCore(by, info, sol.valid ? sol.clashWorld : info.contact, perfect);
+            float taken = GetParriedCore(by, info, sol.valid ? by.LastParryContact : info.contact, perfect);
             if (lockOn && state == FState.Hitstun) _parryCtrl.BeginAttacker(this, _parryImpact, sol, info.hasStrikeGeometry ? info.strikePoint : HitPoint.Blade);
             return taken;
         }

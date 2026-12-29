@@ -86,7 +86,7 @@ namespace Kage.Tests
             var set = SpriteRoster.Get(OrderChainthrower.Id);
             Assert.IsNotNull(set);
             var broken = new List<string>();
-            foreach (var clip in set.Clips.Values)
+            foreach (var clip in set.Clips.Values.Where(c => c.sources == null))      // a splice shows pictures of these (SpriteSplice)
                 for (int i = 0; i < clip.images.Length; i++)
                 {
                     var image = clip.images[i];

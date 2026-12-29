@@ -130,24 +130,106 @@ Each of Act I's sub-bosses has attacks for a Kage who stands against him (`Scrip
 | `shiden.shortDrill` Short Drill | butt 17–21 mid 3, elbow 33–37 high 3, shaft 53–57 mid 5 | 78 | both |
 | `shiden.hobnail` Hobnail | boot 18–22 low 3, elbow 37–40 overhead 5 | 58 | both |
 
-Act II's sub-bosses have theirs since 2026-12-25, one or two in each phase beside the shove. The AI asks for them in the same place (`FightInside`), whatever the style says. They are written in their own files, not in `CloseQuarters.cs`, by the same rules:
+Since 2026-12-29 (the owner: "add more close-range combat mechanics") each has three strings more, a fourth for the second phase if he keeps his weapon through both, and an **answer** (`CloseQuarters.Strings.cs`):
+
+| Move | Blows (frames, level, damage) | Total | Phase |
+| --- | --- | --- | --- |
+| `kuroe.hookAndShove` Hook and Shove | 16–20 mid 3, 36–40 low 3, 58–61 mid 5 | 86 | both |
+| `kuroe.strikeOut` Strike Out | 16–19 mid 3, 44–48 overhead 7 | 78 | both |
+| `kuroe.finalNotice` Final Notice | 16–20 high 3, 36–39 mid 5 | 60 | both |
+| `kuroe.redLine` Red Line | 15–19 high 2, 30–34 mid 2, 48–52 low 3, 69–73 mid 5 | 104 | 2 |
+| `kuroe.turnedPage` Turned Page (answer) | 15–19 mid 4 | 44 | both |
+| `garan.twinGates` Twin Gates | 17–20 mid 4, 30–33 high 4, 51–55 low 7 | 77 | 1 |
+| `garan.collarTie` Collar Tie | 17–20 mid 3 | 48 | 1 |
+| `garan.pestle` Pestle and Mortar | 16–20 high 4, 34–38 mid 4, 56–60 overhead 7 | 86 | 1 |
+| `garan.hornToll` Horn Toll (answer) | 17–22 mid 6 | 46 | 1 |
+| `garan.reapAndRam` Reap and Ram | 17–21 low 5, 41–46 high 8 | 74 | 2 |
+| `garan.hiltStorm` Hilt and Storm | 17–21 high 4, 37–41 low 4, 64–68 mid 8 | 96 | 2 |
+| `garan.hornsAndGate` Horns and Gate | 19–24 high 5, 49–53 overhead 10 | 88 | 2 |
+| `garan.tollGate` Toll Gate (answer) | 17–21 mid 4, 37–41 mid 6 | 72 | 2 |
+| `hisame.gutterKnee` Gutter and Eaves | 16–20 low 3, 34–38 mid 4, 56–60 overhead 6 | 80 | both |
+| `hisame.flashFlood` Flash Flood | 16–19 mid 2, 29–32 high 2, 45–49 low 3, 64–67 mid 5 | 94 | both |
+| `hisame.eddy` Eddy | 16–21 low 4, 39–43 high 6 | 68 | both |
+| `hisame.cloudburst` Cloudburst | 17–20 overhead 3, 35–39 low 3, 53–57 mid 3, 76–81 mid 5 | 106 | 2 |
+| `hisame.passingShower` Passing Shower (answer) | 34–38 mid 8 | 60 | both |
+| `shiden.breach` Breach | 17–21 mid 2, 41–45 mid 4 | 76 | both |
+| `shiden.ferruleReap` Ferrule and Reap | 17–21 mid 2, 38–42 low 3, 54–58 mid 4 | 82 | both |
+| `shiden.bootDrill` Boot Drill | 18–22 low 2, 34–38 high 3, 56–60 mid 4 | 90 | both |
+| `shiden.lastDrill` Last Drill | 17–21 mid 2, 37–41 low 3, 61–66 overhead 4, 82–86 mid 6 | 114 | 2 |
+| `shiden.turnedHaft` Turned Haft (answer) | 16–20 mid 3, 33–37 mid 3 | 62 | both |
+
+- **They are cut from drawings he has** (`SpriteSplices.ActOne.cs`). A blow keeps the pose, the frames round it and the hit points of the move it comes from, so it lands on its drawing. Change a blow and its cut together. A cut needs about one exposure for every four frames, and none with two drawings may stay longer than four, or `SubBossDrawingRateTests` finds it too slow. Cut where one blow leaves the weapon and the next one takes it up: the butt of the staff has just struck, and there the hook behind the knee begins.
+- **An answer** is `reactive`, with `CloseQuarters.Spent` as its `when`: Kage has swung, and nothing of that swing is still to come. Light blows don't stop it before it lands. It is guarded or parried like any other blow and leaves him open after it. Kuroe and Hisame, whom light blows hold in place, also use theirs to get out of a combo: after four and three blows in a row, or once they have been kept from striking for long. It is not a shove: that one is for a Kage who crowds him for long, and throws him two metres back.
+- **A blow that turns into a hold** (`garan.collarTie`): the open hand starts his clinch by `onContact`, on a hit and on a guard. Its stun is short (12 frames), or Kage would still reel when the arms close and could not be thrown.
+- **A turn past him** (`hisame.passingShower`): a flat `Vault` to behind his back, then 14 frames before the cut, so that he can turn after her.
+
+Act II's sub-bosses have theirs since 2026-12-25, and three more in each phase since 2026-12-29 (`TsugumiInside.cs`, `SayoInside.cs`, `UtsushiInside.cs`, `KasaneInside.cs`), beside the shove. The AI asks for them in the same place (`FightInside`), whatever the style says. They are written in their own files, not in `CloseQuarters.cs`, by the same rules:
 
 | Move | Blows (frames, level, damage) | Total | Phase |
 | --- | --- | --- | --- |
 | `tsugumi.coldCall` Cold Call | elbow 18–21 high 3, heel 35–39 low 3, both rings 54–58 mid 5 | 85 | 1 |
-| `tsugumi.express` Express | near knife 18–20 mid 2, far knife 33–35 high 2, near knife 50–53 low 3, both 69–73 mid 5 | 102 | 2 |
+| `tsugumi.express` Express | near knife 18–20 mid 2, far knife 33–35 high 2, near knife 50–53 low 3, both 69–73 mid 5 | 96 | 2 |
 | `sayo.pocketCuts` Pocket Cuts | pommel 19–22 high 4, draw 37–40 mid 6 | 68 | 1 |
 | `sayo.gripStrike` Grip Strike | pommel 19–22 mid 4, then `sayo.firstDraw` | 44 | 1 |
-| `sayo.bothHands` Both Hands | scabbard 20–23 mid 3, pommel 38–41 high 4, both 56–60 mid 7 | 90 | 2 |
-| `sayo.hookAndFall` Hook and Fall | scabbard 20–23 low 4, sword 45–49 overhead 8 | 80 | 2 |
+| `sayo.bothHands` Both Hands | scabbard 20–23 mid 3, pommel 38–41 high 4, both 56–60 mid 7 | 82 | 2 |
+| `sayo.hookAndFall` Hook and Fall | scabbard 20–23 low 4, sword 45–49 overhead 8 | 72 | 2 |
 | `utsushi.faceToFace` Face to Face | brow 17–21 high 3, knee 34–38 mid 3, elbow 55–59 overhead 4 | 84 | 1 |
-| `utsushi.insideOut` Inside Out | elbow 17–21 high 3, heel 34–38 low 3, both pommels 54–58 mid 5 | 84 | 2 |
+| `utsushi.insideOut` Inside Out | elbow 17–21 high 3, heel 34–38 low 4, both pommels 54–58 mid 7 | 80 | 2 |
 | `kasane.countersign` Countersign | forearm 19–23 high 3, ring 36–41 mid 5 | 73 | 1 |
 | `kasane.dottedLine` Dotted Line | heel 19–23 low 3, elbow 44–49 overhead 6 | 81 | 1 |
-| `kasane.collateral` Collateral | knee 20–24 mid 4, crest 39–45 high 7 | 77 | 2 |
-| `kasane.deadWeight` Dead Weight | fist 20–24 mid 4, both fists 46–52 overhead 7 | 84 | 2 |
+| `kasane.collateral` Collateral | knee 20–24 mid 4, crest 39–45 high 7 | 68 | 2 |
+| `kasane.deadWeight` Dead Weight | fist 20–24 mid 4, both fists 46–52 overhead 7 | 75 | 2 |
+| `tsugumi.knockTwice` Knock Twice | near elbow 18–21 high 3, near heel 38–43 low 6 | 78 | 1 |
+| `tsugumi.signedFor` Signed For | near heel 17–21 low 2, both rings 36–40 mid 3, far knife 57–60 mid 6 | 88 | 1 |
+| `tsugumi.doorShut` Door Shut | near elbow 18–21 high 3, near boot 37–43 mid 5 | 74 | 1 |
+| `tsugumi.postageDue` Postage Due | near knife 19–22 high 3, near knife 35–38 low 3, near knee 54–60 mid 8 | 84 | 2 |
+| `tsugumi.smallPrint` Small Print | near knife 16–19 low 3, far knife 34–38 mid 3, both forearms 60–65 mid 8 | 88 | 2 |
+| `tsugumi.homeAddress` Home Address | near knee 18–24 mid 4, both knives 45–49 mid 9 | 72 | 2 |
+| `sayo.sheathedLesson` Sheathed Lesson | grip 19–22 mid 3, hilt 39–42 high 3, blade 57–60 mid 6 | 90 | 1 |
+| `sayo.wristTrap` Wrist Trap | scabbard 18–22 high 3, blade 45–48 mid 7 | 80 | 1 |
+| `sayo.lowCourtesy` Low Courtesy | hilt 19–22 high 3, blade 45–49 low 7 | 82 | 1 |
+| `sayo.underAndOver` Under and Over | scabbard 20–23 low 4, pommel 38–41 high 4, both 63–67 mid 8 | 90 | 2 |
+| `sayo.turnedWrist` Turned Wrist | scabbard 22–25 high 4, scabbard 46–49 low 8 | 72 | 2 |
+| `sayo.longKnock` Long Knock | scabbard 20–23 mid 4, scabbard 42–46 mid 7 | 70 | 2 |
+| `utsushi.shadowBoxing` Shadow Boxing | near hand 16–22 mid 3, near knee 37–41 mid 3, near leg 55–59 high 5 | 88 | 1 |
+| `utsushi.lowMirror` Low Mirror | far blade 17–20 low 3, near elbow 41–45 overhead 6 | 76 | 1 |
+| `utsushi.heldReflection` Held Reflection | the mask 17–21 high 3, near hand 41–47 mid 6 | 82 | 1 |
+| `utsushi.takenHand` Taken Hand | far blade 22–26 mid 3, near hand 43–49 mid 6 | 84 | 1 |
+| `utsushi.takenHand.leg` Taken Hand | near leg 21–25 high 3, near knee 41–45 mid 6 | 78 | 1 |
+| `utsushi.takenHand.low` Taken Hand | far blade 22–25 low 3, near elbow 45–49 overhead 6 | 82 | 1 |
+| `utsushi.takenHand.fall` Taken Hand | near elbow 22–26 overhead 4, far blade 43–47 mid 6 | 82 | 1 |
+| `utsushi.wrongWay` Wrong Way Round | near heel 17–21 low 4, near elbow 36–40 high 4, both pommels 62–66 mid 9 | 88 | 2 |
+| `utsushi.cutShort` Cut Short | both blades 17–21 low 4, near elbow 36–40 high 4, near leg 55–61 mid 8 | 84 | 2 |
+| `utsushi.twoFaces` Two Faces | both pommels 18–22 mid 4, near heel 41–45 low 9 | 68 | 2 |
+| `kasane.woundFist` Wound Fist | left forearm 19–23 high 3, near heel 39–43 low 3, ring 59–64 mid 6 | 98 | 1 |
+| `kasane.overdue` Overdue | near heel 19–23 low 3, near boot 42–48 mid 6 | 86 | 1 |
+| `kasane.stampedTwice` Stamped Twice | ring 19–24 mid 3, left elbow 48–53 overhead 6 | 90 | 1 |
+| `kasane.hauledIn` Hauled In | near knee 24–28 mid 5, crest 45–51 high 10 | 74 | 2 |
+| `kasane.trippedUp` Tripped Up | weight along the deck 22–27 low 4, both fists 54–60 overhead 10 | 84 | 2 |
+| `kasane.compoundInterest` Compound Interest | left fist 20–24 mid 4, crest 43–49 high 5, both fists 67–73 mid 9 | 96 | 2 |
 
-The Ward (`ward.latch`, `ward.crossbar`) and the Mimic (`mimic.knuckle`, `mimic.room`) answer a Kage at their chest with ordinary moves that their styles and strings pick.
+### The mini-bosses
+
+The eight mini-bosses have two strings each since 2026-12-29, by the same rules and asked for in the same place. There was no new drawing for them. `CloseString.Make` puts blows the set already has one behind the other, with their poses, hit points, effects and cues as they are, and `SpriteSplices.MiniBosses.cs` cuts the clip from the clips of those blows, so what lands is where it is drawn. The move is the set's (`MoveSet.Ability`), and the Roster file lists it (`CloseString.Add`). The five Hollows also got a shove out of a kick or a shaft they had (`CloseString.AddShove`), for when they are crowded or pressed for long.
+
+| Move | Blows (frame it lands, level, damage) | Total |
+| --- | --- | --- |
+| `ironclad.bootAndHaul` Boot and Haul | boot 17 mid 4, hammer across 45 mid 8 | 80 |
+| `ironclad.haftAndHammer` Haft and Hammer | ram 17 mid 3, boot 36 mid 3, hammer 66 overhead 9 | 102 |
+| `shieldbearer.rimAndShin` Rim and Shin | shield 16 mid 3, point 37 low 5 | 62 |
+| `shieldbearer.twiceTheBoard` Twice the Board | shield 16 mid 3, shield 37 mid 3, crescent 64 overhead 7 | 96 |
+| `chainthrower.reapAndBoot` Reap and Boot | sickle 16 mid 3, boot 37 mid 5 | 62 |
+| `chainthrower.upAndOver` Up and Over | hook 16 mid 3, hook 38 overhead 6 | 63 |
+| `shade.coldHands` Cold Hands | palm 16 high 3, boot 34 mid 3, reap 57 low 6 | 84 |
+| `shade.breathOnHim` Breath on Him | boot 16 mid 3, held cut 48 overhead 8 | 78 |
+| `flicker.stitches` Stitches | point 16 high 2, near blade 34 low 2, heel 54 mid 5 | 77 |
+| `flicker.heelAndTwo` Heel and Two | heel 16 mid 2, near blade 35 mid 2, far blade 51 mid 5 | 76 |
+| `husk.threeShovels` Three Shovels | cuff 17 mid 3, hook 41 high 4, scoop 69 low 7 | 104 |
+| `husk.bootAndGrave` Boot and Grave | boot 20 mid 4, both fists 52 overhead 9 | 88 |
+| `mimic.ringAndAnkle` Ring and Ankle | ring 16 high 3, moon 38 low 5 | 70 |
+| `mimic.noRoom` No Room | ring 16 high 2, boot 36 mid 3, both moons 68 overhead 7 | 108 |
+| `ward.threshold` Over the Threshold | shaft 18 mid 3, sill 42 low 7 | 86 |
+| `ward.doorJamb` Door Jamb | butt 17 mid 3, shaft 38 mid 3, long end 67 overhead 7 | 100 |
 
 Damage is before the ladder's multiplier. To add one:
 

@@ -37,7 +37,7 @@ namespace Kage.Tests
                 yield return new Case(id, .5f);
         }
 
-        /// <summary>The same for Act II, whose foes press no harder than they did: FoePressureTests holds them to it, and says what its four sub-bosses got of their own.</summary>
+        /// <summary>The same for Act II, whose foes press on as Act I's do since the owner's order of 2026-12-29.</summary>
         internal static IEnumerable<Case> ActTwoCases()
         {
             foreach (string id in ActTwo) for (int p = 0; p < 2; p++) yield return new Case(id, .8f, p);
@@ -69,6 +69,8 @@ namespace Kage.Tests
             public readonly Dictionary<string, int> used = new();
             /// <summary>What he was at in the frames he stood still.</summary>
             public readonly Dictionary<string, int> why = new();
+            /// <summary>What he went through in each stretch of over two seconds without an attack, with Kage on his feet: his state or what he was at, and frames of it.</summary>
+            public readonly List<string> holes = new();
 
             public float AttacksAMinute => 3600f * attacks / Mathf.Max(1, frames);
             public float StillShare => (float)still / Mathf.Max(1, up);
@@ -100,6 +102,21 @@ namespace Kage.Tests
             readonly Fighter _kage;
             MoveDef _was;
             int _wasFrame, _run, _since, _first = -1, _frame;
+            readonly List<(string what, int frames)> _hole = new();
+            const int Hole = 120;
+
+            void Note(string what)
+            {
+                int last = _hole.Count - 1;
+                if (last >= 0 && _hole[last].what == what) _hole[last] = (what, _hole[last].frames + 1);
+                else _hole.Add((what, 1));
+            }
+
+            void Close()
+            {
+                if (_since > Hole) t.holes.Add($"{_since / 60f:0.0} s: " + string.Join(", ", _hole.Select(h => $"{h.what} {h.frames}")));
+                _hole.Clear();
+            }
 
             public Watch(Fighter foe, Fighter kage, Tally t) => (this.foe, _kage, this.t) = (foe, kage, t);
 
@@ -125,6 +142,7 @@ namespace Kage.Tests
                     t.used[m.id] = t.used.GetValueOrDefault(m.id) + 1;
                     if (_first < 0) _first = _frame;
                     if (_since > 0) t.gaps.Add(_since);
+                    Close();
                     _since = 0;
                 }
                 _frame++;
@@ -135,7 +153,12 @@ namespace Kage.Tests
                 else t.up++;
                 bool still = foe.state is FState.Idle or FState.Crouch or FState.Blockstun or FState.Land && Mathf.Abs(foe.LogicVelocity.x) < .25f;
                 if (feet && foe.IsGuarding) t.guard++;
-                if (feet && m == null) { _since++; t.gap = Mathf.Max(t.gap, _since); }
+                if (feet && m == null)
+                {
+                    _since++;
+                    t.gap = Mathf.Max(t.gap, _since);
+                    Note(foe.state is FState.Idle or FState.Crouch or FState.Walk or FState.Run ? AIInputSource.Of(foe)?.Doing ?? "" : foe.IsAttacking && foe.move != null ? foe.move.id : foe.state.ToString());
+                }
                 if (still && feet)
                 {
                     t.still++;
@@ -151,8 +174,20 @@ namespace Kage.Tests
             {
                 if (_run > 0) t.stretches.Add(_run);
                 if (_since > 0) t.gaps.Add(_since);
+                Close();
                 t.firsts.Add(_first < 0 ? frames : _first);
             }
+        }
+
+        /// <summary>
+        /// The frames of a hole ("3.2 s: Hitstun 81, Launched 36, thinks 1") in which nothing of Kage's kept them from striking. Reeling, behind the guard, thrown, falling,
+        /// lying there and getting up are his doing, and so is the step back out of a blow of his. The seconds are rounded, so it may be three frames off.
+        /// </summary>
+        internal static int Free(string hole)
+        {
+            float seconds = float.Parse(hole.Substring(0, hole.IndexOf(' ')), System.Globalization.CultureInfo.InvariantCulture);
+            int his = System.Text.RegularExpressions.Regex.Matches(hole, @"(?:: |, )(?:Hitstun|Blockstun|Launched|Down|Thrown|getUp\w*|backflip) (\d+)").Cast<System.Text.RegularExpressions.Match>().Sum(m => int.Parse(m.Groups[1].Value));
+            return Mathf.RoundToInt(seconds * 60f) - his;
         }
 
         /// <summary>One foe alone with Kage, <paramref name="apart"/> metres from him.</summary>
@@ -165,12 +200,14 @@ namespace Kage.Tests
         }
 
         /// <summary>Kage in the middle of a wave as the road sends it, from both sides. Every foe has a tally of his own, by <paramref name="tally"/> (null: he is not watched).</summary>
-        internal static void MeasureWave(string[] wave, float level, string chapter, Func<int, IInputSource> player, int seeds, int seconds, Func<string, Tally> tally, int firstSeed = 0)
+        internal static void MeasureWave(string[] wave, float level, string chapter, Func<int, IInputSource> player, int seeds, int seconds, Func<string, Tally> tally, int firstSeed = 0,
+            Action<IReadOnlyList<Fighter>> each = null)
         {
-            for (int seed = firstSeed; seed < firstSeed + seeds; seed++) Fight(wave, level, chapter, 0, player(seed), seed, seconds, tally, 8f);
+            for (int seed = firstSeed; seed < firstSeed + seeds; seed++) Fight(wave, level, chapter, 0, player(seed), seed, seconds, tally, 8f, each);
         }
 
-        static void Fight(string[] ids, float level, string chapter, int phase, IInputSource player, int seed, int seconds, Func<string, Tally> tally, float apart)
+        static void Fight(string[] ids, float level, string chapter, int phase, IInputSource player, int seed, int seconds, Func<string, Tally> tally, float apart,
+            Action<IReadOnlyList<Fighter>> each = null)
         {
             var root = new GameObject("Pressure");
             var simulation = Physics2D.simulationMode;
@@ -199,6 +236,7 @@ namespace Kage.Tests
                     kage.health = kage.maxHealth;
                     for (int i = 0; i < foes.Count; i++) foes[i].health = hold[i];
                     foreach (var w in watched) w.Step();
+                    each?.Invoke(foes);
                 }
                 foreach (var w in watched) w.End(60 * seconds);
             }
@@ -236,6 +274,7 @@ namespace Kage.Tests
                 _text.WriteLine($"{foe,-34} {kage,-6} {t}");
                 _text.WriteLine("      still: " + string.Join(", ", t.why.OrderByDescending(p => p.Value).Take(7).Select(p => $"{p.Key} {100f * p.Value / Mathf.Max(1, t.still):0}%")));
                 _text.WriteLine("      moves: " + string.Join(", ", t.used.OrderByDescending(p => p.Value).Select(p => $"{p.Key} {p.Value}")));
+                foreach (string hole in t.holes) _text.WriteLine("      hole: " + hole);
                 float min = t.frames / 3600f;
                 _csv.WriteLine(FormattableString.Invariant($"{foe},{kage},{t.AttacksAMinute:0.0},{100f * t.StillShare:0},{t.longest / 60f:0.00},{t.StretchP95:0.00},{100f * t.GuardShare:0},{t.gap / 60f:0.0},{t.GapP95:0.0},{t.FirstAttack:0.00},{t.blows / min:0.0},{t.dealt / min:0},{100f * t.down / t.frames:0},{100f * t.close / t.frames:0},{t.blowsClose / min:0.0}"));
                 _text.Flush(); _csv.Flush();

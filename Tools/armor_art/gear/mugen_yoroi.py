@@ -1,19 +1,21 @@
 """Mugen Armor (Legendary): an eclipse made into armour.
 
-One great guard on the near shoulder, a crescent moon round a black disc with a burning rim. From under it falls a mantle torn by lightning,
-dark outside and bright violet inside. Everything else is jagged and heavy: a slanting sash of plates, claws on the forearms, fangs at the waist
-and over the shins. mm, in each joint's upright frame: +x his left, -y ahead, +z up. Shapes in the picture plane are (ahead, up).
+A whole outfit (Gear.undress): under it he is the void itself, black close-fitting scale with seams that glow. One great guard on the near shoulder, a crescent
+moon round a black disc with a burning rim, and the same eclipse at his belt. From under the guard falls a mantle of crystal torn by lightning, dark outside
+and bright violet inside. Everything else is jagged and heavy: a slanting sash of plates, claws on the forearms, long fangs at the waist, a horn over each knee
+and greaves that run out in teeth. His scarf is of the same void, lit from inside. mm, in each joint's upright frame: +x his left, -y ahead, +z up. Shapes in the picture plane are (ahead, up).
 """
 from gearkit import *
-from math import atan2, sqrt
+import outfit as wear
 
 PAINT = dict(
-    ink='#17111f', inklit='#2c2139', inkdeep='#0c0912',                 # black lacquer with violet in it
-    plate='#4b3363', platelit='#89669a', platelow='#34224a', platedeep='#20182f',         # the violet plates
+    ink='#17111f', inklit='#33264a', inkdeep='#0c0912',                 # black lacquer with violet in it
+    plate='#4a2f74', platelit='#9a72cf', platelow='#31204f', platedeep='#1d1433',         # the violet plates
     coat='#463058', coatlit='#6b4a86', coatdeep='#20182f',              # the mantle outside
     lining='#9a45d6', liningdeep='#5a2490',                             # and inside
     glow='#da76ff', hot='#ffe6ff', void='#050308',                      # the eclipse
-    gold='#e5a54c', golddeep='#9c6428')
+    gold='#e5a54c', golddeep='#9c6428',
+    silk='#a44be0', silkmid='#6c2ba6', silkshade='#3d1769', silkdeep='#1f0b3a', boot='#2a1f3f')           # his scarf and his boots
 RIM = '#c98bff'
 
 AT = {k:V(v) for k,v in BIND.items()}          # where the joints are in bind space, mm from the hips
@@ -213,7 +215,6 @@ def eclipse(g):
 def lames(g):
     """Two saw-edged lames round each upper arm, over the sleeve. They hang between the shoulder and the elbow as the drawing has it, which is nearer the
     camera than the bone when that hand leads."""
-    g.bone('ElbowR',at='RightForeArm',turn=('RightArm','RightArm',0))
     s = g.solid()
     a, b = AT['RightArm'], AT['RightForeArm']
     length, axis, ahead, out = limb(a,b,V((0,-1,0)))
@@ -261,63 +262,66 @@ def kote(g):
         plate(s,[(1.4,0),(-1.6,0),(-1.9,reach*.42),(-back,reach),(-.2,reach*.62),(1.2,reach*.3)],fin,(-.3,reach*.28),thick=1.1,bevel=.45,rise=.1,
               face='platelit',lit='platelit^',side='plate',back='plate')
     # The drawing may bring his hand nearer the camera than the bone: the kote is hung between the elbow and the drawn wrist.
-    g.bone('WristR',at='RightHand',turn=('RightForeArm','RightForeArm',0))
     along = lambda p: max(0,min(1,(p-AT['RightForeArm']).dot(axis)/length))
     g.skin('Kote R',s.translate(AT['RightForeArm']),{'RightForeArm':lambda p: 1-along(p),'WristR':along},line=.55)
     g.mirror('Kote R','Kote L')
 
 
-def suneate(g):
-    """A shell round the shin from the boot to the band of the hakama. Its top is a row of teeth, the highest in front."""
-    # The drawn shin hangs straight down in its joint's frame (CONTRACT.md, section 3), as long as from the knee to the foot.
-    length, axis, ahead, out = limb(V((0,0,0)),V((0,0,-(AT['RightFoot']-AT['RightLeg']).length)),V((0,-1,0)))
-    if out.x>0:
-        out = -out
+def body(g):
+    """The void under the armour: black scale from the neck to the boots, one lit plane on each limb."""
+    wear.trunk(g,'Void',[(-5,0),(-1,0),(3,0),(7,-.4),(11,-.6),(15,-.4),(18,0),(20.4,0),(22.4,0)],lambda i,j: 'inklit' if j in (3,) and i>4 else 'ink')
+    wear.arm(g,'Sleeve',[(-.12,2.3,2.3),(.05,3.0,3.0),(.6,3.0,3.0),(1,2.6,2.6),(1.35,2.4,2.4),(1.86,1.9,1.9)],lambda i,j: 'inklit' if j==5 else 'ink')
+    wear.leg(g,'Void',[(0,5.2,5.3,4.3),(.12,5.5,5.6,4.4),(.3,5.6,5.5,4.4),(.5,5.1,5.0,4.1),(.75,4.4,4.3,3.7),(1,3.8,3.6,3.5),(1.3,3.1,3.4,3.1),(1.6,2.7,2.9,2.7),(1.94,2.4,2.5,2.4)],
+             lambda i,j: 'inklit' if j==2 else 'inkdeep' if j in (5,6) else 'ink')
+
+
+def girdle(g):
+    """A broad black belt in two lames, and on it, turned to the camera, the eclipse once more."""
+    wear.belt(g,'Girdle',[(5.6,.1),(5.3,.8),(3.0,1.0),(2.4,.6),(2.2,1.0),(-.4,1.1),(-1.2,.7),(-1.4,0)],['platelit^','plate','platedeep','inkdeep','platelit^','platedeep','inkdeep'])
     s = g.solid()
-    spot = lambda t,f,o: axis*(t*length)+ahead*f+out*o
-    n = 12
-    def ring(t, f, o, shift=0):
-        return [spot(t,shift+f*cos(tau*(k+.5)/n),(o+.5)*sin(tau*(k+.5)/n)) for k in range(n)]
-    s.loft([ring(.91,2.3,2.3,.1),ring(.905,3.0,3.0,.2),ring(.87,3.2,3.2,.2),ring(.84,2.9,2.9,.2),ring(.60,3.5,3.4,.3),ring(.54,4.4,4.4,.2),ring(.5,4.6,4.6,.2),ring(.48,3.6,3.6,.2)],
-           ['inkdeep','platelit^','inkdeep','ink','inklit','platelit^','inkdeep'])
-    # The teeth: front, near side, back, and the same on the inner side, which the far leg shows.
-    for turn,high,wide in ((0,.10,2.6),(-58,.24,2.3),(-118,.33,2.1),(58,.24,2.3),(118,.33,2.1),(180,.36,2.0)):
+    a = radians(-34)
+    out, along = V((sin(a),-cos(a),0)), V((cos(a),sin(a),0))
+    middle = V((sin(a)*6.7,-cos(a)*7.0,1.9))
+    circle = lambda r,h,shift=0: [middle+along*(shift+r*cos(tau*k/20))+Z*(shift+r*sin(tau*k/20))+out*h for k in range(20)]
+    s.loft([circle(3.5,-.6),circle(3.5,.9),circle(3.1,1.15),circle(2.95,1.0),circle(2.25,1.02,.16),circle(2.1,1.02,.22),circle(.2,1.1,.22)],['golddeep','gold^','void','glow*','hot!','void!'])
+    for turn,long in ((90,4.2),(-90,6.2),(180,4.4),(0,4.4)):        # four rays, the lowest the longest
         c, d = cos(radians(turn)), sin(radians(turn))
-        def tooth(p, q, r):
-            rad = 4.3+r-p*p/14-.16*q
-            return axis*(.62*length-q)+ahead*(.2+c*rad-d*p)+out*(-d*rad-c*p)
-        tall = (.62-high)*length
-        plate(s,[(-wide,0),(wide,0),(wide*.92,tall*.42),(wide*.1,tall),(-wide,tall*.36)],tooth,(0,tall*.3),thick=.8,bevel=.7,rise=.25,face='plate')
-    g.rigid('Suneate R','RightLeg',s,line=.55)
-    g.mirror('Suneate R','Suneate L')
+        ray = lambda p,q,r: middle+along*(c*p-d*q)+Z*(d*p+c*q)+out*(r-.1)
+        s.slab([(2.8,-1.5),(2.8+long*.35,-1.0),(2.8+long,0),(2.8+long*.35,1.0),(2.8,1.5)],ray,.85,'plate',bevel=.4,edge='platelit^',side='platedeep')
+    g.skin('Eclipse buckle',s,{'Hips':1.},line=.45)
+
+
+def suneate(g):
+    """Fanged greaves: a black tube, long violet teeth that climb from the boot over the shin, a horned cap over the knee, claws on the boot."""
+    wear.leg(g,'Greave',[(1.26,3.7,3.9,3.5),(1.30,4.0,4.1,3.7),(1.5,3.6,3.8,3.4),(1.78,3.1,3.2,3.0),(1.8,3.6,3.6,3.4),(1.92,3.5,3.4,3.2),(1.94,2.9,2.9,2.8)],
+             lambda i,j: ('platelit^','ink','inkdeep','platelit^','platedeep','inkdeep')[i])
+    shin = lambda t: (mix(4.0,3.3,wear.clamp((t-1.3)/.5)),)*2+(mix(3.7,3.1,wear.clamp((t-1.3)/.5)),)
+    lit = lambda du,dv: 'platelit^' if dv<.25 else 'platelow'
+    for name,a,top,wide in (('Fang a',0,1.06,2.5),('Fang b',62,1.20,2.2),('Fang c',118,1.14,2.1),('Fang d',178,1.02,2.2),('Fang e',-62,1.2,2.2)):
+        wear.leg_plate(g,name,[(0,top),(wide*.62,1.36),(wide,1.52),(wide*.8,1.80),(-wide*.8,1.80),(-wide,1.52),(-wide*.62,1.36)],shin,a=radians(a),thick=.95,lift=.45,line=.45,
+                       bevel=.6,paint='plate',edge=lit,side='platedeep')
+    wear.leg_plate(g,'Shin seam',[(0,1.22),(.45,1.42),(.2,1.55),(.5,1.74),(-.35,1.58),(0,1.44),(-.45,1.36)],shin,a=radians(4),thick=.2,lift=1.55,line=0,paint='glow*')
+    wear.knees(g,'Knee',[(0,7.4),(1.6,3.2),(3.3,1.6),(2.6,-1.6),(0,-4.8),(-2.6,-1.6),(-3.3,1.6),(-1.6,3.2)],3.9,thick=1.4,line=.5,paint='plate',bevel=.9,
+               edge=lambda du,dv: 'platelit^' if dv>-.3 else 'platelow',side='platedeep')
+    # A cuisse on the thigh, a long pointed blade with a burning edge.
+    thigh = lambda t: (mix(5.6,4.5,wear.clamp(t/.8)),)*2+(mix(4.4,3.8,wear.clamp(t/.8)),)
+    wear.leg_plate(g,'Cuisse',[(-2.6,.34),(2.6,.34),(3.0,.52),(1.7,.70),(0,.93),(-1.7,.70),(-3.0,.52)],thigh,a=radians(20),thick=1.0,lift=.5,line=.5,
+                   bevel=.7,paint='platelow',edge=lambda du,dv: 'glow*' if dv>.3 else 'platelit^',side='platedeep')
+    wear.leg_plate(g,'Thigh seam',[(.5,.16),(.1,.34),(.9,.42),(.2,.60),(.9,.68),(0,.90),(.2,.70),(-.6,.62),(.1,.44),(-.7,.36),(-.1,.16)],thigh,a=radians(98),
+                   thick=.25,lift=.25,line=0,paint='glow*')
+    wear.boots(g,'Boot',lambda i,j: 'plate' if j in (1,2) else 'platelow' if j<6 else 'platedeep','platelit')
 
 
 def kusazuri(g):
-    """Fangs round each drawn thigh, behind the obi and its tails. They hang from the waist and give way with the leg."""
-    follow = lambda p: max(0,min(1,(-p.z-1.2)/5.5))
-    for near in (True,False):
-        s = g.solid()
-        base = AT['RightUpLeg']
-        # From the back round the camera side to the front: angle from straight ahead, length, half width at the top.
-        fangs = [(-158,13.5,3.3),(-108,16.5,3.5),(-62,14.0,3.4),(-16,10.5,3.1),(38,10.5,3.2),(90,12,3.5),(146,12.5,3.3)]
-        for order,(turn,long,wide) in enumerate(fangs):
-            a = radians(turn if near else -turn)
-            lift = .0 if order%2 else .32
-            def at(p, q, r, squash=1.):
-                # q runs down from the belt. The skirt opens a little toward its hem.
-                b = a+p/6.6
-                flare = .20*q
-                w, d = 4.15+.03*q+r+lift, 6.0+flare+r+lift
-                return base+V((w*sin(b),-d*cos(b)+.4,-.4-q))
-            sweep = -1.5 if near else 1.5      # the points lean back, as the mantle does
-            plate(s,[(-wide,0),(wide,0),(wide*1.02,3.6),(-wide*1.02,3.6)],lambda p,q,r: at(p,q,r+.55),(0,1.8),thick=.55,bevel=.6,rise=.1,
-                  face='ink',lit='inklit^',low='inkdeep',side='inkdeep',light=(-.5,-.85))
-            back = 1 if near else -1
-            tip = -back*1.9
-            shape = [(-wide,2.6),(wide,2.6),(wide*1.05,long*.52),(wide*.62,long*.60),(tip,long),(-wide*.75,long*.70),(-wide*1.05,long*.55)]
-            plate(s,shape,at,(0,long*.46),thick=.7,bevel=.75,rise=.2,face='plate' if order%2 else 'platedeep',trim='gold' if order%2 else None,band=.32,light=(-.5,-.85) if near else (.5,-.85))
-        side = 'Right' if near else 'Left'
-        g.skin('Kusazuri '+side[0],s,{'Hips':lambda p: 1-follow(p), side+'UpLeg':follow})
+    """Fangs round each thigh. They hang from the belt and give way with the leg; every other one has a burning edge."""
+    for side in ('Right','Left'):
+        panels = []
+        for k,(turn,long,wide) in enumerate(((-162,17,3.3),(-116,21,3.6),(-72,18,3.5),(-30,13.5,3.2),(14,12,3.0),(58,14,3.3),(104,17,3.5),(150,17,3.3))):
+            shape = [(-wide,0),(wide,0),(wide*1.05,long*.46),(wide*.55,long*.58),(-1.6,long),(-wide*.75,long*.66),(-wide*1.05,long*.5)]
+            burns = k%2==1
+            panels.append(dict(turn=turn,outline=shape,lift=.45 if burns else 0.,thick=.85,paint='plate' if burns else 'platedeep',bevel=.7,
+                               edge=(lambda du,dv: 'glow*' if dv>.35 else 'platelit^') if burns else 'platelow',side='platedeep'))
+        wear.skirt(g,'Kusazuri',side,panels,start=.4,line=.5,flare=.15)
 
 
 # ---- the mantle ------------------------------------------------------------
@@ -435,6 +439,9 @@ def mantle(g):
 
 def build():
     g = Gear('mugen_yoroi',rim=RIM,paint=PAINT)
+    g.undress(scarf=('silk','silkmid','silkshade','silkdeep'),boots='boot')
+    body(g)
+    girdle(g)
     cuirass(g)
     collar(g)
     eclipse(g)

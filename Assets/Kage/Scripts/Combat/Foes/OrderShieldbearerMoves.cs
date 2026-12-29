@@ -11,6 +11,10 @@ namespace Kage
     {
         public readonly MoveDef thrust, low, cut, rise, shove, guard;
 
+        /// <summary>Chest to chest (<see cref="CloseString"/>): the rim of the shield in his face and the point under it; or the shield twice and the crescent over the top.</summary>
+        public readonly MoveDef rimAndShin, twiceTheBoard;
+        public const string RimAndShin = "shieldbearer.rimAndShin", TwiceTheBoard = "shieldbearer.twiceTheBoard";
+
         static readonly HitPoint[] Point = { HitPoint.Blade };
         static readonly HitPoint[] Shield = { HitPoint.Fist };
 
@@ -89,7 +93,12 @@ namespace Kage
             guard.counterTo = 24;
             guard.counterFrontOnly = guard.counterLightOnly = true;
             guard.counterAnswer = thrust;
+
+            rimAndShin = CloseString.Make(RimAndShin, "Rim and Shin", 62, new(shove, 16, 3, .08f), new(low, 37, 5, .16f));
+            twiceTheBoard = CloseString.Make(TwiceTheBoard, "Twice the Board", 96, new(shove, 16, 3, .08f), new(OrderShieldbearer.Bash(), 37, 3, .14f), new(cut, 64, 7, .08f));
         }
+
+        public override MoveDef Ability(string abilityId) => CloseString.Find(abilityId, rimAndShin, twiceTheBoard);
 
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
         {

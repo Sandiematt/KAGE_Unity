@@ -12,9 +12,9 @@ namespace Kage
     /// any length, and what comes after it never is.
     /// <list type="bullet">
     /// <item><b>"Quiet Hand"</b>: Half Fang (<c>halfFang</c>), Slow Hand and the Overhead it turns into when it touches, Dash Cut, Pocket Cuts, Rising Cut, Mist Sweep, Hilt
-    /// Check, and Kaeshi for a blow she has parried.</item>
+    /// Check, and Kaeshi for a blow she has parried. Chest to chest: Grip Strike, Sheathed Lesson, Wrist Trap and Low Courtesy.</item>
     /// <item><b>"Second Hand"</b>: Whole Fang (<c>halfFang</c> again, now that she has a second hand to finish it with), Counter Stance and the Second Kaeshi in it, Quiet Pierce,
-    /// Both Hands, Hook and Fall, Falling Moon, Moonrise, Scabbard Check and <b>Late Moon</b>, her ultimate.</item>
+    /// Both Hands, Hook and Fall, Falling Moon, Moonrise, Scabbard Check, Under and Over, Turned Wrist, Long Knock and <b>Late Moon</b>, her ultimate.</item>
     /// </list>
     /// The two phases share no drawing: in the first the sword lives in its scabbard, in the second it never goes back but for Late Moon. Every move plays its own cue on its first frame,
     /// as it always has, and named ones on its beats (<see cref="Beats"/>). Vfx.Sayo.cs draws them all through <see cref="Vfx.SayoMoveCue"/>.
@@ -30,6 +30,9 @@ namespace Kage
         public const string HiltCheck = "sayo.hiltCheck", ScabbardCheck = "sayo.scabbardCheck";
         /// <summary>Chest to chest in her first phase: the hilt, a silence, and the draw out of it. It is her own Grip Strike.</summary>
         public const string GripStrike = "sayo.gripStrike";
+        /// <summary>Chest to chest, three more in each phase (<see cref="SayoInside"/>).</summary>
+        public const string SheathedLesson = "sayo.sheathedLesson", WristTrap = "sayo.wristTrap", LowCourtesy = "sayo.lowCourtesy",
+            UnderAndOver = "sayo.underAndOver", TurnedWrist = "sayo.turnedWrist", LongKnock = "sayo.longKnock";
         /// <summary>What her second hand adds.</summary>
         public const string BothHands = "sayo.bothHands", Hook = "sayo.hookAndFall", FallingMoon = "sayo.fallingMoon", Moonrise = "sayo.moonrise",
             SecondAnswer = "sayo.secondKaeshi", LateMoon = "sayo.lateMoon";
@@ -37,8 +40,8 @@ namespace Kage
         public const string WholeFang = "sayo.wholeFang", SecondHandDraw = "sayo.secondHand";
 
         /// <summary>What she may use while the sword lives in its scabbard, and once it is out for good.</summary>
-        public static readonly string[] QuietHand = { Fang, Slow, Overhead, Dash, Pocket, Rising, Answer, MistSweep, HiltCheck, GripStrike };
-        public static readonly string[] SecondHand = { Fang, Counter, QuietPierce, BothHands, Hook, FallingMoon, Moonrise, SecondAnswer, ScabbardCheck, LateMoon };
+        public static readonly string[] QuietHand = { Fang, Slow, Overhead, Dash, Pocket, Rising, Answer, MistSweep, HiltCheck, GripStrike, SheathedLesson, WristTrap, LowCourtesy };
+        public static readonly string[] SecondHand = { Fang, Counter, QuietPierce, BothHands, Hook, FallingMoon, Moonrise, SecondAnswer, ScabbardCheck, LateMoon, UnderAndOver, TurnedWrist, LongKnock };
         /// <summary>Non-JS abilities of the first phase, and of the second.</summary>
         public static readonly string[] ExtraIds = QuietHand.Where(id => id != Fang).ToArray();
         public static readonly string[] PhaseTwoExtraIds = SecondHand.Where(id => id is not (Fang or Counter)).ToArray();
@@ -61,7 +64,7 @@ namespace Kage
         {
             Slow, Overhead, Dash, Pocket, Rising, Answer, Fang, Counter, "sayo.lowReturn", MistSweep, QuietPierce, HiltCheck,
             "sayo.firstDraw", GripStrike, "sayo.scabbardThrow", "sayo.secondCut", "sayo.buttStrike", BothHands, Hook, FallingMoon, Moonrise, SecondAnswer, ScabbardCheck, LateMoon,
-            WholeFang, SecondHandDraw,
+            WholeFang, SecondHandDraw, SheathedLesson, WristTrap, LowCourtesy, UnderAndOver, TurnedWrist, LongKnock,
         };
 
         /// <summary>
@@ -138,6 +141,8 @@ namespace Kage
             _registered = true;
             RegisterQuietHand();
             RegisterSecondHand();
+            SayoInside.RegisterQuietHand();
+            SayoInside.RegisterSecondHand();
             Strings();
         }
 
@@ -315,32 +320,32 @@ namespace Kage
             Reg(QuietPierce, PierceMove, 4.2, 1.3f, 3.0f, 0.6f);
 
             // Chest to chest: the end of the scabbard in his ribs, the pommel at his jaw, and both hands crossing on the way out.
-            BothHandsMove = New(BothHands, "Both Hands", 90)
+            BothHandsMove = New(BothHands, "Both Hands", 82)
                 .Key(5, SayoMoves.Butted(-0.12f, 0.94f, 8f, -0.20f), Ease.OutQuad).Key(18, SayoMoves.Butted(-0.14f, 0.94f, 9f, -0.21f))
                 .Key(20, SayoMoves.Butted(0.12f, 0.92f, -15f, -0.18f).HandN(0.38f, 0.96f).BladeN(8f), Ease.OutExpo).Key(21, SayoMoves.Butted(0.14f, 0.92f, -15f, -0.18f).HandN(0.39f, 0.96f).BladeN(7f)).Key(23, SayoMoves.Butted(0.24f, 0.92f, -18f, -0.18f).HandN(0.42f, 0.95f).BladeN(7f), Ease.OutQuad)
                 .Key(30, P().Hip(-0.04f, -0.15f, 5f).Chest(8f).Head(-4f).Feet(0.40f, -0.30f).HandF(-0.12f, 1.28f).Blade(168f).HandN(0.20f, 0.98f).BladeN(50f), Ease.InOutQuad).Key(36, P().Hip(-0.05f, -0.15f, 6f).Chest(9f).Head(-5f).Feet(0.40f, -0.30f).HandF(-0.14f, 1.28f).Blade(168f).HandN(0.20f, 0.98f).BladeN(50f))
                 .Key(38, Into(-14f, -0.14f, 0.09f).HandF(0.59f, 1.18f).Blade(166f).HandN(-0.02f, 0.96f).BladeN(56f), Ease.OutExpo).Key(39, Into(-14f, -0.14f, 0.09f).HandF(0.59f, 1.18f).Blade(166f).HandN(-0.02f, 0.96f).BladeN(56f)).Key(41, Into(-18f, -0.14f, 0.12f).HandF(0.65f, 1.19f).Blade(170f).HandN(-0.06f, 0.96f).BladeN(56f), Ease.OutQuad)
                 .Key(49, P().Hip(-0.03f, -0.19f, 4f).Chest(4f).Head(-2f).Feet(0.42f, -0.32f).HandF(-0.06f, 1.20f).Blade(136f).HandN(-0.02f, 0.92f).BladeN(210f), Ease.InOutQuad).Key(54, P().Hip(-0.04f, -0.20f, 5f).Chest(5f).Head(-3f).Feet(0.42f, -0.32f).HandF(-0.08f, 1.20f).Blade(138f).HandN(-0.04f, 0.92f).BladeN(212f))
                 .Key(56, Into(-18f, -0.20f, 0.08f).HandF(0.51f, 0.95f).Blade(-9f).HandN(0.26f, 0.88f).BladeN(18f), Ease.OutExpo).Key(57, Into(-18f, -0.20f, 0.08f).HandF(0.51f, 0.95f).Blade(-9f).HandN(0.26f, 0.88f).BladeN(18f)).Key(60, Into(-22f, -0.22f, 0.10f).HandF(0.37f, 0.77f).Blade(-28f).HandN(0.34f, 1.10f).BladeN(38f), Ease.Linear).Key(68, Into(-20f, -0.21f, 0.10f).HandF(0.36f, 0.78f).Blade(-20f).HandN(0.32f, 1.14f).BladeN(42f))
-                .Key(90, Second(), Ease.InOutQuad)
-                .Travel(10, 18, .22f).Travel(28, 36, .12f).Travel(48, 55, .14f).Travel(70, 85, -.36f)
+                .Key(82, Second(), Ease.InOutQuad)
+                .Travel(10, 18, .22f).Travel(28, 36, .12f).Travel(48, 55, .14f).Travel(68, 79, -.30f)
                 .Hit(20, 23, SayoMoves.Saya, 3, HitLevel.Mid, new Vector2(0.4f, 0f), stun: 21, hitstop: 5, shake: 0.09f, radius: 0.13f).Vector(StrikeVector.Thrust).Wood()
                 .Hit(38, 41, SayoMoves.Hilt, 4, HitLevel.High, new Vector2(0.4f, 0f), stun: 18, hitstop: 5, shake: 0.10f, radius: 0.14f).Vector(StrikeVector.Mid)
                 .Hit(56, 60, SayoMoves.Both, 7, HitLevel.Mid, new Vector2(2.4f, 0.3f), stun: 22, hitstop: 8, shake: 0.2f, heavy: true, radius: 0.13f, postureMul: 1.3f).Vector(StrikeVector.Mid)
-                .Taps(2).Beat(20, Cut).Beat(38, Cut).Beat(56, Cut).Beat(80, Home).Sword();
+                .Taps(2).Beat(20, Cut).Beat(38, Cut).Beat(56, Cut).Beat(76, Home).Sword();
             Inside(BothHands, BothHandsMove, 4.0, 1.2f);
 
             // The scabbard behind his knee, a breath, the tap, and the sword on a head that has come down to meet it.
-            HookMove = New(Hook, "Hook and Fall", 80)
+            HookMove = New(Hook, "Hook and Fall", 72)
                 .Key(4, Tapped().Hip(-0.08f, -0.26f, 6f), Ease.OutQuad).Key(11, P().Hip(-0.08f, -0.33f, 6f).Chest(-14f).Head(10f).Feet(0.34f, -0.38f).HandF(-0.10f, 1.10f).Blade(136f).HandN(0.06f, 0.54f).BladeN(-140f), Ease.OutQuad).Key(18, P().Hip(-0.08f, -0.34f, 6f).Chest(-15f).Head(11f).Feet(0.34f, -0.38f).HandF(-0.10f, 1.10f).Blade(136f).HandN(0.04f, 0.53f).BladeN(-142f))
                 .Key(20, Into(-28f, -0.36f, 0.08f).HandF(-0.12f, 1.00f).Blade(134f).HandN(0.61f, 0.32f).BladeN(-31f), Ease.OutExpo).Key(21, Into(-28f, -0.36f, 0.08f).HandF(-0.12f, 1.00f).Blade(134f).HandN(0.46f, 0.44f).BladeN(-24f)).Key(23, Into(-24f, -0.34f, 0.04f).HandF(-0.12f, 1.06f).Blade(132f).HandN(0.44f, 0.40f).BladeN(-22f), Ease.OutQuad)
                 .Key(33, P().Hip(-0.05f, -0.08f, 7f).Chest(12f).Head(-7f).Feet(0.38f, -0.32f).HandF(0.00f, 1.64f).Blade(120f).HandN(0.12f, 1.52f).BladeN(150f), Ease.OutQuad).Key(43, P().Hip(-0.06f, -0.07f, 8f).Chest(14f).Head(-8f).Feet(0.38f, -0.32f).HandF(-0.01f, 1.66f).Blade(123f).HandN(0.10f, 1.50f).BladeN(152f))
                 .Key(45, Into(-20f, -0.19f, 0.10f).HandF(0.59f, 1.06f).Blade(9f).HandN(-0.10f, 1.02f).BladeN(70f), Ease.InCubic).Key(46, Into(-20f, -0.19f, 0.10f).HandF(0.59f, 0.93f).Blade(3f).HandN(-0.10f, 1.02f).BladeN(70f)).Key(49, Into(-29f, -0.27f, 0.12f).HandF(0.51f, 0.65f).Blade(-30f).HandN(-0.14f, 0.98f).BladeN(72f), Ease.OutQuad).Key(57, Into(-27f, -0.27f, 0.12f).HandF(0.40f, 0.68f).Blade(-29f).HandN(-0.14f, 0.98f).BladeN(72f))
-                .Key(80, Second(), Ease.InOutQuad)
-                .Travel(12, 20, .34f).Travel(36, 45, .18f).Travel(60, 75, -.32f)
+                .Key(72, Second(), Ease.InOutQuad)
+                .Travel(12, 20, .34f).Travel(36, 45, .18f).Travel(57, 69, -.28f)
                 .Hit(20, 23, SayoMoves.Saya, 4, HitLevel.Low, new Vector2(-0.4f, 0f), stun: 20, hitstop: 5, shake: 0.10f, radius: 0.14f).Vector(StrikeVector.Low).Wood()
                 .Hit(45, 49, SayoMoves.Blade, 8, HitLevel.Overhead, new Vector2(1.8f, 0f), stun: 24, hitstop: 9, shake: 0.26f, heavy: true, radius: 0.13f, postureMul: 1.2f).Vector(StrikeVector.HighOverhead)
-                .Taps(2).Beat(20, Cut).Taps(27).Beat(45, Cut).Beat(71, Home).Fx(27, 27, FxKind.Glint).Fx(47, 47, FxKind.Dust).Sword();
+                .Taps(2).Beat(20, Cut).Taps(27).Beat(45, Cut).Beat(66, Home).Fx(27, 27, FxKind.Glint).Fx(47, 47, FxKind.Dust).Sword();
             Inside(Hook, HookMove, 5.0, 1f);
             SayoMoves.SecondCut.chain[Btn.K] = HookMove;       // her strings run on from the cut into the hook: 21 frames of the fight from one blow to the next, 13 of them his to reel
 
@@ -522,11 +527,17 @@ namespace Kage
         {
             var t = ActTwoSubBossLadder.Sayo;
             t.Chain(Dash, Pocket, MistSweep, Slow);
-            t.Chain(Pocket, Slow, Fang);
+            t.Chain(Pocket, LowCourtesy, Slow, Fang);
+            t.Chain(SheathedLesson, WristTrap, MistSweep, Slow);
+            t.Chain(WristTrap, Pocket, LowCourtesy, Fang);
+            t.Chain(LowCourtesy, SheathedLesson, Slow, Fang);
             t.Chain(MistSweep, Slow, Dash);
             t.Chain(QuietPierce, BothHands, Fang, Hook);
-            t.Chain(BothHands, FallingMoon, QuietPierce);
-            t.Chain(Hook, BothHands, QuietPierce);
+            t.Chain(BothHands, TurnedWrist, FallingMoon, QuietPierce);
+            t.Chain(Hook, UnderAndOver, BothHands, QuietPierce);
+            t.Chain(UnderAndOver, TurnedWrist, LongKnock, FallingMoon);
+            t.Chain(TurnedWrist, BothHands, LongKnock, Hook);
+            t.Chain(LongKnock, QuietPierce, Fang);
         }
 
         // ---------------------------------------------------------------------------------------------- the phase change

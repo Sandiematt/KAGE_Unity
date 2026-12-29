@@ -104,6 +104,7 @@ namespace Kage.Tests
             foreach (string id in f.Character.abilities) moves.Add(f.AbilityMove(id));
             moves.Add(f.Style?.riposte);
             if (f.Phases != null) moves.AddRange(f.Phases.Boss.phases.Select(p => p.enterMove));
+            if (f.CharacterId == Utsushi.Id) moves.AddRange(UtsushiInside.TakenHands);      // which of them he plays goes by Kage's last blow
             if (f.CharacterId == Raikon.Id) moves.Add(RaikonAscendant.ArcAnchorRecall);       // a frame of Arc Anchor starts it, so no move leads to it
             moves.RemoveAll(m => m == null);
             for (int i = 0; i < (f.Phases?.Count ?? 0); i++)
@@ -139,8 +140,9 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void AFightInRealTime_UsesSprites_AndTheStudiosDoNot()
+        public void AFightInRealTime_AndFoeMenuPortraits_UseTheCurrentSprites()
         {
+            // Owner order 2026-12-29: preview screens (campaign sub-boss/foe cards) show the foe's current sprite design, not the old part set.
             _root = new GameObject("Sprite fight");
             var b = new FightBuilder(_root.transform, 170, manualClock: false);
             Assert.IsNotNull(b.Spawn(CharacterCatalog.Get(OrderIronclad.Id), 1, new ScriptedInput()).Sprites, "the arena and the campaign build their fights so");
@@ -148,13 +150,14 @@ namespace Kage.Tests
             var box = new GameObject("Card", typeof(RectTransform));
             box.transform.SetParent(_root.transform, false);
             ProfileKage.EnsureFoe(ref card, _root.transform, (RectTransform)box.transform, OrderIronclad.Id, 300, 400);
-            try { Assert.IsNull(card.Fighter.Sprites, "a foe's portrait in the menu keeps the part set"); }
+            try { Assert.IsNotNull(card.Fighter.Sprites, "a foe's portrait in the menu uses its current sprite set"); }
             finally { Object.DestroyImmediate(card.gameObject); }
         }
 
         [Test]
-        public void TheHudsPortrait_KeepsThePartSetsHead()
+        public void TheHudsPortrait_CapturesTheCurrentSpriteHead()
         {
+            // Owner order 2026-12-29: HUD medals for sprite fighters capture their current Idle sprite rather than the old part-set rig.
             Color32[] Medal(bool sprites)
             {
                 if (_root != null) Object.DestroyImmediate(_root);
@@ -183,10 +186,8 @@ namespace Kage.Tests
                 }
             }
             Color32[] parts = Medal(false), drawn = Medal(true);
-            Assert.Greater(parts.Count(p => p.a > 128), 2000, "a head in the medal");
-            int differ = Enumerable.Range(0, parts.Length).Count(i =>
-                Mathf.Abs(parts[i].r - drawn[i].r) + Mathf.Abs(parts[i].g - drawn[i].g) + Mathf.Abs(parts[i].b - drawn[i].b) + Mathf.Abs(parts[i].a - drawn[i].a) > 60);
-            Assert.Less(differ, parts.Length / 50, "pixels unlike the part set's portrait");
+            Assert.Greater(drawn.Count(p => p.a > 128), 2000, "the current sprite head fills the medal");
+            Assert.Greater(parts.Count(p => p.a > 128), 2000, "part-set fallback still draws when sprites are disabled");
         }
 
         [Test]
@@ -212,7 +213,8 @@ namespace Kage.Tests
                 var set = foe.Sprites.Set;
                 CollectionAssert.IsEmpty(SpriteClips.Problems(set.Library), id);
                 Assert.AreEqual(foe.CharacterId, set.Library.character);
-                Assert.AreEqual(set.Clips.Values.Sum(c => c.images.Length), set.sprites.Length, id);
+                // the clips as drawn: one cut together from others (SpriteSplice) has no pictures of its own, and may stand in the place of one that has
+                Assert.AreEqual(set.Library.clips.Sum(c => c.images.Length), set.sprites.Length, id);
                 // Kage's approved clips have names of their own and list his moves with any katana: KageSpriteTests holds those
                 if (foe.CharacterId == KageCharacter.Id) continue;
                 var known = MovesOf(foe).Select(m => m.id).ToHashSet();

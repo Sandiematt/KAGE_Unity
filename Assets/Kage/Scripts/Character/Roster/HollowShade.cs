@@ -18,6 +18,10 @@ namespace Kage
             d.colors = new FighterColors(HollowPalette.Glow, HollowPalette.Eye, HollowPalette.VioletDeep);
             d.family = "katana";
             d.moveSet = HollowShadeMoves.Build;
+            // chest to chest, and out of it when he is crowded or has been pressed for long
+            CloseString.Add(d, HollowShadeMoves.ColdHands, 2.8);
+            CloseString.Add(d, HollowShadeMoves.BreathOnHim, 3.4);
+            CloseString.AddShove(d, HollowShadeMoves.ShoveId);
             return d;
         }
     }

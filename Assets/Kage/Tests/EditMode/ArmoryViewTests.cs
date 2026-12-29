@@ -316,5 +316,21 @@ namespace Kage.Tests
             Assert.AreEqual(1, KageCharacter.Def(ArmoryView.PreviewSave(save, ArmoryTab.Weapons, "onikiri")).weaponLevel);
             Assert.AreEqual(3, KageCharacter.Def(ArmoryView.PreviewSave(save, ArmoryTab.Weapons, "kagetsu")).weaponLevel);
         }
+
+        [Test]
+        public void The_Weapons_tab_previews_live_Kage_with_the_weapon_illustration_while_keeping_equipped_gear()
+        {
+            // Owner order 2026-12-29: the Weapons tab shows the current sprite Kage holding the previewed weapon alongside the illustration.
+            var save = MidGame();
+            save.equipped.armor = "ronin_yoroi";
+            save.equipped.hairstyle = "messy_layers";
+            var v = View(save, ArmoryTab.Weapons, "tsubame");
+            Assert.AreEqual(ArmoryPreview.LiveKage, v.Preview);
+            Assert.AreEqual("big_w_tsubame", v.PreviewKey);
+            var preview = ArmoryView.PreviewSave(save, ArmoryTab.Weapons, "tsubame");
+            Assert.AreEqual("tsubame", preview.equipped.weapon);
+            Assert.AreEqual("ronin_yoroi", preview.equipped.armor);
+            Assert.AreEqual("messy_layers", preview.equipped.hairstyle);
+        }
     }
 }

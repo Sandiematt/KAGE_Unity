@@ -321,7 +321,8 @@ namespace Kage.Tests
                 string path = AssetDatabase.GetAssetPath(clip.sprites[0].texture);
                 if (path.Contains("/KageBare/")) { own.Add(clip); continue; }
                 StringAssert.Contains("/KageCombat/", path, clip.id);
-                lent.Add(clip.id);
+                // A splice uses the same loaned drawings without adding a sheet to the loan.
+                if (clip.sources == null) lent.Add(clip.id);
                 var from = Katana.Clips[clip.id];
                 CollectionAssert.AreEqual(from.sprites, clip.sprites, clip.id + ": his very sprites");
                 CollectionAssert.AreEqual(from.drawings, clip.drawings, clip.id);
@@ -392,7 +393,7 @@ namespace Kage.Tests
             Swaps(kage, () => Assert.AreEqual(HitResult.Blocked, kage.ReceiveHit(new HitInfo
             {
                 attacker = foe, w = Breaker, dmg = 5, kb = new Vector2(-1f, 0f), contact = kage.Pos + Vector2.up, moveId = "test", window = -1,
-            })), SpriteClips.Block, true);
+            })), SpriteClips.Block, false);        // two guards since 2026-12-29, the blade's and the fists': there is no same moment of them
             Step(loop, 60);
             Assert.AreSame(Bare, kage.Sprites.Set, "still broken");
             kage.ResetForRound(-2f, 1f);

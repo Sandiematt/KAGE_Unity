@@ -18,7 +18,7 @@ namespace Kage.CombatLab.Editor
             SpriteSheetImport.BuildRoster();
             var set = SpriteSheetImport.Build(SpriteSheetImport.Roster + "OrderIronclad/", "Assets/Kage/CombatLab/OrderIronclad.asset");
             Debug.Log($"OrderIronclad: {set.Clips.Count} clips, {set.sprites.Length} sprites");
-            Assert.AreEqual(set.Library.clips.Length, set.Clips.Count);
+            CollectionAssert.IsSubsetOf(set.Library.clips.Select(c => c.id), set.Clips.Keys);        // and the splices beside them
         }
 
         /// <summary>
@@ -31,7 +31,7 @@ namespace Kage.CombatLab.Editor
             {
                 var set = SpriteSheetImport.Build(SpriteSheetImport.Roster + name + "/", "Assets/Kage/Resources/" + SpriteRoster.Folder + name.ToLowerInvariant() + ".asset");
                 Debug.Log($"{name}: {set.Clips.Count} clips, {set.sprites.Length} sprites");
-                Assert.AreEqual(set.Library.clips.Length, set.Clips.Count);
+                CollectionAssert.IsSubsetOf(set.Library.clips.Select(c => c.id), set.Clips.Keys);        // and the splices beside them
             }
         }
 
@@ -41,7 +41,7 @@ namespace Kage.CombatLab.Editor
         {
             var set = SpriteSheetImport.Build(SpriteSheetImport.Roster + "Raikon/", "Assets/Kage/Resources/" + SpriteRoster.Folder + Raikon.Id + ".asset");
             Debug.Log($"Raikon: {set.Clips.Count} clips, {set.sprites.Length} sprites");
-            Assert.AreEqual(set.Library.clips.Length, set.Clips.Count);
+            CollectionAssert.IsSubsetOf(set.Library.clips.Select(c => c.id), set.Clips.Keys);        // and the splices beside them
         }
 
         /// <summary>
@@ -60,7 +60,7 @@ namespace Kage.CombatLab.Editor
             {
                 var set = SpriteSheetImport.Build(folder, path);
                 Debug.Log($"{path}: {set.Clips.Count} clips, {set.sprites.Length} sprites");
-                Assert.AreEqual(set.Library.clips.Length, set.Clips.Count);
+                CollectionAssert.IsSubsetOf(set.Library.clips.Select(c => c.id), set.Clips.Keys);        // and the splices beside them
             }
         }
     }

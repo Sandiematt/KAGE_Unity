@@ -237,6 +237,32 @@ namespace Kage.Tests
             Assert.IsTrue(_events.Any(e => e.Type == CombatEventType.Hit && e.MoveId == RisingKnife && e.Crit));
         }
 
+        /// <summary>The same as the Sender, from further off too: the knee that follows him up.</summary>
+        [TestCase(.7f)]
+        [TestCase(1.05f)]
+        public void As_the_Sender_she_answers_a_jump_with_the_homing_knee(float half)
+        {
+            BossDifficultyTests.UseOriginalReader();
+            Fight(-half, half, useAi: true);
+            _ai.passive = true;
+            _courier.health = _courier.maxHealth * .5f;
+            Run(400, () => Started("tsugumi.unsealed") && !_courier.Busy);      // she opens the phase with it, a frame after it has begun
+            Assert.AreEqual(1, _courier.Phases.Index);
+            _kage.ResetForRound(-half, 1f); _kage.BeginFight();
+            _courier.Warp(new Vector2(half, _courier.Pos.y), _kage.Pos.x);
+            _player.next.dy = 1;
+            Run(2);
+            _player.next = default;
+            _ai.passive = false;
+            var seen = new List<string>();
+            Run(30, () =>
+            {
+                seen.Add($"Kage {_kage.state} {_kage.Pos.y:0.0} m up, {Mathf.Abs(_kage.Pos.x - _courier.Pos.x):0.0} m off; she {_courier.state} {_ai.Doing}, in stance {_courier.Phases.InStance}, ready {_courier.AbilityReady(AIInputSource.SlotOf(_courier, RisingKnife))}");
+                return Started("tsugumi.risingKnife.sender");
+            });
+            Assert.IsTrue(Started("tsugumi.risingKnife.sender"), string.Join("\n", seen));
+        }
+
         [Test]
         public void She_answers_a_dash_on_sight()
         {

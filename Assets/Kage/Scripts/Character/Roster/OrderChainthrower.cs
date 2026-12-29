@@ -46,6 +46,8 @@ namespace Kage
             d.attackRate = 0.8f;        // beside others every touch of his holds Kage for them, so he lets some chances go
             d.abilities = new List<string> { SnareId, ShoveId };
             RegisterAbilities();
+            CloseString.Add(d, OrderChainthrowerMoves.ReapAndBoot, 2.6);
+            CloseString.Add(d, OrderChainthrowerMoves.UpAndOver, 3.4);
             return d;
         }
 

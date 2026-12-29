@@ -116,7 +116,7 @@ Every windup shows him its back or a turned shoulder. Two of its cuts leave an *
 | **Blink, behind him** `stolenBlink.borrowed` | 76 | f46-50 Mid 5 | `BladeN` (1.57, 1.26) → (1.47, 0.85) | gone f22-27, lands on f28; +0.20 f40-46, -0.16 f62-72 | `S&S slash (3)` f13-34; `Axe combo attack ver. 1` f70-95 |
 | **Borrowed Counter** `utsushi.borrowedCounter` | 56 | none; a blow from the front is caught f6-32 | | none | `S&S power up` f5-15, held |
 | **Reflected Cut** `utsushi.reflectedCut` | 60 | f16-21 Mid 8, critical, knocks down | `Both` (1.55, 1.66) and (1.56, 1.00) | +0.34 f9-16, -0.24 f40-54 | `S&S power up` f13-55 |
-| **Inside Out** `utsushi.insideOut` | 84 | f17-21 High 3; f34-38 Low 3; f54-58 Mid 5, heavy | `Fist` (0.70, 1.54), elbow at (0.52, 1.27); `FootN` (0.88, 0.05); `Hilt` (0.98, 1.35) with `Fist` (1.01, 1.31) | +0.20 f9-17, +0.10 f27-34, +0.10 f46-54, -0.34 f64-80 | through `inside` in `closeup.py`; `Great Sword Pack/great sword attack` f6-19 for the pommels |
+| **Inside Out** `utsushi.insideOut` | 80 | f17-21 High 3; f34-38 Low 4; f54-58 Mid 7, heavy | `Fist` (0.70, 1.54), elbow at (0.52, 1.27); `FootN` (0.88, 0.05); `Hilt` (0.98, 1.35) with `Fist` (1.01, 1.31) | +0.20 f9-17, +0.10 f27-34, +0.10 f46-54, -0.32 f62-76 | through `inside` in `closeup.py`; `Great Sword Pack/great sword attack` f6-19 for the pommels |
 | **Empty Heel** `utsushi.emptyHeel` | 48 | f17-23 Mid 8, shoves 2 m | `FootN` (1.45, 1.31), from the knee at (0.56, 1.00) on f17 to full stretch on f21 | +0.20 f9-17, -0.20 f29-42 | `Finishers/Chapa Giratoria 2` f90-125; `Great Sword Pack/great sword kick` f10-32 (back to the camera) |
 
 **The beats, and how Kage beats it**
@@ -230,3 +230,29 @@ All of them go through `Vfx.UtsushiCue(id, owner, at)`. The ids are constants of
 | `utsushi.echo.fall` | 1.1 wide, 1.7 high, at 1.2 | `maskFall` | laid f26, strikes f54 |
 
 No projectiles.
+
+## Chest to chest: the strings of 2026-12-29
+
+The owner: "they rarely fight at all; add more close-range combat mechanics to the sub-bosses". Three more in each phase for a Kage within 1.1 m, cut from blows of the moves above, poses, hit points and drawings alike, so they land where those do. `UtsushiInside.cs`. Taken Hand is one ability with four moves: one of his last four blows decides, the latest that is not what it gave back last time (`UtsushiMoves.KindOf`). Face to Face, Shadow Boxing and Low Mirror go on into each other and end in Held Reflection or the crescent; Inside Out, Wrong Way Round and Two Faces end in Cut Short or Stolen Fang.
+
+After a string of his that its guard has stopped it takes his hand (Wrong Way Round). When he crowds it: Held Reflection, or Cut Short. A held guard gets a heel and is taken hold of. After 60 free frames (40) without a blow it strikes. Holes in the fight are measured by `FoePressureReport`; `ActTwoCloseQuartersTests` holds these rules.
+
+### Borrowed Face
+
+| Move | Frames | Blows: frames, level, damage | Strikes with | Travel (m, frames) | Cues and their frames | Drawn with (clip, exposures) | How it is beaten |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Shadow Boxing**<br>`utsushi.shadowBoxing` | 88, open 29 | 16–22 Mid 3<br>37–41 Mid 3<br>55–59 High 5, heavy | near hand, near knee, near leg | +0.20 on 12–18, +0.10 on 30–37, +0.26 on 47–55, −0.34 on 66–80 | `Tell` 4, `Release` 13, `Contact` 16, `Release` 34, `Contact` 37, `Release` 52, `Contact` 55, `Fade` 61 | `emptyPalm` 0–7, `faceToFace` 7–15, `mirrorHeel` 1–15 | Guard standing, or duck the heel. |
+| **Low Mirror**<br>`utsushi.lowMirror` | 76, open 31 | 17–20 Low 3<br>41–45 Overhead 6, heavy | far blade, near elbow | +0.22 on 9–17, +0.20 on 32–40, −0.30 on 56–70 | `Tell` 4, `Release` 14, `Contact` 17, `HeavyTell` 26, `Release` 38, `Contact` 41, `Fade` 47 | `mirrorWheel` 0–12, `faceToFace` 16–28 | Low, then standing: the glint at frame 26 is the elbow going up. |
+| **Held Reflection**<br>`utsushi.heldReflection` | 82, open 35 | 17–21 High 3<br>41–47 Mid 6, heavy | the mask, near hand | +0.16 on 9–17, +0.20 on 37–43, −0.55 on 54–68 | `Tell` 4, `Release` 14, `Contact` 17, `Release` 38, `Contact` 41, `Fade` 49 | `faceToFace` 0–10, `emptyPalm` 0–12, `mirrorThrust` 14–16 | Guard standing, and hold it: the hand is late. |
+| **Taken Hand**<br>`utsushi.takenHand` | 84, open 35 | 22–26 Mid 3<br>43–49 Mid 6, heavy | far blade, near hand | +0.24 on 15–22, +0.20 on 39–45, −0.30 on 58–72 | `StolenFangTell` 0, `Tell` 12, `Release` 19, `Contact` 22, `Release` 40, `Contact` 43, `Fade` 51 | `borrowedCut` 0–3, `mirrorCut` 1–11, `emptyPalm` 1–12, `mirrorThrust` 14–16 | It plucks the air first. It takes one of his last four blows, the latest that it has not just given back: a hand, a leg, the ankles or from above. |
+| **Taken Hand**<br>`utsushi.takenHand.leg` | 78, open 33 | 21–25 High 3<br>41–45 Mid 6, heavy | near leg, near knee | +0.26 on 13–21, +0.28 on 34–41, −0.30 on 56–70 | `StolenFangTell` 0, `Tell` 12, `Release` 18, `Contact` 21, `Release` 38, `Contact` 41, `Fade` 47 | `borrowedCut` 0–3, `mirrorHeel` 2–11, `faceToFace` 9–15, `faceToFace` 21–28 | The same, for a kick. Guard standing. |
+| **Taken Hand**<br>`utsushi.takenHand.low` | 82, open 33 | 22–25 Low 3<br>45–49 Overhead 6, heavy | far blade, near elbow | +0.22 on 14–22, +0.22 on 36–44, −0.30 on 60–74 | `StolenFangTell` 0, `Tell` 12, `Release` 19, `Contact` 22, `HeavyTell` 30, `Release` 42, `Contact` 45, `Fade` 51 | `borrowedCut` 0–3, `mirrorWheel` 0–12, `faceToFace` 16–28 | The same, for a blow at the ankles. Low, then standing. |
+| **Taken Hand**<br>`utsushi.takenHand.fall` | 82, open 35 | 22–26 Overhead 4<br>43–47 Mid 6, heavy | near elbow, far blade | +0.20 on 13–21, +0.24 on 36–43, −0.30 on 60–74 | `StolenFangTell` 0, `HeavyTell` 12, `Release` 19, `Contact` 22, `Release` 40, `Contact` 43, `Fade` 49 | `borrowedCut` 0–3, `faceToFace` 17–24, `mirrorCut` 2–15 | The same, for a blow from above or a throw. Guard standing. |
+
+### Borrowed Blade
+
+| Move | Frames | Blows: frames, level, damage | Strikes with | Travel (m, frames) | Cues and their frames | Drawn with (clip, exposures) | How it is beaten |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Wrong Way Round**<br>`utsushi.wrongWay` | 88, open 22 | 17–21 Low 4<br>36–40 High 4<br>62–66 Mid 9, heavy | near heel, near elbow, both pommels | +0.22 on 10–17, +0.20 on 28–36, +0.10 on 54–62, −0.30 on 71–83 | `Tell` 4, `Release` 14, `Contact` 17, `Release` 33, `Contact` 36, `Release` 59, `Contact` 62, `Fade` 68 | `insideOut` 0–1, `insideOut` 9–14, `insideOut` 2–9, `insideOut` 13–28 | Low, then standing, the pommels late. |
+| **Cut Short**<br>`utsushi.cutShort` | 84, open 23 | 17–21 Low 4<br>36–40 High 4<br>55–61 Mid 8, heavy | both blades, near elbow, near leg | +0.20 on 9–17, +0.20 on 28–36, +0.20 on 47–55, −0.45 on 67–80 | `Tell` 4, `Release` 14, `Contact` 17, `Release` 33, `Contact` 36, `Release` 52, `Contact` 55, `Fade` 63 | `hemCut` 0–8, `insideOut` 0–8, `emptyHeel` 1–16 | Low, then standing. It hops away behind the heel, 23 frames open. |
+| **Two Faces**<br>`utsushi.twoFaces` | 68, open 23 | 18–22 Mid 4<br>41–45 Low 9, heavy | both pommels, near heel | +0.10 on 10–18, +0.22 on 34–41, −0.28 on 52–64 | `Tell` 4, `Release` 15, `Contact` 18, `Release` 38, `Contact` 41, `Fade` 47 | `insideOut` 0–1, `insideOut` 13–23, `insideOut` 9–14, `insideOut` 23–28 | Standing, then low when it turns its back. |

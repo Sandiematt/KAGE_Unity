@@ -28,6 +28,10 @@ namespace Kage
     {
         public readonly MoveDef knuckle, room, phrase, step, chase, ankle, moons, rise, mirror, yours, knife, lie, borrowed;
 
+        /// <summary>Chest to chest (<see cref="CloseString"/>): the ring in his face and the moon at his ankles; or the ring, the boot and both moons from above.</summary>
+        public readonly MoveDef ringAndAnkle, noRoom;
+        public const string RingAndAnkle = "mimic.ringAndAnkle", NoRoom = "mimic.noRoom", ShoveId = "mimic.room";
+
         // ---- cues. Whoever plays one reads the move from args.owner.move ----
         /// <summary>The weapon that is about to strike gathers: the left crescent, the right one, both, the boot.</summary>
         public const string TellNearCue = "mimic.tell.near", TellFarCue = "mimic.tell.far", TellBothCue = "mimic.tell.both", TellFootCue = "mimic.tell.foot";
@@ -188,7 +192,12 @@ namespace Kage
                 .Throw(Out, Moon, new Vector2(HandAhead, HandUp));
 
             knuckle.chain[Btn.K] = room;
+
+            ringAndAnkle = CloseString.Make(RingAndAnkle, "Ring and Ankle", 70, new(knuckle, 16, 3, .34f), new(ankle, 38, 5, .12f));
+            noRoom = CloseString.Make(NoRoom, "No Room", 108, new(knuckle, 16, 2, .34f), new(room, 36, 3, .12f), new(moons, 68, 7, .16f));
         }
+
+        public override MoveDef Ability(string abilityId) => abilityId == ShoveId ? room : CloseString.Find(abilityId, ringAndAnkle, noRoom);
 
         /// <summary>One drawing, a stoop and a level cut out of the run, for the step and the longer chase.</summary>
         static MoveDef Rush(MoveDef m, int hit, int damage, float push) => Heard(m)

@@ -36,6 +36,10 @@ namespace Kage
             d.abilities = new List<string> { SlamId };
             RegisterAbilities();
             EchoHuskMoves.AddTo(d);         // Act II's roads alone: only their style starts them
+            // chest to chest, and out of it when he is crowded or has been pressed for long
+            CloseString.Add(d, HollowHuskMoves.ThreeShovels, 3.2);
+            CloseString.Add(d, HollowHuskMoves.BootAndGrave, 4.0);
+            CloseString.AddShove(d, HollowHuskMoves.ShoveId);
             return d;
         }
 
@@ -45,7 +49,17 @@ namespace Kage
         /// </summary>
         public static void RegisterAbilities()
         {
-            var slam = new MoveDef("husk.slam", "Hollow Slam", 60)
+            AbilityCatalog.Register(new AbilityDef
+            {
+                id = SlamId,
+                move = Slam(),
+                cooldownFrames = 240,
+                range = new Vector2(0f, 1.5f),
+                chance = 0.45f,
+            });
+        }
+
+        internal static MoveDef Slam() => new MoveDef("husk.slam", "Hollow Slam", 60)
                 .Key(8, P().Hip(-0.04f, -0.12f, 6f).Chest(12f).Head(-6f).Feet(0.30f, -0.32f).HandN(-0.10f, 1.82f, 60f).HandF(-0.04f, 1.78f, 60f), Ease.OutQuad)
                 .Key(18, P().Hip(-0.08f, -0.06f, 10f).Chest(22f).Head(-10f).Feet(0.28f, -0.32f).HandN(-0.44f, 1.78f, 80f).HandF(-0.34f, 1.84f, 80f), Ease.InOutQuad)
                 .Key(24, P().Hip(-0.08f, -0.06f, 10f).Chest(22f).Head(-10f).Feet(0.28f, -0.32f).HandN(-0.46f, 1.76f, 80f).HandF(-0.36f, 1.82f, 80f))
@@ -58,15 +72,5 @@ namespace Kage
                 .Vector(StrikeVector.HighOverhead)
                 .Armour(8, 33)
                 .Fx(12, 12, FxKind.Glint).Fx(24, 33, FxKind.TrailFist).Fx(29, 29, FxKind.Shockwave).Fx(29, 29, FxKind.Dust);
-
-            AbilityCatalog.Register(new AbilityDef
-            {
-                id = SlamId,
-                move = slam,
-                cooldownFrames = 240,
-                range = new Vector2(0f, 1.5f),
-                chance = 0.45f,
-            });
-        }
     }
 }

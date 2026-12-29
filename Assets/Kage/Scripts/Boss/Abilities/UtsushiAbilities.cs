@@ -28,15 +28,22 @@ namespace Kage
         public const string Turned = ".borrowed";
         /// <summary>Its shoves (<see cref="PushAway"/>): an open palm behind the mask's stare, and a heel kicked out behind it.</summary>
         public const string Palm = "utsushi.emptyPalm", BackHeel = "utsushi.emptyHeel";
-        /// <summary>Chest to chest (<see cref="AbilityDef.inside"/>), one for each phase.</summary>
+        /// <summary>Chest to chest (<see cref="AbilityDef.inside"/>), and the three each phase has besides (<see cref="UtsushiInside"/>).</summary>
         public const string FaceToFace = "utsushi.faceToFace", InsideOut = "utsushi.insideOut";
+        public const string ShadowBoxing = "utsushi.shadowBoxing", LowMirror = "utsushi.lowMirror", HeldReflection = "utsushi.heldReflection",
+            WrongWay = "utsushi.wrongWay", CutShort = "utsushi.cutShort", TwoFaces = "utsushi.twoFaces";
+        /// <summary>His last blow close up, stolen and given back with one more: a hand, and what it plays for a leg, a blow at the ankles and one from above.</summary>
+        public const string Taken = "utsushi.takenHand", TakenLeg = Taken + ".leg", TakenLow = Taken + ".low", TakenFall = Taken + ".fall";
         /// <summary>The ultimate, and how it ends.</summary>
         public const string Masquerade = "utsushi.masquerade", Unmasked = "utsushi.unmasked";
         /// <summary>How the second phase opens (<see cref="PhaseDef.enterMove"/>).</summary>
         public const string FaceTurned = "utsushi.faceTurned";
 
         public static readonly string[] Copies = { Copy, Echo };
-        public static readonly string[] ExtraIds = { Crescent, Counter, Palm, BackHeel, FaceToFace, InsideOut, Masquerade };
+        public static readonly string[] ExtraIds = { Crescent, Counter, Palm, BackHeel, FaceToFace, InsideOut, Masquerade,
+            ShadowBoxing, LowMirror, HeldReflection, Taken, WrongWay, CutShort, TwoFaces };
+        /// <summary>What each phase has of them for a Kage who stands against it.</summary>
+        public static readonly string[] InsideFace = { FaceToFace, ShadowBoxing, LowMirror, HeldReflection, Taken }, InsideBlade = { InsideOut, WrongWay, CutShort, TwoFaces };
 
         // ---------------------------------------------------------------- cues (Vfx.UtsushiCue draws them all)
         /// <summary>The blink's floor mark, the ghost and the mask it leaves, its arrival, Stolen Fang's glint and spotlight, and the stolen threads of a copy.</summary>
@@ -94,7 +101,7 @@ namespace Kage
         static Pose Face() => UtsushiMoves.Face();
         static Pose Worn() => UtsushiMoves.Worn();
 
-        static Pose SleeveUp() => Lean(-.03f, -.18f, 6f).HandN(.24f, 1.26f).BladeN(96f).HandF(.04f, 1.02f).Blade(120f);
+        internal static Pose SleeveUp() => Lean(-.03f, -.18f, 6f).HandN(.24f, 1.26f).BladeN(96f).HandF(.04f, 1.02f).Blade(120f);
         static Pose SleeveSunk() => Lean(.00f, -.36f, -14f).HandN(.28f, 1.02f).BladeN(110f).HandF(.02f, .84f).Blade(130f);
         static Pose Shouldered() => Lean(-.06f, -.12f, 12f).HandF(-.04f, 1.48f).Blade(140f).HandN(.24f, .98f).BladeN(40f);
         static Pose Chopped() => Lean(.14f, -.24f, -24f).HandF(.70f, .90f).Blade(-8f).HandN(-.06f, .96f).BladeN(160f);
@@ -326,18 +333,18 @@ namespace Kage
             .Fx(16, 23, FxKind.TrailFootN), 17, 23, UtsushiMoves.Leg, 8).Staged(3);
 
         /// <summary>Chest to chest with its back to him: an elbow, a heel down his shin, and both pommels.</summary>
-        public static readonly MoveDef InsideOutMove = new MoveDef(InsideOut, "Inside Out", 84)
+        public static readonly MoveDef InsideOutMove = new MoveDef(InsideOut, "Inside Out", 80)
             .Key(7, ElbowBack(), Ease.OutQuad).Key(16, ElbowBack())
             .Key(19, ElbowIn(), Ease.OutQuad).Key(21, ElbowIn())
             .Key(29, HeelLifted(), Ease.InOutQuad).Key(33, HeelLifted())
             .Key(36, HeelRaked(), Ease.OutQuad).Key(38, HeelRaked())
             .Key(47, PommelsBack(), Ease.InOutQuad).Key(53, PommelsBack())
             .Key(56, PommelsIn(), Ease.OutQuad).Key(59, PommelsIn())
-            .Key(84, Worn(), Ease.InOutQuad)
-            .Travel(9, 17, .20f).Travel(27, 34, .10f).Travel(46, 54, .10f).Travel(64, 80, -.34f)
+            .Key(80, Worn(), Ease.InOutQuad)
+            .Travel(9, 17, .20f).Travel(27, 34, .10f).Travel(46, 54, .10f).Travel(62, 76, -.32f)
             .Hit(17, 21, Hand, 3, HitLevel.High, new Vector2(.4f, 0f), stun: 19, hitstop: 5, shake: .10f, radius: .15f).Vector(StrikeVector.Mid)
-            .Hit(34, 38, Heel, 3, HitLevel.Low, new Vector2(.4f, 0f), stun: 19, hitstop: 5, shake: .10f, radius: .14f).Vector(StrikeVector.Low)
-            .Hit(54, 58, Pommels, 5, HitLevel.Mid, new Vector2(2.6f, .3f), stun: 22, hitstop: 8, shake: .20f, heavy: true, radius: .15f, postureMul: 1.3f).Vector(StrikeVector.Thrust)
+            .Hit(34, 38, Heel, 4, HitLevel.Low, new Vector2(.4f, 0f), stun: 19, hitstop: 5, shake: .10f, radius: .14f).Vector(StrikeVector.Low)
+            .Hit(54, 58, Pommels, 7, HitLevel.Mid, new Vector2(2.6f, .3f), stun: 22, hitstop: 8, shake: .20f, heavy: true, radius: .15f, postureMul: 1.3f).Vector(StrikeVector.Thrust)
             .Fx(16, 22, FxKind.TrailFist).Fx(33, 39, FxKind.TrailFootN).Fx(36, 36, FxKind.Dust).Fx(53, 59, FxKind.TrailFist).Staged(4);
 
         // ---------------------------------------------------------------- the play
@@ -428,9 +435,9 @@ namespace Kage
             Reg(Counter, CounterMove, 5.8, 0f, 1.85f, .45f);
             PushAway.Reg(Palm, PalmMove, 1.25f);
             PushAway.Reg(BackHeel, BackHeelMove, 1.25f);
-            // the AI asks these before anything else close up, and there is one for each phase: every four seconds and a half, or there would be nothing else
+            // the AI asks these before anything else close up: every four seconds, by the phases' cooldowns. Three more in each phase share the time with them (UtsushiInside)
             Reg(FaceToFace, FaceToFaceMove, 7, 0f, CloseQuarters.Far, 1f).inside = true;
-            Reg(InsideOut, InsideOutMove, 12, 0f, CloseQuarters.Far, 1f).inside = true;
+            Reg(InsideOut, InsideOutMove, 7, 0f, CloseQuarters.Far, 1f).inside = true;
             Reg(Masquerade, MasqueradeMove, 40, 1.4f, 6f, .5f, MayPlay).followUp = Play;
 
             var t = BossTuning.Current;
@@ -441,8 +448,7 @@ namespace Kage
             tier.Chain(Blink, Crescent, Fang);
             tier.Chain(Crescent, Fang, Blink);
             tier.Chain(Fang, Blink, Crescent);
-            tier.Chain(FaceToFace, Crescent, Blink);
-            tier.Chain(InsideOut, Fang, Crescent);
+            UtsushiInside.Register();
             // In the first phase nothing follows the crescent by itself, so that the Rehearsal can (UtsushiStyle). A miss still leaves it open
             AbilityCatalog.Get(Crescent).chainIf = ended => ended == CrescentBackwards;
             // Fang is where a string of the second phase ends, seven times in ten. The three used to lead into each other for as long as they touched him

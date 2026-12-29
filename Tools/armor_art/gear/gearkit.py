@@ -127,7 +127,7 @@ CELL_MM = 172/1.07
 INK = .8                    # share of its nominal width every contour is drawn at
 LIGHT, LIT, SHADE = (-.3,-.4,.6), .332, .55
 BACK, CAUGHT = (-.25,.55,.80), .80          # the rim light and where it catches
-TRIANGLES, BYTES, CLOTHS, CHAINS, VIRTUAL, LOCKS = 12000, 2*2**20, 6, 14, 14, 16
+TRIANGLES, BYTES, CLOTHS, CHAINS, VIRTUAL, LOCKS = 14000, 2*2**20, 6, 14, 14, 16
 
 # Where the joints are in the upright bind pose, mm from the hips: from a job on his rig (render.py), the head where crown() draws it. Both sides are alike.
 # He stands, and his arms hang 53 degrees down and out to his sides: his right arm runs along (-.6, 0, -.8), his left along (.6, 0, -.8).
@@ -355,41 +355,78 @@ class Solid:
         outline = [tuple(p) for p in outline]
         if area(outline)<0:
             outline = outline[::-1]
-        for k,step in enumerate(grid):
-            if step:
-                outline = cut_edges(outline,k,step)
-        inner, n, start = grow(outline,-bevel), len(outline), len(self.vertices)
+        n, start = len(outline), len(self.vertices)
+        # A tip narrower than its bevel would turn inside out: there the bevel is narrower.
+        inner = grow(outline,-bevel)
+        while bevel and not simple(inner):
+            bevel = bevel*.7 if bevel>.02 else 0
+            inner = grow(outline,-bevel)
         edge, side = edge or paint, side or paint
         back = back or side
         drop = min(thick*.8,bevel)
-        self.vertices += [V(at(u,v,0)) for u,v in outline]+[V(at(u,v,thick-drop)) for u,v in outline]+[V(at(u,v,thick)) for u,v in inner]
+        # Where the grid crosses an edge, the edge and all that meets there have a corner.
+        rims = [[cut_edges([a,b],grid)[:-1] for a,b in zip(ring,[*ring[1:],ring[0]])] for ring in (outline,inner)]
+        rings = [[p for run in runs for p in run] for runs in rims]
+        m, k = (len(r) for r in rings)
+        self.vertices += [V(at(u,v,0)) for u,v in rings[0]]+[V(at(u,v,thick-drop)) for u,v in rings[0]]+[V(at(u,v,thick)) for u,v in rings[1]]
+        a = c = 0
         for i in range(n):
-            j = (i+1)%n
-            a, b = outline[i], outline[j]
-            d = hypot(b[0]-a[0],b[1]-a[1]) or 1
-            self.faces += [(start+i,start+j,start+n+j,start+n+i),(start+n+i,start+n+j,start+2*n+j,start+2*n+i)]
-            self.colors += [side,edge((b[1]-a[1])/d,(a[0]-b[0])/d) if callable(edge) else edge]
-        # The face, and the back which has the outline's own points.
-        for ring,first,level,tone in ((inner,start+2*n,thick,paint),(outline,start,0,back)):
+            (x,y), (u,v) = outline[i], outline[(i+1)%n]
+            d = hypot(u-x,v-y) or 1
+            tone = edge((v-y)/d,(x-u)/d) if callable(edge) else edge
+            low, high = [(a+t)%m for t in range(len(rims[0][i])+1)], [(c+t)%k for t in range(len(rims[1][i])+1)]
+            a, c = low[-1] or m, high[-1] or k
+            for p,q in zip(low,low[1:]):
+                self.faces.append((start+p,start+q,start+m+q,start+m+p))
+                self.colors.append(side)
+            if len(low)==len(high):
+                faces = [(m+p,m+q,2*m+w,2*m+z) for p,q,z,w in zip(low,low[1:],high,high[1:])]
+            else:
+                faces = [(*(m+p for p in low),*(2*m+q for q in high[::-1]))]
+            self.faces += [tuple(start+f for f in face) for face in faces]
+            self.colors += [tone]*len(faces)
+        for ring,first,level,tone in ((rings[1],start+2*m,thick,paint),(rings[0],start,0,back)):
             points, tris = cut_up(ring,grid)
-            extra = len(self.vertices)-n
-            self.vertices += [V(at(u,v,level)) for u,v in points[n:]]
-            self.faces += [tuple(first+i if i<n else extra+i for i in (t if level else t[::-1])) for t in tris]
+            size, extra = len(ring), len(self.vertices)-len(ring)
+            self.vertices += [V(at(u,v,level)) for u,v in points[size:]]
+            self.faces += [tuple(first+i if i<size else extra+i for i in (t if level else t[::-1])) for t in tris]
             self.colors += [tone]*len(tris)
         return self
 
 
-def cut_edges(outline, axis, step):
-    """An outline with a point wherever it crosses a multiple of step."""
-    out = []
-    for p,q in zip(outline,[*outline[1:],outline[0]]):
-        out.append(p)
-        lo, hi = sorted((p[axis],q[axis]))
-        cuts = [k*step for k in range(math.ceil(lo/step+1e-6),math.floor(hi/step-1e-6)+1)]
-        for c in cuts if q[axis]>p[axis] else cuts[::-1]:
-            t = (c-p[axis])/(q[axis]-p[axis])
-            out.append((mix(p[0],q[0],t),mix(p[1],q[1],t)))
-    return out
+ASIDE = .31                 # of a step the lines of a grid lie beside its multiples: an outline often has a corner at 0, and a cut through a corner gapes
+
+
+def cut_edges(line, grid):
+    """An open line of pairs with a point wherever a line of the grid crosses it."""
+    for axis,step in enumerate(grid):
+        if not step:
+            continue
+        out = []
+        for p,q in zip(line,line[1:]):
+            out.append(p)
+            lo, hi = sorted((p[axis],q[axis]))
+            cuts = [(k+ASIDE)*step for k in range(math.ceil(lo/step-ASIDE+1e-6),math.floor(hi/step-ASIDE-1e-6)+1)]
+            for c in cuts if q[axis]>p[axis] else cuts[::-1]:
+                t = (c-p[axis])/(q[axis]-p[axis])
+                out.append((mix(p[0],q[0],t),mix(p[1],q[1],t)))
+        line = out+[line[-1]]
+    return line
+
+
+def simple(p):
+    """Whether a closed outline runs counter-clockwise and never crosses itself."""
+    side = lambda a,b,c: (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+    n = len(p)
+    if area(p)<=1e-6:
+        return False
+    for i in range(n):
+        a, b = p[i], p[(i+1)%n]
+        for j in range(i+2,n-(i==0)):
+            c, d = p[j], p[(j+1)%n]
+            if side(a,b,c)*side(a,b,d)<0 and side(c,d,a)*side(c,d,b)<0:
+                return False
+    return True
 
 
 def ears(p):
@@ -427,29 +464,43 @@ def ears(p):
 
 
 def cut_up(outline, grid):
-    """An outline cut into triangles, and along every multiple of the steps of grid. The first points are the outline's own. (points, triangles)"""
+    """An outline cut into triangles, and along the lines of a grid. The first points are the outline's own. (points, triangles)"""
     points = [tuple(p) for p in outline]
     pieces = [[points[i] for i in t] for t in ears(points)]
     for axis,step in enumerate(grid):
         if step:
             values = [p[axis] for p in points]
-            for k in range(math.ceil(min(values)/step+1e-6),math.floor(max(values)/step-1e-6)+1):
-                pieces = [part for piece in pieces for part in halves(piece,axis,k*step)]
-    index = {}
-    for i,p in enumerate(points):
-        index.setdefault((round(p[0],5),round(p[1],5)),i)
+            for k in range(math.ceil(min(values)/step-ASIDE+1e-6),math.floor(max(values)/step-ASIDE-1e-6)+1):
+                pieces = [part for piece in pieces for part in halves(piece,axis,(k+ASIDE)*step)]
+    # Two pieces find the corner they share each by its own sums, so near enough is the same.
+    def number(p):
+        for i,q in enumerate(points):
+            if abs(p[0]-q[0])<1e-4 and abs(p[1]-q[1])<1e-4:
+                return i
+        points.append(p)
+        return len(points)-1
     tris = []
     for piece in pieces:
         ids = []
         for p in piece:
-            key = round(p[0],5),round(p[1],5)
-            if key not in index:
-                index[key] = len(points)
-                points.append(p)
-            if index[key] not in ids:
-                ids.append(index[key])
+            i = number(p)
+            if i not in ids:
+                ids.append(i)
         tris += [(ids[0],ids[i],ids[i+1]) for i in range(1,len(ids)-1)]
-    return points, tris
+    # A corner in the middle of somebody else's edge cuts that one too: a shell with such a corner gapes there.
+    done = []
+    while tris:
+        t = tris.pop()
+        for a,b,c in (t,(t[1],t[2],t[0]),(t[2],t[0],t[1])):
+            (x,y), (u,v) = points[a], points[b]
+            d = hypot(u-x,v-y) or 1
+            k = next((k for k,(p,q) in enumerate(points) if k not in t and abs((p-x)*(v-y)-(q-y)*(u-x))<1e-4*d and 1e-4*d<(p-x)*(u-x)+(q-y)*(v-y)<d*d-1e-4*d),None)
+            if k is not None:
+                tris += [(a,k,c),(k,b,c)]
+                break
+        else:
+            done.append(t)
+    return points, done
 
 
 def halves(piece, axis, at):
@@ -498,10 +549,19 @@ class Gear:
         assert kind in FOLDERS, kind
         self.id, self.kind, self.rim = id, kind, hexed(rim)
         self.paint = {**{n:hexed(c) for n,c in KAGE.items()},**{n:hexed(c) for n,c in paint.items()}}
+        self.dress = None
         self.virtual, self.pieces, self.cloths, self.locks, self.notes = [], {}, {}, [], []
 
     def solid(self):
         return Solid()
+
+    def undress(self, scarf=None, boots=None):
+        """This armour is a whole outfit: the gi, the hakama, the obi and the laces of the drawing go, and what the outfit doesn't cover is open air.
+
+        scarf: four paints, light, middle, shade and deep, that his scarf takes. boots: one. Without them they stay as they are drawn.
+        """
+        assert scarf is None or len(scarf)==4, f'{self.id}: a scarf has four paints'
+        self.dress = dict(scarf=[self.tone(c)[0][:3] for c in scarf] if scarf else None,boots=self.tone(boots)[0][:3] if boots else None)
 
     # ---- joints
     def index(self, name):
@@ -649,7 +709,7 @@ class Gear:
             p['triangles'] = (len(index)-before)//3
         wide = ('place','normal','hull')
         arrays = {k:np.array(v,'f4' if k in wide else 'u1').reshape(-1,3 if k in wide else 4) for k,v in rows.items()}
-        return dict(id=self.id,kind=self.kind,rim=self.rim,
+        return dict(id=self.id,kind=self.kind,rim=self.rim,dress=self.dress,
                     virtual=[(b['name'],BONES.index(b['at']),BONES.index(b['a']),BONES.index(b['b']),b['t']) for b in self.virtual],
                     bind=np.array([BIND[n] for n in BONES]+[BIND[b['at']] for b in self.virtual],'f4').reshape(-1,3),
                     locks=list(self.locks),**arrays,index=np.array(index,'i4'),cloths=[self.sheet(n,c) for n,c in self.cloths.items()])
@@ -907,7 +967,12 @@ def table(kind, rows):
 
 def write(path, m):
     """Write a model, a dict as read() returns it. Returns the bytes."""
-    out = [b'KGER',struct.pack('<i',1),text(m['id']),text(m['kind']),bytes((*m['rim'][:3],0)),struct.pack('<i',len(m['virtual']))]
+    dress = m.get('dress')          # version 2 has it. A piece that leaves his clothes on him is written as version 1
+    out = [b'KGER',struct.pack('<i',2 if dress else 1),text(m['id']),text(m['kind']),bytes((*m['rim'][:3],0))]
+    if dress:
+        scarf, boots = dress['scarf'], dress['boots']
+        out.append(bytes((1+2*bool(scarf)+4*bool(boots),0,0,0))+b''.join(bytes((*c,0)) for c in [*(scarf or [(0,0,0)]*4),boots or (0,0,0)]))
+    out.append(struct.pack('<i',len(m['virtual'])))
     for name,at,a,b,t in m['virtual']:
         out += [text(name),struct.pack('<4Bf',at,a,b,0,t)]
     bind = np.asarray(m['bind'],'<f4')
@@ -955,9 +1020,13 @@ def read(path):
     assert data[:4]==b'KGER', f'{path} is no gear file'
     at = 4
     version, = take('i')
-    assert version==1, f'{path} has version {version}'
+    assert version in (1,2), f'{path} has version {version}'
     m = dict(id=string(),kind=string())
-    m['rim'], m['virtual'] = take('4B')[:3], []
+    m['rim'], m['virtual'], m['dress'] = take('4B')[:3], [], None
+    if version==2:
+        flags, colours = take('4B')[0], [take('4B')[:3] for _ in range(5)]
+        if flags&1:
+            m['dress'] = dict(scarf=colours[:4] if flags&2 else None,boots=colours[4] if flags&4 else None)
     for _ in range(take('i')[0]):
         name = string()
         a, b, c, _, t = take('4Bf')

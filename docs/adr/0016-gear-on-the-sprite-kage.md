@@ -1,6 +1,6 @@
 # ADR-0016: Gear on the sprite Kage
 
-- Status: Accepted (2026-12-25, SAN-261). It is built and was looked at in pictures of the game. The project's tests ran on it on 2026-12-29. Nobody has played it ([below](#not-played-yet)).
+- Status: Accepted (2026-12-25, SAN-261). **Amended 2026-12-29**: an armour replaces his old dress ([below](#amendment-2026-12-29-an-armour-is-a-whole-outfit)). It is built and was looked at in pictures of the game. The project's tests ran on it on 2026-12-29. Nobody has played it ([below](#not-played-yet)).
 - Related: ADR-0005, ADR-0015
 
 ## Context
@@ -8,7 +8,7 @@
 Kage is drawn from sheets (ADR-0015). His armour and hair were painted into them: one coat, one head of spiked hair. What the player bought in the Armory changed his numbers and not his picture.
 
 - He has a set of sheets for each kind of weapon. The ten sets this work touches held 13,939 drawings when it began.
-- He can wear eight armours, six hairstyles and fourteen helmets. An armour goes with every head piece, and both go with every weapon.
+- He could wear eight armours, six hairstyles and fourteen helmets. An armour goes with every head piece, and both go with every weapon.
 - A helmet can't be laid over the old drawings, because the spikes stand out of it.
 - An arm, a sword or the scarf lies in front of his chest in one drawing and behind it in the next. A sheet doesn't say which.
 
@@ -28,9 +28,32 @@ Kage is drawn from sheets (ADR-0015). His armour and hair were painted into them
 What has no gear on it:
 
 - **Raiko no Tachi and Shiden's yari.** The owner put the tachi's set out of bounds. Both sets keep their old sheets with the hair painted in, so with these weapons he looks as he always did, whatever he has equipped. They borrow seven clips from his plain set, which is bald now. `Art/Sprites/KageLent` keeps the old sheets of those seven, byte for byte, and `kage_lent.asset` lends them. The two sets themselves don't change.
-- **The trophy armours.** They have no gear file. The sprite Kage wears his own clothes with them, as before.
+- **The trophy armours of the acts to come.** They have no gear file. The two of Act I, Ikazuchi-dō and Shiden Yoroi, have one since 2026-12-29.
 - **A set whose sheets have not been redrawn.** It shows him in his old painted hair, without gear, and takes the old drawings for what it borrows.
 - **Everybody else.** No foe has a dresser.
+
+## Amendment (2026-12-29): an armour is a whole outfit
+
+The owner's order: "The armour is displayed on top of the existing Kage sprite design; I do not want that. Instead each armour, especially the legendary ones, should replace the current Kage design dress basically, and override it with the cool look."
+
+Until then the plates lay on his painted clothes: the ribbed hakama, the red obi and the red laces showed under every armour. His drawings can't be made again, because the motion library is not on this PC. So the old dress is left out when the picture is put together.
+
+- **The dresser leaves the old dress out.** A gear file of version 2 says so (`GearModel.Dress`). A pixel of the drawing goes when it has a colour of the old dress *and* lies in space where the old dress was drawn: near a leg, an arm, the trunk, the belt, or where the tails of the obi hang. Colour alone won't do, because gloves, face and the lacquer of the scabbard are as black as the gi. The place comes from the depth sheet and the 18 joints, both of which every drawing has.
+- **What stays of the sheet** is his head, his gloves, his boots, his scarf, his weapon and its scabbard. Scarf and boots may take colours of the armour. No other red is touched, so the wrapped grips and tassels of his weapons keep theirs.
+- **Everything else is the armour's own mesh**: shirt, sleeves, trousers, belt, skirts, greaves (`Tools/armor_art/gear/outfit.py`). It follows the drawn limbs and stretches between them.
+- All ten armours the player can get are outfits: the eight of the shop and the two rewards of Act I. Yūrei Armor was a crane in ivory and gold. It is a ghost now: bone, a torn shroud and blue fire, and its light (`ArmorAura.Yurei.cs`) has the same colours.
+- A file of version 1 still lies on top of his clothes. All head pieces are version 1.
+
+The rule is written three times and has to be changed in all three: `KageUndress.cs` (where things are), `Undress()` in `KageBody.shader` (which pixel goes) and `undress.py` (both, for the proofs and the icons).
+
+It costs one pass as before. A pixel that is neither black nor red is done after two comparisons; the others are held against 22 capsules at most. The picture is only drawn when something has changed, 45 times a second at most.
+
+Turned down:
+
+- **Recolouring the old clothes.** The silhouette and the ribs of the hakama would stay, and it is them one recognises.
+- **A mask sheet beside each sheet.** Exact, but it adds an eighth to the memory of a set again and has to be made for 13,939 drawings. The capsules give the same result from what is there.
+
+Known limits: what the old clothes covered in a drawing isn't there. Where a wide sleeve hid part of the scarf and the new one is slimmer, the scarf has a notch in that drawing. A tail of the obi that flies up in a fall may keep a piece for some drawings, in the colour of the scarf.
 
 ## Rejected
 
@@ -62,7 +85,8 @@ Try these first:
 
 - A fight with Raiko no Tachi, then one with a katana, with a throw, a grab and a roll in both. The first has to show his old painted hair in every clip, the second his gear in every clip. No menu offers the tachi: in `KageArena.unity` F8 goes through the weapons.
 - A dash and a turn with Long Flowing and with an armour that has a great cloth, such as Mugen Armor.
-- A roll, a high kick and a fall in each armour: does a shoulder guard or a coat tail cut through him.
+- A roll, a high kick and a fall in each armour: does a shoulder guard or a coat tail cut through him, and is anything left of the old hakama, the red obi or the laces.
+- Each weapon with a pale armour (Yūrei, Shinsen): is every part of the weapon there. The shader's thresholds were set on the PNG sheets, and the game reads them compressed.
 - The two rage arts ([weapon-styles.md](../weapon-styles.md#not-played-yet)).
 
 The commands, with the Editor closed:
@@ -77,7 +101,7 @@ $unity = 'C:\Program Files\Unity\Hub\Editor\6000.6.9f1\Editor\Unity.exe'
 # 3. the tests, one at a time
 python Tools/kage_test.py . "SpriteContractTests|StageSpritesTests|SpriteFighterTests|KageSpriteTests|KageBareHandsTests|KageWeaponSpriteTests" sets
 python Tools/kage_test.py . "KageFallTests|KageInkTests|SpriteFlickerTests|WeaponAlignmentTests" drawing
-python Tools/kage_test.py . "Armory|GearListingTests|GearLoadoutTests|ArmorVisualTests|TrophyLookTests|GamePreloadTests" armory
+python Tools/kage_test.py . "Armory|GearListingTests|GearLoadoutTests|GearOutfitTests|ArmorVisualTests|TrophyLookTests|GamePreloadTests" armory
 python Tools/kage_test.py . KageDrawingRateTests rate      # its writer writes played_kage.json as well
 python Tools/kage_test.py . ALL everything
 ```

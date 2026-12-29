@@ -107,6 +107,11 @@ class Cell:
         lowest = max(-6,up[5]+29-SPAN[1],up.max()+8-SPAN[1])
         self.window = middle-w//2, round(-lowest*PX)-h, middle-w//2+w, round(-lowest*PX)
 
+    def blade(self):
+        """The hilt and the tip of his blade, (y, z) in mm, or None."""
+        spots = [self.image.get(k) for k in ('Blade_Hilt','Blade_Tip')]
+        return [((.5-u)*CELL_MM,(v-.15)*CELL_MM) for u,v in spots] if all(spots) else None
+
     def close(self):
         """The window on his chest and head."""
         at = self.places[3]*.55+self.places[5]*.45

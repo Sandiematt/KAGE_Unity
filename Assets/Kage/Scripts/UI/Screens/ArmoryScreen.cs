@@ -83,7 +83,7 @@ namespace Kage
             builtTab = v.Tab; builtSelection = v.SelectedId;
             if (!headwear)
                 Ui.Label(Root, v.Kanji, UiFont.Brush, armor ? 46 : 64, Ui.A(Ui.Bone, 0.2f), armor ? 44 : 64, armor ? 98 : 150, 400, armor ? 60 : 80, TextAnchor.UpperLeft);
-            if (v.Preview == ArmoryPreview.Illustration) Preview(v);
+            if (!string.IsNullOrEmpty(v.PreviewKey)) Preview(v, back);
             if (armor) ArmorBody(v, save, back);
             else if (headwear) HeadwearGallery(v);
             else
@@ -104,9 +104,9 @@ namespace Kage
 
         void Fighters(ArmoryWorld world, ArmoryView v, SaveData save)
         {
-            if (v.Preview == ArmoryPreview.Illustration)
+            if (v.Tab == ArmoryTab.Weapons)
             {
-                world.ShowNone();
+                world.ShowWeapon(ArmoryView.PreviewSave(save, ArmoryTab.Weapons, v.SelectedId));
                 return;
             }
             if (v.Kind == GearKind.Hairstyles)
@@ -129,17 +129,17 @@ namespace Kage
             world.ShowRow(saves, xs, key, cardScroll, shown, CardW);
         }
 
-        // ---------------- the Weapons tab's preview: the JS illustration of the blade ----------------
+        // ---------------- the Weapons tab's preview: weapon shadow silhouette behind the live sprite Kage ----------------
 
-        void Preview(ArmoryView v)
+        void Preview(ArmoryView v, RectTransform back)
         {
-            var holder = Ui.Node(Root, "Preview", 0, 96, ArmoryPreviewMotion.Width, ArmoryPreviewMotion.Height);
+            // Place on the backdrop canvas behind the live sprite Kage when the studio exists, so the weapon's cast shadow sways over the sun behind him.
+            var parent = back != null ? back : Root;
+            var holder = Ui.Node(parent, "Preview", 0, 96, ArmoryPreviewMotion.Width, ArmoryPreviewMotion.Height);
             holder.gameObject.AddComponent<RectMask2D>();
-            // the faint warrior behind the blade, then the blade turning slowly in front of the sun
-            Ui.Pic(holder, GearArt.GhostKey, 0, 0, ArmoryPreviewMotion.Width, ArmoryPreviewMotion.Height, new Color(1f, 1f, 1f, 0.32f)).name = "Ghost";
             var w = JsTables.Weapon(v.SelectedId);
             var art = Ui.Tex(v.PreviewKey);
-            ArmoryBladeSway.Build(holder, art, w != null ? w.Len : 0);
+            ArmoryBladeSway.Build(holder, art, w != null ? w.Len : 0, v.SelectedId);
             if (enterDetail) UiFx.In(holder, UiAnims.WFade(.35f));
         }
 

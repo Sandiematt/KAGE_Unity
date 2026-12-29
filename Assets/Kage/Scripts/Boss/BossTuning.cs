@@ -23,10 +23,10 @@ namespace Kage
 
         public StringTable[] strings =
         {
-            new StringTable { id = "kuroe", chance = new[] { 0.3f, 0.5f }, beat = new[] { 16, 13 } },
-            new StringTable { id = "garan", chance = new[] { 0.45f, 0.62f }, beat = new[] { 13, 11 } },
-            new StringTable { id = "hisame", chance = new[] { 0.6f, 0.76f }, beat = new[] { 10, 8 } },
-            new StringTable { id = "shiden", chance = new[] { 0.72f, 0.88f }, beat = new[] { 8, 6 } },
+            new StringTable { id = "kuroe", chance = new[] { 0.4f, 0.62f }, beat = new[] { 15, 11 } },
+            new StringTable { id = "garan", chance = new[] { 0.5f, 0.72f }, beat = new[] { 13, 10 } },
+            new StringTable { id = "hisame", chance = new[] { 0.62f, 0.8f }, beat = new[] { 10, 7 } },
+            new StringTable { id = "shiden", chance = new[] { 0.74f, 0.89f }, beat = new[] { 8, 6 } },
             new StringTable { id = "tsugumi", chance = new[] { 0.76f, 0.9f }, beat = new[] { 7, 5 } },
             new StringTable { id = "sayo", chance = new[] { 0.8f, 0.92f }, beat = new[] { 6, 4 } },
             new StringTable { id = "utsushi", chance = new[] { 0.84f, 0.94f }, beat = new[] { 5, 3 } },

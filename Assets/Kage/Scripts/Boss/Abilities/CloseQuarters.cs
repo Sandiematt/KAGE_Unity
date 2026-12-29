@@ -5,7 +5,8 @@ namespace Kage
     /// <summary>
     /// What each of Act I's sub-bosses does to a Kage who stands against him (the owner's request, 2026-12-24): two or more attacks of his own with elbows,
     /// knees, heels, a brow and the short end of his weapon, one of them a string of two to four blows. A <see cref="PushAway"/> makes room; these keep the
-    /// fight where it is. The AI's side is <see cref="AIInputSource"/>'s FightInside. Act II's have theirs, since 2026-12-25, in their own files.
+    /// fight where it is. The AI's side is <see cref="AIInputSource"/>'s FightInside. Act II's have theirs, since 2026-12-25, in their own files. Three or four more strings for each and
+    /// his answer to a spent string are in CloseQuarters.Strings.cs (2026-12-29).
     /// <para>
     /// The rules are the same for all of them. The first blow comes after at least <see cref="Windup"/> frames and every next one after <see cref="Beat"/>, so each can be
     /// guarded or parried by itself. A heel on the foot is a Low, an elbow from above an Overhead, the rest are stopped by either guard. Only the last blow is
@@ -16,7 +17,7 @@ namespace Kage
     /// from the elbow to the fist.
     /// </para>
     /// </summary>
-    public static class CloseQuarters
+    public static partial class CloseQuarters
     {
         /// <summary>Frames: the shortest first windup, the shortest time from one blow to the next, and what a miss leaves open after the last.</summary>
         public const int Windup = 15, Beat = 12, Open = 18;
@@ -42,16 +43,18 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- blows
+        static FxKind Trail(HitPoint[] with) => with == Knee || with == Heel || with == Leg ? FxKind.TrailFootN : with == Blade || with == ShidenMoves.Weight ? FxKind.TrailBlade : FxKind.TrailFist;
+
         /// <summary>A blow that goes on into the next one: it holds him there, and hardly moves him. A short stun has him upright again for a blow at his head.</summary>
         static MoveDef Strike(this MoveDef m, int from, int to, HitPoint[] with, int dmg, HitLevel level, StrikeVector way, float radius = .13f, int stun = 21) => m
             .Hit(from, to, with, dmg, level, new Vector2(.5f, 0f), stun: stun, hitstop: 5, shake: .10f, radius: radius).Vector(way)
-            .Fx(from - 1, to + 1, with == Knee || with == Heel ? FxKind.TrailFootN : with == Blade ? FxKind.TrailBlade : FxKind.TrailFist);
+            .Fx(from - 1, to + 1, Trail(with));
 
         /// <summary>The last blow, with his weight behind it. Kage reels a step back and stays on his feet.</summary>
         static MoveDef Finish(this MoveDef m, int from, int to, HitPoint[] with, int dmg, HitLevel level, StrikeVector way, float radius = .14f) => m
             .Hit(from, to, with, dmg, level, new Vector2(2.6f, .3f), stun: 22, hitstop: 8, shake: .20f, heavy: true, radius: radius, postureMul: 1.3f).Vector(way)
             .Impulse(from, new Vector2(2f, way == StrikeVector.HighOverhead ? -1.4f : way == StrikeVector.Upward ? 1.2f : .3f))
-            .Fx(from - 1, to + 1, with == Knee || with == Heel ? FxKind.TrailFootN : with == Blade ? FxKind.TrailBlade : FxKind.TrailFist);
+            .Fx(from - 1, to + 1, Trail(with));
 
         // ---------------------------------------------------------------------------------------------- the body, chest to chest
         static Pose Coil(Pose p) => p.Hip(-.08f, -.19f, 6f).Chest(9f).Head(-5f).Feet(.32f, -.34f);
@@ -82,7 +85,7 @@ namespace Kage
                 .Travel(9, 16, .22f).Travel(27, 33, .18f).Travel(42, 54, -.30f)
                 .Strike(16, 20, Heel, 3, HitLevel.Low, StrikeVector.Low)
                 .Finish(33, 37, Near, 5, HitLevel.High, StrikeVector.Thrust)
-                .Cue(4, KuroeAbilities.SealGlintCue).Fx(16, 16, FxKind.Dust), 1.2);
+                .Cue(4, KuroeAbilities.SealGlintCue).Fx(16, 16, FxKind.Dust), 2.6);
 
             Reg(new MoveDef(ShortStrokes, "Short Strokes", 74)
                 .Key(6, Away(Coil(P())).HandN(-.10f, 1.10f, 40f), Ease.OutQuad).Key(14, Away(Coil(P())).HandN(-.12f, 1.10f, 40f)).Key(17, Away(Drive(P())).HandN(.47f, 1.06f, 120f), Ease.OutQuad)
@@ -93,11 +96,18 @@ namespace Kage
                 .Strike(15, 19, Near, 3, HitLevel.High, StrikeVector.Mid)
                 .Strike(30, 34, Hilt, 3, HitLevel.Mid, StrikeVector.Thrust)
                 .Finish(47, 51, Knee, 5, HitLevel.Mid, StrikeVector.Upward, .16f)
-                .Cue(4, KuroeAbilities.SealGlintCue), 1.2);
+                .Cue(4, KuroeAbilities.SealGlintCue), 2.6);
+
+            StringsOfKuroe();
 
             var t = SubBossTier.Kuroe;
-            t.Chain(StampSeal, ShortStrokes, KuroeAbilities.QuillReversalId);
-            t.Chain(ShortStrokes, KuroeAbilities.SumiBaraiId, StampSeal);
+            t.Chain(StampSeal, HookAndShove, FinalNotice, KuroeAbilities.QuillReversalId);
+            t.Chain(ShortStrokes, StrikeOut, StampSeal, KuroeAbilities.SumiBaraiId);
+            t.Chain(HookAndShove, FinalNotice, StrikeOut, KuroeAbilities.QuillReversalId);
+            t.Chain(StrikeOut, RedLine, StampSeal, KuroeAbilities.SumiBaraiId);
+            t.Chain(FinalNotice, KuroeAbilities.MarginStrokeId, KuroeAbilities.QuillReversalId, HookAndShove);      // the boot has put him where the brush reaches
+            t.Chain(RedLine, HookAndShove, KuroeAbilities.QuillReversalId);
+            t.Chain(TurnedPage, StrikeOut, HookAndShove, KuroeAbilities.SumiNidanId);
         }
 
         /// <summary>Garan bare-handed, and with the cleaver in his hands: a cut, the pommel and his horns are left to him then.</summary>
@@ -152,11 +162,21 @@ namespace Kage
                 .Finish(19, 24, Brow, 9, HitLevel.High, StrikeVector.Thrust, .18f)
                 .Cue(4, GaranAbilities.ScarChargeCue).Fx(4, 4, FxKind.Glint).Fx(19, 19, FxKind.Dust), 2.8);
 
+            StringsOfGaran();
+
             var t = SubBossTier.Garan;
-            t.Chain(Grindstone, ThreshingKnee, GaranAbilities.TsuppariId);
-            t.Chain(ThreshingKnee, Grindstone, GaranAbilities.GateLiftId);
-            t.Chain(ButcherBlock, HornRam, GaranAbilities.QuakeId);
-            t.Chain(HornRam, ButcherBlock, GaranAbilities.TempestId);
+            t.Chain(Grindstone, CollarTie, ThreshingKnee, GaranAbilities.TsuppariId);
+            t.Chain(ThreshingKnee, TwinGates, Grindstone, GaranAbilities.GateLiftId);
+            t.Chain(TwinGates, CollarTie, Pestle, GaranAbilities.HammerDropId);
+            t.Chain(Pestle, TwinGates, GaranAbilities.IronReapId, GaranAbilities.GateLiftId);
+            t.Chain(CollarTie, Pestle, GaranAbilities.GedanComboId);        // he stepped out of the hold
+            t.Chain(HornToll, TwinGates, Pestle, GaranAbilities.GateLiftId);
+            t.Chain(ButcherBlock, ReapAndRam, HornRam, GaranAbilities.QuakeId);
+            t.Chain(HornRam, HiltStorm, ButcherBlock, GaranAbilities.TempestId);
+            t.Chain(ReapAndRam, HornsAndGate, HiltStorm, GaranAbilities.WalkingFaultsId);
+            t.Chain(HiltStorm, HornsAndGate, ReapAndRam, GaranAbilities.TempestId);
+            t.Chain(HornsAndGate, ReapAndRam, ButcherBlock, GaranAbilities.QuakeId);
+            t.Chain(TollGate, HiltStorm, HornRam, GaranAbilities.TempestId);
         }
 
         /// <summary>Hisame folds both fans: four taps as quick as rain, or right round under his guard and an elbow out of the turn.</summary>
@@ -184,11 +204,18 @@ namespace Kage
                 .Key(23, Drive(T()).HandN(.42f, 1.12f, 120f).BladeN(150f).HandF(-.24f, .84f).Blade(208f)).Key(52, HisameMoves.Rest(), Ease.InOutQuad)
                 .Travel(10, 19, .30f).Travel(32, 46, -.26f)
                 .Finish(19, 23, Near, 6, HitLevel.High, StrikeVector.Mid, .16f)
-                .Fx(3, 3, FxKind.Glint).Fx(8, 8, FxKind.Dust).Sword(), 2.8);
+                .Fx(3, 3, FxKind.Glint).Fx(8, 8, FxKind.Dust).Sword(), 2.6, 1.4f);
+
+            StringsOfHisame();
 
             var t = SubBossTier.Hisame;
-            t.Chain(Patter, EavesElbow, HisameAbilities.PartingFanId);
-            t.Chain(EavesElbow, Patter, HisameAbilities.KasumiMaiId);
+            t.Chain(Patter, Eddy, GutterKnee, HisameAbilities.PartingFanId);
+            t.Chain(EavesElbow, FlashFlood, Patter, GutterKnee);
+            t.Chain(GutterKnee, EavesElbow, FlashFlood, HisameAbilities.RainLiftId);
+            t.Chain(FlashFlood, Cloudburst, Eddy, HisameAbilities.PartingFanId);
+            t.Chain(Eddy, GutterKnee, Patter, HisameAbilities.RainLiftId);
+            t.Chain(Cloudburst, EavesElbow, Eddy, HisameAbilities.InazumaStepId);
+            t.Chain(PassingShower, Eddy, FlashFlood, HisameAbilities.RainLiftId);
         }
 
         /// <summary>Shiden's drill for a Kage inside the point: butt, elbow, shaft; or a boot on his foot and an elbow over the top while it is pinned.</summary>
@@ -214,9 +241,16 @@ namespace Kage
                 .Finish(37, 40, Near, 5, HitLevel.Overhead, StrikeVector.HighOverhead, .16f)
                 .Fx(4, 4, FxKind.Glint).Fx(18, 18, FxKind.Dust), 3.0);
 
+            StringsOfShiden();
+
             var t = SubBossTier.Shiden;
-            t.Chain(ShortDrill, Hobnail, ShidenAbilities.YieldingPointId);
-            t.Chain(Hobnail, ShortDrill, ShidenAbilities.MakiOtoshiId);
+            t.Chain(ShortDrill, BootDrill, Hobnail, ShidenAbilities.YieldingPointId);
+            t.Chain(Hobnail, Breach, FerruleReap, ShidenAbilities.MakiOtoshiId);
+            t.Chain(Breach, ShidenAbilities.MakiOtoshiId, FerruleReap, ShidenAbilities.GateSplitterId);
+            t.Chain(FerruleReap, LastDrill, BootDrill, ShidenAbilities.MakiOtoshiId);
+            t.Chain(BootDrill, ShidenAbilities.YieldingPointId, ShidenAbilities.StormFurrowId, ShidenAbilities.GateSplitterId, Breach);     // his boot has put him back on the point
+            t.Chain(LastDrill, FerruleReap, ShidenAbilities.ForkedBoltId, ShidenAbilities.SojutsuSweepId);
+            t.Chain(TurnedHaft, Breach, FerruleReap, ShidenAbilities.SojutsuSweepId);
         }
     }
 }

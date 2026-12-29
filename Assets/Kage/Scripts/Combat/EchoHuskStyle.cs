@@ -183,6 +183,8 @@ namespace Kage
             ("husk.barge", 21, PressCue),
             ("husk.slam", 6, GatherCue), ("husk.slam", 24, SwingCue), ("husk.slam", 28, QuakeCue),
             (EchoHuskMoves.Tremor, 20, SwingCue),
+            (HollowHuskMoves.ThreeShovels, 13, SwingCue), (HollowHuskMoves.ThreeShovels, 37, SwingCue), (HollowHuskMoves.ThreeShovels, 65, SwingCue), (HollowHuskMoves.ThreeShovels, 70, ScrapeCue),
+            (HollowHuskMoves.BootAndGrave, 15, PressCue), (HollowHuskMoves.BootAndGrave, 30, GatherCue), (HollowHuskMoves.BootAndGrave, 48, SwingCue), (HollowHuskMoves.BootAndGrave, 52, QuakeCue),
         };
 
         readonly Fighter _f;

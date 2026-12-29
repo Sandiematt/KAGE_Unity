@@ -12,6 +12,10 @@ namespace Kage
     {
         public readonly MoveDef cut, chop, rise, shove, lash;
 
+        /// <summary>Chest to chest (<see cref="CloseString"/>): the sickle across him and the boot behind it; or the hook up under his arm and down on his shoulder.</summary>
+        public readonly MoveDef reapAndBoot, upAndOver;
+        public const string ReapAndBoot = "chainthrower.reapAndBoot", UpAndOver = "chainthrower.upAndOver";
+
         static readonly HitPoint[] Edge = { HitPoint.Blade };
         static readonly HitPoint[] Boot = { HitPoint.FootN };
 
@@ -91,6 +95,9 @@ namespace Kage
                 .Gust(20, new Vector2(10.5f, 1.2f), .15f).Fx(18, 28, FxKind.TrailBlade).Sword();
 
             cut.chain[Btn.K] = shove;
+
+            reapAndBoot = CloseString.Make(ReapAndBoot, "Reap and Boot", 62, new(cut, 16, 3, .06f), new(shove, 37, 5, .12f));
+            upAndOver = CloseString.Make(UpAndOver, "Up and Over", 63, new(rise, 16, 3, .30f), new(chop, 38, 6, .06f));
         }
 
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
@@ -114,7 +121,7 @@ namespace Kage
         /// <summary>Metres: nearer than this he doesn't cast forward.</summary>
         const float CastFrom = 1.3f;
 
-        public override MoveDef Ability(string abilityId) => abilityId == OrderChainthrower.ShoveId ? shove : null;
+        public override MoveDef Ability(string abilityId) => abilityId == OrderChainthrower.ShoveId ? shove : CloseString.Find(abilityId, reapAndBoot, upAndOver);
 
         public override IEnumerable<MoveDef> Own => new[] { cut, chop, rise, shove, lash };
 

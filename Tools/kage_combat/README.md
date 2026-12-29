@@ -327,14 +327,25 @@ A mini-boss is an elite foe (armour or a shield: the Ironclad, the Husk, the Shi
 
 | Clip | For | Source | Blows | Length |
 | --- | --- | --- | --- | --- |
-| `FinisherLegCombo` | a mini-boss beaten with a kick | a splice (`leg_combo` in `moves_unarmed.py`): the sweep, the knee, `Unarmed/Roundhouse Kick`, `Martelo 2` whirled in the air | exposures 4, 10, 16 and 25 | 2.2 s |
-| `FinisherSpinKick` | the same, for a set without the leg combo | `Finishers/BigFrontKick_mixamo` 76 to 118, whirled once on the wind-up | 97 | 1.07 s |
-| `FinisherKnockoutBlow` | a mini-boss beaten with anything else | `Finishers/KnockOut_Winner_mixamo` 200 to 246 | 223 | 0.93 s |
-| `FinisherPunchBarrage` | a sub-boss, with no katana in his hand | `Finishers/Boxing_mixamo` 59, 69, 139 and 147, spliced into `Unarmed/Uppercut` | four punches and the uppercut | 2.47 s |
+| `FinisherLegCombo` | until 2026-12-29 a mini-boss beaten with a kick; now material for the mixed finishers | a splice (`leg_combo` in `moves_unarmed.py`): the sweep, the knee, `Unarmed/Roundhouse Kick`, `Martelo 2` whirled in the air | exposures 4, 10, 16 and 25 | 2.2 s |
+| `FinisherSpinKick` | until 2026-12-29 the same, for a set without the leg combo | `Finishers/BigFrontKick_mixamo` 76 to 118, whirled once on the wind-up | 97 | 1.07 s |
+| `FinisherKnockoutBlow` | until 2026-12-29 a mini-boss beaten with anything else; now material | `Finishers/KnockOut_Winner_mixamo` 200 to 246 | 223 | 0.93 s |
+| `FinisherPunchBarrage` | until 2026-12-29 a sub-boss, with no finisher of the weapon's own; now material | `Finishers/Boxing_mixamo` 59, 69, 139 and 147, spliced into `Unarmed/Uppercut` | four punches and the uppercut | 2.47 s |
 | `FinisherBladeCut` | a sub-boss, with a katana | a splice (`iai_finish` in `moves_sword.py`): `Finishers/Quad Punch`, `Meia Lua De Compasso`, `Chapa Giratoria 2`, `Meia Lua De Compasso Back`, then the draw on the knees of `great sword slide attack` and the sheathing | exposures 3, 6, 9, 12 (fists), 22, 33, 44 (kicks), 54 (the draw), and the knock-out at 69, as the blade clicks home | 5.1 s |
 
+**The mixed finishers** (the owner, 2026-12-29: "leg and hand mixed, a seamless martial arts fight"). Every mini-boss gets one, whatever Kage holds, and so does a sub-boss when his weapon has none of its own (Tsubame, Onikiri, bare hands). His weapon is put away for all of it. Which one is drawn on the fight's stream `finisher/<FighterId>`, and never the same twice running (`Finishers.For`). They have no sheets: `SpriteSplices.Kage.cs` cuts them together from the clips above and from `Grab` and `Throw`, which every set of his has or borrows.
+
+| Clip | Name | Blows | Length |
+| --- | --- | --- | --- |
+| `FinisherBreakingWave` | Breaking Wave | jab, cross, low sweep, knee, roundhouse, heel out of the air | 2.9 s |
+| `FinisherRisingReed` | Rising Reed | low sweep, knee, jab, cross, jab, cross, uppercut | 3.3 s |
+| `FinisherIronGate` | Iron Gate | the grab, then jab, cross, jab, low sweep, knee, rear cross | 3.2 s |
+| `FinisherTurningSky` | Turning Sky | cross, jab, cross, double palm and pull, knee, roundhouse | 3.1 s |
+
+`contact` of the knee (`FinisherLegCombo`, exposure 10) and of the uppercut (`FinisherPunchBarrage`, 26 and 27) was set by hand in the manifests of KageCombat, KageKagetsu, KageShizuka and KageLent: the packer had it on the standing leg and on his chest. A new pack of these two clips needs it again.
+
 - The finisher move has no hit windows, so nothing can whiff: the drawing's strikes are the blows (one exposure is 60 / fps frames). Kage closes in at up to 12 m/s to where the first strike's contact lands on the foe, and the drawing's `travel` carries him from there. He is untouchable and unpushed through it.
-- A sub-boss gets the finisher of the weapon whole in his hands (`Finishers.WeaponOf`): the blade cut with a katana, the four below with a spear, a yari, a hammer or the chain sickle, and the punch barrage with the fists, a broken weapon or any other (Onikiri's cleaver too). `KageBare` and every weapon's set borrow the four unarmed finishers from `KageCombat` (`borrow`), so a set without its weapon's drawing gives the punches. A set with no drawing of the tier knocks the foe out at once.
+- A sub-boss gets the finisher of the weapon whole in his hands (`Finishers.WeaponOf`): the blade cut with a katana, the four below with a spear, a yari, a hammer or the chain sickle, and a mixed finisher with the fists, a broken weapon or any other (Onikiri's cleaver too). `KageBare` and every weapon's set borrow the four unarmed finishers from `KageCombat` (`borrow`), so a set without its weapon's drawing gives the punches. A set with no drawing of the tier knocks the foe out at once.
 
 The weapons' own finishers, each a five to six second clip cut together from his approved clips of that weapon (`characters/kage_finishers.py`: `span` takes exposures of an approved clip, `pose` a source of its own, `join` lays them end to end on one splice at two source frames an exposure). Their frames and the game's are the same exposures, four at 60 a second, and `Finishers.cs` holds the same timing for the rig:
 

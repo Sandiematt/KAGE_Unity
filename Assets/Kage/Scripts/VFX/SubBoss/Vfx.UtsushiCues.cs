@@ -82,7 +82,7 @@ namespace Kage
         {
             var m = f != null ? f.move : null;
             if (m == null || f.rig == null) return;
-            if (m.id == UtsushiAbilities.Copy) UtsushiStolenThreads(f);
+            if (m.id == UtsushiAbilities.Copy || m.id.StartsWith(UtsushiAbilities.Taken)) UtsushiStolenThreads(f);
             else if (m.id.StartsWith(UtsushiAbilities.Crescent)) UtsushiCrescentMasks(f);
             else if (m.id == UtsushiAbilities.Palm) UtsushiPalmMask(f);
             else if (m.id == UtsushiAbilities.Counter) UtsushiPullIn(f, m, 7f);

@@ -89,8 +89,8 @@ The left hand at the release, and every `.Chain` key of the move. Length in skel
 | `kasane.garnish`<br>Garnishment | `kasane.garnish`, arts | 86 | 22–27 Low 4<br>48–53 Mid 8 | the weight, then the sickle point | 2.49, 0.27<br>1.66, 0.99 → 0.94, 2.83 | +0.16 on 44–47, −0.16 on 64–78 | `.windup` 1, `.release` 18, `.contact` 22, `.haul` 30, `.contact2` 48, `.fade` 54 |
 | `kasane.doubleEntry`<br>Double Entry | `kasane.doubleEntry`, arts | 112 | 21–26 High 4<br>42–47 Low 5<br>70–76 Overhead 9 | the weight, then the sickle point twice | 2.28, 1.57<br>1.65, 0.41 → 1.47, 0.44<br>1.53, 1.06 → 1.32, 0.15 | +0.10 on 17–21, +0.42 on 33–41, +0.62 on 54–68, −0.16 on 90–104 | `.windup` 1, `.high` 3, `.release` 17, `.contact` 21, `.low` 31, `.contact2` 42, `.total` 49, `.contact3` 70, `.fade` 77 |
 | `kasane.lateFee`<br>Late Fee | `kasane.lateFee`, arts | 81 | 41–46 Mid 7 | the weight | 2.51, 0.72 | −1.3 on 4–18, in the air | `.windup` 1, `.leave` 3, `.land` 22, `.release` 37, `.contact` 41, `.fade` 47 |
-| `kasane.collateral`<br>Collateral | `kasane.collateral`, attacks | 77 | 20–24 Mid 4<br>39–45 High 7 | knee, then crest | 0.79, 1.09<br>1.13, 1.23 | +0.36 on 10–19, +0.16 on 32–39, −0.32 on 54–70 | `.windup` 1, `.release` 17, `.contact` 20, `.contact2` 39, `.fade` 46 |
-| `kasane.deadWeight`<br>Dead Weight | `kasane.deadWeight`, attacks | 84 | 20–24 Mid 4<br>46–52 Overhead 7 | left fist, then both fists | 0.87, 1.10<br>0.87, 1.41 → 0.87, 0.96 | +0.34 on 10–19, +0.18 on 34–45, −0.32 on 60–76 | `.windup` 1, `.release` 17, `.contact` 20, `.lift` 26, `.contact2` 46, `.fade` 53 |
+| `kasane.collateral`<br>Collateral | `kasane.collateral`, attacks | 68 | 20–24 Mid 4<br>39–45 High 7 | knee, then crest | 0.79, 1.09<br>1.13, 1.23 | +0.36 on 10–19, +0.16 on 32–39, −0.28 on 50–64 | `.windup` 1, `.release` 17, `.contact` 20, `.contact2` 39, `.fade` 46 |
+| `kasane.deadWeight`<br>Dead Weight | `kasane.deadWeight`, attacks | 75 | 20–24 Mid 4<br>46–52 Overhead 7 | left fist, then both fists | 0.87, 1.10<br>0.87, 1.41 → 0.87, 0.96 | +0.34 on 10–19, +0.18 on 34–45, −0.28 on 57–71 | `.windup` 1, `.release` 17, `.contact` 20, `.lift` 26, `.contact2` 46, `.fade` 53 |
 | `kasane.foreclosure`<br>Foreclosure | `kasane.foreclosure`, attacks | 59 | 20–26 Mid 6 | both fists with the chain between them | 1.10, 1.45 | +0.26 on 12–20, −0.24 on 34–48 | `.windup` 1, `.release` 19, `.contact` 20, `.fade` 27 |
 | `kasane.closedAccount`<br>The Account Is Closed | `kasane.closedAccount`, arts | 228 | 46–51 High 5<br>74–79 Low 5<br>102–107 Mid 5 | the weight three times, then the seal | 2.87, 1.57<br>2.78, 0.28<br>2.78, 0.70 | +0.50 on 55–67, +0.50 on 82–94, −0.10 on 208–222 | `.windup` 1, `.wheel` 12, `.high` 30, `.release` 42, `.contact` 46, `.low` 58, `.contact2` 74, `.mid` 86, `.mark` 90, `.contact3` 102, `.fade` 108, `.wrap` 160 |
 | `kasane.execution`<br>Paid in Full | `kasane.execution`, arts | 128 | 24–28 Mid 4<br>42–46 High 4<br>78–84 Overhead 10 | knee, left forearm, sickle point | 0.78, 1.12<br>0.64, 1.43<br>1.53, 1.06 → 1.32, 0.13 | +0.26 on 16–23, +0.12 on 36–43, +0.24 on 62–76, −0.24 on 104–120 | `.catch` 0, `.windup` 1, `.haul` 8, `.release` 20, `.contact` 24, `.contact2` 42, `.raise` 52, `.contact3` 78, `.seal` 82, `.fade` 85 |
@@ -234,3 +234,25 @@ The top of a crouch and the top of a standing head are only 0.15 to 0.23 m apart
 | The Account Is Closed, third | 0.93 | 0.56 | -0.02 |
 
 Where a tapped jump has less than 0.15, "What he can do" asks for a full one.
+
+## Chest to chest: the strings of 2026-12-29
+
+The owner: "they rarely fight at all; add more close-range combat mechanics to the sub-bosses". Three more in each phase for a Kage within 1.1 m, cut from blows of the moves above, poses, hit points and drawings alike, so they land where those do. `KasaneInside.cs`. Countersign, Wound Fist, Dotted Line and Stamped Twice go on into each other and end in Overdue, which puts Kage at the end of the chain. Collateral, Hauled In, Tripped Up and Dead Weight do the same and end in Compound Interest.
+
+After a string of his that his guard has stopped he answers with Wound Fist (Hauled In). When Kage crowds him: Overdue, or Compound Interest. After 55 free frames (36) without a blow he strikes: up close, with the Tally (Debit), or with the chain. He gives ground less often than he did. Holes in the fight are measured by `FoePressureReport`; `ActTwoCloseQuartersTests` holds these rules.
+
+### The Ledger
+
+| Move | Frames | Blows: frames, level, damage | Strikes with | Travel (m, frames) | Cues and their frames | Drawn with (clip, exposures) | How it is beaten |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Wound Fist**<br>`kasane.woundFist` | 98, open 34 | 19–23 High 3<br>39–43 Low 3<br>59–64 Mid 6, heavy | left forearm, near heel, ring | +0.28 on 10–18, +0.24 on 30–38, +0.14 on 51–58, −0.30 on 74–90 | `.windup` 1, `.release` 16, `.contact` 19, `.contact2` 39, `.contact3` 59, `.fade` 65 | `countersign` 0–6, `dottedLine` 1–6, `countersign` 6–16 | Standing, low, standing. |
+| **Overdue**<br>`kasane.overdue` | 86, open 38 | 19–23 Low 3<br>42–48 Mid 6, heavy | near heel, near boot | +0.24 on 10–18, +0.20 on 33–41, −0.45 on 56–72 | `.windup` 1, `.release` 16, `.contact` 19, `.contact2` 42, `.fade` 49 | `dottedLine` 0–6, `finalNotice` 0–12 | Low, then standing. 38 frames open behind the boot. |
+| **Stamped Twice**<br>`kasane.stampedTwice` | 90, open 37 | 19–24 Mid 3<br>48–53 Overhead 6, heavy | ring, left elbow | +0.14 on 11–18, +0.18 on 36–47, −0.30 on 66–82 | `.windup` 1, `.release` 16, `.contact` 19, `.contact2` 48, `.fade` 54 | `countersign` 0–3, `countersign` 6–14, `dottedLine` 7–15 | Guard standing. The elbow glints at frame 31 and comes 17 frames later. |
+
+### Balanced Accounts
+
+| Move | Frames | Blows: frames, level, damage | Strikes with | Travel (m, frames) | Cues and their frames | Drawn with (clip, exposures) | How it is beaten |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Hauled In**<br>`kasane.hauledIn` | 74, open 23 | 24–28 Mid 5<br>45–51 High 10, heavy | near knee, crest | +0.26 on 16–23, +0.16 on 38–45, −0.28 on 56–69 | `.windup` 1, `kasane.garnish.haul` 8, `.release` 21, `.contact` 24, `.contact2` 45, `.fade` 52 | `execution` 0–7, `collateral` 7–16 | Guard standing, or duck under the horns. |
+| **Tripped Up**<br>`kasane.trippedUp` | 84, open 24 | 22–27 Low 4<br>54–60 Overhead 10, heavy | weight along the deck, both fists | +0.29 on 42–53, −0.28 on 65–79 | `.windup` 1, `.release` 19, `.contact` 22, `kasane.deadWeight.lift` 34, `.contact2` 54, `.fade` 61 | `garnish` 0–9, `deadWeight` 6–17 | Low or jumped, then standing. The weight goes up at frame 34. |
+| **Compound Interest**<br>`kasane.compoundInterest` | 96, open 23 | 20–24 Mid 4<br>43–49 High 5<br>67–73 Mid 9, heavy | left fist, crest, both fists | +0.34 on 10–19, +0.16 on 36–43, +0.26 on 59–67, −0.40 on 78–91 | `.windup` 1, `.release` 17, `.contact` 20, `.contact2` 43, `.contact3` 67, `.fade` 74 | `deadWeight` 0–7, `collateral` 7–13, `foreclosure` 3–12 | Guard standing. 23 frames open behind the chain. |

@@ -8,6 +8,10 @@ namespace Kage
     {
         public readonly MoveDef pair, echo, stab, lunge, low, kick, step, rise;
 
+        /// <summary>Chest to chest (<see cref="CloseString"/>): the point at his eyes, the other blade at his shins and the heel to finish; or the heel first and both blades behind it.</summary>
+        public readonly MoveDef stitches, heelAndTwo;
+        public const string Stitches = "flicker.stitches", HeelAndTwo = "flicker.heelAndTwo", ShoveId = "flicker.kick";
+
         static readonly HitPoint[] Near = { HitPoint.BladeN };
         static readonly HitPoint[] Far = { HitPoint.Blade };
         static readonly HitPoint[] Boot = { HitPoint.FootN };
@@ -106,7 +110,12 @@ namespace Kage
                 .Travel(11, 15, .37f).Travel(16, 19, .11f).Travel(20, 23, .22f).Travel(26, 34, -.66f)
                 .Hit(15, 20, Far, 8, HitLevel.Mid, new Vector2(.5f, 5.2f), stun: 24, hitstop: 5, shake: .14f, launch: true, heavy: true, radius: .08f)
                 .Vector(StrikeVector.Upward).Fx(14, 20, FxKind.TrailBlade).Sword();
+
+            stitches = CloseString.Make(Stitches, "Stitches", 77, new(stab, 16, 2, .12f), new(low, 34, 2, .10f), new(kick, 54, 5, .14f));
+            heelAndTwo = CloseString.Make(HeelAndTwo, "Heel and Two", 76, new(kick, 16, 2, .20f), new(pair, 35, 2, .12f), new(pair, 51, 5, .08f, window: 1));
         }
+
+        public override MoveDef Ability(string abilityId) => abilityId == ShoveId ? kick : CloseString.Find(abilityId, stitches, heelAndTwo);
 
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
         {

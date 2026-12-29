@@ -11,9 +11,9 @@ namespace Kage
     /// <list type="bullet">
     /// <item><b>The Ledger</b>: three casts at three heights, one answer to each (the flick at the head is ducked, the Ledger Chain at the hip is jumped or
     /// parried, the Ledger Sweep along the deck is jumped or met with a low guard), and the chain on his arm for as long as a miss costs him. The Overhead Hook, Ledger Fang,
-    /// a stance that turns a pressed blow aside, and two answers chest to chest.</item>
+    /// a stance that turns a pressed blow aside, and five answers chest to chest.</item>
     /// <item><b>Balanced Accounts</b>: he comes in behind the turning weight. The Audit Slam, a vault through smoke, an ankle hooked and dragged in, a step
-    /// away that is paid for, one string through all three heights, and The Account Is Closed.</item>
+    /// away that is paid for, one string through all three heights, five answers chest to chest, and The Account Is Closed.</item>
     /// </list>
     /// Frames are the move's own. He plays them 1.18 times as fast in his first phase and 1.23 in his second (<see cref="ActTwoSubBossLadder.Kasane"/>), and a
     /// windup a little faster still, so they are longer than the rule asks: what is left of them is never under it on Normal.
@@ -29,6 +29,9 @@ namespace Kage
         public const string Contra = "kasane.contraEntry", ContraAnswer = "kasane.contraEntry.answer", Countersign = "kasane.countersign", DottedLine = "kasane.dottedLine";
         public const string Garnish = "kasane.garnish", DoubleEntry = "kasane.doubleEntry", LateFee = "kasane.lateFee";
         public const string Collateral = "kasane.collateral", DeadWeight = "kasane.deadWeight";
+        /// <summary>Chest to chest, three more in each phase (<see cref="KasaneInside"/>).</summary>
+        public const string WoundFist = "kasane.woundFist", Overdue = "kasane.overdue", StampedTwice = "kasane.stampedTwice",
+            HauledIn = "kasane.hauledIn", TrippedUp = "kasane.trippedUp", CompoundInterest = "kasane.compoundInterest";
         /// <summary>His shove in the second phase: the taut chain between both fists.</summary>
         public const string Foreclosure = "kasane.foreclosure";
         public const string Closed = "kasane.closedAccount", Execution = "kasane.execution", Settle = "kasane.balance";
@@ -41,8 +44,8 @@ namespace Kage
         public const string Balanced = "balanced";
 
         /// <summary>What he may do in "The Ledger", and in "Balanced Accounts".</summary>
-        public static readonly string[] LedgerKit = { Chain, Flick, Hook, Sweep, Fang, Dun, Contra, Countersign, DottedLine };
-        public static readonly string[] AccountsKit = { Slam, Step, Garnish, DoubleEntry, LateFee, Foreclosure, Collateral, DeadWeight, Closed };
+        public static readonly string[] LedgerKit = { Chain, Flick, Hook, Sweep, Fang, Dun, Contra, Countersign, DottedLine, WoundFist, Overdue, StampedTwice };
+        public static readonly string[] AccountsKit = { Slam, Step, Garnish, DoubleEntry, LateFee, Foreclosure, Collateral, DeadWeight, HauledIn, TrippedUp, CompoundInterest, Closed };
 
         // ---------------------------------------------------------------- cues
         /// <summary>
@@ -367,7 +370,7 @@ namespace Kage
             .Gust(21, new Vector2(8f, -3f), 0.16f).Fx(21, 21, FxKind.Dust).Sword();
 
         /// <summary>His heel: the knee comes up and stays up, then the boot goes straight out. The rules of a shove are <see cref="PushAway"/>'s.</summary>
-        static MoveDef FinalNotice() => new MoveDef(Dun, "Final Notice", 57)
+        internal static MoveDef FinalNotice() => new MoveDef(Dun, "Final Notice", 57)
             .Key(8, Ledger().Hip(0.02f, -0.07f, 10f).Chest(8f).Head(-4f).LegN(96f, -112f, 10f).FootF(-0.18f, 0.13f), Ease.OutQuad)
             .Key(19, Ledger().Hip(0.02f, -0.07f, 10f).Chest(8f).Head(-4f).LegN(98f, -112f, 10f).FootF(-0.18f, 0.13f))
             .Key(22, Ledger().Hip(0.34f, -0.03f, 16f).Chest(15f).Head(-8f).LegN(86f, -3f, 14f).FootF(-0.04f, 0.13f), Ease.OutExpo)
@@ -400,7 +403,7 @@ namespace Kage
         }
 
         /// <summary>Countersign: the forearm with the chain on it, then the sickle's ring, both short. Also what Contra Entry answers with.</summary>
-        static MoveDef Signed(MoveDef m) => m
+        internal static MoveDef Signed(MoveDef m) => m
             .Key(7, Coil().HandN(-0.12f, 1.12f, 40f).HandF(0.24f, 0.86f).Blade(60f), Ease.OutQuad)
             .Key(16, Coil().HandN(-0.14f, 1.12f, 40f).HandF(0.24f, 0.86f).Blade(60f))
             .Key(21, Drive().HandN(0.52f, 1.04f, 120f).HandF(0.10f, 0.84f).Blade(70f), Ease.OutQuad)
@@ -418,7 +421,7 @@ namespace Kage
             .Fx(18, 24, FxKind.TrailFist).Sword();
 
         /// <summary>Dotted Line: sign here. A heel on his foot, and while he looks down an elbow from above.</summary>
-        static MoveDef SignHere() => new MoveDef(DottedLine, "Dotted Line", 81)
+        internal static MoveDef SignHere() => new MoveDef(DottedLine, "Dotted Line", 81)
             .Key(8, P().Hip(-0.02f, -0.05f, 9f).Chest(8f).Head(-4f).LegN(94f, -96f, 10f).FootF(-0.14f, 0.13f).HandN(0.30f, 1.16f, 40f).HandF(0.10f, 0.86f).Blade(70f), Ease.OutQuad)
             .Key(16, P().Hip(-0.02f, -0.05f, 9f).Chest(8f).Head(-4f).LegN(96f, -96f, 10f).FootF(-0.14f, 0.13f).HandN(0.30f, 1.17f, 40f).HandF(0.10f, 0.86f).Blade(70f))
             .Key(21, P().Hip(0.10f, -0.20f, -7f).Chest(-15f).Head(8f).FootN(0.55f, 0.13f).FootF(-0.26f, 0.14f, -16f).HandN(0.24f, 1.12f, 40f).HandF(0.08f, 0.84f).Blade(70f), Ease.OutQuad)
@@ -501,7 +504,7 @@ namespace Kage
         /// Garnishment: the weight drops behind him and scoops out along the deck for an ankle. Whoever it takes comes with it, over the floor to his feet, and
         /// the sickle is on its way up. It comes whether the hook holds or not, so a miss is a long time open.
         /// </summary>
-        static MoveDef Garnishment() => new MoveDef(Garnish, "Garnishment", 86)
+        internal static MoveDef Garnishment() => new MoveDef(Garnish, "Garnishment", 86)
             .Key(9, Low().HandN(-0.22f, 0.78f).HandF(0.02f, 1.18f).Blade(132f), Ease.OutQuad)
             .Key(18, Low().HandN(-0.26f, 0.76f).HandF(0.02f, 1.18f).Blade(132f))
             .Key(22, Sunk().HandN(0.51f, 0.54f).HandF(-0.02f, 0.96f).Blade(142f), Ease.OutExpo)
@@ -586,7 +589,7 @@ namespace Kage
             .Gust(41, new Vector2(10f, 0f), 0.18f).Fx(4, 4, FxKind.Dust).Fx(22, 22, FxKind.Dust).Sword();
 
         /// <summary>Collateral: a knee under the ribs, then the horns of his crest.</summary>
-        static MoveDef CollateralBlows() => new MoveDef(Collateral, "Collateral", 77)
+        internal static MoveDef CollateralBlows() => new MoveDef(Collateral, "Collateral", 68)
             .Key(8, Tall().HandN(0.52f, 1.10f, 20f).HandF(0.12f, 1.26f).Blade(126f), Ease.OutQuad)
             .Key(17, Tall().HandN(0.54f, 1.10f, 20f).HandF(0.12f, 1.26f).Blade(126f))
             .Key(22, P().Hip(0.18f, -0.01f, 7f).Chest(9f).Head(-5f).LegN(100f, -118f, 10f).FootF(-0.06f, 0.14f, -18f).HandN(0.26f, 0.94f, 10f).HandF(-0.04f, 1.18f).Blade(134f), Ease.OutQuad)
@@ -595,8 +598,8 @@ namespace Kage
             .Key(38, Tall().Hip(-0.09f, -0.10f, 10f).Chest(19f).Head(-14f).HandN(0.40f, 1.12f, 20f).HandF(-0.06f, 1.18f).Blade(134f))
             .Key(41, P().Hip(0.14f, -0.38f, -16f).Chest(-40f).Head(14f).Feet(0.52f, -0.34f).HandN(0.32f, 0.62f, 10f).HandF(0.10f, 0.74f).Blade(158f), Ease.OutQuad)
             .Key(45, P().Hip(0.14f, -0.40f, -16f).Chest(-42f).Head(14f).Feet(0.52f, -0.34f).HandN(0.30f, 0.60f, 10f).HandF(0.08f, 0.72f).Blade(158f))
-            .Key(77, Balance(), Ease.InOutQuad)
-            .Travel(10, 19, 0.36f).Travel(32, 39, 0.16f).Travel(54, 70, -0.32f)
+            .Key(68, Balance(), Ease.InOutQuad)
+            .Travel(10, 19, 0.36f).Travel(32, 39, 0.16f).Travel(50, 64, -0.28f)
             .Hit(20, 24, Knee, 4, HitLevel.Mid, new Vector2(0.4f, 0f), stun: 22, hitstop: 6, shake: 0.14f, radius: 0.16f)
             .Vector(StrikeVector.Upward)
             .Hit(39, 45, Crest, 7, HitLevel.High, new Vector2(2.8f, 0.3f), stun: 24, hitstop: 9, shake: 0.26f, heavy: true, radius: 0.17f, postureMul: 1.4f)
@@ -604,7 +607,7 @@ namespace Kage
             .Fx(3, 3, FxKind.Glint).Fx(19, 25, FxKind.TrailFootN).Fx(39, 39, FxKind.Dust).Sword();
 
         /// <summary>Dead Weight: the weight closed in his left fist, once into the ribs, and once with both hands from above.</summary>
-        static MoveDef DeadWeightBlows() => new MoveDef(DeadWeight, "Dead Weight", 84)
+        internal static MoveDef DeadWeightBlows() => new MoveDef(DeadWeight, "Dead Weight", 75)
             .Key(8, Coil().HandN(-0.20f, 0.82f, 10f).HandF(0.06f, 1.26f).Blade(130f), Ease.OutQuad)
             .Key(17, Coil().HandN(-0.22f, 0.82f, 10f).HandF(0.06f, 1.26f).Blade(130f))
             .Key(22, Drive().HandN(0.62f, 0.80f).HandF(-0.08f, 1.14f).Blade(140f), Ease.OutQuad)
@@ -613,8 +616,8 @@ namespace Kage
             .Key(44, Tall().HandN(0.06f, 1.78f, 70f).HandF(-0.02f, 1.68f).Blade(118f))
             .Key(48, Bowed().Hip(0.17f, -0.26f, -13f).HandN(0.68f, 0.83f, -30f).HandF(0.54f, 0.96f).Blade(100f), Ease.OutQuad)
             .Key(52, Bowed().Hip(0.17f, -0.32f, -13f).HandN(0.69f, 0.68f, -50f).HandF(0.52f, 0.72f).Blade(96f))
-            .Key(84, Balance(), Ease.InOutQuad)
-            .Travel(10, 19, 0.34f).Travel(34, 45, 0.18f).Travel(60, 76, -0.32f)
+            .Key(75, Balance(), Ease.InOutQuad)
+            .Travel(10, 19, 0.34f).Travel(34, 45, 0.18f).Travel(57, 71, -0.28f)
             .Hit(20, 24, LeftFist, 4, HitLevel.Mid, new Vector2(0.4f, 0f), stun: 21, hitstop: 6, shake: 0.14f, radius: 0.14f)
             .Vector(StrikeVector.Mid)
             .Hit(46, 52, BothFists, 7, HitLevel.Overhead, new Vector2(2.2f, 0.2f), stun: 24, hitstop: 10, shake: 0.30f, heavy: true, radius: 0.16f, postureMul: 1.5f)
@@ -623,7 +626,7 @@ namespace Kage
             .Fx(3, 3, FxKind.Glint).Fx(19, 25, FxKind.TrailFist).Fx(26, 26, FxKind.Glint).Fx(45, 53, FxKind.TrailFist).Fx(50, 50, FxKind.Dust).Sword();
 
         /// <summary>His shove with the chain let out: a hand's length of it between his fists, and all of him behind it.</summary>
-        static MoveDef ForeclosureShove() => new MoveDef(Foreclosure, "Foreclosure", 59)
+        internal static MoveDef ForeclosureShove() => new MoveDef(Foreclosure, "Foreclosure", 59)
             .Key(8, Coil().Hip(-0.10f, -0.23f, 8f).HandN(-0.04f, 1.16f).HandF(0.02f, 0.96f).Blade(110f), Ease.OutQuad)
             .Key(19, Coil().Hip(-0.12f, -0.24f, 8f).HandN(-0.08f, 1.16f).HandF(-0.02f, 0.96f).Blade(110f))
             .Key(23, Reach().HandN(0.76f, 1.02f).HandF(0.74f, 0.88f).Blade(96f), Ease.OutExpo)
@@ -710,7 +713,7 @@ namespace Kage
         /// Paid in Full, only for a Kage a cast has caught: hauled in, the knee as he arrives, the elbow, and the sickle from above with both hands. The first two follow from
         /// the catch. The last does not: it is held up long enough for him to have his guard back.
         /// </summary>
-        static MoveDef ExecutionString() => new MoveDef(Execution, "Paid in Full", 128)
+        internal static MoveDef ExecutionString() => new MoveDef(Execution, "Paid in Full", 128)
             .Key(4, Cast(0.44f, 0.74f).HandF(-0.06f, 1.00f).Blade(146f), Ease.OutQuad)
             .Key(11, Coil().Hip(-0.14f, -0.27f, 10f).Chest(14f).Feet(0.42f, -0.39f).HandN(-0.12f, 1.00f).HandF(-0.08f, 1.06f).Blade(136f), Ease.InOutQuad)
             .Key(20, Coil().Hip(-0.15f, -0.28f, 10f).Chest(12f).Feet(0.42f, -0.39f).HandN(-0.22f, 0.94f).HandF(-0.08f, 1.06f).Blade(136f))
@@ -778,6 +781,7 @@ namespace Kage
             Art(ContraEntry(), 0, 6.5, 0f, 1.7f, 0.45f, Pressed).reactive = true;
             Inside(Signed(new MoveDef(Countersign, "Countersign", 73)), 16, 3.0);
             Inside(SignHere(), 16, 3.4);
+            KasaneInside.Register();
 
             // Balanced Accounts
             var slam = AuditSlam();
@@ -802,15 +806,12 @@ namespace Kage
             rung.Chain(Sweep, Hook, Flick, Fang);
             rung.Chain(Fang, Flick, Hook, Chain);
             rung.Chain(Contra, Flick, Hook);
-            rung.Chain(Countersign, Hook, DottedLine, Flick);
-            rung.Chain(DottedLine, Countersign, Flick);
             rung.Chain(Slam, Step, DoubleEntry, Garnish);
             rung.Chain(Step, DoubleEntry, Garnish, Slam);
             rung.Chain(Garnish, Slam, Step, DoubleEntry);
             rung.Chain(DoubleEntry, Step, Garnish);
             rung.Chain(LateFee, Garnish, Step, Slam);
-            rung.Chain(Collateral, DeadWeight, DoubleEntry);
-            rung.Chain(DeadWeight, Collateral, Garnish);
+            KasaneInside.Strings();
             rung.Chain(Closed);         // nothing follows it: the opening is the point
         }
     }

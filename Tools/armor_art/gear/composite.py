@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.dont_write_bytecode = True
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import posefile
+import undress
 
 GROUND = (146,164,180)
 DECK, INKED = (122,140,157), (28,34,42)
@@ -46,8 +47,8 @@ def sheet(path):
     return SHEETS[path]
 
 
-def body(cell, window, seen):
-    """His own drawing in a window round the foot pivot: (h, w, 4) bytes with straight alpha, and x in mm at the four samples of every pixel, (4, h, w).
+def body(cell, window, seen, dress=None):
+    """His own drawing, without his old dress where the armour is a whole outfit (dress: undress.py), in a window round the foot pivot: (h, w, 4) bytes with straight alpha, and x in mm at the four samples of every pixel, (4, h, w).
 
     seen (4, h, w) says which samples have gear: the others need no depth and are infinite.
     """
@@ -63,6 +64,12 @@ def body(cell, window, seen):
     deep = sheet(cell.home.folder/'Depth'/f'{cell.clip}.png')
     low = deep.height-y//2      # it is filled up at its top to whole blocks, so its rows count from below
     grey = np.asarray(deep.crop((x//2,low-h//2,(x+w)//2,low)).convert('L'))
+    if dress:
+        drawn, middle = np.array(out), np.full(seen.shape[1:],np.inf,np.float32)
+        y, x = np.nonzero(drawn[:,:,3])
+        middle[y,x] = smooth_depth(grey,x-spot[0]+.5,y-spot[1]+.5)
+        hidden = [bool(v) for v in cell.image.get('hands',[0]*6)[2::3]]
+        out = undress.undress(drawn,middle,left,top,posefile.PX,undress.volumes(cell.places,cell.turns,hidden,cell.blade()),dress)
     deep = np.full(seen.shape,np.inf,np.float32)
     for k,(aside,down) in enumerate(posefile.SAMPLES):
         y, x = np.nonzero(seen[k])
@@ -113,7 +120,7 @@ def on_ground(picture, silhouette=False):
     return Image.fromarray(encoded(light*alpha+linear(GROUND)*(1-alpha)))
 
 
-def sheet_of(o, cells, drawn, out, name):
+def sheet_of(o, cells, drawn, out, name, dress=None):
     """Writes the pictures of a proof. drawn gives (colour, depth) of the gear of every cell. Returns how much of each cell the gear covers."""
     columns = min(len(cells),4)
     rows = -(-len(cells)//columns)
@@ -124,7 +131,7 @@ def sheet_of(o, cells, drawn, out, name):
     near = Image.new('RGB',(columns*(big+4)-4,rows*(big+4)-4),INKED)
     covered = []
     for k,(cell,(gear,depth)) in enumerate(zip(cells,drawn)):
-        picture = merge(*body(cell,cell.window,np.isfinite(depth)),gear,depth)
+        picture = merge(*body(cell,cell.window,np.isfinite(depth),dress),gear,depth)
         at = k%columns, k//columns
         left, up = cell.window[:2]
         shown = np.array(on_ground(picture,'silhouette' in o))

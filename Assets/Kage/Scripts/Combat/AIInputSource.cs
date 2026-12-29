@@ -45,7 +45,7 @@ namespace Kage
         public void Configure(CharacterDef def)
         {
             if (def == null) return;
-            _actTwo = IsOfActTwo(def.id, chapter);
+            _friendly = def.id == YoungRem.Id;
             profile = AiProfiles.Get(def.aiProfile);
             _role = Rules.JsTables.AiRole(Fighter.TierOf(def) switch
             {
@@ -108,6 +108,7 @@ namespace Kage
             bool waiting = group != null && !group.MayAttack(self);
             WatchRest(opp, dist);
             WatchPatience(self, opp);        // how long since his last blow (AIInputSource.Pressure.cs)
+            if (!waiting) WatchDistance(self, dist);
             WatchRoom(self, opp, dist);      // how long he has been crowded (AIInputSource.Defence.cs)
             StyleWatch(self, opp, dist, waiting);    // a foe style's reader watches Kage and reads each new attack (AIInputSource.Style.cs)
             CheckPattern(self, waiting);
@@ -149,11 +150,20 @@ namespace Kage
             // the style's timed answer to a blow it read: the parry press, a guard or the back step, on the blow's own timing
             if (!passive && !waiting) StyleDefend(self, opp, dist);
 
-            if (!passive && !waiting) { AnswerSpentString(self, opp, dist); MeetOneButton(self, dist); }
+            if (!passive && !waiting) { AnswerSpentString(self, opp, dist); AnswerGuarded(self, opp, dist); MeetOneButton(self, dist); }
+
+            // held down for too long: out of it with a blow, whatever is on its way
+            if (!passive && !waiting && !self.Busy && GetsOut(self, opp, dist, out int wayOut))
+            {
+                DropGuard(); DropPattern(); _plan.Clear(); _curLeft = _comboLeft = 0;
+                o.ability = wayOut;
+                return o;
+            }
 
             // a reaction ability (Raikon's Iron Guard vs spam, Sky-Splitter vs a jump) answers the moment its situation holds
             // and a shove answers a Kage he wants out of close range, out of his guard too. A guard that only waits for the next string gives way to all of them
-            bool onGuard = _guardFrames > 0 && !(_meetsOneButton && _stance && !opp.IsAttacking);
+            // neither is there anything left to guard once Kage's string is spent: his answer to it (CloseQuarters.Answers) comes out from behind his guard
+            bool onGuard = _guardFrames > 0 && !(_meetsOneButton && _stance && !opp.IsAttacking) && !(Eager && CloseQuarters.Spent(self, opp));
             if (!passive && !waiting && !self.Busy && (!onGuard || (Profiled && WantsRoom(opp))))
             {
                 int slot = ReactiveAbility(self, dist, shovesOnly: onGuard);
@@ -207,6 +217,14 @@ namespace Kage
             // a boss string: straight from one ability into the next on the string's beat (AbilityDef.chain; Raikon's)
             if (Profiled && ChainStep(self, opp, dist, ref o)) return o;
 
+            if (_pattern == null && SlipsPast(self, opp, dist))
+            {
+                _plan.Clear();
+                _curLeft = 0;
+                if (face > 0f) o.tapRight2 = true; else o.tapLeft2 = true;
+                return o;
+            }
+
             // a foe style's reactions, asked on every free frame (some styles can break off their own footwork)
             if (Style != null && !self.Busy && _pattern == null && StyleCanReact) StyleRules(self, opp, dist, everyFrame: true);
             if (_pattern != null && _plan.Count != 0) DropPattern();
@@ -252,7 +270,7 @@ namespace Kage
                     _why = "decided";
                     // the foe style's rules first (ADR-0012); when none fires, the shared AI decides as it always has
                     // chest to chest a foe with attacks for it fights there before anything else (AIInputSource.Pressure.cs)
-                    if (!FightInside(self, opp, dist) && !StyleRules(self, opp, dist, everyFrame: false))
+                    if (!FightInside(self, opp, dist) && !ComesIn(self, opp, dist) && !PressStyle(self, opp, dist) && !StyleRules(self, opp, dist, everyFrame: false))
                     {
                         if (Profiled) DecideProfiled(self, opp, dist); else Decide(self, opp, dist);
                         Restrain(self, opp, dist);
@@ -365,7 +383,7 @@ namespace Kage
         /// </summary>
         void Restrain(Fighter self, Fighter opp, float dist)
         {
-            if (attackRate >= 1f || (_plan.Count == 0 && _pattern == null)) return;
+            if (attackRate >= 1f || Presses(opp) || (_plan.Count == 0 && _pattern == null)) return;
             bool attacks = _pattern != null;
             foreach (var st in _plan) if (st.btn != Btn.None) { attacks = true; break; }
             if (!attacks || R() < attackRate) return;

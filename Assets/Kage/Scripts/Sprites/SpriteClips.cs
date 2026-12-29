@@ -213,6 +213,8 @@ namespace Kage.CombatLab
         public int[] starts;
         public SpriteDrawing[] images;
         [NonSerialized] public Sprite[] sprites;
+        /// <summary>Of a clip cut together from others (<see cref="SpriteSplice"/>), the clip and the picture each of its images is; null for every other.</summary>
+        [NonSerialized] public (SpriteClip clip, int image)[] sources;
         [NonSerialized] SpriteClip _kick;
 
         /// <summary>

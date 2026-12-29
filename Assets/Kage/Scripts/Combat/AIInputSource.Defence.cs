@@ -497,17 +497,25 @@ namespace Kage
 
         /// <summary>
         /// A read player has landed <see cref="AiTuning.shoveAfterHits"/> blows in a row: the shove comes out of the stun, armoured, instead of the rest of the
-        /// string (<see cref="AbilityDef.escapeIf"/>).
+        /// string (<see cref="AbilityDef.escapeIf"/>). So it does when anybody has kept him from striking for long (<see cref="PressedLong"/>).
         /// </summary>
-        internal bool BreaksOut(Fighter self) => _shoveAsked = Profiled && !passive && _polls >= _nextShove && SpamStage > 0 &&
-            self.HitsTakenInARow >= (SpamStage >= 2 ? 1 : T.shoveAfterHits) && self.opponent != null && Mathf.Abs(self.opponent.Pos.x - self.Pos.x) <= T.oneButtonReach;
+        internal bool BreaksOut(Fighter self)
+        {
+            _shoveAsked = Profiled && !passive && _polls >= _nextShove && self.opponent != null && Mathf.Abs(self.opponent.Pos.x - self.Pos.x) <= T.oneButtonReach &&
+                (PressedLong || (SpamStage > 0 && self.HitsTakenInARow >= (SpamStage >= 2 ? 1 : T.shoveAfterHits))) &&
+                (self.ctx == null || self.ctx.Engagement.TryAttack(self));          // among others he needs the turn for it, as for any blow
+            if (_shoveAsked && PressedLong) self.AttackTell();
+            return _shoveAsked;
+        }
 
         /// <summary>
         /// <paramref name="m"/> is a shove he took because he wanted room, and it has not landed yet at <paramref name="frame"/>: blows hurt him and don't stop it
         /// (Fighter.Armour.cs). The spammer's second blow used to knock him out of it. The same move thrown for any other reason can be stopped as ever.
+        /// A close-range string he strikes his way out with (<see cref="GetsOut"/>) is held up only until its first blow is over.
         /// </summary>
-        internal bool MakesRoomWith(Fighter self, MoveDef m, int frame) => m != null && frame <= Fighter.LastActiveFrame(m) &&
-            (m == _roomMove || (_shoveAsked && AbilityOf(self, m)?.pushAway == true));      // asked for, and begun on this very frame
+        internal bool MakesRoomWith(Fighter self, MoveDef m, int frame) => m != null && m.hits.Count > 0 &&
+            (m == _roomMove || (_shoveAsked && AbilityOf(self, m) is { } a && (a.pushAway || a.inside))) &&      // asked for, and begun on this very frame
+            frame <= (AbilityOf(self, m)?.inside == true ? m.hits[0].to : Fighter.LastActiveFrame(m));
 
         /// <summary>What a blow of the player he has read weighs on his guard: he knows it is coming (<see cref="AiTuning.spamPosture"/>).</summary>
         internal float GuardWeight => SpamStage > 0 ? T.spamPosture : 1f;
@@ -534,7 +542,7 @@ namespace Kage
             _shoving = move;
             _roomMove = null;
             if (move != null) _nextMeet = Mathf.Min(_nextMeet, _polls + T.spamRest);        // the answer is on its way: the guard may go up again behind it
-            if (AbilityOf(self, move)?.pushAway != true) return;
+            if (AbilityOf(self, move) is not { } way || !(way.pushAway || (way.inside && _shoveAsked))) return;
             if (_shoveAsked) _roomMove = move;
             _shoveAsked = false;
             _nextShove = _polls + T.shoveRest;

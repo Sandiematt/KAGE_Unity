@@ -1,3 +1,4 @@
+using System.Collections;
 using Kage.CombatLab;
 using Kage.Rules;
 using UnityEngine;
@@ -48,6 +49,12 @@ namespace Kage
         // his sheets, the fighter who waits for them, and how solid he is drawn by now
         StudioSprites sheets;
         (string sig, CharacterDef def)? waiting;
+        // a foe portrait's own sheets (one foe at a time, read in the background via StageSprites and released when closed)
+        static readonly SaveData FoeOnlySave = new() { equipped = new Equipped { weapon = "" } };
+        StageSprites foeSheets;
+        IEnumerator foePrefetch;
+        string foeLoadedStage;
+        (string sig, CharacterDef def, float minHalf)? waitingFoe;
         float solid = 1f;
         const float FadeIn = 0.18f, Room = 0.07f;       // seconds, and metres between his picture and the frame
         // the location painted behind (null: the red sun), and what the painted backdrop was built for
@@ -73,9 +80,10 @@ namespace Kage
         /// <summary>
         /// The foe of a stage (<paramref name="enemyId"/>, a <see cref="CharacterCatalog"/> id) standing at ease and facing left, drawn
         /// for a box of <paramref name="w"/> x <paramref name="h"/> stage px while <paramref name="ownerRoot"/> is on show; null when the
-        /// id is not a character. A bigger foe is framed wider, so he stands whole in the box.
+        /// id is not a character. A sprite fighter is shown on its current sprite set (read in the background in Play mode and released
+        /// with the portrait); a bigger foe is framed wider so he stands whole in the box.
         /// </summary>
-        public static ProfileKage EnsureFoe(ref ProfileKage existing, Transform parent, RectTransform ownerRoot, string enemyId, float w, float h, Location? location = null)
+        public static ProfileKage EnsureFoe(ref ProfileKage existing, Transform parent, RectTransform ownerRoot, string enemyId, float w, float h, Location? location = null, string stageId = null)
         {
             var def = CharacterCatalog.Get(enemyId);
             if (def == null) return null;
@@ -85,10 +93,11 @@ namespace Kage
             existing.place = location;
             existing.hideForeground = true;     // the location's front occluders would cover his feet in a frame this tight
             float s = Mathf.Max(1f, def.bodyScale);
-            existing.Frame(HalfHeight * s, CentreY * s);
+            float minHalf = HalfHeight * s;
+            existing.Frame(minHalf, CentreY * s);
             existing.Resize();
             existing.BuildBackdrop();
-            existing.Spawn("foe:" + enemyId, def, -1f);
+            existing.ShowFoe(enemyId, def, stageId, minHalf);
             return existing;
         }
 
@@ -257,29 +266,100 @@ namespace Kage
             if (sig == Signature && Fighter != null) { waiting = null; return; }
             if (waiting?.sig == sig) return;
             var def = KageCharacter.Def(save);
-            sheets ??= new StudioSprites();
-            sheets.Begin(SpriteRoster.KageSet(def.weaponId));
-            if (sheets.Ready) { solid = 1f; Spawn(sig, def, 1f); }
+            string wantSet = SpriteRoster.KageSet(def.weaponId) ?? SpriteRoster.KageBare;
+            if (sheets == null || sheets.SetId != wantSet)
+            {
+                Clear();
+                sheets?.Close();
+                sheets = new StudioSprites();
+                sheets.Begin(wantSet);
+            }
+            if (sheets.Ready) { solid = 1f; Spawn(sig, def, 1f, useSprites: true, spriteBank: sheets.Held); }
             else waiting = (sig, def);
         }
 
-        /// <summary>Frames Kage by his drawings: scarf, blade and all are in the picture whatever he carries. At least the frame every Kage had.</summary>
-        void FrameHim()
+        void ShowFoe(string enemyId, CharacterDef def, string stageId, float minHalf)
+        {
+            string sig = "foe:" + enemyId;
+            if (sig == Signature && Fighter != null) { waitingFoe = null; return; }
+            if (waitingFoe?.sig == sig) return;
+            string setId = SpriteRoster.SetId(enemyId);
+            if (setId == null)
+            {
+                CloseFoeSprites();
+                solid = 1f;
+                Spawn(sig, def, -1f, useSprites: false, spriteBank: null);
+                return;
+            }
+            if (!Application.isPlaying)
+            {
+                solid = 1f;
+                Spawn(sig, def, -1f, useSprites: true, spriteBank: null);
+                FrameHim(minHalf);
+                return;
+            }
+            string foeStage = stageId ?? FindFoeStage(enemyId);
+            if (foeStage != null)
+            {
+                if (foeSheets == null || foeLoadedStage != foeStage)
+                {
+                    Clear();
+                    CloseFoeSprites();
+                    foeSheets = new StageSprites();
+                    foeLoadedStage = foeStage;
+                    foePrefetch = foeSheets.Prefetch(foeStage, FoeOnlySave);
+                }
+                if (foePrefetch != null && foePrefetch.MoveNext())
+                {
+                    waitingFoe = (sig, def, minHalf);
+                    return;
+                }
+                foePrefetch = null;
+                solid = 1f;
+                Spawn(sig, def, -1f, useSprites: true, spriteBank: foeSheets);
+                FrameHim(minHalf);
+                return;
+            }
+            solid = 1f;
+            Spawn(sig, def, -1f, useSprites: true, spriteBank: null);
+            FrameHim(minHalf);
+        }
+
+        static string FindFoeStage(string enemyId)
+        {
+            foreach (var st in GameRules.Stages)
+                if (!st.ComingSoon && st.Kind != StageKind.Stretch && st.Kind != StageKind.Spar && st.Enemy == enemyId)
+                    return st.Id;
+            return null;
+        }
+
+        void CloseFoeSprites()
+        {
+            waitingFoe = null;
+            foePrefetch = null;
+            foeLoadedStage = null;
+            foeSheets?.Prepare(null);
+            foeSheets = null;
+        }
+
+        /// <summary>Frames the fighter by its drawings: scarf, blade and all are in the picture whatever it carries. At least <paramref name="minHalf"/>.</summary>
+        void FrameHim(float minHalf = HalfHeight)
         {
             var (behind, ahead, up) = Reach();
             // his feet stand at the same share of the picture, however wide it is
-            float half = Mathf.Max(HalfHeight, ((behind + ahead) * 0.5f + Room) / Mathf.Max(0.3f, cam.aspect), (up + Room) / (1f + CentreY / HalfHeight));
+            float half = Mathf.Max(minHalf, ((behind + ahead) * 0.5f + Room) / Mathf.Max(0.3f, cam.aspect), (up + Room) / (1f + CentreY / HalfHeight));
             Frame(half, CentreY * half / HalfHeight);
         }
 
-        /// <summary>How far his standing pictures reach behind his feet, ahead of them and up, metres; nothing for a Kage drawn by his part set, or not here yet.</summary>
+        /// <summary>How far his standing pictures reach behind his feet, ahead of them and up, metres; nothing for a fighter drawn by his part set, or not here yet.</summary>
         (float behind, float ahead, float up) Reach()
         {
             float behind = 0f, ahead = 0f, up = 0f;
             var him = Fighter != null ? Fighter.Sprites : null;
-            if (him == null) return (behind, ahead, up);
-            foreach (var picture in him.Set.Clips[SpriteClips.Idle].sprites)
+            if (him == null || !him.Set.Clips.TryGetValue(SpriteClips.Idle, out var idle)) return (behind, ahead, up);
+            foreach (var picture in idle.sprites)
             {
+                if (picture == null) continue;
                 var b = picture.bounds;
                 behind = Mathf.Max(behind, -b.min.x * him.Scale);
                 ahead = Mathf.Max(ahead, b.max.x * him.Scale);
@@ -289,19 +369,18 @@ namespace Kage
         }
 
         /// <summary>Puts <paramref name="def"/> in the studio facing <paramref name="face"/> (1 right, -1 left); the same signature keeps him.</summary>
-        void Spawn(string sig, CharacterDef def, float face)
+        void Spawn(string sig, CharacterDef def, float face, bool useSprites, StageSprites spriteBank)
         {
             if (sig == Signature && Fighter != null) return;
             Clear();
             waiting = null;
+            waitingFoe = null;
             studio = new GameObject("ProfileStudio");
             studio.transform.SetParent(transform, false);
             studio.transform.position = new Vector3(studioX, 0f, 0f);
             var fight = new FightBuilder(studio.transform, 7, manualClock: false);
-            // the campaign's foes keep their part sets here: their sheets are for their stage alone
-            bool kage = def.id == KageCharacter.Id && sheets != null;
-            fight.Context.SpriteFighters = kage;
-            if (kage) fight.Context.StageSprites = sheets.Held;
+            fight.Context.SpriteFighters = useSprites;
+            if (useSprites && spriteBank != null) fight.Context.StageSprites = spriteBank;
             fight.AddGround();
             // the fight's bounds stand around the studio, not the stage's origin: otherwise he is clamped back to x = 7.6, off his ground
             fight.Context.Bounds.Set(studioX - StageBounds.DefaultHalf, studioX + StageBounds.DefaultHalf);
@@ -315,10 +394,10 @@ namespace Kage
             float back = Fighter.Sprites != null ? (ahead - behind) * 0.5f : longBlade ? 0.3f : 0.12f;
             Fighter.ResetForRound(studioX - face * back, face);
             Fighter.BeginFight();
-            if (kage && Fighter.rig != null)
+            if (Fighter.rig != null)
             {
-                Fighter.rig.wind = ArmoryWorld.Draught(101);
-                Fighter.rig.SetAlpha(solid);
+                if (def.id == KageCharacter.Id) Fighter.rig.wind = ArmoryWorld.Draught(101);
+                if (useSprites) Fighter.rig.SetAlpha(solid);
             }
             shadow = new GameObject("KageShadow").transform;
             shadow.SetParent(studio.transform, false);
@@ -330,11 +409,18 @@ namespace Kage
         {
             // the card was closed (or rebuilt without him): put the studio away
             if (owner == null || !owner.gameObject.activeInHierarchy) { Destroy(gameObject); return; }
-            if (waiting is { } him && sheets.Ready)
+            if (waiting is { } him && sheets != null && sheets.Ready)
             {
                 solid = 0f;                         // the card has been open without him: he fades in
-                Spawn(him.sig, him.def, 1f);
+                Spawn(him.sig, him.def, 1f, useSprites: true, spriteBank: sheets.Held);
                 FrameHim();
+            }
+            if (waitingFoe is { } wf && foePrefetch != null && !foePrefetch.MoveNext())
+            {
+                foePrefetch = null;
+                solid = 0f;
+                Spawn(wf.sig, wf.def, -1f, useSprites: true, spriteBank: foeSheets);
+                FrameHim(wf.minHalf);
             }
             if (Fighter == null || Fighter.rig == null || shadow == null) return;
             if (solid < 1f)
@@ -361,6 +447,7 @@ namespace Kage
             waiting = null;
             Clear();
             sheets?.Close();
+            CloseFoeSprites();
             if (cam != null) cam.targetTexture = null;
             if (Texture != null) { Texture.Release(); Destroy(Texture); Texture = null; }
         }

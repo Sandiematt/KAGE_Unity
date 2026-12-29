@@ -160,7 +160,7 @@ namespace Kage.CombatLab.Editor
                 if (AbilityCatalog.Get(id)?.move is MoveDef move) moves[move.id] = move;
 
             int checkedMoves = 0;
-            foreach (var clip in set.Clips.Values.Where(c => SpriteClips.IsAttack(c.id)))
+            foreach (var clip in set.Clips.Values.Where(c => SpriteClips.IsAttack(c.id) && c.sources == null))      // the drawn ones
             {
                 var shows = new[] { clip.id }.Concat(clip.moves ?? new string[0]).ToList();
                 Assert.IsTrue(shows.Any(moves.ContainsKey), $"{clip.id} shows no move of his");

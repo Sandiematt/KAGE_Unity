@@ -29,14 +29,16 @@ namespace Kage.Tests
 
         /// <summary>
         /// The armours, hairstyles and helmets that were named, each selected in its tab; with none named, every hairstyle and helmet, and of the armours the first
-        /// and the last, which are the two ends of the row.
+        /// and the last, which are the two ends of the row, and four weapons.
         /// </summary>
         public static void Draw(KageGalleryOptions o, KageGalleryFiles files)
         {
             using var armory = new KageGalleryArmory(o.width, o.height);
             var wanted = new List<(ArmoryTab tab, string id)>();
-            var armors = o.armors.Where(a => a != null).ToArray();
+            // the armours that are rewards of the road are never listed there
+            var armors = o.armors.Where(a => a is not (null or "ikazuchi_do" or "shiden_yoroi")).ToArray();
             if (o.armorsNamed.Length == 0 && armors.Length > 1) armors = new[] { armors[0], armors[^1] };
+            if (o.armorsNamed.Length == 0) wanted.AddRange(new[] { "mumei", "tsubame", "onikiri", "mizuchi" }.Select(w => (ArmoryTab.Weapons, w)));      // Kage with the weapon, since 2026-12-29
             wanted.AddRange(armors.Select(a => (ArmoryTab.Armor, a)));
             wanted.AddRange(o.hairs.Select(h => (Hairstyles.HelmetTier(h) == null ? ArmoryTab.Hairstyles : ArmoryTab.Helmets, h)));
             using var sheet = new ActTwoGallerySheet(3, o.TileWidth, o.TileHeight, "The Armory");

@@ -6,6 +6,7 @@ The spaces, joints, files and rules that the art tools and the game's code share
 
 - 10:30 section 3: `UpLeg` joints are the drawn thighs, bind place (0, 0, -1.8) from the hips.
 - 10:31 section 3: details painted on the cloth (lapel, folds, lines) have no depth of their own: no black bar over a breastplate.
+- **2026-12-29, the owner's order: an armour replaces his dress and doesn't lie on it.** Section 4 has version 2 of the file, section 7b how the old dress comes off, section 10 `undress` and `outfit.py`. Where an older line says that his clothes show between the plates, it is out of date.
 - 10:28 section 7: the hair in the game is `Sprites.HeadPiece`; `Sprites.Head` keeps its old meaning.
 - 10:36 section 3: `Leg` joints are the drawn shins: a greave of 3 mm radius covers them.
 - 11:10 section 3: in `BIND` knee and foot lie straight under the thigh joint, as the drawn legs do in the pose files. All eight armours are rebuilt with it.
@@ -66,8 +67,10 @@ In C#: `SpriteDrawing.headAnchor`, `SpritePoint.Head`, and `fighter.Sprites.Poin
 **Bind space**: the upright bind pose in cell space, measured from the bind place of the Hips. A piece fixed to one joint is authored in that joint's own upright frame (as `parts.py` models are), and the kit adds the joint's bind place.
 
 ```
-'KGER'  int32 version (1)   string id   string kind ('armor' | 'head')
+'KGER'  int32 version (1 or 2)   string id   string kind ('armor' | 'head')
 byte[3] rim colour sRGB, byte pad                      the rim light of this piece
+  version 2 only:  byte flags (1 the old dress comes off, 2 the scarf has colours, 4 the boots have one)  byte[3] pad
+                   5 x (byte[3] sRGB, byte pad)        the scarf's light, middle, shade and deep, and the boots
 int32 virtualBones          each: string name, byte at, byte a, byte b, byte pad, float t
                             place = place(at), turn = slerp(turn a, turn b, t). Index 18, 19, ... (14 at most)
 float3 x (18 + virtualBones)                           bind places, mm
@@ -99,7 +102,8 @@ int32 cloths                each:
 - **Ink.** `.6 mm x .8 = .48 mm`, which is 2.29 px, colour `(4,3,3)`: the mesh pushed out by `hull`, front faces culled. Small details `.3` to `.45` nominal. Never a grey or coloured contour.
 - **Flat art** (a crest, embroidery, lacing) is geometry .1 mm above the surface it lies on, `unlit` or lit, no texture. Under .1 mm the depth speckles.
 - Colours are flat sRGB. Two or three values per material: base, a light plane, a deep plane. A saturated accent stays under a tenth of the figure.
-- He stays Kage: black clothes, white eye, and the **crimson scarf always on top** of everything at his neck. The scarf is in the body sheet and its depth keeps it there: leave it 8.5 mm toward the camera from the neck.
+- He stays Kage: black face, white eye, and the **scarf always on top** of everything at his neck, crimson or in the four colours of the armour. The scarf is in the body sheet and its depth keeps it there: leave it 8.5 mm toward the camera from the neck.
+- No red belt and no ribbed charcoal trousers on any armour: they are the old dress.
 
 ## 6. Where his body is (mm, in each joint's upright frame, half widths)
 
@@ -130,6 +134,17 @@ string Id; bool Seam(string cloth, int chain, float s, out Vector2 at); int Chai
 ### How the dresser draws
 
 Into a render texture at the sheet's density (4.7777 px/mm), 4x MSAA with its own depth buffer, sRGB, cleared to nothing: (1) the gear's ink pass and fill pass, depth on; (2) the body sheet's rect with premultiplied blending, writing `SV_Depth` from the depth sheet for every sample, depth test on. Gear behind him is covered by him with clean edges, gear in front of him stays. The resolved picture is shown by one quad in the sprite's place and order, with the flash, tint and alpha the sprite had. No gear, no pose or no depth: the plain sprite, as today.
+
+## 7b. The old dress comes off
+
+For a file of version 2 the body pass leaves pixels of the drawing out. `undress.py` is the text of the rule; `KageUndress.cs` and `Undress()` in `KageBody.shader` do the same, sum for sum.
+
+1. **Colour** (sRGB, 0 to 255; g and b count as one, the greater). *Red*: `r > 1.6 cool + 9` and `cool < 62`. *Dark*: under 62 with less than 12 between its channels, or black on its way to red. *Steel*: anything his clothes never have. A pixel that is neither red nor dark stays.
+2. **Place**: y and z from the pixel, x from the depth sheet at its middle. `volumes()` makes 14 capsules of the old cloth from the joints (shins and bands, thighs, calves, sleeves, trunk, seat), each with its nearest and farthest x, and 8 of what stays (boots, gloves, head, neck, grip, blade). Trouser legs were drawn flat, 4 mm before the `UpLeg` joint. The obi and its tails have a depth of their own, and so has the scabbard, whose curve is known.
+3. **Red** goes in the belt, among the tails of the obi and on the shins. The scarf's tails lie on the plane x = -5.65 of the cell and its wrap 7.4 to 10.8 before the neck: that red takes the armour's colours by how red it was. Every other red is a weapon's and stays. So does a red inside the volume of the grip or the blade that has more than 29 of green, or more green than blue: his own red never has.
+4. **Dark** goes inside a capsule of cloth, unless it is in one that stays, on the scabbard, or a contour (under 17) with steel or scarf three pixels from it.
+
+If the drawings are ever made again with other clothes, these numbers have to follow `dynamics.py`.
 
 ## 8. Weapon effects
 
@@ -175,7 +190,8 @@ def build():
 - **Paint marks**: a paint name may end in `!` (unlit), `^` (a rim facet, for the bevel that catches the back light) or `*` (glows: unlit, and the game may light it). `'gold!'`, `'iron^'`.
 - `line=` is the nominal contour in mm (`.6`; details `.3` to `.45`; `0` none).
 - A piece is one closed solid with a back, a rim and thickness. It is seen from the side, from the front (idle turns his chest 43 degrees, a guard 59) and from behind.
-- Budget: 12,000 triangles and 2 MB a set. Cloth: at most 6 pieces, 14 chains.
+- `g.undress(scarf=('light','mid','shade','deep'), boots='boot')` makes it a whole outfit. Then it has to dress all of him from the neck to the boots; the parts for that are in `outfit.py`.
+- Budget: 14,000 triangles and 2 MB a set. Cloth: at most 6 pieces, 14 chains.
 - `python Tools/armor_art/gear/proof.py raiko_yoroi` saves the `.bytes` and draws the proof. Arguments: `--poses Idle:0,Run:6,Parry` (`Clip` alone is its middle drawing, `Clip:n` picture n), `--close` (chest and head large), `--head topknot`, `--silhouette` (black shapes at fight size), `--set KageOnikiri`, `--bare` (no gear, for comparison), `--blow` (cloth in a run's wind).
 
 ## 11. Writing hair: `Tools/hair_art/styles/<style id>.py`

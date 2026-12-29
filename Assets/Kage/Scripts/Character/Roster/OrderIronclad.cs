@@ -31,6 +31,8 @@ namespace Kage
             d.mass = 2f;
             d.abilities = new List<string> { SunderId, BootId };
             RegisterAbilities();
+            CloseString.Add(d, OrderIroncladMoves.BootAndHaul, 3.0);
+            CloseString.Add(d, OrderIroncladMoves.HaftAndHammer, 4.0);
             return d;
         }
 

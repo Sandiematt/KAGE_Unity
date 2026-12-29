@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Tsugumi's normal moves and her blows chest to chest (docs/act2-sprite-moves/tsugumi.md, docs/foe-move-sets.md). She fights two ways, and the two
+    /// Tsugumi's normal moves and two of her strings chest to chest, the others being in <see cref="TsugumiInside"/> (docs/act2-sprite-moves/tsugumi.md, docs/foe-move-sets.md). She fights two ways, and the two
     /// share no drawing.
     /// <para>
     /// "Delivery", upright at throwing distance: she touches him once or twice, never at the same height, and is gone again.
@@ -91,25 +91,9 @@ namespace Kage
         public TsugumiMoves(MoveSet family) : base(family)
         {
             // ---------------------------------------------------------------- Delivery
-            slit = new MoveDef("tsugumi.slit", "Paper Slit", 44)
-                .Key(9, SlitDrawn(), Ease.OutQuad).Key(15, SlitDrawn())
-                .Key(18, SlitCut(), Ease.OutExpo).Key(19, SlitCut())
-                .Key(21, SlitThrough(), Ease.InCubic).Key(27, SlitThrough())
-                .Key(44, Ready(), Ease.InOutQuad)
-                .Travel(8, 18, .32f).Travel(27, 38, -.32f)
-                .Hit(18, 21, FarKnife, 5, HitLevel.Mid, new Vector2(1.2f, 0.2f), stun: 20, hitstop: 5, shake: 0.09f, radius: 0.10f).Vector(StrikeVector.Mid)
-                .Cue(4, TsugumiAbilities.SlitTellCue, sound: false).Accent(18, TsugumiAbilities.SlitCutCue).Cue(24, TsugumiAbilities.FadeCue, sound: false)
-                .Sword().Cancel(22);
+            slit = SlitMove();
 
-            doorstep = new MoveDef("tsugumi.doorstep", "Doorstep", 48)
-                .Key(9, SweepCoil(), Ease.OutQuad).Key(17, SweepCoil())
-                .Key(20, Sweep(66f), Ease.OutExpo).Key(22, Sweep(66f))
-                .Key(25, Sweep(60f), Ease.InCubic).Key(30, Sweep(60f))
-                .Key(48, Ready(), Ease.InOutQuad)
-                .Travel(8, 20, .34f).Travel(30, 42, -.34f)
-                .Hit(20, 25, Heel, 6, HitLevel.Low, new Vector2(1.5f, 0f), stun: 22, hitstop: 5, shake: 0.10f, radius: 0.12f).Vector(StrikeVector.Low)
-                .Cue(5, TsugumiAbilities.SweepTellCue, sound: false).Accent(20, TsugumiAbilities.SweepCutCue).Cue(29, TsugumiAbilities.FadeCue, sound: false)
-                .Fx(18, 18, FxKind.Dust).Cancel(26);
+            doorstep = DoorstepMove();
 
             waxSeal = new MoveDef("tsugumi.waxSeal", "Wax Seal", 68)
                 .Key(10, SealRaised(), Ease.OutQuad).Key(23, SealRaised())
@@ -134,19 +118,7 @@ namespace Kage
                 .Fx(12, 12, FxKind.Dust).Sword().Cancel(26);
 
             // ---------------------------------------------------------------- Return to Sender
-            talon = new MoveDef("tsugumi.talon", "Talon", 63)
-                .Key(9, TalonRaised(), Ease.OutQuad).Key(16, TalonRaised())
-                .Key(19, TalonDown(), Ease.OutExpo).Key(20, TalonDown())
-                .Key(22, TalonPulled(), Ease.InCubic)
-                .Key(30, HookLow(), Ease.InOutQuad).Key(33, HookLow())
-                .Key(36, HookIn(), Ease.OutExpo).Key(37, HookIn())
-                .Key(40, HookUp(), Ease.InCubic).Key(45, HookUp())
-                .Key(63, Sender(), Ease.InOutQuad)
-                .Travel(9, 19, .34f).Travel(28, 36, .26f)
-                .Hit(19, 22, NearKnife, 4, HitLevel.High, new Vector2(0.6f, 0f), stun: 24, hitstop: 5, shake: 0.09f, radius: 0.11f).Vector(StrikeVector.HighOverhead)
-                .Hit(36, 40, FarKnife, 5, HitLevel.Mid, new Vector2(1.6f, 0.4f), stun: 22, hitstop: 6, shake: 0.12f, radius: 0.11f).Vector(StrikeVector.Upward)
-                .Cue(4, TsugumiAbilities.TalonTellCue, sound: false).Accent(19, TsugumiAbilities.TalonCutCue).Accent(36, TsugumiAbilities.TalonCutCue)
-                .Cue(44, TsugumiAbilities.FadeCue, sound: false).Sword().Cancel(41);
+            talon = TalonMove();
 
             skim = new MoveDef("tsugumi.skim", "Skim", 52)
                 .Key(8, SkimWing(), Ease.OutQuad).Key(17, SkimWing())
@@ -187,6 +159,50 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- shared shapes
+        /// <summary>Paper Slit. Written once for its button and for the strings that are cut from it (<see cref="TsugumiInside"/>), as are Doorstep and Talon.</summary>
+        internal static MoveDef SlitMove() => new MoveDef("tsugumi.slit", "Paper Slit", 44)
+            .Key(9, SlitDrawn(), Ease.OutQuad).Key(15, SlitDrawn())
+            .Key(18, SlitCut(), Ease.OutExpo).Key(19, SlitCut())
+            .Key(21, SlitThrough(), Ease.InCubic).Key(27, SlitThrough())
+            .Key(44, Ready(), Ease.InOutQuad)
+            .Travel(8, 18, .32f).Travel(27, 38, -.32f)
+            .Hit(18, 21, FarKnife, 5, HitLevel.Mid, new Vector2(1.2f, 0.2f), stun: 20, hitstop: 5, shake: 0.09f, radius: 0.10f).Vector(StrikeVector.Mid)
+            .Cue(4, TsugumiAbilities.SlitTellCue, sound: false).Accent(18, TsugumiAbilities.SlitCutCue).Cue(24, TsugumiAbilities.FadeCue, sound: false)
+            .Sword().Cancel(22);
+
+        internal static MoveDef DoorstepMove() => new MoveDef("tsugumi.doorstep", "Doorstep", 48)
+            .Key(9, SweepCoil(), Ease.OutQuad).Key(17, SweepCoil())
+            .Key(20, Sweep(66f), Ease.OutExpo).Key(22, Sweep(66f))
+            .Key(25, Sweep(60f), Ease.InCubic).Key(30, Sweep(60f))
+            .Key(48, Ready(), Ease.InOutQuad)
+            .Travel(8, 20, .34f).Travel(30, 42, -.34f)
+            .Hit(20, 25, Heel, 6, HitLevel.Low, new Vector2(1.5f, 0f), stun: 22, hitstop: 5, shake: 0.10f, radius: 0.12f).Vector(StrikeVector.Low)
+            .Cue(5, TsugumiAbilities.SweepTellCue, sound: false).Accent(20, TsugumiAbilities.SweepCutCue).Cue(29, TsugumiAbilities.FadeCue, sound: false)
+            .Fx(18, 18, FxKind.Dust).Cancel(26);
+
+        internal static MoveDef TalonMove() => new MoveDef("tsugumi.talon", "Talon", 63)
+            .Key(9, TalonRaised(), Ease.OutQuad).Key(16, TalonRaised())
+            .Key(19, TalonDown(), Ease.OutExpo).Key(20, TalonDown())
+            .Key(22, TalonPulled(), Ease.InCubic)
+            .Key(30, HookLow(), Ease.InOutQuad).Key(33, HookLow())
+            .Key(36, HookIn(), Ease.OutExpo).Key(37, HookIn())
+            .Key(40, HookUp(), Ease.InCubic).Key(45, HookUp())
+            .Key(63, Sender(), Ease.InOutQuad)
+            .Travel(9, 19, .34f).Travel(28, 36, .26f)
+            .Hit(19, 22, NearKnife, 4, HitLevel.High, new Vector2(0.6f, 0f), stun: 24, hitstop: 5, shake: 0.09f, radius: 0.11f).Vector(StrikeVector.HighOverhead)
+            .Hit(36, 40, FarKnife, 5, HitLevel.Mid, new Vector2(1.6f, 0.4f), stun: 22, hitstop: 6, shake: 0.12f, radius: 0.11f).Vector(StrikeVector.Upward)
+            .Cue(4, TsugumiAbilities.TalonTellCue, sound: false).Accent(19, TsugumiAbilities.TalonCutCue).Accent(36, TsugumiAbilities.TalonCutCue)
+            .Cue(44, TsugumiAbilities.FadeCue, sound: false).Sword().Cancel(41);
+
+        /// <summary>The knee of her leap for a Kage she already stands against: a hop into him instead of a jump at him.</summary>
+        internal static MoveDef KneeInside() => new MoveDef("tsugumi.knee.inside", "Knee", 46)
+            .Key(7, KneeCrouch(), Ease.OutQuad).Key(14, KneeCrouch())
+            .Key(18, KneeDriven(100f), Ease.OutExpo).Key(20, KneeDriven(100f))
+            .Key(24, KneeDriven(108f), Ease.InCubic).Key(30, KneeLanded(), Ease.OutQuad)
+            .Travel(14, 24, .40f).Move(14, 14, 2.2f, 2.2f, true)
+            .Hit(18, 24, Knee, 5, HitLevel.Mid, new Vector2(1f, 0f), radius: 0.16f).Vector(StrikeVector.Thrust)
+            .Fx(14, 14, FxKind.Dust);
+
         /// <summary>
         /// Up over the spot where he stood on frame 12, a hang with the wings open, and down in front of it. Whoever has left that spot is not hit. The answer of
         /// her False Address is the same leap (<see cref="TsugumiAbilities"/>), and the dives of Dead Letters are drawn from it.
@@ -265,7 +281,7 @@ namespace Kage
         /// <summary>
         /// Express, Return to Sender: ribs, throat, thigh, and both knives at once. One beat between any two, a longer one before the low stab and before the last.
         /// </summary>
-        internal static readonly MoveDef Express = new MoveDef("tsugumi.express", "Express", 102)
+        internal static readonly MoveDef Express = new MoveDef("tsugumi.express", "Express", 96)
             .Key(7, Lean(-0.02f, -0.28f, -10f).HandN(-0.12f, 0.84f).BladeN(-40f).HandF(0.24f, 0.98f).Blade(-60f), Ease.OutQuad).Key(16, Lean(-0.02f, -0.28f, -10f).HandN(-0.14f, 0.84f).BladeN(-36f).HandF(0.24f, 0.98f).Blade(-60f))
             .Key(18, StabNear(0.56f, 0.90f, 0f), Ease.OutExpo).Key(21, StabNear(0.56f, 0.90f, 0f))
             .Key(28, BetweenFar(), Ease.InOutQuad).Key(31, BetweenFar())
@@ -274,7 +290,7 @@ namespace Kage
             .Key(50, StabLow(-18f), Ease.OutExpo).Key(53, StabLow(-10f))
             .Key(62, BothBack(), Ease.InOutQuad).Key(66, BothBack())
             .Key(69, BothIn(), Ease.OutExpo).Key(73, BothOut(), Ease.InCubic).Key(80, BothOut())
-            .Key(102, Sender(), Ease.InOutQuad)
+            .Key(96, Sender(), Ease.InOutQuad)
             .Travel(9, 17, .20f).Travel(26, 32, .08f).Travel(42, 49, .10f).Travel(60, 68, .16f)
             .Hit(18, 20, NearKnife, 2, HitLevel.Mid, new Vector2(0.4f, 0f), stun: 18, hitstop: 4, shake: 0.07f, radius: 0.11f).Vector(StrikeVector.Thrust)
             .Hit(33, 35, FarKnife, 2, HitLevel.High, new Vector2(0.4f, 0f), stun: 20, hitstop: 4, shake: 0.07f, radius: 0.11f).Vector(StrikeVector.Thrust)

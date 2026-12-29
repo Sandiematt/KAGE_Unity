@@ -1,15 +1,19 @@
 """Shinobi Garb, the starter: close-fitted black, cut like a knife. Millimetres, as CONTRACT.md section 10.
 
 A short crossed vest over his gi with a stiff collar under the scarf, one slim guard of hardened cloth on the near shoulder,
-wrapped forearms with a thin steel back plate that ends in a point past the elbow, shin guards under his crimson lacing,
+wrapped forearms with a thin steel back plate that ends in a point past the elbow, shin guards bound with slate cord,
 and a narrow split cloth at the hip that trails in two points. Three blacks, crimson piping, steel only at the forearm.
+
+A whole outfit (Gear.undress): fitted trousers with a slate panel ahead and crimson piping down the seam, bound tight over the calf, a flat black belt with a steel
+plate, soft boots. Nothing flaps. The scarf keeps his crimson.
 """
 from gearkit import *
+import outfit as wear
 
 PAINT = dict(
     pitch='#0f0d12', cloth='#26242c', slate='#3c3a46', edge='#565564',      # deep plane, base, light plane, bevel
     crimson='#b01123', scarlet='#cc1b2b',
-    steel='#99a1ae', steellit='#d5dbe3', steeldark='#535a68')
+    steel='#99a1ae', steellit='#d5dbe3', steeldark='#535a68', boot='#33313b')
 
 # The vest: height above the hips, the spine there, half width, front, back.
 TRUNK = [(6.4,1.1,7.4,6.35,6.45), (7.4,1.3,7.5,6.45,6.5), (9.6,1.7,7.5,6.65,6.6), (13,2.3,7.9,7.2,7.2),
@@ -208,7 +212,7 @@ def kote(g):
 
 
 def suneate(g):
-    """A guard all round the shin from under the band to the boot, a blade down its front, and the crimson lacing over it: three straps each way."""
+    """A guard all round the shin from under the band to the boot, a blade down its front, and slate cord over it: three straps each way."""
     # A leg that points at the camera is drawn short: the lower end goes most of the way with the ankle, or the guard would slide over the boot.
     g.bone('AnkleR',at='RightFoot',turn=('RightLeg','RightLeg',0))
     knee = V(BIND['RightLeg'])
@@ -239,7 +243,7 @@ def suneate(g):
     for k in range(3):
         for way in (-1,1):
             lift = .14+.1*(way>0)
-            lace.loft([[at(top+(low-top)*i/15+e,tau/3*k+way*turn*(i/15*2-1),r) for e,r in ((-.0165,-.2),(-.0165,lift),(.0165,lift),(.0165,-.2))] for i in range(16)],['crimson']*15)
+            lace.loft([[at(top+(low-top)*i/15+e,tau/3*k+way*turn*(i/15*2-1),r) for e,r in ((-.0165,-.2),(-.0165,lift),(.0165,lift),(.0165,-.2))] for i in range(16)],['edge']*15)
     g.skin('Suneate lace R',lace,share,line=0)
     for name in ('Suneate','Suneate lace'):
         g.mirror(name+' R',name+' L')
@@ -261,8 +265,24 @@ def hip(g):
             floor=True,legs=False)
 
 
+def dress(g):
+    wear.trunk(g,'Gi',[(-5,0),(-1,0),(3,0),(7,0),(11,-.4),(15,-.4),(18,0),(20.4,0),(22.4,0)],lambda i,j: 'slate' if j==3 else 'cloth')
+    wear.arm(g,'Sleeve',[(-.12,2.3,2.3),(.05,3.0,3.0),(.6,3.0,3.0),(1,2.6,2.6),(1.35,2.4,2.4),(1.86,1.9,1.9)],lambda i,j: 'slate' if j==5 else 'cloth')
+    wear.leg(g,'Trousers',[(0,5.2,5.3,4.3),(.25,5.7,5.6,4.4),(.6,5.3,5.2,4.1),(.92,4.6,4.6,3.8),(1.10,4.2,4.4,3.6),(1.2,3.3,3.5,3.3),(1.5,2.7,3.0,2.8),(1.94,2.3,2.4,2.3)],
+             lambda i,j: 'crimson!' if j==4 and i<4 else 'slate' if j in (0,1,2,3) and i<4 else 'pitch' if j in (6,7) else 'cloth')
+    wear.belt(g,'Belt',[(4.8,.1),(4.5,.75),(3.4,.95),(3.0,.6),(2.6,.9),(-.6,.95),(-.9,.1)],['edge^','slate','pitch','edge^','cloth','pitch'])
+    s = g.solid()
+    a = radians(-38)
+    out, along = V((sin(a),-cos(a),0)), V((cos(a),sin(a),0))
+    middle = V((sin(a)*6.5,-cos(a)*6.8,1.9))
+    s.slab([(0,2.6),(2.4,0),(0,-2.6),(-2.4,0)],lambda u,v,r: middle+along*u+Z*v+out*r,1.0,'steel',bevel=.6,edge=lambda du,dv: 'steellit^' if dv>0 else 'steeldark',side='steeldark')
+    g.skin('Plate',s,{'Hips':1.},line=.45)
+    wear.boots(g,'Boot',lambda i,j: 'slate' if j in (1,2) else 'cloth','edge')
+
+
 def build():
     g = Gear('tachibana_yoroi',rim='#7d8496',paint=PAINT)
+    g.undress(boots='boot')
     vest(g)
     collar(g)
     sode(g)
@@ -270,4 +290,5 @@ def build():
     kote(g)
     suneate(g)
     hip(g)
+    dress(g)
     return g

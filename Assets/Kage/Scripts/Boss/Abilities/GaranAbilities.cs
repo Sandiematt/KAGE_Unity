@@ -45,15 +45,17 @@ namespace Kage
         public static readonly string[] BareHanded =
         {
             StormFistId, TsuppariId, ChargeId, ClinchId, GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId, GateLiftId, IronReapId,
-            ShoulderId, CloseQuarters.Grindstone, CloseQuarters.ThreshingKnee,
+            ShoulderId, CloseQuarters.Grindstone, CloseQuarters.ThreshingKnee, CloseQuarters.TwinGates, CloseQuarters.CollarTie, CloseQuarters.Pestle, CloseQuarters.HornToll,
         };
         /// <summary>With the cleaver out, for "Stormbroken" only.</summary>
-        public static readonly string[] Stormbroken = { QuakeId, WalkingFaultsId, FallingGateId, TempestId, PommelId, CloseQuarters.ButcherBlock, CloseQuarters.HornRam };
+        public static readonly string[] Stormbroken = { QuakeId, WalkingFaultsId, FallingGateId, TempestId, PommelId, CloseQuarters.ButcherBlock, CloseQuarters.HornRam,
+            CloseQuarters.ReapAndRam, CloseQuarters.HiltStorm, CloseQuarters.HornsAndGate, CloseQuarters.TollGate };
         static MoveDef GateLiftMove, IronReapMove;
 
         public static readonly string[] ExtraIds = { GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId, GateLiftId, IronReapId,
             QuakeId, WalkingFaultsId, FallingGateId, TempestId, ShoulderId, PommelId,
-            CloseQuarters.Grindstone, CloseQuarters.ThreshingKnee, CloseQuarters.ButcherBlock, CloseQuarters.HornRam };
+            CloseQuarters.Grindstone, CloseQuarters.ThreshingKnee, CloseQuarters.ButcherBlock, CloseQuarters.HornRam,
+            CloseQuarters.TwinGates, CloseQuarters.CollarTie, CloseQuarters.Pestle, CloseQuarters.HornToll, CloseQuarters.ReapAndRam, CloseQuarters.HiltStorm, CloseQuarters.HornsAndGate, CloseQuarters.TollGate };
 
         // ---- effect cues ----
         public const string ShockCue = "VFX_Anime_Ground_Crack";

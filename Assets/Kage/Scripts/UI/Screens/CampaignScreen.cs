@@ -691,7 +691,7 @@ namespace Kage
             Ui.Box(port, 0, 0, w, h, Ui.Sky3);
             // he stands in his stage's location, as he is fought there
             bool placed = Screenplay.TryLocationOf(c.StageId, out var location);
-            var k = ProfileKage.EnsureFoe(ref foe, flow.transform, Root, c.PortraitFoe, w, h, placed ? location : (Location?)null);
+            var k = ProfileKage.EnsureFoe(ref foe, flow.transform, Root, c.PortraitFoe, w, h, placed ? location : (Location?)null, c.StageId);
             var pic = Ui.Node(port, "Foe", 0, 0, w, h).gameObject.AddComponent<RawImage>();
             pic.raycastTarget = false;
             pic.texture = k != null ? k.Texture : null;

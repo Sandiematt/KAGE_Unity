@@ -86,7 +86,7 @@ namespace Kage.Tests
                 .Concat(HisameAbilities.ExtraIds)
                 .Concat(ShidenAbilities.ExtraIds)
                 .ToArray();
-            Assert.AreEqual(51, allExtra.Length, "21 from the SAN pass, two more per Act I sub-boss (2026-12-21), Garan's four with the cleaver and Shiden's three acrobatics (2026-12-23), and a shove each, Garan one with and one without the cleaver, then two attacks each for chest to chest, Garan's four again by stance (2026-12-24)");
+            Assert.AreEqual(74, allExtra.Length, "21 from the SAN pass, two more per Act I sub-boss (2026-12-21), Garan's four with the cleaver and Shiden's three acrobatics (2026-12-23), and a shove each, Garan one with and one without the cleaver, then two attacks each for chest to chest, Garan's four again by stance (2026-12-24), then three strings more, a fourth for the second phase of the three who keep their weapon, and an answer to a spent string, Garan's by stance once more (2026-12-29)");
             CollectionAssert.AllItemsAreUnique(allExtra);
             foreach (var id in allExtra)
             {

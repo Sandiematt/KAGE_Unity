@@ -4,15 +4,21 @@ Lopsided on purpose. His right side is the near one, so it carries the iron; the
 Everything on the trunk is written in bind space (mm from the hips) and shares one set of weights, so no layer of it
 can slide into another when he bends. The skirt and tails hang on a joint of their own that keeps to the picture plane,
 because the trousers they lie on are drawn flat in it however far he turns his hips.
+
+A whole outfit (Gear.undress): wide moss-grey trousers, patched on the thigh and torn at the knee, straw bound round the shins, a belt of old leather with an iron
+buckle over a rag of a sash, sandals. The scarf has faded to rust on the road.
 """
 from gearkit import *
+import outfit as wear
 
 PAINT = dict(
     vest='#6e4c3b', vestlit='#94705a', vestdeep='#4a3227', lining='#2c1e18',
     leather='#613b27', leatherlit='#7f5136', leatherdeep='#2f1c13', lip='#a06a48', mend='#b58a62',
     rope='#9a7852', ropelit='#c9a878', ropedeep='#54402b',
     iron='#3b404c', ironlit='#596172', irondeep='#1f222b', stud='#949cab',
-    rust='#6f3022', rustlit='#94442d')
+    rust='#6f3022', rustlit='#94442d',
+    moss='#565a48', mosslit='#747960', mossdeep='#363a2e', patch='#7a5a3c', shirt='#3d342e', shirtlit='#574a40',
+    faded='#b85a3a', fadedmid='#91402a', fadedshade='#5c2418', fadeddeep='#35130d', boot='#5e4632')
 
 # ---- the trunk he wears it on --------------------------------------------------------------------------------------
 # height, centre (y), half width, front, back: the stack of KageCostume.torso in the bind pose, but narrower at the waist. He is
@@ -305,8 +311,29 @@ def tails(g):
             line=.55,stiffness=.10,drag=.78,gravity=.04,wind=.08,lift=.42,wave=.10,waveHz=.95,leash=10,floor=True,legs=False)
 
 
+def dress(g):
+    wear.trunk(g,'Shirt',[(-5,0),(-1,0),(3,0),(7,-.4),(11,-.6),(15,-.4),(18,0),(20.4,0),(22.4,0)],lambda i,j: 'moss' if i<3 else 'shirtlit' if j==3 else 'shirt')
+    wear.arm(g,'Sleeve',[(-.12,2.3,2.3),(.05,3.2,3.2),(.55,3.6,3.5),(.9,3.9,3.7,.5),(1.02,3.8,3.6,.7)],lambda i,j: 'shirtlit' if j in (4,5) else 'shirt')
+    wear.wraps(g,'Fore wrap',1.02,1.84,2.6,1.9,4,('ropelit','rope','ropedeep'),limb='arm')
+    wear.loose(g,'Trousers','moss','mosslit','mossdeep',full=6.9,end=1.18,cuff='ropedeep')
+    wide = lambda t: (mix(5.9,6.9,wear.clamp(t/.6)),)*2+(4.7,)
+    wear.leg_plate(g,'Patch',[(-2.6,.44),(2.2,.40),(2.8,.62),(-2.0,.66)],wide,a=radians(48),thick=.35,lift=.2,line=.3,paint='patch',only='Right')
+    wear.leg_plate(g,'Rag',[(-3.4,.80),(3.4,.80),(3.0,1.10),(2.0,.98),(.9,1.16),(-.3,1.0),(-1.6,1.18),(-2.6,1.0)],lambda t: (6.7,6.7,4.6),a=radians(30),thick=.5,lift=.25,line=.45,paint='mossdeep')
+    wear.wraps(g,'Straw',1.25,1.93,3.5,2.7,5,('ropelit','rope','ropedeep'))
+    wear.belt(g,'Rag sash',[(5.6,.1),(5.2,.7),(3.6,.9),(3.0,.5),(2.6,.75),(-.9,.8),(-1.3,.1)],['rustlit^','rust','rust','rustlit','rust','rust'])
+    wear.belt(g,'Belt',[(3.4,.6),(3.2,1.35),(1.2,1.4),(1.0,.6)],['leatherlit^','leather','leatherdeep'])
+    s = g.solid()
+    a = radians(-38)
+    out, along = V((sin(a),-cos(a),0)), V((cos(a),sin(a),0))
+    middle = V((sin(a)*7.0,-cos(a)*7.3,2.2))
+    s.slab([(-1.9,-1.8),(1.9,-1.8),(1.9,1.8),(-1.9,1.8)],lambda u,v,r: middle+along*u+Z*v+out*r,.9,'iron',bevel=.5,edge=lambda du,dv: 'stud^' if dv>.2 else 'irondeep',side='irondeep')
+    s.slab([(-.8,-.8),(.8,-.8),(.8,.8),(-.8,.8)],lambda u,v,r: middle+along*u+Z*v+out*(r+.92),.15,'leatherdeep!')
+    g.skin('Buckle',s,{'Hips':1.},line=.4)
+
+
 def build():
     g = Gear('ronin_yoroi',rim='#d2683f',paint=PAINT)
+    g.undress(scarf=('faded','fadedmid','fadedshade','fadeddeep'),boots='boot')
     vest(g)
     plate(g)
     rope(g)
@@ -314,4 +341,5 @@ def build():
     torn(g)
     bracer(g)
     tails(g)
+    dress(g)
     return g

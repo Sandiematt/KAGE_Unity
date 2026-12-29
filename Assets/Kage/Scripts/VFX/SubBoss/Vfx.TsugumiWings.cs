@@ -144,7 +144,7 @@ namespace Kage
             else if (m == TsugumiAbilities.DeadDive1 || m == TsugumiAbilities.DeadDive2) TsugumiWingsBurst(f, 1.15f, 26f);
             else if (m == TsugumiAbilities.DeadDive3) TsugumiWingsBurst(f, 1.45f, 26f);
             else if (m.id == "tsugumi.stoop" || m.id == "tsugumi.stoop.air" || m.id == "tsugumi.falseAddress.answer") TsugumiWingsBurst(f, 1f, 26f);
-            else if (m.id == TsugumiAbilities.WingbeatId) TsugumiWingsBurst(f, 1.05f, -20f);
+            else if (m.id is TsugumiAbilities.WingbeatId or TsugumiAbilities.SmallPrintId) TsugumiWingsBurst(f, 1.05f, -20f);
             else if (m.id == TsugumiAbilities.OverflightId) TsugumiWingsBurst(f, 0.85f, -12f);
             else if (m.id == "tsugumi.flyingKnee" || m.id == "tsugumi.risingKnife.sender") TsugumiWingsBurst(f, 0.72f, -10f);
         }

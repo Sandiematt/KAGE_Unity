@@ -1,6 +1,8 @@
 # The gear kit
 
-Armour for the sprite Kage: a Python model of closed solids, saved as one small file that the game draws on every drawing of his. Sections 2 to 7 and 10 of [CONTRACT.md](CONTRACT.md) are the rules behind this page. Start from `sample.py`. A model imports `gearkit` and `math`, nothing else: the proof is plain Python, without Blender.
+Armour for the sprite Kage: a Python model of closed solids, saved as one small file that the game draws on every drawing of his. Sections 2 to 7 and 10 of [CONTRACT.md](CONTRACT.md) are the rules behind this page. Start from `sample.py`. A model imports `gearkit`, `outfit` and `math`, nothing else: the proof is plain Python, without Blender.
+
+**An armour replaces his dress** (the owner, 2026-12-29). It is a whole outfit: it takes the gi, the hakama, the red obi and the laces off the drawing and brings its own shirt, sleeves, trousers, belt and greaves. [An outfit](#an-outfit) has the parts.
 
 ```
 python Tools/armor_art/gear/proof.py <gear id> [args]
@@ -42,7 +44,20 @@ A joint's upright frame has these axes whatever the limb does. In it his trunk a
 - `g.mirror('Sode R')` makes `Sode L` on the other joints, a joint of your own included.
 - Helpers: `smooth(vectors)`, `rounded(pairs)`, `lens(p0,p1,p2,width)`, `grow(pairs, width)`, `interp(table, t)`, `mix(a,b,t)`.
 
-Limits: 12,000 triangles, 2 MB, 6 cloths with 14 lines of 4 to 10 points.
+## An outfit
+
+`g.undress(scarf=(light, mid, shade, deep), boots=paint)` in `build()`: four paints for his scarf, one for his boots, both optional. After that only his head, gloves, boots, scarf, weapon and scabbard are left of the drawing, and what the outfit doesn't cover is open air. `import outfit as wear` has the parts, each of which follows the drawn limbs in a kick, a roll and a fall:
+
+- `wear.trunk(g, name, [(height, mm off him), ...], tones)`: the shirt from the seat to the neck, first of all. `trunk_plate` lays a plate on it.
+- `wear.arm(g, name, [(place, ahead, out[, sag]), ...], tones)` and `arm_plate`: 0 is the shoulder, 1 the elbow, 2 the wrist.
+- `wear.leg(g, name, [(place, ahead, behind, half depth), ...], tones)` and `leg_plate`: 0 the hip, 1 the knee, 2 the ankle. `loose` is a pair of wide trousers tied at the calf, `wraps` cloth wound round shin or forearm, `knees` a cap, `boots` a plate over the boot.
+- `wear.belt(g, name, [(height, mm off him), ...], tones)`: where the obi was. Not red.
+- `wear.skirt(g, name, side, panels)`: plates or torn cloth (`torn`) that hang from the belt and give way with the thigh.
+- `wear.blade(solid, path, wide, out, thick, tones)`: a horn, a fin, a claw.
+
+They use up to eight joints (`KneeR`, `AnkleR`, `ElbowR`, `WristR` and the left ones), so six are free. Call them after your own `g.bone`; `g.stiff = True` saves the elbows. Dark greys within 3 mm of a limb hide what the rule leaves behind; pale cloth shows it, so look at a pale outfit with every weapon (`--set`).
+
+Limits: 14,000 triangles, 2 MB, 6 cloths with 14 lines of 4 to 10 points.
 
 ## Mistakes to avoid
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Kage.Rules;
 using UnityEngine;
 
@@ -46,15 +47,16 @@ namespace Kage
             var boss = BossDef.FromJs(Id);
             foreach (var phase in boss.phases) phase.onEnter = Enter;
 
-            var face = new List<string>(boss.phases[0].abilities) { UtsushiAbilities.Crescent, UtsushiAbilities.Palm, UtsushiAbilities.FaceToFace };
+            var face = new List<string>(boss.phases[0].abilities) { UtsushiAbilities.Crescent, UtsushiAbilities.Palm };
+            face.AddRange(UtsushiAbilities.InsideFace);
             if (BossTuning.Current.borrowedFace) face.AddRange(UtsushiAbilities.Copies);
             boss.phases[0].abilities = face.ToArray();
 
             var blade = boss.phases[1];
             blade.abilities = new List<string>(blade.abilities)
             {
-                UtsushiAbilities.Crescent, UtsushiAbilities.Counter, UtsushiAbilities.BackHeel, UtsushiAbilities.InsideOut, UtsushiAbilities.Masquerade,
-            }.ToArray();
+                UtsushiAbilities.Crescent, UtsushiAbilities.Counter, UtsushiAbilities.BackHeel, UtsushiAbilities.Masquerade,
+            }.Concat(UtsushiAbilities.InsideBlade).ToArray();
             blade.stance = BorrowedStance;
             blade.enterMove = UtsushiAbilities.FaceTurnedMove;
             ActTwoSubBossLadder.Utsushi.Apply(boss);

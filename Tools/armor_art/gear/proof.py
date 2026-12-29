@@ -149,6 +149,7 @@ def main():
     models = [] if 'bare' in o else [gearkit.read(build(o.id,'file' not in o))]
     if 'save' in o:
         return
+    dress = models[0]['dress'] if models else None
     head = o.head_file()
     if head and not (models and models[0]['kind']=='head'):
         models.append(gearkit.read(head))
@@ -162,13 +163,13 @@ def main():
     name = os.environ.get('KAGE_PROOF') or 'proof'
     out.mkdir(parents=True,exist_ok=True)
     cells = o.cells()
-    covered = composite.sheet_of(o,cells,(draw(cell,models,'blow' in o) for cell in cells),out,name)
+    covered = composite.sheet_of(o,cells,(draw(cell,models,'blow' in o) for cell in cells),out,name,dress)
     if 'cells' in o:
         (out/'cells').mkdir(exist_ok=True)
         for cell in cells:
             cell.window = posefile.WHOLE
             colour, depth = draw(cell,models,'blow' in o)
-            picture = composite.merge(*composite.body(cell,cell.window,np.isfinite(depth)),colour,depth)
+            picture = composite.merge(*composite.body(cell,cell.window,np.isfinite(depth),dress),colour,depth)
             composite.Image.fromarray(picture).save(out/'cells'/f'{o.id}-{cell.clip}-{cell.n}.png')
         print('Cells in',(out/'cells').as_posix())
     print(f'{len(cells)} drawings of {o.set} from {", ".join(dict.fromkeys(c.home.folder.as_posix() for c in cells))}, head {head.stem if head else "bald" if o.head in ("none","bald") else "bald: there is no "+o.head+".bytes yet"}. '

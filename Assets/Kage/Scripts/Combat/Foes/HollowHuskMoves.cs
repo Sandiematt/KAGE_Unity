@@ -26,6 +26,10 @@ namespace Kage
     {
         public readonly MoveDef cuff, swipe, hook, uppercut, low, boot, barge;
 
+        /// <summary>Chest to chest (<see cref="CloseString"/>): the cuff, the hook and the scoop, one fist behind the other; or the boot, and both fists down on him while he folds.</summary>
+        public readonly MoveDef threeShovels, bootAndGrave;
+        public const string ThreeShovels = "husk.threeShovels", BootAndGrave = "husk.bootAndGrave", ShoveId = "husk.boot";
+
         static readonly HitPoint[] Fist = { HitPoint.Fist };
         static readonly HitPoint[] FarFist = { HitPoint.FistF };
         static readonly HitPoint[] Boot = { HitPoint.FootN };
@@ -125,7 +129,12 @@ namespace Kage
                 .Fx(24, 33, FxKind.TrailFist).Fx(14, 14, FxKind.Dust).Fx(26, 26, FxKind.Dust);
 
             cuff.chain[Btn.K] = hook;
+
+            threeShovels = CloseString.Make(ThreeShovels, "Three Shovels", 104, new(cuff, 17, 3, .12f), new(hook, 41, 4, .10f), new(low, 69, 7, .08f));
+            bootAndGrave = CloseString.Make(BootAndGrave, "Boot and Grave", 88, new(boot, 20, 4, .12f), new(HollowHusk.Slam(), 52, 9, .12f));
         }
+
+        public override MoveDef Ability(string abilityId) => abilityId == ShoveId ? boot : CloseString.Find(abilityId, threeShovels, bootAndGrave);
 
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
         {

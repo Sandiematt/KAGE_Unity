@@ -84,7 +84,8 @@ namespace Kage.Tests
             Assert.AreEqual(shade.colors.dark, d.colors.dark);
             Assert.AreEqual(id, d.partSet);
             Assert.IsNull(d.bossId, "a road foe, not a boss");
-            Assert.IsEmpty(d.abilities, "no abilities");
+            // chest to chest it has two strings of its own and a shove since the owner's order of 2026-12-29; still nothing a boss would have
+            Assert.IsTrue(d.abilities.All(a => AbilityCatalog.Get(a) is { } b && (b.inside || b.pushAway)), "close-range attacks alone: " + string.Join(", ", d.abilities));
             Assert.AreEqual(CombatTier.Regular, Fighter.TierOf(d));
             Assert.AreEqual(60f, d.postureMax, "the regular posture bar");
             Assert.AreEqual(1f, d.mass, "no extra mass");

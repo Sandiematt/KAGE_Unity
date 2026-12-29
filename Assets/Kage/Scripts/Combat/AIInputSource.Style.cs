@@ -185,6 +185,7 @@ namespace Kage
             foreach (var r in Style.Rules)
             {
                 if (r.everyFrame != everyFrame || now < r.readyAt) continue;
+                if (LeavesOut(self, opp, r)) continue;
                 bool antiAir = DelayedReads && (r.kageAirborne == true || (r.alsoAntiAir && v.KageAirborne));
                 if (antiAir && !CanAntiAir(opp)) continue;
                 if (!r.Holds(v) || !r.response.CanStart(self, opp)) continue;
@@ -192,7 +193,7 @@ namespace Kage
                 if (antiAir) _airSpent = true;
                 if (!v.Chance(r.chance * StyleMultiplier)) continue;
                 r.readyAt = now + r.cooldownFrames;
-                PlayStyle(self, r.response);
+                if (!RunsInstead(r.response, dist)) PlayStyle(self, r.response);
                 StyleRulesFired++;
                 LastStyleRule = r.name;
                 return true;

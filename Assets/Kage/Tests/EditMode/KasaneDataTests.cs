@@ -36,9 +36,9 @@ namespace Kage.Tests
             Assert.AreEqual(rung.cooldown2, boss.phases[1].cooldownMul);
             // since SAN-214 neither phase has an attack of the other's (docs/act2-sprite-moves/kasane.md)
             CollectionAssert.AreEquivalent(new[] { "ledgerFang", "kasaneChain", "kasane.weightFlick", "kasane.overheadHook", "kasane.ledgerSweep", "kasane.finalNotice",
-                "kasane.contraEntry", "kasane.countersign", "kasane.dottedLine" }, boss.phases[0].abilities);
+                "kasane.contraEntry", "kasane.countersign", "kasane.dottedLine", "kasane.woundFist", "kasane.overdue", "kasane.stampedTwice" }, boss.phases[0].abilities);
             CollectionAssert.AreEquivalent(new[] { "ledgerStep", "kasane.auditSlam", "kasane.garnish", "kasane.doubleEntry", "kasane.lateFee", "kasane.foreclosure",
-                "kasane.collateral", "kasane.deadWeight", "kasane.closedAccount" }, boss.phases[1].abilities);
+                "kasane.collateral", "kasane.deadWeight", "kasane.hauledIn", "kasane.trippedUp", "kasane.compoundInterest", "kasane.closedAccount" }, boss.phases[1].abilities);
             CollectionAssert.AreEquivalent(boss.phases[0].abilities.Concat(boss.phases[1].abilities), d.abilities);
             var cast = AbilityCatalog.Get(KasaneAbilities.Chain).move;
             Assert.IsTrue(cast.contactRequiresHit);

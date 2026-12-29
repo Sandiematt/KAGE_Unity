@@ -80,7 +80,7 @@ namespace Kage.Tests
                     if (owners.TryGetValue(clip.id, out string other)) Assert.AreEqual(other, id, clip.id + " shows two abilities");
                     owners[clip.id] = id;
                 }
-            Assert.AreEqual(17, owners.Count, "fourteen abilities, his shove and the two for close range, seventeen clips");
+            Assert.AreEqual(22, owners.Count, "fourteen abilities, his shove, the six for close range and his answer, twenty-two clips");
         }
 
         [Test]
@@ -101,7 +101,7 @@ namespace Kage.Tests
             var round = new[] { ShidenAbilities.WheelId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.StormFurrowId };
             foreach (var clip in _shiden.Sprites.Set.Clips.Values)
                 for (int i = 0; i < clip.images.Length; i++)
-                    if (round.Contains(clip.id)) Assert.Less(Spear(clip.images[i]).magnitude, .495f, $"{clip.id} {i}: it goes right round him, towards the eye and away");
+                    if (round.Contains(clip.sources == null ? clip.id : clip.sources[i].clip.id)) Assert.Less(Spear(clip.images[i]).magnitude, .495f, $"{clip.id} {i}: it goes right round him, towards the eye and away");
                     // 62 mm from grip to point on a cell 125.6 mm wide. It turns out of the picture by a few degrees at most.
                     else Assert.That(Spear(clip.images[i]).magnitude, Is.InRange(.46f, .495f), $"{clip.id} {i}");
             foreach (var clip in round.Select(id => _shiden.Sprites.Set.Clips[id]))

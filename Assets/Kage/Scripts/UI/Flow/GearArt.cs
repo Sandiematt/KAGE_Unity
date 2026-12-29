@@ -53,10 +53,7 @@ namespace Kage
             }
         }
 
-        /// <summary>The JS illustration of a weapon for the Armory's preview (unrotated, its origin at 350/600 across and half way down a 1200 x 600 image).</summary>
+        /// <summary>The weapon illustration for the Armory preview (1800 x 900 horizontal, pivot at 350/1200 across, rendered from the real weapon models).</summary>
         public static string PreviewKey(string weaponId) { return "big_w_" + weaponId; }
-
-        /// <summary>The faint warrior behind the weapon on the preview.</summary>
-        public const string GhostKey = "armory_ghost";
     }
 }

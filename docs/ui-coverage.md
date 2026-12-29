@@ -92,10 +92,10 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | --- | --- | --- | --- |
 | Tabs Weapons, Helmets, Armor with the brush mark | `renderArmory` (`.ar-tabs`) | `ArmoryScreen.Header` | ported; focus colour tween, the open tab fades in: ported now |
 | Backdrop: sun, beam, hills, branch with swaying leaves | `renderArmory` (`.w-bd`) | `ArmoryScreen.Backdrop` | ported; halo ring and leaves move: ported now |
-| Weapon preview: the blade illustration turning in front of the sun over a faint warrior | `startPreview` | `ArmoryScreen.Preview`, `ArmoryBladeSway`, `ArmoryPreviewMotion` | ported now (the JS drawing of every weapon, sway, bob, turn and shimmer) |
+| Weapon preview: Kage holding the weapon beside/in front of the blade illustration over the sun | `startPreview` | `ArmoryScreen.Preview`, `ArmoryWorld`, `ArmoryBladeSway`, `ArmoryPreviewMotion` | updated (2026-12-29): shows the live sprite Kage holding the selected weapon in his equipped gear, with the current Blender-rendered weapon illustration (`big_w_*`) behind him over the sun (old `armory_ghost` removed; one sprite set loaded in the background at a time) |
 | Helmet preview: Kage's head wearing the helmet | `startPreview` | `ArmoryWorld` | ported (live Kage) |
 | Armor tab: a row of tall cards, Kage in each armour | `armorScreenHTML`, `startArmorCards` | `ArmoryScreen.Card`, `ArmoryWorld` | ported; cards rise in turn: ported now |
-| Weapon tiles: the sword | `renderArmory` (`.ar-tile`, `drawWeaponIcon`) | `ArmoryScreen.Tile`, `GearArt` | ported now (the design's renders and the JS drawing of the boss sword) |
+| Weapon tiles: the sword | `renderArmory` (`.ar-tile`, `drawWeaponIcon`) | `ArmoryScreen.Tile`, `GearArt` | updated (2026-12-29): all nine listed weapons (`big_w_*`, `ui_w_*`, `icon_w_*`) rendered directly from their current Blender models (`Tools/weapon_art`) |
 | Helmet tiles: the helmet | `paintIcon` | `ArmoryScreen.Tile`, `GearArt` | ported now (the JS drawing of the 14 helmets the Armory lists, in place of the 兜 glyph) |
 | Armour cards and chips: the armour | `paintIcon`, `startArmorCards` | `ArmoryScreen.Card`, `GearArt` | ported (live Kage on the cards); the JS drawing is also on the results chip and the profile: ported now |
 | Detail panel: rarity, name, lore, description, level, stats with the next-level preview, perks, lock box | `renderArmory` (`.ar-det`) | `ArmoryScreen.Detail`, `ArmoryView` | ported; fades in when the item changes: ported now |

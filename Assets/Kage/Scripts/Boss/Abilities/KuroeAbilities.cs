@@ -42,7 +42,7 @@ namespace Kage
         static MoveDef HaftShoveMove;
 
         public static readonly string[] ExtraIds = { SumiNidanId, SumiBaraiId, BokusekiWaveId, ThunderRedactionId, QuillReversalId, CrossedSealId, MarginStrokeId, InkUndertowId, HaftShoveId,
-            CloseQuarters.StampSeal, CloseQuarters.ShortStrokes };
+            CloseQuarters.StampSeal, CloseQuarters.ShortStrokes, CloseQuarters.HookAndShove, CloseQuarters.StrikeOut, CloseQuarters.FinalNotice, CloseQuarters.TurnedPage, CloseQuarters.RedLine };
 
         // ---- effect cues (ADR-0007) ----
         public const string SealGlintCue = "VFX_Kage_KuroeSealGlint";
@@ -84,15 +84,16 @@ namespace Kage
             BuildMoves();
 
             AbilityCatalog.Register(Def(CensureId, Censure(JsTables.BossAbility(CensureId))));
-            var nidan = Reg(SumiNidanId, SumiNidanMove, 5.5f, 0.85f, 2.35f, 0.45f);
+            // Passed over, these leave her to a step back or her guard, and against a Kage who strikes she took too much of both (2026-12-29)
+            var nidan = Reg(SumiNidanId, SumiNidanMove, 5.5f, 0.85f, 2.35f, 0.6f);
             nidan.move.variantFor = f => PhaseOf(f) >= 1 ? SumiNidanStormMove : null;
-            Reg(SumiBaraiId, SumiBaraiMove, 6.5f, 0.7f, 2.05f, 0.4f);
+            Reg(SumiBaraiId, SumiBaraiMove, 6.5f, 0.7f, 2.05f, 0.55f);
             Reg(BokusekiWaveId, BokusekiMove, 6.5f, 2.25f, 6.6f, 0.5f);
             // The casts only "Redacted" has come up more often than the strokes she had before
             Reg(ThunderRedactionId, ThunderRedactionMove, 8.0f, 1.7f, 7.8f, 0.5f).weight = 1.6f;
-            Reg(QuillReversalId, QuillReversalMove, 5.8f, 0.45f, 1.65f, 0.38f);
+            Reg(QuillReversalId, QuillReversalMove, 5.8f, 0.45f, 1.65f, 0.6f);
             Reg(CrossedSealId, CrossedSealMove, 8.6f, 1.9f, 5.2f, 0.42f).weight = 1.6f;
-            Reg(MarginStrokeId, MarginStrokeMove, 6.0f, 1.2f, 2.35f, 0.38f);
+            Reg(MarginStrokeId, MarginStrokeMove, 6.0f, 1.2f, 2.35f, 0.55f);
             Reg(InkUndertowId, InkUndertowMove, 9.0f, 1.6f, 4.8f, 0.42f).weight = 1.6f;
             PushAway.Reg(HaftShoveId, HaftShoveMove, 1.2f);
             CloseQuarters.RegisterKuroe();
@@ -109,9 +110,9 @@ namespace Kage
             var t = SubBossTier.Kuroe;
             t.Chain(SumiBaraiId, BokusekiWaveId, SumiNidanId);
             t.Chain(BokusekiWaveId, ThunderRedactionId, SumiNidanId);
-            t.Chain(SumiNidanId, QuillReversalId, ThunderRedactionId, SumiBaraiId);
-            t.Chain(QuillReversalId, MarginStrokeId, BokusekiWaveId, SumiNidanId);
-            t.Chain(MarginStrokeId, BokusekiWaveId, SumiBaraiId);
+            t.Chain(SumiNidanId, QuillReversalId, CloseQuarters.HookAndShove, ThunderRedactionId, SumiBaraiId);
+            t.Chain(QuillReversalId, CloseQuarters.HookAndShove, MarginStrokeId, BokusekiWaveId, SumiNidanId);
+            t.Chain(MarginStrokeId, CloseQuarters.HookAndShove, BokusekiWaveId, SumiBaraiId);
             t.Chain(InkUndertowId, CrossedSealId, QuillReversalId);
             t.Chain(ThunderRedactionId, CrossedSealId, BokusekiWaveId);
             t.Chain(CrossedSealId, QuillReversalId, SumiBaraiId);

@@ -10,20 +10,20 @@ The Armory has Weapons, Hairstyles, Armor and Helmets tabs. The gear lists come 
 
 ## One armour list, no Trophies section
 
-The Armor tab shows one list: the starter and the seven shop armours, and the Act I reward armours (Ikazuchi-dō from Garan, Shiden Yoroi from Shiden) once the save owns them, and not before, so there is no locked "Trophy" card. The list goes by tier, so the reward armours stand between the epic and the Legendary ones. A worn reward armour is selected when the tab opens and can be equipped like any other. The trophy armours' data and old drawings (`ArmorLooksTrophies.cs`) stay, but they have no gear file: on his sprites Kage wears his own clothes with them, here and in a fight. The title's Trophies diamond and overlay (every boss stage and whether it has fallen) is a different feature and is unchanged.
+The Armor tab shows one list: the starter and the seven shop armours, and the Act I reward armours (Ikazuchi-dō from Garan, Shiden Yoroi from Shiden) once the save owns them, and not before, so there is no locked "Trophy" card. The list goes by tier, so the reward armours stand between the epic and the Legendary ones. A worn reward armour is selected when the tab opens and can be equipped like any other. The two reward armours of Act I have gear of their own since 2026-12-29, like the shop's. The trophies of the later acts have only data and old drawings (`ArmorLooksTrophies.cs`). The title's Trophies diamond and overlay (every boss stage and whether it has fallen) is a different feature and is unchanged.
 
 ## How the Armory shows him
 
-Since 2026-12-25 the Hairstyles, Helmets and Armor tabs show the Kage of the fights: his sprites, in the gear he would wear ([ADR-0016](adr/0016-gear-on-the-sprite-kage.md)). Code: `ArmoryWorld`, `ArmoryScreen`.
+Since 2026-12-25 the Hairstyles, Helmets and Armor tabs show the Kage of the fights: his sprites, in the gear he would wear ([ADR-0016](adr/0016-gear-on-the-sprite-kage.md)). Since 2026-12-29 the Weapons tab does too, showing him holding the previewed weapon in his equipped gear. Code: `ArmoryWorld`, `ArmoryScreen`.
 
-- **The pose.** He stands in his Idle with the sword in its scabbard, from his empty-handed set (`kage_bare`). With a blade or a guard up, an arm or a sword would lie across the breastplate.
+- **The pose.** On Hairstyles, Helmets and Armor he stands in his Idle with the sword in its scabbard, from his empty-handed set (`kage_bare`). With a blade or a guard up, an arm or a sword would lie across the breastplate. On Weapons he stands in the previewed weapon's own Idle sprite set (`SpriteRoster.KageSet`), wearing his equipped armour and headwear, framed so scarf, weapon tip and headwear fit in the preview area.
 - **The row of armours.** A card is 240 px wide, and 370 px for the two Legendary ones, whose halo needs the room. The window holds six ordinary cards, or three and the two Legendary ones.
 - **It turns in whole pages.** When the focus or the selection leaves the window, the row moves to the nearest place that shows that card and cuts no other. A card that the edge would cut stands there without its Kage.
 - **Hairstyles and helmets** show one Kage, large: head, scarf and chest. His gear is drawn twice as fine there (`Sprites.Density` 2). Hair, cloth and tails move in the wind that is chosen.
-- **Loading.** All three tabs share the one set. It is read in the background from the moment the Armory opens, and let go when it closes (`StudioSprites`). If a tab is opened before it is there, the cards show first and he fades in.
-- **The Weapons tab** shows no Kage. It keeps the illustration of the blade.
+- **Loading.** Hairstyles, Helmets and Armor share `kage_bare`; the Weapons tab loads the selected weapon's own sprite set. Only one set is held in memory at a time: switching weapons or tabs destroys the previous studio fighter and releases the old set before reading the next in the background (`StudioSprites`), and everything is let go when the Armory closes. While a set reads, the cards or weapon illustration show first and Kage fades in.
+- **The Weapons tab** shows the current sprite Kage holding the previewed weapon in front of that weapon's flat dark shadow silhouette (`big_w_*` rendered through `ArmoryBladeSway` with a soft penumbra and subtle backlit crimson rim so it reads over both the red sun and the dark backdrop beside it, without colour, lines or highlights); the old ghost silhouette (`armory_ghost`) and coloured background blade are gone.
 
-The profile shows him with the weapon he has equipped, framed so that scarf and blade are in the picture (`ProfileKage`). The HUD medal and his portrait in the dialogue box are taken from the same drawings, and taken again when his gear changes (`StoryPortraits.Shoot`).
+The profile shows him with the weapon he has equipped, framed so that scarf and blade are in the picture (`ProfileKage`). Campaign sub-boss cards show each foe's current sprite set (`ProfileKage.EnsureFoe`), loaded one at a time in the background and released on close. The HUD medal (`HudPortrait`) and dialogue portraits (`StoryPortraits.Shoot`) use Kage's dressed sprites and each sprite foe's current Idle sprite.
 
 Pictures of the game show the tabs as described, and him in his gear ([review pictures](../Screenshots/review/kage-gear/README.md)). Nobody has used the screens by hand yet. What to try and the commands are in [ADR-0016](adr/0016-gear-on-the-sprite-kage.md#not-played-yet).
 
@@ -65,8 +65,8 @@ Helmet health scales the total from Kage's level and armor. Damage, movement spe
 | --- | --- | --- | --- | --- |
 | Shinobi Garb (`tachibana_yoroi`) | starter | gear | (a) | listed |
 | Ronin, Yami, Shinsen, Raikō, Kagehira, Yūrei, Mugen Armor | shop 400 to 4200 (Mugen also 25 gems) | gear | (a) | listed |
-| Ikazuchi-dō | Act I, Garan | old drawing alone, no gear | (a) | listed once owned, between the epic and the Legendary armours |
-| Shiden Yoroi | Act I, Shiden | old drawing alone, no gear | (a) | listed once owned, between the epic and the Legendary armours |
+| Ikazuchi-dō | Act I, Garan | gear | (a) | listed once owned, between the epic and the Legendary armours |
+| Shiden Yoroi | Act I, Shiden | gear | (a) | listed once owned, between the epic and the Legendary armours |
 | Shirabe-dō | "Defeat Sayo" (later act) | drawn, kept | (b) | removed |
 | Kasane Haori | "Defeat Kasane" (later act) | drawn, kept | (b) | removed |
 | Tetsumon-dō | "Defeat Gonryu" (later act) | drawn, kept | (b) | removed |
@@ -77,7 +77,22 @@ Helmet health scales the total from Kage's level and armor. Damage, movement spe
 | Shinsei Yoroi | "Finish the Epilogue in New Game+" | drawn, kept | (b) | removed |
 | Kawa-dō, Hai Haori, Kasumi Shroud, Sōryo-e, Kozane-dō, Raiun Mantle, Shikkō Garb, Ō-sode Yoroi, Kurogane-dō, Gōka Yoroi | foes only, retired | | (c) | never listed |
 
-"Gear" is a file in `Resources/Kage/Gear/Armor`, written by its model in `Tools/armor_art/gear`. `ArmoryListing.Drawn` still asks for the old look (`ArmorVisuals.Has`) and not for that file.
+"Gear" is a file in `Resources/Kage/Gear/Armor`, written by its model in `Tools/armor_art/gear`. Since 2026-12-29 each one is a whole outfit that replaces Kage's own dress ([ADR-0016](adr/0016-gear-on-the-sprite-kage.md#amendment-2026-12-29-an-armour-is-a-whole-outfit)):
+
+| Armour | What he wears | Scarf |
+| --- | --- | --- |
+| Shinobi Garb | fitted black with crimson piping, a flat belt with a steel plate, bound calves | crimson |
+| Ronin | torn vest, one iron shoulder, moss-grey patched trousers, straw-bound shins, rope and old leather | faded rust |
+| Yami | a runner's skin of indigo, faceted shards on shoulder, thigh and shin | dusk blue |
+| Shinsen | white haori with crimson teeth, indigo trousers tied below the knee, white wrapped shins | crimson |
+| Raikō | obsidian and gold, raised hawk wings, gilded lames on the thigh, a beak over each knee | storm gold |
+| Kagehira | crimson scales to the thigh, wine-black trousers, steel greaves with a fin | crimson |
+| Ikazuchi-dō | black iron lames from neck to thigh, square shoulders, ember lightning in the cracks | crimson |
+| Shiden Yoroi | a midnight riding coat lined with violet, one white bolt, silver greaves | crimson |
+| Yūrei | a rib cage over a burning soul, a horned death mask on the shoulder, a shroud torn to strips that end in blue fire | ghost white |
+| Mugen | black scale with glowing seams, the eclipse on shoulder and belt, fangs, a crystal mantle | void violet |
+
+ `ArmoryListing.Drawn` still asks for the old look (`ArmorVisuals.Has`) and not for that file.
 
 ## Counts
 

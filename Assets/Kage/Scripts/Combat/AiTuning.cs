@@ -114,6 +114,15 @@ namespace Kage
         public float waitCircle = 0.8f;
         public float insideReach = 1.12f, insideChance = 0.7f, insideAggressive = 0.12f, insideRepeat = 0.3f;
 
+        // Under pressure (2026-12-29). A foe whom Kage has kept from striking for so many frames, by the stage's level, with so many blows taken or stopped, strikes his
+        // way out. The chance that a string which met his guard is answered. And how long one who fights from further off stays away before he comes in, and has for it.
+        public int breakAfterEasy = 120, breakAfterHard = 70, breakBlows = 3;
+        public float guardAnswer = 0.7f;
+        public int comeInAfter = 270, throwerComesInAfter = 560, comeInFrames = 150;
+        // A fellow in his way for so many frames, with Kage no further than this (metres): he slides past, and not again for so long.
+        public int blockedFrames = 10, slipPastRest = 150;
+        public float slipPast = 3.2f;
+
         // Defence and punish switches. The Ronin keeps the original decisions and random draws.
         public bool defendPerWindow = true;
         public bool readThrows = true;

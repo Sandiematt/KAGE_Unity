@@ -69,7 +69,7 @@ namespace Kage
             if (cue.EndsWith(KasaneAbilities.Windup)) KasaneWindup(f, id);
             else if (cue.EndsWith(KasaneAbilities.Release)) KasaneRelease(f);
             else if (cue.EndsWith(KasaneAbilities.Fade)) KasaneSpent(f);
-            else if (cue.Contains(KasaneAbilities.Contact) && id != KasaneAbilities.Closed && id != KasaneAbilities.DeadWeight) KasaneAfter(f);
+            else if (cue.Contains(KasaneAbilities.Contact) && id != KasaneAbilities.Closed && id != KasaneAbilities.DeadWeight && id != KasaneAbilities.TrippedUp) KasaneAfter(f);
         }
 
         // ---------------------------------------------------------------- the beats every move has
@@ -82,7 +82,7 @@ namespace Kage
                 case KasaneAbilities.Hook or KasaneAbilities.Fang or KasaneAbilities.Execution: return;
                 case KasaneAbilities.Closed: BrokenRing(KasaneAnchors.Feet(f), 1.7f, KasaneWeightGlow, 0.36f); return;
                 case KasaneAbilities.Step: KasaneInkSmoke(f, KasaneAnchors.Feet(f), 0.9f); return;      // he sinks into it
-                case KasaneAbilities.Countersign: KasaneElbowTell(f); return;
+                case KasaneAbilities.Countersign or KasaneAbilities.WoundFist: KasaneElbowTell(f); return;
                 case KasaneAbilities.LateFee: KasaneWheel(f, 24f, f.move.hits[0].from, 0, 1f); return;
                 case KasaneAbilities.Contra:
                     KasaneRide("KasaneContraGather", MeshKit.Alpha, Order + 47, f, f.MoveTime, 10f, (rib, t) =>

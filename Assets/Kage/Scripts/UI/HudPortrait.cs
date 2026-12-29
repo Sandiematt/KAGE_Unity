@@ -6,12 +6,12 @@ using UnityEngine.Rendering.Universal;
 namespace Kage
 {
     /// <summary>
-    /// The bust in a HUD medal (JS <c>drawPortrait</c>, SAN-108): the fighter framed on its head. A bare rig uses a copy of its Idle drawing,
-    /// and so do Act II's sprite fighters (<see cref="SpriteRoster.IsActTwos"/>). Kage's is taken in the story portraits' studio
+    /// The bust in a HUD medal (JS <c>drawPortrait</c>, SAN-108): the fighter framed on its head. Every sprite fighter (Act I and Act II foes)
+    /// uses a copy of its current Idle drawing (<see cref="CaptureIdle"/>), and Kage's is taken in the story portraits' studio
     /// (<see cref="StoryPortraits.Shoot"/>): his Idle in the armour, hair or helmet he wears, on a ground of its own, and again when they change
     /// (<see cref="Stale"/>).
-    /// For a fighter with parts, a hidden camera looks at the head bone and draws the fighter's renderers on a spare layer.
-    /// The medal shows the resulting transparent texture over its radial glow. Called in Update, never while a camera renders.
+    /// For a part-set fighter with no sprite set (Akari, young Kage, young Rem), a hidden camera looks at the head bone and draws the fighter's
+    /// renderers on a spare layer. The medal shows the resulting transparent texture over its radial glow. Called in Update, never while a camera renders.
     /// </summary>
     public sealed class HudPortrait
     {
@@ -48,12 +48,12 @@ namespace Kage
             if (f == null || f.rig == null || f.rig.def == null || Texture == null) return false;
             if (OnSprites(f))
             {
-                StoryPortraits.Shoot(f.Character, 1f, Texture, KageHead, f.WeaponId);
+                StoryPortraits.Shoot(f.Character, 1f, Texture, KageHead, f.WeaponId, f.ctx?.StageSprites);
                 (_kage, _armor, _head, _plain) = (true, f.Character.armor, f.Character.hairstyle, SpriteRoster.DrawnWithHair(f.Sprites.Set));
                 return true;
             }
             _kage = false;
-            if (f.rig.def.parts.Count == 0 || (f.Sprites != null && SpriteRoster.IsActTwos(f.CharacterId))) return CaptureIdle(f);
+            if (f.rig.def.parts.Count == 0 || f.Sprites != null) return CaptureIdle(f);
             var head = f.rig.Bone(B.Head);
             if (head == null) return false;
             var renderers = f.GetComponentsInChildren<Renderer>(false);
@@ -110,10 +110,7 @@ namespace Kage
             }
             float face = f.facing >= 0f ? 1f : -1f;
             float scale = drawing.Scale;
-            var image = clip.images[i];
-            var eyes = image.Point(SpritePoint.Eyes, out _, out _)
-                ? SpriteFighterView.Anchor(clip, image.eyes, default, face, scale)
-                : new Vector2(sprite.bounds.center.x * face, sprite.bounds.max.y - sprite.bounds.size.y * .2f) * scale;
+            var eyes = StoryPortraits.IdleEyes(drawing.Set.Whole, clip, i, default, face, scale);
             _idle.transform.localScale = new Vector3(face * scale, scale, 1f);
             _idle.transform.localPosition = new Vector3(-eyes.x, -eyes.y + .02f, 10f);
             _cam.orthographicSize = HalfHeight * Mathf.Max(.8f, f.Character?.bodyScale ?? 1f);

@@ -35,6 +35,8 @@ namespace Kage
             Steel = KMath.Hex("#dfe6f0");
 
         // On Kage: the finisher he plays, and the foe it holds.
+        // Kept across rounds and changes of weapon. Only a finisher he actually starts counts.
+        internal string LastMixedFinisher { get; private set; }
         FinisherDef _finisher;
         Fighter _finishing;
         MoveDef _finisherMove;          // its move, which plays on after the knock-out
@@ -113,7 +115,7 @@ namespace Kage
             if (m.airborne || !Grounded || (m.hits.Count == 0 && !m.isThrow)) return null;
             var foe = Finishers.Target(this);
             if (foe == null) return null;
-            var def = Finishers.For(this, foe, Finishers.Kicks(m));
+            var def = Finishers.For(this, foe);
             if (def == null) return null;
             foe.HoldFor(this, def);
             TakeFinisher(def, foe);
@@ -130,7 +132,7 @@ namespace Kage
             var kage = info.attacker;
             if (kage == null || kage == this || isPlayer || !kage.FinishersOn || !kage.CanFinish || Pinned) return false;
             if (state is FState.Thrown || Mathf.Abs(kage.Pos.x - Pos.x) > Finishers.MaxDistance) return false;
-            var def = Finishers.For(kage, this, Finishers.Kicks(info.w));
+            var def = Finishers.For(kage, this);
             if (def == null) return false;
             health = Mathf.Max(health, maxHealth * Finishers.Sliver);      // a sliver on the bar until the knock-out takes it
             HoldFor(kage, def);
@@ -161,6 +163,7 @@ namespace Kage
         /// </summary>
         void TakeFinisher(FinisherDef def, Fighter foe)
         {
+            if (Finishers.IsMixed(def.id)) LastMixedFinisher = def.id;
             _finisher = def;
             _finishing = foe;
             _finisherMove = def.move;
@@ -173,7 +176,7 @@ namespace Kage
             LeaveYari();
             FaceFinished(foe);
             if (!PresentsCombat) return;
-            GameFeel.SlowMo(.4f, .35f);
+            if (!Finishers.IsMixed(def.id)) GameFeel.SlowMo(.4f, .35f);    // save it for the last blow of a mixed finish
             GameFeel.Punch(.12f);
             (ctx?.Hud ?? KageGame.I?.Hud)?.Float(foe.Pos + Vector2.up * 2.3f, "FINISH!", KMath.Hex("#FF4B4B"), 1.25f);
         }

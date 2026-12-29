@@ -37,6 +37,8 @@ namespace Kage
         public string Kind { get; private set; }
         /// <summary>The colour of its rim light, sRGB.</summary>
         public Color32 Rim { get; private set; }
+        /// <summary>What it does to the clothes he is drawn in, for an armour that is a whole outfit. Null for one that lies over them, and for a head piece.</summary>
+        public GearDress Dress { get; private set; }
         /// <summary>Its own joints, numbered from 18 on.</summary>
         public GearJoint[] Joints { get; private set; }
         /// <summary>Where the 18 joints and its own stand in the bind pose, millimetres from the hips. All of them are upright there.</summary>
@@ -51,6 +53,8 @@ namespace Kage
         public Mesh Mesh { get; private set; }
         /// <summary>For each joint the box round everything it holds, contour included; an empty one for a joint that holds nothing.</summary>
         internal (Vector3 middle, Vector3 half, bool any)[] Boxes { get; private set; }
+        /// <summary>For each joint, whether something of the piece hangs on it.</summary>
+        public bool[] Holds => Array.ConvertAll(Boxes, b => b.any);
 
         // ------------------------------------------------------------------------------------------------ the pieces there are
         static readonly Dictionary<string, GearModel> Read = new();
@@ -65,7 +69,7 @@ namespace Kage
             Read.Clear();
         }
 
-        /// <summary>The armour with this id; null for one that is not drawn on the sprite Kage.</summary>
+        /// <summary>The armour with this id; null for one that is not drawn on the sprite Kage: the trophies of the acts to come.</summary>
         public static GearModel Armor(string id) => Get(ArmorFolder, id, warnIfMissing: Rules.JsTables.Armor(id)?.Tier != "trophy");
 
         /// <summary>The hairstyle or helmet with this id, or null.</summary>
@@ -150,13 +154,14 @@ namespace Kage
             if (file.Length < 8 || Encoding.ASCII.GetString(file, 0, 4) != "KGER") throw new FormatException("it is no gear file");
             from.Int();
             int version = from.Int();
-            if (version != 1) throw new FormatException($"it has version {version}, and this game reads 1");
+            if (version is not (1 or 2)) throw new FormatException($"it has version {version}, and this game reads 1 and 2");
             Id = from.Text();
             if (Id != id) Debug.LogWarning($"The gear file of {id} calls itself {Id}.");
             Id = id;
             Kind = from.Text();
             var rim = from.Four();
             Rim = new Color32(rim.r, rim.g, rim.b, 255);
+            if (version >= 2) Dress = Outfit(from);
 
             Joints = new GearJoint[from.Count("joints", 9, GearSpace.MostBones - GearSpace.Bones)];
             for (int i = 0; i < Joints.Length; i++)
@@ -190,6 +195,24 @@ namespace Kage
             Cloths = new GearClothData[from.Count("cloths", 45, 64)];
             for (int i = 0; i < Cloths.Length; i++) Cloths[i] = Cloth(from);
             if (from.Left > 0) Debug.LogWarning($"The gear file of {id} is {from.Left} bytes longer than it should be.");
+        }
+
+        // Version 2: a byte of flags (1 the old dress comes off, 2 the scarf has colours, 4 the boots have one), three of nothing, and the five colours.
+        static GearDress Outfit(Bytes from)
+        {
+            int flags = from.Byte();
+            for (int i = 0; i < 3; i++) from.Byte();
+            var colours = new Color32[5];
+            for (int i = 0; i < colours.Length; i++)
+            {
+                var c = from.Four();
+                colours[i] = new Color32(c.r, c.g, c.b, 255);
+            }
+            if ((flags & 1) == 0) return null;
+            return new GearDress
+            {
+                Scarf = (flags & 2) != 0 ? new[] { colours[0], colours[1], colours[2], colours[3] } : null, Boots = (flags & 4) != 0 ? colours[4] : null,
+            };
         }
 
         GearClothData Cloth(Bytes from)

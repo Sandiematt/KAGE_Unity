@@ -24,6 +24,10 @@ namespace Kage
             d.moveSet = HollowWardMoves.Build;
             d.fightRange = FightRange;
             d.flags |= CharacterFlags.AshDissolve;
+            // chest to chest, and out of it when he is crowded or has been pressed for long
+            CloseString.Add(d, HollowWardMoves.Threshold, 2.8);
+            CloseString.Add(d, HollowWardMoves.DoorJamb, 3.8);
+            CloseString.AddShove(d, HollowWardMoves.ShoveId);
             return d;
         }
     }

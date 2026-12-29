@@ -25,16 +25,25 @@ namespace Kage
         /// </summary>
         public float miniBossLead = 2.5f;
         /// <summary>
-        /// Who waits this many frames for a place takes it from the foe who has had his the longest, and at least <see cref="placeFrames"/>. Four mini-bosses used to
-        /// come, and two of them watched.
+        /// Who waits this many frames for a place takes it from a foe who has had his for at least <see cref="placeFrames"/> and has struck in them. One who has not struck yet
+        /// keeps his for <see cref="strikeFrames"/>, as long as he is within <see cref="claimReach"/> metres. Four mini-bosses used to come, and two of them watched; at 90 and 70 frames
+        /// a round of four still took six seconds, for each of the two struck twice before he gave way. Now it is a blow and the next one's turn.
         /// </summary>
-        public int waitLimit = 140, placeFrames = 110;
+        public int waitLimit = 45, placeFrames = 30, strikeFrames = 200;
+        public float claimReach = 6f;
         /// <summary>
         /// Frames the foe who struck last leaves the turn to a partner who stands within <see cref="turnReach"/> metres of Kage and is free. Without it the
         /// turn went to whoever was spawned first, over and over.
         /// </summary>
         public int turnFrames = 50;
         public float turnReach = 2.6f;
+        /// <summary>The same for one who throws or strikes with a chain: from here he can use a turn.</summary>
+        public float rangedReach = 4.5f;
+        /// <summary>
+        /// A foe with a place who has not struck for this many frames is owed the turn: the others keep it for him until it has lain unused for
+        /// <see cref="owedFrames"/>.
+        /// </summary>
+        public int owedAfter = 180, owedFrames = 100;
 
         /// <summary>How far from the target a waiting foe stays. JS waitRing 360 px.</summary>
         public float waitDistance = 3.1f;

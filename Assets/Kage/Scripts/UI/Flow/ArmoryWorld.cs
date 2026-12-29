@@ -8,10 +8,11 @@ using UnityEngine.UI;
 namespace Kage
 {
     /// <summary>
-    /// The live Kages in the hairstyle, helmet and armor galleries: built as a stage builds him and drawn from his sprites in his gear, so what
-    /// the player buys is what he fights in. He stands in his Idle with the sword in its scabbard (<see cref="SpriteRoster.KageBare"/>): in his
-    /// guards a forearm and a fist lie across the breastplate, and with a katana in hand its blade does. All of them share that one set, which
-    /// is read in the background from the moment the Armory opens and let go with it (<see cref="StudioSprites"/>).
+    /// The live Kages in the Armory galleries (weapons, hairstyles, helmets and armor): built as a stage builds him and drawn from his sprites in his
+    /// gear, so what the player buys is what he fights in. The hairstyle, helmet and armor tabs share his empty-handed set (<see cref="SpriteRoster.KageBare"/>)
+    /// so no arm or blade crosses the breastplate. The Weapons tab shows him holding the previewed weapon from that weapon's own sprite set in Idle.
+    /// Only one sprite set is held at a time: switching releases the old set before reading the next in the background (<see cref="StudioSprites"/>),
+    /// and everything is let go when the Armory closes.
     /// The screen's backdrop is a camera-space canvas (<see cref="BackRoot"/>) that sorts behind the fighters; the foreground
     /// panels are the flow's overlay canvas, so the fighters stand between the two.
     /// </summary>
@@ -68,9 +69,6 @@ namespace Kage
             Time.timeScale = 1f;
             transform.position = Vector3.zero;
             BuildCamera();
-            // the Weapons tab comes first and shows nobody, so they are in memory before a Kage is asked for
-            sheets = new StudioSprites();
-            sheets.Begin(SpriteRoster.KageBare);
 
             var vfxGo = new GameObject("VFX");
             vfxGo.transform.SetParent(transform, false);
@@ -128,14 +126,31 @@ namespace Kage
 
         // ---------------- what stands on the stage ----------------
 
-        /// <summary>Nothing stands on the stage: the Weapons tab shows the weapon's illustration, not a fighter.</summary>
+        /// <summary>Nothing stands on the stage and any held studio set is released.</summary>
         public void ShowNone()
         {
             rowShown = null;
-            waiting = null;
-            waitingFor = null;
+            EnsureSet(null);
             SetFrame(BodyFrame);
-            if (Signature != null || fighters.Count > 0) Clear();
+        }
+
+        /// <summary>
+        /// Shows the live sprite Kage holding the previewed weapon in his equipped armor and headwear (Weapons tab, 2026-12-29).
+        /// Releases any previous sprite set before loading this weapon's set in the background so only one set is held at a time.
+        /// </summary>
+        public void ShowWeapon(SaveData save)
+        {
+            rowShown = null;
+            string key = "weapon|" + KageCharacter.LoadoutKey(save);
+            string wantSet = SpriteRoster.KageSet(save.equipped.weapon) ?? SpriteRoster.KageBare;
+            EnsureSet(wantSet);
+            if (Signature != key) SetFrame(WeaponFrame(null));
+            Stand(key, () =>
+            {
+                BuildFighters(new List<SaveData> { save }, new List<float> { 0f }, key, density: 1, unarmed: false);
+                SetFrame(WeaponFrame(fighters.Count > 0 ? fighters[0] : null));
+                snap = true;
+            });
         }
 
         /// <summary>
@@ -147,6 +162,7 @@ namespace Kage
         public void ShowRow(IList<SaveData> saves, IList<float> stageX, string key, float panPx = 0f, IList<bool> shown = null, float cardPx = 240f)
         {
             rowShown = shown != null ? new List<bool>(shown) : null;
+            EnsureSet(SpriteRoster.KageBare);
             string sig = "row|" + key;
             // a scrolled row: the camera pans along it by as many stage px as the cards moved
             var frameRow = RowFrame(cardPx);
@@ -162,6 +178,7 @@ namespace Kage
         public void ShowHairstyle(SaveData save, Wind previewWind)
         {
             rowShown = null;
+            EnsureSet(SpriteRoster.KageBare);
             string key = "hairstyle|" + KageCharacter.LoadoutKey(save);
             hairWind = previewWind;
             SetFrame(HairFrame);
@@ -172,6 +189,20 @@ namespace Kage
                 fighters[0].rig.wind = hairWind;
             });
             if (Signature == key) fighters[0].rig.wind = previewWind;
+        }
+
+        /// <summary>Holds at most one sprite set at a time: destroys fighters on the old set and releases it before starting a new background read.</summary>
+        void EnsureSet(string want)
+        {
+            if (sheets != null && sheets.SetId == want) return;
+            waiting = null;
+            waitingFor = null;
+            if (Signature != null || fighters.Count > 0) Clear();
+            sheets?.Close();
+            sheets = null;
+            if (string.IsNullOrEmpty(want)) return;
+            sheets = new StudioSprites();
+            sheets.Begin(want);
         }
 
         /// <summary>Builds what the signature names, now or as soon as his sheets are read. The same again changes nothing.</summary>
@@ -218,7 +249,7 @@ namespace Kage
         internal static Wind Draught(int seed) => Wind.Blowing(new Vector2(-0.14f, 0.04f), gust: 0.22f, seed: seed, gustRate: 0.35f);
 
         /// <param name="density">2 draws his gear twice as fine as his sheets, for the one gallery that shows him larger than a fight does.</param>
-        void BuildFighters(List<SaveData> saves, List<float> xs, string sig, int density = 1)
+        void BuildFighters(List<SaveData> saves, List<float> xs, string sig, int density = 1, bool unarmed = true)
         {
             Clear();
             studio = new GameObject("Studio");
@@ -244,7 +275,7 @@ namespace Kage
             collider.offset = new Vector2((left + right) * 0.5f, -1f);
             for (int i = 0; i < saves.Count; i++)
             {
-                var f = fight.Spawn(Unarmed(saves[i]), 0, new ScriptedInput());
+                var f = fight.Spawn(unarmed ? Unarmed(saves[i]) : KageCharacter.Def(saves[i]), 0, new ScriptedInput());
                 if (f.TryGetComponent<ArmorAura>(out var aura)) aura.PreviewInput = true;
                 fighters.Add(f);
             }
@@ -256,7 +287,7 @@ namespace Kage
                 fighters[i].BeginFight();
                 if (fighters[i].rig != null)
                 {
-                    fighters[i].rig.SetSwordVisible(false);
+                    if (unarmed) fighters[i].rig.SetSwordVisible(false);
                     fighters[i].rig.wind = Draught(101 + i * 17);
                     fighters[i].rig.SetAlpha(solid);
                     if (fighters[i].rig.scarf != null) fighters[i].rig.scarf.wind = 1.6f;
@@ -300,11 +331,37 @@ namespace Kage
         // How far his Idle reaches from the point his feet are measured at, metres: the scarf's tails behind, the leading boot ahead (all thirty
         // drawings of kage_bare). He is 1.99 m tall to the tips of his own hair, and up to 2.3 with a crest or a halo.
         const float Behind = 1.18f, Ahead = 0.75f;
-        // the weapons' tab, which shows no Kage: an empty stage
+        // Fallback camera view before a tab chooses its own framing.
         static readonly Frame BodyFrame = new Frame { size = 1.55f, cx = 1.343f, cy = 0.964f };
         // Head, scarf and chest left of the style panel (stage px 0 to 884) and over the caption (from about 650): the scarf's tips 14 px from the
         // screen's edge, the head before the moon, 2.3 m just under the header.
         static readonly Frame HairFrame = new Frame { size = 1.1025f, cx = 0.75f, cy = 1.49f };
+        // Weapons tab preview area (left of the detail panel and above the weapon tiles): Kage stands in front of the sun holding the selected weapon.
+        const float WeaponFootY = 696f, WeaponTopY = 122f, WeaponLeftX = 50f, WeaponRightX = 950f, WeaponMidX = 480f;
+
+        /// <summary>
+        /// Frames the live sprite Kage holding the previewed weapon so scarf, weapon tip and headwear stay inside the Weapons preview area.
+        /// </summary>
+        static Frame WeaponFrame(Fighter him)
+        {
+            float behind = Behind, ahead = 0.95f, up = 2.35f;
+            var drawn = him != null ? him.Sprites : null;
+            if (drawn != null && drawn.Set.Clips.TryGetValue(SpriteClips.Idle, out var idle))
+            {
+                foreach (var picture in idle.sprites)
+                {
+                    if (picture == null) continue;
+                    var b = picture.bounds;
+                    behind = Mathf.Max(behind, -b.min.x * drawn.Scale);
+                    ahead = Mathf.Max(ahead, b.max.x * drawn.Scale);
+                    up = Mathf.Max(up, b.max.y * drawn.Scale);
+                }
+            }
+            float k = Mathf.Max((up + 0.14f) / (WeaponFootY - WeaponTopY), (behind + ahead + 0.16f) / (WeaponRightX - WeaponLeftX));
+            float cx = (ahead - behind) * 0.5f + (800f - WeaponMidX) * k;
+            float cy = (WeaponFootY - 450f) * k;
+            return new Frame { size = k * 450f, cx = cx, cy = cy };
+        }
 
         /// <summary>
         /// The row's framing: he fills a card of this width to 5 cm a side inside its 5 px border, and his feet stand 20 px over the rarity label,
@@ -395,6 +452,9 @@ namespace Kage
         ResourceRequest reading;
         string id;
         bool closed;
+
+        /// <summary>The sprite set id this studio is loading or holding.</summary>
+        public string SetId => id;
 
         /// <summary>What the studio's fight draws from (<see cref="FightContext.StageSprites"/>).</summary>
         public StageSprites Held { get; } = new() { AnyHands = true };

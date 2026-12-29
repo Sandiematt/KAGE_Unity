@@ -110,7 +110,7 @@ namespace Kage
                 return false;
             }
             Attire();
-            var depth = _posed ? Set.Depth(_clip) : null;
+            var depth = _posed ? Set.Depth(_clip, image) : null;
             if (depth == null || !KageDresser.Ready)
             {
                 _snap = true;

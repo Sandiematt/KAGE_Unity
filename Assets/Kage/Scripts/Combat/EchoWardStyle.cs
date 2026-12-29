@@ -14,7 +14,8 @@ namespace Kage
     /// <item><b>What it has seen it shuts out.</b> It parries the cut he keeps throwing (<see cref="Knows"/>), sets the staff for an opener it knows, and turns
     /// it for a flurry.</item>
     /// <item><b>Who only waits at the point is tried:</b> the Knock, now and then the Swinging Hinge, seldom the Turning Gate.</item>
-    /// <item><b>It gives room.</b> A Kage who lies there may rise. With two more foes on their feet it waits behind its guard, which costs nobody his turn.</item>
+    /// <item><b>It gives room.</b> A Kage who lies there may rise. With two more foes on their feet it leaves out its longest move, the Turning Gate. Until the owner's
+    /// order of 2026-12-29 it only stood behind its guard then, and among three others it began seven attacks a minute; now it takes its turn like they do.</item>
     /// </list>
     /// </summary>
     public sealed class EchoWardStyle : ActTwoRoadStyle
@@ -91,27 +92,27 @@ namespace Kage
             Rule("a guard about to give: the hinge", StyleResponse.Move(Btn.K))
                 .Within(Inside, Sweep).KageGuarding().KagePostureAtLeast(0.6f).Chance(0.55f).Cooldown(120);
             Rule("a low guard: the gate onto it", StyleResponse.Move(Btn.P, fwd: -1))
-                .Within(Inside, Sweep).KageGuarding().When(v => v.Kage.LowGuard && !Crowd(v)).Chance(0.45f).Cooldown(210);
+                .Within(Inside, Sweep).KageGuarding().When(v => v.Kage.LowGuard).Chance(0.45f).Cooldown(210);
             Rule("a high guard: the sill under it", StyleResponse.Move(Btn.S, dy: -1))
                 .Within(Inside, Sweep).KageGuarding().When(v => !v.Kage.LowGuard).Chance(0.45f).Cooldown(110);
 
-            // ---- the turn is theirs: a guard is no attack, so the others need not wait for it to end
-            Rule("two more on their feet: behind the guard", StyleResponse.Guard(40))
-                .Within(Inside, Point).When(v => Crowd(v) && Idle(v)).Chance(0.5f).Cooldown(110);
+            // ---- a short guard between two of its turns, not in place of them
+            Rule("two more on their feet: behind the guard", StyleResponse.Guard(20))
+                .Within(Inside, Point).When(v => Crowd(v) && Idle(v)).Chance(0.25f).Cooldown(240);
 
             // ---- what it has seen it shuts out
             Rule("a flurry: the turning gate", StyleResponse.Move(Btn.P, dy: 1))
                 .Within(1.1f, Point).KageMashing().When(v => !Crowd(v) && !v.Kage.IsDown).Chance(0.4f).Cooldown(320);
             Rule("he comes in with what it knows: stays shut", StyleResponse.Move(Btn.S, fwd: -1))
-                .Within(1.1f, Point).When(v => v.KageApproaching && Known(v) && !Crowd(v)).Chance(0.45f).Cooldown(170);
+                .Within(1.1f, Point).When(v => v.KageApproaching && Known(v)).Chance(0.45f).Cooldown(170);
 
             // ---- who only waits at the point is tried
             Rule("he waits at the point: the gate turns", StyleResponse.Move(Btn.P, dy: 1))
                 .Within(1.1f, 2.1f).When(v => Idle(v) && !Crowd(v)).Chance(0.15f).Cooldown(480);
             Rule("he waits at the point: the hinge", StyleResponse.Move(Btn.K))
-                .Within(Inside, Sweep).When(v => Idle(v) && !Crowd(v)).Chance(0.25f).Cooldown(200);
+                .Within(Inside, Sweep).When(Idle).Chance(0.25f).Cooldown(200);
             Rule("he waits at the point: a knock", StyleResponse.Move(Btn.P))
-                .Within(Inside, 2.1f).When(v => Idle(v) && !Crowd(v)).Chance(0.35f).Cooldown(110);
+                .Within(Inside, 2.1f).When(Idle).Chance(0.35f).Cooldown(110);
 
             // ---- it does not chase: one long line after him, and else it walks up on its feet
             Rule("a retreat: the far threshold after him", StyleResponse.Move(Btn.S, fwd: 1))

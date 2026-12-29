@@ -20,6 +20,10 @@ namespace Kage
             d.family = "twin";
             d.moveSet = family => new HollowFlickerMoves(family);
             EchoFlickerMoves.AddTo(d);      // Act II's roads alone: only their style starts it
+            // chest to chest, and out of it when he is crowded or has been pressed for long
+            CloseString.Add(d, HollowFlickerMoves.Stitches, 2.4);
+            CloseString.Add(d, HollowFlickerMoves.HeelAndTwo, 3.0);
+            CloseString.AddShove(d, HollowFlickerMoves.ShoveId);
             return d;
         }
     }

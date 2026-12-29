@@ -80,9 +80,11 @@ namespace Kage.Tests
             Assert.IsTrue(flow.Panel(FlowScreen.Armory).Visible);
             Assert.IsFalse(flow.Panel(FlowScreen.Title).Visible);
             Assert.IsNotNull(flow.ArmoryWorld);
-            // SAN-67 rework: the Weapons tab shows the JS illustration of the blade, not Kage holding it
-            Assert.AreEqual(0, flow.ArmoryWorld.Fighters.Count, "no fighter on the Weapons tab");
-            Assert.AreEqual(ArmoryPreview.Illustration, Armory.View.Preview);
+            // Owner order 2026-12-29: the Weapons tab shows the live sprite Kage holding the selected weapon alongside the new illustration
+            yield return Until(() => flow.ArmoryWorld.Fighters.Count == 1, 10f, "the weapon preview Kage");
+            Assert.AreEqual(ArmoryPreview.LiveKage, Armory.View.Preview);
+            Assert.AreEqual("kagetsu", Preview.Character.weaponId);
+            Assert.IsNotNull(Preview.Sprites, "shown on the weapon's current sprite set");
             Assert.AreEqual("big_w_kagetsu", Armory.View.PreviewKey);
             Assert.AreEqual("tile:kagetsu", Focus, "the worn weapon has the focus");
 
@@ -120,6 +122,8 @@ namespace Kage.Tests
             Assert.AreEqual("tsubame", Armory.SelectedId, "confirm selects the focused tile");
             Assert.AreEqual("big_w_tsubame", Armory.View.PreviewKey, "the preview shows the selected blade");
             Assert.IsNotNull(Ui.Tex(Armory.View.PreviewKey));
+            yield return Until(() => flow.ArmoryWorld.Fighters.Count == 1 && Preview.Character.weaponId == "tsubame", 10f, "Kage holding Tsubame");
+            Assert.IsNotNull(Preview.Sprites, "switched to Tsubame's sprite set");
             Assert.AreEqual("kagetsu", flow.Controller.Save.equipped.weapon, "only equipping changes the save");
         }
 

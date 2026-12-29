@@ -155,7 +155,7 @@ namespace Kage
         internal static Pose Butted(float x, float y, float lean, float drop) => Kept(P().Hip(lean < 0f ? 0.12f : -0.09f, drop, lean * .45f).Chest(lean).Head(-lean * .6f)
             .Feet(lean < 0f ? 0.46f : 0.32f, lean < 0f ? -0.32f : -0.36f)).HandN(x, y).BladeN(2f);
         /// <summary>Both hands on the scabbard with the sword in it, held level across her: the throw.</summary>
-        static Pose Open(float x, float y, float lean = 8f) => P().Hip(lean < 0f ? 0.10f : -0.07f, -0.17f, lean * .4f).Chest(lean).Head(-lean * .6f).Feet(lean < 0f ? 0.42f : 0.32f, -0.33f)
+        internal static Pose Open(float x, float y, float lean = 8f) => P().Hip(lean < 0f ? 0.10f : -0.07f, -0.17f, lean * .4f).Chest(lean).Head(-lean * .6f).Feet(lean < 0f ? 0.42f : 0.32f, -0.33f)
             .HandN(x, y).HandF(x - 0.04f, y - 0.10f).Blade(172f);
 
         /// <summary>The builder she names (<see cref="CharacterDef.moveSet"/>).</summary>

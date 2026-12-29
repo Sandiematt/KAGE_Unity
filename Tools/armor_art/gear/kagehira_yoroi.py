@@ -3,12 +3,16 @@ a split collar, and the agemaki bow on his back with two long tasselled cords. M
 
 Every scale has a ridge down its middle, so one half stands in light and the other in shade in every pose. The black
 between their points is the lacing. The reds stay darker and drier than the scarf's.
+A whole outfit (Gear.undress): wine-black trousers that blouse over the knee, a steel-grey sash, long skirts of the same ridged scales front and back, steel
+greaves with a fin on the calf like the one on the forearm. The scarf keeps his crimson: it is the colour of the house.
 """
 from gearkit import *
+import outfit as wear
 
 PAINT = dict(
     scale='#8e1420', scaleshade='#6a0e18', scalelit='#c8232f', scaledeep='#4a0a12', lace='#0c0708', lacquer='#2a0c11',
-    steel='#8d93a3', steellit='#c3c8d4', steelmid='#5a5f6e', steeldark='#2f323d', hot='#ff4a3d')
+    steel='#8d93a3', steellit='#c3c8d4', steelmid='#5a5f6e', steeldark='#2f323d', hot='#ff4a3d',
+    cloth='#2b1519', clothlit='#46232a', clothdeep='#190a0d', sash='#6d7384', sashlit='#a3a9b8', sashdeep='#3c404d', boot='#3a2226')
 
 SHOULDER, ELBOW, WRIST = (V(BIND['Right'+n]) for n in ('Arm','ForeArm','Hand'))
 ARM, FORE = (ELBOW-SHOULDER).normalized(), (WRIST-ELBOW).normalized()
@@ -270,8 +274,40 @@ def cord(g, name, x, back, drop, length):
     g.cloth(name,'Spine2',[line],shapes,line=.6,stiffness=.12,drag=.76,gravity=.016,wind=.08,lift=.3,wave=.10,waveHz=.7,leash=14)
 
 
+def dress(g):
+    wear.trunk(g,'Gi',[(-5,0),(-1,0),(3,0),(7,-.4),(11,-.6),(15,-.4),(18,0),(20.4,0),(22.4,0)],lambda i,j: 'clothlit' if j==3 else 'cloth')
+    wear.arm(g,'Sleeve',[(-.12,2.3,2.3),(.05,3.0,3.0),(.6,3.2,3.2),(1,2.9,2.9),(1.35,2.4,2.4),(1.86,1.9,1.9)],lambda i,j: 'clothlit' if j==5 else 'cloth')
+    wear.loose(g,'Trousers','cloth','clothlit','clothdeep',full=6.3,end=1.16,cuff='steeldark')
+    wear.belt(g,'Sash',[(5.5,.1),(5.2,.7),(3.4,1.0),(3.0,.6),(2.7,.95),(.9,1.1),(.5,.7),(.2,.95),(-1.1,.8),(-1.4,.1)],
+              ['sashlit','sash','sashdeep','sashlit','sash','sashdeep','sashlit','sash','sashdeep'])
+    # Skirts of scales: four rows round each thigh, every scale with its ridge, the points between the points of the row over them.
+    for side in ('Right','Left'):
+        sign, skirt = (1 if side=='Right' else -1), g.solid()
+        for row in range(4):
+            for k in range(9):
+                turn = radians(-176+40*(k+.5*(row%2)))*sign
+
+                def at(z, r):
+                    return V((sin(turn)*(5.0+r),-cos(turn)*(6.0+r),z))
+                top, low = at(1.6-3.3*row,.95-.12*row+.10*row), at(.6-3.3*row,1.15)
+                out = V((sin(turn),-cos(turn),.12))
+                light = ('scale','scaleshade') if sign>0 else ('scaleshade','scale')
+                scale(skirt,top,Z*-1,out,4.3,5.2,paint=light if row<3 else ('scalelit','scale'))
+        move = lambda p: .92*wear.clamp((-.6-p.z)/5.)
+        g.skin(f'Scales {side[0]}',skirt,{'Hips':lambda p,f=move: 1-f(p),side+'UpLeg':move},line=.42)
+    wear.leg(g,'Greave',[(1.26,3.4,3.7,3.3),(1.30,3.8,3.9,3.6),(1.36,3.7,3.8,3.5),(1.62,3.3,3.5,3.2),(1.84,2.9,2.9,2.8),(1.92,3.2,3.1,3.0),(1.94,2.7,2.7,2.6)],
+             lambda i,j: 'steellit' if i==0 or i==4 else 'steellit' if j in (0,1) else 'steel' if j<4 or j>13 else 'steelmid' if j<7 else 'steeldark',line=.5)
+    for s_ in ('Right','Left'):
+        fin_ = g.solid()
+        wear.blade(fin_,[(0,2.6,-15.5),(0,4.4,-11.5),(0,6.4,-6.5),(0,9.6,-1.0)],[(0,.9),(.35,1.5),(.7,1.1),(1,.05)],lambda p: V((-1 if s_=='Right' else 1,0,0)),1.0,
+                   lambda t,k: ('steellit','steel','steelmid','steeldark','steeldark','steelmid')[k],steps=8)
+        g.rigid('Calf fin '+s_[0],s_+'Leg',fin_,line=.5)
+    wear.boots(g,'Boot',lambda i,j: 'steelmid' if j in (1,2) else 'steeldark','steellit')
+
+
 def build():
     g = Gear('kagehira_yoroi',rim='#ff4a3d',paint=PAINT)
+    g.undress(boots='boot')
     # A guard that lifts with half of the arm, and joints with the arm's own turn at its lower end, which the drawing may shift toward the camera.
     g.bone('SodeR',at='RightArm',turn=('Spine2','RightArm',.55))
     g.bone('ElbowR',at='RightForeArm',turn=('RightArm','RightArm',0))
@@ -288,12 +324,11 @@ def build():
     held = {'RightForeArm':lambda p: 1-fore(p),'WristR':fore}
     g.skin('Kote R',kote(),held,line=.5)
     g.skin('Fin R',fin(),held,line=.6)
-    for side in ('Right','Left'):
-        guard(g,side+' thigh guard',side+'UpLeg')
     for name in ('Collar','Sode','Kote','Fin'):
         g.mirror(name+' R')
 
     cord(g,'Cord R',-.9,(1.0,.4),(.4,1.0),41)
     cord(g,'Cord L',.9,(1.0,.6),(.12,.9),46)
     bow(g)
+    dress(g)
     return g

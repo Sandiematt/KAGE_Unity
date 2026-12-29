@@ -5,7 +5,8 @@ namespace Kage
     /// <summary>
     /// How Tsugumi fights (docs/act2-sprite-moves/tsugumi.md). In "Delivery" she keeps throwing distance: the fan, a cut behind it, one or two touches at different
     /// heights and away again. In "Return to Sender" she does not go away any more: knee, knives and dives, over him and back, with her knives coming home in
-    /// between. She reads what he repeats, takes what he misses, and never stands and waits: between two attacks her feet move.
+    /// between. She reads what he repeats, takes what he misses, and never stands and waits: between two attacks her feet move. A Kage who comes
+    /// to her door finds it open since 2026-12-29: elbow, heel, rings and knee, and no hole of more than about a second between two blows.
     /// </summary>
     public sealed class TsugumiStyle : FoeStyle
     {
@@ -23,12 +24,22 @@ namespace Kage
         /// <summary>Her windups are long enough to be read, so she begins none in front of a cut she knows is coming.</summary>
         public override bool PicksItsMoment => true;
 
+        /// <summary>A jump in with the one blow she has in the air. The shared AI's own jumps hardly get a turn since she presses on (2026-12-29).</summary>
+        static readonly StyleResponse FromAbove = StyleResponse.String(StyleStep.Press(Btn.None, 1, 1), StyleStep.Walk(1, 14), StyleStep.Press(Btn.S));
+
+        ActTwoTempo _tempo;
+        bool Late(StyleView v, int frames) => ActTwoTempo.Late(ref _tempo, v, frames);
+
         public TsugumiStyle()
         {
             // ---------------------------------------------------------------- on sight, in both
             Rule("rising knife", StyleResponse.Ability(TsugumiAbilities.RisingKnifeId))
                 .Within(0f, 1.75f).KageAirborne().When(v => CommittedJump(v.Kage))
                 .Chance(BossTuning.Current.risingKnifeGate ? BossTuning.Current.risingKnifeChance : 1f).EveryFrame();
+
+            // as the Sender she is seldom idle when he jumps, so the knee goes up from further off and is not left to chance once she has seen him
+            Rule("homing knee", StyleResponse.Ability(TsugumiAbilities.RisingKnifeId))
+                .Within(1.75f, 2.4f).KageAirborne().When(v => Sender(v) && CommittedJump(v.Kage)).EveryFrame();
 
             // ---------------------------------------------------------------- on sight, Delivery
             Rule("corner escape", StyleResponse.Ability(TsugumiAbilities.StepId)).Within(0f, 1.75f).OwnCornered().When(Delivery).EveryFrame();
@@ -66,6 +77,38 @@ namespace Kage
             Rule("skim a high guard", StyleResponse.String(StyleStep.Press(Btn.S, dy: -1), StyleStep.Press(Btn.K)))
                 .Within(0f, 2.0f).KageGuarding().When(v => Sender(v) && !v.Kage.LowGuard).Chance(Notices).Cooldown(100).EveryFrame();
 
+            // ---------------------------------------------------------------- chest to chest (TsugumiInside), and never a hole in it
+            Rule("his string is spent: a knock", StyleResponse.Ability(TsugumiAbilities.KnockTwiceId))
+                .Within(0f, 1.2f).When(v => Delivery(v) && ActTwoTempo.Guarded(v)).Chance(0.2f).Cooldown(90).EveryFrame();
+            Rule("crowded: the door shut in his face", StyleResponse.Ability(TsugumiAbilities.DoorShutId))
+                .Within(0f, 1.05f).OwnCornered(false).When(v => Delivery(v) && ActTwoTempo.Crowds(v)).AtOwnRisk().Chance(0.07f).Cooldown(200).EveryFrame();
+            Rule("too long: sign for it", StyleResponse.Ability(TsugumiAbilities.SignedForId))
+                .Within(0f, 1.1f).When(v => Delivery(v) && Late(v, 70)).AtOwnRisk().Chance(0.5f).Cooldown(60).EveryFrame();
+            Rule("too long: a knock", StyleResponse.Ability(TsugumiAbilities.KnockTwiceId))
+                .Within(0f, 1.1f).When(v => Delivery(v) && Late(v, 70)).AtOwnRisk().Cooldown(60).EveryFrame();
+            Rule("too long: a touch", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.K)))
+                .Within(0f, 1.4f).When(v => Delivery(v) && Late(v, 78)).AtOwnRisk().Cooldown(60).EveryFrame();
+            Rule("too long: in with the dart", StyleResponse.String(StyleStep.Press(Btn.S, 1), StyleStep.Press(Btn.K)))
+                .Within(1.1f, 2.5f).When(v => Delivery(v) && Late(v, 70)).AtOwnRisk().Cooldown(60).EveryFrame();
+            // from further off she used to run at him, a second without a blow and into his: at her own distance she throws, or cuts through it
+            Rule("too long: the fan", StyleResponse.Ability(TsugumiAbilities.FanId))
+                .Within(1.9f, FanReach).When(v => Delivery(v) && Late(v, 30)).AtOwnRisk().Cooldown(60).EveryFrame();
+            Rule("too long: the dash cut", StyleResponse.Ability(TsugumiAbilities.DashCutId))
+                .Within(1.6f, 3.65f).When(v => Delivery(v) && Late(v, 30)).AtOwnRisk().Cooldown(60).EveryFrame();
+
+            Rule("his string is spent: postage due", StyleResponse.Ability(TsugumiAbilities.PostageDueId))
+                .Within(0f, 1.2f).When(v => Sender(v) && ActTwoTempo.Guarded(v)).Chance(0.25f).Cooldown(80).EveryFrame();
+            Rule("crowded: the small print", StyleResponse.Ability(TsugumiAbilities.SmallPrintId))
+                .Within(0f, 1.05f).When(v => Sender(v) && ActTwoTempo.Crowds(v)).AtOwnRisk().Chance(0.07f).Cooldown(180).EveryFrame();
+            Rule("too long: her home address", StyleResponse.Ability(TsugumiAbilities.HomeAddressId))
+                .Within(0f, 1.1f).When(v => Sender(v) && Late(v, 45)).AtOwnRisk().Chance(0.5f).Cooldown(50).EveryFrame();
+            Rule("too long: postage due", StyleResponse.Ability(TsugumiAbilities.PostageDueId))
+                .Within(0f, 1.1f).When(v => Sender(v) && Late(v, 45)).AtOwnRisk().Cooldown(50).EveryFrame();
+            Rule("too long: face and floor", StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.S, dy: -1)))
+                .Within(0f, 1.4f).When(v => Sender(v) && Late(v, 52)).AtOwnRisk().Cooldown(50).EveryFrame();
+            Rule("too long: the knee", StyleResponse.String(StyleStep.Press(Btn.K), StyleStep.Press(Btn.S)))
+                .Within(1.1f, 2.7f).When(v => Sender(v) && Late(v, 45)).AtOwnRisk().Cooldown(50).EveryFrame();
+
             // ---------------------------------------------------------------- when she decides
             Rule("hold for the beat", StyleResponse.String(StyleStep.Wait(1)))
                 .Within(0f, 1.55f).When(v => v.Reader.OwnsCurrentAttack && v.Kage.IsAttacking);
@@ -87,7 +130,10 @@ namespace Kage
             // the same draw as ever, a step back instead of the cut, and the seal from above
             Rule("a step late, from above", StyleResponse.String(StyleStep.Walk(-1, 7), StyleStep.Press(Btn.P, -1)))
                 .Within(0.7f, 1.5f).KageAirborne(false).When(Delivery).Chance(0.35f).Cooldown(170);
-            Rule("make room to throw", StyleResponse.StepOut(14)).Within(0f, 2.2f).When(Delivery).Chance(0.7f).Cooldown(40);
+            Rule("make room to throw", StyleResponse.StepOut(14)).Within(0f, 2.2f).When(Delivery).Chance(0.7f).Cooldown(90);
+            Rule("dart in and knock", StyleResponse.String(StyleStep.Press(Btn.S, 1), StyleStep.Ability(TsugumiAbilities.KnockTwiceId)))
+                .Within(1.1f, 2.4f).KageAirborne(false).When(v => Delivery(v) && Ready(v, TsugumiAbilities.KnockTwiceId)).Chance(0.5f).Cooldown(150);
+            Rule("airmail", FromAbove).Within(1.6f, 2.7f).KageAirborne(false).When(Delivery).AtOwnRisk().Chance(0.15f).Cooldown(420);
             Rule("in and out of throwing distance", StyleResponse.String(StyleStep.Walk(1, 9), StyleStep.Walk(-1, 11))).Within(2.2f, FanReach).When(Delivery).Cooldown(90);
 
             // Return to Sender
@@ -104,6 +150,9 @@ namespace Kage
             Rule("stoop from a step away", StyleResponse.Move(Btn.P, fwd: -1)).Within(1.0f, 2.6f).KageAirborne(false).When(Sender).Chance(0.35f).Cooldown(190);
             Rule("knee and knives", StyleResponse.String(StyleStep.Press(Btn.K), StyleStep.Press(Btn.S)))
                 .Within(1.0f, 2.5f).KageAirborne(false).When(Sender).Chance(0.55f).Cooldown(100);
+            Rule("a falling post", FromAbove).Within(1.6f, 2.7f).KageAirborne(false).When(Sender).AtOwnRisk().Chance(0.15f).Cooldown(420);
+            Rule("knee, and the small print", StyleResponse.String(StyleStep.Press(Btn.K), StyleStep.Ability(TsugumiAbilities.SmallPrintId)))
+                .Within(1.0f, 2.5f).KageAirborne(false).When(v => Sender(v) && Ready(v, TsugumiAbilities.SmallPrintId)).Chance(0.4f).Cooldown(170);
             Rule("face and floor", StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.S, dy: -1)))
                 .Within(0f, 1.5f).KageAirborne(false).When(Sender).Chance(0.5f).Cooldown(100);
             Rule("floor and knee", StyleResponse.String(StyleStep.Press(Btn.K, dy: -1), StyleStep.Press(Btn.K)))
@@ -130,6 +179,9 @@ namespace Kage
         static bool Missed(StyleView v, int left) =>
             v.Kage.IsAttacking && v.Kage.move.hits.Count > 0 && !v.Kage.MoveConnected &&
             v.Kage.moveFrame > Fighter.LastActiveFrame(v.Kage.move) && v.Kage.TicksUntil(v.Kage.move.total) >= left;
+
+        /// <summary>It could start now. A string that ends in one is not begun without it.</summary>
+        static bool Ready(StyleView v, string id) => AIInputSource.SlotOf(v.Self, id) is var slot and > 0 && v.Self.AbilityReady(slot);
 
         /// <summary>The ability's own situation (<see cref="AbilityDef.when"/>), which a rule does not ask by itself.</summary>
         static bool AbilityHolds(StyleView v, string id) => AbilityCatalog.Get(id)?.when?.Invoke(v.Self, v.Kage) != false;

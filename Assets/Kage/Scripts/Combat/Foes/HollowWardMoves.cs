@@ -27,6 +27,10 @@ namespace Kage
     {
         public readonly MoveDef knock, bolt, reach, sill, hinge, latch, crossbar, lintel, shut, refuse, gate, wheel;
 
+        /// <summary>Chest to chest (<see cref="CloseString"/>): the shaft shoved into his chest and the sill under him; or the short end, the shaft, and the long end from above.</summary>
+        public readonly MoveDef threshold, doorJamb;
+        public const string Threshold = "ward.threshold", DoorJamb = "ward.doorJamb", ShoveId = "ward.crossbar";
+
         /// <summary>Metres: nearer than this the point is past him, and P and S play the Lifted Latch.</summary>
         public const float Inside = 0.95f;
 
@@ -213,7 +217,12 @@ namespace Kage
 
             knock.chain[Btn.S] = bolt;
             bolt.chain[Btn.S] = sill;
+
+            threshold = CloseString.Make(Threshold, "Over the Threshold", 86, new(crossbar, 18, 3, .22f), new(sill, 42, 7, .14f));
+            doorJamb = CloseString.Make(DoorJamb, "Door Jamb", 100, new(latch, 17, 3, .18f), new(crossbar, 38, 3, .16f), new(latch, 67, 7, .06f, window: 1));
         }
+
+        public override MoveDef Ability(string abilityId) => abilityId == ShoveId ? crossbar : CloseString.Find(abilityId, threshold, doorJamb);
 
         /// <summary>Kage is on the ground and past the point.</summary>
         static bool PastThePoint(Fighter self)

@@ -119,16 +119,18 @@ namespace Kage.Tests
         /// </summary>
         const int OpeningFrames = 240;
 
-        (float distance, int kunai, int landed, float closest) Keeping(string foeId, int seed)
+        (float distance, int kunai, int landed, float closest, float away) Keeping(string foeId, int seed)
         {
             var d = Fight(foeId, new StandStill(), seed, kageX: -1.5f, foeX: -0.2f);
             float closest = 99f;
+            int armed = 0, away = 0;
             var trace = new System.Text.StringBuilder();
             for (int i = 0; i < RangeFrames; i++)
             {
                 d.loop.StepHeadless();
                 d.foe.health = d.foe.maxHealth;
-                if (i >= OpeningFrames && d.foe.KunaiCount > 0) closest = Mathf.Min(closest, Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x));
+                if (i >= OpeningFrames && d.foe.KunaiCount > 0) { armed++; if (Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x) >= 2.3f) away++; }
+                if (i >= OpeningFrames) closest = Mathf.Min(closest, Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x));
                 if (i % 45 == 0) trace.Append($" {i}:{Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x):0.0}/{d.foe.state}/{d.kage.state}/{d.foe.KunaiCount}");
             }
             Debug.Log($"[trace {foeId} {seed}]{trace} kageHp={d.kage.health:0.0} events={string.Join(",", d.log.All.Where(e => e.Source == d.foe && e.Type == CombatEventType.MoveStarted).Select(e => e.MoveId).Distinct())}");
@@ -137,14 +139,14 @@ namespace Kage.Tests
             int landed = d.log.All.Count(e => e.Type == CombatEventType.Hit && e.Source == d.foe && e.Target == d.kage);
             float dist = Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x);
             d.log.Dispose();
-            return (dist, kunai, landed, closest);
+            return (dist, kunai, landed, closest, away / Mathf.Max(1f, armed));
         }
 
         [Test]
         public void TheMimicHoldsItsRangeAndThrowsKunaiWhereAShadeClosesAndNeverDoes()
         {
             int mimicKunai = 0, shadeKunai = 0, landed = 0;
-            float mimicFar = 99f, shadeFar = 0f;
+            float mimicFar = 99f, mimicAway = 0f, shadeFar = 0f;
             foreach (int seed in new[] { 159, 160, 161 })
             {
                 var m = Keeping("hollow_mimic", seed);
@@ -152,12 +154,16 @@ namespace Kage.Tests
                 Debug.Log($"[mimic/shade] seed {seed}: mimic stands {m.distance:0.00} m off (closest {m.closest:0.00}), threw {m.kunai} kunai, {m.landed} landed; shade stands {s.distance:0.00} m off, threw {s.kunai}");
                 mimicKunai += m.kunai; shadeKunai += s.kunai; landed += m.landed;
                 mimicFar = Mathf.Min(mimicFar, m.closest);
+                mimicAway += m.away / 3f;
                 shadeFar = Mathf.Max(shadeFar, s.closest);
             }
             Assert.Greater(mimicKunai, 0, "the Mimic throws kunai");
             Assert.AreEqual(0, shadeKunai, "a Shade never does");
             Assert.Greater(landed, 0, "a thrown kunai reaches Kage");
-            Assert.GreaterOrEqual(mimicFar, 2.3f, "after its opening steps, while it has kunai left, the Mimic never stands closer than its range (the ranged profile's 3.7 m less its back-off); with none left it fights like any ranged foe");
+            // The owner, 2026-12-29: "Add more close-range combat mechanics". Until then it never stood closer than its range while it had kunai left; now it lives out there and comes in now and then.
+            // The fight begins with a metre and a bit between them: there it uses its hands first (Ring and Ankle, No Room) and then goes back to throw.
+            Assert.GreaterOrEqual(mimicAway, .4f, "after its opening steps, while it has kunai left, the Mimic keeps its range (the ranged profile's 3.7 m less its back-off) for most of the time");
+            Assert.LessOrEqual(mimicFar, 1.5f, "and comes in to fight now and then");
             Assert.Less(shadeFar, 2.3f, "a Shade closes in on the same Kage");
         }
 

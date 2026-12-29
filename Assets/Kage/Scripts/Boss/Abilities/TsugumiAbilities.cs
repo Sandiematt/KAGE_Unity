@@ -9,10 +9,10 @@ namespace Kage
     /// <summary>
     /// Tsugumi's abilities (SAN-163; two fights in two stances since the sprites of Act II, docs/act2-sprite-moves/tsugumi.md).
     /// <list type="bullet">
-    /// <item><b>Delivery</b>: Courier's Fan, Courier Step, Dash Cut, Rising Knife, Backstep Toss, Undelivered (a counter), Cold Call (chest to chest) and her
+    /// <item><b>Delivery</b>: Courier's Fan, Courier Step, Dash Cut, Rising Knife, Backstep Toss, Undelivered (a counter), Cold Call, Knock Twice, Signed For and Door Shut (chest to chest) and her
     /// shove, Returned Unopened.</item>
     /// <item><b>Return to Sender</b>: the lunge of that name, Glass Scissor, Homing Knee (her Rising Knife), Return Post (knives that come back), Overflight
-    /// (over his head and into his back), Express (chest to chest), False Address (a counter), her shove, Wingbeat, and her ultimate, Dead Letters.</item>
+    /// (over his head and into his back), Express, Postage Due, Small Print and Home Address (chest to chest), False Address (a counter), her shove, Wingbeat, and her ultimate, Dead Letters.</item>
     /// </list>
     /// Tells and blows play on the ordinary move timeline. The frames are written for the speed the ladder plays them at. Her normal moves and what the two
     /// share are in <see cref="TsugumiMoves"/>. Every cue goes to <see cref="Vfx.TsugumiCue"/>.
@@ -28,6 +28,9 @@ namespace Kage
         public const string ReturnPostId = "tsugumi.returnPost", OverflightId = "tsugumi.overflight", ExpressId = "tsugumi.express", FalseAddressId = "tsugumi.falseAddress";
         /// <summary>Her shove in Return to Sender: the folded mantle bursts open in his face.</summary>
         public const string WingbeatId = "tsugumi.wingbeat";
+        /// <summary>Chest to chest, three more in each phase (<see cref="TsugumiInside"/>): Delivery's, then Return to Sender's.</summary>
+        public const string KnockTwiceId = "tsugumi.knockTwice", SignedForId = "tsugumi.signedFor", DoorShutId = "tsugumi.doorShut",
+            PostageDueId = "tsugumi.postageDue", SmallPrintId = "tsugumi.smallPrint", HomeAddressId = "tsugumi.homeAddress";
         /// <summary>Her ultimate.</summary>
         public const string DeadLettersId = "tsugumi.deadLetters";
 
@@ -72,14 +75,15 @@ namespace Kage
 
         // ---- what each phase has ----
         /// <summary>Delivery.</summary>
-        public static readonly string[] DeliveryIds = { StepId, FanId, DashCutId, RisingKnifeId, BackstepTossId, UndeliveredId, ColdCallId, ReturnedId };
+        public static readonly string[] DeliveryIds = { StepId, FanId, DashCutId, RisingKnifeId, BackstepTossId, UndeliveredId, ColdCallId, KnockTwiceId, SignedForId, DoorShutId, ReturnedId };
         /// <summary>Return to Sender. Only <see cref="RisingKnifeId"/> is in both, and there it is another move (Homing Knee).</summary>
-        public static readonly string[] SenderIds = { LungeId, GlassScissorId, RisingKnifeId, ReturnPostId, OverflightId, ExpressId, FalseAddressId, WingbeatId, DeadLettersId };
+        public static readonly string[] SenderIds = { LungeId, GlassScissorId, RisingKnifeId, ReturnPostId, OverflightId, ExpressId, PostageDueId, SmallPrintId, HomeAddressId, FalseAddressId, WingbeatId, DeadLettersId };
         /// <summary>All ability ids registered on Tsugumi's character definition besides the two JS ones (<see cref="StepId"/>, <see cref="LungeId"/>).</summary>
         public static readonly string[] AllExtraIds =
         {
             FanId, DashCutId, RisingKnifeId, BackstepTossId, ReturnedId, GlassScissorId,
             UndeliveredId, ColdCallId, ReturnPostId, OverflightId, ExpressId, FalseAddressId, WingbeatId, DeadLettersId,
+            KnockTwiceId, SignedForId, DoorShutId, PostageDueId, SmallPrintId, HomeAddressId,
         };
 
         // ---- the moves other code asks for by name, and the ones only a step or a link starts ----
@@ -152,6 +156,7 @@ namespace Kage
             Reg(FalseAddressId, FalseAddress(), 11.0, 0f, 1.8f, 0.4f, Swinging);
             PushAway.Reg(WingbeatId, Wingbeat(), 1.35f);
             BuildDeadLetters();
+            TsugumiInside.Register();
             var letters = Reg(DeadLettersId, DeadLetters, 55.0, 0.8f, 5.0f, 0.55f, MayFly);
             letters.weight = 2f;
             Unsealed = Unseal().Then(AbilityCatalog.Get(LungeId).move);
@@ -162,7 +167,6 @@ namespace Kage
             t.Chain(DashCutId, BackstepTossId);
             t.Chain(StepId, FanId, BackstepTossId);
             t.Chain(BackstepTossId, FanId, DashCutId);
-            t.Chain(ColdCallId, FanId, BackstepTossId);
             // Return to Sender: Round Trip first. The knives go past him and she comes after them, so that he has her in front of him as they come home behind him.
             // One guard stops both. Had she flown over him she would catch them before they reach him.
             t.Chain(ReturnPostId, LungeId, GlassScissorId);
@@ -170,7 +174,7 @@ namespace Kage
             t.Chain(LungeId, GlassScissorId, OverflightId);
             t.Chain(GlassScissorId, OverflightId, ReturnPostId);
             t.Chain(OverflightId, GlassScissorId, LungeId);
-            t.Chain(ExpressId, OverflightId, GlassScissorId);
+            TsugumiInside.Strings();
             _registered = true;
         }
 
@@ -425,7 +429,7 @@ namespace Kage
         static Pose Burst() => T().Hip(0.16f, -0.18f, -12f).Chest(-22f).Head(16f).Feet(0.48f, -0.32f).HandN(0.76f, 0.94f).BladeN(-150f).HandF(0.78f, 1.00f).Blade(150f);
 
         /// <summary>Wingbeat, her shove once she is the Sender: the mantle shuts round her, and bursts open with both forearms behind it.</summary>
-        static MoveDef Wingbeat() => PushAway.Blow(new MoveDef(WingbeatId, "Wingbeat", 53)
+        internal static MoveDef Wingbeat() => PushAway.Blow(new MoveDef(WingbeatId, "Wingbeat", 53)
             .Key(7, Folded(), Ease.OutQuad).Key(16, Folded())
             .Key(19, Burst(), Ease.OutExpo).Key(30, Burst())
             .Key(53, Sender(), Ease.InOutQuad)

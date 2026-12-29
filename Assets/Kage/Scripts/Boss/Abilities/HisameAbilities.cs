@@ -31,7 +31,7 @@ namespace Kage
         static MoveDef RainLiftMove, ThunderFoldMove;
 
         public static readonly string[] ExtraIds = { KasumiMaiId, RainGustId, InazumaStepId, PartingFanId, RainScissorsId, RainLiftId, ThunderFoldId, SquallId,
-            CloseQuarters.Patter, CloseQuarters.EavesElbow };
+            CloseQuarters.Patter, CloseQuarters.EavesElbow, CloseQuarters.GutterKnee, CloseQuarters.FlashFlood, CloseQuarters.Eddy, CloseQuarters.PassingShower, CloseQuarters.Cloudburst };
         /// <summary>Her shove (<see cref="PushAway"/>): both fans gathered shut, pushed into him and snapped open.</summary>
         public const string SquallId = "hisame.squall";
         static MoveDef SquallMove;
@@ -106,18 +106,19 @@ namespace Kage
             var kocho = Def(KochoId, Kocho(scale), roleWindupBaked: true);
             // one evasion at a time (CharacterDef.evadeLimit)
             kocho.when = (self, kage) => Chased(self, kage) && self.input is not AIInputSource { MayEvade: false };
-            kocho.weight = 4f;     // he seldom chases her: when he does, this is her answer
+            kocho.weight = 10f;    // he seldom chases her: when he does, this is her answer, also among the many she has in Downpour
             AbilityCatalog.Register(kocho);
             AbilityCatalog.Register(Def(SmokeBombId, SmokeBomb()));
 
             BuildMartialKit();
-            Reg(KasumiMaiId, KasumiMaiMove, 5.2f, 0.4f, 2.0f, 0.45f);
+            // the ones with wide fans are for a step away: chest to chest she has other things (CloseQuarters)
+            Reg(KasumiMaiId, KasumiMaiMove, 5.2f, 0.9f, 2.0f, 0.45f);
             Reg(RainGustId, RainGustMove, 6.0f, 2.0f, 5.8f, 0.45f);
             Reg(InazumaStepId, InazumaStepMove, 7.0f, 1.1f, 2.2f, 0.45f);
             Reg(PartingFanId, PartingFanMove, 5.6f, 0.3f, 1.55f, 0.4f);
-            Reg(RainScissorsId, RainScissorsMove, 6.8f, 0.4f, 1.8f, 0.42f);
+            Reg(RainScissorsId, RainScissorsMove, 6.8f, 0.85f, 1.8f, 0.42f);
             Reg(RainLiftId, RainLiftMove, 5.4f, 0.3f, 1.45f, 0.4f);
-            Reg(ThunderFoldId, ThunderFoldMove, 7.2f, 0.4f, 1.5f, 0.42f);
+            Reg(ThunderFoldId, ThunderFoldMove, 7.2f, 0.85f, 1.5f, 0.42f);
             PushAway.Reg(SquallId, SquallMove, 1.3f);
             CloseQuarters.RegisterHisame();
             Patterns();
@@ -132,7 +133,7 @@ namespace Kage
         {
             var t = SubBossTier.Hisame;
             t.Chain(RainGustId, InazumaStepId, LightningCutId);
-            t.Chain(LightningCutId, KasumiMaiId, SmokeBombId);
+            t.Chain(LightningCutId, CloseQuarters.EavesElbow, KasumiMaiId, SmokeBombId);
             t.Chain(KasumiMaiId, RainGustId, InazumaStepId);
             t.Chain(SmokeBombId, LightningCutId, InazumaStepId);
             t.Chain(InazumaStepId, RainScissorsId, KasumiMaiId, RainGustId);

@@ -25,9 +25,9 @@ namespace Kage
     /// <summary>What the big preview on the screen shows.</summary>
     public enum ArmoryPreview
     {
-        /// <summary>The JS illustration of the selected blade, slowly turning in front of the sun with the faint warrior behind it (Weapons tab).</summary>
+        /// <summary>Weapon illustration alone (retired; the Weapons tab now shows the live sprite Kage holding the blade with the illustration behind him).</summary>
         Illustration,
-        /// <summary>A live Kage wearing the selection (Hairstyle and Armor tabs).</summary>
+        /// <summary>A live sprite Kage wearing the selection (all Armory tabs; the Weapons tab also displays <see cref="ArmoryView.PreviewKey"/> behind him).</summary>
         LiveKage,
     }
 
@@ -232,7 +232,7 @@ namespace Kage
                 LevelText = owned > 0 ? owned + " / " + max : "Not owned",
                 Locked = GameRules.IsLocked(save, kind, id),
                 Kanji = ArmoryText.Kanji(tab, id),
-                Preview = tab == ArmoryTab.Weapons ? ArmoryPreview.Illustration : ArmoryPreview.LiveKage,
+                Preview = ArmoryPreview.LiveKage,
                 PreviewKey = tab == ArmoryTab.Weapons ? GearArt.PreviewKey(id) : null,
             };
             string tierLabel = GameRules.TierLabel(kind, id, lv1);

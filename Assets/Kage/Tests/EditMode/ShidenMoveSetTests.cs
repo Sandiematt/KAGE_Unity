@@ -66,7 +66,7 @@ namespace Kage.Tests
         // ---------------------------------------------------------------------------------------------- the whole spear
         /// <summary>
         /// Every blow that isn't meant for the air, from touching distance to the edge of his reach: with the point out there, with the shaft, his knee
-        /// or his boot inside it. His close-range attacks are begun no further out than CloseQuarters.Far, and CloseQuartersTests holds them to that. Kage stands, or he reels from a blow and is bent over, which let a thrust pass over his back.
+        /// or his boot inside it. His close-range attacks are begun no further out than CloseQuarters.Far, and CloseQuartersTests holds them, and his answer to a spent string, to that. Kage stands, or he reels from a blow and is bent over, which let a thrust pass over his back.
         /// </summary>
         [TestCase(false)]
         [TestCase(true)]
@@ -74,7 +74,7 @@ namespace Kage.Tests
         {
             Fight(2f);
             var set = Set;
-            var blows = new[] { set.centre, set.lunge, set.fang, set.reap, set.fell }.Concat(CharacterCatalog.Get(Shiden.Id).abilities.Where(a => !AbilityCatalog.Get(a).pushAway && !AbilityCatalog.Get(a).inside).Select(Ability).Where(m => m.hits.Count > 0))
+            var blows = new[] { set.centre, set.lunge, set.fang, set.reap, set.fell }.Concat(CharacterCatalog.Get(Shiden.Id).abilities.Where(a => !AbilityCatalog.Get(a).pushAway && !AbilityCatalog.Get(a).inside && !CloseQuarters.Answers.Contains(a)).Select(Ability).Where(m => m.hits.Count > 0))
                 .Append(Ability(ShidenAbilities.BraceId).braceAnswer).Append(Ability(ShidenAbilities.VanguardGuardId).counterAnswer).ToList();
             if (!reeling) blows.Add(set.probe);        // a probe at his face goes over a bent back
             var missed = new List<string>();
@@ -254,7 +254,8 @@ namespace Kage.Tests
         {
             var phases = BossCatalog.Get(Shiden.Id).phases;
             CollectionAssert.AreEquivalent(new[] { ShidenAbilities.YieldingPointId }, phases[0].abilities.Except(phases[1].abilities));
-            CollectionAssert.AreEquivalent(new[] { ShidenAbilities.VanguardGuardId, ShidenAbilities.RaijinLanceId, ShidenAbilities.StormFurrowId, ShidenAbilities.ForkedBoltId, ShidenAbilities.VaultId },
+            CollectionAssert.AreEquivalent(new[] { ShidenAbilities.VanguardGuardId, ShidenAbilities.RaijinLanceId, ShidenAbilities.StormFurrowId, ShidenAbilities.ForkedBoltId, ShidenAbilities.VaultId,
+                CloseQuarters.LastDrill },         // his longest string at arm's length (the owner's order of 2026-12-29)
                 phases[1].abilities.Except(phases[0].abilities));
         }
 

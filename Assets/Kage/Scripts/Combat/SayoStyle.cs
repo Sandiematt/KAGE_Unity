@@ -23,6 +23,8 @@ namespace Kage
         public override bool ReactDuringFootwork => true;
 
         int previousBeat;
+        ActTwoTempo _tempo;
+        bool Late(StyleView v, int frames) => ActTwoTempo.Late(ref _tempo, v, frames);
 
         public SayoStyle()
         {
@@ -35,6 +37,23 @@ namespace Kage
             First("dash into the miss", Art(SayoAbilities.Dash), Missed).Within(1.5f, 2.9f).Chance(0.12f).Cooldown(90).EveryFrame();
             Then("pierce the miss", Art(SayoAbilities.QuietPierce), Missed).Within(1.4f, 3.0f).Chance(0.14f).Cooldown(90).EveryFrame();
 
+            // ---------------------------------------------------------------- chest to chest (SayoInside), and never a hole in it
+            First("his string is spent: his wrist", Art(SayoAbilities.WristTrap), ActTwoTempo.Guarded).Within(0f, 1.15f).Chance(0.2f).Cooldown(90).EveryFrame();
+            First("crowded: the grip, and out", StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.K, -1)), ActTwoTempo.Crowds).AtOwnRisk()
+                .Within(0f, 1.05f).OwnCornered(false).Chance(0.06f).Cooldown(220).EveryFrame();
+            First("too long: a low courtesy", Art(SayoAbilities.LowCourtesy), v => Late(v, 65)).AtOwnRisk().Within(0f, 1.1f).Chance(0.35f).Cooldown(60).EveryFrame();
+            First("too long: his wrist", Art(SayoAbilities.WristTrap), v => Late(v, 65)).AtOwnRisk().Within(0f, 1.1f).Chance(0.5f).Cooldown(60).EveryFrame();
+            First("too long: the lesson", Art(SayoAbilities.SheathedLesson), v => Late(v, 65)).AtOwnRisk().Within(0f, 1.1f).Cooldown(60).EveryFrame();
+            First("too long: a draw", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.S)), v => Late(v, 72)).AtOwnRisk().Within(0f, 1.4f).Cooldown(60).EveryFrame();
+            First("too long: up to him and the draw", StyleResponse.String(StyleStep.Walk(1, 8), StyleStep.Press(Btn.S, 1)), v => Late(v, 65)).AtOwnRisk().Within(1.4f, 3.0f).Cooldown(60).EveryFrame();
+
+            Then("his string is spent: turned wrist", Art(SayoAbilities.TurnedWrist), ActTwoTempo.Guarded).Within(0f, 1.15f).Chance(0.25f).Cooldown(80).EveryFrame();
+            Then("crowded: the long knock", Art(SayoAbilities.LongKnock), ActTwoTempo.Crowds).AtOwnRisk().Within(0f, 1.05f).Chance(0.07f).Cooldown(180).EveryFrame();
+            Then("too long: under and over", Art(SayoAbilities.UnderAndOver), v => Late(v, 42)).AtOwnRisk().Within(0f, 1.1f).Chance(0.5f).Cooldown(50).EveryFrame();
+            Then("too long: turned wrist", Art(SayoAbilities.TurnedWrist), v => Late(v, 42)).AtOwnRisk().Within(0f, 1.1f).Cooldown(50).EveryFrame();
+            Then("too long: cut and hook", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.K)), v => Late(v, 48)).AtOwnRisk().Within(0f, 1.4f).Cooldown(50).EveryFrame();
+            Then("too long: the pierce", StyleResponse.Move(Btn.S, fwd: 1), v => Late(v, 42)).AtOwnRisk().Within(1.2f, 3.0f).Cooldown(50).EveryFrame();
+
             // ---------------------------------------------------------------- either phase
             Rule("give ground", StyleResponse.StepOut(24)).Within(0f, 1.55f).OwnPostureAtLeast(0.65f).When(Up).Chance(0.5f).Cooldown(120);
 
@@ -46,6 +65,8 @@ namespace Kage
         {
             // a held guard: under it, round it, or through it
             First("clinch", StyleResponse.Move(Btn.P, fwd: 1), v => v.Kage.CanBeThrown).Within(0f, 0.84f).KageGuarding().Chance(0.6f).Cooldown(130);
+            // the grip in his ribs brings his guard down to it, and the scabbard goes round his neck
+            First("the grip, and round his neck", StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.P, 1)), v => v.Kage.CanBeThrown).Within(0f, 0.84f).KageGuarding().Chance(0.4f).Cooldown(210);
             First("overhead", Art(SayoAbilities.Overhead)).Within(0f, 1.6f).KageGuarding().Chance(0.5f);
             First("mist sweep at the guard", Art(SayoAbilities.MistSweep)).Within(0.4f, 2.0f).KageGuarding().Chance(0.6f).Cooldown(95);
             First("slow hand bait", Art(SayoAbilities.Slow)).Within(0.4f, 1.65f).KageGuarding().Chance(0.55f).Cooldown(110);
@@ -71,6 +92,7 @@ namespace Kage
             First("first draw and low", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.S))).Within(0f, 1.35f).Chance(0.38f).Cooldown(80);
             First("slow hand", Art(SayoAbilities.Slow)).Within(0.4f, 1.4f).Chance(0.3f).Cooldown(160);
             First("grip and draw", StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.S))).Within(0f, 1.2f).Chance(0.3f).Cooldown(95);
+            First("walk up, and the lesson", StyleResponse.String(StyleStep.Walk(1, 7), StyleStep.Ability(SayoAbilities.SheathedLesson))).Within(1.1f, 1.6f).Chance(0.3f).Cooldown(170);
             First("low out of the pause", Art(SayoAbilities.MistSweep)).Within(0.8f, 1.35f).Chance(0.25f).Cooldown(170);
             First("half fang in reach", Art(SayoAbilities.Fang)).Within(0.9f, 1.35f).Chance(0.2f).Cooldown(230);
             First("a step to draw him", StyleResponse.String(StyleStep.Walk(-1, 14), StyleStep.Ability(SayoAbilities.Fang)), v => !v.OwnCornered).Within(0f, 1.3f).Chance(0.22f).Cooldown(190);

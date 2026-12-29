@@ -39,15 +39,16 @@ namespace Kage.Tests
             Assert.IsFalse(boss.phases[0].berserk);
             // since SAN-214 the phases share nothing but the answer to a jump (docs/act2-sprite-moves/tsugumi.md)
             CollectionAssert.AreEquivalent(new[] { "courierStep", "tsugumiFan", "tsugumi.dashCut", "tsugumi.risingKnife", "tsugumi.backstepToss", "tsugumi.undelivered",
-                "tsugumi.coldCall", "tsugumi.returned" }, boss.phases[0].abilities);
+                "tsugumi.coldCall", "tsugumi.knockTwice", "tsugumi.signedFor", "tsugumi.doorShut",          // the three behind Cold Call: the owner, 2026-12-29
+                "tsugumi.returned" }, boss.phases[0].abilities);
             Assert.AreEqual("Return to Sender", boss.phases[1].name);
             Assert.AreEqual(0.5f, boss.phases[1].at);
             Assert.IsTrue(boss.phases[1].berserk);
             CollectionAssert.AreEquivalent(new[] { "lunge", "tsugumi.glassScissor", "tsugumi.risingKnife", "tsugumi.returnPost", "tsugumi.overflight", "tsugumi.express",
-                "tsugumi.falseAddress", "tsugumi.wingbeat", "tsugumi.deadLetters" }, boss.phases[1].abilities);
+                "tsugumi.postageDue", "tsugumi.smallPrint", "tsugumi.homeAddress", "tsugumi.falseAddress", "tsugumi.wingbeat", "tsugumi.deadLetters" }, boss.phases[1].abilities);
             CollectionAssert.AreEqual(new[] { "courierStep", "lunge", "tsugumiFan", "tsugumi.dashCut", "tsugumi.risingKnife", "tsugumi.backstepToss", "tsugumi.returned", "tsugumi.glassScissor",
-                "tsugumi.undelivered", "tsugumi.coldCall", "tsugumi.returnPost", "tsugumi.overflight", "tsugumi.express", "tsugumi.falseAddress", "tsugumi.wingbeat", "tsugumi.deadLetters" },
-                d.abilities);
+                "tsugumi.undelivered", "tsugumi.coldCall", "tsugumi.returnPost", "tsugumi.overflight", "tsugumi.express", "tsugumi.falseAddress", "tsugumi.wingbeat", "tsugumi.deadLetters",
+                "tsugumi.knockTwice", "tsugumi.signedFor", "tsugumi.doorShut", "tsugumi.postageDue", "tsugumi.smallPrint", "tsugumi.homeAddress" }, d.abilities);
             CollectionAssert.AreEquivalent(d.abilities, boss.phases[0].abilities.Union(boss.phases[1].abilities));
             Assert.AreSame(TsugumiAbilities.Unsealed, boss.phases[1].enterMove, "she shows the change first");
             Assert.AreSame(AbilityCatalog.Get("lunge").move, boss.phases[1].enterMove.then, "and the lunge the phase is named for follows it");
@@ -59,11 +60,9 @@ namespace Kage.Tests
                 var move = AbilityCatalog.Get(id)?.move;
                 Assert.IsNotNull(move, id);
                 Assert.IsNotEmpty(move.cues);
-                foreach (var cue in move.cues)
-                {
-                    Assert.IsTrue(EffectCues.IsRegistered(cue.cue), cue.cue);
-                    Assert.IsFalse(cue.sound, cue.cue);
-                }
+                foreach (var cue in move.cues) Assert.IsTrue(EffectCues.IsRegistered(cue.cue), cue.cue);
+                // accents are heard (MoveDef.Accent, SAN-214) and leave the shared warning of a blow in place; a cue that took its place would not
+                Assert.IsFalse(move.HasAuthoredTell, id);
             }
             var fan = AbilityCatalog.Get("tsugumiFan").move;
             Assert.IsNotNull(fan.projectile);

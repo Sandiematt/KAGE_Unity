@@ -1,8 +1,14 @@
-"""Yami Armor: a shadow-runner's plates. Every one ends in a blade point that is swept back, and the points come in pairs beside the two scarf tails."""
+"""Yami Armor: a shadow-runner's plates. Every one ends in a blade point that is swept back, and the points come in pairs beside the two scarf tails.
+
+A whole outfit (Gear.undress): a runner's skin of near-black indigo from neck to boot, a low belt with one line of light, long shards on the outside of the
+thighs, blades up the shins, split-toed boots. The scarf is dusk blue.
+"""
 from gearkit import *
+import outfit as wear
 
 PAINT = dict(slate='#483b6e', slatelit='#5d4d8c', slatedeep='#251e3b', gun='#3e475f', gunlit='#56627f', gundeep='#262c3d',
-             under='#15111f', violet='#a86bff', ray='#c9a6ff', coat='#33294f', coatlit='#483b6e', lining='#371563')
+             under='#15111f', violet='#a86bff', ray='#c9a6ff', coat='#33294f', coatlit='#483b6e', lining='#371563',
+             silk='#7c8cc9', silkmid='#4b5a98', silkshade='#2b3463', silkdeep='#161b38', skin='#1a1a2a', skinlit='#30344e', boot='#2c3046')
 
 # His right side in the bind pose: the line of each limb, and the way out from it. Ahead is -Y.
 UPARM, OUTARM = V((.6,0,.8)), V((-.8,0,.6))
@@ -183,8 +189,29 @@ def tail(g, name, chains, paints, hem, **move):
                     ('violet!',[(.87,.02),(1,.02),(1,rear*.6),(1,rear),(.86,rear*.62)],.3)],**move)
 
 
+def dress(g):
+    wear.trunk(g,'Skin',[(-5,0),(-1,0),(3,0),(7,0),(11,-.4),(15,-.4),(18,0),(20.4,0),(22.4,0)],lambda i,j: 'skinlit' if j in (3,) else 'skin')
+    wear.arm(g,'Sleeve',[(-.12,2.2,2.2),(.05,2.9,2.9),(.6,2.8,2.8),(1,2.5,2.5),(1.35,2.3,2.3),(1.86,1.8,1.8)],lambda i,j: 'skinlit' if j==5 else 'skin')
+    wear.leg(g,'Hose',[(0,5.0,5.1,4.2),(.2,5.1,5.3,4.2),(.55,4.4,4.6,3.8),(1,3.5,3.4,3.3),(1.28,2.8,3.4,3.0),(1.6,2.5,2.8,2.6),(1.94,2.2,2.3,2.2)],
+             lambda i,j: 'skinlit' if j==2 else 'under' if j in (6,7) else 'skin')
+    wear.belt(g,'Belt',[(4.2,.1),(3.9,.8),(2.6,.95),(2.2,.8),(1.5,.8),(-.8,.9),(-1.1,.1)],['gunlit^','gun','violet!','gundeep','gun','gundeep'])
+    thigh = lambda t: (mix(5.4,4.1,wear.clamp(t)),)*2+(mix(4.3,3.5,wear.clamp(t)),)
+    shin = lambda t: (mix(3.7,2.8,wear.clamp((t-1.2)/.7)),)*2+(mix(3.5,2.7,wear.clamp((t-1.2)/.7)),)
+    lit = lambda du,dv: 'gunlit^' if dv<.1 else 'gundeep'
+    # A shard on the thigh whose point sweeps back, a smaller one behind it.
+    wear.leg_plate(g,'Shard',[(-3.4,.10),(1.8,.06),(3.6,.22),(3.0,.44),(4.6,.80),(.6,.62),(-2.6,.36)],thigh,a=radians(62),thick=1.0,lift=.7,paint='gun',bevel=.7,edge=lit,side='under')
+    wear.leg_plate(g,'Shard line',[(-3.0,.155),(1.7,.12),(1.7,.155),(-2.7,.205)],thigh,a=radians(62),thick=.2,lift=1.75,line=0,paint='violet!')
+    wear.leg_plate(g,'Shard back',[(-2.8,.08),(2.6,.12),(2.9,.36),(4.2,.62),(.4,.50),(-2.4,.30)],thigh,a=radians(140),thick=.9,lift=.4,paint='slate',bevel=.6,edge=lambda du,dv: 'slatelit^' if dv<.1 else 'slatedeep',side='under')
+    wear.knees(g,'Knee',[(0,5.4),(2.3,2.6),(2.7,-.6),(0,-5.2),(-2.7,-.6),(-2.3,2.6)],3.6,thick=1.2,paint='gun',bevel=.8,edge=lambda du,dv: 'gunlit^' if dv>-.2 else 'gundeep',side='under')
+    wear.leg_plate(g,'Shin blade',[(0,1.14),(1.7,1.30),(1.9,1.50),(1.1,1.90),(-1.1,1.90),(-1.9,1.50),(-1.7,1.30)],shin,a=radians(16),thick=1.0,lift=.45,paint='gun',bevel=.7,edge=lit,side='under')
+    wear.leg_plate(g,'Calf blade',[(-1.4,1.86),(-2.0,1.44),(.2,1.30),(4.4,1.10),(2.0,1.46),(1.5,1.86)],shin,a=radians(118),thick=.9,lift=.4,paint='slate',bevel=.6,edge=lambda du,dv: 'slatelit^' if dv<.1 else 'slatedeep',side='under')
+    wear.boots(g,'Boot',lambda i,j: 'gun' if j in (1,2) else 'gundeep','slatelit')
+
+
 def build():
     g = Gear('yami_yoroi',rim='#a86bff',paint=PAINT)
+    g.undress(scarf=('silk','silkmid','silkshade','silkdeep'),boots='boot')
+    g.stiff = True         # its lames need the joints
     g.bone('Chest',at='Spine1',turn=('Spine1','Spine2',.5))
     g.bone('Collar',at='Neck',turn=('Spine2','Head',.75))
     g.bone('SodeR',at='RightArm',turn=('Spine2','RightArm',.18))         # the cap stays on the shoulder: a raised arm goes out from under it
@@ -198,9 +225,9 @@ def build():
     lame(g,'Lame',['LameR','LameElbowR'],[(3.8,-.8,1.5),(.2,-.6,4.4),(-3.6,-1.2,4.0),(-6.9,-6.6,6.6),(-3.8,-7.8,5.4),(.2,-8.8,6.3),(4.3,-6.6,1.9)],
          [(4.4,-3.6,2.2),(.4,-4.0,6.3),(-3.8,-4.4,5.7)],('slatelit','slate','slatedeep'),(.35,.6,.6,.1),crease=True)
     kote(g)
-    suneate(g)
     for piece in [n for n in g.pieces if n.endswith(' R')]:
         g.mirror(piece)
+    dress(g)
     swing = dict(stiffness=.15,drag=.74,gravity=.05,wind=.06,lift=.34,wave=.08,waveHz=.8,leash=9,floor=True,legs=True)
     # Both blades run out to his right as they fall: that is behind him in the picture, in profile and with his chest turned to the camera. The two lines of
     # a blade stay within a millimetre and a half of each other in depth, or its contour would come through it.

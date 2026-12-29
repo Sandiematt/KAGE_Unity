@@ -237,10 +237,10 @@ namespace Kage
         }
 
         /// <summary>The distance at which a run-in (<see cref="runInBeyond"/>) stops: the profile's fighting range, a little beyond melee reach.</summary>
-        float PursueStop() => Mathf.Max(T.meleeReach + T.pursueMeleeMargin, Profiled ? PreferredRange + T.pursuePreferredMargin : 0f);
+        float PursueStop() => _comesIn > 0 ? T.insideReach - .05f : Mathf.Max(T.meleeReach + T.pursueMeleeMargin, Profiled ? PreferredRange + T.pursuePreferredMargin : 0f);
 
         /// <summary>The distance it likes to fight at: its own (<see cref="fightRange"/>), else its profile's.</summary>
-        float PreferredRange => fightRange > 0f ? fightRange : profile.preferredRange;
+        float PreferredRange => _comesIn > 0 ? T.insideReach : fightRange > 0f ? fightRange : profile.preferredRange;
 
         // ---------------------------------------------------------------- openings
 
@@ -327,10 +327,10 @@ namespace Kage
                 if (dist > t.downApproach) Enqueue(18 + N(12), 1, 0, Btn.None); else StepBack(18 + N(12), wallBehind);
                 return;
             }
-            if (TryAbility(self, dist)) return;
+            if (TryAbility(self, dist, sure: presses && Style?.UsesDelayedReads == true)) return;       // Act II's sub-bosses strike with abilities alone: they have nothing else to press on with
             if (MakeRoomForKit(self, dist, wallBehind)) return;          // a whole-kit phase spaces itself for the ability it has still to show
 
-            if (p.ranged)
+            if (KeepsOff)
             {
                 if (dist < pref - t.rangedBackOff && !wallBehind && R() < 0.6f)
                 {
@@ -341,8 +341,8 @@ namespace Kage
                 if (dist > t.shotRange && R() < p.kunaiRate && AnyShotReady(self)) { Shoot(self); return; }
             }
 
-            // A long weapon is no use close in: step back to its range before anything else.
-            if (fightRange > 0f && dist < pref - t.spacingBand && !wallBehind && R() < t.spacingChance)
+            // A long weapon is no use close in: step back to its range before anything else, unless he has waited long enough to strike from where he is.
+            if (!presses && fightRange > 0f && dist < pref - t.spacingBand && !wallBehind && R() < t.spacingChance)
             {
                 Enqueue(8 + N(8), -1, 0, Btn.None);
                 return;
@@ -373,7 +373,7 @@ namespace Kage
                     Enqueue(6, 1, 0, R() < 0.5f ? Btn.P : Btn.K);
                     Combo(); return;
                 }
-                if (p.jumpRate > 0f && dist < t.jumpInRange && R() < p.jumpRate)
+                if (p.jumpRate > 0f && !PressedLong && dist < t.jumpInRange && R() < p.jumpRate)
                 {
                     int wait = UsesPatterns ? Mathf.RoundToInt(Mathf.Lerp(t.jumpNear, t.jumpFar,
                         Mathf.InverseLerp(t.meleeReach + t.attackRangeMargin, t.jumpInRange, dist))) - 1 : 12;
@@ -384,8 +384,8 @@ namespace Kage
                 if (dist < t.lungeRange && R() < aggr * t.lungeShare) { Enqueue(2, 1, 0, Btn.S); Combo(); return; }      // the shadow step
                 _why = "walks up";
                 // a ranged foe with something to throw keeps his distance; everyone else goes to Kage
-                if ((!p.ranged || dist > pref + t.approachMargin) && CloseIn(dist)) return;
-                if (dist > pref + t.approachMargin || presses) Enqueue(8 + N(8), 1, 0, Btn.None);
+                if ((!KeepsOff || dist > pref + t.approachMargin) && CloseIn(dist)) return;
+                if (dist > pref + t.approachMargin || (presses && !KeepsOff)) Enqueue(8 + N(8), 1, 0, Btn.None);
                 else if (Eager) Shift(dist, pref, wallBehind);
                 else { _why = "holds his range"; Enqueue(10 + N(10), 0, 0, Btn.None); }
                 return;
@@ -529,7 +529,8 @@ namespace Kage
         public static int ReactiveRetryFrames => Tuning.Get<AiTuning>().reactiveRetryFrames;
         readonly System.Collections.Generic.Dictionary<string, int> _reactiveWait = new();
 
-        bool TryAbility(Fighter self, float dist)
+        /// <param name="sure">It is time for one: whatever could start now does, without its roll.</param>
+        bool TryAbility(Fighter self, float dist, bool sure = false)
         {
             var ids = self.AbilityIds;
             if (ids.Count == 0 || self.Busy) return false;
@@ -556,7 +557,7 @@ namespace Kage
             var d = AbilityCatalog.Get(ids[slot - 1]);
             bool unseen = kit && !self.AbilitySeen(d.id);
             float chance = ShowsNow(dist) && !self.AbilitySeen(d.id) ? Mathf.Max(d.chance, FirstShowing) : d.chance;
-            if (!unseen && R() >= chance * (aggressive ? T.aggressiveAbilityMul : 1f)) return false;      // one the phase has not shown is never passed over
+            if (!unseen && !sure && R() >= chance * (aggressive ? T.aggressiveAbilityMul : 1f)) return false;      // one the phase has not shown is never passed over
             _plan.Clear(); _curLeft = 0;
             Enqueue(1, 0, 0, Btn.None, ability: slot);
             _comboLeft = 0;

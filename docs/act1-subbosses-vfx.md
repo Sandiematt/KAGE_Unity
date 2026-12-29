@@ -236,12 +236,12 @@ Sub-boss I is the gentlest and sub-boss IV the hardest, and every rung is harder
 | Runs in beyond | 3.3 m | 3.0 m | 2.6 m | 2.3 m |
 | AI skill (added to the stage level) | −0.08 | 0 | +0.04 | +0.2 |
 | Attack speed P1 / P2 | 1.0 / 1.03 | 1.03 / 1.05 | 1.07 / 1.11 | 1.1 / 1.15 |
-| Damage P1 / P2 (× JS dmg) | 0.9 / 0.95 (→ 1.04) | 1.0 / 1.07 (→ 1.1) | 1.26 / 1.32 (→ 1.2) | 1.3 / 1.38 (→ 1.21) |
-| Ability cooldowns P1 / P2 | ×1.15 / ×1.0 | ×1.0 / ×0.9 | ×0.9 / ×0.8 | ×0.8 / ×0.7 |
+| Damage P1 / P2 (× JS dmg) | 0.9 / 0.95 (→ 1.04) | 1.0 / 1.07 (→ 1.1) | 1.26 / 1.40 (→ 1.2) | 1.3 / 1.38 (→ 1.21) |
+| Ability cooldowns P1 / P2 | ×1.1 / ×0.92 | ×1.0 / ×0.82 | ×0.9 / ×0.74 | ×0.8 / ×0.66 |
 | Phase 2 speed-up | ×1.05 | ×1.08 | ×1.1 | ×1.12 |
 | Health (JS hp × pacing mul) | 360 × 1.05 = 378 | 395 × 1.0 = 395 | 375 × 1.74 = 652 | 400 × 1.75 = 700 |
-| String chance P1 / P2 | 0.3 / 0.5 | 0.45 / 0.62 | 0.6 / 0.76 | 0.72 / 0.88 |
-| Beat between links P1 / P2 | 16 / 13 f | 13 / 11 f | 10 / 8 f | 8 / 6 f |
+| String chance P1 / P2 | 0.4 / 0.62 | 0.5 / 0.72 | 0.62 / 0.8 | 0.74 / 0.89 |
+| Beat between links P1 / P2 | 15 / 11 f | 13 / 10 f | 10 / 7 f | 8 / 6 f |
 
 - **Walking faster:** `CharacterDef.groundSpeedMul` scales walk and run only, not dash or jump distance.
 - **Running in:** the AI used to approach in 8–16 frame steps, which never reached the 0.42 s run threshold. Beyond `runInBeyond` it now holds forward until it breaks into a run, and stops the moment it is back in its fighting range (`AIInputSource`, `pursue` steps).
@@ -266,7 +266,7 @@ The Act II road level rounds `0.50 × (0.80 / 0.70)` to two decimal places. The 
 | Runs in beyond | 2.2 m | 2.1 m | 2.0 m | 1.9 m |
 | AI skill (→ Normal level) | +0.20 (→ 1.00) | +0.24 (→ 1.04) | +0.28 (→ 1.08) | +0.32 (→ 1.12) |
 | Attack speed P1 / P2 | 1.12 / 1.17 | 1.14 / 1.19 | 1.16 / 1.21 | 1.18 / 1.23 |
-| Damage P1 / P2 (× JS dmg) | 1.46 / 1.56 | 1.48 / 1.58 | 1.41 / 1.50 | 1.86 / 1.96 |
+| Damage P1 / P2 (× JS dmg) | 1.46 / 1.64 | 1.48 / 1.66 | 1.41 / 1.64 | 1.86 / 2.08 |
 | Ability cooldowns P1 / P2 | ×0.72 / ×0.62 | ×0.68 / ×0.58 | ×0.64 / ×0.54 | ×0.60 / ×0.50 |
 | Phase 2 speed-up | ×1.14 | ×1.16 | ×1.18 | ×1.20 |
 | Health (JS hp × pacing mul) | 380 × 2.40 = 912 | 425 × 2.20 = 935 | 400 × 2.80 = 1120 | 470 × 2.60 = 1222 |
@@ -290,7 +290,16 @@ Each kit's abilities string into follow-ups through `AbilityDef.chain`. The AI t
 
 | Boss | Strings |
 |---|---|
-| Kuroe | Sumi Barai → Bokuseki / Sumi Nidan · Bokuseki → Thunder Redaction (P2) / Sumi Nidan · Sumi Nidan → Quill Reversal / Thunder Redaction (P2) / Sumi Barai · Quill Reversal → Margin Stroke (P1) / Bokuseki / Sumi Nidan · Margin Stroke → Bokuseki / Sumi Barai · Ink Undertow → Crossed Seal / Quill Reversal · Thunder Redaction → Crossed Seal / Bokuseki · Crossed Seal → Quill Reversal / Sumi Barai |
+| Kuroe | Sumi Barai → Bokuseki / Sumi Nidan · Bokuseki → Thunder Redaction (P2) / Sumi Nidan · Sumi Nidan → Quill Reversal / Hook and Shove / Thunder Redaction (P2) / Sumi Barai · Quill Reversal → Hook and Shove / Margin Stroke (P1) / Bokuseki / Sumi Nidan · Margin Stroke → Hook and Shove / Bokuseki / Sumi Barai · Ink Undertow → Crossed Seal / Quill Reversal · Thunder Redaction → Crossed Seal / Bokuseki · Crossed Seal → Quill Reversal / Sumi Barai |
 | Garan | Gedan combo → Hammer Drop / Shiko Stomp / Tsuppari · Hammer Drop → Clinch / Gate Lift / Gedan combo · Gate Lift → Iron Reap / Shiko Stomp / Tsuppari · Iron Reap → Broken Palm / Fault Steps · Tsuppari → Clinch / Storm Fist · Shiko Stomp → Broken Palm / Storm Fist · Storm Fist → Fault Steps / Charge / Gedan combo · Fault Steps → Charge / Hammer Drop · Broken Palm → Charge / Tsuppari. Phase 2: Falling Gate → Tempest / Walking Faults · Tempest → Quake / Falling Gate · Walking Faults → Falling Gate / Tempest · Quake → Walking Faults / Falling Gate |
-| Hisame | Rain Gust → Inazuma Step (P2) / Lightning Cut · Lightning Cut → Kasumi Mai / Smoke Bomb (P2) · Kasumi Mai → Rain Gust / Inazuma Step (P2) · Smoke Bomb → Lightning Cut / Inazuma Step · Inazuma Step → Rain Scissors / Kasumi Mai / Rain Gust · Rain Scissors → Parting Fan / Kasumi Mai · Kocho → Parting Fan / Kasumi Mai / Lightning Cut · Parting Fan → Rain Lift / Rain Gust / Lightning Cut · Rain Lift → Thunder Fold (P2) / Rain Gust · Thunder Fold → Parting Fan / Inazuma Step |
+| Hisame | Rain Gust → Inazuma Step (P2) / Lightning Cut · Lightning Cut → Under the Eaves / Kasumi Mai / Smoke Bomb (P2) · Kasumi Mai → Rain Gust / Inazuma Step (P2) · Smoke Bomb → Lightning Cut / Inazuma Step · Inazuma Step → Rain Scissors / Kasumi Mai / Rain Gust · Rain Scissors → Parting Fan / Kasumi Mai · Kocho → Parting Fan / Kasumi Mai / Lightning Cut · Parting Fan → Rain Lift / Rain Gust / Lightning Cut · Rain Lift → Thunder Fold (P2) / Rain Gust · Thunder Fold → Parting Fan / Inazuma Step |
 | Shiden | Maki-Otoshi → Suriage / Vanguard Break · Suriage → Storm Furrow (P2) / Raijin Arc (P2) / Charging Thrust / Maki-Otoshi · Storm Furrow → Gate Splitter / Charging Thrust · Vanguard Break → Maki-Otoshi / Raijin Arc (P2) · Raijin Arc → Charging Thrust / Maki-Otoshi · Charging Thrust → Yielding Point (P1) / Suriage / Maki-Otoshi · Yielding Point → Gate Splitter / Maki-Otoshi / Charging Thrust · Gate Splitter → Forked Bolt (P2) / Suriage · Forked Bolt → Gate Splitter / Raijin Arc · Skyfall → Great Wheel / Maki-Otoshi · Vaulting Point (P2) → Great Wheel / Skyfall / Gate Splitter · Great Wheel → Vaulting Point (P2) / Skyfall / Yielding Point (P1) |
+
+**Chest to chest** (`CloseQuarters.cs` and `CloseQuarters.Strings.cs`; frames and damage in [foe-move-sets.md](foe-move-sets.md#chest-to-chest)). Within 1.1 m the AI takes any close-range attack that is ready after an ability that connected, and only then the list:
+
+| Boss | Strings |
+|---|---|
+| Kuroe | Stamp and Seal → Hook and Shove / Final Notice / Quill Reversal · Short Strokes → Strike Out / Stamp and Seal / Sumi Barai · Hook and Shove → Final Notice / Strike Out / Quill Reversal · Strike Out → Red Line (P2) / Stamp and Seal / Sumi Barai · Final Notice → Margin Stroke (P1) / Quill Reversal / Hook and Shove · Red Line → Hook and Shove / Quill Reversal · Turned Page (answer) → Strike Out / Hook and Shove / Sumi Nidan |
+| Garan | Grindstone → Collar Tie / Threshing Floor / Tsuppari · Threshing Floor → Twin Gates / Grindstone / Gate Lift · Twin Gates → Collar Tie / Pestle and Mortar / Hammer Drop · Pestle and Mortar → Twin Gates / Iron Reap / Gate Lift · Collar Tie → his clinch on contact, else Pestle and Mortar / Gedan combo · Horn Toll (answer) → Twin Gates / Pestle and Mortar / Gate Lift. Phase 2: Butcher's Block → Reap and Ram / Horn Ram / Quake · Horn Ram → Hilt and Storm / Butcher's Block / Tempest · Reap and Ram → Horns and Gate / Hilt and Storm / Walking Faults · Hilt and Storm → Horns and Gate / Reap and Ram / Tempest · Horns and Gate → Reap and Ram / Butcher's Block / Quake · Toll Gate (answer) → Hilt and Storm / Horn Ram / Tempest |
+| Hisame | Patter → Eddy / Gutter and Eaves / Parting Fan · Under the Eaves → Flash Flood / Patter / Gutter and Eaves · Gutter and Eaves → Under the Eaves / Flash Flood / Rain Lift · Flash Flood → Cloudburst (P2) / Eddy / Parting Fan · Eddy → Gutter and Eaves / Patter / Rain Lift · Cloudburst → Under the Eaves / Eddy / Inazuma Step · Passing Shower (answer) → Eddy / Flash Flood / Rain Lift |
+| Shiden | Short Drill → Boot Drill / Hobnail / Yielding Point (P1) · Hobnail → Breach / Ferrule and Reap / Maki-Otoshi · Breach → Maki-Otoshi / Ferrule and Reap / Gate Splitter · Ferrule and Reap → Last Drill (P2) / Boot Drill / Maki-Otoshi · Boot Drill → Yielding Point (P1) / Storm Furrow (P2) / Gate Splitter / Breach · Last Drill → Ferrule and Reap / Forked Bolt / Suriage · Turned Haft (answer) → Breach / Ferrule and Reap / Suriage |

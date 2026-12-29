@@ -9,7 +9,7 @@ namespace Kage
     /// <summary>Which knockout a beaten foe gets (<see cref="Finishers.TierOf"/>).</summary>
     public enum FinisherTier { None, MiniBoss, SubBoss }
 
-    /// <summary>What Kage holds for a sub-boss's finisher (<see cref="Finishers.WeaponOf"/>): each weapon has its own, the fists the punches.</summary>
+    /// <summary>What Kage holds for a sub-boss's finisher (<see cref="Finishers.WeaponOf"/>): Bare includes weapons without a finisher of their own.</summary>
     public enum FinisherWeapon { Bare, Katana, Spear, Yari, Hammer, Chain }
 
     /// <summary>
@@ -234,15 +234,8 @@ namespace Kage
     /// down to <see cref="LowHealth"/> of its health, the next attack Kage starts on it in his reach is one of the drawn finishers instead; a blow
     /// that takes its last health some other way starts one too. The foe is held on its feet, he dashes in through the wind-up, each blow takes a
     /// share of what is left, the last knocks it out, and a sprite foe falls with <see cref="SpriteClips.KnockOutLoser"/>.
-    /// <list type="bullet">
-    /// <item><b>Mini-boss</b>: <see cref="SpriteClips.FinisherLegCombo"/> after a kick, two seconds of nothing but his legs (or, where his set lacks
-    /// it, <see cref="SpriteClips.FinisherSpinKick"/>), else <see cref="SpriteClips.FinisherKnockoutBlow"/>, about a second.</item>
-    /// <item><b>Sub-boss</b>, by the weapon whole in his hands (<see cref="WeaponOf"/>): <see cref="SpriteClips.FinisherBladeCut"/> with a katana,
-    /// <see cref="SpriteClips.FinisherYariPillar"/> with a yari (the golden Yari, Shiden's), <see cref="SpriteClips.FinisherSpearImpale"/> with any other spear, <see cref="SpriteClips.FinisherHammerShatter"/> with a hammer,
-    /// <see cref="SpriteClips.FinisherChainExecution"/> with the chain sickle, and <see cref="SpriteClips.FinisherPunchBarrage"/> with the fists, a broken
-    /// weapon or any other (Onikiri's cleaver too).</item>
-    /// </list>
-    /// A set without the chosen drawing takes the punches, and one with none knocks the foe out at once, as before.
+    /// The owner wants a mix of fists and kicks at the checkpoints, whatever he holds. A sub-boss gets his
+    /// weapon's own finisher if he has one. Otherwise it gets the same choice as the mini-bosses.
     /// </summary>
     public static class Finishers
     {
@@ -316,47 +309,56 @@ namespace Kage
 
         /// <summary>His finisher on a sub-boss with this weapon ends with it driven through the foe and left there (<see cref="FinisherDef.impale"/>).</summary>
         public static bool LeavesWeapon(string weaponId) => weaponId != null && WeaponOf(weaponId, WeaponFamilies.FamilyIdOf(weaponId)) is var held &&
-            Specs.TryGetValue(Order(FinisherTier.SubBoss, held, false)[0], out var spec) && spec.impale;
+            held is FinisherWeapon.Spear or FinisherWeapon.Yari;
 
         /// <summary>A finisher id.</summary>
         public static bool IsFinisher(string id) => id != null && Specs.ContainsKey(id);
 
+        public const string BreakingWave = "FinisherBreakingWave", RisingReed = "FinisherRisingReed",
+            IronGate = "FinisherIronGate", TurningSky = "FinisherTurningSky";
+
+        static readonly string[] Mixed = { BreakingWave, RisingReed, IronGate, TurningSky };
+        public static bool IsMixed(string id) => System.Array.IndexOf(Mixed, id) >= 0;
+
         /// <summary>
-        /// The finisher Kage plays on <paramref name="foe"/>, after a kick or not, or null when it gets none: not a mini-boss or a sub-boss, or no
-        /// drawing of his set shows one.
+        /// Try the weapon's own drawing first. With none, draw once from the available mixed finishers, taking
+        /// the previous one out of the draw. A partial set with just that one can still play it.
         /// </summary>
-        public static FinisherDef For(Fighter kage, Fighter foe, bool kicked)
+        public static FinisherDef For(Fighter kage, Fighter foe)
         {
             var tier = TierOf(foe);
             if (tier == FinisherTier.None || kage == null) return null;
-            foreach (string id in Order(tier, WeaponOf(kage), kicked))
-                if (Drawn(kage, id)) return Build(id, tier, kage);
-            return null;
+            foreach (string id in Order(tier, WeaponOf(kage)))
+                if (!IsMixed(id) && Drawn(kage, id)) return Build(id, tier, kage);
+
+            var choices = new List<string>(Mixed.Length);
+            foreach (string id in Mixed)
+                if (Drawn(kage, id)) choices.Add(id);
+            if (choices.Count == 0) return null;
+            if (choices.Count > 1) choices.Remove(kage.LastMixedFinisher);
+            int pick = kage.ctx?.Random.Stream("finisher/" + kage.FighterId).Range(0, choices.Count) ?? 0;
+            return Build(choices[pick], tier, kage);
         }
 
-        /// <summary>The finishers of a tier in the order they are tried, for a katana in his hand or not.</summary>
-        public static string[] Order(FinisherTier tier, bool katana, bool kicked) =>
-            Order(tier, katana ? FinisherWeapon.Katana : FinisherWeapon.Bare, kicked);
-
-        /// <summary>
-        /// The finishers of a tier in the order they are tried, for what is in his hand. A sub-boss gets his weapon's own, then the punches, which
-        /// every set of his can show; a mini-boss the leg combo after a kick, else the knockout cross.
-        /// </summary>
-        public static string[] Order(FinisherTier tier, FinisherWeapon weapon, bool kicked) => tier switch
+        /// <summary>Weapon choices in order, followed by the pool. The blow that triggered the finish no longer chooses it.</summary>
+        public static string[] Order(FinisherTier tier, FinisherWeapon weapon)
         {
-            FinisherTier.SubBoss => weapon switch
+            if (tier == FinisherTier.None) return System.Array.Empty<string>();
+            var ids = new List<string>();
+            if (tier == FinisherTier.SubBoss)
             {
-                FinisherWeapon.Katana => new[] { SpriteClips.FinisherBladeCut, SpriteClips.FinisherPunchBarrage },
-                FinisherWeapon.Spear => new[] { SpriteClips.FinisherSpearImpale, SpriteClips.FinisherPunchBarrage },
-                FinisherWeapon.Yari => new[] { SpriteClips.FinisherYariPillar, SpriteClips.FinisherSpearImpale, SpriteClips.FinisherPunchBarrage },
-                FinisherWeapon.Hammer => new[] { SpriteClips.FinisherHammerShatter, SpriteClips.FinisherPunchBarrage },
-                FinisherWeapon.Chain => new[] { SpriteClips.FinisherChainExecution, SpriteClips.FinisherPunchBarrage },
-                _ => new[] { SpriteClips.FinisherPunchBarrage },
-            },
-            FinisherTier.MiniBoss => kicked ? new[] { SpriteClips.FinisherLegCombo, SpriteClips.FinisherSpinKick, SpriteClips.FinisherKnockoutBlow }
-                                            : new[] { SpriteClips.FinisherKnockoutBlow, SpriteClips.FinisherSpinKick },
-            _ => System.Array.Empty<string>(),
-        };
+                switch (weapon)
+                {
+                    case FinisherWeapon.Katana: ids.Add(SpriteClips.FinisherBladeCut); break;
+                    case FinisherWeapon.Yari: ids.Add(SpriteClips.FinisherYariPillar); goto case FinisherWeapon.Spear;
+                    case FinisherWeapon.Spear: ids.Add(SpriteClips.FinisherSpearImpale); break;
+                    case FinisherWeapon.Hammer: ids.Add(SpriteClips.FinisherHammerShatter); break;
+                    case FinisherWeapon.Chain: ids.Add(SpriteClips.FinisherChainExecution); break;
+                }
+            }
+            ids.AddRange(Mixed);
+            return ids.ToArray();
+        }
 
         /// <summary>The weapon whole in Kage's hands, as his finishers see it. A broken one, or one left in a foe, leaves him his fists.</summary>
         public static FinisherWeapon WeaponOf(Fighter kage) =>
@@ -397,7 +399,7 @@ namespace Kage
         /// <summary>Kage drawn from the skeleton shows any of them; a sprite set only those it has.</summary>
         static bool Drawn(Fighter kage, string id) => kage.Sprites == null || kage.Sprites.Set.Clips.ContainsKey(id);
 
-        // ---------------------------------------------------------------- the nine
+        // ---------------------------------------------------------------- the finishers
 
         /// <summary>What each finisher is when no drawing times it (Kage on his skeleton): the same exposures at 15 a second.</summary>
         sealed class Spec
@@ -419,8 +421,100 @@ namespace Kage
             public string display;
         }
 
+        internal enum Technique { Jab, Cross, Palm, Uppercut, Sweep, Knee, Roundhouse, Heel }
+
+        /// <summary>
+        /// One row per strike in SpriteSplices.Kage.cs. The gap follows the leading hand, knee or boot in that
+        /// drawing. In particular the knee passes close to his chest and the next kick needs room to unfold.
+        /// </summary>
+        static Spec Sequence(string name, int total, Vector2 launch, (int frame, Technique kind, float gap, float push)[] hits,
+            FinisherBeat[] beats, FinisherSpot[] arc = null)
+        {
+            int[] frames = System.Array.ConvertAll(hits, h => h.frame);
+            var techniques = System.Array.ConvertAll(hits, h => h.kind);
+            var blows = new FinisherBlow[hits.Length];
+            for (int i = 0; i < hits.Length; i++)
+            {
+                var h = hits[i];
+                bool leg = h.kind is Technique.Sweep or Technique.Knee or Technique.Roundhouse or Technique.Heel;
+                var reaction = h.kind switch
+                {
+                    Technique.Sweep or Technique.Palm => FinisherReaction.Kneel,
+                    Technique.Knee => FinisherReaction.PopUp,
+                    _ => FinisherReaction.Stagger,
+                };
+                var cue = h.kind switch
+                {
+                    Technique.Sweep => FinisherCue.Dust,
+                    Technique.Knee or Technique.Roundhouse or Technique.Palm => FinisherCue.Sparks,
+                    _ => FinisherCue.None,
+                };
+                bool last = i == hits.Length - 1;
+                if (last) cue |= FinisherCue.Sparks | FinisherCue.ImpactBurst | FinisherCue.InkSmear;
+                blows[i] = new FinisherBlow(reaction, cue, h.push, kick: leg, hitstop: last ? 14 : 3 + i, fist: !leg);
+            }
+            return new Spec
+            {
+                display = name, total = total, blows = frames, knockOut = frames[^1], knockOutHitstop = blows[^1].hitstop,
+                launch = launch, reach = hits[0].gap, blowFx = blows, beats = beats, arc = arc ?? System.Array.Empty<FinisherSpot>(),
+                gaps = System.Array.ConvertAll(hits, h => new FinisherSpot(h.frame, h.gap)),
+                rig = () => FinisherRigs.Mixed(frames, techniques),
+            };
+        }
+
         static readonly Dictionary<string, Spec> Specs = new()
         {
+            // The cross makes room for the sweep. Off the planted leg, over the top and down through the guard.
+            [BreakingWave] = Sequence("Breaking Wave", 172, new Vector2(6.8f, 4.2f), new[]
+            {
+                (16, Technique.Jab, .82f, .06f), (36, Technique.Cross, .76f, .28f),
+                (56, Technique.Sweep, 1.02f, 0f), (80, Technique.Knee, .52f, .16f),
+                (104, Technique.Roundhouse, 1.05f, .2f), (140, Technique.Heel, .86f, 0f),
+            }, new[]
+            {
+                new FinisherBeat(48, FinisherCue.Whoosh), new FinisherBeat(96, FinisherCue.Whoosh | FinisherCue.Dust),
+                new FinisherBeat(122, FinisherCue.Leap), new FinisherBeat(130, FinisherCue.SlowMo | FinisherCue.Whoosh),
+                new FinisherBeat(155, FinisherCue.Land),
+            }, new[]
+            {
+                new FinisherSpot(120, 1.22f), new FinisherSpot(124, 1.15f, .12f, Ease.InQuad),
+                new FinisherSpot(132, .98f, .55f, Ease.OutQuad), new FinisherSpot(140, .86f, .3f, Ease.InQuad),
+                new FinisherSpot(155, .98f),
+            }),
+            // Sweep first, stand him up on the knee, then four short punches before the rising fist.
+            [RisingReed] = Sequence("Rising Reed", 200, new Vector2(2.4f, 6f), new[]
+            {
+                (16, Technique.Sweep, 1.02f, 0f), (40, Technique.Knee, .52f, .22f),
+                (68, Technique.Jab, .82f, .05f), (88, Technique.Cross, .76f, .06f),
+                (108, Technique.Jab, .78f, .06f), (128, Technique.Cross, .76f, .08f),
+                (156, Technique.Uppercut, .59f, 0f),
+            }, new[]
+            {
+                new FinisherBeat(8, FinisherCue.Whoosh), new FinisherBeat(34, FinisherCue.Whoosh),
+                new FinisherBeat(55, FinisherCue.Dust), new FinisherBeat(146, FinisherCue.SlowMo | FinisherCue.Whoosh),
+            }),
+            // Trap the guard, three punches, then sweep and drive the knee up. Step into the rear cross as he comes down.
+            [IronGate] = Sequence("Iron Gate", 192, new Vector2(5.8f, 2.6f), new[]
+            {
+                (40, Technique.Jab, .82f, .05f), (60, Technique.Cross, .76f, .06f),
+                (80, Technique.Jab, .78f, .25f), (100, Technique.Sweep, 1.02f, 0f),
+                (124, Technique.Knee, .52f, .24f), (160, Technique.Cross, .81f, 0f),
+            }, new[]
+            {
+                new FinisherBeat(8, FinisherCue.Dust), new FinisherBeat(92, FinisherCue.Whoosh),
+                new FinisherBeat(118, FinisherCue.Whoosh), new FinisherBeat(150, FinisherCue.SlowMo | FinisherCue.Whoosh),
+            }),
+            // The double palm turns into a pull down onto the knee. Switch feet as he pops up.
+            [TurningSky] = Sequence("Turning Sky", 188, new Vector2(5.2f, 4.8f), new[]
+            {
+                (24, Technique.Cross, .81f, .1f), (60, Technique.Jab, .78f, .05f),
+                (80, Technique.Cross, .76f, 0f), (92, Technique.Palm, .77f, -.12f),
+                (136, Technique.Knee, .52f, .32f), (160, Technique.Roundhouse, 1.05f, 0f),
+            }, new[]
+            {
+                new FinisherBeat(16, FinisherCue.Whoosh), new FinisherBeat(115, FinisherCue.Dust),
+                new FinisherBeat(130, FinisherCue.Whoosh), new FinisherBeat(151, FinisherCue.SlowMo | FinisherCue.Whoosh),
+            }),
             // The leg combo: his heel takes the foe's legs from under it, the knee stands it up again, the roundhouse turns its head, and the heel
             // comes over the top out of the air. Each lands harder and stops the fight longer than the last. 2.2 seconds.
             [SpriteClips.FinisherLegCombo] = new Spec
@@ -790,7 +884,8 @@ namespace Kage
         static MoveDef Move(string id, Spec spec, int total, int[] blows, Retime time, int emptyFrom)
         {
             var m = new MoveDef(id, spec.display, total).Invuln(0, total).NoPush(0, total).Cancel(999);
-            if (emptyFrom >= 0) m.Sheath(emptyFrom, total + 1);
+            if (IsMixed(id)) m.Sheath(0, total + 1);
+            else if (emptyFrom >= 0) m.Sheath(emptyFrom, total + 1);
             var parts = spec.rig();
             var keys = new List<PoseKey>();
             foreach (var part in parts.blows)

@@ -74,13 +74,15 @@ namespace Kage.CombatLab
         internal bool Joints(SpriteClip clip, int image, Vector3[] place, Quaternion[] turn)
         {
             Load();
+            if (clip.sources != null) (clip, image) = clip.sources[image];
             return (_joints != null && _joints.At(clip.id, image, place, turn)) || (_lentJoints != null && _lentJoints.At(clip.id, image, place, turn));
         }
 
-        /// <summary>The depth sheet of a clip, laid out as its own sheet at half the size. Null when it has none.</summary>
-        internal Texture2D Depth(SpriteClip clip)
+        /// <summary>The depth sheet of a picture of a clip, laid out as the clip's own sheet at half the size. Null when it has none.</summary>
+        internal Texture2D Depth(SpriteClip clip, int image)
         {
             Load();
+            if (clip.sources != null) clip = clip.sources[image].clip;
             return _depths != null && _depths.TryGetValue(clip.id, out var sheet) ? sheet : null;
         }
 
@@ -208,6 +210,18 @@ namespace Kage.CombatLab
                 clips.Add(clip.id, clip);
                 if (SpriteClips.IsAttack(clip.id)) moves[clip.id] = clip;
                 foreach (string move in clip.moves ?? Array.Empty<string>()) moves[move] = clip;
+            }
+            var own = new Dictionary<string, SpriteClip>(clips);
+            foreach (var splice in SpriteSplices.Of(_library.id))
+            {
+                // An older set can lack a loan. Leave just that mixed finish out of the draw. Bad cuts still throw.
+                if (Finishers.IsMixed(splice.id) && splice.cuts.Exists(c => !own.ContainsKey(c.clip))) continue;
+                var clip = splice.Build(own);
+                if (own.TryGetValue(clip.id, out var was))
+                    foreach (string move in was.moves ?? Array.Empty<string>()) moves[move] = clip;
+                clips[clip.id] = clip;
+                if (SpriteClips.IsAttack(clip.id)) moves[clip.id] = clip;
+                foreach (string move in clip.moves) moves[move] = clip;
             }
             _joints = SpritePose.Read(pose);
             _lentJoints = SpritePose.Read(lentPose);

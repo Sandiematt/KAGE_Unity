@@ -66,6 +66,17 @@ namespace Kage.Tests
             Until(() => !kasane.Busy);
         }
 
+        /// <summary>Contra Entry: a blow from the front that meets the taut chain is turned aside and countersigned.</summary>
+        [Test]
+        public void ABlowIntoTheTautChain_IsCountersigned()
+        {
+            Fight(1.1f);
+            foeInput.Add(1, ability: AIInputSource.SlotOf(kasane, KasaneAbilities.Contra));
+            Until(() => kasane.move?.id == KasaneAbilities.Contra && kasane.moveFrame >= 10);
+            kage.StartMove(kage.moves.Select(Btn.S, 0, 0, false, kage));
+            Until(() => kasane.move?.id == KasaneAbilities.ContraAnswer, 40);
+        }
+
         void Cast()
         {
             foeInput.Add(1, ability: AIInputSource.SlotOf(kasane, KasaneAbilities.Chain));

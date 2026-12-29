@@ -55,7 +55,10 @@ namespace Kage.Tests
             {
                 _boss.Phases.JumpTo(phase);
                 var kit = Kit(_boss).ToList();
-                Assert.GreaterOrEqual(kit.Count, 2, $"{id}, phase {phase + 1}");
+                // two each on 2026-12-24, three more on 2026-12-29: "add more close-range combat mechanics to the sub-bosses"
+                Assert.GreaterOrEqual(kit.Count, 5, $"{id}, phase {phase + 1}");
+                var levels = kit.SelectMany(a => _boss.AbilityMove(a.id).hits).Select(w => w.level).ToHashSet();
+                Assert.IsTrue(levels.Contains(HitLevel.Low) && levels.Contains(HitLevel.High) && levels.Contains(HitLevel.Overhead), $"{id}, phase {phase + 1}: one guard doesn't do for all of it: {string.Join(", ", levels)}");
                 Assert.IsTrue(kit.Any(a => _boss.AbilityMove(a.id).hits.Count is >= 2 and <= 4), $"{id}, phase {phase + 1}: a string of two to four blows");
                 float speed = _boss.PlaybackRate;
                 foreach (var a in kit)
@@ -79,6 +82,66 @@ namespace Kage.Tests
                     }
                     Assert.GreaterOrEqual(move.total - last, CloseQuarters.Open, who + ": how long a miss leaves him open");
                 }
+            }
+        }
+
+        // ---------------------------------------------------------------------------------------------- the answers (2026-12-29)
+        static IEnumerable<AbilityDef> OwnAnswers(Fighter boss) => boss.AbilityIds.Where(boss.AbilityEnabled).Where(CloseQuarters.Answers.Contains).Select(AbilityCatalog.Get);
+
+        /// <summary>In every phase he has one blow for a Kage whose string is spent: seen in time, stopped by a guard, with no armour once it has landed and an opening after it.</summary>
+        [TestCaseSource(nameof(SubBosses))]
+        public void EveryPhase_HasAnAnswer_ThatCanBeReadAndStopped(string id)
+        {
+            Fight(id, new ScriptedInput(), new ScriptedInput(), 3f);
+            for (int phase = 0; phase < _boss.Phases.Count; phase++)
+            {
+                _boss.Phases.JumpTo(phase);
+                var answer = OwnAnswers(_boss).Single();
+                var move = _boss.AbilityMove(answer.id);
+                string who = $"{move.id} in phase {phase + 1}";
+                Assert.IsTrue(answer.reactive && !answer.pushAway && !answer.inside, who + ": asked on every free frame, and no opener");
+                Assert.GreaterOrEqual(move.hits[0].from, CloseQuarters.Windup, who);
+                Assert.IsTrue(move.fx.Any(f => f.kind == FxKind.Glint && f.from <= 4), who + " glints before it");
+                Assert.LessOrEqual(move.armorTo, move.hits[0].to, who + ": no armour behind the first blow");
+                Assert.AreEqual(-1, move.invulnFrom, who + ": it hurts him all the same");
+                foreach (var w in move.hits) Assert.IsFalse(w.unguardable || w.level == HitLevel.Unblockable || w.knockdown || w.launch, who + " can be guarded and leaves him on his feet");
+                Assert.GreaterOrEqual(move.total - move.hits[^1].to, CloseQuarters.Open, who + ": how long a miss leaves him open");
+            }
+        }
+
+        [Test]
+        public void AStringIsSpent_OnceItsLastBlowIsOver_AndNotBefore()
+        {
+            Fight(global::Kage.Garan.Id, new ScriptedInput(), new ScriptedInput(), 1f);
+            Assert.IsFalse(CloseQuarters.Spent(_boss, _kage), "he only stands there");
+            var cut = _kage.moves.Select(Btn.S, 0, 0, false, _kage);
+            _kage.StartMove(cut);
+            int last = Fighter.LastActiveFrame(cut);
+            bool before = false, after = false;
+            for (int i = 0; i < cut.total * 2 && _kage.move == cut; i++)
+            {
+                if (_kage.moveFrame <= last) before |= CloseQuarters.Spent(_boss, _kage);
+                else after |= CloseQuarters.Spent(_boss, _kage);
+                _loop.StepHeadless();
+            }
+            Assert.IsFalse(before, "a blow is still on its way");
+            Assert.IsTrue(after, "he recovers from it");
+        }
+
+        /// <summary>A Kage who fights: the answers come up in both phases, and there is no long hole in which nothing comes at him (it was up to 4.3 seconds).</summary>
+        [TestCaseSource(nameof(SubBosses))]
+        public void AKageWhoFights_MeetsHisAnswer_AndNoLongHoles(string id)
+        {
+            for (int phase = 0; phase < 2; phase++)
+            {
+                var t = FoePressureReport.Measure(new FoePressureReport.Case(id, .7f, phase), s => new BossSpamReport.Mixer(900 + s), 2.4f, 6, 20);
+                string report = $"{id}, phase {phase + 1}: {t}\n" + string.Join(", ", t.used.OrderByDescending(u => u.Value).Select(u => u.Key + " " + u.Value));
+                Debug.Log("[Inside] " + report);
+                Assert.Greater(CloseQuarters.Answers.Sum(a => t.used.GetValueOrDefault(a)), 0, report);
+                // what is left of the long ones is Kage striking him: he reels, is launched, lies and gets up, and could not have struck (the "hole:" lines of FoePressureReport)
+                Assert.LessOrEqual(t.GapP95, 2.1f, report + "\n" + string.Join("\n", t.holes));
+                Assert.LessOrEqual(t.gap / 60f, 4.5f, report + "\n" + string.Join("\n", t.holes));
+                foreach (string hole in t.holes) Assert.Less(FoePressureReport.Free(hole), 60, "frames in which he was free to strike and did not: " + hole + "\n" + report);
             }
         }
 

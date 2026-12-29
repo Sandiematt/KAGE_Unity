@@ -50,6 +50,17 @@ namespace Kage.Tests
             loop.StepHeadless();
         }
 
+        /// <summary>Taken Hand gives back what it took: for a blow from above, the elbow from above and the cut.</summary>
+        [Test]
+        public void ABlowFromAbove_IsGivenBackFromAbove()
+        {
+            Fight(2.2f, new AIInputSource { level = .8f, passive = true });
+            var blow = kage.moves.All.First(m => m != null && m.hits.Count > 0 && !m.airborne && UtsushiMoves.KindOf(m) == Technique.Fall);
+            kage.StartMove(blow);
+            for (int i = 0; i < 10; i++) loop.StepHeadless();
+            Assert.AreEqual(UtsushiAbilities.TakenFall, UtsushiInside.TakenHands[0].variantFor(utsushi)?.id, "after " + blow.id);
+        }
+
         void Until(Func<bool> condition, int limit = 180)
         {
             for (int i = 0; i < limit && !condition(); i++) loop.StepHeadless();

@@ -216,6 +216,53 @@ namespace Kage
                 .End(Held(P().Hip(0f, -.1f, 0f).Chest(-4f).Head(2f).Feet(.32f, -.32f), .26f, 1.1f, 40f));
         }
 
+        /// <summary>
+        /// Borrow only the contact and recoil of each move, so a long recovery cannot overwrite the next
+        /// wind-up. A knee and the double palm stay on the deck. Breaking Wave's heel rides its own arc.
+        /// </summary>
+        internal static Parts Mixed(int[] frames, Finishers.Technique[] kinds)
+        {
+            var k = KatanaSet;
+            var p = new Parts();
+            for (int i = 0; i < frames.Length; i++)
+            {
+                int at = frames[i];
+                switch (kinds[i])
+                {
+                    case Finishers.Technique.Knee:
+                        p.Key(at - 6, P().Hip(.02f, -.26f, -4f).Chest(-18f).Head(12f).LegN(30f, -90f).FootF(-.1f, .13f).ArmF(-30f, -40f).ArmN(40f, -60f))
+                            .Key(at, P().Hip(.12f, .04f, 8f).Chest(12f).Head(-6f).LegN(118f, -126f, 10f).FootF(-.06f, .15f, -18f).ArmF(-50f, -30f).ArmN(30f, -90f), Ease.OutExpo)
+                            .Key(at + 8, P().Hip(.12f, .02f, 8f).Chest(12f).Head(-6f).LegN(112f, -122f, 10f).FootF(-.06f, .15f, -18f).ArmF(-50f, -30f).ArmN(30f, -90f))
+                            .Trail(at - 4, at + 4, FxKind.TrailFootN);
+                        break;
+                    case Finishers.Technique.Palm:
+                        p.Key(at, P().Hip(.1f, -.2f, -8f).Chest(-18f).Feet(.36f, -.28f).HandN(.55f, 1.23f).HandF(.52f, 1.32f), Ease.OutExpo)
+                            .Key(at + 10, P().Hip(.08f, -.1f, -6f).Chest(-8f).Feet(.36f, -.28f).HandN(.34f, 1.55f).HandF(.36f, 1.62f))
+                            .Key(at + 26, P().Hip(.1f, -.32f, -8f).Chest(-28f).Feet(.36f, -.28f).HandN(.13f, .72f).HandF(.16f, .76f), Ease.InCubic);
+                        break;
+                    case Finishers.Technique.Heel:
+                        // The airborne part of Four Winds Heel, from the crouch before take-off.
+                        var legs = Legs();
+                        foreach (var (frame, pose, ease) in legs.keys)
+                            if (frame >= 80) p.Key(at + frame - 100, pose, ease);
+                        p.Trail(at - 8, at + 6, FxKind.TrailFootN);
+                        break;
+                    default:
+                        var move = kinds[i] switch
+                        {
+                            Finishers.Technique.Jab => k.jab,
+                            Finishers.Technique.Cross => k.crossFist,
+                            Finishers.Technique.Uppercut => k.uppercut,
+                            Finishers.Technique.Sweep => k.sweep,
+                            _ => k.kick2,
+                        };
+                        p.Strike(move, i, to: i + 1 < frames.Length ? Mathf.Min(at + 12, frames[i + 1] - 5) : int.MaxValue);
+                        break;
+                }
+            }
+            return p;
+        }
+
         // ------------------------------------------------------------------------------------------------ the legs
 
         /// <summary>

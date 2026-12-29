@@ -4,8 +4,9 @@ using Kage.Rules;
 
 namespace Kage.Tests
 {
-    // The Armory shows the item itself (SAN-67 rework): a drawn sword on every weapon tile, a drawn helmet on every helmet tile, the armour on
-    // every armour card, and on the Weapons tab the JS illustration of the blade instead of Kage holding it. The pictures are the JS drawings.
+    // The Armory shows the item itself (SAN-67 rework; updated 2026-12-29): every weapon tile and icon shows the current Blender-rendered
+    // weapon design, every hairstyle/helmet tile its portrait, every armour card its icon, and the Weapons tab previews the live sprite Kage
+    // holding the selected weapon with the new blade illustration behind him (no old ghost silhouette).
     public class TileArtTests
     {
         static SaveData Save()
@@ -66,24 +67,33 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void The_Weapons_tab_previews_the_JS_illustration_of_the_selected_blade_and_the_other_tabs_a_live_Kage()
+        public void Every_tab_previews_the_live_sprite_Kage_and_the_Weapons_tab_also_carries_the_blade_illustration()
         {
+            // Owner order 2026-12-29: the Weapons tab shows the current sprite Kage holding the previewed weapon alongside the new blade
+            // illustration, replacing the old ghost silhouette (armory_ghost).
             var save = Save();
             var w = ArmoryView.Build(save, ArmoryTab.Weapons, "onikiri");
-            Assert.AreEqual(ArmoryPreview.Illustration, w.Preview);
+            Assert.AreEqual(ArmoryPreview.LiveKage, w.Preview);
             Assert.AreEqual("big_w_onikiri", w.PreviewKey);
             Assert.IsNotNull(Ui.Tex(w.PreviewKey), "the illustration exists");
-            Assert.IsNotNull(Ui.Tex(GearArt.GhostKey), "and so does the ghost behind it");
+            Assert.IsNull(Ui.Tex("armory_ghost"), "the old ghost silhouette is gone");
             Assert.AreEqual(ArmoryPreview.LiveKage, ArmoryView.Build(save, ArmoryTab.Hairstyles, "low_ponytail").Preview);
             Assert.IsNull(ArmoryView.Build(save, ArmoryTab.Hairstyles, "low_ponytail").PreviewKey);
             Assert.AreEqual(ArmoryPreview.LiveKage, ArmoryView.Build(save, ArmoryTab.Armor).Preview);
         }
 
         [Test]
-        public void Every_weapon_has_its_illustration()
+        public void Every_weapon_has_its_illustration_tile_and_icon_in_the_expected_sizes()
         {
             foreach (var t in ArmoryView.Build(Save(), ArmoryTab.Weapons).Tiles)
-                Assert.IsNotNull(Ui.Tex(GearArt.PreviewKey(t.Id)), "the big drawing of " + t.Id);
+            {
+                var big = Ui.Tex(GearArt.PreviewKey(t.Id));
+                Assert.IsNotNull(big, "the big drawing of " + t.Id);
+                Assert.AreEqual(1800, big.width, t.Id + " big_w width");
+                Assert.AreEqual(900, big.height, t.Id + " big_w height");
+                Assert.IsNotNull(Ui.Tex("ui_w_" + t.Id), "the tile drawing of " + t.Id);
+                Assert.IsNotNull(Ui.Tex("icon_w_" + t.Id), "the small icon of " + t.Id);
+            }
         }
 
         [Test]

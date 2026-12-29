@@ -21,6 +21,10 @@ namespace Kage
             d.family = WeaponFamilies.Twin;
             d.moveSet = HollowMimicMoves.Build;
             d.flags |= CharacterFlags.CanThrowKunai | CharacterFlags.AshDissolve;
+            // chest to chest, and out of it when he is crowded or has been pressed for long
+            CloseString.Add(d, HollowMimicMoves.RingAndAnkle, 2.6);
+            CloseString.Add(d, HollowMimicMoves.NoRoom, 3.8);
+            CloseString.AddShove(d, HollowMimicMoves.ShoveId);
             return d;
         }
     }

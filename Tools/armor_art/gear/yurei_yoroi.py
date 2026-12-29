@@ -1,407 +1,214 @@
-"""Yurei Armor (Legendary): a celestial crane warrior in ivory and gold.
+"""Yurei Armor (Legendary): what is left of a warrior who would not lie down.
 
-The silhouette is the mantle, a folded crane wing in three layers that hang on lines of their own: long shadowed
-pinions with gilded tips, the ivory wing with a crane's black tips, and short coverts with one border of gold waves.
-Everything hard is midnight, ivory or gold, and small: Kage's black shows between.
-Millimetres. a is an angle round the body: 0 ahead, -90 degrees his right side, the near one.
+A whole outfit (Gear.undress): the old dress is gone and there is a ghost in its place. Midnight cloth close to the body, and on it bone: a rib cage over a
+blue-white soul that burns in his chest, a horned death mask on the near shoulder, splints, knee caps and boots. Round all of it hangs a shroud, torn to
+strips, pale at the shoulder and burning blue where it ends. A white grave rope holds it at the waist. His scarf is the same pale cloth.
+Millimetres. a is an angle round the body: 0 ahead, a quarter turn negative the near side.
 """
-from gearkit import *
+from outfit import *
 
 PAINT = dict(
-    ivory='#fff8eb', bone='#e7dfd3', mist='#c3bdcf', shade='#9a97af', dusk='#6d6a84',
-    gold='#e5a54c', goldlit='#ffe3a3', goldmid='#f4c878', golddeep='#a8642c',
-    night='#242331', nightlit='#444255', nightdeep='#13121e', ink='#040303')
-RIM = '#fff1cf'
+    night='#1b2745', nightlit='#33466f', nightdeep='#10172b', ink='#040303',
+    bone='#e9eeea', bonelit='#ffffff', boneshade='#a9bccb', bonedeep='#5d7591',
+    veil='#c6def0', veillit='#eef9ff', veilshade='#86acd0', veildeep='#4d6f9f', veildark='#2b426e',
+    soul='#8fe9ff', hot='#f2ffff', souldeep='#2f8fd6', boot='#8da6c2')
+RIM = '#dff6ff'
 
 
-def clamp(v, low=0., high=1.):
-    return max(low,min(high,v))
+def bony(t, k):
+    return ('bonelit^','bone','boneshade','bonedeep','bonedeep','boneshade')[k]
 
 
-def curve(p, t):
-    """A point of a Catmull-Rom line through p, t from 0 to 1 by point count."""
-    u = clamp(t)*(len(p)-1)
-    i = min(len(p)-2,int(u))
-    f = u-i
-    a, b, c, d = p[max(0,i-1)], p[i], p[i+1], p[min(len(p)-1,i+2)]
-    return b*(1+f*f*(-2.5+1.5*f))+c*(f*(.5+f*(2-1.5*f)))+a*(f*(-.5+f*(1-.5*f)))+d*(f*f*(-.5+.5*f))
+def edge(du, dv):
+    return 'bonelit^' if dv>-.2 else 'boneshade'
 
 
-# ---- hard parts ------------------------------------------------------------------------------------------------------
-
-def blade(solid, path, wide, out, thick, tones, nicks=(), steps=14):
-    """A curved feather of metal or lacquer: two planes that meet in a ridge, and a back.
-
-    path is its spine, root to tip. wide holds (t, half width). out(p) is the way its face looks. tones(t, k) paints
-    the rim above, the upper plane, the lower plane and the rim below (k 0 to 3) and the back, below and above (4, 5). The lower edge is
-    cut at each of nicks, as vanes part.
-    """
-    ts = [i/steps for i in range(steps+1)]
-    for n in nicks:
-        ts = [t for t in ts if abs(t-n)>.02]+[n,n+.012]
-    ts.sort()
-    rings = []
-    for t in ts:
-        p = curve(path,t)
-        n = out(p).normalized()
-        along = (curve(path,min(1,t+.03))-curve(path,max(0,t-.03))).normalized()
-        low = n.cross(along).normalized()
-        n = along.cross(low).normalized()
-        w = interp(wide,t)[0]
-        cut = 1.
-        for k in nicks:
-            if t>k+.006:
-                cut = min(cut,.62+.38*clamp((t-k)/.16))
-        h = thick*clamp(w/.9,.25)
-        bevel = min(.42,w*.3)
-        rings.append([p+low*(u*(cut if u>0 else 1))+n*v for u,v in
-                      ((-w,-.1*h),(bevel-w,.62*h),(0,h),(w-bevel,.5*h),(w,-.1*h),(0,-.35*h))])
-    solid.loft(rings,lambda i,j: tones((ts[i]+ts[min(i+1,len(ts)-1)])*.5,j))
+def noise(a, b=0):
+    return (sin(a*12.9898+b*78.233)*43758.5453)%1
 
 
-def gilded(t, k):
-    return ('goldlit^','goldmid','gold','golddeep','golddeep','gold')[k]
+# ---- the body ----------------------------------------------------------------
+
+def body(g):
+    trunk(g,'Under',[(-5,0),(-1,0),(3,0),(7,0),(11,0),(15,0),(18,0),(20.4,0),(22.4,0)],lambda i,j: 'nightlit' if j in (3,4) and i>2 else 'night')
+    leg(g,'Leggings',[(0,5.0,5.0,4.2),(.22,5.1,5.1,4.2),(.6,4.4,4.4,3.7),(1,3.7,3.5,3.4),(1.3,3.0,3.3,3.0),(1.6,2.6,2.8,2.6),(1.94,2.3,2.4,2.3)],
+        lambda i,j: 'nightlit' if j==2 else 'night')
+    arm(g,'Sleeve',[(-.12,2.3,2.3),(.05,3.1,3.1),(.5,3.1,3.1),(1,2.6,2.6),(1.4,2.4,2.4),(1.86,1.9,1.9)],lambda i,j: 'nightlit' if j in (5,) else 'night')
 
 
-def lacquered(t, k):
-    return ('ivory^','ivory','bone','mist','shade','mist')[k]
+def ribs(g):
+    """Five pairs of ribs from the breastbone round to the back, thick ahead and pointed behind, and the soul that burns between them."""
+    for sign in (-1,1):
+        solid = g.solid()
+        for k,(z,reach,wide) in enumerate(((16.2,14.5,1.0),(13.6,16.5,1.05),(11.0,16.5,1.02),(8.5,14.5,.92),(6.3,11.0,.78))):
+            rings = []
+            for i in range(9):
+                t = i/8
+                u, h, w = sign*mix(1.4,reach,t), mix(z,z-3.1+.35*k,t**1.5)+1.0*sin(pi*t), wide*(1-.85*t**2.4)
+                rings.append([on_trunk(u/7.,h+dz*w,lift) for dz,lift in ((1,.55),(.62,1.55),(-.45,1.7),(-1,.6),(0,.1))])
+            solid.loft(rings,lambda i,j: ('bonelit^','bone','boneshade','bonedeep','bonedeep')[j])
+        g.skin('Ribs '+('R' if sign<0 else 'L'),solid,trunk_weights(),line=.42)
+    trunk_plate(g,'Breastbone',[(-1.5,18.0),(1.5,18.0),(1.9,15.6),(1.2,13.2),(1.4,9.4),(.9,7.0),(0,4.9),(-.9,7.0),(-1.4,9.4),(-1.2,13.2),(-1.9,15.6)],lift=.8,thick=1.5,
+                line=.42,bevel=.5,paint='bone',edge=edge,side='bonedeep')
+    soul = g.solid()
+    for grow_,lift,paint in ((1,.0,'souldeep*'),(.72,.2,'soul*'),(.40,.4,'hot*')):
+        flame = [(0,15.7),(1.0,13.9),(1.35,12.4),(.9,11.0),(0,10.3),(-.9,11.0),(-1.35,12.4),(-.75,13.6)]
+        soul.slab([(u*grow_*1.12,12.4+(z-12.4)*grow_) for u,z in flame],lambda u,v,r,l=lift: on_trunk(u/7.,v,2.4+l+r),.18,paint)
+    g.skin('Soul',soul,trunk_weights(),line=.35)
 
 
-def boss(out):
-    """Two directions across a face that looks along out: right hand and up."""
-    v = (Z-out*Z.dot(out)).normalized()
-    return v.cross(out).normalized(), v
-
-
-def clasp(solid, at, out, size=1.):
-    """The crest of the set: a gold ring, a midnight field and a star of four points in it."""
-    out = out.normalized()
-    u, v = boss(out)
-    solid.profile(at,u,v,[(h,r*size,r*size) for h,r in ((-.4,2.7),(.5,2.7),(.95,2.25),(.95,1.75),(.62,1.6))],
-                  ['golddeep','goldlit^','gold','golddeep','night'],n=20)
-    field = [at+out*.66+(u*cos(tau*k/16)+v*sin(tau*k/16))*1.62*size for k in range(16)]
-    solid.loft([field,[p+out*.1 for p in field]],'night')
-    star = [at+out*.7+(u*sin(pi*k/4)+v*cos(pi*k/4))*((1.5 if k%4==0 else 1.1 if k%2==0 else .42)*size) for k in range(8)]
-    solid.loft([star,[p+out*.3 for p in star]],'goldlit!')
-
-
-# The line of his spine in the upright bind pose, mm from the hips, and the trunk's half depths there: side, front, back.
-SPINE = [(-3,0),(0,0),(4.42,.77),(9.59,1.68),(15.49,2.71),(22.12,3.87)]
-TRUNK = [(4.0,4.6,4.9,4.9),(5.4,5.2,5.4,5.4),(7.0,6.8,6.7,6.7),(9.6,7.3,7.0,7.0),(14.2,7.5,7.6,7.8),(16.6,6.8,7.1,7.8),(18.2,5.2,5.9,7.2)]
-
-
-def trunk(a, z, r=0.):
-    side, front, back = interp(TRUNK,z)
-    y, = interp(SPINE,z)
-    return V((sin(a)*(side+r), y-cos(a)*((front if cos(a)>0 else back)+r), z))
-
-
-TRUNK_BONES = {'Spine': lambda p: clamp((9.59-p.z)/5.17),
-               'Spine1': lambda p: clamp((p.z-4.42)/5.17) if p.z<9.59 else clamp((15.49-p.z)/5.9),
-               'Spine2': lambda p: clamp((p.z-9.59)/5.9)}
-
-
-def sash(solid, path, half, section, tones, steps=16):
-    """A flat band laid on the trunk along (angle, height). section is (across -1 to 1, mm above the trunk)."""
-    points = [V((radians(a)*7,z,0)) for a,z in path]
-    rings = []
-    for i in range(steps+1):
-        t = i/steps
-        p = curve(points,t)
-        d = (curve(points,min(1,t+.04))-curve(points,max(0,t-.04))).normalized()
-        rings.append([trunk((p.x-d.y*u*half)/7,p.y+d.x*u*half,r*clamp((20-p.y)/6,.4)) for u,r in section])
-    solid.loft(rings,lambda i,j: tones[j])
-
-
-def cuirass(g):
-    do = g.solid()
-    n = 28
-    # A hollow shell: from its dark inside round the lower rim, up the outside, and over the upper rim into the dark again.
-    levels = [(9.0,-2.2),(4.0,-1.0),(4.0,-.3),(5.4,0),(7.2,.1),(7.45,.5),(8.0,.5),(8.3,.1),(11,.1),(14.2,0),(16.6,0),(18.2,-.2),(18.2,-.9),(13.5,-2.2)]
-    paints = ['ink!','nightlit','nightdeep','night','nightlit^','gold','nightdeep','night','night','nightlit^','nightlit^','nightlit^','ink!']
-    do.loft([[trunk(tau*j/n,z,r) for j in range(n)] for z,r in levels],paints)
-    g.skin('Do',do,TRUNK_BONES)
-    # Two broad ivory lapels cross on the chest, the near one over the far one, each with one gold edge.
-    band = [(-1,-.2),(-1,.6),(-.78,.9),(.5,.9),(.62,1.0),(.92,1.0),(1,.6),(1,-.2)]
-    paint = ['bone','ivory^','ivory','gold','goldlit','golddeep','bone','bone']
-    for name,sign,lift in (('Lapel L',1,0),('Lapel R',-1,.45)):
-        lapel = g.solid()
-        section = [(u*-sign,r+lift*(r>0)) for u,r in band]
-        sash(lapel,[(sign*118,18.0),(sign*78,16.9),(sign*38,14.6),(sign*4,10.9),(sign*-20,8.6),(sign*-34,6.9)],1.75,section,paint)
-        g.skin(name,lapel,TRUNK_BONES,line=.5)
-    pin = g.solid()
-    a = radians(-20)
-    clasp(pin,trunk(a,10.6,1.0),radial(a))
-    g.skin('Clasp',pin,TRUNK_BONES,line=.5)
-
-
-def yoke(g):
-    """What the mantle hangs from: an ivory collar of short feathers round the back of both shoulders."""
-    shell = g.solid()
-    rings = []
-    count = 42
-    for k in range(count+1):
-        t = k/count
-        a = radians(mix(62,298,t))
-        back = clamp(.5-.65*cos(a))
-        low = mix(-.4,-3.8,back)-1.1*abs(sin(pi*7*t))**.6          # seven round feather ends
-        row = mix(2.0,.9,back)-.9*abs(cos(pi*7*t))**.6             # and a row above them, between
-
-        def at(f, z, r):
-            return V((sin(a)*(7.4*f+r), .9-cos(a)*((7.2 if cos(a)>0 else 8.3)*f+r), z))
-        rings.append([at(.62,5.6,0),at(.70,5.9,0),at(.88,3.4,.45),at(.98,row,.6),at(.98,row-.15,.15),at(1.04,low+.75,.2),at(1.05,low,.25),
-                      at(.98,low,-.4),at(.86,.4,-.4)])
-    shell.loft(rings,lambda i,j: ('goldlit^','ivory^','ivory','gold','ivory','gold','golddeep','nightdeep','nightdeep')[j])
-    g.rigid('Yoke','Spine2',shell)
-
-
-def tilt(p, share):
-    """The arms of the bind pose stand 37 degrees out from the body. What follows an arm by a share is modelled beside a lowered arm and tilted out by it."""
-    turn = radians(37*share)
-    return V((p[0]*cos(turn)+p[2]*sin(turn), p[1], p[2]*cos(turn)-p[0]*sin(turn)))
+def rope(g):
+    """The grave rope: two thick white cords wound round him, a knot, and folded papers that hang from it."""
+    belt(g,'Rope',[(5.5,.0),(5.2,.75),(4.0,1.05),(3.0,.7),(2.75,.35),(2.5,.85),(1.2,1.2),(.1,.8),(-.15,.4),(-.4,.8),(-1.2,.7),(-1.5,0)],
+         ['veil^','veilshade','veildeep','veildark','veillit^','veil','veilshade','veildark','veilshade','veildeep','veildark'],line=.5,n=20)
+    for name,at,r in (('Knot a',(-4.2,-6.3,2.6),1.9),('Knot b',(-5.2,-5.2,.7),1.55)):
+        ball = g.solid()
+        c = V(at)
+        ball.loft([[c+V((r*sin(b)*cos(tau*k/9)*.8,r*sin(b)*sin(tau*k/9),r*cos(b))) for k in range(9)] for b in (.25,.8,1.35,1.9,2.45,2.9)],['veillit','veillit','veil','veil','veilshade'])
+        g.rigid(name,'Hips',ball,line=.45)
 
 
 def shoulders(g):
-    """Three long gilded feathers on the near shoulder, from beside the arm to well behind it. The upper lies over the lower, and each
-    follows the arm less than the one under it, so the fan opens when he raises it. The far shoulder has a small one of two."""
-    for name,share,path,wide,nicks in (
-            ('A',.88,[(-4.1,-1.4,-1.4),(-5.4,-1.3,-4.6),(-5.9,-.7,-7.8),(-5.7,.5,-10.9),(-4.9,2.3,-13.9)],
-             [(0,1.3),(.2,2.2),(.55,2.45),(.82,1.65),(1,.05)],(.44,.7)),
-            ('B',.70,[(-4.6,-.9,-1.0),(-6.3,1.6,-3.8),(-6.9,4.4,-7.2),(-6.7,7.2,-10.5),(-5.9,10.2,-13.4)],
-             [(0,1.4),(.2,2.3),(.55,2.55),(.82,1.7),(1,.05)],(.46,.71)),
-            ('C',.54,[(-5.1,-.6,-.3),(-7.2,3.0,-1.5),(-7.8,7.4,-3.9),(-7.5,11.6,-7.0),(-6.7,15.8,-10.6)],
-             [(0,1.4),(.2,2.3),(.55,2.6),(.82,1.75),(1,.05)],(.48,.72))):
-        g.bone(f'Sode{name}R',at='RightArm',turn=('Spine2','RightArm',share))
-        feather = g.solid()
-        blade(feather,[tilt(p,share) for p in path],wide,lambda p: V((-1,.05,.12)),.95,gilded,nicks,steps=11)
-        if name=='C':
-            clasp(feather,tilt((-6.6,-.8,-.7),share),V((-1,-.1,.15)),.92)
-        g.rigid(f'Sode {name} R',f'Sode{name}R',feather,line=.55)
+    """The death mask of the man this was, on the near shoulder: it keeps its face to the camera whichever way his chest turns, and rises with the arm."""
+    g.bone('SodeR',at='RightArm',turn=('Spine2','Head',.72))
+    look, lean = radians(20), radians(-6)
+    ahead, up, out = V((-sin(look),-cos(look),0)), V((sin(lean),0,cos(lean))), V((-cos(look),sin(look),.05))
+    here = AT['RightArm']
+
+    def at(p, q, r, depth=2.6):         # no nearer: a raised blade passes 5.9 mm before the shoulder
+        return here+ahead*(p-1.6)+up*(q-.8)+out*(depth+r-(p*p+q*q*.6)/34)
+    mask = g.solid()
+    # two plates under it, the lower the longer, that fall over the arm like hair
+    for k,(drop,wide,paint) in enumerate(((-11.6,5.0,'boneshade'),(-8.8,5.7,'bone'))):
+        strands = [(-wide,-1),(-wide*1.06,drop*.62),(-wide*.74,drop*.9),(-wide*.52,drop*.66),(-wide*.2,drop),(wide*.12,drop*.7),(wide*.42,drop*.94),(wide*.66,drop*.62),(wide*.92,drop*.7),(wide,-1)]
+        mask.slab(strands,lambda p,q,r,k=k: at(p,q,r,1.0+.7*k),.9,paint,bevel=.55,edge=lambda du,dv: 'bonelit^' if du<0 else 'bonedeep',side='bonedeep')
+    face = [(0,6.6),(3.0,6.0),(5.2,3.9),(5.7,1.2),(4.5,-1.2),(4.7,-3.0),(3.0,-5.6),(1.0,-6.9),(-1.6,-6.2),(-3.4,-4.4),(-4.6,-1.6),(-5.6,.8),(-5.3,3.6),(-3.2,5.9)]
+    mask.slab(face,lambda p,q,r: at(p,q,r,2.5),1.35,'bone',bevel=.95,edge=lambda du,dv: 'bonelit^' if dv>0 or du<-.6 else 'boneshade',side='bonedeep')
+    # eyes, the hole of the nose, teeth
+    for shape,paint,lift in (([(1.0,1.6),(4.6,2.7),(4.4,.2),(2.4,-.6),(1.1,.2)],'ink!',.0),([(-.6,1.5),(-4.4,2.9),(-4.2,.4),(-2.4,-.5),(-.8,.1)],'ink!',.0),
+                             ([(1.7,1.2),(3.9,1.9),(3.5,.4),(2.4,.1)],'soul*',.14),([(-1.3,1.1),(-3.6,2.0),(-3.3,.5),(-2.2,.1)],'soul*',.14),
+                             ([(2.2,1.0),(3.2,1.3),(2.9,.6)],'hot*',.28),([(-1.8,1.0),(-2.9,1.35),(-2.6,.6)],'hot*',.28),
+                             ([(.2,-.5),(.9,-1.9),(-.6,-1.9)],'ink!',.0),
+                             ([(3.9,-4.1),(2.4,-2.9),(-1.6,-2.8),(-3.5,-3.7),(-2.2,-4.0),(-1.7,-4.9),(-1.0,-3.9),(-.2,-5.1),(.6,-3.9),(1.4,-5.0),(2.1,-4.0),(2.9,-4.8)],'ink!',.0)):
+        mask.slab(shape,lambda p,q,r,l=lift: at(p,q,r+1.4+l,2.5),.12,paint)
+    g.skin('Mask',mask.translate(V((0,0,0))),{'SodeR':1.},line=.5)
+    # its two horns, swept back and up; behind them the rest of a crest
+    horns = g.solid()
+    for path,wide in (([(3.6,5.0,.6),(4.4,8.2,.8),(2.6,11.8,1.0),(-1.6,14.6,1.0)],1.25),([(-2.6,5.2,.6),(-5.0,8.4,.4),(-9.2,10.4,.2),(-14.2,10.6,0)],1.45),
+                      ([(-4.8,2.6,.2),(-8.6,4.4,0),(-12.8,4.6,-.2),(-16.6,3.0,-.4)],1.25),([(-5.0,-.2,0),(-8.8,-.4,-.2),(-12.2,-1.8,-.4),(-15.0,-4.4,-.6)],1.05)):
+        blade(horns,[at(p,q,r) for p,q,r in path],[(0,wide),(.35,wide*.92),(.75,wide*.5),(1,.05)],lambda p: out,1.1,bony,steps=8)
+    g.skin('Horns',horns,{'SodeR':1.},line=.5)
+    # the far shoulder: three ribs, one over the other
     g.bone('SodeL',at='LeftArm',turn=('Spine2','LeftArm',.6))
     far = g.solid()
-
-    def flip(p):
-        q = tilt((-p[0],p[1],p[2]),.6)
-        return V((-q.x,q.y,q.z))
-    for path in ([(3.7,-.9,-1.4),(4.7,-1.5,-4.4),(4.9,-1.6,-7.8),(4.3,-1.1,-11.2)],
-                 [(4.2,-.6,-.6),(5.4,1.4,-2.8),(5.6,3.4,-6.0),(5.0,5.0,-9.8)]):
-        blade(far,[flip(p) for p in path],[(0,.8),(.3,2.2),(.65,2.0),(1,.05)],lambda p: V((1,-.25,.15)),.85,gilded,(.55,),steps=8)
-    clasp(far,flip((5.0,-.6,-.5)),V((1,-.25,.15)),.72)
-    g.rigid('Sode L','SodeL',far,line=.5)
-
-
-def tassets(g):
-    """Two rings of ivory blades with gold tips, one round each drawn thigh, so a raised knee takes its own along."""
-    def tone(t, k):
-        if t>.70:
-            return ('goldlit^','goldlit','gold','golddeep','golddeep','golddeep')[k]
-        if t>.62:
-            return ('nightlit^','night','night','nightdeep','nightdeep','nightdeep')[k]
-        return lacquered(t,k)
-    for side,leg,near in (('R','RightUpLeg',4.65),('L','LeftUpLeg',4.5)):
-        ring = g.solid()
-        for k in range(6):
-            a = radians(-90+60*k)*(1 if side=='R' else -1)
-            long = 13.0 if k%2 else 14.6
-            path = [radial(a)*(near+(.12 if side=='R' else .05)*t)+Z*(-1.0-long*t) for t in (0,.25,.5,.75,1)]
-            blade(ring,path,[(0,2.0),(.2,2.4),(.62,2.6),(.72,2.5),(.88,1.55),(1,.05)],lambda p,a=a: radial(a),.65,tone,steps=8)
-        g.skin('Kusazuri '+side,ring,{'Hips': 1, leg: lambda p: .96*clamp((-1.2-p.z)/4.5)},line=.5)
-
-
-# ---- arms and shins --------------------------------------------------------------------------------------------------
-
-def cuff(solid, a, b, ref, stations, tones, n=14, bevel=0):
-    """A tube round the line a to b. stations are (t, radius toward ref, radius across it). With bevel, square with cut corners."""
-    axis = (b-a).normalized()
-    v = (ref-axis*ref.dot(axis)).normalized()
-    u = v.cross(axis).normalized()
-    solid.profile(a,u,v,[((b-a).length*t,s,f) for t,f,s in stations],tones,n=n,bevel=bevel)
+    for k,(z,long) in enumerate(((1.8,6.0),(-1.2,6.6),(-4.4,6.2))):
+        blade(far,[(2.6+.9*sin(.5*k),-long,z-1.6),(4.7,-long*.45,z+.2),(5.0,long*.4,z),(3.4,long+1.6,z-1.8)],[(0,.2),(.3,1.6),(.7,1.5),(1,.05)],lambda p: V((1,0,.2)),1.0,bony,steps=8)
+    g.rigid('Far guard','SodeL',far,line=.5)
 
 
 def limbs(g):
-    g.bone('WristR',at='RightHand',turn=('RightForeArm','RightHand',0))
-    elbow, wrist = g.place('RightForeArm'), g.place('RightHand')
-    along, long = (wrist-elbow).normalized(), (wrist-elbow).length
-    kote = g.solid()
-    cuff(kote,elbow,wrist,-Y,
-         [(.45,1.6,1.6),(.20,2.4,2.4),(.22,3.1,3.1),(.31,3.05,3.05),(.325,2.75,2.75),(.66,2.45,2.45),(.675,2.8,2.8),(.77,2.75,2.75),(.79,2.2,2.2),(.60,1.5,1.5)],
-         ['ink!','goldlit^','gold','golddeep','night','golddeep','goldlit','golddeep','ink!'])
-    side = (-X+Z*.0-along*(-X).dot(along))
-    side = (side if side.length>.3 else Z-along*Z.dot(along)).normalized()
-    path = [elbow+along*(long*t)+side*h for t,h in ((.13,3.1),(.28,3.2),(.46,2.95),(.66,2.62))]
-    blade(kote,path,[(0,.1),(.25,1.35),(.6,1.6),(1,1.1)],lambda p: side,.8,lacquered,steps=8)
-
-    def far(p):
-        return clamp((p-elbow).dot(along)/long)
-    g.skin('Kote R',kote,{'RightForeArm': lambda p: 1-far(p), 'WristR': far},line=.5)
-
-    knee, ankle = g.place('RightLeg'), g.place('RightFoot')
-    down, long = (ankle-knee).normalized(), (ankle-knee).length
-    greave = g.solid()
-    cuff(greave,knee,ankle,-Y,
-         [(.70,2.0,2.0),(.53,3.1,3.1),(.545,3.8,3.8),(.61,3.75,3.75),(.625,3.4,3.4),(.80,3.15,3.15),(.815,3.45,3.45),(.885,3.4,3.4),(.90,2.8,2.8),(.75,2.0,2.0)],
-         ['ink!','goldlit^','gold','golddeep','night','golddeep','goldlit','golddeep','ink!'],bevel=.6)
-    ahead = V((-.75,-1,0))
-    ahead = (ahead-down*ahead.dot(down)).normalized()
-    path = [knee+down*(long*t)+ahead*h for t,h in ((.40,4.2),(.54,4.3),(.66,3.9),(.80,3.5))]
-    blade(greave,path,[(0,.1),(.3,1.8),(.6,1.9),(1,1.3)],lambda p: ahead,.9,lacquered,steps=8)
-    g.rigid('Suneate R','RightLeg',greave.translate(-knee),line=.5)
-    g.mirror('Kote R','Kote L')
-    g.mirror('Suneate R','Suneate L')
+    # torn wide sleeves of the shroud hang from the elbow, over a bone splint and bare midnight cloth
+    arm(g,'Torn sleeve',[(.42,3.35,3.35),(.75,3.9,3.7),(1.0,4.7,4.1,.7),(1.17,5.3,4.4,1.5)],
+        lambda i,j: ('veillit' if j in (3,4,5) else 'veil' if j<8 else 'veilshade'),line=.55)
+    arm_plate(g,'Splint',[(-2.1,1.22),(-1.6,1.08),(0,1.02),(1.6,1.08),(2.1,1.22),(1.7,1.6),(1.9,1.78),(0,1.98),(-1.9,1.78),(-1.7,1.6)],lambda t: mix(2.6,2.0,clamp(t-1)),
+              thick=.95,line=.45,bevel=.5,paint='bone',edge=edge,side='bonedeep')
+    arm(g,'Bracelet',[(1.74,2.2,2.2),(1.76,2.7,2.7),(1.86,2.65,2.65),(1.88,2.1,2.1)],['souldeep*','soul*','souldeep*'],line=.4)
+    knees(g,'Knee',[(0,4.6),(2.2,3.4),(3.1,.9),(2.2,-1.8),(0,-4.4),(-2.2,-1.8),(-3.1,.9),(-2.2,3.4)],3.7,thick=1.3,paint='bone',bevel=.9,edge=edge,side='bonedeep')
+    # two shin bones, the soul between them
+    leg(g,'Marrow',[(1.24,3.5,3.5,3.2),(1.28,3.7,3.6,3.35),(1.84,2.9,2.9,2.8),(1.88,2.5,2.5,2.4)],lambda i,j: 'nightdeep' if i!=1 else 'souldeep*' if j in (1,2) else 'nightdeep',line=.5)
+    shin = lambda t: (mix(3.75,2.95,clamp((t-1.28)/.56)),)*2+(mix(3.4,2.85,clamp((t-1.28)/.56)),)
+    for name,a in (('Shin a',radians(-8)),('Shin b',radians(68)),('Shin c',radians(150))):
+        leg_plate(g,name,[(-1.7,1.20),(0,1.10),(1.7,1.20),(1.25,1.38),(1.05,1.66),(1.7,1.84),(0,1.92),(-1.7,1.84),(-1.05,1.66),(-1.25,1.38)],shin,a=a,thick=.95,line=.42,
+                  bevel=.45,paint='bone',edge=lambda du,dv: 'bonelit^' if dv<.2 else 'boneshade',side='bonedeep')
+    boots(g,'Boot',lambda i,j: 'bone' if j<3 else 'boneshade','bonelit')
 
 
-# ---- the mantle ------------------------------------------------------------------------------------------------------
-
-class Wing:
-    """Shapes on a cloth, drawn in (a, s): a counts its lines from the front one, s runs from the root to the hem."""
-    def __init__(self, chains):
-        self.chains = [[V(p) for p in c] for c in chains]
-        self.last = len(chains)-1
-        self.shapes = []
-
-    def place(self, a, s):
-        i = min(self.last-1,int(clamp(a,0,self.last)))
-        return mix(curve(self.chains[i],s),curve(self.chains[i+1],s),a-i)
-
-    def gap(self, a, s):
-        """mm from line to line there, in the picture."""
-        i = min(self.last-1,int(clamp(a,0,self.last)))
-        d = curve(self.chains[i+1],s)-curve(self.chains[i],s)
-        return max(1.5,hypot(d.y,d.z))
-
-    def reach(self, a):
-        """mm from the root to the hem."""
-        p = [self.place(a,k/8) for k in range(9)]
-        return sum((v-u).length for u,v in zip(p,p[1:]))
-
-    def add(self, paint, points, depth):
-        clean = []
-        for a,s in points:
-            q = (clamp(a,-.15,self.last+.15),clamp(s,0,1.06))
-            if not clean or abs(q[0]-clean[-1][0])+abs(q[1]-clean[-1][1])>1e-4:
-                clean.append(q)
-        if abs(clean[0][0]-clean[-1][0])+abs(clean[0][1]-clean[-1][1])<1e-4:
-            clean.pop()
-        self.shapes.append((paint,clean,depth))
-
-    def pinion(self, root, tip, half, depth, paints, cut=None, ink=.5):
-        """One long feather from root to tip, both (a, s). paints: light plane, shaded plane, tip, tip in shade, band."""
-        light, dark, end, enddark, band = paints
-        form = [(0,.5),(.12,.8),(.35,1),(.72,1),(.86,.84),(.94,.55),(1,0)]
-        lean = [(0,.5),(.12,.8),(.35,1),(.66,.98),(.8,.78),(.92,.4),(1,0)]
-        ts = [0,.12,.3,.5,.68,.8,.88,.94,1]
-
-        def spot(t, u, grow=0.):
-            a, s = mix(root[0],tip[0],t**1.15), mix(root[1],tip[1],t)
-            w = interp(form if u>0 else lean,t)[0]*half
-            return (a+u*w+(1 if u>0 else -1 if u<0 else 0)*grow/self.gap(a,s), s)
-
-        def area(run, u0, u1, grow=0.):
-            return [spot(t,u0,grow) for t in run]+[spot(t,u1,grow) for t in reversed(run)]
-        if ink:
-            edge = area(ts[:-1],-1,1,ink)
-            edge.insert(len(ts)-1,(tip[0],tip[1]+ink*2.2/self.reach(tip[0])))
-            self.add('ink!',edge,depth)
-        self.add(light+'!',area(ts,-1,1),depth+.1)
-        self.add(dark+'!',area([t for t in ts[1:] if not cut or t<cut+.02],-1,-.12),depth+.2)
-        if cut:
-            def across(t, us):
-                return [spot(t+.05*(abs(u)-.6),u) for u in us]
-            rest = [t for t in ts if t>cut+.03]
-            row = (-1,-.6,-.12,.3,.7,1)
-            self.add(end+'!',across(cut,row)+[spot(t,1) for t in rest]+[spot(t,-1) for t in reversed(rest[:-1])],depth+.25)
-            if enddark!=end:
-                self.add(enddark+'!',across(cut,row[:3])+[spot(t,-.12) for t in rest]+[spot(t,-1) for t in reversed(rest[:-1])],depth+.35)
-            if band:
-                self.add(band+'!',across(cut-.045,row)+across(cut+.004,row[::-1]),depth+.35)
-
-    def edge(self, paint, a, wide, s0, s1, depth):
-        """A trim along one line, wide mm at its middle and pointed at both ends."""
-        ts = [mix(s0,s1,k/10) for k in range(11)]
-        side = -1 if a>self.last/2 else 1
-        inner = [(a+side*wide*min(1,4*k/10+.15,4*(1-k/10)+.05)/self.gap(a,t),t) for k,t in enumerate(ts)]
-        self.add(paint+'!',[(a,t) for t in ts]+inner[::-1],depth)
+def skirts(g):
+    """Two layers of torn strips round each thigh, the under one longer and darker."""
+    for side in ('Right','Left'):
+        rows = []
+        for k,(turn,long,wide) in enumerate(((-140,23,5.0),(-86,25,5.2),(-32,19,4.6),(24,17,4.6),(82,22,5.2),(150,22,5.4))):
+            rows.append(dict(turn=turn,outline=torn(wide,long,2,k+1,.40),lift=.6*(k%2),paint='veilshade' if k%2 else 'veildeep',bevel=0,side='veildark'))
+        skirt(g,'Shroud low',side,rows,start=.6,line=.5,flare=.10)
+        rows = []
+        for k,(turn,long,wide) in enumerate(((-112,16,5.4),(-52,14,5.0),(4,10.5,4.4),(62,13,5.0),(130,16,5.6))):
+            rows.append(dict(turn=turn,outline=torn(wide,long,2,k+11,.42),lift=1.05+.75*(k%2),paint='veil' if k%2 else 'veillit',bevel=0,side='veilshade'))
+        skirt(g,'Shroud high',side,rows,start=1.4,line=.5,flare=.10)
 
 
-def away(chains, mm=1.6):
-    """The whole mantle a little further from the camera: under the tails of the scarf, whichever way he turns."""
+# ---- the shroud ----------------------------------------------------------------
+
+def tattered(last, teeth, long, seed, bite=.24):
+    """A torn hem as (a, s) from the first line to the last, and the tips of its teeth."""
+    hem, tips = [], []
+    for k in range(teeth):
+        a0, a1 = last*k/teeth, last*(k+1)/teeth
+        end = long*(1-.24*noise(seed,k)) if k<teeth-1 else long
+        tip = mix(a0,a1,.52+.3*noise(seed+3,k))
+        cut = end-bite*(.7+.6*noise(seed+7,k))
+        hem += [(a0+.02,cut),(mix(a0,tip,.4),end-.10-.05*noise(seed,k+20)),(tip,end),(mix(tip,a1,.35),end-.12),(mix(tip,a1,.5),cut+.03)]
+        tips.append((a0,tip,a1,end,cut))
+    hem[0], hem[-1] = (0,hem[0][1]), (last,hem[-1][1])
+    return hem, tips
+
+
+def sheet(last, teeth, long, seed, tones, bite=.24):
+    """The shapes of one layer of the shroud: cloth, its folds in shade and in light, and its hem on fire. tones: cloth, shade, light, burning, hottest."""
+    cloth, shade, light, fire, hot = tones
+    hem, tips = tattered(last,teeth,long,seed,bite)
+    shapes = [(cloth,[(0,0),*hem,(last,0)]+[(last-k,0) for k in range(1,last)],0)]
+    for k,(a0,tip,a1,end,cut) in enumerate(tips):
+        w = a1-a0
+        shapes.append((shade,[(a0+w*.06,.05),(a0+w*.40,.05),(mix(a0,tip,.72),end*.62),(tip-.02*w,end-.05),(mix(a0,tip,.42),end-.14),(a0+w*.10,cut-.04)],.12))
+        if k%2==0 and light:
+            shapes.append((light,[(a0+w*.62,.04),(a0+w*.84,.04),(mix(tip,a1,.42),cut-.08),(mix(tip,a1,.22),cut-.02)],.2))
+        if fire:
+            s = end-.17
+            shapes.append((fire,[(mix(a0,tip,.50),end-.115),(mix(a0,tip,.85),s-.05),(tip+.0*w,s+.02),(mix(tip,a1,.24),s-.02),(mix(tip,a1,.33),end-.13),(tip,end-.004)],.28))
+        if hot:
+            shapes.append((hot,[(mix(a0,tip,.86),end-.06),(tip,end-.10),(mix(tip,a1,.12),end-.06),(tip,end-.012)],.4))
+    return shapes
+
+
+def away(chains, mm):
     return [[(x+mm,y,z) for x,y,z in line] for line in chains]
 
 
-def mantle(g):
-    # It hangs from a joint that takes less than half the turn of his chest: a wing seen edge-on is no wing, and in his guard he
-    # shows the camera nearly his whole front.
+def shroud(g):
+    # It hangs from a joint that takes less than half the turn of his chest, so it lies broad in the picture whichever way he turns.
     g.bone('Back',at='Spine2',turn=('Spine2','Head',.6))
-    # Under the wing: seven long pinions in its shadow, gilded where they end. The longest trail.
-    chains = [[(5.6,3.2,2.6),(6.2,5.2,-6),(6.6,6.6,-15.5),(6.8,7.6,-25.5),(6.8,8.6,-35.5),(6.8,9.8,-44.5)],
-              [(3.4,5.8,3.6),(4.0,9.8,-5.4),(4.0,13.4,-15.4),(3.8,16.6,-26),(3.6,19.6,-36.6),(3.4,22.2,-47)],
-              [(1.6,6.6,4.2),(1.6,13.2,-3.8),(1.2,19.4,-13.8),(.6,25.0,-24.6),(.2,30.2,-35.8),(0,34.6,-47)],
-              [(-.4,6.0,4.6),(-.4,14.4,-.6),(-.6,23.2,-8.8),(-1.2,31.6,-18.8),(-1.8,39.0,-30.0),(-2.2,45.4,-42.0)]]
-    under = Wing(chains)
-    count = 7
-    for k in range(count):
-        t = k/(count-1)
-        under.pinion((mix(.25,2.75,t),.06),(mix(.22,2.95,t),[.93,.965,.94,.975,.95,.985,1][k]),.27,(k%2)*.42+.05,
-                     ('mist','shade','gold','golddeep',None),cut=.86)
-    g.cloth('Pinions',root='Back',chains=away(chains),shapes=under.shapes,line=.6,stiffness=.115,drag=.76,gravity=.05,wind=.07,
-            lift=.36,wave=.10,waveHz=.7,leash=15,floor=True,legs=False)
-
-    # The wing: ivory, with the black tips of a crane and a gold band where the black begins.
-    chains = [[(3.8,4.0,3.2),(3.8,6.4,-5.2),(3.8,8.2,-14.6),(3.8,9.6,-24.4),(3.8,11.0,-34.6)],
-              [(1.2,6.6,4.8),(1.2,11.6,-4.0),(1.2,16.0,-14.0),(1.0,19.8,-24.6),(.8,23.2,-35.6)],
-              [(-.8,6.6,5.4),(-.8,14.6,-1.8),(-1.2,22.2,-11.4),(-1.8,29.0,-22.2),(-2.4,35.0,-33.4)],
-              [(-2.1,5.4,5.6),(-2.1,15.0,2.4),(-2.4,25.0,-4.8),(-3.0,34.4,-15.0),(-3.6,42.4,-27.0)]]
-    wing = Wing(chains)
-    count = 6
-    for k in range(count):
-        t = k/(count-1)
-        wing.pinion((mix(.3,2.72,t),.08),(mix(.26,2.94,t),[.90,.95,.93,.97,.95,1][k]),.32,(k%2)*.42+.05,
-                    ('ivory','bone' if k%2 else 'mist','night','nightdeep','gold'),cut=.80)
-    wing.edge('gold',3,1.1,.06,.80,.95)
-    g.cloth('Mantle',root='Back',chains=away(chains),shapes=wing.shapes,line=.6,stiffness=.15,drag=.74,gravity=.05,wind=.06,
-            lift=.30,wave=.08,waveHz=.75,leash=12,floor=True,legs=False)
-
-    # The coverts: two rows of short round feathers, and the waves along their hem.
-    chains = [[(1.8,5.2,4.6),(1.6,8.0,-2.0),(1.4,10.0,-10.0),(1.2,11.4,-18.4)],
-              [(-1.6,7.2,5.8),(-1.8,13.0,.2),(-2.0,18.4,-7.6),(-2.4,23.0,-16.6)],
-              [(-3.7,5.2,6.2),(-3.7,14.6,3.8),(-4.0,24.0,-2.2),(-4.4,32.4,-11.0)]]
-    cover = Wing(chains)
-
-    # Seigaiha: the hem ends in round waves, each of two gold rings on ivory, a second row between them above.
-    across = 3
-    steps = [pi*k/8 for k in range(9)]
-
-    def wave(a, s, r):
-        """Half a disc that hangs from (a, s), r of its full size."""
-        out = []
-        for t in steps:
-            x = clamp(a-cos(t)*r/across,0,2)
-            out.append((x,s+sin(t)*r*tall/cover.reach(x)))
-        return out
-    tall = 4.0
-    low, high = .80, .55
-    hem = []
-    for k in range(across):
-        hem += wave((2*k+1)/across,low,1)
-    cover.add('ivory!',[(0,0)]+hem+[(2,0),(1,0)],0)
-    for row,s0,centres in ((0,low,(1,3,5)),(1,high,(0,2,4,6))):
-        for c in centres:
-            for r,paint,up in ((1.0,'gold',.1),(.76,'ivory',.2),(.52,'gold',.3),(.27,'ivory',.4)):
-                cover.add(paint+'!',wave(c/across,s0,r),(.0 if row==0 else .32)+up)
-    cover.add('ivory!',[(0,0)]+[(2*k/8,high) for k in range(9)]+[(2,0),(1,0)],.05)
-    cover.add('bone!',[(.0,.05),(.0,high-.03),(.34,high-.03),(.25,.05)],.12)
-    cover.add('bone!',[(.72,.05),(.86,high-.03),(1.2,high-.03),(.98,.05)],.12)
-    cover.edge('gold',2,1.1,.02,.80,.8)
-    g.cloth('Coverts',root='Back',chains=away(chains),shapes=cover.shapes,line=.6,stiffness=.24,drag=.70,gravity=.04,wind=.05,
-            lift=.22,wave=.05,waveHz=.8,leash=6,floor=True,legs=False)
+    under = [[(3.4,4.8,3.0),(4.0,8.0,-6),(4.0,11,-17),(3.8,13.8,-29),(3.6,16.5,-41),(3.4,19,-50)],
+             [(1.6,6.6,4.2),(1.6,14.0,-4.4),(1.2,21.0,-15),(.6,27.4,-27),(.2,33.4,-38),(0,39,-47)],
+             [(-.4,6.0,4.8),(-.4,15.6,0),(-.6,25.6,-8.4),(-1.2,35.2,-18),(-1.8,44.0,-28),(-2.2,52,-37)]]
+    g.cloth('Shroud',root='Back',chains=away(under,2.0),shapes=sheet(2,5,1.0,5,('veildeep','veildark',None,'souldeep*','soul*'),.30),line=.6,
+            stiffness=.115,drag=.76,gravity=.05,wind=.08,lift=.38,wave=.12,waveHz=.6,leash=16,floor=True,legs=False)
+    chains = [[(3.4,3.4,3.4),(3.4,5.8,-5.4),(3.4,7.8,-15),(3.4,9.4,-25.4),(3.4,11.0,-36)],
+              [(1.2,6.4,5.0),(1.2,12.2,-4.0),(1.2,17.4,-14.0),(1.0,22,-25),(.8,26.2,-36.4)],
+              [(-.8,6.6,5.6),(-.8,15.2,-1.4),(-1.2,23.8,-10.6),(-1.8,31.6,-21),(-2.4,38.6,-32)],
+              [(-2.1,5.2,5.8),(-2.1,15.6,3.2),(-2.4,26.4,-3.0),(-3.0,37,-11.6),(-3.6,46.6,-21.5)]]
+    g.cloth('Mantle',root='Back',chains=away(chains,1.6),shapes=sheet(3,5,1.0,2,('veil','veilshade','veillit','soul*','hot*'),.26),line=.6,
+            stiffness=.15,drag=.74,gravity=.05,wind=.07,lift=.30,wave=.10,waveHz=.65,leash=12,floor=True,legs=False)
+    short = [[(1.2,4.6,4.8),(1.0,7.6,-1.6),(.8,9.6,-9),(.6,11,-17)],
+             [(-1.6,6.8,6.0),(-1.8,13.6,1.0),(-2.0,20,-6.0),(-2.4,25.6,-14)],
+             [(-3.4,5.0,6.2),(-3.4,14.8,4.6),(-3.7,25,-.2),(-4.1,34,-7)]]
+    g.cloth('Cowl',root='Back',chains=away(short,1.6),shapes=sheet(2,4,1.0,8,('veillit','veil','bonelit',None,None),.30),line=.6,
+            stiffness=.24,drag=.70,gravity=.04,wind=.05,lift=.22,wave=.06,waveHz=.8,leash=6,floor=True,legs=False)
+    # Before his thighs hangs one long strip from the knot of the rope.
+    strip = [[(-7.2,-7.6,.8),(-7.8,-8.2,-5),(-8.0,-8.4,-12),(-8.0,-8.4,-19),(-8.0,-8.2,-26)],[(-7.0,-3.0,1.0),(-7.6,-2.6,-5),(-7.8,-2.2,-12),(-7.8,-1.8,-18),(-7.8,-1.4,-24)]]
+    g.cloth('Strip',root='Hips',chains=strip,shapes=[('veil',[(0,0),(0,.70),(.16,.98),(.34,.80),(.5,.90),(.66,.72),(.86,1.0),(1,.66),(1,0)],0),
+            ('veilshade',[(.06,.04),(.34,.04),(.36,.7),(.2,.88),(.08,.66)],.12),('veillit',[(.62,.04),(.82,.04),(.84,.72),(.7,.62)],.12),
+            ('soul*',[(.08,.86),(.16,.97),(.28,.86),(.18,.78)],.24),('soul*',[(.78,.86),(.86,.98),(.95,.8),(.86,.76)],.24)],
+            line=.55,stiffness=.14,drag=.72,gravity=.07,wind=.05,lift=.26,wave=.07,waveHz=.7,leash=8,floor=True,legs=False)
 
 
 def build():
     g = Gear('yurei_yoroi',rim=RIM,paint=PAINT)
-    mantle(g)
-    yoke(g)
-    cuirass(g)
-    shoulders(g)
-    tassets(g)
+    g.undress(scarf=('veillit','veil','veilshade','veildeep'),boots='boot')
+    body(g)
+    shroud(g)
+    ribs(g)
+    rope(g)
+    skirts(g)
     limbs(g)
+    shoulders(g)
     return g

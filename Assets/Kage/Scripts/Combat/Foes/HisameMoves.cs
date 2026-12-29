@@ -280,7 +280,7 @@ namespace Kage
                 new AttackPattern("roof and gutter", RoofGutter, new PatternStep(Btn.P, -1), new PatternStep(Btn.S, vertical: -1, wait: 0)),
                 new AttackPattern("knock", KnockOn, new PatternStep(Btn.K), AttackPatterns.Link(Btn.S)),
                 // a touch, away, and back through him before he has followed
-                new AttackPattern("touch and go", TouchAndGo, new PatternStep(Btn.S), new PatternStep(Btn.K, -1, wait: 0), new PatternStep(Btn.S, 1, wait: 0)),
+                new AttackPattern("touch and go", TouchAndBack, new PatternStep(Btn.S), new PatternStep(Btn.K, -1, wait: 0), new PatternStep(Btn.S, 1, wait: 0)),
                 // out, through him, and a cut at his back before he has turned
                 new AttackPattern("ebb and flood", EbbFlood, new PatternStep(Btn.K, -1), new PatternStep(Btn.S, 1, wait: 0), new PatternStep(Btn.S, -1, wait: 4)),
                 new AttackPattern("under", Under, new PatternStep(Btn.S, vertical: -1, gate: PatternGate.Guarding), new PatternStep(Btn.S, wait: 4)),
@@ -299,6 +299,6 @@ namespace Kage
         static readonly AiTuning.PatternBand Patter = new(3f, 1.3f, 55), Leaves = new(3f, 1.4f, 60), Knock = new(2f, 1.6f, 80), Umbrella = new(2f, 1.35f, 90),
             Shutters = new(1.6f, 1.45f, 110), Ebb = new(4f, 1.45f, 110), TouchAndGo = new(5f, 1.4f, 50), Under = new(1.5f, 1.6f, 90),
             Squall = new(3f, 1.3f, 55), Cloudburst = new(4f, 1.4f, 65), Gutter = new(2f, 1.35f, 95), RoofGutter = new(2f, 1.45f, 110),
-            KnockOn = new(2f, 1.6f, 80), EbbFlood = new(4f, 1.45f, 100), OpeningFar = new(1f, 4f, 45), WakeShutter = new(0.7f, 2f, 90);
+            KnockOn = new(2f, 1.6f, 80), EbbFlood = new(7f, 1.45f, 70), TouchAndBack = new(7f, 1.4f, 40), OpeningFar = new(1f, 4f, 45), WakeShutter = new(0.7f, 2f, 90);
     }
 }

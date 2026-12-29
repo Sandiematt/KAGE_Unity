@@ -45,28 +45,28 @@ namespace Kage
         {
             id = Kage.Kuroe.Id, rank = 1,
             groundSpeed = 1.25f, runInBeyond = 3.3f, skill = -0.08f,
-            moveRate1 = 1.0f, moveRate2 = 1.03f, damage1 = 0.9f, damage2 = 0.95f, cooldown1 = 1.15f, cooldown2 = 1.0f, phase2Speed = 1.05f,
+            moveRate1 = 1.0f, moveRate2 = 1.03f, damage1 = 0.9f, damage2 = 0.95f, cooldown1 = 1.1f, cooldown2 = 0.92f, phase2Speed = 1.05f,
         };
 
         public static readonly SubBossTier Garan = new()
         {
             id = Kage.Garan.Id, rank = 2,
             groundSpeed = 1.36f, runInBeyond = 3.0f, skill = 0f,
-            moveRate1 = 1.03f, moveRate2 = 1.05f, damage1 = 1.0f, damage2 = 1.07f, cooldown1 = 1.0f, cooldown2 = 0.9f, phase2Speed = 1.08f,
+            moveRate1 = 1.03f, moveRate2 = 1.05f, damage1 = 1.0f, damage2 = 1.07f, cooldown1 = 1.0f, cooldown2 = 0.82f, phase2Speed = 1.08f,
         };
 
         public static readonly SubBossTier Hisame = new()
         {
             id = Kage.Hisame.Id, rank = 3,
             groundSpeed = 1.3f, runInBeyond = 2.6f, skill = 0.04f,
-            moveRate1 = 1.07f, moveRate2 = 1.11f, damage1 = 1.26f, damage2 = 1.32f, cooldown1 = 0.9f, cooldown2 = 0.8f, phase2Speed = 1.1f,
+            moveRate1 = 1.07f, moveRate2 = 1.11f, damage1 = 1.26f, damage2 = 1.40f, cooldown1 = 0.9f, cooldown2 = 0.74f, phase2Speed = 1.1f,
         };
 
         public static readonly SubBossTier Shiden = new()
         {
             id = Kage.Shiden.Id, rank = 4,
             groundSpeed = 1.55f, runInBeyond = 2.3f, skill = 0.2f,
-            moveRate1 = 1.1f, moveRate2 = 1.15f, damage1 = 1.3f, damage2 = 1.38f, cooldown1 = 0.8f, cooldown2 = 0.7f, phase2Speed = 1.12f,
+            moveRate1 = 1.1f, moveRate2 = 1.15f, damage1 = 1.3f, damage2 = 1.38f, cooldown1 = 0.8f, cooldown2 = 0.66f, phase2Speed = 1.12f,
         };
 
         /// <summary>The four rungs in Act I order.</summary>

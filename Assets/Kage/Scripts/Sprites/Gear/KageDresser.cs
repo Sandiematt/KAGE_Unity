@@ -21,7 +21,7 @@ namespace Kage
     /// Puts gear on a drawing of the sprite Kage (ADR-0016). Into a texture at the sheet's own density go the gear, with its depth, and then the drawing with
     /// the depth of its sheet: what of him is in front covers the gear, sample for sample, and what is behind does not. The picture is shown by one quad in the
     /// sprite's place and order. The gear is drawn four samples a pixel in a buffer that is only borrowed; the drawing is copied texel for texel, so it does
-    /// not change where there is no gear.
+    /// not change where there is no gear. An armour that is a whole outfit has his old clothes left out of the drawing (<see cref="KageUndress"/>).
     /// <para>It draws at once, outside any camera, in play mode and in edit mode.</para>
     /// </summary>
     public sealed class KageDresser : IDisposable
@@ -43,6 +43,7 @@ namespace Kage
         readonly CommandBuffer _list = new() { name = "Dress Kage" };
         readonly MaterialPropertyBlock _block = new(), _tint = new();
         readonly Vector4[] _turn = new Vector4[GearSpace.MostBones], _place = new Vector4[GearSpace.MostBones], _drift = new Vector4[GearSpace.MostLocks];
+        readonly KageUndress _undress = new();
         RenderTexture _texture;
         int _wide, _tall;               // the part of the texture that is in use
 
@@ -176,6 +177,15 @@ namespace Kage
             _block.SetVector(Rect, new Vector4(left, below, w, h));
             _block.SetVector(Sheet, new Vector4(drawing.rect[0], drawing.rect[1], 1f / fine, 0f));
             _block.SetVector(Size, size);
+            KageUndress.Leave(_block);
+            for (int i = 0; i < count; i++)
+            {
+                if (layers[i].model.Dress is not { } dress) continue;
+                _undress.Find(layers[i].place, layers[i].turn, drawing);
+                _undress.Give(_block, dress, new Vector2(drawing.rect[0] + drawing.anchor[0] * drawing.rect[2], drawing.rect[1] + drawing.anchor[1] * drawing.rect[3]),
+                    GearSpace.CellMm / clip.cellHeight);
+                break;
+            }
             _list.DrawMesh(Quad, Matrix4x4.identity, _sheet, 0, 0, _block);
             if (wide.bindMS) _list.ResolveAntiAliasedSurface(buffer, _texture);
             else _list.Blit(buffer, _texture);

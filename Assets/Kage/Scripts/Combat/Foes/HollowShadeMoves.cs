@@ -27,6 +27,10 @@ namespace Kage
     {
         public readonly MoveDef palm, draw, moon, breath, echo, thrust, slip, kick, reap, guard, air;
 
+        /// <summary>Chest to chest (<see cref="CloseString"/>): a cold hand on his face, the boot, and the reap at his ankles; or the boot, and the blade held up over him for as long as a breath.</summary>
+        public readonly MoveDef coldHands, breathOnHim;
+        public const string ColdHands = "shade.coldHands", BreathOnHim = "shade.breathOnHim", ShoveId = "shade.kick";
+
         static readonly HitPoint[] Blade = { HitPoint.Blade };
         static readonly HitPoint[] Palm = { HitPoint.Fist };
         static readonly HitPoint[] Boot = { HitPoint.FootN };
@@ -177,7 +181,12 @@ namespace Kage
             moon.chain[Btn.P] = breath;
             kick.chain[Btn.S] = draw;
             thrust.chain[Btn.S] = moon;
+
+            coldHands = CloseString.Make(ColdHands, "Cold Hands", 84, new(palm, 16, 3, .28f), new(kick, 34, 3, .10f), new(reap, 57, 6, .06f));
+            breathOnHim = CloseString.Make(BreathOnHim, "Breath on Him", 78, new(kick, 16, 3, .14f), new(breath, 48, 8, .14f));
         }
+
+        public override MoveDef Ability(string abilityId) => abilityId == ShoveId ? kick : CloseString.Find(abilityId, coldHands, breathOnHim);
 
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
         {

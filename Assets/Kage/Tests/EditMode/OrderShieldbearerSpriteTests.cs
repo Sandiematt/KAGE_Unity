@@ -1,4 +1,5 @@
 using Kage.CombatLab;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -12,7 +13,7 @@ namespace Kage.Tests
             var set = SpriteRoster.Get(OrderShieldbearer.Id);
             Assert.IsNotNull(set);
             float mm = set.Size / 172f;
-            foreach (var clip in set.Clips.Values)
+            foreach (var clip in set.Clips.Values.Where(c => c.sources == null))      // a splice shows pictures of these (SpriteSplice)
                 for (int i = 0; i < clip.images.Length; i++)
                 {
                     var pose = clip.images[i];

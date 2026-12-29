@@ -82,8 +82,8 @@ The windup of every draw but the low ones is one picture (`Coil()`): hand closed
 | `sayo.secondHand` | the phase change | `sayo.secondHand` | 104 | none. Untouchable 0–90 | | | none | still 4, click 22, draw 38, cut 40, gather 66, tap 80, home 98 |
 | `sayo.secondCut` (S) | Second Cut | `sayo.secondCut` | 56 | 22–25 Mid 6 | Blade | 1.34 / 1.76, then 1.53 / 0.99 | +.28 on 15–22, back 38–50 | tap 4, draw 20, cut 22, home 48 |
 | `sayo.buttStrike` (P) | Butt Strike | `sayo.scabbardCheck` | 46 | 20–23 Mid 4 | Scabbard | 1.27 / 1.22, from 0.31 | +.22 on 13–20, back 30–42 | tap 2, draw 18, cut 20, home 40 |
-| `sayo.hookAndFall` (K, and chest to chest) | Hook and Fall | `sayo.hookAndFall` | 80 | 20–23 **Low** 4, 45–49 **Overhead** 8, heavy | Scabbard, Blade | 1.18 / 0.25, then 1.43 / 0.57 (starts at 1.78 up) | +.34 on 12–20, +.18 on 36–45, back 60–75 | tap 2, draw 18, cut 20, tap 27, draw 43, cut 45, home 71 |
-| `sayo.bothHands` | Both Hands | `sayo.bothHands` | 90 | 20–23 Mid 3, 38–41 **High** 4, 56–60 Mid 7, heavy | Scabbard, Hilt, both | 1.19 / 1.13; 0.68 / 1.62; 1.43 / 0.86 | +.22, +.12, +.14 before each, back 70–85 | tap 2, draw 18, cut 20, 38 and 56, home 80 |
+| `sayo.hookAndFall` (K, and chest to chest) | Hook and Fall | `sayo.hookAndFall` | 72 | 20–23 **Low** 4, 45–49 **Overhead** 8, heavy | Scabbard, Blade | 1.18 / 0.25, then 1.43 / 0.57 (starts at 1.78 up) | +.34 on 12–20, +.18 on 36–45, back 57–69 | tap 2, draw 18, cut 20, tap 27, draw 43, cut 45, home 66 |
+| `sayo.bothHands` | Both Hands | `sayo.bothHands` | 82 | 20–23 Mid 3, 38–41 **High** 4, 56–60 Mid 7, heavy | Scabbard, Hilt, both | 1.19 / 1.13; 0.68 / 1.62; 1.43 / 0.86 | +.22, +.12, +.14 before each, back 68–79 | tap 2, draw 18, cut 20, 38 and 56, home 76 |
 | `halfFang` in this phase: `sayo.wholeFang` | Whole Fang | `sayo.wholeFang` | 124 | 22–25 **Low** 3, 40–43 Mid 4, 58–61 **High** 4, 88–92 **Overhead** 9, heavy | Scabbard, Blade, Scabbard, Blade | 1.30 / 0.39; 1.50 / 1.20; 1.39 / 1.57; 1.42 / 0.51 (starts at 1.83 up) | +.50 on 13–22, +.16, +.16, +.26 on 78–87, back 104–119 | tap 4, draw 20, cut 22, 40, 58, **tap 70**, draw 86, cut 88, home 114 |
 | `counterStance` | Counter Stance | `counterStance` | 68 | none. Turns aside a blow from the front on 10–42 | Scabbard held out | | none | gather 2, still 10, home 42 |
 | `sayo.secondKaeshi` | Second Kaeshi | `sayo.secondKaeshi` | 56 | 20–23 Mid 11, always critical | Blade | 1.32 / 1.84, then 1.53 / 1.07 | +.40 on 13–20, back 38–52 | tap 2, draw 18, cut 20, home 49 |
@@ -103,7 +103,7 @@ Two hands, two materials. The scabbard's blows are blunt and short and come from
 | --- | --- | --- | --- | --- | --- |
 | `sayo.secondCut` (attacks) | The blade goes back past upright and the scabbard comes up to it: tap. | Down through his collarbone to his hip, the scabbard pulled in to her ribs. | Point low ahead, then up and over into the stance. | SS `slash` f9–31; Axe `attack downward` f16–36 | Either guard, or parry 18 after the tap. |
 | `sayo.scabbardCheck` (arts), also Butt Strike | The scabbard drawn back level at her left hip, end first. The sword stays high. | The end of it straight into his chest, left shoulder in front, back leg straight. | The left arm folds, feet stay. | GS `spell cast` f3–20 (left hand); SS `casting (2)` f2–20 | As the Hilt Check. Butt Strike has a tap, the shove a glint. |
-| `sayo.hookAndFall` (arts) | Tap, then she sinks and the scabbard goes out low behind her left knee. | Hooks it behind his front knee and pulls (20), so his head comes down to meet the sword. She rises, holds, taps again (27, glint), and drops the blade on him (45). | Bowed over the cut, 31 frames. | SS `slash (5)` f28–36 with the left arm (`off_blade`), then GS `slash` f12–27 or SS `casting` f13–54 for the hold | Low guard, then stand up into a high one: the second tap says when. Jumping the hook works, landing in the overhead doesn't. |
+| `sayo.hookAndFall` (arts) | Tap, then she sinks and the scabbard goes out low behind her left knee. | Hooks it behind his front knee and pulls (20), so his head comes down to meet the sword. She rises, holds, taps again (27, glint), and drops the blade on him (45). | Bowed over the cut, 23 frames. | SS `slash (5)` f28–36 with the left arm (`off_blade`), then GS `slash` f12–27 or SS `casting` f13–54 for the hold | Low guard, then stand up into a high one: the second tap says when. Jumping the hook works, landing in the overhead doesn't. |
 | `sayo.bothHands` (arts) | Chest to chest: tap, scabbard drawn back at the ribs. | Butt in his ribs (20), pommel across his jaw (38), and both arms cross and open through his middle, sword over scabbard (56). | Arms wide, chest open to the camera. The best moment to hit her. | GS `spell cast` f3–14 → `raikon:Elbow Punching` f8–24 → SS `power up` f9–23; `closeup.py` | Either guard holds all three; parry the last. 30 frames open. |
 | `sayo.wholeFang` (arts) | Tap, and she steps in low with the scabbard trailing. | Scabbard at the shins, turning into it (22). Blade up through the belly out of the same turn (40). Backhand of the scabbard at the temple (58). Then she stands over him, still, the sword at its highest: tap (70, glint), and down (88). Four heights, four angles, never the same hand twice. | The deepest of her cuts, held to 101. 32 frames open, and no string goes on from it. | SS `slash (2)` f14–40 for the turn of the body; Axe `combo attack ver. 2` f44–95 (backhand, hop, long chop); SS `slash (5)` f28–36 for the first | Down, up, up, and wait for the tap before the last: whoever answers it on the old beat is early. Each can be parried, and the string goes on through a parry until the last. |
 | `counterStance` (arts) | The scabbard goes out upright at arm's length, right in front of his eyes; the sword far back behind her, level. | Holds it from 10 to 42, only breathing. | Lowers both, visibly disappointed, 26 frames open. | SS `block` f5–18 → SS `block idle`; `Pro Magic Pack/Standing Block Idle` | Don't hit it. Wait, walk round her, throw her, then punish. |
@@ -219,10 +219,10 @@ Frames of the fight on Normal: Quiet Hand at 1.14 (1.163 before the first blow, 
 | Mist Sweep | 18.9 | | 26.3 |
 | Hilt Check | 17.2, glint | | 24.6 |
 | Kaeshi | 17.2, after a wait of 10 to 22 | | 27.2 |
-| Second Cut / + Hook and Fall | 18.1 | 19.0 | 26.1 |
+| Second Cut / + Hook and Fall | 18.1 | 19.0 | 19.3 |
 | Butt Strike | 16.5 | 21.5 to Second Cut | 19.3 |
-| Hook and Fall | 16.5 | 18.5, glint | 26.1 |
-| Both Hands | 16.5 | 12.6, 12.6 | 25.2 |
+| Hook and Fall | 16.5 | 18.5, glint | 19.3 |
+| Both Hands | 16.5 | 12.6, 12.6 | 18.5 |
 | Whole Fang | 18.1 | 12.6, 12.6, 22.7 with a glint | 26.9 |
 | Second Kaeshi | 16.5 | | 27.7 |
 | Quiet Pierce | 21.4 | | 29.4 |
@@ -233,3 +233,25 @@ Frames of the fight on Normal: Quiet Hand at 1.14 (1.163 before the first blow, 
 
 - A blow that lands inside a string leaves him reeling for less than the way to the next one, so he can guard the next. The two that matter: First Draw into Low Return, about 12 frames of reeling and 3 of his own before a blow the low guard stops; Slow Hand into the Overhead, about 13 of reeling and 8 of his own to step or parry. (Worked out from the stun of each blow and the length of the move, not measured.)
 - In reach of what: every first blow but the throw covers a Kage from touching distance (0.72 m) to the distance its rule or ability begins it at.
+
+## Chest to chest: the strings of 2026-12-29
+
+The owner: "they rarely fight at all; add more close-range combat mechanics to the sub-bosses". Three more in each phase for a Kage within 1.1 m, cut from blows of the moves above, poses, hit points and drawings alike, so they land where those do. `SayoInside.cs`. Her steel keeps the count: 18 frames after the click, or the tap. Pocket Cuts, Low Courtesy, Sheathed Lesson and Wrist Trap go on into each other, as do Hook and Fall, Under and Over, Turned Wrist and Both Hands; Long Knock ends it.
+
+After a string of his that her guard has stopped she traps his wrist (Turned Wrist). When he crowds her: the grip and a fading step, or Long Knock. A held guard gets the grip, and then the scabbard round his neck. After 65 free frames (42) without a blow she strikes. Holes in the fight are measured by `FoePressureReport`; `ActTwoCloseQuartersTests` holds these rules.
+
+### Quiet Hand
+
+| Move | Frames | Blows: frames, level, damage | Strikes with | Travel (m, frames) | Cues and their frames | Drawn with (clip, exposures) | How it is beaten |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Sheathed Lesson**<br>`sayo.sheathedLesson` | 90, open 30 | 19–22 Mid 3<br>39–42 High 3<br>57–60 Mid 6, heavy | grip, hilt, blade | +0.24 on 12–19, +0.28 on 30–38, +0.10 on 50–56, −0.26 on 70–84 | `gather` 4, `cut` 19, `click` 39, `cut` 39, `draw` 55, `cut` 57, `home` 84 | `hiltCheck` 0–12, `pocketCuts` 2–22 | Guard standing. The click is on the second blow: the draw comes 18 frames after it. |
+| **Wrist Trap**<br>`sayo.wristTrap` | 80, open 32 | 18–22 High 3<br>45–48 Mid 7, heavy | scabbard, blade | +0.24 on 11–18, +0.24 on 39–45, −0.24 on 60–74 | `gather` 4, `cut` 18, `click` 27, `draw` 43, `cut` 45, `home` 74 | `scabbardThrow` 0–13, `firstDraw` 6–30, `sayoSlowHand` 23–23 | Guard standing. After the scabbard she is silent; 18 frames after the click the cut is level. |
+| **Low Courtesy**<br>`sayo.lowCourtesy` | 82, open 33 | 19–22 High 3<br>45–49 Low 7, heavy | hilt, blade | +0.28 on 10–18, +0.26 on 36–45, −0.24 on 62–76 | `gather` 4, `cut` 19, `click` 27, `draw` 43, `cut` 45, `home` 76 | `pocketCuts` 0–8, `mistSweep` 1–21 | Guard standing, then low: she sinks before the click, which Wrist Trap does not. |
+
+### Second Hand
+
+| Move | Frames | Blows: frames, level, damage | Strikes with | Travel (m, frames) | Cues and their frames | Drawn with (clip, exposures) | How it is beaten |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Under and Over**<br>`sayo.underAndOver` | 90, open 23 | 20–23 Low 4<br>38–41 High 4<br>63–67 Mid 8, heavy | scabbard, pommel, both | +0.34 on 12–20, +0.12 on 28–36, +0.14 on 55–62, −0.30 on 75–86 | `tap` 2, `draw` 18, `cut` 20, `cut` 38, `tap` 45, `draw` 61, `cut` 63, `home` 83 | `hookAndFall` 0–10, `bothHands` 9–31 | Low, then standing. The second tap counts the last one. |
+| **Turned Wrist**<br>`sayo.turnedWrist` | 72, open 23 | 22–25 High 4<br>46–49 Low 8, heavy | scabbard, scabbard | +0.16 on 14–21, +0.34 on 38–46, −0.26 on 56–68 | `tap` 4, `draw` 20, `cut` 22, `tap` 28, `draw` 44, `cut` 46, `home` 66 | `wholeFang` 0–1, `wholeFang` 19–24, `hookAndFall` 1–9, `scabbardCheck` 12–17 | Standing, then low, on the tap. |
+| **Long Knock**<br>`sayo.longKnock` | 70, open 24 | 20–23 Mid 4<br>42–46 Mid 7, heavy | scabbard, scabbard | +0.22 on 10–18, +0.35 on 35–42, −0.50 on 53–66 | `tap` 2, `draw` 18, `cut` 20, `tap` 24, `draw` 40, `cut` 42, `home` 64 | `bothHands` 0–8, `scabbardCheck` 3–17 | Guard standing. She slides back off it and is 24 frames open. |

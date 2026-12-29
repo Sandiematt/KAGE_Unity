@@ -68,11 +68,14 @@ namespace Kage.Tests
         [TestCase("mumei", global::Kage.Kuroe.Id, false)]
         public void Render(string weapon, string foeId, bool sprites) => Render(weapon, foeId, sprites, HitPoint.Fist, Every, 1.75f);
 
-        /// <summary>The leg combo on a mini-boss, a picture every six frames (finisher-legs-&lt;foe&gt;-&lt;sprites|rig&gt;.png).</summary>
-        [TestCase("kagetsu", "order_ironclad", true)]
-        [TestCase("mumei", "hollow_shade", true)]
-        [TestCase("mumei", "order_ironclad", false)]
-        public void RenderLegs(string weapon, string foeId, bool sprites) => Render(weapon, foeId, sprites, HitPoint.FootN, 6, 1.5f);
+        /// <summary>Four seeds for the four mixed finishes, including the sub-bosses that share them.</summary>
+        [TestCase("kagetsu", "order_ironclad", true, 171)]
+        [TestCase("mumei", "hollow_shade", true, 172)]
+        [TestCase("tsubame", global::Kage.Shiden.Id, true, 173)]
+        [TestCase("onikiri", global::Kage.Garan.Id, true, 174)]
+        [TestCase("mumei", "order_ironclad", false, 171)]
+        public void RenderMixed(string weapon, string foeId, bool sprites, int seed) =>
+            Render(weapon, foeId, sprites, HitPoint.FootN, 10, 1.5f, seed: seed);
 
         /// <summary>The last blow of the finishers that leave the weapon in the foe, the blood, and Kage without it, every six frames (finisher-left-&lt;weapon&gt;-...png).</summary>
         [TestCase("mizuchi", global::Kage.Kuroe.Id, true)]
@@ -86,7 +89,7 @@ namespace Kage.Tests
         [TestCase("mumei", global::Kage.Garan.Id, true)]
         public void RenderLeft(string weapon, string foeId, bool sprites) => Render(weapon, foeId, sprites, HitPoint.Fist, 6, 1.3f, after: true);
 
-        void Render(string weapon, string foeId, bool sprites, HitPoint with, int every, float up, bool after = false)
+        void Render(string weapon, string foeId, bool sprites, HitPoint with, int every, float up, bool after = false, int seed = 171)
         {
             _root = new GameObject("Finisher review");
             var world = new GameObject("Stage").transform;
@@ -99,7 +102,7 @@ namespace Kage.Tests
             _cam.orthographic = true;
             _cam.targetTexture = _rt;
             _cam.aspect = W / (float)H;
-            var fight = new FightBuilder(world, 171, manualClock: true);
+            var fight = new FightBuilder(world, seed, manualClock: true);
             fight.Context.SpriteFighters = sprites;
             fight.Context.SimulateVisuals = true;
             if (!BossArena.TryBuild(world, _rig, foeId)) fight.AddGround();
@@ -126,7 +129,7 @@ namespace Kage.Tests
             Assert.IsNotNull(finisher, "a finisher holds the foe");
             for (int i = 0; i < 10 && kage.move != finisher.move; i++) loop.StepHeadless();
             float x = (kage.Pos.x + foe.Pos.x) * .5f;
-            string name = $"finisher-{(after ? "left-" : "")}{(with == HitPoint.FootN ? "legs-" + foeId : weapon + "-" + foeId)}-{(sprites ? "sprites" : "rig")}";
+            string name = $"finisher-{(after ? "left-" : "")}{(with == HitPoint.FootN ? finisher.id + "-" : "")}{weapon}-{foeId}-{(sprites ? "sprites" : "rig")}";
             for (int frame = 0; frame <= finisher.move.total + (after ? 90 : 8) && _shots.Count < 30; frame++)
             {
                 if (after ? frame >= finisher.knockOut - 4 && (frame - finisher.knockOut) % every == 0 : frame % every == 0 || System.Array.IndexOf(finisher.blows, frame) >= 0 || frame == finisher.knockOut)

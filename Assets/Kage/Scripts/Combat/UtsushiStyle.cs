@@ -23,6 +23,9 @@ namespace Kage
         static bool Turned(StyleView v) => UtsushiMoves.Reversed(v.Self);
         static bool Up(StyleView v) => !v.Kage.IsDown;
 
+        ActTwoTempo _tempo;
+        bool Late(StyleView v, int frames) => ActTwoTempo.Late(ref _tempo, v, frames);
+
         public UtsushiStyle()
         {
             var t = BossTuning.Current;
@@ -44,6 +47,30 @@ namespace Kage
             Rule("into his miss", StyleResponse.Move(Btn.S, fwd: 1))
                 .Within(1.35f, 2.3f).When(v => Missed(v, 14)).Chance(.13f).Cooldown(70).EveryFrame();
 
+            // ---------------------------------------------------------------- chest to chest (UtsushiInside), and never a hole in it
+            Rule("his string, taken out of his hand", StyleResponse.Ability(UtsushiAbilities.Taken))
+                .Within(0f, 1.15f).When(v => Faced(v) && ActTwoTempo.Guarded(v)).Chance(.25f).Cooldown(90).EveryFrame();
+            Rule("crowded: the held reflection", StyleResponse.Ability(UtsushiAbilities.HeldReflection))
+                .Within(0f, 1.05f).When(v => Faced(v) && ActTwoTempo.Crowds(v)).AtOwnRisk().Chance(.06f).Cooldown(200).EveryFrame();
+            Rule("too long: what he did last", StyleResponse.Ability(UtsushiAbilities.Taken))
+                .Within(0f, 1.1f).When(v => Faced(v) && v.Reader.LastAttack != null && Late(v, 60)).AtOwnRisk().Chance(.4f).Cooldown(60).EveryFrame();
+            Rule("too long: shadow boxing", StyleResponse.Ability(UtsushiAbilities.ShadowBoxing))
+                .Within(0f, 1.1f).When(v => Faced(v) && Late(v, 60)).AtOwnRisk().Chance(.5f).Cooldown(60).EveryFrame();
+            Rule("too long: the low mirror", StyleResponse.Ability(UtsushiAbilities.LowMirror))
+                .Within(0f, 1.1f).When(v => Faced(v) && Late(v, 60)).AtOwnRisk().Cooldown(60).EveryFrame();
+            Rule("his string is spent: the wrong way round", StyleResponse.Ability(UtsushiAbilities.WrongWay))
+                .Within(0f, 1.15f).When(v => Turned(v) && ActTwoTempo.Guarded(v)).Chance(.25f).Cooldown(80).EveryFrame();
+            Rule("crowded: cut short", StyleResponse.Ability(UtsushiAbilities.CutShort))
+                .Within(0f, 1.05f).When(v => Turned(v) && ActTwoTempo.Crowds(v)).AtOwnRisk().Chance(.07f).Cooldown(180).EveryFrame();
+            Rule("too long: two faces", StyleResponse.Ability(UtsushiAbilities.TwoFaces))
+                .Within(0f, 1.1f).When(v => Turned(v) && Late(v, 40)).AtOwnRisk().Chance(.5f).Cooldown(50).EveryFrame();
+            Rule("too long: the wrong way round", StyleResponse.Ability(UtsushiAbilities.WrongWay))
+                .Within(0f, 1.1f).When(v => Turned(v) && Late(v, 40)).AtOwnRisk().Cooldown(50).EveryFrame();
+            Rule("too long: a cut, and one more", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.K)))
+                .Within(0f, 1.45f).When(v => Late(v, Turned(v) ? 46 : 67)).AtOwnRisk().Cooldown(50).EveryFrame();
+            Rule("too long: a long step", StyleResponse.Move(Btn.S, fwd: 1))
+                .Within(1.1f, 2.4f).When(v => Late(v, Turned(v) ? 40 : 60)).AtOwnRisk().Cooldown(50).EveryFrame();
+
             // ---------------------------------------------------------------- when it decides
             Rule("the play", StyleResponse.Ability(UtsushiAbilities.Masquerade))
                 .Within(1.4f, 6f).When(v => UtsushiAbilities.MayPlay(v.Self, v.Kage)).Chance(.8f).Cooldown(600);
@@ -59,6 +86,8 @@ namespace Kage
             // a held guard: taken hold of, split from above, or cut away at the ankles
             Rule("take hold of the guard", StyleResponse.Move(Btn.P, fwd: 1))
                 .Within(0f, 1f).When(Faced).KageGuarding().Chance(.4f).Cooldown(150);
+            Rule("a heel, and it takes hold", StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.P, fwd: 1)))
+                .Within(0f, .95f).When(Faced).KageGuarding().Chance(.35f).Cooldown(200);
             Rule("split the guard", StyleResponse.Ability(UtsushiAbilities.Crescent))
                 .Within(0f, 1.75f).When(Faced).KageGuarding().Cooldown(70);
             Rule("under the guard", StyleResponse.Move(Btn.S, dy: -1))

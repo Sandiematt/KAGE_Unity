@@ -248,7 +248,7 @@ namespace Kage.Tests
                 "ability:utsushi.emptyHeel|utsushi.emptyHeel|17-23:8",
                 "ability:utsushi.emptyPalm|utsushi.emptyPalm|16-22:9",
                 "ability:utsushi.faceToFace|utsushi.faceToFace|17-21:3,34-38:3,55-59:4",
-                "ability:utsushi.insideOut|utsushi.insideOut|17-21:3,34-38:3,54-58:5",
+                "ability:utsushi.insideOut|utsushi.insideOut|17-21:3,34-38:4,54-58:7",          // a little heavier since 2026-12-29
                 "ability:utsushi.masquerade|utsushi.masquerade|",
                 "ability:utsushi.mirrorCrescent|utsushi.mirrorCrescent|18-21:4,38-42:6",
                 // Kasane
@@ -270,6 +270,32 @@ namespace Kage.Tests
                 "ability:kasaneChain|kasaneChain|30-35:6",
                 "ability:ledgerFang|ledgerFang|30-34:5,46-50:8",
                 "ability:ledgerStep|ledgerStep|62-67:6",
+                // the owner, 2026-12-29: three more in each phase for a Kage who stands against them (TsugumiInside and the others)
+                "ability:tsugumi.knockTwice|tsugumi.knockTwice|18-21:3,38-43:6",
+                "ability:tsugumi.signedFor|tsugumi.signedFor|17-21:2,36-40:3,57-60:6",
+                "ability:tsugumi.doorShut|tsugumi.doorShut|18-21:3,37-43:5",
+                "ability:tsugumi.postageDue|tsugumi.postageDue|19-22:3,35-38:3,54-60:8",
+                "ability:tsugumi.smallPrint|tsugumi.smallPrint|16-19:3,34-38:3,60-65:8",
+                "ability:tsugumi.homeAddress|tsugumi.homeAddress|18-24:4,45-49:9",
+                "ability:sayo.sheathedLesson|sayo.sheathedLesson|19-22:3,39-42:3,57-60:6",
+                "ability:sayo.wristTrap|sayo.wristTrap|18-22:3,45-48:7",
+                "ability:sayo.lowCourtesy|sayo.lowCourtesy|19-22:3,45-49:7",
+                "ability:sayo.underAndOver|sayo.underAndOver|20-23:4,38-41:4,63-67:8",
+                "ability:sayo.turnedWrist|sayo.turnedWrist|22-25:4,46-49:8",
+                "ability:sayo.longKnock|sayo.longKnock|20-23:4,42-46:7",
+                "ability:utsushi.shadowBoxing|utsushi.shadowBoxing|16-22:3,37-41:3,55-59:5",
+                "ability:utsushi.lowMirror|utsushi.lowMirror|17-20:3,41-45:6",
+                "ability:utsushi.heldReflection|utsushi.heldReflection|17-21:3,41-47:6",
+                "ability:utsushi.takenHand|utsushi.takenHand|22-26:3,43-49:6",
+                "ability:utsushi.wrongWay|utsushi.wrongWay|17-21:4,36-40:4,62-66:9",
+                "ability:utsushi.cutShort|utsushi.cutShort|17-21:4,36-40:4,55-61:8",
+                "ability:utsushi.twoFaces|utsushi.twoFaces|18-22:4,41-45:9",
+                "ability:kasane.woundFist|kasane.woundFist|19-23:3,39-43:3,59-64:6",
+                "ability:kasane.overdue|kasane.overdue|19-23:3,42-48:6",
+                "ability:kasane.stampedTwice|kasane.stampedTwice|19-24:3,48-53:6",
+                "ability:kasane.hauledIn|kasane.hauledIn|24-28:5,45-51:10",
+                "ability:kasane.trippedUp|kasane.trippedUp|22-27:4,54-60:10",
+                "ability:kasane.compoundInterest|kasane.compoundInterest|20-24:4,43-49:5,67-73:9",
             }, actTwo);
             lines = lines.Except(actTwo).ToArray();
             // What the Flicker and the Husk have for Act II's roads alone (SAN-214) are additions. Nothing they fight with in Act I changed.
@@ -309,8 +335,37 @@ namespace Kage.Tests
                 "ability:hisame.eavesElbow|hisame.eavesElbow|19-23:6",
                 "ability:shiden.shortDrill|shiden.shortDrill|17-21:3,33-37:3,53-57:5",
                 "ability:shiden.hobnail|shiden.hobnail|18-22:3,37-40:5",
+                // the strings of 2026-12-29 (CloseQuarters.Strings.cs)
+                "ability:kuroe.hookAndShove|kuroe.hookAndShove|16-20:3,36-40:3,58-61:5",
+                "ability:kuroe.strikeOut|kuroe.strikeOut|16-19:3,44-48:7",
+                "ability:kuroe.finalNotice|kuroe.finalNotice|16-20:3,36-39:5",
+                "ability:kuroe.redLine|kuroe.redLine|15-19:2,30-34:2,48-52:3,69-73:5",
+                "ability:garan.twinGates|garan.twinGates|17-20:4,30-33:4,51-55:7",
+                "ability:garan.collarTie|garan.collarTie|17-20:3",
+                "ability:garan.pestle|garan.pestle|16-20:4,34-38:4,56-60:7",
+                "ability:garan.reapAndRam|garan.reapAndRam|17-21:5,41-46:8",
+                "ability:garan.hiltStorm|garan.hiltStorm|17-21:4,37-41:4,64-68:8",
+                "ability:garan.hornsAndGate|garan.hornsAndGate|19-24:5,49-53:10",
+                "ability:hisame.gutterKnee|hisame.gutterKnee|16-20:3,34-38:4,56-60:6",
+                "ability:hisame.flashFlood|hisame.flashFlood|16-19:2,29-32:2,45-49:3,64-67:5",
+                "ability:hisame.eddy|hisame.eddy|16-21:4,39-43:6",
+                "ability:hisame.cloudburst|hisame.cloudburst|17-20:3,35-39:3,53-57:3,76-81:5",
+                "ability:shiden.breach|shiden.breach|17-21:2,41-45:4",
+                "ability:shiden.ferruleReap|shiden.ferruleReap|17-21:2,38-42:3,54-58:4",
+                "ability:shiden.bootDrill|shiden.bootDrill|18-22:2,34-38:3,56-60:4",
+                "ability:shiden.lastDrill|shiden.lastDrill|17-21:2,37-41:3,61-66:4,82-86:6",
             }, inside);
-            lines = lines.Except(inside).Concat(OldActTwo).OrderBy(line => line, System.StringComparer.Ordinal).ToArray();
+            // and their answers to a spent string, which are asked on every free frame and not only inside
+            var answers = lines.Where(line => CloseQuarters.Answers.Any(id => line.StartsWith("ability:" + id + "|"))).ToArray();
+            CollectionAssert.AreEquivalent(new[]
+            {
+                "ability:kuroe.turnedPage|kuroe.turnedPage|15-19:4",
+                "ability:garan.hornToll|garan.hornToll|17-22:6",
+                "ability:garan.tollGate|garan.tollGate|17-21:4,37-41:6",
+                "ability:hisame.passingShower|hisame.passingShower|34-38:8",
+                "ability:shiden.turnedHaft|shiden.turnedHaft|16-20:3,33-37:3",
+            }, answers);
+            lines = lines.Except(inside).Except(answers).Concat(OldActTwo).OrderBy(line => line, System.StringComparer.Ordinal).ToArray();
             var techniques = lines.Where(line => line.StartsWith("fists|fists.fallingHammer|") ||
                 line.StartsWith("fists|fists.lowHook|") || line.StartsWith("fists|fists.risingPalm|")).ToArray();
             CollectionAssert.AreEqual(new[]

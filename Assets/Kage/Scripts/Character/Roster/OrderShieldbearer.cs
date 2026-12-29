@@ -31,6 +31,8 @@ namespace Kage
             d.mass = 1.25f;             // armoured, with a plank shield on one arm: a little harder to shove than Kage
             d.abilities = new List<string> { BashId };
             RegisterAbilities();
+            CloseString.Add(d, OrderShieldbearerMoves.RimAndShin, 2.6);
+            CloseString.Add(d, OrderShieldbearerMoves.TwiceTheBoard, 3.8);
             return d;
         }
 
@@ -40,7 +42,18 @@ namespace Kage
         /// </summary>
         public static void RegisterAbilities()
         {
-            var bash = new MoveDef("shieldbearer.bash", "Shield Bash", 46)
+            // and a Kage who crowds the shield is shoved off it (PushAway)
+            PushAway.Mark(AbilityCatalog.Register(new AbilityDef
+            {
+                id = BashId,
+                move = Bash(),
+                cooldownFrames = 300,
+                range = new Vector2(0f, 1.35f),
+                chance = 0.45f,
+            }));
+        }
+
+        internal static MoveDef Bash() => new MoveDef("shieldbearer.bash", "Shield Bash", 46)
                 .Key(7, Ready().Hip(-.06f, -.18f, 6f).Chest(4f).HandN(.22f, 1.06f).HandF(-.12f, .86f).Blade(121f), Ease.OutQuad)
                 .Key(14, Ready().Hip(-.08f, -.20f, 8f).Chest(6f).HandN(.20f, 1.08f).HandF(-.14f, .86f).Blade(121f))
                 .Key(18, Ram().Blade(112f), Ease.OutExpo).Key(24, Ram().Blade(108f))
@@ -49,16 +62,5 @@ namespace Kage
                 .Hit(18, 24, ShieldArm, 6, HitLevel.Mid, new Vector2(4.6f, 0.8f), stun: 22, hitstop: 8, shake: 0.24f, heavy: true, radius: 0.16f, postureMul: 2.0f)
                 .Vector(StrikeVector.Mid)
                 .Fx(8, 8, FxKind.Glint).Fx(14, 14, FxKind.Dust).Fx(17, 25, FxKind.TrailFist);
-
-            // and a Kage who crowds the shield is shoved off it (PushAway)
-            PushAway.Mark(AbilityCatalog.Register(new AbilityDef
-            {
-                id = BashId,
-                move = bash,
-                cooldownFrames = 300,
-                range = new Vector2(0f, 1.35f),
-                chance = 0.45f,
-            }));
-        }
     }
 }

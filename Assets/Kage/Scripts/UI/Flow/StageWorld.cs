@@ -268,7 +268,7 @@ namespace Kage
             Story = new StoryDirector(Fight, script, StageId, done, OnSceneSeen, Stager);
             Story.SceneBegan += OnClueSceneBegan;
             if (Foe?.Phases != null) Foe.Phases.OnPhaseDeferred = OnBossPhaseDeferred;
-            _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null);
+            _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null, Fight.StageSprites);
             // the foe's fight lines (SAN-140): listening from now, the start line said when play begins (after the before-scene)
             if (Foe != null) Lines = new FightLines(Fight, Foe, script);
             Hud.SetFightLineSpeakers(_portraits, script);
