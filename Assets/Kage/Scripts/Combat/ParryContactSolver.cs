@@ -234,13 +234,13 @@ namespace Kage
                     bool edge = EdgeFor(theta, swing, guard.edgeUp);
                     foreach (float t in AttackerT)
                         foreach (float u in (spec.polearm ? PolearmOwnU : OwnU))
-                            Consider(ref best, BladeCandidate(d, spec, arm, a, b, t, u, theta, edge, phi, idealCross, aim, pref, guardWrist, guardHand, hips, torso, strike.isBlade));
+                            Consider(ref best, BladeCandidate(d, fk, spec, arm, a, b, t, u, theta, edge, phi, idealCross, aim, pref, guardWrist, guardHand, hips, torso, strike.isBlade));
                 }
             }
 
             // 5. the blow out of reach: the nearest point the blade (or the forearm) can get to, square to the blow
             bool clamped = !best.ok;
-            if (clamped) best = Clamped(d, spec, arm, a, b, phi, pref, swing, guard.edgeUp, guardHand);
+            if (clamped) best = Clamped(d, fk, spec, arm, a, b, phi, pref, swing, guard.edgeUp, guardHand);
             sol.clampedToReach = clamped;
 
             // 4b. pose it and refine it on the posed skeleton
@@ -371,7 +371,7 @@ namespace Kage
             if (c.ok && c.score < best.score) best = c;
         }
 
-        static Candidate BladeCandidate(RigDef d, in DefenderBladeSpec spec, in Arm arm, Vector2 a, Vector2 b, float t, float u, float theta, bool edge,
+        static Candidate BladeCandidate(RigDef d, PoseFK braced, in DefenderBladeSpec spec, in Arm arm, Vector2 a, Vector2 b, float t, float u, float theta, bool edge,
             float phi, float idealCross, Vector2 aim, float pref, Vector2 guardWrist, float guardHand, Vector2 hips, Rect torso, bool incomingBlade)
         {
             var c = new Candidate { theta = theta, t = t, u = u, edgeUp = edge };
@@ -398,6 +398,8 @@ namespace Kage
             if (cross < 50f) s += Sq((50f - cross) / 50f) * 1.2f;
             s += ((C - aim) / 0.3f).sqrMagnitude * 0.6f;
             if (C.x < hips.x + 0.1f) s += 3f + (hips.x + 0.1f - C.x) * 10f;
+            float inside = InsideBody(d, braced, C);
+            if (inside > 0f) s += 3f + inside * 10f;
             s += Outside(t, incomingBlade ? 0.35f : 0.5f, incomingBlade ? 0.85f : 1f) * 2f;
             s += Sq((u - 0.32f) / 0.3f) * 0.6f;
             s += Sq(Mathf.DeltaAngle(theta, pref) / 90f) * 0.9f;
@@ -409,6 +411,16 @@ namespace Kage
             c.wrist = w;
             c.clash = C;
             return c;
+        }
+
+        /// <summary>How deep a point lies in the braced body's hurt circles, a little more than their size (root metres; below 0 outside them).</summary>
+        static float InsideBody(RigDef d, PoseFK braced, Vector2 p)
+        {
+            const float Skin = 0.03f;       // the posed blade may end a hair off the candidate's point
+            float worst = float.NegativeInfinity;
+            foreach (var h in d.hurt)
+                if (h.zone == HitZone.Body) worst = Mathf.Max(worst, h.radius + Skin - (p - braced.Point(h.bone, h.local)).magnitude);
+            return worst;
         }
 
         static Candidate ForearmCandidate(RigDef d, in Arm arm, Vector2 a, Vector2 b, float t, float q, float phi, Vector2 aim, Vector2 guardWrist,
@@ -444,9 +456,22 @@ namespace Kage
         }
 
         /// <summary>No candidate reached the blow: the blade (or forearm) square to it at the nearest point the arm can get to.</summary>
-        static Candidate Clamped(RigDef d, in DefenderBladeSpec spec, in Arm arm, Vector2 a, Vector2 b, float phi, float pref, Vector2 swing, bool guardEdge, float guardHand)
+        static Candidate Clamped(RigDef d, PoseFK braced, in DefenderBladeSpec spec, in Arm arm, Vector2 a, Vector2 b, float phi, float pref, Vector2 swing, bool guardEdge, float guardHand)
         {
             Vector2 near = ClosestOnSegment(a, b, arm.shoulder);
+            // a long blade may lie right through him by now: he meets it where it is still in front of him
+            if (InsideBody(d, braced, near) > 0f)
+            {
+                float best = float.MaxValue;
+                for (int i = 0; i <= 40; i++)
+                {
+                    Vector2 p = Vector2.Lerp(a, b, i / 40f);
+                    float far = (p - arm.shoulder).sqrMagnitude;
+                    if (p.x < arm.shoulder.x || far >= best || InsideBody(d, braced, p) > 0f) continue;
+                    best = far;
+                    near = p;
+                }
+            }
             var c = new Candidate { ok = true, u = 0.5f, q = 0.8f, clash = near };
             if (spec.bareHanded)
             {

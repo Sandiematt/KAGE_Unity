@@ -53,7 +53,8 @@ namespace Kage
         static readonly HitPoint[] Hilt = { HitPoint.Hilt };
         static readonly HitPoint[] FootN = { HitPoint.FootN, HitPoint.ShinN };
         static readonly HitPoint[] FootF = { HitPoint.FootF, HitPoint.ShinF };
-        static readonly HitPoint[] FootTip = { HitPoint.FootN };
+        /// <summary>A push kick: the boot, and the leg behind it. At full stretch the boot alone went past whoever stood against him.</summary>
+        static readonly HitPoint[] PushLeg = { HitPoint.FootN, HitPoint.ShinN, HitPoint.KneeN };
         protected static readonly HitPoint[] Blade = { HitPoint.Blade };
 
         protected static Pose P() => new Pose();
@@ -186,7 +187,7 @@ namespace Kage
                 .Key(7, P().Hip(0.29f, 0.13f, 24.16f).Chest(16f).Head(-8f).LegN(84f, -34.05f, 40f).FootF(-0.14f, 0.13f).HandN(0.16f, 1.22f).HandF(0.05f, 0.92f).Blade(56f), Ease.OutExpo)
                 .Key(10, P().Hip(0.31f, 0.1f, 17f).Chest(16f).Head(-8f).LegN(95f, -37.81f, 40f).FootF(-0.14f, 0.13f).HandN(0.16f, 1.22f).HandF(0.05f, 0.92f).Blade(56f))
                 .Key(20, Guard(), Ease.InOutQuad)
-                .Hit(6, 10, FootTip, 4, HitLevel.Mid, new Vector2(3.4f, 0.5f), stun: 14, hitstop: 4, shake: 0.08f, radius: 0.11f)
+                .Hit(6, 10, PushLeg, 4, HitLevel.Mid, new Vector2(3.4f, 0.5f), stun: 14, hitstop: 4, shake: 0.08f, radius: 0.11f)
                 .Vector(StrikeVector.Thrust)
                 .Fx(5, 10, FxKind.TrailFootN);
 
@@ -253,7 +254,7 @@ namespace Kage
                 .Chain(26, 0f, 8f, bow: 0f, e: Ease.OutQuad)
                 .Move(6, 10, 1.2f)
                 .Hit(7, 13, Blade, 6, HitLevel.Mid, new Vector2(2.2f, 0.3f), stun: 20, hitstop: 5, shake: 0.11f, radius: 0.08f)
-                .ChainWhip(0.55f).Vector(StrikeVector.Mid)
+                .ChainWhip(0.46f).Vector(StrikeVector.Mid)        // it bites from 1.25 m on, as it did before the chain was drawn longer
                 .Gust(7, new Vector2(10.5f, 1.2f), 0.15f)
                 .Fx(6, 14, FxKind.TrailBlade).Sword().Cancel(14);
 

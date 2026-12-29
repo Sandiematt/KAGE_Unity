@@ -7,8 +7,9 @@ namespace Kage
     /// <summary>What Iwakudaki's own three moves (HammerMoves.Arts.cs) do on their frames, and the shaking deck and named effects its rage art shares.</summary>
     public partial class Fighter
     {
-        /// <summary>The player keeps the Weapon button down. A foe or a script only presses it.</summary>
-        bool HoldsWeapon => controlEnabled && input is PlayerInputSource && KeyBindings.Held(GameAction.Weapon, Keyboard.current, Gamepad.current);
+        /// <summary>The player keeps the Weapon button down. A foe only presses it, and so does a script that doesn't ask for more.</summary>
+        bool HoldsWeapon => controlEnabled && (input is ScriptedInput script ? script.holdWeapon
+            : input is PlayerInputSource && KeyBindings.Held(GameAction.Weapon, Keyboard.current, Gamepad.current));
 
         /// <summary>
         /// He can play this one of the hammer's three. They are Kage's alone: a foe with a hammer keeps the string it had, and so does a match against the

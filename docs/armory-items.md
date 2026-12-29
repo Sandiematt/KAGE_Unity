@@ -25,7 +25,7 @@ Since 2026-12-25 the Hairstyles, Helmets and Armor tabs show the Kage of the fig
 
 The profile shows him with the weapon he has equipped, framed so that scarf and blade are in the picture (`ProfileKage`). The HUD medal and his portrait in the dialogue box are taken from the same drawings, and taken again when his gear changes (`StoryPortraits.Shoot`).
 
-Pictures of the game show the tabs as described, and him in his gear ([review pictures](../Screenshots/review/kage-gear/README.md)). Nobody has used the screens by hand yet. What to try and the commands are in [ADR-0016](adr/0016-gear-on-the-sprite-kage.md#not-tested-yet).
+Pictures of the game show the tabs as described, and him in his gear ([review pictures](../Screenshots/review/kage-gear/README.md)). Nobody has used the screens by hand yet. What to try and the commands are in [ADR-0016](adr/0016-gear-on-the-sprite-kage.md#not-played-yet).
 
 ## Weapons
 

@@ -216,6 +216,7 @@ namespace Kage.Tests
                 // Kage's approved clips have names of their own and list his moves with any katana: KageSpriteTests holds those
                 if (foe.CharacterId == KageCharacter.Id) continue;
                 var known = MovesOf(foe).Select(m => m.id).ToHashSet();
+                if (foe.Has(CharacterFlags.CanThrowKunai)) known.Add(Fighter.KunaiProjectile.id);        // Special + Down, the one throw no set holds
                 // A foe with a set of his own may leave a drawing of his family's move unused: the art stays until it is pruned.
                 var family = new MoveSets().Get(foe.Family.id).All.Select(m => m.id).ToHashSet();
                 foreach (var clip in set.Clips.Values)
@@ -246,8 +247,12 @@ namespace Kage.Tests
             Strikes(loop, foe, move);
         }
 
+        /// <summary>The hands that play a move to its end: the Tremor Drag goes on only while the Weapon button is down.</summary>
+        internal static ScriptedInput HandsFor(MoveDef move) => new() { holdWeapon = move.id == HammerMoves.TremorDragId };
+
         static void Strikes(FightLoop loop, Fighter f, MoveDef move)
         {
+            f.input = HandsFor(move);
             f.ResetForRound(4f, -1f);
             f.BeginFight();
             // room to finish a blow in the air before the floor ends it
@@ -267,7 +272,7 @@ namespace Kage.Tests
                 bool apart = clip.strikes.Length >= move.hits.Count && clip.strikes.Zip(clip.strikes.Skip(1), (a, b) => b - a).All(d => d > 2);
                 bool held = !live && !apart && f.moveFrame > first && f.moveFrame < last;
                 if (!held) Assert.AreEqual(live, clip.Live((int)f.Sprites.Exposure), $"{move.id} frame {f.moveFrame}: {clip.id} at {f.Sprites.Exposure}");
-                Assert.AreSame(clip.sprites[clip.At(f.Sprites.Exposure)], f.Sprites.Body.sprite);
+                Assert.AreEqual(clip.sprites[clip.At(f.Sprites.Exposure)], f.Sprites.Body.sprite);       // equal, not the same: a sheet read again gets a new wrapper
                 if (live) shown.Add(f.moveFrame);
                 drawn.UnionWith(move.hits.Where(w => f.moveFrame >= w.from && f.moveFrame <= w.to));
             }
@@ -285,6 +290,7 @@ namespace Kage.Tests
             var report = new List<string>();
             foreach (var move in MovesOf(foe).Where(m => m.hits.Count > 0))
             {
+                foe.input = HandsFor(move);
                 foe.ResetForRound(4f, -1f);
                 foe.BeginFight();
                 if (move.airborne) foe.rb.position = foe.transform.position = new Vector2(4f, 9f);

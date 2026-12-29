@@ -323,7 +323,7 @@ namespace Kage
 
             if (oppDown)
             {
-                if (dist < t.downReach && R() < 0.5f) { Enqueue(2, 0, -1, Btn.P); _comboLeft = 0; return; }
+                if (dist < t.downReach && R() < 0.5f && !WouldBeCut(self, opp, dist, self.moves.Select(Btn.P, 0, -1, false, self))) { Enqueue(2, 0, -1, Btn.P); _comboLeft = 0; return; }
                 if (dist > t.downApproach) Enqueue(18 + N(12), 1, 0, Btn.None); else StepBack(18 + N(12), wallBehind);
                 return;
             }

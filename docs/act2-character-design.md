@@ -73,9 +73,9 @@ $unity = 'C:\Program Files\Unity\Hub\Editor\6000.6.9f1\Editor\Unity.exe'
 - `-out` is the folder, `Screenshots/review/act2-sprites` when left out.
 - The fight in them is stepped by hand: no AI plays, and the HUD is not in the picture. They show what is drawn, not how a fight goes.
 
-## Not tested yet
+## What was tested
 
-**None of the project's tests has been run on this work.** The owner ordered it so for this run: the code compiles, the drawings and effects were looked at, and that is all. Nobody has played these fights either. These commands run the tests, one at a time, with the Editor closed:
+The work was made without a single test run, by order. **On 2026-12-29 the whole EditMode and PlayMode suites ran on it for the first time**, and what they found was fixed: strike poses that did not lie on the drawn weapon ([foe-move-sets.md](foe-move-sets.md)), Tsugumi walking on while Kage dashed at her, Utsushi's answers to a masher, and tests that still described the old fights. Nobody has played these fights yet. These commands run the parts one at a time, with the Editor closed:
 
 ```powershell
 python Tools/kage_test.py . "SpriteContractTests|SpriteFighterTests|StageSpritesTests|SpriteFlickerTests|FoeFallTests" sets       # the sets, and what a stage reads
@@ -88,8 +88,6 @@ python Tools/kage_test.py . "FoeStyleTests|BossDifficultyTests|BossAntiSpamTests
 python Tools/kage_test.py . ALL everything
 ```
 
-- The sources of the tests were brought up to date with the new fights by reading them, and they compile. None has shown that it passes.
-- **Look first** at `FoeMoveSetTests`, `SpriteFighterTests` and `SubBossDrawingRateTests`. Then at the ones that hang on a seed: `SayoTests`, `SayoMoveSetTests`, `UtsushiMoveSetTests`, `TsugumiMoveSetTests` and `TsugumiFightTests`. Then at those that count: `HollowWardMimicFightTests`, the Shade's three parries in `ActTwoRoadStylesTests`, and Utsushi in `BossAntiSpamTests`. The two effect tests hold sizes and frame counts that were set by reading.
 - `FoeFallTests` lists none of the six, so their falls are checked by nothing yet.
 - `PacingTuningTests` holds a hash of the damage of every move. If it differs, the test prints the new one.
 - With `KAGE_FOE=<id>` set, `SubBossMoveSetTests.Report_Moves` and `SubBossMoveSetTests.Report_EachPhase` print every blow against its drawing, and attacks, damage and move use a minute for each phase.

@@ -112,7 +112,8 @@ namespace Kage.Tests
         [Test]
         public void EveryDrawing_HasThePlaces_HisEffectsHangOn()
         {
-            var points = (SpritePoint[])System.Enum.GetValues(typeof(SpritePoint));
+            // not the head: only Kage's bald drawings have one, to be dressed at (SpriteExposure.headAnchor), and nothing of Raikon's asks for it
+            var points = ((SpritePoint[])System.Enum.GetValues(typeof(SpritePoint))).Where(p => p != SpritePoint.Head).ToArray();
             var found = new List<string>();
             foreach (var clip in _raikon.Sprites.Set.Clips.Values)
                 for (int i = 0; i < clip.images.Length; i++)
@@ -241,6 +242,8 @@ namespace Kage.Tests
             Step(12);
             var body = _raikon.Sprites.Body;
             var before = (body.sprite, body.enabled, body.gameObject.layer, body.forceRenderingOff, body.transform.position);
+            static Camera[] Cameras() => Resources.FindObjectsOfTypeAll<Camera>().Where(c => c.name == "HudPortraitCamera").ToArray();
+            var others = Cameras();         // a HUD some other test built, which nothing destroys outside Play mode
             var portrait = new HudPortrait();
             var active = RenderTexture.active;
             var read = new Texture2D(HudPortrait.Size, HudPortrait.Size, TextureFormat.RGBA32, false);
@@ -260,7 +263,7 @@ namespace Kage.Tests
                 Object.DestroyImmediate(read);
                 portrait.Dispose();
             }
-            Assert.IsEmpty(Resources.FindObjectsOfTypeAll<Camera>().Where(c => c.name == "HudPortraitCamera"), "its camera goes with it");
+            Assert.IsEmpty(Cameras().Except(others), "its camera goes with it");
         }
     }
 }

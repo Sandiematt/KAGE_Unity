@@ -62,7 +62,9 @@ namespace Kage
         static Pose FellOut() => Lean(.12f, -.36f, -32f).HandF(.62f, .66f).Blade(-24f).HandN(.66f, .62f).BladeN(-36f);
         static Pose HeelCocked() => T().Hip(.02f, -.07f, 10f).Chest(10f).Head(-6f).LegN(98f, -112f, 10f).FootF(-.18f, .13f).HandF(-.10f, 1.06f).Blade(96f).HandN(.20f, 1.22f).BladeN(70f);
         static Pose Heeled() => T().Hip(.34f, -.03f, 17f).Chest(16f).Head(-9f).LegN(112f, -4f, 14f).FootF(.00f, .13f).HandF(-.20f, 1.02f).Blade(104f).HandN(.06f, 1.20f).BladeN(84f);
-        static Pose HeeledOut() => T().Hip(.34f, -.03f, 17f).Chest(16f).Head(-9f).LegN(101f, -4f, 14f).FootF(.00f, .13f).HandF(-.20f, 1.02f).Blade(104f).HandN(.06f, 1.20f).BladeN(84f);
+        /// <summary>The hips follow the shin in: the boot is where it is drawn by now, and whoever stands against it was met on the way.</summary>
+        static Pose HeeledIn() => Heeled().Hip(.45f, -.03f, 17f);
+        static Pose HeeledOut() => T().Hip(.46f, -.03f, 17f).Chest(16f).Head(-9f).LegN(101f, -4f, 14f).FootF(.00f, .13f).HandF(-.20f, 1.02f).Blade(104f).HandN(.06f, 1.20f).BladeN(84f);
         static Pose WheelSunk() => Lean(-.04f, -.38f, -12f).HandF(-.22f, .62f).Blade(196f).HandN(.22f, .92f).BladeN(60f);
         static Pose WheelLow() => Lean(.12f, -.42f, -34f).HandF(.62f, .40f).Blade(-8f).HandN(.02f, .84f).BladeN(150f);
         static Pose WheelCoiled() => Lean(.02f, -.22f, 4f).HandN(-.16f, 1.02f).BladeN(182f).HandF(.10f, 1.00f).Blade(130f);
@@ -82,7 +84,7 @@ namespace Kage
         internal static Pose HemSunk() => Lean(-.03f, -.40f, -8f).HandF(-.12f, .60f).Blade(190f).HandN(-.04f, .68f).BladeN(172f);
         internal static Pose HemCut() => Lean(.12f, -.42f, -32f).HandF(.58f, .38f).Blade(-6f).HandN(.56f, .46f).BladeN(-4f);
         static Pose CurtainLow() => Lean(.00f, -.40f, -26f).HandF(.32f, .54f).Blade(-26f).HandN(.28f, .56f).BladeN(-58f).EdgeUp();
-        static Pose CurtainTorn() => Lean(.10f, -.16f, -12f).HandF(.60f, 1.12f).Blade(32f).HandN(.58f, 1.02f).BladeN(12f).EdgeUp();
+        static Pose CurtainTorn() => Lean(.10f, -.16f, -12f).HandF(.60f, 1.12f).Blade(35f).HandN(.58f, 1.02f).BladeN(12f).EdgeUp();
         static Pose CurtainOpen() => Lean(.04f, -.10f, 8f).HandF(.30f, 1.56f).Blade(78f).HandN(.34f, 1.38f).BladeN(50f).EdgeUp();
 
         // ---------------------------------------------------------------- echoes
@@ -139,7 +141,7 @@ namespace Kage
 
         static MoveDef HeelOf(string id, int total) => new MoveDef(id, "Mirrored Heel", total)
             .Key(8, HeelCocked(), Ease.OutQuad).Key(13, HeelCocked())
-            .Key(16, Heeled(), Ease.OutExpo).Key(18, Heeled())
+            .Key(16, Heeled(), Ease.OutExpo).Key(18, HeeledIn(), Ease.OutQuad)
             .Key(20, HeeledOut(), Ease.InCubic).Key(24, HeeledOut())
             .Key(total, Face(), Ease.InOutQuad)
             .Travel(8, 16, .26f).Travel(26, 38, -.24f)
@@ -212,7 +214,7 @@ namespace Kage
 
         public static readonly MoveDef BackToFront = new MoveDef("utsushi.backToFront", "Back to Front", 58)
             .Key(7, BackFirst(), Ease.OutQuad).Key(16, BackFirst())
-            .Key(19, BackStabbed(), Ease.OutExpo).Key(23, BackStabbed()).Key(32, BackStabbed())
+            .Key(19, BackStabbed().HandF(.44f, .84f).Blade(-12f), Ease.OutExpo).Key(23, BackStabbed().HandF(.45f, .80f).Blade(-11f), Ease.Linear).Key(32, BackStabbed())
             .Key(58, Worn(), Ease.InOutQuad)
             .Travel(5, 18, .85f).Travel(34, 50, -.25f)
             .Hit(19, 23, Both, 5, HitLevel.Mid, new Vector2(2.6f, .3f), stun: 21, hitstop: 7, shake: .18f, heavy: true, radius: .10f).Vector(StrikeVector.Thrust)

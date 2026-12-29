@@ -142,11 +142,11 @@ namespace Kage.Tests
         // ---------------------------------------------------------------- what the read does
 
         /// <summary>Kage cuts at a Hollow Shade over and over (the same blow); the parries it makes, with the road's chapter set to <paramref name="chapter"/>.</summary>
-        int ParriesAgainstARepeatedCut(string chapter)
+        int ParriesAgainstARepeatedCut(string chapter, int seed)
         {
             if (_root != null) Object.DestroyImmediate(_root);
             _root = new GameObject("ShadeRead");
-            var b = new FightBuilder(_root.transform, 162, manualClock: true);
+            var b = new FightBuilder(_root.transform, seed, manualClock: true);
             b.AddGround();
             var kageIn = new ScriptedInput();
             for (int i = 0; i < 10; i++) kageIn.Add(2, buttons: "S").Add(70);
@@ -166,10 +166,16 @@ namespace Kage.Tests
         public void Original_reader_An_Act_II_Shade_learns_the_cut_Kage_repeats_and_parries_it()
         {
             BossDifficultyTests.UseOriginalReader();
-            int actTwo = ParriesAgainstARepeatedCut("act2");
-            int actOne = ParriesAgainstARepeatedCut(null);
-            Assert.GreaterOrEqual(actTwo, 3, "the Act II Shade parries the cut it has seen");
-            Assert.Greater(actTwo, actOne, "far more often than the Act I Shade");
+            // it knows a cut from the third time on (EchoShadeStyle.Knows), it is out of reach of some of the others, and it turns seven in ten aside:
+            // about two in each of these fights, and one in six in Act I's
+            int actTwo = 0, actOne = 0;
+            foreach (int seed in new[] { 160, 161, 162, 163, 164, 165 })
+            {
+                actTwo += ParriesAgainstARepeatedCut("act2", seed);
+                actOne += ParriesAgainstARepeatedCut(null, seed);
+            }
+            Assert.GreaterOrEqual(actTwo, 9, "the Act II Shade parries the cut it has seen");
+            Assert.Greater(actTwo, 3 * actOne, "far more often than the Act I Shade");
         }
 
         [Test]

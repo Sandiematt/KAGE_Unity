@@ -75,7 +75,7 @@ What follows from it:
 - Whatever read the visible rig of the six reads the drawing now: the shared blade effects of Act II (`Vfx.SeenBlade`), the trail of a second blade (`SpriteBridge.OffWeapon`), the ash a Hollow turns to, and its shadow, which goes with it.
 - The sets take 184 to 827 MB as BC7, and the heaviest stage of Act II 1418 MB with the largest set of Kage's (figures in the [README](../../Tools/kage_combat/README.md#a-foes-drawings)). The limit set for this work was 1526 MB for one stage.
 - `played.json` and the `<game id>_reach.json` files can be written without the test runner, and so can the set assets ([README](../../Tools/kage_combat/README.md#a-foes-drawings)).
-- **None of the project's tests has been run on any of this**, by the owner's order for this work. The code compiles, and the drawings and effects were looked at in pictures of the game. Nobody has played these fights. Whether every blow lands where it is drawn, how often each move comes up, how long the fights last and what they feel like is not known. The commands are in [act2-character-design.md](../act2-character-design.md#not-tested-yet).
+- The project's tests ran on this for the first time on 2026-12-29. `FoeMoveSetTests` holds every blow to its drawing and counts how often each move comes up. Nobody has played these fights yet, so what they feel like is not known. The commands are in [act2-character-design.md](../act2-character-design.md#what-was-tested).
 
 Rejected:
 

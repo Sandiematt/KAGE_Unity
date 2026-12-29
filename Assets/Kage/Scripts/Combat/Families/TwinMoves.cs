@@ -41,7 +41,8 @@ namespace Kage
         static readonly HitPoint[] FistF = { HitPoint.FistF };
         static readonly HitPoint[] FootN = { HitPoint.FootN, HitPoint.ShinN };
         static readonly HitPoint[] FootF = { HitPoint.FootF, HitPoint.ShinF };
-        static readonly HitPoint[] FootTip = { HitPoint.FootN };
+        /// <summary>A push kick: the boot, and the leg behind it. At full stretch the boot alone went past whoever stood against him.</summary>
+        static readonly HitPoint[] PushLeg = { HitPoint.FootN, HitPoint.ShinN, HitPoint.KneeN };
 
         // ---- poses: a dual-wield pose carries a direction for each blade (Blade far, BladeN near) ----
         static Pose T() => new Pose().Dual();
@@ -234,7 +235,7 @@ namespace Kage
                 .Key(10, T().Hip(0.38f, -0.04f, 16f).Chest(16f).Head(-8f).FootN(0.95f, 0.91f, 100f).FootF(-0.14f, 0.13f).HandN(0.2f, 1.22f).BladeN(70f).HandF(0.05f, 0.92f).Blade(60f), Ease.Linear)
                 .Key(20, Rest(), Ease.InOutQuad)
                 .Travel(3, 6, 0.13f).Travel(13, 18, -0.13f)
-                .Hit(6, 10, FootTip, 3, HitLevel.Mid, new Vector2(3.4f, 0.5f), stun: 14, hitstop: 4, shake: 0.08f, radius: 0.11f)
+                .Hit(6, 10, PushLeg, 3, HitLevel.Mid, new Vector2(3.4f, 0.5f), stun: 14, hitstop: 4, shake: 0.08f, radius: 0.11f)
                 .Fx(5, 10, FxKind.TrailFootN);
 
             m.backKick = new MoveDef("twin.backKick", "Heel Kick", 24)

@@ -6,8 +6,8 @@ namespace Kage.Tests
 {
     /// <summary>
     /// How the Act II road Hollows fight (SAN-159), in headless fights on a manual clock (<see cref="FightBuilder"/>, stepped with
-    /// <see cref="FightLoop.StepHeadless"/>). Under the same scripted pressure from Kage the Hollow Ward (defensive profile, staff) guards
-    /// measurably more of the blows that reach it than a Hollow Shade (regular profile, katana). The Hollow Mimic (ranged profile, kunai)
+    /// <see cref="FightLoop.StepHeadless"/>). Under the same scripted pressure from Kage the Hollow Ward (defensive profile, staff) lets
+    /// measurably fewer of his blows through than a Hollow Shade (regular profile, katana), on its road and off it. The Hollow Mimic (ranged profile, kunai)
     /// backs away to its preferred range and throws kunai from there; a Shade facing the same Kage never does either.
     /// </summary>
     public class HollowWardMimicFightTests
@@ -40,14 +40,14 @@ namespace Kage.Tests
             public CombatEventLog log;
         }
 
-        Duel Fight(string foeId, IInputSource kageIn, int seed, float kageX = -1.5f, float foeX = 1.5f)
+        Duel Fight(string foeId, IInputSource kageIn, int seed, float kageX = -1.5f, float foeX = 1.5f, string chapter = null)
         {
             if (_root != null) Object.DestroyImmediate(_root);
             _root = new GameObject("WardMimicFight");
             var b = new FightBuilder(_root.transform, seed, manualClock: true);
             b.AddGround();
             var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, kageIn);
-            var ai = new AIInputSource();
+            var ai = new AIInputSource { chapter = chapter };
             var foe = b.Spawn(CharacterCatalog.Get(foeId), 1, ai);
             var ctx = b.Build();
             var log = new CombatEventLog(ctx.Events);
@@ -70,10 +70,10 @@ namespace Kage.Tests
 
         const int PressureFrames = 1800;
 
-        /// <summary>Blows that reached the foe: how many it guarded and how many landed. Both sides are kept at full health so nobody is knocked out.</summary>
-        (int blocked, int hit, int guardFrames) UnderPressure(string foeId, int seed)
+        /// <summary>Kage's blows, and how many of them got through to the foe. Both sides are kept at full health so nobody is knocked out.</summary>
+        (int thrown, int landed, int guardFrames) UnderPressure(string foeId, int seed, string chapter)
         {
-            var d = Fight(foeId, Pressure(), seed);
+            var d = Fight(foeId, Pressure(), seed, chapter: chapter);
             int guardFrames = 0;
             for (int i = 0; i < PressureFrames; i++)
             {
@@ -82,29 +82,34 @@ namespace Kage.Tests
                 d.foe.health = d.foe.maxHealth;
                 if (d.foe.IsGuarding) guardFrames++;
             }
-            int blocked = d.log.All.Count(e => e.Type == CombatEventType.Blocked && e.Target == d.foe);
-            int hit = d.log.All.Count(e => e.Type == CombatEventType.Hit && e.Target == d.foe);
+            int thrown = d.log.All.Count(e => e.Type == CombatEventType.MoveStarted && e.Source == d.kage);
+            int landed = d.log.All.Count(e => e.Type == CombatEventType.Hit && e.Target == d.foe);
             d.log.Dispose();
-            return (blocked, hit, guardFrames);
+            return (thrown, landed, guardFrames);
         }
 
-        [Test]
-        public void TheWardGuardsMeasurablyMoreThanAShadeUnderTheSamePressure()
+        /// <summary>
+        /// The door stays shut. Until SAN-214 that was its guard alone; now it is the length of the staff as well, a parry for the cut it knows and a stance
+        /// (<see cref="EchoWardStyle"/>), so what is counted is what gets through, whatever stopped the rest.
+        /// </summary>
+        [TestCase(null)]
+        [TestCase(ActTwoRoadStyles.Chapter)]
+        public void TheWardLetsMeasurablyLessThroughThanAShadeUnderTheSamePressure(string chapter)
         {
-            int wardBlocked = 0, wardHit = 0, shadeBlocked = 0, shadeHit = 0, wardGuard = 0, shadeGuard = 0;
+            int wardThrown = 0, wardLanded = 0, shadeThrown = 0, shadeLanded = 0, wardGuard = 0, shadeGuard = 0;
             foreach (int seed in new[] { 159, 160, 161, 162 })
             {
-                var (wb, wh, wg) = UnderPressure("hollow_ward", seed);
-                var (sb, sh, sg) = UnderPressure("hollow_shade", seed);
-                wardBlocked += wb; wardHit += wh; shadeBlocked += sb; shadeHit += sh; wardGuard += wg; shadeGuard += sg;
+                var (wt, wl, wg) = UnderPressure("hollow_ward", seed, chapter);
+                var (st, sl, sg) = UnderPressure("hollow_shade", seed, chapter);
+                wardThrown += wt; wardLanded += wl; shadeThrown += st; shadeLanded += sl; wardGuard += wg; shadeGuard += sg;
             }
-            float wardShare = wardBlocked / (float)System.Math.Max(1, wardBlocked + wardHit);
-            float shadeShare = shadeBlocked / (float)System.Math.Max(1, shadeBlocked + shadeHit);
-            Debug.Log($"[ward/shade] guard held {wardGuard} vs {shadeGuard} frames; ward guarded {wardBlocked} of {wardBlocked + wardHit} blows ({wardShare:P0}); shade guarded {shadeBlocked} of {shadeBlocked + shadeHit} ({shadeShare:P0})");
-            Assert.Greater(wardBlocked + wardHit, 20, "Kage's pressure reached the Ward often enough to measure");
-            Assert.Greater(shadeBlocked + shadeHit, 20, "and the Shade");
-            Assert.Greater(wardBlocked, shadeBlocked, "the Ward guards more blows");
-            Assert.GreaterOrEqual(wardShare, shadeShare + 0.15f, "and a clearly larger share of the blows that reach it");
+            float wardShare = wardLanded / (float)wardThrown, shadeShare = shadeLanded / (float)shadeThrown;
+            string report = $"guard held {wardGuard} vs {shadeGuard} frames; {wardLanded} of {wardThrown} blows got through to the ward ({wardShare:P0}), {shadeLanded} of {shadeThrown} to the shade ({shadeShare:P0})";
+            Debug.Log("[ward/shade] " + report);
+            Assert.Greater(wardThrown, 60, "Kage pressed often enough to measure");
+            Assert.Greater(wardLanded, 5, "and the door is no wall: " + report);
+            Assert.Less(wardShare, shadeShare * .75f, report);
+            if (chapter == null) Assert.Greater(wardGuard, shadeGuard * 1.5f, "on the shared AI its defensive profile stands on guard for longer: " + report);
         }
 
         const int RangeFrames = 900;

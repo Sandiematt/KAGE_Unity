@@ -7,8 +7,8 @@ namespace Kage.Tests
 {
     /// <summary>
     /// The perfect dodge (SAN-92, ADR-0004 step 2) and the world time scale it builds (ADR-0002). Fight-harness runs:
-    /// the Ronin kicks (scripted; his kick reaches a forward-dashing body, his jab passes over it), Kage dashes or rolls a
-    /// known number of frames before the kick would land. The landing frame is measured with Kage standing still, so no
+    /// the Ronin sweeps (scripted; his sweep reaches a forward-dashing body, his jab passes over it), Kage dashes or rolls a
+    /// known number of frames before the sweep would land. The landing frame is measured with Kage standing still, so no
     /// move timing is typed here; every dodge number is read from
     /// <see cref="DodgeTuning"/> (Resources/Tuning/dodge.json). Rolls and the one-per-dodge rule use the defence
     /// order's public step-2 seam (<see cref="Fighter.PreHit"/>) so they don't depend on the roll's reach.
@@ -18,7 +18,10 @@ namespace Kage.Tests
         readonly List<HeadlessFight> _fights = new();
         static DodgeTuning T => Tuning.Get<DodgeTuning>();
 
-        /// <summary>The loop frame the Ronin presses the kick on.</summary>
+        /// <summary>
+        /// The loop frame the Ronin presses his sweep on. It was his roundhouse, but that is drawn at head height since 2026-12-24 and goes over a Kage bent into a
+        /// dash. His cut won't do either: a dash gets inside the blade before it is out. The sweep meets him wherever he is.
+        /// </summary>
         const int RoninPress = 14;
 
         [TearDown]
@@ -35,11 +38,11 @@ namespace Kage.Tests
             return f;
         }
 
-        /// <summary>The Ronin kicks on <see cref="RoninPress"/>; Kage presses <paramref name="kage"/> on loop frame <paramref name="at"/> (never, when negative).</summary>
-        HeadlessFight Kicked(int at, System.Action<ScriptedInput> kage, CharacterDef kageDef = null, int frames = 60)
+        /// <summary>The Ronin sweeps on <see cref="RoninPress"/>; Kage presses <paramref name="kage"/> on loop frame <paramref name="at"/> (never, when negative).</summary>
+        HeadlessFight Sweep(int at, System.Action<ScriptedInput> kage, CharacterDef kageDef = null, int frames = 60)
         {
             var f = Duel(kageDef: kageDef);
-            f.RoninInput.Add(RoninPress).Add(1, buttons: "K").Add(600);
+            f.RoninInput.Add(RoninPress).Add(1, dy: -1, buttons: "K").Add(600);
             if (at >= 0) { f.KageInput.Add(at); kage(f.KageInput); }
             f.KageInput.Add(600);
             f.Run(frames);
@@ -48,11 +51,11 @@ namespace Kage.Tests
 
         static void Dash(ScriptedInput s) => s.Add(1, dash: true);
 
-        /// <summary>The frame the kick lands on Kage standing still.</summary>
-        int KickLands()
+        /// <summary>The frame the sweep lands on Kage standing still.</summary>
+        int SweepLands()
         {
             using var f = new HeadlessFight(KageMoveScenarios.Seed, Foe.Scripted, -0.37f, 0.37f);
-            f.RoninInput.Add(RoninPress).Add(1, buttons: "K").Add(600);
+            f.RoninInput.Add(RoninPress).Add(1, dy: -1, buttons: "K").Add(600);
             f.KageInput.Add(600);
             f.RunUntil(() => f.Log.Count(CombatEventType.Hit) > 0, 120);
             return f.Events(CombatEventType.Hit).Single().Frame;
@@ -70,24 +73,24 @@ namespace Kage.Tests
         [Test]
         public void A_dash_started_inside_the_window_perfect_dodges_the_hit()
         {
-            int lands = KickLands();
-            var f = Kicked(lands - 3, Dash);
+            int lands = SweepLands();
+            var f = Sweep(lands - 3, Dash);
 
             var e = f.Events(CombatEventType.PerfectDodged).Single();
             Assert.AreSame(f.Ronin, e.Source);
             Assert.AreSame(f.Kage, e.Target);
-            Assert.AreEqual("kick1", e.MoveId);
+            Assert.AreEqual("sweep", e.MoveId);
             Assert.AreEqual(0f, e.Damage);
-            Assert.That(e.Frame, Is.InRange(lands - 3, lands), "the kick met him during the dash");
-            Assert.AreEqual(0, f.Events(CombatEventType.Hit).Count(), "the kick never hit");
+            Assert.That(e.Frame, Is.InRange(lands - 3, lands), "the sweep met him during the dash");
+            Assert.AreEqual(0, f.Events(CombatEventType.Hit).Count(), "the sweep never hit");
             Assert.AreEqual(f.Kage.maxHealth, f.Kage.health);
         }
 
         [Test]
         public void A_dash_started_outside_the_window_is_a_normal_dash()
         {
-            int lands = KickLands();
-            var f = Kicked(lands - (T.windowFrames + 3), Dash);
+            int lands = SweepLands();
+            var f = Sweep(lands - (T.windowFrames + 3), Dash);
 
             Assert.AreEqual(0, f.Events(CombatEventType.PerfectDodged).Count());
             var hit = f.Events(CombatEventType.Hit).Single();
@@ -142,13 +145,13 @@ namespace Kage.Tests
             // a dash perk of 0.1 adds round(0.1 x 30) = 3 frames: 8 -> 11 with the shipped numbers
             var def = CharacterCatalog.Get(KageCharacter.Id);
             def.perks = new GearPerks { dash = 0.1f };
-            int lands = KickLands();
+            int lands = SweepLands();
 
-            var plain = Kicked(lands - (T.windowFrames + 2), Dash);
+            var plain = Sweep(lands - (T.windowFrames + 2), Dash);
             Assert.AreEqual(0, plain.Events(CombatEventType.PerfectDodged).Count(), "outside the plain window");
             plain.Dispose();       // one live fight at a time: fights share the physics scene and the hurtbox layer
 
-            var perked = Kicked(lands - (T.windowFrames + 2), Dash, def);
+            var perked = Sweep(lands - (T.windowFrames + 2), Dash, def);
             Assert.AreEqual(T.windowFrames + Mathf.RoundToInt(0.1f * T.dashBonusWindowFrames), perked.Kage.PerfectDodgeWindow);
             Assert.AreEqual(1, perked.Events(CombatEventType.PerfectDodged).Count(), "inside the perked window");
         }
@@ -158,8 +161,8 @@ namespace Kage.Tests
         [Test]
         public void A_perfect_dodge_gains_the_tunings_meter_once()
         {
-            int lands = KickLands();
-            var f = Kicked(lands - 3, Dash, frames: 120);
+            int lands = SweepLands();
+            var f = Sweep(lands - 3, Dash, frames: 120);
             Assert.AreEqual(1, f.Events(CombatEventType.PerfectDodged).Count());
             Assert.AreEqual(12f, T.meterGain, "the JS game's +12 Rage");
             Assert.AreEqual(T.meterGain, f.Kage.meter, 1e-4f);
@@ -190,9 +193,9 @@ namespace Kage.Tests
         [Test]
         public void The_event_reports_no_damage_even_after_an_earlier_hit()
         {
-            int lands = KickLands();
+            int lands = SweepLands();
             var f = Duel();
-            f.RoninInput.Add(RoninPress).Add(1, buttons: "K").Add(600);
+            f.RoninInput.Add(RoninPress).Add(1, dy: -1, buttons: "K").Add(600);
             f.KageInput.Add(lands - 3).Add(1, dash: true).Add(600);
             f.Run(6);
             var hit = Incoming(f.Ronin);
@@ -238,22 +241,22 @@ namespace Kage.Tests
         [Test]
         public void The_perfect_dodge_slows_the_world_for_its_frames_but_not_Kage()
         {
-            int lands = KickLands();
-            var f = Kicked(lands - 3, Dash, frames: 0);
+            int lands = SweepLands();
+            var f = Sweep(lands - 3, Dash, frames: 0);
             f.RunUntil(() => f.Log.Count(CombatEventType.PerfectDodged) > 0, 60);
             var clock = f.Ctx.Clock;
             Assert.AreEqual(T.worldScale, clock.WorldScale);
             Assert.AreSame(f.Kage, clock.WorldExempt);
             Assert.AreEqual(T.slowFrames, clock.WorldFramesLeft);
 
-            // 10 frames: Kage takes all 10, the Ronin's kick 10 x 0.4 = 4
+            // 10 frames: Kage takes all 10, the Ronin's sweep 10 x 0.4 = 4
             int kage0 = f.Kage.stateFrame, ronin0 = f.Ronin.stateFrame;
             Assert.AreEqual(FState.Dash, f.Kage.state);
             Assert.AreEqual(FState.Attack, f.Ronin.state);
             f.Run(5);
             Assert.AreEqual(kage0 + 5, f.Kage.stateFrame, "Kage runs every frame");
             f.Run(5);
-            Assert.AreEqual(ronin0 + 4, f.Ronin.stateFrame, "the Ronin's kick plays at 0.4");
+            Assert.AreEqual(ronin0 + 4, f.Ronin.stateFrame, "the Ronin's sweep plays at 0.4");
 
             f.Run(T.slowFrames - 10);
             Assert.AreEqual(0, clock.WorldFramesLeft, "the slow frames are spent");
@@ -394,7 +397,7 @@ namespace Kage.Tests
         {
             UnityEngine.Random.InitState(unityRandomSeed);
             using var f = new HeadlessFight(KageMoveScenarios.Seed, Foe.Scripted, -0.37f, 0.37f);
-            f.RoninInput.Add(RoninPress).Add(1, buttons: "K");      // then the AI takes over
+            f.RoninInput.Add(RoninPress).Add(1, dy: -1, buttons: "K");      // then the AI takes over
             f.KageInput.Add(lands - 3).Add(1, dash: true).Add(14).Add(1, buttons: "P").Add(8).Add(1, buttons: "P")
                 .Add(30).Add(1, buttons: "K").Add(40).Add(1, tapFwd: true).Add(60).Add(1, buttons: "S");
             f.Run(300);
@@ -404,7 +407,7 @@ namespace Kage.Tests
         [Test]
         public void A_fight_with_a_perfect_dodge_is_identical_every_run()
         {
-            int lands = KickLands();
+            int lands = SweepLands();
             var a = DodgeFight(lands, 1);
             var b = DodgeFight(lands, 777);
             Assert.That(a.events, Has.Some.Contains(" PerfectDodged "), "the fight has a perfect dodge");

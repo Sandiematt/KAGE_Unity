@@ -254,7 +254,12 @@ namespace Kage.Tests
             {
                 float[] stay = null;
                 if (All.TryGetValue(Timing(set.Library.id), out var mine)) mine.TryGetValue(clip.id, out stay);
-                yield return (clip, stay != null && stay.Length == clip.frameCount ? stay : null);
+                stay = stay != null && stay.Length == clip.frameCount ? (float[])stay.Clone() : null;
+                // Shadow Reap: he has sunk into his shadow and the game hides him, so what the sheet has there is never seen
+                if (stay != null && clip.id == YamigamaMoves.ShadowReapId)
+                    for (int k = 0; k < stay.Length; k++)
+                        if (Enumerable.Range(0, Reap.total).Where(f => (int)clip.Exposure(Reap, f + .5f) == k).All(Reap.Vanished)) stay[k] = 0f;
+                yield return (clip, stay);
             }
         }
 
@@ -302,6 +307,17 @@ namespace Kage.Tests
             }
             CollectionAssert.IsEmpty(wrong, id);
             static float Distance(float[] a, float[] b) => Vector2.Distance(new Vector2(a[0], a[1]), new Vector2(b[0], b[1]));
+        }
+
+        static MoveDef _reap;
+        static MoveDef Reap
+        {
+            get
+            {
+                if (_reap != null) return _reap;
+                using var ring = new Ring("yamigama");
+                return _reap = ((YamigamaMoves)ring.kage.moves).shadowReap;
+            }
         }
 
         /// <summary>Clips of blows in the air (leaps in characters/kage.py).</summary>

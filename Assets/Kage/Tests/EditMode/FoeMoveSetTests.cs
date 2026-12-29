@@ -27,6 +27,14 @@ namespace Kage.Tests
         });
 
         // Act II's six (SAN-214, docs/act2-sprite-moves). An exception that isn't needed fails too: drop it then.
+        /// <summary>
+        /// A step or a lunge whose feet the clip puts down where the game has them (the `go` or `travel` list of its recipe in Tools/kage_combat/characters has the
+        /// same metres): the sheet's own `travel` is only the way of the source's hips, which stay where they are.
+        /// </summary>
+        const string DrawnSteps = "the clip sets the feet down where the move takes them, and its travel only counts the hips of the source";
+        /// <summary>A rush drawn as one long held stride, off the floor: there is no planted foot to slide.</summary>
+        const string HeldStride = "one held stride, off the floor, and the game carries it";
+
         [Test] public void Tsugumi_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Tsugumi.Id, allowed: new[]
         {
             ("tsugumi.stoop", FoeCheck.Travel, "she falls on the spot where Kage stood, so the ground she covers is his distance and not her drawing's"),
@@ -35,23 +43,51 @@ namespace Kage.Tests
             ("tsugumi.deadLetters.dive1", FoeCheck.Travel, "out of sight she goes to the mark under Kage, however far that is"),
             ("tsugumi.deadLetters.dive2", FoeCheck.Travel, "out of sight she goes to the mark under Kage, however far that is"),
             ("tsugumi.deadLetters.dive3", FoeCheck.Travel, "out of sight she goes to the mark under Kage, however far that is"),
+            ("tsugumi.dart", FoeCheck.Travel, DrawnSteps),
+            ("tsugumi.skim", FoeCheck.Travel, DrawnSteps),
+            ("tsugumi.dashCut", FoeCheck.Travel, DrawnSteps),
+            ("tsugumi.glassScissor", FoeCheck.Travel, DrawnSteps),
+            ("courierStep", FoeCheck.Travel, HeldStride),
+            ("tsugumi.undelivered.answer", FoeCheck.Travel, HeldStride),
+            ("tsugumi.lunge", FoeCheck.Travel, HeldStride),
+            ("tsugumi.stoop.air", FoeCheck.Used, "what she does on a press in the air: she leaps with her abilities, and the shared AI makes her jump at him less than once in twelve minutes"),
+            ("tsugumi.falseAddress", FoeCheck.Cast, "the stance is her shut wings, drawn from the fourth picture on; the clip's strike is the burst that ends it"),
         });
         // Late Moon breaks no Cast: she hangs its lines from a step of the move (SayoAbilities.HangLines), and that check knows only what the move's own data throw or lay.
         [Test] public void Sayo_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Sayo.Id,
-            allowed: (SayoAbilities.LateMoon, FoeCheck.Travel, "she crosses 4.8 m in eight frames before the first blow, and is drawn on her spot; the lines she leaves on the way deliver the blows"));
+            allowed: new[]
+            {
+                (SayoAbilities.LateMoon, FoeCheck.Travel, "she crosses 4.8 m in eight frames before the first blow, and is drawn on her spot; the lines she leaves on the way deliver the blows"),
+                (SayoAbilities.Fang, FoeCheck.Travel, DrawnSteps),
+                (SayoAbilities.Dash, FoeCheck.Travel, DrawnSteps),
+                (SayoAbilities.MistSweep, FoeCheck.Travel, DrawnSteps),
+                (SayoAbilities.QuietPierce, FoeCheck.Travel, DrawnSteps),
+                (SayoAbilities.FallingMoon, FoeCheck.Travel, DrawnSteps),
+                (SayoAbilities.WholeFang, FoeCheck.Travel, DrawnSteps),
+            });
         [Test] public void Utsushi_FightsWithMovesOfItsOwn() => FoeMoveSetChecks.Check(Utsushi.Id, allowed: new[]
         {
             (UtsushiAbilities.Blink, FoeCheck.Travel, "it is gone and comes out at its mark by Kage, so the ground it covers is his distance and not its drawing's"),
             (UtsushiAbilities.Blink + UtsushiAbilities.Turned, FoeCheck.Travel, "it is gone and comes out at its mark by Kage, so the ground it covers is his distance and not its drawing's"),
+            ("utsushi.mirrorThrust", FoeCheck.Travel, DrawnSteps),
+            ("utsushi.maskThrust", FoeCheck.Travel, DrawnSteps),
+            ("utsushi.backToFront", FoeCheck.Travel, DrawnSteps),
+            ("stolenFang", FoeCheck.Travel, DrawnSteps),
         });
         [Test] public void Kasane_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Kasane.Id, allowed: new[]
         {
             (KasaneAbilities.Step, FoeCheck.Travel, "he vaults over Kage and comes down behind him wherever he stands"),
+            (KasaneAbilities.Fang, FoeCheck.Travel, DrawnSteps),
             (KasaneAbilities.Closed, FoeCheck.Cast, "his seal opens on the floor while the third cast is still to come, and his heel brings it down long after it: the heel is no blow of the move"),
         });
         [Test] public void HollowWard_FightsWithMovesOfItsOwn() => FoeMoveSetChecks.Check(HollowWard.Id,
-            allowed: ("ward.wheel", FoeCheck.Cast, "the staff turns light blows aside while it whirls, before the first of its two drawn strikes"));
-        [Test] public void HollowMimic_FightsWithMovesOfItsOwn() => FoeMoveSetChecks.Check(HollowMimic.Id, chapter: ActTwoRoadStyles.Chapter);
+            allowed: new[]
+            {
+                ("ward.wheel", FoeCheck.Cast, "the staff turns light blows aside while it whirls, before the first of its two drawn strikes"),
+                ("ward.reach", FoeCheck.Travel, "one lunge that leaves the floor (`ground` in its recipe): the game carries it the metre, and the rear foot is gathered in after it"),
+            });
+        [Test] public void HollowMimic_FightsWithMovesOfItsOwn() => FoeMoveSetChecks.Check(HollowMimic.Id, chapter: ActTwoRoadStyles.Chapter,
+            allowed: ("mimic.chase", FoeCheck.Travel, "it runs him down with the picture of its Stolen Step, which has one stride where the chase takes two"));
 
         /// <summary>The tutorial Hollow and the like may share a set. Everyone else who names one has a test above.</summary>
         [Test]

@@ -224,9 +224,17 @@ namespace Kage
         /// <summary>A step of the style's own is playing or waiting to play.</summary>
         bool StyleRunning => (_curLeft > 0 && _cur.style) || (_plan.Count > 0 && _plan.Peek().style);
 
-        /// <summary>A style may replace a standalone walk or wait with an immediate reaction. A committed string keeps its steps.</summary>
-        bool StyleCanReact => !StyleRunning || (Style.ReactDuringFootwork &&
-            (_curLeft > 0 ? _plan.Count == 0 && IsStyleFootwork(_cur) : _plan.Count == 1 && IsStyleFootwork(_plan.Peek())));
+        /// <summary>
+        /// A style may replace walking and waiting with an immediate reaction, however many steps of it are left: a step in and out again is no more important than one
+        /// step. A string with a blow, a dash or a guard still to come keeps its steps.
+        /// </summary>
+        bool StyleCanReact => !StyleRunning || (Style.ReactDuringFootwork && (_curLeft <= 0 || IsStyleFootwork(_cur)) && OnlyFootworkLeft());
+
+        bool OnlyFootworkLeft()
+        {
+            foreach (var step in _plan) if (!IsStyleFootwork(step)) return false;
+            return true;
+        }
 
         static bool IsStyleFootwork(Step step) =>
             step.style && step.btn == Btn.None && step.ability == 0 && !step.guard && !step.dash && !step.tap;

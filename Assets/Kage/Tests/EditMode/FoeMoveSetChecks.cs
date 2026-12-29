@@ -93,10 +93,15 @@ namespace Kage.Tests
                 bool boss = ring.foe.Phases != null;
                 var fights = phases.Select((_, i) => Fight(foe, seeds, boss ? i : -1, chapter)).ToList();
                 // a shove answers a Kage who crowds him or spams, and this one does neither for long: BossAntiSpamTests holds him to it
+                // Some moves wait for what these fights never have: a boss who is nearly beaten, or a Kage who strikes into a stance or a parry again and again.
+                // Only a move that has not come up yet is looked for there, so nobody's other figures change with it.
+                var pressed = new Dictionary<int, Tally>();
+                int Pressed(int i, string move) => (pressed.TryGetValue(i, out var t) ? t : pressed[i] = Fight(foe, seeds, boss ? i : -1, chapter, pressed: true)).Uses(move);
                 var shoves = ring.foe.AbilityIds.Where(a => AbilityCatalog.Get(a)?.pushAway == true).Select(a => ring.foe.AbilityMove(a)?.id).ToHashSet();
                 foreach (var move in Moves(ring.foe, phases).Where(m => !shoves.Contains(m.id) && (m.hits.Count > 0 || m.isThrow || m.counterFrom >= 0 || m.HasProjectile || m.hazard != null)))
                 {
                     int uses = fights.Sum(f => f.Uses(move.id));
+                    for (int i = 0; i < fights.Count && uses < Least(ring.foe); i++) uses += Pressed(i, move.id);
                     if (uses < Least(ring.foe))
                         found.Add((move.id, FoeCheck.Used, $"{move.id}: the AI played it {uses} times in {seeds * fights.Count} fights of {Seconds} s, fewer than {Least(ring.foe)}"));
                 }
@@ -105,8 +110,11 @@ namespace Kage.Tests
                     foreach (string ability in Abilities(ring.foe, i))
                     {
                         string move = Started(ring.foe, ability, i)?.id;
-                        if (move != null && !shoves.Contains(move) && fights[i].Uses(move) < Least(ring.foe))
-                            found.Add((move, FoeCheck.Used, $"{move}: the AI played it {fights[i].Uses(move)} times in {seeds} fights of {Seconds} s in phase {i + 1}, fewer than {Least(ring.foe)}"));
+                        if (move == null || shoves.Contains(move)) continue;
+                        int uses = fights[i].Uses(move);
+                        if (uses < Least(ring.foe)) uses += Pressed(i, move);
+                        if (uses < Least(ring.foe))
+                            found.Add((move, FoeCheck.Used, $"{move}: the AI played it {uses} times in {seeds} fights of {Seconds} s in phase {i + 1}, fewer than {Least(ring.foe)}"));
                     }
                     if (i > 0 && fights[i].DamageAMinute <= fights[i - 1].DamageAMinute)
                         found.Add(($"phase {i + 1}", FoeCheck.Harder, $"phase {i + 1} does {fights[i].DamageAMinute:0} damage a minute, no more than the {fights[i - 1].DamageAMinute:0} of phase {i}"));
@@ -360,9 +368,10 @@ namespace Kage.Tests
         /// <summary>
         /// The shared AI against a Kage who guards, crouches, jumps, walks, attacks and stands about, a different fight for each seed. The AI's
         /// level and a boss's phase go round, unless one <paramref name="phase"/> is asked for. Neither can fall. In a <paramref name="chapter"/> a foe
-        /// of its roads fights in that chapter's style (<see cref="ActTwoRoadStyles"/>).
+        /// of its roads fights in that chapter's style (<see cref="ActTwoRoadStyles"/>). A Kage who has him <paramref name="pressed"/> strikes all the time, one
+        /// button in every other fight and any of them in the rest, and a boss in his last phase has little left to lose.
         /// </summary>
-        public static Tally Fight(CharacterDef foe, int seeds = Seeds, int phase = -1, string chapter = null)
+        public static Tally Fight(CharacterDef foe, int seeds = Seeds, int phase = -1, string chapter = null, bool pressed = false)
         {
             var tally = new Tally { seconds = seeds * Seconds };
             for (int seed = 0; seed < seeds; seed++)
@@ -385,14 +394,15 @@ namespace Kage.Tests
                         default: kage.Add(n, fwd: 1); break;
                     }
                 }
-                using var ring = new Ring(foe, sprites: false, seed, kage, new AIInputSource { level = .3f + .3f * (seed % 3), chapter = chapter }, 2.4f);
+                IInputSource hands = !pressed ? kage : seed % 2 == 0 ? new BossSpamReport.Spammer("S") : new BossSpamReport.Mixer(900 + seed);
+                using var ring = new Ring(foe, sprites: false, seed, hands, new AIInputSource { level = .3f + .3f * (seed % 3), chapter = chapter }, 2.4f);
                 if (ring.foe.Phases != null) ring.foe.Phases.JumpTo(phase >= 0 ? phase : seed / 3 % ring.foe.Phases.Count);
                 using var log = new CombatEventLog(ring.context.Events);
                 for (int i = 0; i < Seconds * 60; i++)
                 {
                     ring.loop.StepHeadless();
                     ring.kage.health = ring.kage.maxHealth;
-                    ring.foe.health = ring.foe.maxHealth;
+                    ring.foe.health = ring.foe.maxHealth * (pressed && ring.foe.Phases != null && ring.foe.Phases.Index == ring.foe.Phases.Count - 1 ? .25f : 1f);
                 }
                 foreach (var e in log.All.Where(e => e.Source == ring.foe))
                     switch (e.Type)

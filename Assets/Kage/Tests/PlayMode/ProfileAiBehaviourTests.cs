@@ -44,7 +44,9 @@ namespace Kage.Tests
             }
             f.Kage.maxHealth = f.Kage.health = 1e7f;
             f.Ronin.maxHealth = f.Ronin.health = 1e7f;
-            f.KageInput.Add(2500);
+            // the attacks are counted against a Kage who does something: at one who only stands there every profile presses on (AIInputSource.Pressure.cs)
+            if (movementOnly) f.KageInput.Add(2500);
+            else for (int i = 0; i < 2500; i += 46) f.KageInput.Add(45).Add(1, buttons: "P");
             double dist = 0;
             int starts = 0, standing = 0; bool was = false;
             for (int i = 0; i < 2400; i++)

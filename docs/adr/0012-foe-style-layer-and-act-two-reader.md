@@ -112,7 +112,7 @@ public sealed class KasaneStyle : FoeStyle
 
 ## Tsugumi's reactions during footwork (SAN-163)
 
-`FoeStyle.ReactDuringFootwork` lets a style's every-frame rules replace a standalone walking or waiting response. Tsugumi opts in so she can answer a jump, dash or held guard as soon as she sees it while making room to throw. Committed attacks and queued strings keep their existing gates. A timed step scheduled by the Act II reader takes its own frame before the next rule can act.
+`FoeStyle.ReactDuringFootwork` lets a style's every-frame rules replace a standalone walking or waiting response. Tsugumi opts in so she can answer a jump, dash or held guard as soon as she sees it while making room to throw. Committed attacks and queued strings keep their existing gates, except a string of which only walks and waits are left (`AIInputSource.OnlyFootworkLeft`, 2026-12-29): that is footwork too, and she used to finish it while he dashed at her. A timed step scheduled by the Act II reader takes its own frame before the next rule can act.
 
 A string's button step that chains waits for the move the previous button started (`AIInputSource.StepGateOpen`). Before SAN-163 the third press of a three-button string opened in the first move's chain window, was spent on the same link and the string lost its last cut.
 
@@ -169,4 +169,4 @@ What the roads taught: a delayed read comes too late for a habit. The Shade, the
 
 - A foe of Act II who is engaged but does not have the turn stands still: `AIInputSource.Poll` returns before any style is asked. Act I's foes prowl there since 2026-12-24. The shared AI was out of bounds.
 - `copyWait`, `echoWait` and `echoSpeed` of `boss.json` are read by nothing any more.
-- None of the project's tests has been run on these styles, and nobody has played them ([the commands](../act2-character-design.md#not-tested-yet)). Four reviewers read the code and its authors repaired what they found, but how often each rule comes up is a guess until `SubBossMoveSetTests.Report_EachPhase` has been run.
+- The project's tests ran on these styles for the first time on 2026-12-29, and nobody has played them ([the commands](../act2-character-design.md#what-was-tested)). Four reviewers read the code and its authors repaired what they found, and `SubBossMoveSetTests.Report_EachPhase` prints how often each move comes up.

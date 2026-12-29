@@ -19,6 +19,7 @@ namespace Kage
             d.partSet = Id;
             d.family = WeaponFamilies.Chain;
             d.moveSet = KasaneMoves.Build;
+            d.armStrikes = true;            // the sickle comes down past a Kage who touches him: the arm behind it meets him there
             d.postureMax = 80f / (float)JsTables.FightStyle(Id).Poise;
             d.colors = new FighterColors(KasanePartSet.Accent, KasanePartSet.Eye, KasanePartSet.InkCloth);
             KasaneAbilities.Register();

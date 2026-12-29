@@ -48,7 +48,7 @@ They are the record of the passes of December before the sprites, and they stay 
 - The tables of moves. Most of the moves in them have other frames, and more than half of today's moves are not in them.
 - Everything as large as scenery that shows while a blow is prepared or a phase opens: Sayo's kasumi bands and her moon, Utsushi's spotlight, curtain and chorus of masks, Kasane's standing page and his balance beam. The rule above took them out or moved them to the hit.
 - Where they give another picture for the same moment: Tsugumi's kunai trail and knife arc, Sayo's half-speed strobe and red hands, Utsushi's trail band, Kasane's circle and beads.
-- The Verification section. `ActTwoSubBossVfxTests` and `ActTwoStrikeTests` were edited for the new effects, and **no test has been run on them** ([the commands](act2-character-design.md#not-tested-yet)). `ActTwoMotifReviewRender` is the older picture tool. They were looked at in pictures painted from the C# over the drawings, and in the game's own strips (`ActTwoGalleryRender`, [the command](act2-character-design.md#pictures)). The bloom of Play mode has not been seen on them.
+- The Verification section. `ActTwoSubBossVfxTests` and `ActTwoStrikeTests` were edited for the new effects, and ran on them for the first time on 2026-12-29 ([the commands](act2-character-design.md#what-was-tested)). `ActTwoMotifReviewRender` is the older picture tool. They were looked at in pictures painted from the C# over the drawings, and in the game's own strips (`ActTwoGalleryRender`, [the command](act2-character-design.md#pictures)). The bloom of Play mode has not been seen on them.
 
 ## The passes before the sprites
 

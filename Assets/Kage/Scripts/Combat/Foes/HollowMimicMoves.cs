@@ -117,7 +117,7 @@ namespace Kage
 
             // ---- the string: high, middle, a wait, low ----
             phrase = Heard(new MoveDef("mimic.phrase", "Three from Memory", 92))
-                .Key(6, NeckBack()).Key(14, NeckBack()).Key(17, NeckCut(1.36f, 6f), Ease.OutExpo).Key(21, NeckCut(1.26f, -6f))
+                .Key(6, NeckBack()).Key(14, NeckBack()).Key(17, NeckCut(1.36f, 6f).HandN(.64f, 1.34f).BladeN(2f), Ease.OutExpo).Key(21, NeckCut(1.26f, -6f).HandN(.71f, 1.18f).BladeN(-18f), Ease.Linear)
                 .Key(30, BellyBack(), Ease.InOutQuad).Key(34, BellyCut(.60f, 1.00f, 2f), Ease.OutExpo).Key(38, BellyCut(.52f, .94f, -14f))
                 .Key(46, Forgot(), Ease.InOutQuad).Key(56, Forgot()).Key(59, ShinCut(.56f, .62f, -14f), Ease.OutExpo).Key(63, ShinCut(.52f, .58f, -18f))
                 .Key(92, Watch(), Ease.InOutQuad)
@@ -155,7 +155,7 @@ namespace Kage
 
             // ---- the mirror and what comes out of it ----
             yours = Heard(new MoveDef("mimic.yours", "Yours", 54))
-                .Key(7, YoursBack()).Key(14, YoursBack()).Key(18, YoursCut(), Ease.OutExpo).Key(23, YoursCut()).Key(54, Watch(), Ease.InOutQuad)
+                .Key(7, YoursBack()).Key(14, YoursBack()).Key(18, YoursCut().HandF(.45f, .84f).Blade(0f), Ease.OutExpo).Key(23, YoursCut().HandF(.62f, .58f).Blade(-6f), Ease.Linear).Key(54, Watch(), Ease.InOutQuad)
                 .Travel(13, 18, .30f).Travel(34, 46, -.30f)
                 .Hit(18, 22, Both, 8, HitLevel.Mid, new Vector2(2.6f, .5f), stun: 22, hitstop: 8, shake: .22f, heavy: true, radius: .09f, postureMul: 1.2f).Vector(StrikeVector.Mid)
                 .Cue(3, TellBothCue).Cue(14, LooseBothCue).Cue(18, CutBothCue).Fx(17, 23, FxKind.TrailBlade).Fx(17, 23, FxKind.TrailBladeN).Sword();

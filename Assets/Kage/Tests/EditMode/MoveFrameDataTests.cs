@@ -29,7 +29,8 @@ namespace Kage.Tests
     /// their clips (62 of the 194 moves: windows, lengths, cancels, root motion, and the stun of nine links that would have stopped being combos). No katana
     /// or chain move and no blow's damage changed;
     /// and Kage's own techniques (2026-12-24, KageArts.cs): the lines <c>kage:</c> at the end, what his copy of each family adds to it and the moves it links on
-    /// from. No line of a family changed.
+    /// from. No line of a family changed;
+    /// and the seven push kicks (2026-12-29): they strike with the shin and the knee too, or at full stretch the boot went past whoever stood against him.
     /// </summary>
     public class MoveFrameDataTests
     {

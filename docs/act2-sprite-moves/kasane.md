@@ -16,7 +16,7 @@ The contract between his fight, his drawings and his effects. The fight is `Comb
 ## How to read the numbers
 
 - `attacks` and `arts` behind a clip are the files that draw it: `Tools/kage_combat/characters/kasane_attacks.py` and `kasane_arts.py`.
-- **Metres are the game's**, from the middle of his feet at that moment, at his size (1.36). In a character file a game metre of his is **36.2 mm** (49.24 / 1.36). `land` and `kasane_reach.json` count the same metres.
+- **Metres are the game's**, from the middle of his feet at that moment, at his size (1.36). In a character file a game metre of his is **36.2 mm** (49.24 / 1.36). `land` and `kasane_reach.json` count the same metres. **The strike poses of Debit, Overhead Hook, Dead Weight and the last blows of Double Entry and Paid in Full were moved onto the drawn weapon on 2026-12-29**, by up to 0.4 m. For those, `Tools/kage_combat/kasane_reach.json` has where the blow lands now and the table where it was.
 - **Frames are the move's**, 60 a second at speed 1. He plays phase 1 at 1.18 and phase 2 at 1.23, and the windup of the first blow 2 % faster still.
 - An arrow in "Lands" is where the point is when the window opens and when it closes. Kage standing: the top of his head is at 1.64 with the katana and 1.56 with the cleaver, his chest at 1.19, his hips at 0.81. Crouched: the top of his head is at 1.40, in a low guard at 1.41.
 - The exposures before the first strike share its windup evenly, so exposure *e* of *n* begins on frame `e × windup / n`. The recovery is shared the same way.

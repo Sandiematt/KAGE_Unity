@@ -75,10 +75,11 @@ namespace Kage.Tests
         public void Every_twin_move_has_a_twin_id_except_the_shared_body_moves()
         {
             var f = Duel();
-            var katana = (KatanaMoves)f.Ronin.moves;
+            var katana = (KatanaMoves)f.Ctx.MoveSets.Kage.Get("katana");
             var twin = f.Kage.moves;
-            var shared = new HashSet<MoveDef> { twin.roll, twin.backflip, twin.getUp, twin.getUpFront, twin.throwGrab, twin.throwWhiff };
-            foreach (var m in twin.All)
+            var family = f.Ctx.MoveSets.Get(f.Kage.Family.id);        // Kage's own copy has his techniques in it as well (KageArts)
+            var shared = new HashSet<MoveDef> { family.roll, family.backflip, family.getUp, family.getUpFront, family.throwGrab, family.throwWhiff };
+            foreach (var m in family.All)
                 if (!shared.Contains(m)) StringAssert.StartsWith("twin.", m.id);
             Assert.AreSame(katana.roll, twin.roll, "body moves are shared by reference, never copied");
             Assert.AreSame(katana.backflip, twin.backflip);

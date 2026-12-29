@@ -1,6 +1,6 @@
 # ADR-0016: Gear on the sprite Kage
 
-- Status: Accepted (2026-12-25, SAN-261). It is built and was looked at in pictures of the game. Nobody has played it, and no test has been run ([below](#not-tested-yet)).
+- Status: Accepted (2026-12-25, SAN-261). It is built and was looked at in pictures of the game. The project's tests ran on it on 2026-12-29. Nobody has played it ([below](#not-played-yet)).
 - Related: ADR-0005, ADR-0015
 
 ## Context
@@ -54,16 +54,16 @@ ADR-0015 turned down an overlay for a sword of another design, because the sheet
 - Effects can ask where a joint, a point on a plate or a seam of a cloth is (`Bone`, `Gear`, `Armor.Seam`). The light of the two Legendary armours (`ArmorAura`) and the fire of the two Legendary helmets (`LegendaryHelmetFire`) hang on that.
 - If one of the three gear shaders is missing from a build, he is shown bald. The log says so once.
 
-## Not tested yet
+## Not played yet
 
-**Nobody has played this, and none of the project's tests has been run on it**, by the owner's order. It was looked at in pictures, those of the kits and those of the game ([review pictures](../../Screenshots/review/kage-gear/README.md)).
+**Nobody has played this.** The project's tests ran on it for the first time on 2026-12-29. It was looked at in pictures, those of the kits and those of the game ([review pictures](../../Screenshots/review/kage-gear/README.md)).
 
 Try these first:
 
 - A fight with Raiko no Tachi, then one with a katana, with a throw, a grab and a roll in both. The first has to show his old painted hair in every clip, the second his gear in every clip. No menu offers the tachi: in `KageArena.unity` F8 goes through the weapons.
 - A dash and a turn with Long Flowing and with an armour that has a great cloth, such as Mugen Armor.
 - A roll, a high kick and a fall in each armour: does a shoulder guard or a coat tail cut through him.
-- The two rage arts ([weapon-styles.md](../weapon-styles.md#not-tested-yet)).
+- The two rage arts ([weapon-styles.md](../weapon-styles.md#not-played-yet)).
 
 The commands, with the Editor closed:
 

@@ -110,7 +110,7 @@ namespace Kage
         static Pose HeelOut() => T().Hip(.42f, -.03f, 20f).Chest(18f).Head(-12f).LegN(100f, -3f, 14f).FootF(.04f, .13f).HandF(-.02f, 1.02f).Blade(150f).HandN(.02f, 1.10f).BladeN(70f);
 
         static Pose MaskDrawnBack() => T().Hip(-.06f, -.14f, 10f).Chest(14f).Head(-10f).Feet(.32f, -.34f).HandN(.34f, 1.10f).BladeN(120f).HandF(.28f, 1.06f).Blade(110f);
-        static Pose MaskPressed() => T().Hip(.10f, -.14f, -11f).Chest(-24f).Head(8f).Feet(.46f, -.33f).HandN(.20f, .98f).BladeN(130f).HandF(.14f, .96f).Blade(120f);
+        static Pose MaskPressed() => T().Hip(.10f, -.22f, -11f).Chest(-24f).Head(8f).Feet(.46f, -.33f).HandN(.20f, .98f).BladeN(130f).HandF(.14f, .96f).Blade(120f);
         static Pose KneeDrawn() => T().Hip(-.04f, -.12f, 7f).Chest(8f).Head(-5f).Feet(.30f, -.34f).HandN(.44f, 1.16f).BladeN(110f).HandF(.40f, 1.12f).Blade(100f);
         static Pose KneeDriven() => T().Hip(.17f, -.03f, 6f).Chest(9f).Head(-5f).LegN(116f, -118f, 10f).FootF(-.08f, .14f, -18f).HandN(.18f, .96f).BladeN(130f).HandF(.14f, .94f).Blade(120f);
         static Pose ElbowLifted() => T().Hip(-.02f, -.09f, 7f).Chest(12f).Head(-7f).Feet(.32f, -.32f).HandN(.06f, 1.62f).BladeN(130f).HandF(.24f, 1.06f).Blade(110f);
@@ -189,8 +189,8 @@ namespace Kage
         public static readonly MoveDef BlinkBehind = new MoveDef(Blink + Turned, "Stolen Blink", Lands + 48)
             .Key(8, SleeveUp(), Ease.OutQuad).Key(12, SleeveUp()).Key(Gone, SleeveSunk(), Ease.InOutQuad).Key(Lands, SleeveSunk())
             .Key(Lands + 6, TurnedAway(), Ease.OutQuad).Key(Lands + 15, TurnedAway())
-            .Key(Lands + 18, OverShoulder(), Ease.OutExpo).Key(Lands + 20, OverShoulder())
-            .Key(Lands + 22, OverShoulderOut(), Ease.InCubic).Key(Lands + 30, OverShoulderOut())
+            .Key(Lands + 18, OverShoulder().HandN(.60f, 1.03f).BladeN(20f), Ease.OutExpo).Key(Lands + 20, OverShoulder().HandN(.57f, .97f).BladeN(9f))
+            .Key(Lands + 22, OverShoulderOut().HandN(.59f, .86f).BladeN(-6f), Ease.OutQuad).Key(Lands + 30, OverShoulderOut())
             .Key(Lands + 48, Worn(), Ease.InOutQuad)
             .Step(1, f => MarkAcross(f, 1.25f))
             .Vanish(Gone, Lands - 1).Step(Lands, StepToMark).Invuln(Gone, Lands + 3)

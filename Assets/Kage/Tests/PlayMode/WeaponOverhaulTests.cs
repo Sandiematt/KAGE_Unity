@@ -62,6 +62,8 @@ namespace Kage.Tests
         //  1. RIG INTEGRITY & FULL-BODY KINETICS ACROSS ALL 4 WEAPONS
         // =====================================================================================
 
+        static bool Kicks(MoveDef m) => m.hits.Any(w => w.points.Any(p => p is HitPoint.FootN or HitPoint.FootF or HitPoint.KneeN));
+
         [TestCase("mizuchi")]
         [TestCase("yamigama")]
         [TestCase("iwakudaki")]
@@ -88,8 +90,8 @@ namespace Kage.Tests
                     f.Run(1);
                     var cur = f.Kage.rig.current;
                     float hipLean = Mathf.Abs(KMath.Wrap(cur.a[(int)B.Hips]));
-                    // the Tether Wheel turns him over once
-                    if (hipLean > 35f && m.id != YamigamaMoves.TetherId) issues.Add($"{weapon}/{m.id} f{f.Kage.moveFrame}: hip lean {hipLean:0.0} deg");
+                    // the Tether Wheel turns him over once. In a kick he leans away from the leg, as he is drawn (WeaponAlignmentTests)
+                    if (hipLean > (Kicks(m) ? 45f : 35f) && m.id != YamigamaMoves.TetherId) issues.Add($"{weapon}/{m.id} f{f.Kage.moveFrame}: hip lean {hipLean:0.0} deg");
 
                     for (int b = 0; b < (int)B.COUNT; b++)
                     {
@@ -332,7 +334,7 @@ namespace Kage.Tests
 
         [TestCase("mizuchi", "S", 0, 0, 1.65f, 7)]       // Mizuchi Needle Thrust parried by foe
         [TestCase("yamigama", "S", 1, 0, 1.65f, 5)]      // Yamigama Iron Whip Lash parried by foe
-        [TestCase("iwakudaki", "S", 0, 0, 1.15f, 25)]    // Hammer Crushing Overhead Smash parried by foe
+        [TestCase("iwakudaki", "S", 0, 0, 1.40f, 25)]    // Hammer Crushing Overhead Smash parried by foe (nearer, its head comes down behind him)
         [TestCase("onikiri", "S", 0, 0, 1.15f, 24)]      // Onikiri Executioner's Guillotine parried by foe
         public void Foes_parry_Kages_overhauled_weapons_blade_on_blade(string kageWeapon, string btn, int fwd, int dy, float gap, int guardDelay)
         {

@@ -14,6 +14,8 @@ namespace Kage
         int _left;
         public bool Done => _left <= 0 && _q.Count == 0;
         public IInputSource fallback;
+        /// <summary>The Weapon button is down from first to last, as a player holds it for the Tremor Drag. A step only presses it.</summary>
+        public bool holdWeapon;
 
         /// <summary>
         /// dx is relative to the fighter's facing. Buttons P, K, S and X are pressed on the step's first frame; G (Guard) is

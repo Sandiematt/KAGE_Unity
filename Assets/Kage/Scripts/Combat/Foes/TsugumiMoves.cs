@@ -113,8 +113,8 @@ namespace Kage
 
             waxSeal = new MoveDef("tsugumi.waxSeal", "Wax Seal", 68)
                 .Key(10, SealRaised(), Ease.OutQuad).Key(23, SealRaised())
-                .Key(26, SealStruck(), Ease.InCubic).Key(27, SealStruck())
-                .Key(30, SealPressed(), Ease.InCubic).Key(42, SealPressed())
+                .Key(26, SealStruck().HandF(0.69f, 0.83f).Blade(-34f), Ease.InCubic).Key(27, SealStruck().HandF(0.69f, 0.83f).Blade(-34f))
+                .Key(30, SealPressed().HandF(0.55f, 0.51f).Blade(-40f), Ease.Linear).Key(42, SealPressed())
                 .Key(68, Ready(), Ease.InOutQuad)
                 .Travel(16, 26, .46f).Travel(46, 60, -.40f)
                 .Hit(26, 30, Knives, 9, HitLevel.Overhead, new Vector2(2.0f, 0.4f), stun: 26, hitstop: 9, shake: 0.26f, heavy: true, otg: true, radius: 0.11f, postureMul: 1.4f).Vector(StrikeVector.HighOverhead)

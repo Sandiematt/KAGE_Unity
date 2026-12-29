@@ -59,6 +59,7 @@ namespace Kage.Tests
 
         static void Start(Fighter kage, MoveDef move)
         {
+            kage.input = SpriteFighterTests.HandsFor(move);
             kage.ResetForRound(-4f, 1f);
             kage.BeginFight();
             if (move.airborne) kage.rb.position = kage.transform.position = new Vector2(-4f, 9f);

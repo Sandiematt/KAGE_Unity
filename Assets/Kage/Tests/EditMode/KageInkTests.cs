@@ -624,6 +624,7 @@ namespace Kage.Tests
                 foreach (float facing in new[] { -1f, 1f })
                 foreach (var move in moves)
                 {
+                    kage.input = SpriteFighterTests.HandsFor(move);
                     Start(kage, foe, move, 12f, facing);
                     if (move.airborne) kage.rb.position = kage.transform.position = new Vector2(kage.Pos.x, 9f);
                     now += 1;

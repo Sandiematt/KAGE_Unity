@@ -128,6 +128,7 @@ namespace Kage
                 .Key(59, Guard(), Ease.InOutQuad)
                 .Travel(4, 24, 0.37f).Travel(25, 28, 0.12f).Travel(29, 32, 0.38f).Travel(33, 39, 0.34f).Travel(46, 52, 0.37f)       // it pulls him through after it
                 .Armour(6, 31)
+                .Extend(30, 0f).Extend(31, -0.40f).Extend(32, -0.80f).Extend(33, 0f)       // by then the head has gone past the foe and swings round behind him
                 .Hit(25, 32, Blade, 28, HitLevel.Mid, new Vector2(5.4f, 2.2f), stun: 34, hitstop: 14, shake: 0.56f, knockdown: true, heavy: true, radius: 0.13f, postureMul: 1.95f)
                 .Vector(StrikeVector.Mid).Segment(0.54f, 1f)
                 .Gust(26, new Vector2(13.0f, 1.5f), 0.22f)
@@ -138,9 +139,9 @@ namespace Kage
                 .Key(12, Hold(P().Hip(-0.10f, -0.26f, 4f).Chest(-8f).Head(8f).FootN(0.28f, 0.13f).FootF(-0.32f, 0.15f, -24f), -0.20f, 0.88f, -148f), Ease.OutQuad)
                 .Key(21, Hold(P().Hip(0.04f, 0.0f, 6f).Chest(20f).Head(-12f).LegN(70f, -100f).LegF(48f, -88f), -0.08f, 1.86f, 144f), Ease.OutQuad)
                 .Key(26, Hold(P().Hip(0.06f, 0.0f, 8f).Chest(22f).Head(-12f).LegN(64f, -94f).LegF(44f, -84f), -0.10f, 1.88f, 150f))
-                .Key(29, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.61f, 0.93f, -8f), Ease.InCubic)
-                .Key(30, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.61f, 0.93f, -8f), Ease.Linear)
-                .Key(31, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.56f, 0.80f, -20f), Ease.Linear)
+                .Key(29, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.61f, 0.86f, -17f), Ease.InCubic)
+                .Key(30, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.61f, 0.86f, -17f), Ease.Linear)
+                .Key(31, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.56f, 0.74f, -30f), Ease.Linear)
                 .Key(33, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.51f, 0.66f, -30f), Ease.Linear)
                 .Key(45, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.51f, 0.66f, -30f))
                 .Key(63, Guard(), Ease.InOutQuad)

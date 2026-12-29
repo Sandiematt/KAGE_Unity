@@ -7,7 +7,7 @@ The contract between the fight (`UtsushiMoves.cs`, `UtsushiAbilities.cs`, `Utsus
 ## How to read it
 
 - **Frames** are fight frames, 60 a second, as in the C#. It plays them 1.16 times as fast in the first phase and 1.21 times in the second.
-- **Where a blow lands** is metres ahead of its feet and up from the floor in the game, body scale 1.32 included. `(1.65, 1.29)` is the point of the weapon in the strike's first picture, `→` where it is in its last. The travel is on top: the feet have moved by then.
+- **Where a blow lands** is metres ahead of its feet and up from the floor in the game, body scale 1.32 included. `(1.65, 1.29)` is the point of the weapon in the strike's first picture, `→` where it is in its last. The travel is on top: the feet have moved by then. **The strike poses of Mirrored Heel, Back to Front, Curtain Rise, the first blow of Face to Face and the second-phase Stolen Blink were moved onto the drawn weapon on 2026-12-29**, by up to 0.4 m. For those, `Tools/kage_combat/utsushi_reach.json` has where the blow lands now and the table where it was.
 - **Hands.** `Blade` is the right crescent, the hand in the bell sleeve, nearer to the camera. `BladeN` is the left one (`blow='off'`). `Both` is `blow='both'`. `Fist` is the left hand, `Hilt` the right one, `FootN` and `KneeN` the kicking leg, `Head` the brow. The game only checks how far ahead the drawn contact is, so a clip may use the other hand if the take reads better. If it does, say so here: the trail hangs on the hand named.
 - **Travel** is what the feet have to walk in the drawing. Nothing slides on planted feet.
 - **Exposures:** about one for every four frames before the blow, two for each blow, and the rest for the recovery. Hold a windup where the table says held.
@@ -140,7 +140,7 @@ Every windup shows him its back or a turned shoulder. Two of its cuts leave an *
 What the AI presses, by phase. A link cuts the first move short on its cancel frame, and an echo that has not struck by then is lost. So after a Said Twice he can't know whether the echo comes or something else. A linked blow lands 23 frames or more after the one before it, and inside a move no blow comes sooner than 12 after the last.
 
 - **Borrowed Face:** cut → thrust (on a hit). Cut → heel (on a block). Heel, a breath, thrust. Cut, a long pause, fall. Into a guard: throw. At a jump: crescent or heel. After his miss: cut, heel or thrust, by distance.
-- **Its signature here, the Rehearsal:** Mirror Crescent, and if it touched him, a breath and Borrowed Cut with whatever he did last. A crescent that misses is followed by nothing: it stands open. After a parry it gives the parried technique back.
+- **Its signature here, the Rehearsal:** Mirror Crescent, and if it touched him, a breath and Borrowed Cut with whatever he did last. A crescent that misses is followed by nothing: it stands open. After a parry it gives the parried technique back, except to a player it has read as pressing one thing over and over: a copy takes forty frames and he cut it out of nearly every one, so he gets the lunge of its phase, Mirrored Thrust or Back to Front, which throws him back, and close up in the second phase Curtain Rise.
 - **Borrowed Blade:** said twice, whole, then back to front. Said twice → hem → curtain: level, low, rising. Said twice → back to front. Hem → curtain. Into a guard: hem, or the crescent backwards.
 - **Its signature here:** Stolen Fang. A string of abilities usually ends with it (Blink, Crescent, Fang).
 

@@ -73,7 +73,8 @@ namespace Kage.Tests
         {
             var f = Alone("temple_staff");
             Assert.IsInstanceOf<SpearMoves>(f.Kage.moves);
-            foreach (var m in ((SpearMoves)f.Kage.moves).All.Except(new[] { f.Kage.moves.roll, f.Kage.moves.backflip, f.Kage.moves.getUp, f.Kage.moves.getUpFront, f.Kage.moves.throwGrab, f.Kage.moves.throwWhiff }))
+            var set = f.Ctx.MoveSets.Get(f.Kage.Family.id);        // Kage's own copy has his techniques in it as well (KageArts)
+            foreach (var m in set.All.Except(new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwGrab, set.throwWhiff }))
                 StringAssert.StartsWith("spear.", m.id);
         }
 

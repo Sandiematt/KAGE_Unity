@@ -235,7 +235,19 @@ namespace Kage
         {
             bool rises = SpamStage > 0 && Rising(self) && self.moves is not FoeMoves { OneButtonAnswer: not null };
             if (!(ReadsSpam || SpamStage >= 2) || !Profiled || (self.Busy && !rises) || !self.Grounded || _guardFrames > 0 || _polls < _nextMeet ||
-                dist > T.oneButtonReach || self.PostureFill >= T.patternPosture || self.opponent.IsDown) return;
+                dist > T.oneButtonReach || self.opponent.IsDown) return;
+            if (self.PostureFill >= T.patternPosture)
+            {
+                // one more string would break his guard, and he used to stand there without one: he gets out from under it
+                if (rises || Style?.StepsAside == true || !MayEvade) return;
+                _nextMeet = _polls + T.oneButtonRest;
+                if (R() >= oneButtonGuard) return;
+                DropPattern();
+                _plan.Clear();
+                _curLeft = _comboLeft = 0;
+                Evade(self, self.opponent, style: Style != null);
+                return;
+            }
             if (!rises && Style?.StepsAside == true) { SlipAway(self, dist); return; }
             _nextMeet = _polls + (SpamStage >= 2 ? T.spamRest : T.oneButtonRest);
             _meetsOneButton = _stopped = false;
@@ -303,8 +315,10 @@ namespace Kage
             _think = 0;
             _nextMeet = Mathf.Max(_nextMeet, _polls + T.spamAnswer);        // the answer first, or the next guard would wipe it
             if (Style?.StepsAside == true) { _nextMeet = _polls; return; }      // gone at once (SlipAway), not on guard for the next one
-            if (!opp.IsAttacking && WantsRoom(opp)) return;
-            if (InTime(self, opp, dist) || self.PostureFill >= T.patternPosture) { StrikeBack(self, dist); return; }
+            if (!opp.IsAttacking && WantsRoom(opp) && CanShove(self, opp, dist)) return;
+            // with nothing that reaches him or is ready he would stand there without his guard for as long as the answer was given (spamAnswer), and be cut down
+            bool full = self.PostureFill >= T.patternPosture;
+            if ((full || InTime(self, opp, dist)) && StrikeBack(self, dist) || full) return;
             HoldStance(T.holdGuardMax);
             _meetsOneButton = true;
         }
@@ -325,13 +339,14 @@ namespace Kage
 
         /// <summary>
         /// The answer to a read player's spent string: the quick blow that reaches him, else an ability that does. A style that plays its own offence has no
-        /// answer of its own to a string that is over: Sayo stopped every blow of one and stood there.
+        /// answer of its own to a string that is over: Sayo stopped every blow of one and stood there. False when it has nothing for this distance now.
         /// </summary>
-        void StrikeBack(Fighter self, float dist)
+        bool StrikeBack(Fighter self, float dist)
         {
-            if (SharedPresses) { QuickAttack(self, dist); return; }
-            if (!QuickPress(self, dist, out var button, out int forward)) { TryAbility(self, dist); return; }
+            if (SharedPresses) return QuickAttack(self, dist);
+            if (!QuickPress(self, dist, out var button, out int forward)) return TryAbility(self, dist);
             Enqueue(2, forward, 0, button, style: true);
+            return true;
         }
 
         // ---- choosing the moment (FoeStyle.PicksItsMoment) ----
@@ -470,6 +485,15 @@ namespace Kage
         /// </summary>
         bool LandsFirst(Fighter self, Fighter opp, float dist, MoveDef shove) => !WouldBeCut(self, opp, dist, shove) && (!opp.InAttackMove || shove == null ||
             shove.hits.Count == 0 || !NextBlow(self, opp, dist, out int ahead, out _) || ahead * Mathf.Max(.1f, self.PlaybackRate) >= shove.hits[0].from);
+
+        /// <summary>He has a shove that is ready, reaches this far and would land first.</summary>
+        bool CanShove(Fighter self, Fighter opp, float dist)
+        {
+            for (int i = 0; i < self.AbilityIds.Count; i++)
+                if (AbilityCatalog.Get(self.AbilityIds[i]) is { pushAway: true } a && self.AbilityReady(i + 1) && dist >= a.range.x && dist <= a.range.y &&
+                    LandsFirst(self, opp, dist, self.AbilityMove(a.id))) return true;
+            return false;
+        }
 
         /// <summary>
         /// A read player has landed <see cref="AiTuning.shoveAfterHits"/> blows in a row: the shove comes out of the stun, armoured, instead of the rest of the

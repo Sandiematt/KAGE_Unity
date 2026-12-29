@@ -276,7 +276,7 @@ namespace Kage
             return this;
         }
 
-        /// <summary>The blade line is <paramref name="metres"/> longer at <paramref name="frame"/> (eased from the previous key; 0 before the first).</summary>
+        /// <summary>The blade line is <paramref name="metres"/> longer at <paramref name="frame"/>, or shorter by a minus (eased from the previous key; 0 before the first).</summary>
         public MoveDef Extend(int frame, float metres, Ease e = Ease.Linear)
         {
             extension.Add(new ExtKey { frame = frame, metres = metres, ease = e });

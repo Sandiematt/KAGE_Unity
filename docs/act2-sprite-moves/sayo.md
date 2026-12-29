@@ -20,7 +20,7 @@ So her idle, Slow Hand's wait and the first frames of every draw may look alike,
 ## How to read the tables
 
 - **Frames** are frames of the move, 60 a second. She plays them 1.14 times as fast in Quiet Hand and 1.19 times in Second Hand.
-- **Lands** is the furthest place the hit point gets to while the blow is live: metres in the world, ahead of her feet and above the deck. "From" is where the live line begins, for a Kage who touches her (0.72 m). For the metres of [the motion library](../act2-motion-library.md) divide by 1.29.
+- **Lands** is the furthest place the hit point gets to while the blow is live: metres in the world, ahead of her feet and above the deck. "From" is where the live line begins, for a Kage who touches her (0.72 m). For the metres of [the motion library](../act2-motion-library.md) divide by 1.29. **The strike poses of every move but First Draw, Low Return, Scabbard Throw, Second Cut and Second Hand were moved onto the drawn weapon on 2026-12-29**, by up to 0.4 m. For those, `Tools/kage_combat/sayo_reach.json` has where the blow lands now and the table where it was.
 - **Point**: Blade is the sword (0.78 m from the guard), Hilt the hand on the grip (`('RightHand',.5)`), Scabbard is `BladeN`, the thing in her left hand (`blow='off'`).
 - **Travel** is metres and the frames it happens on. She goes back the same way in the recovery where a second number says so.
 - `library:` names are short: SS = `Pro Sword and Shield Pack/sword and shield`, GS = `Great Sword Pack/great sword`, Axe = `Pro Melee Axe Pack/standing melee`. Source frames count 30 a second.

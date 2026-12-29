@@ -99,6 +99,8 @@ namespace Kage.Tests
             ["nichirin.fall"] = "the drawing leaps 2.4 m; he covers half, or the blow would cross most of a screen",
             ["nichirin.rise"] = "the point turns 80 degrees in eight frames, and the glaive plays 3 % fast: the pose and the picture can be a frame apart",
             ["tachi.sweep"] = "its source runs 2.9 m before the cut; he takes the last 1.2 m of it",
+            ["iwakudaki.tremorDrag"] = "three hauls carry him two metres along the deck, and the strip is drawn on its spot (docs/legendary-arts.md); the blow itself lies on the drawing",
+            ["iwakudaki.meteorVault"] = "he flies 2.6 m over the planted head, by the drawing's own path (HammerMoves.VaultPath), and the strip stays on its spot",
             ["fists.lowHook"] = "a low blow borrows the palm strike's drawing, whose hand is at the waist",
         };
         const string OverHisHead = "the high kick is drawn higher than the skeleton's leg reaches; the blow stays at head height, where it lands";
@@ -157,6 +159,7 @@ namespace Kage.Tests
 
         static Row Play(FightLoop loop, Fighter f, MoveDef move, StringBuilder csv)
         {
+            f.input = SpriteFighterTests.HandsFor(move);
             f.ResetForRound(-4f, 1f);
             f.BeginFight();
             if (move.airborne) f.rb.position = f.transform.position = new Vector2(-4f, 9f);

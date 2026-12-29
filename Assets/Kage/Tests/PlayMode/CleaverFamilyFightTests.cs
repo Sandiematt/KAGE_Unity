@@ -70,7 +70,8 @@ namespace Kage.Tests
         {
             var f = Alone(weapon);
             Assert.IsInstanceOf<CleaverMoves>(f.Kage.moves);
-            foreach (var m in ((CleaverMoves)f.Kage.moves).All.Except(Body(f.Kage.moves)))
+            var theirs = f.Ctx.MoveSets.Get(f.Kage.Family.id);        // Kage's own copy has his techniques in it as well (KageArts)
+            foreach (var m in theirs.All.Except(Body(theirs)))
                 StringAssert.StartsWith("cleaver.", m.id);
         }
 
@@ -186,7 +187,7 @@ namespace Kage.Tests
             var reachable = new HashSet<MoveDef>();
             foreach (var b in new[] { Btn.P, Btn.K, Btn.S, Btn.X })
                 foreach (int fwd in new[] { -1, 0, 1 })
-                    foreach (int dy in new[] { -1, 0 })
+                    foreach (int dy in new[] { -1, 0, 1 })
                         foreach (bool air in new[] { false, true })
                         {
                             var m = set.Select(b, fwd, dy, air, f.Kage);
@@ -225,7 +226,7 @@ namespace Kage.Tests
         public void The_body_moves_and_the_throw_are_the_katana_sets_by_reference()
         {
             var f = Duel();
-            var katana = (KatanaMoves)f.Ronin.moves;
+            var katana = (KatanaMoves)f.Ctx.MoveSets.Kage.Get("katana");
             var set = (CleaverMoves)f.Kage.moves;
             Assert.AreSame(katana.roll, set.roll);
             Assert.AreSame(katana.backflip, set.backflip);
@@ -284,7 +285,8 @@ namespace Kage.Tests
         {
             var f = Alone();
             var set = (CleaverMoves)f.Kage.moves;
-            foreach (var m in set.All.Except(Body(set)).Where(m => !m.airborne))
+            // his own three kicks (KageArts) are the same pose with any weapon, strike with the boot and are drawn from his sprites
+            foreach (var m in set.All.Except(Body(set)).Where(m => !m.airborne && m.id.StartsWith("cleaver.")))
             {
                 f.Kage.EquipWeapon("onikiri");
                 f.Run(30);

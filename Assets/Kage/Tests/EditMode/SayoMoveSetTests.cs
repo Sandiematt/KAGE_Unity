@@ -162,13 +162,15 @@ namespace Kage.Tests
             Assert.IsTrue(Started(SayoAbilities.QuietPierce), "Sayo uses Quiet Pierce in Phase 2");
 
             // Counter Stance against a mashing Kage in Phase 2. It takes four attacks, and she rolls for it on every free frame at one in twenty: a flurry finds the scabbard held
-            // out about every other time. The first of a few long flurries in which it does.
+            // out about every other time. The first of a few long flurries in which it does. They go from button to button: one button, or one string over and over, is read as
+            // spam and met on guard (AIInputSource.MeetOneButton).
             bool held = false;
             for (int seed = 1642; seed < 1650 && !held; seed++)
             {
                 ai = new AIInputSource { level = 0.8f };
                 var masher = new ScriptedInput();
-                for (int i = 0; i < 60; i++) masher.Add(4, buttons: "P").Add(8);
+                const string flurry = "PKKPSKPPKSPSKKPS";
+                for (int i = 0; i < 60; i++) masher.Add(4, buttons: flurry[i % flurry.Length].ToString()).Add(8);
                 Duel(masher, ai, separation: 1.5f, seed: seed);
                 _sayo.health = _sayo.maxHealth * 0.45f;
                 _sayo.Phases.Tick();

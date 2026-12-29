@@ -70,7 +70,8 @@ namespace Kage.Tests
             var f = Alone();
             var all = ((TachiMoves)f.Kage.moves).All.Distinct().ToList();
             Assert.AreEqual(all.Count, all.Select(m => m.id).Distinct().Count(), "unique ids");
-            foreach (var m in all.Where(m => !BodyMoveIds.Contains(m.id))) StringAssert.StartsWith("tachi.", m.id);
+            // the family's own: Kage's copy has his techniques in it as well (KageArts)
+            foreach (var m in f.Ctx.MoveSets.Get("tachi").All.Where(m => !BodyMoveIds.Contains(m.id))) StringAssert.StartsWith("tachi.", m.id);
         }
 
         [Test]
@@ -193,7 +194,7 @@ namespace Kage.Tests
             var reachable = new HashSet<MoveDef>();
             foreach (var b in new[] { Btn.P, Btn.K, Btn.S, Btn.X })
                 foreach (int fwd in new[] { -1, 0, 1 })
-                    foreach (int dy in new[] { -1, 0 })
+                    foreach (int dy in new[] { -1, 0, 1 })
                         foreach (bool air in new[] { false, true })
                         {
                             var m = set.Select(b, fwd, dy, air, f.Kage);

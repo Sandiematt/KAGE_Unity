@@ -25,6 +25,7 @@ namespace Kage
             d.moveSet = SayoMoves.Build;
             d.partSet = Id;
             d.bladeLength = KatanaVisual.KodachiLength;
+            d.armStrikes = true;            // at full stretch her blade begins behind a Kage who touches her: the arm that draws it meets him there
             d.postureMax = 80f / (float)JsTables.FightStyle(Id).Poise;
             d.colors = new FighterColors(SayoPalette.Mist, SayoPalette.Silver, SayoPalette.Hood);
             d.abilities.AddRange(SayoAbilities.AllExtraIds);

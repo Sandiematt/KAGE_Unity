@@ -45,7 +45,7 @@ namespace Kage.Tests
             Assert.AreEqual("katana", foe.Family.id);
             Assert.AreEqual("cutter_blade", foe.WeaponId);
             Assert.IsInstanceOf<OrderFootmanMoves>(foe.moves);
-            Assert.AreSame(f.Kage.moves.getUp, foe.moves.getUp, "body moves are still shared");
+            Assert.AreSame(f.Ctx.MoveSets.Get("katana").getUp, foe.moves.getUp, "body moves are still shared");
             Assert.IsFalse(foe.isPlayer);
         }
 
@@ -84,8 +84,8 @@ namespace Kage.Tests
         [Test]
         public void HisDamageIsKagesKatanaDamageTimesZeroPointNine()
         {
-            // The patrol cut and iai both start at 9 damage. Remove defence to isolate the multiplier.
-            float Cut(CharacterDef foe)
+            // The patrol cut starts at 8 damage and the Ronin's iai at 9. Remove defence to isolate the multiplier.
+            (float says, float dealt) Cut(CharacterDef foe)
             {
                 var kage = CharacterCatalog.Get("kage");
                 kage.defense = 0f;
@@ -95,15 +95,16 @@ namespace Kage.Tests
                 f.RoninInput.Add(1, buttons: "S").Add(600);
                 f.Run(60);
                 var hit = f.Events(CombatEventType.Hit).First(e => e.Source == f.Ronin);
+                float says = f.Ronin.moves.All.First(m => m.id == hit.MoveId).hits[0].dmg;
                 f.Dispose();
                 _fights.Remove(f);
-                return hit.Damage;
+                return (says, hit.Damage);
             }
 
-            float ronin = Cut(CharacterCatalog.Get("ronin")), footman = Cut(Footman());
-            Assert.GreaterOrEqual(ronin, 8f, "a heavy hit");
-            Assert.AreEqual(0.9f, footman / ronin, 0.06f, $"{footman:0.00} against {ronin:0.00}");
-            Assert.Less(footman, ronin);
+            var (ronin, footman) = (Cut(CharacterCatalog.Get("ronin")), Cut(Footman()));
+            Assert.AreEqual(ronin.says, ronin.dealt, "the Ronin's cut lands for what it says");
+            Assert.AreEqual(Mathf.Round(footman.says * 0.9f), footman.dealt, "and his for nine tenths of it");
+            Assert.Less(footman.dealt, ronin.dealt);
         }
 
         [Test]

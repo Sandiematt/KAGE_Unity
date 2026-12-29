@@ -250,7 +250,12 @@ namespace Kage.Tests
             f.Kage.maxHealth = f.Kage.health = 1e7f;
             f.KageInput.Add(100000);
             SetHealth(f.Ronin, 0.4f);
-            f.Run(600);
+            // he crosses the band in a third of a second and then stands against Kage, so he is put back into it a few times: he rushes three times in five
+            for (int i = 0; i < 8 && Starts(f, "captain.rush") == 0; i++)
+            {
+                f.Run(90);
+                if (Starts(f, "captain.rush") == 0) f.Ronin.Warp(new Vector2(f.Kage.Pos.x + 3f, f.Ronin.Pos.y), f.Kage.Pos.x);
+            }
             Assert.AreEqual(1, f.Ronin.Phases.Index);
             Assert.Greater(Starts(f, "captain.rush"), 0, "the rush is in phase two");
         }

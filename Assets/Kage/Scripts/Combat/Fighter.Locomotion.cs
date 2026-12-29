@@ -71,9 +71,13 @@ namespace Kage
             {
                 p.x = Mathf.Clamp(p.x, lo, hi);
                 rb.position = p;
-                var v = rb.linearVelocity;
-                if ((p.x <= lo && v.x < 0) || (p.x >= hi && v.x > 0)) rb.linearVelocity = new Vector2(0f, v.y);
             }
+            // no further than the wall in the physics step to come either. A back step along it, whose speed is set anew every frame, went 9 cm past it and was
+            // put back on the next frame, over and over
+            if (rb.bodyType != RigidbodyType2D.Dynamic) return;
+            var v = rb.linearVelocity;
+            float dt = Time.fixedDeltaTime, x = Mathf.Clamp(v.x, (lo - p.x) / dt, (hi - p.x) / dt);
+            if (x != v.x) rb.linearVelocity = new Vector2(x, v.y);
         }
 
         public bool AtWall => rb.position.x <= StageMin + MotionT.wallTolerance || rb.position.x >= StageMax - MotionT.wallTolerance;

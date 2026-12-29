@@ -47,7 +47,8 @@ namespace Kage
         static readonly HitPoint[] Blade = { HitPoint.Blade };
         static readonly HitPoint[] Hilt = { HitPoint.Hilt };
         static readonly HitPoint[] FootN = { HitPoint.FootN, HitPoint.ShinN };
-        static readonly HitPoint[] FootTip = { HitPoint.FootN };
+        /// <summary>A push kick: the boot, and the leg behind it. At full stretch the boot alone went past whoever stood against him.</summary>
+        static readonly HitPoint[] PushLeg = { HitPoint.FootN, HitPoint.ShinN, HitPoint.KneeN };
 
         readonly Dictionary<string, MoveDef> _abilities = new();
 
@@ -282,7 +283,7 @@ namespace Kage
                 .Key(15, Carry(P().Hip(0.38f, -0.04f, 16f).Chest(16f).Head(-8f).FootN(0.95f, 0.91f, 100f).FootF(-0.14f, 0.13f), 0.08f, 1.02f))
                 .Key(30, Stance(), Ease.InOutQuad)
                 .Travel(7, 10, 0.13f).Travel(17, 28, -0.13f)
-                .Hit(10, 14, FootTip, 5, HitLevel.Mid, new Vector2(4.2f, 0.6f), stun: 20, hitstop: 6, shake: 0.15f, radius: 0.11f)
+                .Hit(10, 14, PushLeg, 5, HitLevel.Mid, new Vector2(4.2f, 0.6f), stun: 20, hitstop: 6, shake: 0.15f, radius: 0.11f)
                 .Fx(9, 14, FxKind.TrailFootN);
 
             m.lowKick = new MoveDef("tachi.lowKick", "Low Kick", 26)

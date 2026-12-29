@@ -90,7 +90,7 @@ namespace Kage
 
             GripStrike = SayoAbilities.New("sayo.gripStrike", "Grip Strike", 44)
                 .Key(5, Rammed(-0.02f, 0.92f, 8f, -0.20f), Ease.OutQuad).Key(17, Rammed(-0.04f, 0.92f, 9f, -0.21f))
-                .Key(19, Rammed(0.42f, 0.98f, -16f, -0.17f), Ease.OutExpo).Key(20, Rammed(0.44f, 0.98f, -16f, -0.17f)).Key(22, Rammed(0.54f, 0.98f, -20f, -0.17f), Ease.InCubic).Key(27, Rammed(0.50f, 0.96f, -16f, -0.17f))
+                .Key(19, Rammed(0.63f, 0.97f, -16f, -0.17f), Ease.OutExpo).Key(20, Rammed(0.63f, 0.97f, -16f, -0.17f)).Key(22, Rammed(0.66f, 1.00f, -20f, -0.17f), Ease.OutQuad).Key(27, Rammed(0.50f, 0.96f, -16f, -0.17f))
                 .Key(44, Quiet(), Ease.InOutQuad)
                 .Travel(12, 19, .24f).Travel(28, 40, -.20f)
                 .Hit(19, 22, Hilt, 4, HitLevel.Mid, new Vector2(0.8f, 0f), stun: 17, hitstop: 5, shake: 0.09f, radius: 0.13f).Vector(StrikeVector.Thrust)
@@ -137,7 +137,7 @@ namespace Kage
 
             ButtStrike = SayoAbilities.New("sayo.buttStrike", "Butt Strike", 46)
                 .Key(5, Butted(-0.12f, 1.02f, 8f, -0.18f), Ease.OutQuad).Key(18, Butted(-0.14f, 1.02f, 9f, -0.19f))
-                .Key(20, Butted(0.16f, 1.00f, -16f, -0.17f), Ease.OutExpo).Key(21, Butted(0.18f, 1.00f, -16f, -0.17f)).Key(23, Butted(0.30f, 0.99f, -20f, -0.17f), Ease.InCubic).Key(29, Butted(0.26f, 0.99f, -16f, -0.17f))
+                .Key(20, Butted(0.43f, 0.98f, -16f, -0.17f).BladeN(-3f), Ease.OutExpo).Key(21, Butted(0.48f, 0.97f, -16f, -0.17f).BladeN(-5f)).Key(23, Butted(0.49f, 0.96f, -20f, -0.17f).BladeN(-5f), Ease.InCubic).Key(29, Butted(0.26f, 0.99f, -16f, -0.17f))
                 .Key(46, Second(), Ease.InOutQuad)
                 .Travel(13, 20, .22f).Travel(30, 42, -.20f)
                 .Hit(20, 23, Saya, 4, HitLevel.Mid, new Vector2(0.8f, 0f), stun: 17, hitstop: 5, shake: 0.10f, radius: 0.12f).Vector(StrikeVector.Thrust).Wood()

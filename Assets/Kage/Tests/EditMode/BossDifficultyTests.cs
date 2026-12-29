@@ -107,7 +107,7 @@ namespace Kage.Tests
         [Test]
         public void Whiff_leaves_a_gap_even_for_a_guaranteed_chain()
         {
-            Fight(Kasane.Id, 2.3f);
+            Fight(Kasane.Id, 2.6f);         // out of the hook's reach
             var hook = AbilityCatalog.Get(KasaneAbilities.Hook);
             var chance = hook.chainChance;
             var beat = hook.chainBeat;
@@ -200,6 +200,9 @@ namespace Kage.Tests
             Assert.AreNotEqual(UtsushiMoves.KindOf(jab), UtsushiMoves.KindOf(((KatanaMoves)kage.moves).cleave));
             Assert.AreSame(answer, boss.move.then);
             Assert.IsNull(AbilityCatalog.Get(id).move.then, "the shared timeline stays untouched");
+            // out of reach once the Echo Step has marked its place beside him: his next cut would meet it as it comes out there, and what is asked is which one it gives back
+            for (int i = 0; i < 3; i++) loop.StepHeadless();
+            kage.Warp(new Vector2(boss.Pos.x - 5f, kage.Pos.y), boss.Pos.x);
             kage.StartMove(((KatanaMoves)kage.moves).cleave);
             for (int i = 0; i < 30 && boss.move != answer; i++) loop.StepHeadless();
             Assert.AreSame(answer, boss.move);

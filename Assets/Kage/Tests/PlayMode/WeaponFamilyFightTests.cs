@@ -135,7 +135,8 @@ namespace Kage.Tests
             Assert.AreEqual("katana", f.Kage.Family.id);
             Assert.AreEqual(3, f.Kage.WeaponLevel);
             Assert.IsTrue(f.Kage.rig.SwordVisible);
-            Assert.AreSame(f.Ronin.moves, f.Kage.moves, "one katana set per fight, shared");
+            Assert.AreSame(f.Ctx.MoveSets.Kage.Get("katana"), f.Kage.moves, "one katana set of his own per fight (KageArts)");
+            Assert.AreSame(f.Ctx.MoveSets.Get("katana"), f.Ronin.moves, "and the family's for everybody else");
         }
 
         [Test]
@@ -182,7 +183,7 @@ namespace Kage.Tests
         public void A_characters_move_rate_slows_the_family_set_without_copying_it()
         {
             var f = Duel(KageWith(moveRate: 0.9f));
-            Assert.AreSame(f.Ronin.moves, f.Kage.moves, "Kage at 0.9 and the Ronin at 1 share one katana set");
+            Assert.AreSame(f.Ctx.MoveSets.Kage.Get("katana"), f.Kage.moves, "Kage at 0.9 fights with the set he has at 1");
             Done(f);
             Assert.AreEqual(60, FramesInMove(KageWith(moveRate: 0.5f), "S", "iai"), "30 frames at half rate");
         }

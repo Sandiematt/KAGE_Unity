@@ -196,9 +196,9 @@ Every weapon now has a counter stance on Back + Weapon, as the katana's Mirror G
 
 What Back + Weapon did before stays for the legacy (unprofiled) AI only: the spear's Raised Guard, the chain's Cyclone Chain Arc, the cleaver's sweep, the hammer's Rising Anvil (still on Up + Weapon). For the player the Cyclone Chain Arc has no button now. `WeaponCounterTests` (EditMode) fights each stance against a test blow.
 
-## Not tested yet
+## Not played yet
 
-**Nobody has played the work of 2026-12-25, and none of the project's tests has been run on it**, by the owner's order. Try these first:
+**Nobody has played the work of 2026-12-25.** The project's tests ran on it for the first time on 2026-12-29. Try these first:
 
 - Both rage arts in a real fight: against a foe of the road, against a sub-boss that is open, and against one that is not.
 - A rage art that a new round or a story scene breaks off: the world has to run again, and nothing of the art may stay on the screen.

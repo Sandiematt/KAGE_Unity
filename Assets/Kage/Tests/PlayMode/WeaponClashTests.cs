@@ -257,8 +257,9 @@ namespace Kage.Tests
         [Test]
         public void The_chain_lash_clashes_beyond_the_reach_of_the_blade()
         {
-            // at 2.8 m only the lash (the blade line run out along the chain) meets the foe's blade
-            var f = Duel(2.8f, SFwd, S, kageWeapon: "yamigama", delay: 1);
+            // at 2.8 m only the lash (the blade line run out along the chain) meets the foe's blade. It flies at the height of the chest since it is drawn there
+            // (2026-12-23), so it takes a blade that comes down through that: the cleaver's hack. The katana's iai goes by at the waist.
+            var f = Duel(2.8f, SFwd, P, kageWeapon: "yamigama", foeWeapon: "onikiri", delay: 1);
             Fighter kage = f.Kage;
             var lashTips = new List<float>();
             for (int i = 0; i < 90 && f.Log.Count(CombatEventType.Clashed) == 0; i++)
@@ -276,16 +277,16 @@ namespace Kage.Tests
         [Test]
         public void The_near_blade_of_a_twin_pair_clashes_when_the_far_blade_does_not()
         {
-            // twin.fang2 cuts with the near blade (BladeN) across the front; the far blade is drawn back behind. Where the cleaver's hack crosses
-            // only the near one, a clash means BladeN samples count as blade samples (ADR-0006, SAN-77). Which frame that is follows from the
+            // twin.fang2 cuts with the near blade (BladeN) across the front; the far blade is drawn back behind. Where the cleaver's low heavy (Down + S)
+            // crosses only the near one, a clash means BladeN samples count as blade samples (ADR-0006, SAN-77). Which frame that is follows from the
             // two moves' data, so it is looked for.
             HeadlessFight f = null;
             bool found = false;
             var tried = new List<string>();
-            for (int start = 1; start <= 14 && !found; start++)
-                foreach (float gap in new[] { 2f, 2.2f, 2.3f, 2.4f, 2.5f })          // the blades meet further out than either reaches a body
+            for (int start = 14; start <= 28 && !found; start++)
+                foreach (float gap in new[] { 2.2f, 2.3f, 2.4f, 2.5f, 2.6f })          // the blades meet further out than either reaches a body
                 {
-                    f = Duel(gap, _ => { }, P, kageWeapon: "tsubame", foeWeapon: "onikiri");
+                    f = Duel(gap, _ => { }, SDown, kageWeapon: "tsubame", foeWeapon: "onikiri");
                     var runs = new List<ClashGeometry.BladeRun>();
                     bool nearCrossed = false, farCrossed = false;
                     for (int i = 0; i < 40 && f.Log.Count(CombatEventType.Clashed) == 0; i++)

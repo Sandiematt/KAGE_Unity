@@ -148,7 +148,13 @@ namespace Kage
         /// </summary>
         public override StyleResponse AfterParry(StyleView v)
         {
-            int breath = Mathf.Max(1, Tuning.Get<ParryTuning>().AnswerDelayFor(v.Self.Tier)) + (v.Chance(.5f) ? 7 : 0);
+            int breath = Mathf.Max(1, Tuning.Get<ParryTuning>().AnswerDelayFor(v.Self.Tier));
+            // Somebody who only presses on swings again as soon as his blade is back. A copy with its gesture before it takes forty frames, Said Twice leaves it open for
+            // as long as its echo takes, and a Mirrored Cut lets him out of his reel before it is over: he cut it out of all three. The lunge of its phase is in time and
+            // throws him back out of his own reach. Close up, the second phase has something quicker still that takes him off his feet: Curtain Rise
+            if (AIInputSource.Of(v.Self)?.SpamStage > 0)
+                return StyleResponse.String(StyleStep.Wait(breath), Turned(v) && v.Distance < 1.3f ? StyleStep.Press(Btn.S, dy: 1) : StyleStep.Press(Btn.S, fwd: 1));
+            if (v.Chance(.5f)) breath += 7;
             if (Turned(v)) return StyleResponse.String(StyleStep.Wait(breath), StyleStep.Press(Btn.S, fwd: v.Distance > 1.5f ? 1 : 0));
             return MayCopy(v) ? StyleResponse.String(StyleStep.Wait(breath), StyleStep.Ability(UtsushiAbilities.Copy)) : null;
         }

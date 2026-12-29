@@ -43,7 +43,8 @@ namespace Kage
 
         static readonly HitPoint[] Blade = { HitPoint.Blade };
         static readonly HitPoint[] FootN = { HitPoint.FootN, HitPoint.ShinN };
-        static readonly HitPoint[] FootTip = { HitPoint.FootN };
+        /// <summary>A push kick: the boot, and the leg behind it. At full stretch the boot alone went past whoever stood against him.</summary>
+        static readonly HitPoint[] PushLeg = { HitPoint.FootN, HitPoint.ShinN, HitPoint.KneeN };
         static readonly HitPoint[] Hilt = { HitPoint.Hilt };
 
         static Pose P() => new Pose();
@@ -164,7 +165,7 @@ namespace Kage
                 .Key(15, P().Hip(0.3f, -0.04f, 16f).Chest(16f).Head(-8f).FootN(0.91f, 0.8f, 100f).FootF(-0.14f, 0.13f).HandF(0.08f, 1.02f).Blade(78f).HandN(0.1f, 1.24f, 10f), Ease.Linear)
                 .Key(32, Guard(), Ease.InOutQuad)
                 .Travel(7, 10, 0.13f).Travel(18, 30, -0.13f)
-                .Hit(10, 15, FootTip, 7, HitLevel.Mid, new Vector2(4.2f, 0.6f), stun: 22, hitstop: 7, shake: 0.16f, radius: 0.11f)
+                .Hit(10, 15, PushLeg, 7, HitLevel.Mid, new Vector2(4.2f, 0.6f), stun: 22, hitstop: 7, shake: 0.16f, radius: 0.11f)
                 .Vector(StrikeVector.Thrust)
                 .Fx(9, 15, FxKind.TrailFootN);
 

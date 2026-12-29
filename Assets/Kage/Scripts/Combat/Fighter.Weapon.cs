@@ -55,7 +55,8 @@ namespace Kage
 
         /// <summary>
         /// Sword-bone local tip of the Blade hit points: the family's blade length x the weapon's reach, plus the move's
-        /// current extension along the blade (<see cref="BladeExtension"/>, the chain sickle's lash).
+        /// current extension along the blade (<see cref="BladeExtension"/>, the chain sickle's lash; less than none for a weapon that swings away from the
+        /// camera and is drawn short, the end of Iwakudaki's haymaker).
         /// </summary>
         public Vector2 BladeTipLocal
         {
@@ -63,7 +64,7 @@ namespace Kage
             {
                 Vector2 t = StaticBladeTip;
                 float e = BladeExtension;
-                return e > 0f ? t + BladeDirLocal * e : t;
+                return e != 0f ? t + BladeDirLocal * Mathf.Max(e, .05f - BladeReach) : t;
             }
         }
 

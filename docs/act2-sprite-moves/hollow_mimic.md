@@ -7,7 +7,7 @@ The contract between its fight (`HollowMimicMoves.cs`, `EchoMimicStyle.cs`), its
 ## How to read it
 
 - **Left and right.** The game's near hand is the drawing's **left** (blue in the motion strips, `off_blade`, hit point `BladeN`, `Fist`). The far hand is the drawing's **right** (red, `blade`, hit point `Blade`). The boot that kicks is the right one (`FootN`).
-- **Ahead and up** are metres in the game at its size, from its feet at that moment. Its own travel is not in them. First number: the first live frame. Second: the last one. `hollow_mimic_reach.json` has the same from the game.
+- **Ahead and up** are metres in the game at its size, from its feet at that moment. Its own travel is not in them. First number: the first live frame. Second: the last one. `hollow_mimic_reach.json` has the same from the game. **The strike poses of Yours and the first blow of Three from Memory were moved onto the drawn weapon on 2026-12-29**, by up to 0.4 m. For those, `Tools/kage_combat/hollow_mimic_reach.json` has where the blow lands now and the table where it was.
 - **Travel** is what the fight moves it. A drawing's own travel may differ by up to 0.5 m when the blow lands.
 - **Drawn point within 0.45 m** of the hit point, and never more than 0.12 m past it. In height within 0.3 m.
 - The three beats are windup, strike, recovery.

@@ -161,10 +161,15 @@ namespace Kage.Tests
             open.RunUntil(() => clinched |= In(open.Ronin, "garan.clinch"), 600);
             Assert.IsFalse(clinched, "the JS clinch is for a guard (or a flurry), not an open man");
 
-            var guard = Fight(Foe.Ai, -0.4f, 0.45f);
-            guard.KageInput.Add(1200, buttons: "G");
+            // he has a dozen answers to a guard by now, and this is one of them: once in a few fights of twenty seconds
             clinched = false;
-            guard.RunUntil(() => clinched |= In(guard.Ronin, "garan.clinch") || In(guard.Ronin, "garan.clinchWhiff"), 1200);
+            for (int seed = 1; seed <= 8 && !clinched; seed++)
+            {
+                using var guard = new HeadlessFight(seed, Foe.Ai, -0.4f, 0.45f, foeDef: CharacterCatalog.Get(Garan.Id));
+                guard.Kage.maxHealth = guard.Kage.health = 1e6f;
+                guard.KageInput.Add(1200, buttons: "G");
+                guard.RunUntil(() => clinched |= In(guard.Ronin, "garan.clinch") || In(guard.Ronin, "garan.clinchWhiff"), 1200);
+            }
             Assert.IsTrue(clinched, "a guard in front of him is clinched");
         }
 

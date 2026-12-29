@@ -189,7 +189,8 @@ namespace Kage.Tests
             Assert.Zero(ai.profile.jumpRate, "it has nothing to strike with in the air");
 
             // Phase 2: mashing triggers Borrowed Counter ("borrowed counter"), once its head has turned. It has other answers to a flurry nearer than a metre and a half since
-            // SAN-214, so it stands just outside of that. It crosses its blades every other time: the first of a few fights in which it does.
+            // SAN-214, so it stands just outside of that. It crosses its blades every other time: the first of a few fights in which it does. A flurry of one button or one
+            // string would be read as spam, and that is met on guard (AIInputSource.MeetOneButton): this one goes from button to button.
             string first = null;
             for (int seed = 302; seed < 312 && first != "borrowed counter"; seed++)
             {
@@ -197,7 +198,7 @@ namespace Kage.Tests
                 ai = new AIInputSource { passive = true };
                 Fight(5.5f, ai, seed: seed);
                 utsushi.health = utsushi.maxHealth * 0.49f;
-                for (int i = 0; i < 20; i++) kageInput.Add(1, buttons: "P").Add(20);
+                foreach (char button in "PKKPSKPPKSPSKKPS") kageInput.Add(1, buttons: button.ToString()).Add(20);
                 Turned();
                 Until(() => ai.Reader.Mash >= 4, 200);
                 utsushi.Warp(new Vector2(kage.Pos.x + 1.6f, utsushi.Pos.y), kage.Pos.x);
