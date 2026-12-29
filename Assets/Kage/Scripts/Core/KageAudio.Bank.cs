@@ -22,12 +22,13 @@ namespace Kage
         readonly Dictionary<string, int> _lastVariant = new();
         readonly Dictionary<string, float> _lastPlayed = new();
 
-        /// <summary>Keys whose clips are tonal (chimes, bells, gongs, stingers): no pitch jitter, so they stay in tune.</summary>
+        /// <summary>Keep tonal cues in tune and authored bolt sequences in time.</summary>
         static readonly HashSet<string> Steady = new()
         {
-            "def_parry_perfect", "combat_ko", "hud_boss_phase", "hud_title_card", "hud_stage_clear",
+            "boss_raikon_ascension", "boss_raikon_overload_pull", "boss_raikon_meteor",
+            "boss_raikon_overload", "def_parry_perfect", "combat_ko", "hud_boss_phase", "hud_title_card", "hud_stage_clear",
             "hud_stage_fail", "hud_wave_clear", "hud_prompt_clear", "boss_phase_shift",
-            "wpn_tsubame_storm_max", "ui_splash_reveal", "ui_toast_normal", "ui_clue_hint", "ui_results_stamp", "amb_wind_taiko_loop",
+            "wpn_tsubame_storm_max", "ui_splash_reveal", "ui_toast_normal", "ui_toast_alert", "ui_clue_hint", "ui_results_stamp", "amb_wind_taiko_loop",
             "kind_ko", "kind_gong", "kind_counter", "kind_perfectchime",
         };
 
@@ -103,7 +104,9 @@ namespace Kage
                     i = (last + 1 + _variation.Next(arr.Length - 1)) % arr.Length;                     // never the variant that played last
                 _lastVariant[key] = i;
             }
-            bool steady = Steady.Contains(key);
+            // Art pitches follow the frame choreography. Jitter can reverse a rising cut
+            // or move a real-time eclipse relative to its picture.
+            bool steady = Steady.Contains(key) || key.StartsWith("art_", System.StringComparison.Ordinal);
             float level = steady ? 1f : 1f + cat.volumeJitter * (float)(2.0 * _variation.NextDouble() - 1.0);
             voices.Start(arr[i], pitch * (steady ? 1f : 1f + cat.pitchVariance * jitter), pan,
                 cat.level * Mix.TrimOf(key) * Mathf.Clamp01(intensity) * level, BusGain(cat));

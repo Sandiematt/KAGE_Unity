@@ -80,7 +80,7 @@ namespace Kage
         int _parryWait;
 
         /// <summary>One step of the plan. <c>style</c>: a foe style's response; <c>gate</c>: it waits until the fighter can take it; <c>guard</c>: a held guard (AIInputSource.Style.cs).</summary>
-        struct Step { public int frames; public int fwd, dy; public Btn btn; public bool tap; public int tapDir; public int ability; public bool dash; public bool pursue; public bool style, gate, guard; }
+        struct Step { public int frames; public int fwd, dy; public Btn btn; public bool tap; public int tapDir; public int ability; public bool dash; public bool pursue; public bool style, gate, guard, rage; }
         readonly Queue<Step> _plan = new();
         Step _cur;
         int _curLeft, _think, _guardFrames;
@@ -267,7 +267,8 @@ namespace Kage
                 o.dx = (int)(_cur.fwd * face);
                 o.dy = _cur.dy;
                 if (first && _cur.btn != Btn.None) Press(ref o, _cur.btn);
-                if (first && _cur.ability > 0) o.ability = _cur.ability;      // an ability slot is pressed like a button (SAN-95)
+                if (first && _cur.rage) o.rage = true;
+            if (first && _cur.ability > 0) o.ability = _cur.ability;      // an ability slot is pressed like a button (SAN-95)
                 if (first && _cur.dash) o.dash = true;
                 if (first && _cur.tap)
                 {
@@ -352,10 +353,10 @@ namespace Kage
         }
 
         void Enqueue(int frames, int fwd, int dy, Btn b, bool tap = false, int tapDir = 0, int ability = 0, bool dash = false, bool pursue = false,
-                     bool style = false, bool gate = false, bool guard = false)
+                     bool style = false, bool gate = false, bool guard = false, bool rage = false)
         {
             _plan.Enqueue(new Step { frames = frames, fwd = fwd, dy = dy, btn = b, tap = tap, tapDir = tapDir, ability = ability, dash = dash, pursue = pursue,
-                                     style = style, gate = gate, guard = guard });
+                                     style = style, gate = gate, guard = guard, rage = rage });
         }
 
         /// <summary>

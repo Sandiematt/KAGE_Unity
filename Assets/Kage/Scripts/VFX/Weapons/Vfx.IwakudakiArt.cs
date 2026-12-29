@@ -307,7 +307,7 @@ namespace Kage
                 foreach (var s in _iwaArt.slabs)
                     if (s.flung < 0f) { s.flung = s.clock; s.thrown = Vector2.zero; s.spin = 0f; }        // no slam came: what still hangs falls
             _iwaArt.slabs.Clear();
-            if (cut) IwaDraw("EarthsplitterGone", IwaFloor, 0.2f, null, IwaFade(_iwaArt.air));
+            if (cut) IwaDraw("EarthsplitterGone", IwaFloor, 0.14f, null, IwaFade(_iwaArt.air));
             else _iwaArt = null;
         }
 

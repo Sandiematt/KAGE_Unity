@@ -91,6 +91,7 @@ namespace Kage
             at = default;
             if (kage == null || !kage.HasRageArt || kage.meter < 100f || kage.health <= 0f || !kage.Grounded || kage.state is FState.Hitstun or
                 FState.Launched or FState.Down or FState.Thrown or FState.KO or FState.Ultimate or FState.Intro or FState.Victory) return false;
+            if (PetalRainFrame(kage) >= 0) return false;            // the rain takes the press
             var foe = kage.opponent;
             if (foe == null || !foe.isActiveAndEnabled || foe.health <= 0f || foe.Pinned || foe.state == FState.KO) return false;
             if (foe.Tier is not (CombatTier.Sub or CombatTier.Boss) || foe.WouldTurnAside(kage)) return false;

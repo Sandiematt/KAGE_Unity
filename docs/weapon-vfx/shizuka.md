@@ -46,6 +46,10 @@ What a broken-off move has in the air is gone 8 frames later. Petals that wait f
 
 No Effekseer accent: more light over the stillness would break it, and the cuts are whole without one.
 
+## Silent Moon, the rage art
+
+Beats and frames: [weapon-styles.md](../weapon-styles.md#silent-moon). Code: `SilentMoonArt`, `Vfx.ShizukaArt.cs`. The arena goes dark with the first click (`SilentMoonTint`), twelve petals come to rest and hang until the release. The draw is one hair, over 8 m long and 7 cm thick. Eight cuts lie one over another down the foe's body, two ways in turn, so they never make a star: ink for two frames, then violet, then a hair that stays, and all of them open on one frame. Its knock-out has no star of light and no rings.
+
 ## What it must never look like
 
 - An arc, a smear, a crescent or a trail that follows the blade. A spinning cut leaves a straight line too.

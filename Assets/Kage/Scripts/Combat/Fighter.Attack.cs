@@ -31,6 +31,7 @@ namespace Kage
 
         bool TryBuffered(FrameInput inp, int fwd)
         {
+            if (TryRagePress()) return true;                     // the Rage Art button (RageArts/Fighter.RageArt.cs)
             if (_bufferAge > FairT.attackBuffer || _buffer == Btn.None) return false;
             if (TryRiposte()) return true;                       // after a guard or a parry, the weapon's iai counter (Fighter.Style.cs)
             bool turned = FaceTargetForAttack();
@@ -55,7 +56,7 @@ namespace Kage
             m = FinisherInstead(m) ?? m;         // a nearly beaten mini-boss or sub-boss in reach: the knockout finisher (Fighter.Finisher.cs)
             EndFxMove(state == FState.Attack ? m : null);        // his weapon's effects let go of the move before (Fighter.Weapon.cs)
             _legendaryChainEnd = LegendaryArmed && state == FState.Attack &&
-                ((moves is ChainMoves chain && move == chain.lash && m == chain.pull) ||
+                ((moves is NichirinMoves sun && move == sun.reverse && m == sun.wheel) ||
                  (moves is HammerMoves hammer && move == hammer.rise && m == hammer.haymaker));
             meter = Mathf.Max(0f, meter - m.meterCost);
             _fromJump = false;
@@ -184,8 +185,6 @@ namespace Kage
                         float whipY = (w.heavy || w.launch || w.knockdown) ? 2.2f : w.sword ? 1.1f : 0.5f;
                         rig?.Impulse(new Vector2(-facing * whipX, whipY), 1.15f);
                     }
-                    if (Passed(w.from) && PresentsCombat && Character?.id == Raikon.Id)
-                        CombatAudio?.PlayAt(Pos, "boss_raikon_swing");
                     if (Passed(w.from) && !OwnsStroke(m)) LegendarySwing(w);
                     if (Passed(w.from)) Look?.Strike(this, w);         // the look draws the strike itself (Raikon's close-quarters set)
                     if (Touches(w.from, w.to)) WindowActive(w);

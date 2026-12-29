@@ -526,7 +526,7 @@ namespace Kage
                 .HazardOnTarget(50, SkyBolt).HazardOnTargetAlso(66, SkyBolt)
                 .Move(110, 123, 54f).NoPush(109, 125)
                 .Hit(111, 124, Blade, Dmg(18), HitLevel.Unblockable, new Vector2(7f, 2f), stun: 34, hitstop: 14, shake: 0.7f, knockdown: true, heavy: true, radius: 0.34f)
-                .Cue(0, DimCue).Cue(0, GatherOverloadCue).Every(InwardCue, 0, 44, 6).Every(AuraCue, 2, 46, 4).Cue(48, ReleaseCue).Cue(48, SlamCue, sound: false)
+                .Cue(0, DimCue, sound: false).Cue(0, GatherOverloadCue).Every(InwardCue, 0, 44, 6).Every(AuraCue, 2, 46, 4).Cue(48, ReleaseCue).Cue(48, SlamCue, sound: false)
                 .Every(AuraCue, 84, 106, 4).Cue(100, EyeCue).Every(GhostCue, 110, 124, 2).Cue(124, IaiSliceCue, sound: false).Cue(124, FinisherCue)
                 .Fx(48, 48, FxKind.Dust).Fx(48, 48, FxKind.Shockwave).Fx(110, 124, FxKind.TrailBlade).Fx(134, 134, FxKind.Dust)
                 .Impulse(0, new Vector2(0f, 4f)).Impulse(48, new Vector2(3f, -3f)).Impulse(110, new Vector2(-9f, 2f)).Impulse(124, new Vector2(6f, 1f)).Impulse(134, new Vector2(0f, -3f))
@@ -551,7 +551,10 @@ namespace Kage
             {
                 if (fi.FieldType != typeof(MoveDef) || fi.GetValue(null) is not MoveDef m) continue;
                 if (m.cues.Exists(c => c.cue == BladeChargeCue)) continue;
-                for (int f = 1; f < m.total; f += BladeChargeStep) m.Cue(f, BladeChargeCue, sound: f == 1);
+                // Let the ignition, boot, palm or early blade arc own its charge instead of doubling it on f1.
+                bool sound = m != StormKindling && !m.cues.Exists(c => c.frame <= BladeChargeStep &&
+                    c.cue is BootStaticCue or PalmChargeCue or BladeArcCue);
+                for (int f = 1; f < m.total; f += BladeChargeStep) m.Cue(f, BladeChargeCue, sound: sound && f == 1);
             }
         }
 
@@ -699,7 +702,7 @@ namespace Kage
             {
                 id = "raikon.afterimageFeint.decoy", telegraphFrames = 14, strikeFrames = 3, size = new Vector2(1.5f, 2.3f),
                 hit = new HitWindow { dmg = Dmg(2), level = HitLevel.Unblockable, kb = new Vector2(0.3f, 0f), stun = 40, hitstop = 6, shake = 0.2f },
-                telegraphCue = null, strikeCue = null,
+                telegraphCue = null, strikeCue = DecoyPopCue,
             };
             // the phase shifts: knockback only (no damage), wide enough to clear him whatever range Kage was at
             PlantShock = new HazardDef

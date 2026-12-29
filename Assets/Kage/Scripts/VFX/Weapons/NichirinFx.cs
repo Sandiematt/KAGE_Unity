@@ -4,7 +4,8 @@ namespace Kage
 {
     /// <summary>
     /// The Yari's effects (docs/weapon-vfx/nichirin.md): one twelve-spoked wheel of the sun, cut a quarter at a time. Dawn Arc draws the first, Returning
-    /// Light the second, and Sun Wheel closes it; Daybreak lets the sun up out of the deck. Every beat falls on a spoke.
+    /// Light the second, and Sun Wheel closes it; Daybreak lets the sun up out of the deck. Every beat falls on a spoke. The Legendary's prism is an accent
+    /// on what lands: a few sparks of every colour, more on a heavy blow and on the closed wheel.
     /// </summary>
     public sealed class NichirinFx : WeaponFx
     {
@@ -140,9 +141,11 @@ namespace Kage
                 _wheel = null;
                 V.NichirinClose(Kage, _tip, Facing);
                 V.NichirinHit(at, dir, true, Deck, .8f);
+                V.PrismSparks(at, 10, 1f);
                 return true;
             }
             V.NichirinHit(at, dir, strong, Deck, info.w.sword ? 1f : .8f);
+            if (info.w.sword) V.PrismSparks(at, info.crit ? 7 : strong ? 5 : 2, .7f);
             return true;
         }
 
@@ -155,6 +158,7 @@ namespace Kage
         public override bool Parry(Vector2 at, Vector2 toward, bool perfect)
         {
             V.NichirinParry(Kage, at, toward, perfect);
+            if (perfect) V.PrismSparks(at, 6, .8f);
             return true;
         }
 
@@ -188,6 +192,7 @@ namespace Kage
             {
                 V.NichirinNoonday(Kage, at, face);
                 V.NichirinHit(at, dir, true, Deck);
+                V.PrismSparks(at, 16, 1.3f);
                 _lit = 0;
                 return true;
             }

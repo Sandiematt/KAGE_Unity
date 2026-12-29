@@ -386,10 +386,15 @@ namespace Kage
             float bw = (w - 14f) / 2f;
             Button(p, "primary", x, y, bw, v.Primary, v.Primary.Action == ArmoryAction.None ? ButtonStyle.Plain : ButtonStyle.Buy, () =>
             {
-                if (v.Primary.Action == ArmoryAction.Buy) A.Buy();
-                else if (v.Primary.Action == ArmoryAction.Upgrade) A.Upgrade();
+                // Acquisitions and upgrades also raise the positive toast.
+                bool buy = v.Primary.Action == ArmoryAction.Buy;
+                bool ok = buy ? A.Buy() : v.Primary.Action == ArmoryAction.Upgrade && A.Upgrade();
+                KageAudio.PlayUi(!ok ? "ui_toast_alert" : buy ? "ui_armory_buy" : "ui_armory_upgrade");
             });
-            Button(p, "equip", x + bw + 14f, y, bw, v.Equip, v.Equipped ? ButtonStyle.Gold : ButtonStyle.Equip, () => A.Equip());
+            Button(p, "equip", x + bw + 14f, y, bw, v.Equip, v.Equipped ? ButtonStyle.Gold : ButtonStyle.Equip, () =>
+            {
+                KageAudio.PlayUi(!A.Equip() ? "ui_toast_alert" : v.Kind == GearKind.Weapons ? "ui_armory_equip_weapon" : "ui_armory_equip_armor");
+            });
         }
 
         enum ButtonStyle { Plain, Buy, Gold, Equip }
@@ -474,6 +479,7 @@ namespace Kage
                 hl.color = f ? Ui.A(Ui.Gold, 0.08f) : Color.clear;
                 focusRing.color = f ? Ui.Gold : Color.clear;
             }, b.Enabled);
+            item.handlesSubmitSound = true;
             item.press = 0.97f;
         }
 

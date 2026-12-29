@@ -369,7 +369,7 @@ namespace Kage
             if ((_f.Pinned || _f.Impaled) && Held() is { Item1: not null } held) return held;
             switch (_f.state)
             {
-                case FState.Ultimate when _f.ArtPicture(Set) is { } art: return art;        // a Legendary weapon's rage art shows its own
+                case FState.Ultimate when _f.ArtPicture(Set) is { } art: return art;        // his weapon's rage art shows its own
                 case FState.Attack when _f.move != null: return Move(_f.move, moved);
                 case FState.Idle or FState.Crouch or FState.Walk when _guard > 0f && !_f.InGuardStance: return Guard(_guard);     // coming down
                 case FState.Walk or FState.Run or FState.Skid when !Kage: return Steps(Set.Clips[_runs > 0f ? SpriteClips.Run : SpriteClips.Walk], moved);

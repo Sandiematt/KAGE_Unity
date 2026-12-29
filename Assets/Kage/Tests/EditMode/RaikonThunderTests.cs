@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -70,6 +71,149 @@ namespace Kage.Tests
             CollectionAssert.AreEqual(new[] { 2, 84 }, move.cues
                 .Where(c => c.cue == RaikonAscendant.AuraCue && c.sound).Select(c => c.frame));
             Assert.IsTrue(move.cues.Single(c => c.cue == RaikonAscendant.FinisherCue).sound);
+            Assert.IsFalse(move.cues.Single(c => c.cue == RaikonAscendant.DimCue).sound);
+            CollectionAssert.AreEqual(new[] { 0 }, move.cues
+                .Where(c => c.cue == RaikonAscendant.InwardCue && c.sound).Select(c => c.frame));
+            CollectionAssert.AreEqual(new[] { 18 }, RaikonAscendant.FulminationDragStorm.cues
+                .Where(c => c.cue == RaikonAscendant.RoosterCue && c.sound).Select(c => c.frame));
+            foreach (var m in new[] { RaikonAscendant.StormKindling, RaikonAscendant.ThunderStep, RaikonAscendant.StaticPalm, RaikonAscendant.RaikoThrust })
+                Assert.IsFalse(m.cues.Any(c => c.cue == RaikonAscendant.BladeChargeCue && c.sound), m.id);
+        }
+
+        [Test]
+        public void PureSamuraiHasNoElectricChargeBlinkSliceOrSlam()
+        {
+            var (_, _, _, f) = Fight(-2, 2, new StandStill());
+            string Sound(string cue) => RaikonAscendant.PhaseSound(cue, f);
+            Assert.IsNull(Sound(RaikonAscendant.BladeChargeCue));
+            Assert.IsNull(Sound(RaikonAscendant.BladeArcCue));
+            Assert.IsNull(Sound(RaikonAscendant.GhostCue));
+            Assert.AreEqual("boss_raikon_blade_static", Sound(RaikonAscendant.BladeStaticCue));
+            Assert.AreEqual("boss_raikon_needle", Sound(RaikonAscendant.IaiSliceCue));
+            Assert.AreEqual("boss_raikon_needle", Sound(RaikonAscendant.NeedleCue));
+            Assert.AreEqual("boss_raikon_slam_stone", Sound(RaikonAscendant.SlamCue));
+            RaikonStorm.Enter(f, 1);
+            Assert.AreEqual("boss_raikon_charge_blade", Sound(RaikonAbilities.BladeChargeCue));
+            Assert.AreEqual("boss_raikon_blink", Sound(RaikonAscendant.GhostCue));
+            Assert.AreEqual("boss_raikon_arc_slice", Sound(RaikonAscendant.IaiSliceCue));
+            Assert.AreEqual("boss_raikon_slam_fissure", Sound(RaikonAscendant.SlamCue));
+        }
+
+        [Test]
+        public void HiddenBladeNeverChargesEvenInTheStorm()
+        {
+            var (_, _, _, f) = Fight(-2, 2, new StandStill());
+            RaikonStorm.Enter(f, 2);
+            f.state = FState.Attack;
+            foreach (var (move, frame) in new[] { (RaikonAscendant.SheatheCrossStorm, 12),
+                (RaikonAscendant.ArcAnchor, RaikonAscendant.AnchorThrowFrame), (RaikonAscendant.ZenithGuillotine, 20) })
+            {
+                f.move = move;
+                f.moveFrame = frame;
+                Assert.IsTrue(RaikonAscendant.BladeHidden(f), move.id);
+                Assert.IsNull(RaikonAscendant.PhaseSound(RaikonAscendant.BladeChargeCue, f), move.id);
+                Assert.IsNull(RaikonAscendant.PhaseSound(RaikonAscendant.BladeArcCue, f), move.id);
+            }
+        }
+
+        [Test]
+        public void OnlyVisibleStormBladeWindowsUseTheElectricSwing()
+        {
+            var (_, _, _, f) = Fight(-2, 2, new StandStill());
+            var cut = RaikonAscendant.KesaGiri.hits[0];
+            Assert.AreEqual("swing_cleaver_light", f.SwingKey(cut));
+            RaikonStorm.Enter(f, 1);
+            Assert.AreEqual("boss_raikon_swing", f.SwingKey(cut));
+            foreach (var m in new[] { RaikonAscendant.PommelKick, RaikonAscendant.RaijinCoil,
+                RaikonAscendant.StaticPalm, RaikonAscendant.AscendantRush, RaikonAscendant.ThunderStep })
+                foreach (var w in m.hits.Where(w => !w.sword))
+                    StringAssert.StartsWith("swing_fist_", f.SwingKey(w), m.id);
+            foreach (var m in new[] { RaikonAscendant.ZenithGuillotine, RaikonAscendant.GaleSever, RaikonAscendant.GaleSeverStorm })
+            {
+                f.move = m;
+                Assert.IsNull(f.SwingKey(m.hits[0]), m.id);
+            }
+            f.move = RaikonAscendant.FinalOverload;
+            Assert.IsNull(f.SwingKey(f.move.hits[0]), "leave space for the stop before release");
+            Assert.AreEqual("boss_raikon_swing", f.SwingKey(f.move.hits[1]));
+        }
+
+        // EffectCues.Play skips presentation in Edit Mode. Exercise the registered players directly,
+        // as SubBossStrippedVfxTests does, and check the actual voices from the fighter's bank.
+        [TestCase(RaikonAscendant.BladeChargeCue, 0)]
+        [TestCase(RaikonAscendant.BladeChargeCue, 1, "charge_blade")]
+        [TestCase(RaikonAscendant.BladeStaticCue, 0, "blade_static")]
+        [TestCase(RaikonAscendant.SlamCue, 0, "slam_stone")]
+        [TestCase(RaikonAscendant.SlamCue, 2, "slam_fissure")]
+        [TestCase(RaikonAscendant.SteelSayaCue, 0, "tell_steel", "saya")]
+        [TestCase(RaikonAscendant.DrawArcCue, 0, "draw")]
+        [TestCase(RaikonAscendant.DrawArcReverseCue, 0, "draw")]
+        [TestCase(RaikonAscendant.FeintSmearCue, 0, "air_shear")]
+        [TestCase(RaikonAscendant.NeedleCue, 0, "needle")]
+        [TestCase(RaikonAscendant.PlantShockCue, 1, "plant")]
+        [TestCase(RaikonAscendant.BladeIgniteCue, 1, "thunder_strike", "ignite")]
+        [TestCase(RaikonAscendant.SpiralBurstCue, 2, "ascension")]
+        [TestCase(RaikonAscendant.BootStaticCue, 1, "boot_static")]
+        [TestCase(RaikonAscendant.FootArcCue, 2, "kick_arc")]
+        [TestCase(RaikonAscendant.RoosterCue, 1, "drag")]
+        [TestCase(RaikonAscendant.GougePillarCue, 2, "pillar")]
+        [TestCase(RaikonAscendant.VacuumBladeCue, 1, "air_shear")]
+        [TestCase(RaikonAscendant.LowCrescentCue, 1, "gale_low")]
+        [TestCase(RaikonAscendant.XCrescentCue, 2, "gale_cross")]
+        [TestCase(RaikonAscendant.ResidueCue, 2, "residue")]
+        [TestCase(RaikonAscendant.DecoyPopCue, 2, "decoy_pop")]
+        [TestCase(RaikonAscendant.ZenithColumnCue, 2, "zenith_rise")]
+        [TestCase(RaikonAscendant.MeteorCue, 2, "meteor")]
+        [TestCase(RaikonAscendant.DimCue, 3)]
+        [TestCase(RaikonAscendant.InwardCue, 3, "overload_pull")]
+        public void RegisteredCuePlaysOnlyItsOwnClipsUnlessMuted(string cue, int phase, params string[] keys)
+        {
+            const BindingFlags hidden = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
+            var previous = Vfx.I;
+            bool enabled = KageAudio.SfxOn;
+            try
+            {
+                var (_, ctx, _, f) = Fight(-2, 2, new StandStill());
+                RaikonStorm.Enter(f, phase);
+                RaikonAscendant.RegisterCues();
+                RaikonAbilities.RegisterCues(); // either registration order must respect the phase
+                var players = (Dictionary<string, CuePlayer>)typeof(EffectCues).GetField("Players", hidden).GetValue(null);
+                KageAudio.SfxOn = true;
+                ctx.Audio = _root.AddComponent<KageAudio>();
+                typeof(KageAudio).GetMethod("Awake", hidden).Invoke(ctx.Audio, null);
+                Vfx.I = null;
+                if (cue is RaikonAscendant.BladeIgniteCue or RaikonAscendant.MeteorCue or RaikonAscendant.SpiralBurstCue)
+                    typeof(Vfx).GetMethod("Awake", hidden).Invoke(_root.AddComponent<Vfx>(), null);
+                var sources = _root.GetComponents<AudioSource>();
+                var args = new CueArgs { owner = f, muteSound = true, scale = 1f };
+                players[cue](f.Pos, args);
+                Assert.IsFalse(sources.Any(s => !s.loop && s.clip != null), "muted cue");
+                args.muteSound = false;
+                players[cue](f.Pos, args);
+                var voices = sources.Where(s => !s.loop && s.clip != null).ToArray();
+                CollectionAssert.AreEquivalent(keys.Select(k => "boss_raikon_" + k),
+                    voices.Select(s => KageAudio.KeyOf(s.clip.name)), cue);
+                if (cue is RaikonAscendant.SpiralBurstCue or RaikonAscendant.InwardCue or RaikonAscendant.MeteorCue)
+                    Assert.AreEqual(1f, voices.Single().pitch, .001f, "frame-locked");
+            }
+            finally
+            {
+                Vfx.I = previous;
+                KageAudio.SfxOn = enabled;
+            }
+        }
+
+        [Test]
+        public void DecoyAndResidueSoundOnceAtTheirHazardPositions()
+        {
+            RaikonAscendant.RegisterCues();
+            var decoy = RaikonAscendant.DecoyPop;
+            Assert.AreEqual(14, decoy.telegraphFrames);
+            Assert.IsNull(decoy.telegraphCue);
+            Assert.AreEqual(RaikonAscendant.DecoyPopCue, decoy.strikeCue);
+            Assert.IsTrue(EffectCues.IsRegistered(decoy.strikeCue));
+            Assert.AreEqual(RaikonAscendant.ResidueCue, RaikonAscendant.StaticResidue.telegraphCue);
+            Assert.IsNull(RaikonAscendant.StaticResidue.strikeCue);
         }
 
         [Test]

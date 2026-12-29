@@ -1,4 +1,7 @@
 """Offline stereo listening check. Mix real game clips at nominal levels, no new synthesis."""
+import argparse
+from pathlib import Path
+
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import resample_poly
@@ -9,16 +12,262 @@ dest.mkdir(exist_ok=True)
 mix = np.zeros((RATE * 15, 2))
 
 
-def spot(ms, name, pan=0, gain=.8, pitch=1):
-    path = next(ROOT.glob("*/" + name + ".wav"))
+def spot(ms, name, pan=0, gain=.8, pitch=1, folder=None):
+    path = folder / (name + ".wav") if folder else next(ROOT.glob("*/" + name + ".wav"))
     rate, pcm = wavfile.read(path)
-    assert rate == RATE and pcm.ndim == 1
+    assert rate in (44100, RATE) and pcm.ndim == 1
     x = pcm / 32768
-    if pitch != 1:
-        x = resample_poly(x, 100, round(pitch * 100))
-    start = ms * MS
+    if pitch != 1 or rate != RATE:
+        x = resample_poly(x, RATE * 1000, rate * round(pitch * 1000))
+    start = round(ms * MS)
     x = x[:len(mix) - start]
     mix[start:start + len(x)] += x[:, None] * gain * np.sqrt([.5 - pan / 2, .5 + pan / 2])
+    return start + len(x)
+
+
+def finish(name, fade=RATE):
+    mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    gain = 1
+    release = 1 - np.exp(-1 / (.085 * RATE))
+    for i, peak in enumerate(np.max(abs(mix), axis=1)):
+        gain += (1 - gain) * release
+        if peak * gain > .84:
+            gain = .84 / peak
+        mix[i] *= gain
+    wavfile.write(dest / name, RATE, np.rint(mix * 32767).astype("<i2"))
+
+
+def raikon(start, before=None):
+    """Twenty seconds of selected beats at 60 Hz. The optional snapshot holds the old Boss WAVs."""
+    old = before is not None
+    folder = before if old else ROOT / "Boss"
+
+    def cue(frame, key, gain=.8, pan=.16, pitch=1):
+        spot(start + scene + round(frame * 1000 / 60), "boss_raikon_" + key, pan, gain, pitch, folder)
+
+    def tell(frame, key):
+        trim = .64 if old else .74 if key.startswith("steel") else .90 if key == "eye" else .73
+        cue(frame, "tell_" + key, .72 * trim)
+
+    def blade(frame, variant, heavy=False):
+        weight = "heavy" if heavy else "light"
+        spot(start + scene + round((frame - (4 if heavy else 2)) * 1000 / 60),
+             f"swing_cleaver_{weight}_0{variant}", .16, .45)
+        if old:
+            cue(frame, f"swing_0{variant}", .8 * .85)
+
+    scene = 100
+    for i, key in enumerate(("steel_01", "steel_02", "eye", "aura")):
+        tell(i * 37, key)
+
+    scene = 2800  # Kesa-Giri
+    if old:
+        cue(1, "charge_blade_01", .72 * .55)
+    for i, (glint, cut) in enumerate(((9, 21), (26, 35), (51, 63))):
+        tell(glint, "steel_0" + str(1 + i % 2))
+        blade(cut, i + 1, i == 2)
+    cue(52, "charge_blade_02" if old else "blade_static_01", .72 * .55 if old else .8)
+    cue(65, "slam_fissure_01" if old else "slam_stone_01")
+
+    scene = 4600  # Sheathe Cross
+    if old:
+        cue(1, "charge_blade_02", .72 * .55)
+    cue(2, "ground_scrape", (.8 if old else .25) * .70)
+    tell(12, "steel_02")
+    if not old:
+        cue(12, "saya", .8 * .65)
+    tell(22, "steel_01")
+    for i, frame in enumerate((24, 35)):
+        blade(frame, i + 1)
+        if not old:
+            cue(frame, f"draw_0{i+1}", .45)
+
+    scene = 5700  # Storm Kindling
+    if old:
+        cue(1, "charge_blade_01", .72 * .55)
+    cue(6, "cloud_gather_01", .8 * .64)
+    cue(14, "slam_fissure_02" if old else "plant")
+    cue(30, "thunder_strike_01", .8 * .78)
+    if not old:
+        cue(30, "ignite", .8 * .72)
+
+    scene = 7800  # Thunder Step
+    if old:
+        cue(1, "charge_blade_01", .72 * .55)
+    cue(3, "charge_blade_02" if old else "boot_static", .72 * .55 if old else .8)
+    cue(18, "blink_01", .8 * .68)
+    spot(start + scene + 500, "swing_fist_light_01", -.17, .45)
+    if old:
+        cue(32, "swing_02", .8 * .85, -.17)
+        blade(44, 3)
+    else:
+        cue(42, "swing_03", .45 * .85, -.17)
+
+    scene = 9100  # Ascension, followed by the full three-cut Gale Sever
+    cue(2, "cloud_gather_02", .8 * .64)
+    tell(2, "aura")
+    if old:
+        cue(20, "thunder_strike_02", .8 * .88, pitch=.96)
+    else:
+        cue(20, "ascension")
+
+    scene = 10700
+    cue(20, "air_shear_01", .8 if old else .45)
+    cue(38, "air_shear_02" if old else "gale_low", pan=0)
+    cue(54, "air_shear_01" if old else "gale_cross", pan=-.16)
+    cue(54, "mark_static" if old else "residue", .8 * (.60 if old else .78), -.16)
+
+    scene = 11900  # Ascendant Rush kick
+    spot(start + scene + 583, "swing_fist_heavy_01", -.12, .45)
+    if old:
+        cue(39, "swing_01", .8 * .85, -.12)
+    cue(40, "arc_wheel" if old else "kick_arc", .8 * .80 if old else .8, -.12)
+
+    scene = 12700  # Fulmination Drag
+    cue(18, "ground_scrape" if old else "drag", .8 * (.70 if old else .74))
+    for i in range(3):
+        cue(43 + i * 6, ("slam_fissure" if old else "pillar") + f"_0{1+i%2}",
+            .8 if old else .8 * .72, .15 - i * .15)
+
+    scene = 14000  # Afterimage Feint, the pop stays behind
+    cue(0, "blink_02", .8 * .68)
+    if not old:
+        cue(14, "decoy_pop")
+
+    scene = 14500  # Zenith Guillotine
+    cue(14, "mantle" if old else "zenith_rise")
+    cue(14, "cloud_gather_01", .8 * .64)
+    tell(24, "eye")
+    if old:
+        blade(37, 2, True)
+        cue(34, "thunder_strike_03", .8 * .88, -.18, .96)
+    else:
+        cue(34, "meteor", .45, -.18)
+    cue(38, "slam_fissure_02", pan=-.18)
+
+    scene = 16100  # Final Overload
+    cue(0, "overload_pull", .8 * .70)
+    cue(0, "cloud_gather_02", .8 * .64)
+    tell(2, "aura")
+    cue(48, "overload", .8 * .98)
+    tell(100, "eye")
+    cue(124, "finisher", pan=-.17)
+
+
+def rage_arts(kill=False):
+    """The eight art classes in fight frames. Hit-stop and slow motion only delay later triggers."""
+    global mix
+    folder = ROOT / "RageArts"
+
+    def render(name, prefix, last, stops, slow, events):
+        global mix
+        # FightClock counts the freeze against slow motion. The last hit starts both.
+        final = max(stops)
+        scale, duration = (.25, 54) if kill else slow
+        slowed = duration - stops[final]
+
+        def screen(frame):
+            n = frame + sum(hold for at, hold in stops.items() if at < frame)
+            if frame > final:
+                elapsed = frame - final
+                n += min(round(np.ceil(elapsed / scale)) - elapsed, slowed - int(slowed * scale))
+            return n
+
+        # Keep the whole tail, even when the player can already move again.
+        mix = np.zeros(((screen(last) + 150) * (RATE // 60), 2))
+        events = [(0, "art_cutin_freeze", .28)] + events
+        if kill:
+            events.append((final, "combat_ko"))
+        variants = {}
+        end = screen(last) * (RATE // 60)
+        for frame, key, *args in events:
+            intensity, pitch = (args + [1, 1])[:2]
+            if not key.startswith(("art_", "hud_", "combat_")):
+                key = f"art_{prefix}_{key}"
+            take = key
+            if (folder / (key + "_01.wav")).exists():
+                count = len(list(folder.glob(key + "_??.wav")))
+                variants[key] = variants.get(key, 0) % count + 1
+                take = f"{key}_{variants[key]:02d}"
+            trim = .8 if key == "art_earth_rise" else 1
+            # Fighter.ArtSfx plays centred on Attack at 0.8. Same for the KO and screen cues.
+            end = max(end, spot(screen(frame) * 1000 / 60, take, 0, .8 * trim * intensity, pitch))
+        mix = mix[:end + RATE//20]
+        finish("RageArts-" + name + ("-Kill" if kill else "") + ".wav", fade=RATE//20)
+
+    cuts = [104, 111, 117, 122, 127, 131, 135, 139]
+    render("SilentMoon", "shizuka", 264, {88: 6, **dict.fromkeys(cuts, 1), 202: 10}, (.28, 30), [
+        (22, "hush", .8), (88, "line", .76),
+        *((f, "cut", .44 + .045*i, .86 + .05*i) for i, f in enumerate(cuts)),
+        (148, "flick", .63), (158, "slide", .65), (196, "click", .83), (202, "release")])
+
+    render("HellSplitter", "onikiri", 252, {104: 9, 118: 3, 130: 3, 142: 3, 168: 10}, (.3, 30), [
+        (6, "furnace", .73), *((f, "jolt", .48 + .17*i, 1.12 - .11*i) for i, f in enumerate([12, 28, 44])),
+        (60, "leap", .85), (76, "molten", .69), (93, "plunge", .72), (104, "split", .88), (106, "slag", .76),
+        *((f, "columns", .57 + .13*i, 1.14 - .12*i) for i, f in enumerate([118, 130, 142])),
+        (156, "wrench", .73), (168, "burst"), (202, "crust", .75)])
+
+    coils = [76, 87, 98, 108, 117]
+    render("RisingWaterDragon", "mizuchi", 252, {64: 6, **dict.fromkeys(coils, 3), 166: 10}, (.3, 30), [
+        (4, "surge", .72), (10, "wind", .76), (60, "roar", .66), (64, "bite", .68),
+        *((f, "coil", .56 + .06*i, .94 + .07*i) for i, f in enumerate(coils)),
+        (122, "climb", .77), (155, "dive", .65), (166, "crash"), (190, "drain", .68)])
+
+    commands = [110, 130, 151]
+    render("ReapersRequiem", "requiem", 288, {75: 5, 110: 5, 130: 6, 151: 7, 209: 10}, (.24, 25), [
+        (0, "dark", .67, 1.19), *((f, "rise", .56 + .06*i, 1.06 - .04*i) for i, f in enumerate([31, 38, 45])),
+        (75, "chains", .72, 1.25), *((f, "bind", .63 + .07*i, 1.08 + .06*i) for i, f in enumerate([81, 86, 91])),
+        (96, "taut", .85), *((f, "clone_cut", .71 + .07*i, 1.12 + .06*i) for i, f in enumerate(commands)),
+        *((f + 10, "ash", .6, 1 + .06*i) for i, f in enumerate(commands)),
+        (168, "gather", .6), (182, "leap", .72), (192, "scythes", .78), (209, "finisher"), (209, "eclipse", .53)])
+
+    # At standard spacing each travelling wave crosses the foe in its first frame.
+    render("Earthsplitter", "earth", 360, {159: 8, 172: 4, 188: 4, 271: 11}, (.32, 30), [
+        (8, "thud", .78), (16, "rise", .64), (16, "strain", .68),
+        *((f, "slab", .45 + .1*i, 1.18 - .08*i) for i, f in enumerate([28, 44, 60, 76])),
+        (108, "leap", .78), (142, "plunge", .75), (159, "smash", .75, .8), (159, "hud_screen_crack", .65),
+        (172, "wave", .55, .95), (188, "wave", .67, .85), (188, "wrench", .69), (216, "whirl", .75),
+        (271, "smash", .85, .66), (271, "columns", .66), (271, "depth", .72),
+        *([(271, "hud_screen_shatter", .65)] if kill else [])])
+
+    render("CrimsonMoon", "kagetsu", 162, {27: 5, 44: 5, 96: 8}, (.3, 20), [
+        (14, "guard", .78), (21, "draw", .74), (27, "stroke", .84, .93), (44, "stroke", .84, 1.1),
+        (54, "slide", .66), (68, "click", .8), (74, "breath", .62), (90, "lunge", .76),
+        (96, "moon"), (150, "click", .48, .93)])
+
+    strikes = [32, 41, 50, 59, 68, 77]
+    render("ThousandSwallows", "tsubame", 165, {**dict.fromkeys(strikes[:-1], 2), 77: 4, 104: 8}, (.3, 19), [
+        *((f, "arc", .44 + .012*f, .91 + .013*f) for f in [6, 12, 16, 20, 24, 28]),
+        *((f, "ground", .6) for f in [4, 13, 22]),
+        *((f, "strike", .65 + .04*i, .92 + .07*i) for i, f in enumerate(strikes)),
+        (99, "static", .57), (104, "cross")])
+
+    passes = [96, 116, 132, 146]
+    render("HeavenlyWheel", "nichirin", 360, {68: 7, 96: 3, 116: 4, 132: 5, 146: 6, 168: 9, 263: 4, 267: 12}, (.3, 30), [
+        (16, "plant", .78), (20, "spokes", .72), (48, "rip", .75), (68, "launch", .83),
+        *((f - 6, "braid", .53 + .07*i, 1 + .07*i) for i, f in enumerate(passes)),
+        *((f, "pass", .66 + .07*i, .94 + .09*i) for i, f in enumerate(passes)),
+        *((f, "turn", .32 + .09*i, 1.2 - .11*i) for i, f in enumerate(passes)),
+        (168, "zenith", .79), (216, "vault", .8), (242, "breath", .66), (255, "dive", .72), (263, "hub", .77),
+        (267, "slam"), (267, "pillar", .82), (293, "sunset", .65), *([(267, "eclipse", .72)] if kill else [])])
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--rage-arts", action="store_true", help="One 60 Hz reel per rage art")
+parser.add_argument("--kill", action="store_true", help="Render the knock-out versions of the rage arts")
+parser.add_argument("--raikon", action="store_true", help="Render just Raikon's tells and phase progression")
+parser.add_argument("--before", type=Path, help="Prepend the original pass using a pre-edit Boss folder")
+args = parser.parse_args()
+if args.rage_arts or args.kill:
+    rage_arts(args.kill)
+    raise SystemExit
+if args.raikon or args.before:
+    mix = np.zeros((RATE * (40 if args.before else 20), 2))
+    if args.before:
+        raikon(0, args.before)
+    raikon(20000 if args.before else 0)
+    finish("Raikon-before-after.wav" if args.before else "Raikon.wav")
+    raise SystemExit
 
 
 for ms in (0, 9000):
@@ -63,13 +312,51 @@ spot(12250, "boss_garan_charge_earth_02", .09, .46)
 spot(12600, "swing_maul_heavy_02", .09, .45)
 spot(12667, "ultimate_stomp_01", .04, 1)
 spot(12667, "wpn_iwakudaki_hit_blunt_01", .04, .8)
-mix[-RATE:] *= np.linspace(1, 0, RATE)[:, None]
-gain = 1
-release = 1 - np.exp(-1 / (.085 * RATE))
-for i, peak in enumerate(np.max(abs(mix), axis=1)):
-    gain += (1 - gain) * release
-    if peak * gain > .84:
-        gain = .84 / peak
-    mix[i] *= gain
-wavfile.write(dest / "Kage-foley.wav", RATE, np.rint(mix * 32767).astype("<i2"))
+finish("Kage-foley.wav")
 
+# Boss reel. Let the lightning tails clear before the next exchange.
+mix = np.zeros((RATE * 24, 2))
+spot(100, "boss_raikon_cloud_gather_01", .14, .51)
+spot(720, "boss_raikon_mark_static", -.21, .48)
+spot(1140, "boss_raikon_thunder_strike_02", -.21, .70, .96)
+spot(3030, "boss_raikon_ground_wave_01", .18)
+spot(3880, "boss_raikon_cage", 0, .78, .92)
+spot(5510, "boss_raikon_overload_pull", .14, .56)
+spot(6310, "boss_raikon_overload", .14, .78)
+spot(7577, "boss_raikon_finisher", -.12)
+
+# Tsugumi's glass, Sayo's count and falling lines, Utsushi's masks and Kasane's chain.
+spot(9000, "boss_tsugumi_vial_01", .2)
+spot(9340, "boss_tsugumi_wings_01", .18)
+spot(9850, "boss_tsugumi_quill_02", -.08)
+spot(10160, "boss_tsugumi_recall_01", -.22)
+spot(10540, "boss_tsugumi_shatter_01", .12)
+spot(11400, "boss_sayo_tell_click_01", -.14, .46)
+spot(11667, "boss_sayo_draw_02", -.14)
+spot(11900, "boss_sayo_line", .02)
+for i in range(3):
+    spot(12000 + 333*i, "boss_sayo_tell_click_02", .16, .46)
+    spot(12300 + 333*i, f"boss_sayo_fall_0{i+1}", -.14 + i*.12)
+spot(13100, "boss_sayo_home_01", .16)
+for i in range(3):
+    spot(13700 + 167*i, f"boss_utsushi_mask_0{i+1}", .19)
+spot(14320, "boss_utsushi_blink_out_01", .19)
+spot(14550, "boss_utsushi_blink_in_02", -.16)
+spot(14900, "boss_utsushi_echo_01", .16)
+spot(15400, "boss_utsushi_fracture_01", -.16)
+spot(16200, "boss_kasane_cast_01", -.13)
+spot(16530, "boss_kasane_slack_02", -.13)
+spot(17140, "boss_kasane_cast_02", -.13)
+spot(17330, "boss_kasane_lock_01", .2)
+spot(17500, "boss_kasane_haul_01", -.08)
+spot(17900, "boss_kasane_sickle_02", -.1)
+spot(18300, "boss_kasane_stamp_01", -.08)
+
+spot(19300, "ui_nav_confirm", gain=.55)
+spot(19650, "ui_toast_normal", gain=.55)
+spot(20250, "ui_toast_alert", gain=.55)
+spot(20850, "off_whiff_punish_01")
+spot(21300, "off_punished_01")
+spot(21800, "hud_stage_clear")
+spot(22800, "hud_stage_fail")
+finish("Kage-storm-and-Act-II.wav")

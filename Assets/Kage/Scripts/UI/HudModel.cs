@@ -20,7 +20,7 @@ namespace Kage
         /// <summary>1 when the panel was just hit, falling to 0 over <see cref="FightHudModel.HurtSeconds"/> (the JS hurt shake).</summary>
         public float Hurt;
         public float RageFill;
-        /// <summary>The bar is full and a Legendary weapon is in his hands: Special + Down is its rage art. The pop is 1 as that begins, falling to 0.</summary>
+        /// <summary>The bar is full and the weapon in his hands has a rage art: the Rage Art button starts it. The pop is 1 as that begins, falling to 0.</summary>
         public bool RageReady;
         public float RageReadyPop;
         public bool KunaiShown;

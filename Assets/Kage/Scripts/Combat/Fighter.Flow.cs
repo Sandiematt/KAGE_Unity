@@ -128,7 +128,7 @@ namespace Kage
                 target.rig?.Flash(t.punishTint, 0.6f, 12f);
                 Vfx.I?.CrossedSteel(info.contact, ImpactDirection(info, facing), new Color(0.32f, 0.92f, 1f), Color.white, 0.32f);
                 GameFeel.Punch(0.065f);
-                CombatAudio?.Play("off_whiff_punish", SfxKind.PunishConfirm);
+                CombatAudio?.PlayAt(info.contact, target.isPlayer ? "off_punished" : "off_whiff_punish", SfxKind.PunishConfirm);
             }
             if (isPlayer) (ctx?.Hud ?? KageGame.I?.Hud)?.ShowCallout(CombatCalloutKind.Punish, info.contact);
         }

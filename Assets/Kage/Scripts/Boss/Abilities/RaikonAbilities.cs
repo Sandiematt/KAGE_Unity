@@ -359,15 +359,15 @@ namespace Kage
         static KageAudio Audio(in CueArgs a) =>
             a.owner != null && a.owner.CombatAudio != null ? a.owner.CombatAudio : KageGame.I != null ? KageGame.I.Audio : null;
 
-        static void Sfx(in CueArgs a, string key, float intensity = 1f, float pitch = 1f)
+        internal static void Sfx(Vector2 pos, in CueArgs a, string key, float intensity = 1f, float pitch = 1f)
         {
-            if (!a.muteSound) Audio(a)?.Play(key, intensity, pitch);
+            if (!a.muteSound && key != null) Audio(a)?.PlayAt(pos, key, intensity: intensity, pitch: pitch);
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.Register(BladeChargeCue, "boss_raikon_charge_blade", RaikonAscendant.PlayBladeCharge);
+            RaikonAscendant.RegisterPhaseCue(BladeChargeCue, RaikonAscendant.PlayBladeCharge);
             EffectCues.Register(GlintCue, PlayGlint);
             EffectCues.Register(ThunderWaveCue, ThunderWaveLook.Play);
             EffectCues.Register(StormBreakCue, "boss_raikon_slam_fissure", Vfx.PlayStormBreakShock);
@@ -397,7 +397,7 @@ namespace Kage
         static void PlayGlint(Vector2 pos, in CueArgs a)
         {
             bool secondWave = a.owner != null && a.owner.move != null && a.owner.move.id == MoveSwing2 && a.owner.moveFrame > 45;
-            Sfx(a, "boss_raikon_tell_steel", secondWave ? 1f : 0.92f, secondWave ? 1.12f : 1f);
+            Sfx(pos, a, "boss_raikon_tell_steel", secondWave ? 1f : 0.92f, secondWave ? 1.12f : 1f);
             var vfx = Vfx.I;
             if (vfx == null) return;
             Vector2 at = Tip(a, pos, 0.95f);
@@ -408,10 +408,10 @@ namespace Kage
         /// <summary>Skyfall's tracking mark locks onto the floor half a second before the bolt strikes.</summary>
         static void PlaySkyLock(Vector2 pos, in CueArgs a)
         {
-            Sfx(a, "boss_raikon_mark_static", 0.95f, 1.18f);
+            Vector2 at = a.owner != null && a.owner.opponent != null ? a.owner.opponent.Pos : pos;
+            Sfx(at, a, "boss_raikon_mark_static", 0.95f, 1.18f);
             var vfx = Vfx.I;
             if (vfx == null) return;
-            Vector2 at = a.owner != null && a.owner.opponent != null ? a.owner.opponent.Pos : pos;
             vfx.Ring(at + Vector2.up * 0.03f, 0.85f, 0.45f, 0.05f, StormRed, 0.22f, false, 0.22f, 1.8f);
             vfx.Star(at + Vector2.up * 0.08f, 0.35f, Color.white, StormRed);
         }
@@ -419,7 +419,7 @@ namespace Kage
         /// <summary>The bolt that falls on Skyfall's mark and in the Gate Bridge's story scenes: the storm's own strike (<see cref="Vfx.ThunderStrike"/>), out of the sky above the view.</summary>
         static void PlaySkyStrike(Vector2 pos, in CueArgs a)
         {
-            if (!a.muteSound) ThunderCloud.PlayStrikeSfx(a.owner, RaikonStorm.PowerOf(a.owner));
+            if (!a.muteSound) ThunderCloud.PlayStrikeSfx(a.owner, RaikonStorm.PowerOf(a.owner), pos);
             var vfx = Vfx.I;
             if (vfx == null) return;
             vfx.ThunderStrike(pos, pos + new Vector2(0.4f, 6.5f), Mathf.Clamp(a.size.x, 0.9f, 1.3f), 2, 0f);
@@ -442,7 +442,7 @@ namespace Kage
         /// <summary>Redline settles at 0.24 s: the guard locks in and can now catch melee blows.</summary>
         static void PlayRedlineSettle(Vector2 pos, in CueArgs a)
         {
-            Sfx(a, "boss_raikon_tell_steel", 0.72f, 0.86f);
+            Sfx(pos, a, "boss_raikon_tell_steel", 0.72f, 0.86f);
             var vfx = Vfx.I;
             if (vfx == null || a.owner == null) return;
             Vector2 guard = RaikonAnchors.Point(a.owner, SpritePoint.Guard, Tip(a, pos, 0.35f));
@@ -452,12 +452,8 @@ namespace Kage
         /// <summary>Redline waited out: his guard drops, a share of his posture shatters, and he stands wide open.</summary>
         static void PlayRedlineSpent(Vector2 pos, in CueArgs a)
         {
-            if (!a.muteSound)
-            {
-                var audio = Audio(a);
-                audio?.Play("boss_raikon_blade_static", 0.85f, 0.76f);
-                audio?.Play("boss_raikon_ground_scrape", 0.72f, 0.90f);
-            }
+            Sfx(pos, a, "boss_raikon_blade_static", 0.85f, 0.76f);
+            Sfx(pos, a, "boss_raikon_ground_scrape", 0.72f, 0.90f);
             var vfx = Vfx.I;
             if (vfx == null || a.owner == null) return;
             Vector2 c = RaikonAnchors.Point(a.owner, SpritePoint.Guard, a.owner.Pos + new Vector2(a.owner.facing * 0.35f, 0.9f));
@@ -469,7 +465,7 @@ namespace Kage
         /// <summary>Redline's unblockable critical answer slash.</summary>
         static void PlayRedlinePunish(Vector2 pos, in CueArgs a)
         {
-            Sfx(a, "boss_raikon_arc_slice", 1f, 0.92f);
+            Sfx(pos, a, "boss_raikon_arc_slice", 1f, 0.92f);
             var vfx = Vfx.I;
             if (vfx == null || a.owner == null) return;
             float face = a.owner.facing;
@@ -502,9 +498,8 @@ namespace Kage
         {
             if (!a.muteSound)
             {
-                var audio = a.owner != null && a.owner.CombatAudio != null ? a.owner.CombatAudio : KageGame.I != null ? KageGame.I.Audio : null;
                 int pw = RaikonStorm.PowerOf(a.owner);
-                audio?.Play("boss_raikon_ground_wave", 0.82f + 0.06f * pw, 1.03f - 0.03f * pw);
+                RaikonAbilities.Sfx(pos, a, "boss_raikon_ground_wave", 0.82f + 0.06f * pw, 1.03f - 0.03f * pw);
             }
             if (a.follow == null || Vfx.I == null) return;
             var go = new GameObject("ThunderWaveLook");

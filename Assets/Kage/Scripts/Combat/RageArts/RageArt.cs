@@ -6,8 +6,9 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// The rage art of a Legendary weapon (docs/legendary-arts.md): Special + Down with a full Rage bar. One subclass in a file of its own for each
-    /// weapon, found by <see cref="WeaponId"/>. The core around it is Fighter.RageArt.cs.
+    /// The rage art of a weapon (docs/legendary-arts.md, docs/weapon-styles.md): the Rage Art button with a full Rage bar. One subclass in a file of its own
+    /// for each weapon, found by <see cref="WeaponId"/>. How great it is goes by the weapon's tier: Legendary, Epic, Rare. The one common weapon and bare
+    /// hands have none. The core around it is Fighter.RageArt.cs.
     /// <list type="bullet">
     /// <item><b>The clock.</b> <see cref="Frame"/> runs on every frame from 1 to <see cref="Total"/>, 60 a second. Hit-stop holds it and slow motion
     /// stretches it. Kage is in <see cref="FState.Ultimate"/>: nothing touches him and he passes through everybody.</item>
@@ -27,7 +28,7 @@ namespace Kage
         // =====================================================================================
         //  WHAT AN ART SAYS OF ITSELF
         // =====================================================================================
-        /// <summary>The weapon it belongs to: "yamigama", "iwakudaki".</summary>
+        /// <summary>The weapon it belongs to: "nichirin", "iwakudaki".</summary>
         public abstract string WeaponId { get; }
         /// <summary>Its name and kanji on the band, and the word slammed onto the screen by the finisher.</summary>
         public abstract string Name { get; }
@@ -46,6 +47,8 @@ namespace Kage
         public virtual (int frame, float exposure)[] Exposures => null;
         /// <summary>Seconds the band with its name takes to cross the screen.</summary>
         public virtual float BandSeconds => 1.05f;
+        /// <summary>Its knock-out has no star of light and no rings over it, only what the art itself shows there.</summary>
+        public virtual bool QuietKnockOut => false;
         /// <summary>On the deck the clip's travel moves him with it. Turn it off for a clip whose travel is only drift.</summary>
         protected virtual bool Strides => true;
 
@@ -386,7 +389,7 @@ namespace Kage
         // =====================================================================================
         static Dictionary<string, Type> _types;
 
-        /// <summary>A new art of this weapon, or null: only the Legendary weapons have one.</summary>
+        /// <summary>A new art of this weapon, or null: the plain starter, bare hands and every foe's weapon have none.</summary>
         public static RageArt For(string weaponId)
         {
             _types ??= Bank.Find<RageArt>(a => a.WeaponId);

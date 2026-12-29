@@ -4,39 +4,6 @@ namespace Kage
 {
     public partial class Vfx
     {
-        // Three hooked blades chase one another inwards. The empty centre keeps the contact visible.
-        public void EclipseSeal(Vector2 at, float radius, float facing, float life, int hooks = 3)
-        {
-            var look = WeaponLook.Reaper;
-            Dyn("EclipseSeal", MeshKit.Alpha, Order + 46, life, true, (rib, u) =>
-            {
-                float sweep = KMath.Apply(Ease.OutCubic, Mathf.Clamp01(u * 4.5f));
-                float close = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.32f, 0.94f, u));
-                float fade = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.68f, 1f, u));
-                for (int hook = 0; hook < hooks; hook++)
-                {
-                    float bearing = 360f * hook / hooks - 44f + 32f * sweep + 95f * close;
-                    for (int band = 0; band < 2; band++)
-                    {
-                        rib.Break();
-                        for (int i = 0; i <= 19; i++)
-                        {
-                            float s = i / 19f * sweep;
-                            float a = (bearing + 98f * s) * Mathf.Deg2Rad;
-                            Vector2 dir = new(Mathf.Cos(a) * facing, Mathf.Sin(a));
-                            float r = radius * (1f - 0.73f * close) * (1f - 0.29f * s);
-                            float width = radius * Mathf.Sin(Mathf.PI * s) * (0.19f - 0.10f * close);
-                            Vector2 edge = at + dir * r;
-                            if (band == 0)
-                                rib.Add(edge, edge - dir * width, look.col.WithA(fade), look.deep.WithA(fade));
-                            else
-                                rib.Add(edge, edge - dir * width * 0.19f, look.hot.WithA(fade), look.col.WithA(fade));
-                        }
-                    }
-                }
-            });
-        }
-
         public void BasaltFracture(Vector2 at, Vector2 axis, float size, int count, float life)
         {
             axis.Normalize();

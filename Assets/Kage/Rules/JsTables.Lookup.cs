@@ -62,10 +62,10 @@ namespace Kage.Rules
             new JsWeapon
             {
                 Id = "nichirin", Name = "Yari", Cls = "Glaive", Tab = "polearms",
-                Tier = "epic", Base = "mizuchi", Stance = "spear",
+                Tier = "legendary", Base = "mizuchi", Stance = "spear",
                 Desc = "Chain three sweeping cuts into a golden wheel. Dash to pierce or press forward and strike to split the ground.",
                 Lore = "The last bell of the mountain shrine melted in the fire. At daybreak the smith found a single ring of gold in the ashes.",
-                Price = 2100, Len = 196, Hands = "2", Stats = new int[] { 50, 62, 96 },
+                Price = 2600, Len = 196, Hands = "2", Stats = new int[] { 50, 62, 96 },
             },
         };
 

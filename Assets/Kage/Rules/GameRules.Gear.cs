@@ -85,18 +85,22 @@ namespace Kage.Rules
 
         /// <summary>
         /// The owner's weapon tiers (2026-11-23): one common weapon (Mumei, the plain starter), rare from Kagetsu, then epic, and the last
-        /// two legendary (Unity's <see cref="JsTables.Legendary"/>, the rainbow tier line). A shop weapon not named here keeps its JS tier.
+        /// two legendary (Unity's <see cref="JsTables.Legendary"/>, the rainbow tier line). Yari and Yamigama changed places on 2026-12-29: Yari is
+        /// legendary, Yamigama the dearest epic. A shop weapon not named here keeps its JS tier.
         /// </summary>
         public static readonly Dictionary<string, string> WeaponTiers = new Dictionary<string, string>
         {
             { "mumei", "common" },
             { "kagetsu", "rare" }, { "tsubame", "rare" },
-            { "shizuka", "epic" }, { "onikiri", "epic" }, { "mizuchi", "epic" },
-            { "yamigama", JsTables.Legendary.Id }, { "iwakudaki", JsTables.Legendary.Id },
+            { "shizuka", "epic" }, { "onikiri", "epic" }, { "mizuchi", "epic" }, { "yamigama", "epic" },
+            { "nichirin", JsTables.Legendary.Id }, { "iwakudaki", JsTables.Legendary.Id },
         };
 
-        /// <summary>Prices that moved with the tiers: Kagetsu is no longer the free starter (Mumei is), so it is sold.</summary>
-        public static readonly Dictionary<string, int> WeaponPrices = new Dictionary<string, int> { { "kagetsu", 300 } };
+        /// <summary>
+        /// Prices that moved with the tiers: Kagetsu is no longer the free starter (Mumei is), so it is sold; Yamigama costs what the Yari did, below
+        /// both legendary weapons, so that the price still climbs with the tier.
+        /// </summary>
+        public static readonly Dictionary<string, int> WeaponPrices = new Dictionary<string, int> { { "kagetsu", 300 }, { "yamigama", 2100 } };
 
         /// <summary>The weapon every new save starts with and every save always owns.</summary>
         public const string StarterWeaponId = "mumei";

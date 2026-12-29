@@ -37,7 +37,7 @@ Rejected:
 
 - Two things describe one blow, the pose and the picture, and they can disagree. Tests compare them for every move.
 - A redesigned foe's moves are measured from its drawings, so its hit windows change. A foe may have its own move set instead of its weapon family's (ADR-0006). The shared families were first left as they were, because Kage's other weapons and Act II's characters use them. Amended 2026-12-23: Kage's weapons are those families, so the twin, spear, cleaver and tachi families are now measured from Kage's drawings too. Raikon, Tsugumi, Utsushi, the Hollow Ward and the Hollow Mimic take the new timing with them.
-- Rage arts were built on the old rig. They are removed until they are redesigned (ADR-0004). Special + Down always throws a kunai. (Since 2026-12-25 the two Legendary weapons have a new one each: [legendary-arts.md](../legendary-arts.md).)
+- Rage arts were built on the old rig. They are removed until they are redesigned (ADR-0004). Special + Down always throws a kunai. (Amended 2026-12-29: each of the eight weapons above common has a new one, on a button of its own: [weapon-styles.md](../weapon-styles.md#the-rage-arts).)
 - A character's sheets take tens of megabytes of graphics memory, so they load per stage. Raikon's come in with the Gate Bridge.
 - Raikon's part set builds only the gameplay skeleton (SAN-209). His HUD medal frames the eyes in Idle. The boss bar, campaign map and dialogue share his rendered card.
 

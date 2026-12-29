@@ -1,6 +1,6 @@
 # KAGE foley
 
-The game reads finished mono WAVs from `Assets/Kage/Resources/Audio/SFX`. The 13 files in `plates/` are original stereo Sound generations. All layers are edits of those takes.
+The game reads finished mono WAVs from `Assets/Kage/Resources/Audio/SFX`. The 15 files in `plates/` are original stereo Sound generations. The rage arts add seeded NumPy and SciPy layers to edits of those takes. The 11 original 44.1 kHz masters restored separately are validated in place and never overwritten.
 
 ## Reproduce the bank
 
@@ -25,6 +25,60 @@ Find the key in `bake.py`. Each cue has a folder, key, variant count, target sam
 - `AudioMix.asset` sets category levels, voice limits, priorities and cooldowns. `KageAudio` also suppresses the same key within 30 ms. Hit-stop dips movement, swings and ambience. The listener limiter links stereo channels with an instantaneous attack, 85 ms release and 0.84 sample ceiling.
 - The old `amb_wind_taiko_loop` key now holds a crossfaded courtyard wind loop. The music and dialogue recordings are separate.
 
+## Boss and feedback cues
+
+- Raikon's first phase uses dry steel, air, grit and stone. The scabbard click, high blade ring and sustained grind come from `tachi.wav`. The low aura warning and the vacuum before Final Overload use `voltage.wav`. The blockable steel glint rings near 1.8 kHz, the unguardable eye near 4.6 kHz and the unblockable aura near 106 Hz.
+- A visible storm blade replaces the normal swing on its lead frame. The whistle, wheel, vacuum blade and Overload pull carry their own passes. The first drag cue at frame 18 covers the scrape through frame 35. The decoy pops at its hazard position. Gale Sever's residue sounds once when laid.
+- Raikon's bolt uses a dry snap at the flash, a filtered storm front and a receding roll. Tempest Cage uses one paired crack at the centre. Ascension has four branches at frames 8, 12, 16 and 20 after the burst. Final Overload has five at frames 11, 15, 19, 23 and 27 after release. Keep both sequences at unity pitch to match `StormFall`.
+- Use `MoveDef.Accent` for an Act II effect that should sound alongside normal attack warnings. Use `Cue` for a move with its own warning, and `Cue(..., sound: false)` for a silent visual beat. A hazard or projectile plays its own sound at its position.
+- Tsugumi?s vials and glass quills give way to a wider wing burst. Sayo?s steel click and wood tap keep her count. Utsushi?s second gesture trails the first by about 80 ms. Kasane?s chain locks on a confirmed catch and falls slack on the wrap.
+- A rising steel accent marks a successful action. The lower descending pair signals a refusal, a counter against the player or a broken player guard. Menu hover remains silent.
+
 ## Listen
 
+### Rage arts
+
+```powershell
+python Tools/sfx/foley/bake.py --rage-arts
+python Tools/sfx/foley/bake.py --rage-arts --check
+python Tools/sfx/foley/preview.py --rage-arts
+python Tools/sfx/foley/preview.py --rage-arts --kill
+```
+
+The scoped bake writes the 73 keys in `rage_arts.py` (102 mono 48 kHz clips). It leaves the original masters and the two older Requiem recipes alone. A temporary file ending in `~` is closed before the baker replaces a WAV, so the editor can import complete files as they appear. Use the full `--check` above to include the rest of the bank.
+
+Each preview goes to `AudioReview/RageArts-<Name>.wav`. The knockout pass adds `-Kill` before the extension. The reels play the common freeze at frame 0, the art's centred Attack voices and, for a kill, the game's KO cue. They cycle variants in order, use the authored intensities, pitches and trims at full SFX volume, and apply the listener limiter. Hit-stop and slow motion delay subsequent triggers while the playing clips run at normal speed. The Earthsplitter waves assume a foe close to the impact. These are isolated effects without stage ambience, music or other fighters. Update the event lists in `preview.py` alongside changes to the art classes.
+
+The table gives new key suffixes and fight frames at 60 Hz. For example, `line` under `art_shizuka_` means `art_shizuka_line`. The file names use the first column.
+
+| Name | Prefix | New cues and trigger frames |
+| --- | --- | --- |
+| SilentMoon | `art_shizuka_` | hush 22, line 88, cut 104/111/117/122/127/131/135/139, flick 148, slide 158, click 196, release 202 |
+| HellSplitter | `art_onikiri_` | furnace 6, jolt 12/28/44, leap 60, molten 76, plunge 93, split 104, slag 106, columns 118/130/142, wrench 156, burst 168, crust 202 |
+| RisingWaterDragon | `art_mizuchi_` | surge 4, wind 10, roar 60, bite 64, coil 76/87/98/108/117, climb 122, dive 155, crash 166, drain 190 |
+| ReapersRequiem | `art_requiem_` | rise 31/38/45, bind 81/86/91, taut 96, ash 120/140/161, gather 168, leap 182, scythes 192, eclipse 209 |
+| Earthsplitter | `art_earth_` | thud 8, strain 16, slab 28/44/60/76, leap 108, plunge 142, wrench 188, whirl 216, columns and depth 271 |
+| CrimsonMoon | `art_kagetsu_` | guard 14, draw 21, stroke 27/44, slide 54, click 68/150, breath 74, lunge 90, moon 96 |
+| ThousandSwallows | `art_tsubame_` | ground 4/13/22, arc 6/12/16/20/24/28, strike 32/41/50/59/68/77, static 99, cross 104 |
+| HeavenlyWheel | `art_nichirin_` | plant 16, spokes 20, rip 48, launch 68, braid 90/110/126/140, pass and turn 96/116/132/146, zenith 168, vault 216, breath 242, dive 255, hub 263, slam and pillar 267, eclipse 267 on a kill, sunset 293 |
+
+- The Requiem retains dark at 0, chains at 75, clone cuts at 110/130/151 and the finisher at 209. The eclipse folds inward over the first 17.5 real frames after the guillotine.
+- Earthsplitter plays the 66-frame rise once at 16. The four short slab cracks clear the hold at 88. The original smash and screen crack land at 159, waves at 172/188, then the smash again at 271 with screen shatter on a kill.
+- The wheel lights twelve bronze modes two frames apart from 20 through 42. One uninterrupted wind-up avoids the same-key guard. The zenith includes nine frames of hit-stop before the wheel stops at 196. The knockout eclipse is a second tail triggered on the slam, with its burst exactly 58 real frames later. Keep the pitch of these cues at unity.
+
+### Bosses and combat
+
+Run `python Tools/sfx/foley/preview.py --raikon` for `AudioReview/Raikon.wav`. Add `--before AudioReview/Raikon-source` to use a local snapshot of the previous `boss_raikon_*.wav` files and write `AudioReview/Raikon-before-after.wav`. The second pass starts at 20 seconds. Each pass uses the same selected beats, nominal levels and fixed stereo positions.
+
+| Seconds into each pass | Sounds |
+| --- | --- |
+| 0–2.8 | Both steel variants, eye, aura |
+| 2.8–5.7 | Kesa-Giri and Sheathe Cross |
+| 5.7–9.1 | Storm Kindling and Thunder Step |
+| 9.1–12.7 | Ascension, Gale Sever and the Ascendant Rush kick |
+| 12.7–16.1 | Fulmination Drag, Afterimage Feint and Zenith Guillotine |
+| 16.1–20 | Final Overload pull, release and finisher |
+
 `AudioReview/Kage-foley.wav` is a 15-second offline cue sequence with nominal gains and stereo positions. It includes a dash and chip block, parry, armour, guard break, six-hit string, chain clash, perfect deflect, unarmed attacks and a stomp. It excludes music, dialogue and random runtime variation. The Unity playback tests cover voice assignment, hit-stop, mute, priority and limiter installation.
+
+`AudioReview/Kage-storm-and-Act-II.wav` is the 24-second boss and feedback preview. It starts with Raikon, then Tsugumi at 9 s, Sayo at 11.4 s, Utsushi at 13.7 s, Kasane at 16.2 s and action feedback at 19.3 s. Both previews use the game clips at fixed example positions and gains.

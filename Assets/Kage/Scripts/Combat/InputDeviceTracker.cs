@@ -11,12 +11,15 @@ namespace Kage
     public sealed class InputDeviceTracker
     {
         public InputDeviceKind Device { get; private set; } = InputDeviceKind.Keyboard;
+        /// <summary>The device any tracker saw last, for a prompt whose owner polls none itself (the HUD's RAGE READY).</summary>
+        public static InputDeviceKind LastUsed { get; private set; } = InputDeviceKind.Keyboard;
 
         /// <summary>Records what was used this frame. If both were, the gamepad (the more deliberate choice) wins.</summary>
         public void Observe(bool keyboardUsed, bool gamepadUsed)
         {
             if (gamepadUsed) Device = InputDeviceKind.Gamepad;
             else if (keyboardUsed) Device = InputDeviceKind.Keyboard;
+            if (gamepadUsed || keyboardUsed) LastUsed = Device;
         }
 
         /// <summary>Reads the current keyboard and gamepad (a key down, a button down, a stick pushed to a direction this frame).</summary>

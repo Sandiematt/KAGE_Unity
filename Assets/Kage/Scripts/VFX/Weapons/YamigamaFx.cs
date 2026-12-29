@@ -123,12 +123,12 @@ namespace Kage
         {
             if (!info.w.sword)
             {
-                V.ReaperHit(at, dir, strong ? .4f : .28f, 0, 0, Facing, Seed);
+                V.ReaperHit(at, dir, strong ? .4f : .28f, 0, Facing, Seed);
                 return true;
             }
             bool heavy = Heavy(info.w) || info.crit, cross = Kage.move != null && Kage.move.id == YamigamaMoves.ShadowReapId && !Heavy(info.w);
             float size = heavy ? .7f : strong ? .58f : .42f;
-            _contact = V.ReaperHit(at, dir, size + (info.crit ? .08f : 0f), cross ? 0 : heavy ? 3 : 2, info.crit ? 8 : heavy ? 6 : 4, Facing, Seed);
+            _contact = V.ReaperHit(at, dir, size + (info.crit ? .08f : 0f), cross ? 0 : heavy ? 3 : 2, Facing, Seed);
             return true;
         }
 
@@ -157,7 +157,7 @@ namespace Kage
                     if (_sign != null) _sign.gone = true;
                     _sign = null;
                     if (_contact != null) _contact.quiet = true;            // the whole sign takes the hit's place
-                    V.ReaperClose(at, dir.sqrMagnitude > 1e-6f ? dir : new Vector2(-Facing, 0f), 6, Seed);
+                    V.ReaperClose(at, dir.sqrMagnitude > 1e-6f ? dir : new Vector2(-Facing, 0f), Seed);
                     return true;
                 default:
                     return false;
@@ -210,8 +210,8 @@ namespace Kage
         public override bool Finisher(string finisherId, int blow, bool last, Vector2 at, Vector2 dir)
         {
             if (finisherId != SpriteClips.FinisherChainExecution) return false;
-            if (last) V.RequiemClose(at, Facing, true);
-            else V.ReaperHit(at, dir, .74f, 3, 5, Facing, Seed);
+            if (last) V.RequiemClose(at, Facing);
+            else V.ReaperHit(at, dir, .74f, 3, Facing, Seed);
             return true;
         }
 

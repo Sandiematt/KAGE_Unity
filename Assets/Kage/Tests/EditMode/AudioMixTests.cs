@@ -74,6 +74,7 @@ namespace Kage.Tests
             Assert.IsTrue(m.Get(SfxCategory.Parry).ducks);
             Assert.IsTrue(m.Get(SfxCategory.Movement).ducked);
             Assert.IsTrue(m.Get(SfxCategory.Ambient).ducked);
+            Assert.IsTrue(m.Get(SfxCategory.Swing).ducked);
             Assert.IsFalse(m.Get(SfxCategory.Attack).ducked, "a parry never turns the hits down");
             Assert.That(m.duckDepth, Is.InRange(0.5f, 0.6f));
             Assert.That(m.duckHold, Is.InRange(0.12f, 0.18f));
@@ -135,7 +136,13 @@ namespace Kage.Tests
         [TestCase("unarmed_punch_hit", SfxCategory.Attack)]
         [TestCase("def_block_blade", SfxCategory.Attack)]
         [TestCase("boss_raikon_spark", SfxCategory.Attack)]
-        [TestCase("boss_raikon_swing", SfxCategory.Attack)]
+        [TestCase("boss_raikon_swing", SfxCategory.Swing)]
+        [TestCase("boss_raikon_meteor", SfxCategory.Swing)]
+        [TestCase("boss_raikon_draw", SfxCategory.Swing)]
+        [TestCase("boss_raikon_ground_scrape", SfxCategory.Movement)]
+        [TestCase("boss_raikon_tell_steel", SfxCategory.Tell)]
+        [TestCase("boss_raikon_tell_eye", SfxCategory.Tell)]
+        [TestCase("boss_raikon_tell_aura", SfxCategory.Tell)]
         [TestCase("move_dash_ground", SfxCategory.Dodge)]
         [TestCase("move_dash_air", SfxCategory.Dodge)]
         [TestCase("move_backstep", SfxCategory.Dodge)]
@@ -156,6 +163,8 @@ namespace Kage.Tests
             Assert.AreEqual(0.65f, m.TrimOf("hud_pause_open"), 1e-4f, "a pattern");
             Assert.AreEqual(1f, m.TrimOf("wpn_tsubame_hit_light"), 1e-4f);
             Assert.AreEqual(1f, m.TrimOf("def_parry_kage"), 1e-4f, "nothing turns the parry down");
+            foreach (var tell in new[] { "steel", "eye", "aura" })
+                Assert.Greater(m.TrimOf("boss_raikon_tell_" + tell), m.TrimOf("boss_raikon_charge_blade"));
         }
 
         /// <summary>No sound call in the game passes a literal volume: the mix sets every level (an intensity that carries a value, a landing's force, stays).</summary>

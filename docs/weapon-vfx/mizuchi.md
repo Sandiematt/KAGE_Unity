@@ -48,6 +48,10 @@ Contacts run in real time, through the hit-stop. Jets and ribbons run on the fig
 
 Water falls at 9.8 m/s², slows in the air and lies flat where it meets the deck.
 
+## Rising Water Dragon, the rage art
+
+Beats and frames: [weapon-styles.md](../weapon-styles.md#rising-water-dragon). Code: `WaterDragonArt`, `Vfx.MizuchiArt.cs`. The dragon of Dragon Piercer, whole: the near half of each coil passes over the foe and the far half behind it. The crash is two pairs of water talons, two walls of foam that roll out, and heavy drops. The flood lies flat on the deck from the first beat and drains in .8 s (`WaterDragonTint` behind it).
+
 ## What it must never look like
 
 - Ice or crystal: no facets that keep their edges. A shard is a drop within 6 frames.

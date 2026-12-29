@@ -46,6 +46,7 @@ namespace Kage
         /// <summary>Attach a bank key to a visual cue, using the fighter's combat audio context.</summary>
         public static void Register(string cueId, string soundKey, CuePlayer player)
         {
+            if (soundKey == null) { Register(cueId, player); return; }
             Register(cueId, (Vector2 pos, in CueArgs args) =>
             {
                 if (!args.muteSound)

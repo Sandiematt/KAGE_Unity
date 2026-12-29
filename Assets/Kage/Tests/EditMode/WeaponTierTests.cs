@@ -5,8 +5,8 @@ using NUnit.Framework;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The owner's weapon tiers (2026-11-23): one common weapon, Mumei, the plain starting katana; rare from Kagetsu; then epic; and the
-    /// last two legendary (the rainbow tier). The tables are never edited: Mumei is a Unity row and the tiers are a Unity layer
+    /// The owner's weapon tiers (2026-11-23): one common weapon, Mumei, the plain starting katana; rare from Kagetsu; then epic, up to Yamigama; and the
+    /// last two, Yari and Iwakudaki, legendary (the rainbow tier; the Yari took Yamigama's place there on 2026-12-29). The tables are never edited: Mumei is a Unity row and the tiers are a Unity layer
     /// (<see cref="GameRules.WeaponTiers"/>), as the legendary helmets are.
     /// </summary>
     public class WeaponTierTests
@@ -22,8 +22,8 @@ namespace Kage.Tests
             Assert.AreEqual("epic", Tier("shizuka"));
             Assert.AreEqual("epic", Tier("onikiri"));
             Assert.AreEqual("epic", Tier("mizuchi"));
-            Assert.AreEqual("epic", Tier("nichirin"));
-            Assert.AreEqual(JsTables.Legendary.Id, Tier("yamigama"));
+            Assert.AreEqual("epic", Tier("yamigama"));
+            Assert.AreEqual(JsTables.Legendary.Id, Tier("nichirin"));
             Assert.AreEqual(JsTables.Legendary.Id, Tier("iwakudaki"));
             var listed = JsTables.AllWeapons.Select(w => w.Id).Where(id => ArmoryListing.Listed(GearKind.Weapons, id)).ToList();
             Assert.AreEqual(1, listed.Count(id => Tier(id) == "common"), "there is only one common weapon: " + string.Join(", ", listed));
@@ -33,7 +33,7 @@ namespace Kage.Tests
         [Test]
         public void The_tiers_climb_with_the_price()
         {
-            var shop = new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki" };
+            var shop = new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "yamigama", "nichirin", "iwakudaki" };
             for (int i = 1; i < shop.Length; i++)
             {
                 var a = GameRules.Item(GearKind.Weapons, shop[i - 1]);
@@ -43,6 +43,11 @@ namespace Kage.Tests
             }
             Assert.AreEqual(0, GameRules.Item(GearKind.Weapons, "mumei").Price, "the starter is free");
             Assert.Greater(GameRules.Item(GearKind.Weapons, "kagetsu").Price, 0, "Kagetsu is sold now");
+            Assert.AreEqual(2100, GameRules.Item(GearKind.Weapons, "yamigama").Price, "the dearest epic");
+            Assert.AreEqual(2600, GameRules.Item(GearKind.Weapons, "nichirin").Price, "the first legendary");
+            Assert.AreEqual(3200, GameRules.Item(GearKind.Weapons, "iwakudaki").Price, "the second");
+            // the Armory lists them in the same order
+            CollectionAssert.AreEqual(shop, ArmoryView.Build(GameRules.DefaultSave(false), ArmoryTab.Weapons, null).Tiles.Select(t => t.Id).ToArray());
         }
 
         [Test]
@@ -51,6 +56,7 @@ namespace Kage.Tests
             var m = JsTables.Weapon("mumei");
             Assert.IsNotNull(m, "a Unity weapon row, found by id like a JS row");
             Assert.IsNull(System.Array.Find(JsTables.Weapons, w => w.Id == "mumei"), "the generated JS table is untouched");
+            Assert.AreEqual(2600, System.Array.Find(JsTables.Weapons, w => w.Id == "yamigama").Price, "and so is Yamigama's row: its price here is Unity's own");
             CollectionAssert.Contains(JsTables.AllWeapons, m);
             Assert.AreEqual("katana", WeaponFamilies.FamilyIdOf("mumei"));
             var c = WeaponStats.Combat("mumei", 1);

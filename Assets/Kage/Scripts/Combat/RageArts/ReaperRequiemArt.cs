@@ -4,25 +4,26 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// <b>Reaper's Requiem</b> (闇鎌), Yamigama's rage art: 5.6 seconds, beat by beat in docs/legendary-arts.md.
+    /// <b>Reaper's Requiem</b> (闇鎌), Yamigama's rage art: 4.8 seconds, beat by beat in docs/weapon-styles.md. An Epic one since 2026-12-29: the arena
+    /// goes dark round it (<see cref="RequiemTint"/>) and stays the arena.
     /// <list type="number">
     /// <item><b>The dark</b> opens at his feet and carries him to <see cref="Gap"/> metres from the foe, the chain drawn slowly round him.</item>
     /// <item><b>Three shadows</b> of his rise out of pools of ink round the foe, as his arms open.</item>
-    /// <item><b>The binding</b>: his chain lands, and with it the scene opens; the shadows' chains follow, and all four are hauled taut.</item>
+    /// <item><b>The binding</b>: his chain lands, and with it the dark opens round them; the shadows' chains follow, and all four are hauled taut.</item>
     /// <item><b>Three commands</b> of his hand, and on each a shadow goes through the foe, leaves its crescent standing in the air and falls to ash.</item>
     /// <item><b>The guillotine</b>: he leaps, two giant scythes stand open over the foe, and shut as he comes down. REQUIEM.</item>
     /// </list>
-    /// The frames are constants, so the clip, the effects and the sheet keep to one set of numbers. An exposure of the clip lasts four of them.
+    /// The frames are constants, so the clip, the effects and the sheet keep to one set of numbers. The clip has 84 exposures of 24/7 frames each.
     /// </summary>
     public sealed class ReaperRequiemArt : RageArt
     {
         // ---- the beats ----
-        public const int Dark = 4, CarryFrom = 12, CarryTo = 40, ArmsOpen = 40, CastBack = 72, Binding = 88, HaulTaut = 112,
-            LetGo = 192, Gather = 196, Leap = 212, ScythesOpen = 224, Guillotine = 244, Deck = 248, WindIn = 296, Last = 336;
+        public const int Dark = 3, CarryFrom = 10, CarryTo = 34, ArmsOpen = 34, CastBack = 62, Binding = 75, HaulTaut = 96,
+            LetGo = 165, Gather = 168, Leap = 182, ScythesOpen = 192, Guillotine = 209, Deck = 213, WindIn = 254, Last = 288;
         /// <summary>The pools of the three shadows, their chains, and the blows of their passes: A from behind the foe, B from in front of it, C from above.</summary>
-        public static readonly int[] Pools = { 36, 44, 52 }, Chains = { 94, 100, 106 }, Passes = { 128, 152, 176 };
+        public static readonly int[] Pools = { 31, 38, 45 }, Chains = { 81, 86, 91 }, Passes = { 110, 130, 151 };
         /// <summary>A shadow is this many frames in rising, sets off this long before its blow, and is ash this long after it.</summary>
-        public const int Rise = 20, Lead = 6, Ash = 12;
+        public const int Rise = 17, Lead = 5, Ash = 10;
 
         // ---- the places ----
         /// <summary>Metres from the foe's feet to his while he binds it, and where he comes down.</summary>
@@ -60,8 +61,8 @@ namespace Kage
             _cross = mine < 1.3f && theirs > mine;
             StandIns();
             Camera(1.75f, Kage.Pos.x + _side * .5f, pace: 1.4f);
-            Sound("art_requiem_dark", SfxKind.Whoosh);
-            V?.RequiemGather(() => At(SpritePoint.Chest, Kage.Pos + Vector2.up * 1.1f), 1.5f, 36f / 60f);
+            Sound("art_requiem_dark", SfxKind.Whoosh, .67f, 1.19f);
+            V?.RequiemGather(() => At(SpritePoint.Chest, Kage.Pos + Vector2.up * 1.1f), 1.5f, 31f / 60f);
         }
 
         /// <summary>Metres of deck from the foe to the end of the stage, that way.</summary>
@@ -77,6 +78,7 @@ namespace Kage
                 if (f == Passes[i] - Lead) SendThrough(i);
                 if (f == Passes[i]) PassBlow(i);
                 if (f == Passes[i] + Ash) _shadows[i]?.Ash();
+                if (f == Passes[i] + Ash) Sound("art_requiem_ash", SfxKind.Whoosh, .6f, 1f + .06f * i);
             }
             if (f >= LetGo) TheGuillotine(f);
         }
@@ -86,7 +88,7 @@ namespace Kage
         // =====================================================================================
         void TheDark(int f)
         {
-            if (f == Dark) V?.InkPool(Under, 1.15f, ((_cross ? CarryFrom + 10 : CarryTo + 24) - Dark) / 60f);      // it lies under him wherever it carries him
+            if (f == Dark) V?.InkPool(Under, 1.15f, ((_cross ? CarryFrom + 10 : CarryTo + 20) - Dark) / 60f);      // it lies under him wherever it carries him
             if (_cross) Cross(f);
             else if (f == CarryFrom)
             {
@@ -127,7 +129,7 @@ namespace Kage
                 float face = Mathf.Sign(FoeAt.x - _places[i].x);
                 V?.InkPool(_places[i], .75f, (Passes[i] - Pools[i]) / 60f);
                 _shadows[i] = V?.RequiemClone(Kage, _places[i], face, Rise / 60f);
-                Sound("art_requiem_dark", SfxKind.Whoosh, .55f, 1.1f - i * .08f);
+                Sound("art_requiem_rise", SfxKind.Whoosh, .56f + .06f * i, 1.06f - i * .04f);
             }
             if (f == CastBack - 4 && Live && FoeAt.y > .05f) Bind();                 // a foe caught in the air is drawn down first
             if (f == CastBack || f == CastBack + 8) Repose();
@@ -159,7 +161,7 @@ namespace Kage
                 Blow(BindDamage, hitstop: 5, shake: .22f);
                 GameFeel.Kick(new Vector2(_side, .1f), .1f);
                 Camera(2.3f, FoeAt.x - _side * .25f, pace: 3f);
-                Sound("art_requiem_chains", SfxKind.Grab);
+                Sound("art_requiem_chains", SfxKind.Grab, .72f, 1.25f);
             }
             for (int i = 0; i < 3; i++)
             {
@@ -168,13 +170,13 @@ namespace Kage
                 var onto = new Vector2(0f, new[] { .22f, -.18f, .02f }[i]);
                 _chains[i] = V?.RequiemChain(() => shadow.Hand, () => Chest + onto, (Passes[i] - Lead - Chains[i]) / 60f);
                 GameFeel.Shake(.1f);
-                Sound("art_requiem_chains", SfxKind.Grab, .7f, 1.12f + i * .06f);
+                Sound("art_requiem_bind", SfxKind.Grab, .63f + .07f * i, 1.08f + i * .06f);
             }
             if (f == HaulTaut)
             {
                 foreach (var c in _chains) c?.Haul();
                 GameFeel.Shake(.2f);
-                Sound("art_requiem_chains", SfxKind.Grab, .9f, .86f);
+                Sound("art_requiem_taut", SfxKind.Grab, .85f);
                 Camera(2.1f, FoeAt.x - _side * .3f, pace: 2f);
             }
         }
@@ -199,7 +201,7 @@ namespace Kage
             Blow(PassDamage, hitstop: 5 + i, shake: .2f + .05f * i);
             GameFeel.Kick(new Vector2(way, i == 1 ? .8f : i == 2 ? -.9f : 0f).normalized, .08f + .02f * i);
             Camera(2.1f - .07f * i, FoeAt.x - _side * .3f, pace: 2.4f);
-            Sound("art_requiem_clone_cut", SfxKind.Slash, .85f + .07f * i, 1f + .05f * i);
+            Sound("art_requiem_clone_cut", SfxKind.Slash, .71f + .07f * i, 1.12f + .06f * i);
         }
 
         // =====================================================================================
@@ -215,14 +217,16 @@ namespace Kage
                     break;
                 case Gather:
                     V?.RequiemGather(() => At(SpritePoint.Chest, Kage.Pos + Vector2.up * .8f), 1.9f, (Leap - Gather) / 60f);
-                    Sound("art_requiem_dark", SfxKind.Whoosh, .9f, .85f);
+                    Sound("art_requiem_gather", SfxKind.Whoosh, .6f);
                     break;
                 case Leap:
+                    Sound("art_requiem_leap", SfxKind.Whoosh, .72f);
                     V?.Dust(Kage.Pos, 1.1f, 0f);
                     Move(FoeAt.x - _side * Mathf.Min(LandGap, Room(-_side)), 0f, Guillotine - Leap, arch: _drawn ? 0f : StandInLeap, ease: Ease.InOutQuad);
                     Camera(2.65f, FoeAt.x - _side * .3f, pace: 2.6f);
                     break;
                 case ScythesOpen:
+                    Sound("art_requiem_scythes", SfxKind.SwordWhoosh, .78f);
                     V?.RequiemGuillotine(Chest, _side, (Guillotine - ScythesOpen) / 60f);
                     Camera(2.9f, FoeAt.x, pace: 2f);
                     break;
@@ -244,10 +248,11 @@ namespace Kage
             Vector2 at = Chest;
             GameFeel.ImpactFrame(Look.deep.WithA(.76f), 2f / 60f);
             // no knock-out: the foe is thrown over the deck, away from him; a knock-out falls where it stands
-            bool killed = Finish(GuillotineDamage, new Vector2(3.6f, 3.2f), at, hitstop: 10, slow: .24f, slowSeconds: .42f, shake: .75f);
-            V?.RequiemClose(at, _side, killed);
+            Finish(GuillotineDamage, new Vector2(3.6f, 3.2f), at, hitstop: 10, slow: .24f, slowSeconds: .42f, shake: .75f);
+            V?.RequiemClose(at, _side);
             Camera(2.75f, FoeAt.x - _side * .2f, pace: 4f);
             Sound("art_requiem_finisher", SfxKind.Slash);
+            Sound("art_requiem_eclipse", SfxKind.Whoosh, .53f);
         }
 
         protected override void End(bool cut)
@@ -267,16 +272,16 @@ namespace Kage
             StandIn(ArmsOpen, CastBack - ArmsOpen, "IronGuard", 0f, 4f);
             StandIn(CastBack, Binding - CastBack, "chain.lash", 0f, 4.99f);
             StandIn(Binding, 8, "chain.lash", 5f, 6.9f);
-            StandIn(Binding + 8, 24, "chain.pull", 5f, 5.99f);
+            StandIn(Binding + 8, 20, "chain.pull", 5f, 5.99f);
             string[] cuts = { "chain.reap", "chain.reapUp", "chain.crescentLift" };
             for (int i = 0; i < 3; i++)
             {
                 StandIn(Passes[i] - 8, 8, cuts[i], 0f, 3.99f);
-                StandIn(Passes[i], 16, cuts[i], 4f, 6.9f);
+                StandIn(Passes[i], 12, cuts[i], 4f, 6.9f);
             }
             StandIn(LetGo, Leap - LetGo, "Crouch", 0f, 3f);
-            StandIn(Leap, 24, "Jump", 1f, 4.5f);
-            StandIn(Leap + 24, Guillotine - Leap - 24, "chain.groundHook", 1f, 3.99f);
+            StandIn(Leap, 20, "Jump", 1f, 4.5f);
+            StandIn(Leap + 20, Guillotine - Leap - 20, "chain.groundHook", 1f, 3.99f);
             StandIn(Guillotine, 12, "chain.groundHook", 4f, 6.5f);
             StandIn(Guillotine + 12, WindIn - Guillotine - 12, "Crouch", 0f, 5.9f);
             StandIn(WindIn, Last - WindIn, "Idle", 0f, 3f);

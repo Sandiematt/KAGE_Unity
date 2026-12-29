@@ -32,6 +32,8 @@ namespace Kage
         public string key;
         public bool interactable = true;
         public Action onSubmit;
+        /// <summary>When the outcome determines the sound, the action plays it after validation.</summary>
+        public bool handlesSubmitSound;
         public Action<bool> onFocus;
         /// <summary>Called when the player moved the focus here (arrows, stick, mouse), not when a rebuild restored it.</summary>
         public Action onUserFocus;
@@ -124,7 +126,7 @@ namespace Kage
                     if (focus != null && focus.interactable && focus.onSubmit != null)
                     {
                         if (focus.press > 0f) UiFx.Press(focus.Rt, focus.press);
-                        KageAudio.PlayUi("ui_nav_confirm");
+                        if (!focus.handlesSubmitSound) KageAudio.PlayUi("ui_nav_confirm");
                         focus.onSubmit();
                         return true;
                     }

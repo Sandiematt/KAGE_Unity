@@ -446,7 +446,7 @@ namespace Kage.Tests
             (Key key, Btn b, MoveDef expected)[] keyboard =
             {
                 (Key.J, Btn.P, set.Select(Btn.P, 0, 0, false, k)), (Key.K, Btn.K, set.Select(Btn.K, 0, 0, false, k)),
-                (Key.L, Btn.S, set.haymaker), (Key.I, Btn.X, set.shadowPalm),
+                (Key.L, Btn.S, set.haymaker), (Key.U, Btn.X, set.shadowPalm),
             };
             foreach (var (key, b, expected) in keyboard)
             {

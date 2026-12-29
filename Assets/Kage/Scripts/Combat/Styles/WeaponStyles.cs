@@ -16,7 +16,8 @@ namespace Kage
     /// a guarded blow chips through the guard and shoves it back.</item>
     /// <item><b>Mizuchi</b>, Tide Spear: spacing. The outer third of the reach is the sweet spot (more damage, more push);
     /// a foe inside the shaft takes less.</item>
-    /// <item><b>Yamigama</b>, Reaper Chain (legendary): hook and reap. A blade blow marks the foe; the next one spends the mark for more
+    /// <item><b>Yari</b>, Sun Wheel (legendary): two cuts and a full circle, one twelve-spoked wheel of the sun; a dash carries the point forward.</item>
+    /// <item><b>Yamigama</b>, Reaper Chain: hook and reap. A blade blow marks the foe; the next one spends the mark for more
     /// damage and drags the foe in, or pays for a shadow-step behind it (<see cref="YamigamaMoves"/>).</item>
     /// <item><b>Iwakudaki</b>, Earthbreaker (legendary): the war hammer's smash string splits the ground, and every smash shakes the floor,
     /// stunning the grounded foes near it.</item>
@@ -114,6 +115,7 @@ namespace Kage
                 footwork = Footwork.Sun,
                 buildMoves = spear => new NichirinMoves((SpearMoves)spear),
                 parryRelock = 4, parryStagger = 4,                       // the wheel keeps turning: parry, cut, and ready again
+                legendary = true,
                 look = WeaponLook.Sun,
             });
 
@@ -123,7 +125,6 @@ namespace Kage
                 footwork = Footwork.Shadow,
                 hookFrames = 90, hookDamage = 1.4f, hookPull = 5.5f,
                 buildMoves = chain => new YamigamaMoves((ChainMoves)chain),
-                legendary = true,
                 look = WeaponLook.Reaper,
             });
 

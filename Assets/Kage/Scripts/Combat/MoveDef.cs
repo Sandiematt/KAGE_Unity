@@ -421,7 +421,18 @@ namespace Kage
         /// <summary>Throws <paramref name="def"/> on <paramref name="frame"/> from <paramref name="from"/> (metres ahead, up) (SAN-105).</summary>
         public MoveDef Throw(int frame, ProjectileDef def, Vector2 from) { projectileFrame = frame; projectile = def; projectileFrom = from; return this; }
         /// <summary>Plays effect cue <paramref name="id"/> on <paramref name="frame"/> (SAN-105).</summary>
-        public MoveDef Cue(int frame, string id, bool sound = true) { cues.Add((frame, id, sound)); return this; }
+        public MoveDef Cue(int frame, string id, bool sound = true)
+        {
+            HasAuthoredTell |= sound;
+            cues.Add((frame, id, sound));
+            return this;
+        }
+
+        /// <summary>Whether a regular audible cue supplies this move's warning. VFX accents leave blow tells intact.</summary>
+        public bool HasAuthoredTell { get; private set; }
+
+        /// <summary>Play the effect and its sound on this frame, alongside the normal warning for each blow.</summary>
+        public MoveDef Accent(int frame, string id) { cues.Add((frame, id, true)); return this; }
         /// <summary>A brace from <paramref name="from"/> to <paramref name="to"/> (SAN-106; see <see cref="braceFrom"/>).</summary>
         public MoveDef Brace(int from, int to, float trigger, MoveDef answer, System.Func<Fighter, Fighter, bool> when)
         {

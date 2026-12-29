@@ -189,7 +189,7 @@ namespace Kage
 
         /// <summary>A technique as a mask of the play strikes it. Light blows don't stop it before it has landed. After that anything does, and its echo with it.</summary>
         static MoveDef Masked(MoveDef m, int laid, HazardDef echo, float ahead) =>
-            m.Armour(0, Fighter.LastActiveFrame(m)).Hazard(laid, echo, ahead).Cue(0, UtsushiAbilities.MaskWornCue, sound: false);
+            m.Armour(0, Fighter.LastActiveFrame(m)).Hazard(laid, echo, ahead).Accent(0, UtsushiAbilities.MaskWornCue);
 
         // ---------------------------------------------------------------- the moves
         /// <summary>The six techniques, borrowed: what its buttons play in "Borrowed Face", and what a copy of Kage's last move comes back as.</summary>
@@ -327,7 +327,7 @@ namespace Kage
                 .Key(0, Face()).Key(14, Face())
                 .Vanish(0, 13).Invuln(0, 13).NoPush(0, 13)
                 .Step(0, f => UtsushiAbilities.MarkAcross(f, away)).Step(10, UtsushiAbilities.StepToMark)
-                .Cue(0, UtsushiAbilities.MaskLightCue, sound: false).Cue(13, UtsushiAbilities.MaskStepCue, sound: false);
+                .Accent(0, UtsushiAbilities.MaskLightCue).Accent(13, UtsushiAbilities.MaskStepCue);
         }
 
         static readonly Dictionary<Technique, MoveDef> Steps = new()
@@ -436,7 +436,7 @@ namespace Kage
         internal static MoveDef Staged(this MoveDef m, int tell, bool heavy = false)
         {
             m.Cue(tell, heavy ? UtsushiAbilities.HeavyTellCue : UtsushiAbilities.TellCue, sound: false);
-            foreach (var w in m.hits) m.Cue(w.from - 3, UtsushiAbilities.ReleaseCue, sound: false).Cue(w.from, UtsushiAbilities.ContactCue, sound: false);
+            foreach (var w in m.hits) m.Accent(w.from - 3, UtsushiAbilities.ReleaseCue).Cue(w.from, UtsushiAbilities.ContactCue, sound: false);
             return m.Cue(Fighter.LastActiveFrame(m) + 2, UtsushiAbilities.FadeCue, sound: false);
         }
     }

@@ -5,7 +5,7 @@ namespace Kage
 {
     /// <summary>
     /// The mark over a sub-boss or a boss that is open to Kage's rage art (<see cref="Fighter.OpenToRageArt"/>): a small gold diamond with 怒 in it and a
-    /// chevron under it. It is lit only while his Rage is full, a Legendary weapon is in his hands, and the art would take hold now instead of being turned
+    /// chevron under it. It is lit only while his Rage is full, a weapon that has an art is in his hands, and the art would take hold now instead of being turned
     /// aside. It snaps in with each opening and fades where it was when the opening closes, so a short one is still read and a flickering one does not strobe.
     /// </summary>
     public partial class Hud

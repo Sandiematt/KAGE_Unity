@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Yamigama's own set (docs/legendary-arts.md): the chain sickle's family with three techniques no other wielder of it has.
+    /// Yamigama's own set (docs/yamigama-moves.md): the chain sickle's family with three techniques no other wielder of it has.
     /// <list type="bullet">
     /// <item><b>Reaper's Lasso</b> (<c>chain.lasso</c>, Up + S in the air): the weight whirled overhead in two turns and thrown down over the foe,
     /// which is hauled to his feet as he lands.</item>

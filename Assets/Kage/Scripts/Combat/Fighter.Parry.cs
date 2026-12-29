@@ -190,7 +190,7 @@ namespace Kage
             bool wood = moves is BokkenMoves && attacker.moves is BokkenMoves && info.w.sword;
             if (wood) GameFeel.Hitstop(LastParryPerfect ? 7 : 4);
             else if (goesOn && !attacker.GuardBroken) GameFeel.Hitstop(t.stringHitstopFrames);
-            else GameFeel.Hitstop((!isPlayer ? t.foeHitstopFrames : old ? ParryTuning.OldHitstop : t.playerHitstopFrames) + (perfect ? t.perfectHitstopBonus : 0) + (LegendaryArmed && LastParryPerfect ? (ReaperBlade ? 1 : 2) : 0));
+            else GameFeel.Hitstop((!isPlayer ? t.foeHitstopFrames : old ? ParryTuning.OldHitstop : t.playerHitstopFrames) + (perfect ? t.perfectHitstopBonus : 0) + (LegendaryArmed && LastParryPerfect ? (SunBlade ? 1 : 2) : 0));
             NoteDefended();                                                // a parry opens the weapon's riposte (Fighter.Style.cs)
             if (PresentsCombat) GameFeel.Shake(wood ? .14f : t.shake);
             if (state is not FState.Attack and not FState.Hitstun) _parryCtrl.ActivateDefender(this);     // locked steel on steel through the hit-stop, then back to the guard
@@ -428,15 +428,8 @@ namespace Kage
             }
         }
 
-        /// <summary>Whether a move brings its own tell sounds. It does when it has cues; the cues of Act II's new fighters mostly only draw, so of theirs one has to be heard.</summary>
-        bool Scored(MoveDef m)
-        {
-            if (m.cues.Count == 0) return false;
-            if (!SpriteRoster.IsActTwos(CharacterId)) return true;
-            foreach (var cue in m.cues)
-                if (cue.sound) return true;
-            return false;
-        }
+        // Act II sprite moves also carry silent drawing cues and audible accents.
+        bool Scored(MoveDef m) => SpriteRoster.IsActTwos(CharacterId) ? m.HasAuthoredTell : m.cues.Count > 0;
 
         /// <summary>The frame of the move on which the tell for a blow shows: <see cref="ParryTuning.tellFrames"/> before it at this playback rate, but after the blow before it; -1 when tells are off.</summary>
         public static int TellFrame(MoveDef m, HitWindow w, float rate)

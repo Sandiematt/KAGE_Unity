@@ -8,9 +8,9 @@ using UnityEngine.UI;
 namespace Kage.Tests
 {
     /// <summary>
-    /// A full Rage bar with a weapon that has no rage art: Special + Down is a kunai at any Rage, plain Special is the weapon's own move, the bar breaks
-    /// a lotus bind, and the HUD only shows it full. The two Legendary weapons have an art (docs/legendary-arts.md), which takes the kunai's place at a full
-    /// bar and not below it. Headless fights on a manual clock. Their own colours and stones, which the arts use too, are here as well.
+    /// What a full Rage bar does not change: Special + Down is a kunai at any Rage and with any weapon, plain Special is the weapon's own move, the bar breaks
+    /// a lotus bind, and with the plain starter, which has no rage art, the HUD only shows it full. The arts have a button of their own (<see cref="RageArtTests"/>).
+    /// Headless fights on a manual clock. Their own colours and stones, which the arts use too, are here as well.
     /// </summary>
     public class FullRageTests
     {
@@ -63,7 +63,7 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------- Special + Down
 
-        [TestCase("mumei", 100f), TestCase("kagetsu", 100f), TestCase("yamigama", 99f), TestCase("iwakudaki", 99f), TestCase("fists", 100f)]
+        [TestCase("mumei", 100f), TestCase("kagetsu", 100f), TestCase("yamigama", 100f), TestCase("nichirin", 100f), TestCase("iwakudaki", 99f), TestCase("fists", 100f)]
         public void Special_and_Down_throws_a_kunai_and_keeps_the_Rage(string weapon, float rage)
         {
             Fight(weapon);
@@ -81,7 +81,7 @@ namespace Kage.Tests
             CollectionAssert.AreEqual(new[] { "kunai" }, KageMoves, "and nothing follows it");
         }
 
-        [TestCase("kagetsu", 100f), TestCase("yamigama", 99f), TestCase("fists", 100f)]
+        [TestCase("kagetsu", 100f), TestCase("yamigama", 100f), TestCase("iwakudaki", 99f), TestCase("fists", 100f)]
         public void Special_and_Down_with_no_kunai_left_does_nothing_and_keeps_the_Rage(string weapon, float rage)
         {
             Fight(weapon);
@@ -125,15 +125,15 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------- the lotus bind
 
-        [TestCase(0), TestCase(-1)]
-        public void Full_Rage_breaks_the_lotus_and_starts_nothing_else(int dy)
+        [TestCase(0, "X"), TestCase(-1, "X"), TestCase(0, "R")]
+        public void Full_Rage_breaks_the_lotus_and_starts_nothing_else(int dy, string button)
         {
             Fight("kagetsu", Akari.Id);
             BindEnd? ended = null;
             Assert.IsTrue(_kage.TryBind(_foe, 144, (_, how) => ended = how));
             Step(4);
             Assert.IsTrue(_kage.IsBound);
-            _keys.Add(1, dy: dy, buttons: "X").Add(120);
+            _keys.Add(1, dy: dy, buttons: button).Add(120);
             Step();
             Assert.AreEqual(BindEnd.Broken, ended);
             Assert.IsFalse(_kage.IsBound);
@@ -163,7 +163,7 @@ namespace Kage.Tests
         [Test]
         public void The_HUD_shows_a_full_bar_at_its_full_width_with_no_prompt()
         {
-            Fight("kagetsu", Raikon.Id);
+            Fight("mumei", Raikon.Id);
             var go = new GameObject("HUD", typeof(RectTransform));
             _roots.Add(go);
             var cam = new GameObject("Camera").AddComponent<Camera>();
@@ -178,7 +178,7 @@ namespace Kage.Tests
             for (int i = 0; i < 30; i++) hud.Tick(_kage, _foe, 60f, 1, false);
             Assert.AreEqual(1f, hud.Model.Player.RageFill);
             Assert.AreEqual(width, bar.rect.width * bar.localScale.x, 1e-3f, "the bar makes room for nothing");
-            foreach (var t in go.GetComponentsInChildren<Text>())
+            foreach (var t in go.GetComponentsInChildren<Text>().Where(t => t.name != "Hint"))        // the dev arena's list of keys names every button
             {
                 StringAssert.DoesNotContain("RAGE", (t.text ?? "").ToUpperInvariant(), t.name);
                 StringAssert.DoesNotContain("SPECIAL", (t.text ?? "").ToUpperInvariant(), t.name);
@@ -199,10 +199,10 @@ namespace Kage.Tests
             Assert.AreEqual(CombatCalloutKind.Countered, model.Callouts.LatestKind);
         }
 
-        // ---------------------------------------------------------------- what the legendary weapons share with their arts
+        // ---------------------------------------------------------------- what the weapons share with their arts
 
         [Test]
-        public void The_legendary_weapons_and_the_Yari_keep_their_colours()
+        public void The_legendary_weapons_and_Yamigama_keep_their_colours()
         {
             void Same(WeaponLook look, string col, string hot, string deep)
             {

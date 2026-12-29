@@ -192,7 +192,7 @@ namespace Kage.Tests
         public void KeyboardSpecialPlusDownIsXWithDyBelowZero()
         {
             var kb = InputSystem.AddDevice<Keyboard>();
-            var inp = PollAfter(() => { Press(kb.sKey); Press(kb.iKey); });
+            var inp = PollAfter(() => { Press(kb.sKey); Press(kb.uKey); });
             Assert.IsTrue(inp.x);
             Assert.AreEqual(-1, inp.dy);
         }

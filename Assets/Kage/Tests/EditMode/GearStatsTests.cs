@@ -159,12 +159,13 @@ namespace Kage.Tests
         [Test]
         public void A_shop_weapon_never_drops_below_the_tier_it_is_sold_at()
         {
-            // the owner's tiers (docs/weapon-styles.md): Tsubame rare, Onikiri epic, Yamigama legendary
+            // the owner's tiers (docs/weapon-styles.md): Tsubame rare, Onikiri and Yamigama epic, Yari legendary
             Assert.AreEqual("rare", GameRules.ItemTier(GearKind.Weapons, "tsubame", 1));
             Assert.AreEqual("rare", GameRules.ItemTier(GearKind.Weapons, "tsubame", 4));
             Assert.AreEqual("epic", GameRules.ItemTier(GearKind.Weapons, "tsubame", 7));
             Assert.AreEqual("epic", GameRules.ItemTier(GearKind.Weapons, "onikiri", 1));
-            Assert.AreEqual("legendary", GameRules.ItemTier(GearKind.Weapons, "yamigama", 1));
+            Assert.AreEqual("epic", GameRules.ItemTier(GearKind.Weapons, "yamigama", 1));
+            Assert.AreEqual("legendary", GameRules.ItemTier(GearKind.Weapons, "nichirin", 1));
         }
 
         [Test]

@@ -344,7 +344,8 @@ namespace Kage
             GameFeel.SlowMo(0.25f, 0.9f);
             if (PresentsCombat)
             {
-                Vfx.I?.KoBurst(info.contact, fxMain, info.attacker != null ? info.attacker.fxMain : fxMain);
+                if (info.attacker == null || info.attacker.Art is not { QuietKnockOut: true })
+                    Vfx.I?.KoBurst(info.contact, fxMain, info.attacker != null ? info.attacker.fxMain : fxMain);
                 GameFeel.Shake(0.5f);
                 GameFeel.Punch(0.25f);
                 GameFeel.Kick(impulse, 0.18f);

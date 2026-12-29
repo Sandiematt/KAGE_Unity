@@ -100,10 +100,23 @@ namespace Kage
         // Contact is the combat look's (KasaneLook); the named contact cues stay registered and draw nothing.
         static void Quiet(Vector2 pos, in CueArgs args) { }
 
+        static string SoundOf(string cue) => cue switch
+        {
+            SettleWheelCue or ClosedWheelCue or DeadLiftCue => "boss_kasane_wheel",
+            EntryHighCue or EntryLowCue or EntryTotalCue or ClosedHighCue or ClosedLowCue or ClosedMidCue
+                or Chain + Release or Flick + Release or Sweep + Release or Garnish + Release or LateFee + Release => "boss_kasane_cast",
+            Fang + Release or Hook + Release or Reap + Release or FlickReap + Release => "boss_kasane_sickle",
+            ContraOpenCue or ExecutionCatchCue or SettleLevelCue => "boss_kasane_lock",
+            ChainWrapCue or FlickWrapCue or SweepWrapCue or ClosedWrapCue or ContraShutCue => "boss_kasane_slack",
+            GarnishHaulCue or ExecutionHaulCue or ExecutionRaiseCue => "boss_kasane_haul",
+            ClosedStampCue or ExecutionSealCue or SettleDropCue => "boss_kasane_stamp",
+            _ => null,
+        };
+
         /// <summary>A cue drawn by the one entry point of his effects (Vfx.KasaneCues.cs). An id it has nothing for draws nothing.</summary>
         static string Drawn(string cue)
         {
-            EffectCues.Register(cue, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneCue(cue, pos, args));
+            EffectCues.Register(cue, SoundOf(cue), (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneCue(cue, pos, args));
             return cue;
         }
 
@@ -139,7 +152,7 @@ namespace Kage
                 Vfx.I?.KasaneStepSmoke(args.owner, pos);
                 Vfx.I?.KasaneLedgerPage(args.owner, true);
             });
-            EffectCues.Register(SlamShockCue, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneIronHit(pos, Vector2.right, true));
+            EffectCues.Register(SlamShockCue, "boss_kasane_stamp", (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneIronHit(pos, Vector2.right, true));
             foreach (var cue in Named) Drawn(cue);
             Marked(SlamMarkCue, Vfx.KasaneWeightGlow);
             Marked(ClosedSealCue, KasanePartSet.SealRed, "tell_danger");       // no guard stops it, and no blow of a move sounds a tell for it
@@ -154,7 +167,9 @@ namespace Kage
             void Add(int frame, string cue)
             {
                 foreach (var c in m.cues) if (c.cue == cue) return;
-                m.Cue(frame, Drawn(cue), sound: false);
+                Drawn(cue);
+                if (SoundOf(cue) != null) m.Accent(frame, cue);
+                else m.Cue(frame, cue, sound: false);
             }
             Add(1, m.id + Windup);
             Add(release, m.id + Release);
@@ -228,7 +243,7 @@ namespace Kage
             .Travel(26, 30, 0.10f).Travel(56, 68, -0.10f)
             .Hit(30, 35, Blade, 6, HitLevel.Mid, Vector2.zero, stun: 52, radius: 0.13f, postureMul: 1.9f)
             .ChainWhip(0.30f).Vector(StrikeVector.Thrust)
-            .Cue(50, ChainWrapCue, sound: false)
+            .Accent(50, ChainWrapCue)
             .Gust(30, new Vector2(10f, 0.5f), 0.18f).Fx(30, 30, FxKind.Dust).Sword();
 
         /// <summary>Weight Flick: half a turn of the wrist by his ear and out at the height of a head. Whoever ducks is under it.</summary>
@@ -249,7 +264,7 @@ namespace Kage
             .Travel(15, 19, 0.08f).Travel(32, 42, -0.08f)
             .Hit(19, 23, Blade, 4, HitLevel.High, Vector2.zero, stun: 33, radius: HeadCast)
             .ChainWhip(0.18f).Vector(StrikeVector.Thrust)
-            .Cue(36, FlickWrapCue, sound: false).Sword();
+            .Accent(36, FlickWrapCue).Sword();
 
         /// <summary>The weight has bitten: he sets his feet, hauls Kage in hand over hand and reaps him as he arrives.</summary>
         static MoveDef ReapOf(MoveDef m) => m
@@ -275,8 +290,8 @@ namespace Kage
         static MoveDef Catches(MoveDef cast, MoveDef reap)
         {
             string caught = reap.id + ".catch";
-            EffectCues.Register(caught, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneCatch(args.owner, pos));
-            reap.Cue(0, caught, sound: false);
+            EffectCues.Register(caught, "boss_kasane_lock", (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneCatch(args.owner, pos));
+            reap.Accent(0, caught);
             EffectCues.Register(reap.id + Contact, Quiet);
             reap.Cue(reap.hits[0].from, reap.id + Contact, sound: false);
             Beats(reap, 19);
@@ -348,7 +363,7 @@ namespace Kage
             .Chain(57, 0.20f, -90f)
             .Hit(21, 26, Blade, 6, HitLevel.Low, new Vector2(1.3f, 0.2f), stun: 24, hitstop: 6, shake: 0.14f, radius: 0.13f, postureMul: 1.25f)
             .ChainWhip(0.30f).Vector(StrikeVector.Low)
-            .Cue(40, SweepWrapCue, sound: false)
+            .Accent(40, SweepWrapCue)
             .Gust(21, new Vector2(8f, -3f), 0.16f).Fx(21, 21, FxKind.Dust).Sword();
 
         /// <summary>His heel: the knee comes up and stays up, then the boot goes straight out. The rules of a shove are <see cref="PushAway"/>'s.</summary>
@@ -374,7 +389,7 @@ namespace Kage
                 .Key(38, Coil().Hip(-0.05f, -0.18f, 3f).Chest(1f).HandN(0.30f, 1.42f).HandF(0.36f, 0.86f).Blade(20f))
                 .Key(48, Tangled(), Ease.InOutQuad)
                 .Key(66, Ledger(), Ease.InOutQuad)
-                .Cue(1, Drawn(Contra + Windup), sound: false).Cue(10, ContraOpenCue, sound: false).Cue(39, ContraShutCue, sound: false)
+                .Cue(1, Drawn(Contra + Windup), sound: false).Accent(10, ContraOpenCue).Accent(39, ContraShutCue)
                 .Fx(3, 3, FxKind.Glint).Sword();
             m.counterFrom = 10;
             m.counterTo = 38;
@@ -509,7 +524,7 @@ namespace Kage
             .ChainWhip(0.40f).Vector(StrikeVector.Low)
             .Hit(48, 53, Blade, 8, HitLevel.Mid, new Vector2(1.8f, 4.6f), stun: 26, hitstop: 9, shake: 0.28f, launch: true, heavy: true, radius: 0.11f)
             .Vector(StrikeVector.Upward)
-            .Cue(30, GarnishHaulCue, sound: false)
+            .Accent(30, GarnishHaulCue)
             .Gust(22, new Vector2(8f, -3f), 0.16f).Gust(48, new Vector2(4f, 9f), 0.18f)
             .Fx(22, 22, FxKind.Dust).Fx(46, 54, FxKind.TrailBlade).Sword();
 
@@ -543,7 +558,7 @@ namespace Kage
             .Vector(StrikeVector.Low)
             .Hit(70, 76, Blade, 9, HitLevel.Overhead, new Vector2(2.0f, -2.4f), stun: 30, hitstop: 11, shake: 0.42f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.4f)
             .Vector(StrikeVector.HighOverhead)
-            .Cue(3, EntryHighCue, sound: false).Cue(31, EntryLowCue, sound: false).Cue(49, EntryTotalCue, sound: false)
+            .Accent(3, EntryHighCue).Accent(31, EntryLowCue).Accent(49, EntryTotalCue)
             .Gust(21, new Vector2(10f, 0f), 0.16f).Gust(42, new Vector2(8f, -3f), 0.16f).Gust(70, new Vector2(5f, -11f), 0.20f)
             .Fx(3, 3, FxKind.Glint).Fx(40, 48, FxKind.TrailBlade).Fx(49, 49, FxKind.Glint).Fx(68, 77, FxKind.TrailBlade).Fx(74, 74, FxKind.Dust).Sword();
 
@@ -604,7 +619,7 @@ namespace Kage
             .Vector(StrikeVector.Mid)
             .Hit(46, 52, BothFists, 7, HitLevel.Overhead, new Vector2(2.2f, 0.2f), stun: 24, hitstop: 10, shake: 0.30f, heavy: true, radius: 0.16f, postureMul: 1.5f)
             .Vector(StrikeVector.HighOverhead)
-            .Cue(26, DeadLiftCue, sound: false)
+            .Accent(26, DeadLiftCue)
             .Fx(3, 3, FxKind.Glint).Fx(19, 25, FxKind.TrailFist).Fx(26, 26, FxKind.Glint).Fx(45, 53, FxKind.TrailFist).Fx(50, 50, FxKind.Dust).Sword();
 
         /// <summary>His shove with the chain let out: a hand's length of it between his fists, and all of him behind it.</summary>
@@ -668,8 +683,8 @@ namespace Kage
             .Hit(102, 107, Blade, 5, HitLevel.Mid, Vector2.zero, stun: 52, hitstop: 8, shake: 0.24f, radius: 0.13f)
             .ChainWhip(0.30f).Vector(StrikeVector.Thrust)
             .HazardOnTarget(90, Seal)
-            .Cue(12, ClosedWheelCue, sound: false).Cue(30, ClosedHighCue, sound: false).Cue(58, ClosedLowCue, sound: false).Cue(86, ClosedMidCue, sound: false)
-            .Cue(90, ClosedMarkCue, sound: false).Cue(160, ClosedWrapCue, sound: false)
+            .Accent(12, ClosedWheelCue).Accent(30, ClosedHighCue).Accent(58, ClosedLowCue).Accent(86, ClosedMidCue)
+            .Cue(90, ClosedMarkCue, sound: false).Accent(160, ClosedWrapCue)
             .Gust(46, new Vector2(11f, 0f), 0.20f).Gust(74, new Vector2(9f, -3f), 0.20f).Gust(102, new Vector2(11f, 0f), 0.20f).Gust(144, new Vector2(2f, 9f), 0.24f)
             .Fx(6, 6, FxKind.Glint).Fx(46, 46, FxKind.Dust).Fx(74, 74, FxKind.Dust).Fx(102, 102, FxKind.Dust).Fx(144, 144, FxKind.Dust).Sword();
 
@@ -718,7 +733,7 @@ namespace Kage
             .Vector(StrikeVector.Mid)
             .Hit(78, 84, Blade, 10, HitLevel.Overhead, new Vector2(2.4f, -2.8f), stun: 32, hitstop: 13, shake: 0.52f, knockdown: true, heavy: true, radius: 0.12f, postureMul: 1.5f)
             .Vector(StrikeVector.HighOverhead)
-            .Cue(0, ExecutionCatchCue, sound: false).Cue(8, ExecutionHaulCue, sound: false).Cue(52, ExecutionRaiseCue, sound: false).Cue(82, ExecutionSealCue, sound: false)
+            .Accent(0, ExecutionCatchCue).Accent(8, ExecutionHaulCue).Accent(52, ExecutionRaiseCue).Accent(82, ExecutionSealCue)
             .Gust(78, new Vector2(5f, -12f), 0.22f)
             .Fx(23, 29, FxKind.TrailFootN).Fx(41, 47, FxKind.TrailFist).Fx(54, 54, FxKind.Glint).Fx(76, 85, FxKind.TrailBlade).Fx(82, 82, FxKind.Dust).Sword();
 
@@ -735,7 +750,7 @@ namespace Kage
             .Key(92, Balance(), Ease.InOutQuad)
             .Key(108, Balance())
             .Invuln(0, 78).Armour(0, 108)
-            .Cue(12, SettleDropCue, sound: false).Cue(30, SettleWheelCue, sound: false).Cue(56, SettleScaleCue, sound: false).Cue(72, SettleLevelCue, sound: false).Cue(92, SettleReadyCue, sound: false)
+            .Accent(12, SettleDropCue).Accent(30, SettleWheelCue).Cue(56, SettleScaleCue, sound: false).Accent(72, SettleLevelCue).Cue(92, SettleReadyCue, sound: false)
             .Gust(30, new Vector2(3f, 6f), 0.30f).Fx(26, 26, FxKind.Dust).Fx(72, 72, FxKind.Glint).Fx(92, 92, FxKind.Dust).Sword();
 
         // ================================================================ his kit

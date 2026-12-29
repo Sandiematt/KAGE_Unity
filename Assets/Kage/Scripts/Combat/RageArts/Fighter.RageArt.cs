@@ -8,8 +8,8 @@ namespace Kage
     /// <summary>
     /// The core of the rage arts (<see cref="RageArt"/>): what starts one, what holds the fight while it plays, and what gives everything back.
     /// <list type="bullet">
-    /// <item><b>The trigger</b> (<see cref="TryRageArt"/>, from <see cref="TrySpecialDown"/>): Special + Down on the ground with a full Rage bar, a
-    /// Legendary weapon whole in Kage's hands and a foe that stands in the fight. Everything else throws the kunai.</item>
+    /// <item><b>The trigger</b> (<see cref="TryRagePress"/>): the Rage Art button, on the ground with a full Rage bar, a weapon that has an art whole in
+    /// Kage's hands and a foe that stands in the fight. Without one of these the press does nothing. The plain starter and bare hands have no art.</item>
     /// <item><b>The bosses read it</b> (<see cref="OpenToRageArt"/>): a sub-boss or a boss turns the art aside unless it is reeling, thrown up, on the
     /// floor or committed to an attack as Kage starts. Then the Rage is spent and no art begins (<see cref="RageArtTurnedAside"/>).</item>
     /// <item><b>The held world</b>: <see cref="FightClock.SlowWorld"/> at 0 with Kage exempt (ADR-0002), until the finisher. A foe he strikes meanwhile is
@@ -50,9 +50,9 @@ namespace Kage
         internal static bool ArtLive(Fighter f) => f != null && f.isActiveAndEnabled && f.state != FState.KO && f.health > 0f;
 
         /// <summary>He holds a weapon that has a rage art, whole and in his hands.</summary>
-        public bool HasRageArt => isPlayer && CharacterId == KageCharacter.Id && LegendaryArmed && !WeaponLeft && RageArt.Has(WeaponId);
+        public bool HasRageArt => isPlayer && CharacterId == KageCharacter.Id && !SwordBroken && !WeaponLeft && RageArt.Has(WeaponId);
 
-        /// <summary>Special + Down would start his rage art now, or have it turned aside.</summary>
+        /// <summary>The Rage Art button would start his rage art now, or have it turned aside.</summary>
         public bool RageArtReady => HasRageArt && meter >= 100f && Grounded && state is FState.Idle or FState.Walk or FState.Run or FState.Crouch && ArtTarget(opponent);
 
         static bool ArtTarget(Fighter foe) => ArtLive(foe) && !foe.Pinned && foe.state is not (FState.Thrown or FState.Intro or FState.Victory);
@@ -60,6 +60,17 @@ namespace Kage
         // =====================================================================================
         //  THE TRIGGER
         // =====================================================================================
+        /// <summary>
+        /// The Rage Art button, wherever a buffered press may play (<see cref="TryBuffered"/>): pressed at the end of a move or a landing it still counts for as long as
+        /// any other press does. True when it is spent; one that finds nothing to start runs out by itself.
+        /// </summary>
+        bool TryRagePress()
+        {
+            if (_rageBuf > FairT.attackBuffer || !TryRageArt()) return false;
+            _rageBuf = 99;
+            return true;
+        }
+
         /// <summary>Starts the art of the weapon in his hands if he may. True when the press is spent.</summary>
         bool TryRageArt()
         {

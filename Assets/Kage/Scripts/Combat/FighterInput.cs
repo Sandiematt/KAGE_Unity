@@ -8,6 +8,8 @@ namespace Kage
     {
         public int dx, dy;
         public bool p, k, s, x;
+        /// <summary>Rage Art pressed this step: the great technique of the weapon in his hands, at a full Rage bar (<see cref="Fighter.RageArtReady"/>). Else it does nothing.</summary>
+        public bool rage;
         public bool tapLeft2, tapRight2;
         /// <summary>Jump pressed this step (edge). Fighters also derive an edge from dy, so AI needs no change.</summary>
         public bool jump;
@@ -26,7 +28,7 @@ namespace Kage
         /// </summary>
         public int ability;
         /// <summary>Kip-up mashing and the like: Guard doesn't count as "any button".</summary>
-        public bool Any => p || k || s || x;
+        public bool Any => p || k || s || x || rage;
     }
 
     public interface IInputSource
@@ -39,14 +41,14 @@ namespace Kage
 
     /// <summary>
     /// Keyboard + gamepad, through the <see cref="KeyBindings"/> table. Keyboard: A/D or ←/→ move, W/↑/Space jump,
-    /// S/↓ crouch, J punch, K kick, L weapon, I special, O guard (with S: low guard), Shift dash.
+    /// S/↓ crouch, J punch, K kick, L weapon, U special, I rage art, O guard (with S: low guard), Shift dash.
     /// Double-tap forward = roll, double-tap back = backflip. Keep holding forward after a dash to run.
     /// Jump again in the air for a second jump. Walking backward doesn't guard.
-    /// Gamepad: stick/d-pad, X/□ punch, A/✕ kick, Y/△ weapon, B/○ special, RB / RT guard, LB / LT dash.
+    /// Gamepad: stick/d-pad, X/□ punch, A/✕ kick, Y/△ weapon, B/○ special, R3 rage art, RB / RT guard, LB / LT dash.
     /// </summary>
     public class PlayerInputSource : IInputSource
     {
-        bool _p, _k, _s, _x, _tapL, _tapR, _jump, _dash, _guard;
+        bool _p, _k, _s, _x, _rage, _tapL, _tapR, _jump, _dash, _guard;
         int _prevDx, _inputFrame;
         TapHistory _left, _right;
 
@@ -88,6 +90,7 @@ namespace Kage
             _k |= KeyBindings.Pressed(GameAction.Kick, kb, gp);
             _s |= KeyBindings.Pressed(GameAction.Weapon, kb, gp);
             _x |= KeyBindings.Pressed(GameAction.Special, kb, gp);
+            _rage |= KeyBindings.Pressed(GameAction.RageArt, kb, gp);
             _guard |= KeyBindings.Pressed(GameAction.Guard, kb, gp);
             _jump |= KeyBindings.Pressed(GameAction.Jump, kb, null);
             _dash |= KeyBindings.Pressed(GameAction.Dash, kb, gp);
@@ -138,11 +141,11 @@ namespace Kage
             _inputFrame++;
             var f = new FrameInput
             {
-                dx = ReadDx(), dy = ReadDy(), p = _p, k = _k, s = _s, x = _x, tapLeft2 = _tapL, tapRight2 = _tapR,
+                dx = ReadDx(), dy = ReadDy(), p = _p, k = _k, s = _s, x = _x, rage = _rage, tapLeft2 = _tapL, tapRight2 = _tapR,
                 jump = _jump, dash = _dash, dashHeld = KeyBindings.Held(GameAction.Dash, kb, gp),
                 guard = _guard || KeyBindings.Held(GameAction.Guard, kb, gp), guardPressed = _guard,
             };
-            _p = _k = _s = _x = _tapL = _tapR = _jump = _dash = _guard = false;
+            _p = _k = _s = _x = _rage = _tapL = _tapR = _jump = _dash = _guard = false;
             return f;
         }
     }

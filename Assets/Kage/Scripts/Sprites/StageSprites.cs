@@ -101,8 +101,19 @@ namespace Kage
         }
 
         // Stop starting sheets when this frame's budget is spent. A single read can take longer.
-        const int SheetsPerFrame = 4;
-        const double ReadSeconds = .005;
+        const int SheetsPerFrame = 12;
+        const double ReadSeconds = .011;
+
+        /// <summary>True when this stage still has sprite sets or sheets to read from disk.</summary>
+        public bool NeedsPrefetch(string stageId, SaveData save = null)
+        {
+            foreach (string id in Needed(stageId, save))
+            {
+                if (!_sets.TryGetValue(id, out var set)) return true;
+                if (set != null && !set.AllSheetsRead) return true;
+            }
+            return false;
+        }
 
         /// <summary>Start all reads as the ink closes. The outgoing world still owns its drawings.</summary>
         /// <param name="save">Whose loadout Kage fights with: fists bring his empty-handed set.</param>

@@ -362,25 +362,6 @@ namespace Kage
                 }
             }
 
-            /// <summary>The Legendary's prism, his way: small sparks of every colour that start out and then fall into the black.</summary>
-            internal static void PrismFall(Ink ink, Vector2 at, float f, int n, float R, int seed, float life, float width = .0105f)
-            {
-                if (f < 0f || f >= life) return;
-                var light = ink.On(62, 2f);
-                for (int i = 0; i < n; i++)
-                {
-                    float h = Rand(seed * 11 + i * 17), u = f / life / (.7f + .3f * h);
-                    if (u >= 1f) continue;
-                    float a = 360f * (i + .5f * h) / n + seed * 40f, go = OutCubic(u / .35f), fall = InCubic((u - .3f) / .7f);
-                    Vector2 d = KMath.Dir(a + 60f * fall), p = at + d * (R * (.25f + .75f * go) * (1f - fall) * (.8f + .4f * h));
-                    Vector2 t = ((fall > 0f ? -d : d) + Across(d) * (.45f * fall)).normalized, w = Across(t) * (width * (1f - .5f * u));
-                    float length = R * (.1f + .16f * fall + .12f * (1f - go));
-                    Color c = Color.HSVToRGB(Mathf.Repeat(i / (float)n + h * .05f, 1f), .62f, 1f).WithA(1f - Smooth((u - .8f) / .2f));
-                    light.Tri(p + w, p - w, p + t * (length * .55f), c, c, c);
-                    light.Tri(p + w, p - w, p - t * length, c, c, c.WithA(0f));
-                }
-            }
-
             // =====================================================================================
             //  THE CHAIN AND ITS RUNES
             // =====================================================================================

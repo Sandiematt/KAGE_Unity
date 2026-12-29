@@ -11,8 +11,36 @@ namespace Kage.Tests
     /// </summary>
     public class SfxBankTests
     {
+        // Original masters and Python foley are banked by Unity independently of Arena's CombatBank.
+        static readonly string[] FoleyArts =
+        {
+            "art_cutin_freeze", "art_earth_rise", "art_earth_smash", "art_earth_wave",
+            "hud_screen_crack", "hud_screen_shatter", "art_requiem_dark", "art_requiem_finisher",
+            "art_shizuka_hush", "art_shizuka_line", "art_shizuka_cut", "art_shizuka_flick",
+            "art_shizuka_slide", "art_shizuka_click", "art_shizuka_release",
+            "art_onikiri_furnace", "art_onikiri_jolt", "art_onikiri_leap", "art_onikiri_molten",
+            "art_onikiri_plunge", "art_onikiri_split", "art_onikiri_slag", "art_onikiri_columns",
+            "art_onikiri_wrench", "art_onikiri_burst", "art_onikiri_crust",
+            "art_mizuchi_surge", "art_mizuchi_wind", "art_mizuchi_roar", "art_mizuchi_bite",
+            "art_mizuchi_coil", "art_mizuchi_climb", "art_mizuchi_dive", "art_mizuchi_crash",
+            "art_mizuchi_drain",
+            "art_requiem_rise", "art_requiem_bind", "art_requiem_taut", "art_requiem_ash",
+            "art_requiem_gather", "art_requiem_leap", "art_requiem_scythes", "art_requiem_eclipse",
+            "art_earth_thud", "art_earth_strain", "art_earth_slab", "art_earth_leap",
+            "art_earth_plunge", "art_earth_wrench", "art_earth_whirl", "art_earth_columns",
+            "art_earth_depth",
+            "art_kagetsu_guard", "art_kagetsu_draw", "art_kagetsu_stroke", "art_kagetsu_slide",
+            "art_kagetsu_click", "art_kagetsu_breath", "art_kagetsu_lunge", "art_kagetsu_moon",
+            "art_tsubame_arc", "art_tsubame_ground", "art_tsubame_strike", "art_tsubame_static",
+            "art_tsubame_cross",
+            "art_nichirin_plant", "art_nichirin_spokes", "art_nichirin_rip", "art_nichirin_launch",
+            "art_nichirin_braid", "art_nichirin_pass", "art_nichirin_turn", "art_nichirin_zenith",
+            "art_nichirin_vault", "art_nichirin_breath", "art_nichirin_dive", "art_nichirin_hub",
+            "art_nichirin_slam", "art_nichirin_pillar", "art_nichirin_sunset", "art_nichirin_eclipse",
+        };
+
         /// <summary>Every key the code plays (Fighter.Sfx.cs, the call sites, FightSfx, HudModel, GameFlow, UiNav, ThunderFx).</summary>
-        static readonly string[] UsedKeys =
+        static readonly string[] UsedKeys = new[]
         {
             "amb_thunder_distant", "amb_wind_taiko_loop",
             "art_requiem_chains", "art_requiem_clone_cut",
@@ -94,7 +122,7 @@ namespace Kage.Tests
             "wpn_shizuka_silent_cut_big", "wpn_shizuka_silent_cut_small", "wpn_tachi_hit_heavy",
             "wpn_tsubame_dash_cancel", "wpn_tsubame_hit_heavy", "wpn_tsubame_hit_light", "wpn_tsubame_storm_max",
             "wpn_yamigama_hit_hook", "wpn_yamigama_hit_reap",
-        };
+        }.Concat(FoleyArts).ToArray();
 
         static Dictionary<string, List<AudioClip>> Bank()
         {
@@ -182,9 +210,65 @@ namespace Kage.Tests
         {
             var baked = new HashSet<string>(KageEditor.SfxSynth.CombatBank.All().Select(d => d.key));
             var recorded = new[] { "amb_", "hud_", "ui_" };
-            var missing = UsedKeys.Where(k => !recorded.Any(k.StartsWith) || k == "ui_nav_confirm")
+            var missing = UsedKeys.Except(FoleyArts).Where(k => !recorded.Any(k.StartsWith) || k == "ui_nav_confirm")
                 .Where(k => !baked.Contains(k)).ToList();
             Assert.IsEmpty(missing, "played but not baked: " + string.Join(", ", missing));
+        }
+
+        [TestCase("boss_raikon_", "thunder_strike cage overload cloud_gather ground_wave slam_fissure")]
+        [TestCase("boss_raikon_", "saya draw needle slam_stone plant ignite ascension boot_static kick_arc drag pillar gale_low gale_cross residue decoy_pop zenith_rise meteor")]
+        [TestCase("boss_tsugumi_", "vial quill wings shatter dive recall")]
+        [TestCase("boss_sayo_", "tell_click tell_tap draw home line fall")]
+        [TestCase("boss_utsushi_", "blink_out blink_in mirror echo mask strings fracture")]
+        [TestCase("boss_kasane_", "cast wheel lock slack haul stamp sickle")]
+        [TestCase("off_", "whiff_punish punished")]
+        [TestCase("ui_", "nav_confirm toast_normal toast_alert armory_equip_weapon armory_equip_armor armory_buy armory_upgrade")]
+        public void FoleyKeysResolve(string prefix, string names)
+        {
+            var bank = Bank();
+            foreach (string name in names.Split(' '))
+                Assert.IsTrue(bank.ContainsKey(prefix + name), prefix + name);
+        }
+
+        [Test]
+        public void RaikonFoleyLoadsAsContiguousMonoVariants()
+        {
+            // Includes the foley-only keys that aren't part of the Arena baker's CombatBank.
+            foreach (var pair in Bank().Where(p => p.Key.StartsWith("boss_raikon_")))
+            {
+                var key = pair.Key;
+                int count = key is "boss_raikon_draw" or "boss_raikon_needle" or "boss_raikon_slam_stone" or "boss_raikon_pillar"
+                    ? 2 : pair.Value.Count;
+                var names = Enumerable.Range(1, count).Select(i => count == 1 ? key : $"{key}_{i:00}");
+                CollectionAssert.AreEquivalent(names, pair.Value.Select(clip => clip.name), key);
+                foreach (var clip in pair.Value)
+                {
+                    Assert.AreEqual(48000, clip.frequency, clip.name);
+                    Assert.AreEqual(1, clip.channels, clip.name);
+                }
+            }
+        }
+
+        [TestCase("overload_pull", 46, 48)]
+        [TestCase("meteor", 3, 4)]
+        [TestCase("drag", 17, 22)]
+        [TestCase("plant", 10, 16)]
+        public void RaikonLeadInsClearTheNextBeat(string key, int minFrames, int maxFrames)
+        {
+            var clip = Resources.Load<AudioClip>("Audio/SFX/Boss/boss_raikon_" + key);
+            Assert.IsNotNull(clip, key);
+            Assert.That(clip.length * 60, Is.InRange((float)minFrames, (float)maxFrames), key);
+        }
+
+        [TestCase(Tsugumi.Id, TsugumiAbilities.LungeId, TsugumiAbilities.LungeCutCue)]
+        [TestCase(Utsushi.Id, UtsushiAbilities.Fang, UtsushiAbilities.ReleaseCue)]
+        [TestCase(Kasane.Id, KasaneAbilities.Chain, KasaneAbilities.Chain + KasaneAbilities.Release)]
+        public void ReleaseAccentsPreserveBlowWarnings(string boss, string ability, string release)
+        {
+            CharacterCatalog.Get(boss);
+            var move = AbilityCatalog.Get(ability).move;
+            Assert.IsTrue(move.cues.Any(c => c.cue == release && c.sound), release);
+            Assert.IsFalse(move.HasAuthoredTell, "An accent suppressed the per-blow warning");
         }
 
         [Test]

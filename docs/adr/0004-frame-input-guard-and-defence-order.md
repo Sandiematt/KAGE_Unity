@@ -1,6 +1,6 @@
 # ADR-0004: Frame input with Guard, and the defence resolution order
 
-- Status: Accepted (2026-11-17, SAN-111). Amended 2026-12-22 (SAN-172, ADR-0015): the rage arts are removed until they are redesigned, so Special + Down always throws a kunai.
+- Status: Accepted (2026-11-17, SAN-111). Amended 2026-12-22 (SAN-172, ADR-0015): the rage arts are removed until they are redesigned, so Special + Down always throws a kunai. Amended 2026-12-29: the rage arts are back and have a button of their own, `FrameInput.rage` (`GameAction.RageArt`: I, or R3 on a gamepad); the Special moved from I to U. Special + Down stays the kunai at any Rage, so the precedence below is history.
 - Affects: SAN-86 (builds Guard), SAN-88, SAN-82, SAN-91, SAN-92, SAN-93, SAN-95, SAN-96, SAN-80, SAN-98, SAN-102
 
 ## Context
@@ -35,7 +35,7 @@ public struct FrameInput
 }
 ```
 
-- `FrameInput.Any` stays `p || k || s || x`. Guard and abilities don't count as "any button" (kip-up mashing).
+- `FrameInput.Any` is `p || k || s || x || rage`. Guard and abilities don't count as "any button" (kip-up mashing).
 - `PlayerInputSource` latches `guardPressed` between physics steps, like the other buttons.
 - The fighter treats a Guard press as `guardPressed || (guard && !guardLastFrame)`, so AI and scripted input only need to set `guard`.
 - `ScriptedInput.Add(..., buttons: "G")` means Guard is held for the whole step, pressed on its first frame.
@@ -136,7 +136,8 @@ partial void ResolveClashes(List<HitSweep> sweeps);        // declared by SAN-65
 | Punch | J (or Z) | X / □ |
 | Kick | K (or X) | A / ✕ |
 | Weapon | L (or C) | Y / △ |
-| Special | I (or V) | B / ○ |
+| Special | U (or V) | B / ○ |
+| Rage Art | I | right stick click (R3) |
 | **Guard** | **O (or B)** | **RB / R1 (or RT / R2)** |
 | Dash | Shift | LB / L1 (or LT / L2) |
 

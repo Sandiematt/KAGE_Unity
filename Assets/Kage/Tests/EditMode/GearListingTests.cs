@@ -33,7 +33,7 @@ namespace Kage.Tests
         public void Weapons_list_the_shop_weapons_and_nothing_else()
         {
             CollectionAssert.AreEqual(
-                new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki" },
+                new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "yamigama", "nichirin", "iwakudaki" },
                 Weapons(Dev()));
             CollectionAssert.AreEqual(Weapons(Dev()), Weapons(Fresh()), "what is owned does not change what is listed");
         }
@@ -43,9 +43,9 @@ namespace Kage.Tests
         {
             var row = LoadoutScreen.OwnedWeapons(Dev()).Select(w => w.Id).ToArray();
             CollectionAssert.AreEqual(Weapons(Dev()), row, "the same order as the Armory's weapon list");
-            CollectionAssert.AreEqual(new[] { "yamigama", "iwakudaki" }, row.Skip(row.Length - 2).ToArray(), "the two legendary weapons are the last cards");
+            CollectionAssert.AreEqual(new[] { "nichirin", "iwakudaki" }, row.Skip(row.Length - 2).ToArray(), "the two legendary weapons are the last cards");
 
-            // a save that owns only some: the starter first, then by tier (the epic Shizuka before the legendary Yamigama)
+            // a save that owns only some: the starter first, then by tier, and inside a tier by price (Shizuka before Yamigama)
             var some = Fresh();
             some.owned.weapons["yamigama"] = 1;
             some.owned.weapons["shizuka"] = 1;

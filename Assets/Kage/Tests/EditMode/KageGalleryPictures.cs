@@ -230,7 +230,7 @@ namespace Kage.Tests
         /// <summary>The rage art in sixteen frames, once on a foe that outlives it and once on one that its last blow kills.</summary>
         public void Art()
         {
-            if (Kage.Style is not { legendary: true }) { Debug.Log($"{KageGallery.Tag}{_weapon} has no rage art: only the Legendary weapons do"); return; }
+            if (!RageArt.Has(_weapon)) { Debug.Log($"{KageGallery.Tag}{_weapon} has no rage art"); return; }
             RehearseArt();
             foreach (bool kill in new[] { false, true })
                 _files.Try($"{_weapon}, rage art{(kill ? ", with a kill" : "")}", () =>
@@ -266,7 +266,7 @@ namespace Kage.Tests
                     if (over < 0 && Kage.state != FState.Ultimate) over = i;
                     return over < 0 || i < over + 4;
                 });
-                if (!came) throw new InvalidOperationException($"Special + Down with a full bar began no rage art: he is in {KageGalleryTake.At(Kage)}");
+                if (!came) throw new InvalidOperationException($"the Rage Art button with a full bar began no rage art: he is in {KageGalleryTake.At(Kage)}");
                 if (blows.Count == 0) throw new InvalidOperationException("no blow of the rage art reached the foe");
             }
             finally
@@ -285,7 +285,7 @@ namespace Kage.Tests
             _stage.Place(1.7f, face);
             Foe.maxHealth = Foe.health = foeHealth;
             Kage.meter = 100f;
-            Kage.input = new ScriptedInput().Add(1, dy: -1, buttons: "X").Add(KageGalleryStage.Forever);
+            Kage.input = new ScriptedInput().Add(1, buttons: "R").Add(KageGalleryStage.Forever);
             for (int i = 0; i < 20; i++)
             {
                 _stage.Step();

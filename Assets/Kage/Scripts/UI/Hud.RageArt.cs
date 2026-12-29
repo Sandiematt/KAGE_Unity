@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Kage.Rules;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,8 +9,10 @@ namespace Kage
     /// What a rage art puts on the screen (<see cref="RageArt"/>):
     /// <list type="bullet">
     /// <item><b>The band</b> (<see cref="ArtBegins"/>): it slides across the upper third with the art's kanji and name, between two lines in the
-    /// rainbow of the Legendary tier.</item>
+    /// colours of the weapon's tier.</item>
     /// <item><b>The word</b> (<see cref="ArtWord"/>): slammed onto the screen by the finisher in the brush font, the kanji large behind it.</item>
+    /// <item><b>The tier</b> (<see cref="ArtTier"/>) sets both apart at a glance: the rainbow is the Legendary's alone; an Epic has amethyst and gold and its
+    /// weapon's colours; a Rare thin blue steel, and is a size smaller.</item>
     /// <item><b>The glass</b> is in Hud.Shatter.cs, and the mark over a boss that is open to the art in Hud.RageCue.cs.</item>
     /// </list>
     /// It runs on real time, so neither the held world nor hit-stop stops it.
@@ -28,8 +31,10 @@ namespace Kage
         RadialGlow _bandGlow;
         Text _bandKanji, _bandKanjiDark, _bandName, _bandNameDark, _bandSub, _bandSubDark;
         Tracking _bandNameGap, _bandNameDarkGap;
-        float _bandT = 99f, _bandDur = 1f, _bandRuleW = 460f, _bandWay = 1f;
+        float _bandT = 99f, _bandDur = 1f, _bandRuleW = 460f, _bandWay = 1f, _bandSize = 1f;
         Color _bandTint;
+        readonly GradRect[] _bandEdges = new GradRect[2], _bandHairs = new GradRect[2];
+        readonly List<Rainbow> _bandRainbow = new(), _wordRainbow = new();
 
         // ---- the word ----
         const float WordY = 225f, WordW = 1500f, WordH = 420f, WordSeconds = 1.35f, BrushDown = WordH * .5f + 62f;
@@ -38,8 +43,8 @@ namespace Kage
         ShapeGraphic _wordBrushDark, _wordBrush;
         Text _wordKanjiDark, _wordKanji, _wordDark, _wordRim, _wordText, _wordSubDark, _wordSub;
         Outline _wordDarkFx, _wordRimFx, _wordSubFx;
-        float _wordT = 99f;
-        Color _wordCol, _wordHot, _wordDeep;
+        float _wordT = 99f, _wordSize = 1f;
+        Color _wordCol, _wordHot, _wordDeep, _wordLetters, _wordTrim;
 
         /// <summary>The band with the name is on the screen, and the finisher's word is.</summary>
         public bool ArtBandShowing => _bandT < _bandDur;
@@ -54,8 +59,8 @@ namespace Kage
         {
             ClearGlass();
             _wordT = WordSeconds;
-            var look = WeaponLook.For(art.WeaponId);
-            ShowBand(art.Name.ToUpperInvariant(), art.Kanji, "LEGENDARY RAGE ART  ·  " + WeaponName(art.WeaponId), look, art.BandSeconds);
+            var tier = ArtTier.Of(art.WeaponId);
+            ShowBand(art.Name.ToUpperInvariant(), art.Kanji, tier.Title + "  ·  " + WeaponName(art.WeaponId), WeaponLook.For(art.WeaponId), tier, art.BandSeconds);
         }
 
         /// <summary>The finisher has landed: its word.</summary>
@@ -63,8 +68,9 @@ namespace Kage
         {
             _bandT = _bandDur;
             string name = art.Name.ToUpperInvariant(), word = art.Word.ToUpperInvariant();
-            string under = (name == word ? "LEGENDARY RAGE ART" : name) + "  ·  " + WeaponName(art.WeaponId);
-            ShowWord(word, art.Kanji, under, WeaponLook.For(art.WeaponId));
+            var tier = ArtTier.Of(art.WeaponId);
+            string under = (name == word ? tier.Title : name) + "  ·  " + WeaponName(art.WeaponId);
+            ShowWord(word, art.Kanji, under, WeaponLook.For(art.WeaponId), tier);
         }
 
         /// <summary>The art is over. The word and the glass play to their own end; an art that was cut short takes them with it.</summary>
@@ -79,7 +85,47 @@ namespace Kage
             TickArt(0f);
         }
 
-        static string WeaponName(string id) => (Rules.JsTables.Weapon(id)?.Name ?? id ?? "").ToUpperInvariant();
+        static string WeaponName(string id) => (JsTables.Weapon(id)?.Name ?? id ?? "").ToUpperInvariant();
+
+        /// <summary>How the band and the word are trimmed for a weapon of this tier (<see cref="GameRules.WeaponTiers"/>).</summary>
+        internal sealed class ArtTier
+        {
+            /// <summary>What it is called under the name: "EPIC RAGE ART".</summary>
+            public string Title { get; private set; }
+            /// <summary>The lines and the letters run through every colour: the Legendary's alone.</summary>
+            public bool Rainbow { get; private set; }
+            /// <summary>The line along each edge, from its ends to its middle, and how thick it is.</summary>
+            public Color Line { get; private set; }
+            public Color LineMiddle { get; private set; }
+            public float LineHeight { get; private set; }
+            /// <summary>The hairlines, the rule and the small letters.</summary>
+            public Color Trim { get; private set; }
+            /// <summary>The size of the band and of the word against the Legendary's.</summary>
+            public float Size { get; private set; }
+
+            static readonly ArtTier Legendary = new()
+            {
+                Title = "LEGENDARY RAGE ART", Rainbow = true, Line = Color.white, LineMiddle = Color.white, LineHeight = 5f, Trim = LegendGold, Size = 1f,
+            };
+            static readonly ArtTier Epic = new()
+            {
+                Title = "EPIC RAGE ART", Line = Hex("#8b3fe8"), LineMiddle = Hex("#f0c46a"), LineHeight = 4f, Trim = Hex("#ead4ff"), Size = .92f,
+            };
+            static readonly ArtTier Rare = new()
+            {
+                Title = "RARE RAGE ART", Line = Hex("#2c6a94"), LineMiddle = Hex("#a9d6ee"), LineHeight = 2.5f, Trim = Hex("#cfe6f2"), Size = .82f,
+            };
+
+            public static ArtTier Of(string weaponId) => GameRules.Item(GearKind.Weapons, weaponId)?.Tier switch
+            {
+                "legendary" => Legendary,
+                "epic" => Epic,
+                _ => Rare,
+            };
+
+            /// <summary>The name and the word: white under the rainbow, else the weapon's own light with some of its body in it.</summary>
+            public Color Letters(WeaponLook look) => Rainbow ? Color.white : Color.Lerp(look.hot, look.col, .3f);
+        }
 
         void TickArt(float dt)
         {
@@ -109,16 +155,12 @@ namespace Kage
             Stretch(sheen.rectTransform);
             sheen.Set(false, new[] { new Color(1f, .97f, .9f, .08f), Color.clear, new Color(0f, 0f, 0f, .26f) });
 
-            // the rainbow line of the Legendary tier along both edges, a pale hairline inside each
+            // the line of the tier along both edges, a pale hairline inside each; ShowBand colours them
             foreach (bool top in new[] { true, false })
             {
-                var line = Edge(top ? "RainbowTop" : "RainbowBottom", top, 0f, 5f);
-                // one hue a vertex: enough stops for the rainbow to run through
-                var stops = new Color[13];
-                for (int i = 0; i < stops.Length; i++) stops[i] = Color.white.WithA(i == 0 || i == stops.Length - 1 ? .3f : 1f);
-                line.Set(true, stops);
-                InRainbow(line);
-                Edge(top ? "HairTop" : "HairBottom", top, 9f, 1.5f).Set(true, new[] { LegendGold.WithA(.12f), LegendGold.WithA(.58f), LegendGold.WithA(.58f), LegendGold.WithA(.12f) });
+                var line = _bandEdges[top ? 0 : 1] = Edge(top ? "TierTop" : "TierBottom", top, 0f, 5f);
+                _bandRainbow.Add(InRainbow(line));
+                _bandHairs[top ? 0 : 1] = Edge(top ? "HairTop" : "HairBottom", top, 9f, 1.5f);
             }
 
             var glow = ArtNode("KanjiGlow", _band, new Vector2(KanjiX, 0f), new Vector2(210f, 210f), new Vector2(.5f, .5f));
@@ -133,7 +175,7 @@ namespace Kage
             cut.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -8f);
             cut.Set(false, new[] { LegendGold.WithA(0f), LegendGold.WithA(.62f), LegendGold.WithA(0f) });
 
-            // The rainbow is on the name's own letters only. Their dark rim is a text of its own behind them, or it would take the colours too.
+            // The Legendary's rainbow is on the name's own letters only. Their dark rim is a text of its own behind them, or it would take the colours too.
             var right = new Vector2(1f, .5f);
             _bandNameDark = ArtText("NameDark", _band, UiFont.TitleHeavy, 72, TextAnchor.MiddleRight, new Vector2(NameX, NameY), new Vector2(NameMaxW, 96f), right, ArtInk.WithA(.92f));
             _bandNameDarkGap = _bandNameDark.gameObject.AddComponent<Tracking>();
@@ -142,13 +184,12 @@ namespace Kage
             rim.effectDistance = new Vector2(3f, -3f);
             _bandName = ArtText("Name", _band, UiFont.TitleHeavy, 72, TextAnchor.MiddleRight, new Vector2(NameX, NameY), new Vector2(NameMaxW, 96f), right, Color.white);
             _bandNameGap = _bandName.gameObject.AddComponent<Tracking>();
-            InRainbow(_bandName);
+            _bandRainbow.Add(InRainbow(_bandName));
 
             _bandRule = ArtGrad("Rule", _band);
             var rule = _bandRule.rectTransform;
             rule.anchorMin = rule.anchorMax = new Vector2(.5f, .5f);
             rule.pivot = right;
-            _bandRule.Set(true, new[] { LegendGold.WithA(0f), new Color(1f, .84f, .48f, .78f), LegendGold.WithA(.95f) });
             _bandSubDark = ArtText("SubDark", _band, UiFont.Cond, 24, TextAnchor.MiddleRight, new Vector2(NameX + 2f, SubY - 2f), new Vector2(NameMaxW, 38f), right, ArtInk.WithA(.92f));
             _bandSubDark.gameObject.AddComponent<Tracking>().px = 4.5f;
             _bandSub = ArtText("Sub", _band, UiFont.Cond, 24, TextAnchor.MiddleRight, new Vector2(NameX, SubY), new Vector2(NameMaxW, 38f), right, LegendGold);
@@ -156,9 +197,26 @@ namespace Kage
             _band.gameObject.SetActive(false);
         }
 
-        void ShowBand(string name, string kanji, string under, WeaponLook look, float seconds)
+        void ShowBand(string name, string kanji, string under, WeaponLook look, ArtTier tier, float seconds)
         {
             if (_band == null) BuildBand();
+            foreach (var r in _bandRainbow) r.enabled = tier.Rainbow;
+            // one hue a vertex: enough stops for the rainbow to run through
+            var stops = new Color[13];
+            for (int i = 0; i < stops.Length; i++)
+                stops[i] = Color.Lerp(tier.Line, tier.LineMiddle, Mathf.Sin(Mathf.PI * i / (stops.Length - 1f))).WithA(i == 0 || i == stops.Length - 1 ? .3f : 1f);
+            foreach (var line in _bandEdges)
+            {
+                line.rectTransform.sizeDelta = new Vector2(0f, tier.LineHeight);
+                line.Set(true, stops);
+            }
+            var hair = new[] { tier.Trim.WithA(.12f), tier.Trim.WithA(.58f), tier.Trim.WithA(.58f), tier.Trim.WithA(.12f) };
+            foreach (var line in _bandHairs) line.Set(true, hair);
+            _bandRule.Set(true, new[] { tier.Trim.WithA(0f), (tier.Rainbow ? new Color(1f, .84f, .48f) : tier.LineMiddle).WithA(.78f), tier.Trim.WithA(.95f) });
+            _bandName.color = tier.Letters(look);
+            _bandKanji.color = tier.Rainbow ? LegendKanji : Color.Lerp(LegendKanji, look.hot, .6f);
+            _bandSub.color = tier.Trim;
+            _bandSize = tier.Size;
             Color edge = Color.Lerp(look.deep, ArtInk, .42f).WithA(.95f);
             _bandBg.Set(true, new[] { edge, Color.Lerp(look.deep, ArtInk, .2f).WithA(.94f), edge });
             _bandWash.Set(true, new[] { look.col.WithA(.03f), look.col.WithA(.2f), look.col.WithA(.12f), look.col.WithA(.05f) });
@@ -201,7 +259,7 @@ namespace Kage
             // in from behind him, a slow drift while it is read, and out ahead of him
             float x = _bandWay * (-(1f - come) * BandW + go * BandW + Mathf.Lerp(-16f, 16f, u));
             _band.anchoredPosition = new Vector2(x, x * Mathf.Tan(BandTilt * Mathf.Deg2Rad));
-            _band.localScale = new Vector3(1f, Mathf.Lerp(.72f, 1f, come) * Mathf.Lerp(1f, .8f, go), 1f);
+            _band.localScale = new Vector3(_bandSize, _bandSize * Mathf.Lerp(.72f, 1f, come) * Mathf.Lerp(1f, .8f, go), 1f);
             _bandGroup.alpha = Mathf.Clamp01(t / .05f);
 
             // the kanji and the name run on into their places a little after the band
@@ -259,14 +317,16 @@ namespace Kage
             _wordSubDark = Line(UiFont.Cond, 28, new Vector2(2f, -100f), 60f, 5.5f);
             _wordSubFx = Rim(_wordSubDark, 1.5f);
             _wordSub = Line(UiFont.Cond, 28, new Vector2(0f, -98f), 60f, 5.5f);
-            InRainbow(_wordText);
-            InRainbow(_wordBrush);
+            _wordRainbow.Add(InRainbow(_wordText));
+            _wordRainbow.Add(InRainbow(_wordBrush));
             _word.gameObject.SetActive(false);
         }
 
-        void ShowWord(string word, string kanji, string under, WeaponLook look)
+        void ShowWord(string word, string kanji, string under, WeaponLook look, ArtTier tier)
         {
             if (_word == null) BuildWord();
+            foreach (var r in _wordRainbow) r.enabled = tier.Rainbow;
+            (_wordLetters, _wordTrim, _wordSize) = (tier.Letters(look), tier.Trim, tier.Size);
             int len = word.Length;
             _wordText.fontSize = _wordRim.fontSize = _wordDark.fontSize = len <= 8 ? 128 : len <= 11 ? 114 : 100;
             _wordText.text = _wordRim.text = _wordDark.text = word;
@@ -298,7 +358,7 @@ namespace Kage
             float slam = Mathf.Clamp01(t / .12f), pop = slam < 1f ? Mathf.LerpUnclamped(1.7f, 1f, KMath.Apply(Ease.OutBack, slam)) : 1f + .035f * u;
             float shake = t > .12f && t < .3f ? Mathf.Sin(t * 120f) * 6f * (.3f - t) / .18f : 0f;
             float going = Mathf.Clamp01((u - .74f) / .26f), fade = 1f - going;
-            _word.localScale = new Vector3(pop, pop * Mathf.Lerp(1f, .84f, going), 1f);
+            _word.localScale = new Vector3(pop, pop * Mathf.Lerp(1f, .84f, going), 1f) * _wordSize;
             _word.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-6f, -2.5f, slam));
             _word.anchoredPosition = new Vector2(shake, WordY);
 
@@ -309,7 +369,7 @@ namespace Kage
             _wordDark.color = ArtInk.WithA(.86f * fade);
             _wordDarkFx.effectColor = ArtInk.WithA(.62f * fade);
             _wordRim.color = _wordRimFx.effectColor = ArtInk.WithA(.96f * fade);
-            _wordText.color = Color.white.WithA(fade);
+            _wordText.color = _wordLetters.WithA(fade);
             // the stroke under it is drawn from left to right as it lands
             var brush = new Vector3(KMath.Apply(Ease.OutExpo, Mathf.Clamp01(.35f + t / .09f * .65f)), 1f - .3f * u, 1f);
             _wordBrush.rectTransform.localScale = _wordBrushDark.rectTransform.localScale = brush;
@@ -317,7 +377,7 @@ namespace Kage
             _wordBrushDark.color = Color.white.WithA(.75f * fade);
             _wordSubDark.color = ArtInk.WithA(.92f * fade);
             _wordSubFx.effectColor = ArtInk.WithA(.82f * fade);
-            _wordSub.color = LegendGold.WithA(fade);
+            _wordSub.color = _wordTrim.WithA(fade);
         }
 
         // =====================================================================================================
@@ -325,11 +385,12 @@ namespace Kage
         // =====================================================================================================
 
         /// <summary>The rainbow of the Legendary tier, drifting. For letters and lines without an outline of their own.</summary>
-        static void InRainbow(Graphic g)
+        static Rainbow InRainbow(Graphic g)
         {
             var r = g.gameObject.AddComponent<Rainbow>();
             r.saturation = .66f;
             r.speed = .32f;
+            return r;
         }
 
         static RectTransform ArtNode(string name, Transform parent, Vector2 at, Vector2 size, Vector2 pivot)

@@ -14,6 +14,7 @@ namespace Kage
         public const string EyeCue = "VFX_Raikon_Tell_Eye", AuraCue = "VFX_Raikon_Tell_Aura";
         // ---- afterimages (FighterRig.Snapshot ghosts; the frozen soft meshes are a MeshOwner's) ----
         public const string GhostCue = "VFX_Raikon_Blink_Ghost", DecoyCue = "VFX_Raikon_Decoy";
+        public const string DecoyPopCue = "SFX_Raikon_Decoy_Pop";
         // ---- on the body ----
         public const string BootStaticCue = "VFX_Raikon_Boot_Static", GroundSparkCue = "VFX_Raikon_Ground_Spark", PalmChargeCue = "VFX_Raikon_Palm_Charge";
         public const string PalmReleaseCue = "VFX_Raikon_Palm_Release", WheelCue = "VFX_Raikon_Wheel", FootArcCue = "VFX_Raikon_Foot_Arc";
@@ -40,7 +41,7 @@ namespace Kage
         /// <summary>Every cue id this file and the expansion's (RaikonAscendant.ExpansionCues.cs) register.</summary>
         public static readonly string[] CueIds = Join(new[]
         {
-            SteelCue, SteelHandCue, SteelFootCue, EyeCue, AuraCue, GhostCue, DecoyCue, BootStaticCue, GroundSparkCue, PalmChargeCue, PalmReleaseCue, WheelCue,
+            SteelCue, SteelHandCue, SteelFootCue, EyeCue, AuraCue, GhostCue, DecoyCue, DecoyPopCue, BootStaticCue, GroundSparkCue, PalmChargeCue, PalmReleaseCue, WheelCue,
             FootArcCue, BladeIgniteCue, BladeArcCue, BladeStaticCue, BladeChargeCue, IaiSliceCue, DimCue, InwardCue, ReleaseCue, FinisherCue, SparkLineMarkCue,
             SparkLineStrikeCue, TrailArcMarkCue, TrailArcStrikeCue, VerticalBoltCue, BoltMarkCue, SkyBoltCue, SlashMarkCue, SlashDetonateCue, PlantShockCue,
             SpiralBurstCue, GatherKindleCue, GatherAscendCue, GatherOverloadCue, SlamCue,
@@ -54,6 +55,41 @@ namespace Kage
             return all;
         }
 
+        /// <summary>These blade windows already sound through the whistle, projectile, wheel or vacuum.</summary>
+        internal static bool OwnsSwing(MoveDef move, HitWindow w)
+        {
+            if (move == null) return false;
+            if (move.projectile == VacuumBlade && move.projectileFrame == w.from) return true;
+            foreach (var c in move.cues)
+                if (c.sound && c.cue is MeteorCue or WheelCue or ReleaseCue && w.from - c.frame is >= 0 and <= 3)
+                    return true;
+            return false;
+        }
+
+        /// <summary>Choose at playback, when the current phase and the blade's visibility are known.</summary>
+        public static string PhaseSound(string cue, Fighter owner)
+        {
+            bool storm = RaikonStorm.PowerOf(owner) >= 1;
+            return cue switch
+            {
+                BladeChargeCue or BladeArcCue => storm && !BladeHidden(owner) ? "boss_raikon_charge_blade" : null,
+                BladeStaticCue => BladeHidden(owner) ? null : "boss_raikon_blade_static",
+                SlamCue => storm ? "boss_raikon_slam_fissure" : "boss_raikon_slam_stone",
+                GhostCue => storm ? "boss_raikon_blink" : null, // Crimson Flash already has the tachi pass
+                IaiSliceCue or NeedleCue => storm ? "boss_raikon_arc_slice" : "boss_raikon_needle",
+                _ => null,
+            };
+        }
+
+        internal static void RegisterPhaseCue(string cue, CuePlayer player)
+        {
+            EffectCues.Register(cue, (Vector2 pos, in CueArgs a) =>
+            {
+                if (!a.muteSound) RaikonAbilities.Sfx(pos, a, PhaseSound(cue, a.owner));
+                player(pos, a);
+            });
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
@@ -62,20 +98,21 @@ namespace Kage
             EffectCues.Register(SteelFootCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => { var boot = RaikonAnchors.LeftKick(a.owner) ? B.FootF : B.FootN; V?.SteelGlint(Bone(a, boot, p), 0.32f, OnBody(a.owner, boot)); });
             EffectCues.Register(EyeCue, "boss_raikon_tell_eye", (Vector2 p, in CueArgs a) => V?.EyeFlash(EyePos(a.owner, p), on: OnEye(a.owner)));
             EffectCues.Register(AuraCue, "boss_raikon_tell_aura", PlayAura);
-            EffectCues.Register(GhostCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.BlinkGhost(RaikonAnchors.SnapshotSource(a.owner)));
+            RegisterPhaseCue(GhostCue, (Vector2 p, in CueArgs a) => V?.BlinkGhost(RaikonAnchors.SnapshotSource(a.owner)));
             EffectCues.Register(DecoyCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.FeintCopy(RaikonAnchors.SnapshotSource(a.owner), DecoyPop.telegraphFrames / 60f, Face(a)));
-            EffectCues.Register(BootStaticCue, "boss_raikon_charge_blade", PlayBootStatic);
+            EffectCues.RegisterSound(DecoyPopCue, "boss_raikon_decoy_pop");
+            EffectCues.Register(BootStaticCue, "boss_raikon_boot_static", PlayBootStatic);
             EffectCues.Register(GroundSparkCue, "boss_raikon_spark", PlayGroundSpark);
             EffectCues.Register(PalmChargeCue, "boss_raikon_charge_palm", PlayPalmCharge);
             EffectCues.Register(PalmReleaseCue, "boss_raikon_palm_release", PlayPalmRelease);
             EffectCues.Register(WheelCue, "boss_raikon_arc_wheel", PlayWheel);
-            EffectCues.Register(FootArcCue, "boss_raikon_arc_wheel", PlayFootArc);
+            EffectCues.Register(FootArcCue, "boss_raikon_kick_arc", PlayFootArc);
             EffectCues.Register(BladeIgniteCue, PlayBladeIgnite);
-            EffectCues.Register(BladeArcCue, "boss_raikon_charge_blade", (Vector2 p, in CueArgs a) => BladeArc(a.owner, 1));
-            EffectCues.Register(BladeStaticCue, "boss_raikon_charge_blade", (Vector2 p, in CueArgs a) => BladeStatic(a.owner));
-            EffectCues.Register(BladeChargeCue, "boss_raikon_charge_blade", PlayBladeCharge);
-            EffectCues.Register(IaiSliceCue, "boss_raikon_arc_slice", PlayIaiSlice);
-            EffectCues.Register(DimCue, "boss_raikon_overload_pull", (Vector2 p, in CueArgs a) => Vfx.Dim(0.35f, 1.1f));
+            RegisterPhaseCue(BladeArcCue, (Vector2 p, in CueArgs a) => BladeArc(a.owner, 1));
+            RegisterPhaseCue(BladeStaticCue, (Vector2 p, in CueArgs a) => BladeStatic(a.owner));
+            RegisterPhaseCue(BladeChargeCue, PlayBladeCharge);
+            RegisterPhaseCue(IaiSliceCue, PlayIaiSlice);
+            EffectCues.Register(DimCue, (Vector2 p, in CueArgs a) => Vfx.Dim(0.35f, 1.1f));
             EffectCues.Register(InwardCue, "boss_raikon_overload_pull", PlayPull);
             EffectCues.Register(ReleaseCue, PlayRelease);
             EffectCues.Register(FinisherCue, "boss_raikon_finisher", PlayFinisher);
@@ -88,12 +125,12 @@ namespace Kage
             EffectCues.Register(SkyBoltCue, PlaySkyBolt);
             EffectCues.Register(SlashMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.HeldCut(p + new Vector2(-0.6f, 0.35f), p + new Vector2(0.6f, 1.5f), a.seconds));
             EffectCues.Register(SlashDetonateCue, "boss_raikon_arc_detonate", PlaySlashDetonate);
-            EffectCues.Register(PlantShockCue, "boss_raikon_slam_fissure", PlayPlantShock);
-            EffectCues.Register(SpiralBurstCue, PlaySpiralBurst);
+            EffectCues.Register(PlantShockCue, "boss_raikon_plant", PlayPlantShock);
+            EffectCues.Register(SpiralBurstCue, "boss_raikon_ascension", PlaySpiralBurst);
             EffectCues.Register(GatherKindleCue, "boss_raikon_cloud_gather", PlayGatherKindle);
             EffectCues.Register(GatherAscendCue, "boss_raikon_cloud_gather", (Vector2 p, in CueArgs a) => GatherOver(a, 3.6f, AscendGather, 0f));
             EffectCues.Register(GatherOverloadCue, "boss_raikon_cloud_gather", (Vector2 p, in CueArgs a) => GatherOver(a, 5f, OverloadGather, 0f, 3));
-            EffectCues.Register(SlamCue, "boss_raikon_slam_fissure", PlaySlam);
+            RegisterPhaseCue(SlamCue, PlaySlam);
             RegisterExpansionCues();
             RegisterCloseQuartersCues();
         }
@@ -141,7 +178,7 @@ namespace Kage
             var v = V;
             if (v == null) return;
             int power = RaikonStorm.PowerOf(a.owner);
-            Vector2 top = ThunderCloud.StrikeOver(p.x, p.y, power, a.owner);
+            Vector2 top = ThunderCloud.StrikeOver(p.x, p.y, power, a.owner, playSfx: !a.muteSound);
             v.ThunderStrike(p, top, 1f, power);
         }
 
@@ -162,7 +199,6 @@ namespace Kage
         {
             var v = V;
             if (v == null) return;
-            ThunderCloud.PlayStrikeSfx(a.owner, 2);
             v.StormBurst(RaikonAnchors.Point(a.owner, SpritePoint.Chest, p + Vector2.up * 1.1f), 1.85f);
             GameFeel.Shake(0.5f);
             GameFeel.Flash(new Color(1f, 0.5f, 0.5f, 0.2f), 0.18f);
@@ -177,14 +213,14 @@ namespace Kage
         /// Final Overload's release in its order: the one great strike on the point he drives into the deck, ahead of him. When that has gone dark, five lesser bolts walk out to both sides, all behind
         /// the fighters.
         /// </summary>
-        static void OverloadBolts(Vector2 c, Fighter owner)
+        static void OverloadBolts(Vector2 c, Fighter owner, bool muteSound)
         {
             var v = V;
             if (v == null) return;
             float x = owner != null ? owner.Pos.x : c.x, y = owner != null ? owner.Pos.y : 0f;
             Vector2 point = owner != null && owner.Sprites != null ? RaikonAnchors.Floor(owner, true) : new Vector2(x + (owner != null ? owner.facing : 1f), y);
             var cloud = ThunderCloud.Near(x, 3f);
-            ThunderCloud.PlayStrikeSfx(owner, 3);
+            if (!muteSound) ThunderCloud.PlayStrikeSfx(owner, 3, point, "boss_raikon_overload");
             v.ThunderStrike(point, cloud != null ? cloud.BoltTop(point.x) : point + Vector2.up * 7f, 1.5f, 3, 0f);
             v.BackdropFlash(0.24f, 0.36f);
             float face = owner != null ? owner.facing : 1f;
@@ -444,7 +480,8 @@ namespace Kage
             var v = V;
             if (v == null) return;
             Vector2 tip = Tip(a, pos, 1f), hilt = Tip(a, pos, 0f);
-            Vector2 top = ThunderCloud.StrikeOver(tip.x, tip.y, 1, a.owner, 2.6f);            // out of the cloud that gathered over the planted blade
+            Vector2 top = ThunderCloud.StrikeOver(tip.x, tip.y, 1, a.owner, 2.6f, playSfx: !a.muteSound);            // out of the cloud that gathered over the planted blade
+            RaikonAbilities.Sfx(tip, a, "boss_raikon_ignite");
             // The raised point is nearly as high as the cloud's base. A bolt squeezed in between was a scribble: it comes from well above him, down onto the point.
             top = new Vector2(Mathf.Lerp(tip.x, top.x, 0.4f), Mathf.Max(top.y, tip.y) + 2.2f);
             v.Bolt(top, tip, 0.06f, 0.42f, Vfx.Crimson, 9, 0.13f, 2);
@@ -484,7 +521,7 @@ namespace Kage
             var v = V;
             if (v == null) return;
             Vector2 c = Chest(a, pos);
-            OverloadBolts(c, a.owner);
+            OverloadBolts(c, a.owner, a.muteSound);
             GameFeel.Flash(new Color(1f, 0.6f, 0.6f, 0.25f), 0.2f);
             GameFeel.Shake(0.55f);
         }
@@ -515,7 +552,7 @@ namespace Kage
             var v = V;
             if (v == null) return;
             float h = a.size.y > 0f ? a.size.y : 4f;
-            Vector2 top = ThunderCloud.StrikeOver(pos.x, pos.y, RaikonStorm.PowerOf(a.owner), a.owner, 1.6f);     // it rises into a cloud that flashes
+            Vector2 top = ThunderCloud.StrikeOver(pos.x, pos.y, RaikonStorm.PowerOf(a.owner), a.owner, 1.6f, playSfx: !a.muteSound);     // it rises into a cloud that flashes
             v.Bolt(pos, top, 0.045f, 0.3f, Vfx.Crimson, 14, 0.16f, 2);
             v.FloorBurst(pos, a.owner != null ? a.owner.facing : 1f, 0.9f, Vfx.Crimson);
             for (int i = 0; i < 8; i++)

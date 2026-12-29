@@ -1,6 +1,6 @@
 # Yari (nichirin): the wheel of the sun
 
-Epic glaive, style Sun Wheel. Code: `Assets/Kage/Scripts/VFX/Weapons/NichirinFx.cs` (the hooks), `Vfx.Nichirin*.cs` beside it (the shapes), `Resources/Kage/Weapons/YariThread.fbx` and `YariSilk.shader` (the halo's rim).
+Legendary glaive (Epic until 2026-12-29), style Sun Wheel. Code: `Assets/Kage/Scripts/VFX/Weapons/NichirinFx.cs` (the hooks), `Vfx.Nichirin*.cs` beside it (the shapes), `Resources/Kage/Weapons/YariThread.fbx` and `YariSilk.shader` (the halo's rim).
 
 **One idea.** Every cut draws a piece of one twelve-spoked solar wheel. The hub is his hands, the rim is a braided golden silk cord through the drawn point of the glaive, and a spoke lights each time the blade passes a multiple of 30 degrees. Ceremonial and even: every beat falls on a spoke, and **the number of spokes says how heavy the beat is**: 3 light, 7 (half a wheel) heavy, 12 the wheel itself.
 
@@ -20,7 +20,7 @@ Epic glaive, style Sun Wheel. Code: `Assets/Kage/Scripts/VFX/Weapons/NichirinFx.
 | Hub | the disc of the glaive's own head | goes out last |
 | Bead | a gold diamond | turns, hangs, goes out in the order it was born |
 
-**Palette, three values**: core `#fff7ca`, body `#ffac19` (its shaded side `#b4500e`), ink `#190e0b` in alpha blend. Additive light only on the contact star, the edge the blade has just left, and the pillar.
+**Palette, three values**: core `#fff7ca`, body `#ffac19` (its shaded side `#b4500e`), ink `#190e0b` in alpha blend. Additive light only on the contact star, the edge the blade has just left, and the pillar. **The Legendary's prism** is an accent on what lands and never a colour of the wheel: 2 sparks on a light blow, 5 on a heavy one, 7 on a critical, 10 as the wheel closes, 6 on a perfect parry, 16 on a knock-out.
 
 **Order**: cuts, contacts and the near half of a thrust's ring over the fighters; every whole wheel behind both.
 
@@ -46,6 +46,10 @@ Epic glaive, style Sun Wheel. Code: `Assets/Kage/Scripts/VFX/Weapons/NichirinFx.
 | Finisher | the wheel behind the foe counts the blows clockwise from the top, 20 to 30 frames each. The last one: noon. Rim 1.9 m, one turn, a pillar where the glaive went in, the deck split both ways. Gone at 42 |
 
 Contacts, the halo and the parry run on real time, through the hit-stop. Swings, Daybreak and footwork run on fight time. A move broken off lets go of its own within 8 frames. Reduced Flashing takes the additive light to 0.4.
+
+## Heavenly Wheel, the rage art
+
+Beats and frames: [legendary-arts.md](../legendary-arts.md#yari). Code: `HeavenlyWheelArt`, `Vfx.NichirinArt.cs` (the wheel, the cords, the turns), `Vfx.NichirinArtSlam.cs` (the slam and the eclipse), `Stage/ArtScenes/HeavenlyWheelScene.cs`. The one time the whole wheel is built spoke by spoke before the player: 3 at the launch, two more with each pass, 12 at the zenith, its rim the braid, the foe bound in the middle of it by turns of cord that pass before and behind. Driven into the deck it stands there as half a sun with a pillar through its hub. The scene is a sanctuary of sun wheels on posts under a warm sky, dark at the edges; its wheels break and fall with the last blow. A knock-out puts the sky out behind a black sun, which bursts.
 
 ## What it must never look like
 

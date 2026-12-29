@@ -1,6 +1,8 @@
 # Weapon styles and rage arts
 
-> **2026-12-25 (SAN-261):** every weapon has effects of its own now ([What each weapon looks like](#what-each-weapon-looks-like)), and the two Legendary weapons have a rage art again ([The rage arts](#the-rage-arts)). The arts of the other weapons were removed on 2026-12-22 (SAN-172) and stay removed. The old arts and their effects are kept below as history: the code they name is gone.
+> **2026-12-29:** all eight weapons above common have a rage art, on a button of its own, and how great it is goes by the weapon's tier ([The rage arts](#the-rage-arts)). Yari is Legendary now and Yamigama Epic.
+>
+> **2026-12-25 (SAN-261):** every weapon has effects of its own ([What each weapon looks like](#what-each-weapon-looks-like)). The old arts of November and their effects are kept below as history: the code they name is gone.
 
 Each shop weapon now fights its own way and has its own rage art. The owner's brief (2026-11-23): "each weapon should have unique combat styles, attacking patterns ... I should feel the difference between the combat in each weapon", a rage art per weapon "with VFX" and its name on the screen, and Shizuka's art reworked: "he will sheathe the sword ... then he cuts, then moves past him, and then the person falls down."
 
@@ -14,10 +16,10 @@ Code: `Combat/Styles/` (`WeaponStyle`, `WeaponStyles`, `ShizukaMoves`, `HammerMo
 | --- | --- | --- |
 | Common | **Mumei** (無銘, "unsigned") | the plain starting katana, the only common: free, owned by every save, Kagetsu's steel numbers (x1), no style trait |
 | Rare | Kagetsu (now sold, 300), Tsubame | |
-| Epic | Shizuka, Onikiri, Mizuchi, Yari | |
-| Legendary | Yamigama, Iwakudaki | the rainbow tier line in the Armory (the legendary helmets' treatment); prismatic sparks on their landed blows |
+| Epic | Shizuka (1100), Onikiri (1400), Mizuchi (1700), Yamigama (2100) | |
+| Legendary | Yari (2600), Iwakudaki (3200) | the rainbow tier line in the Armory (the legendary helmets' treatment); prismatic sparks on their landed blows, longer hit-stop on the heavy ones |
 
-The JS tables are never edited: Mumei is a Unity row (`JsTables.UnityWeapons`, found by `JsTables.Weapon` like any row, walked through `JsTables.AllWeapons`), and the tiers and Kagetsu's price are a Unity layer (`GameRules.WeaponTiers`, `WeaponPrices`), as the legendary helmets are. A new save starts with Mumei (`GameRules.StarterWeaponId`); an older save keeps its Kagetsu and is given Mumei on load. The catalog's reference Kage (`CharacterCatalog`) still holds Kagetsu, the katana family's x1 weapon, so every fight test, the baseline replay and the dev arena are unchanged. In fights Mumei is Kage's own plain base katana; the Armory images (`ui_w_mumei`, `big_w_mumei`, `icon_w_mumei`) were drawn for Unity in the shop renders' flat style.
+The JS tables are never edited: Mumei is a Unity row (`JsTables.UnityWeapons`, found by `JsTables.Weapon` like any row, walked through `JsTables.AllWeapons`), and the tiers and Kagetsu's price are a Unity layer (`GameRules.WeaponTiers`, `WeaponPrices`), as the legendary helmets are. Yari and Yamigama changed tiers and prices on 2026-12-29. A new save starts with Mumei (`GameRules.StarterWeaponId`); an older save keeps its Kagetsu and is given Mumei on load. The catalog's reference Kage (`CharacterCatalog`) still holds Kagetsu, the katana family's x1 weapon, so every fight test, the baseline replay and the dev arena are unchanged. In fights Mumei is Kage's own plain base katana; the Armory images (`ui_w_mumei`, `big_w_mumei`, `icon_w_mumei`) were drawn for Unity in the shop renders' flat style.
 
 ## The attack pattern system
 
@@ -48,9 +50,9 @@ Each weapon gets one or two traits, chosen so no two weapons win the same way (`
 | **Shizuka** (katana) | Iaijutsu | Burst and stillness. The Weapon button is four draws from the scabbard: Nukitsuke (one-handed, lands on frame 4, the quickest first blow), Kiriage (rising, lifts), Tsuki (two thrusts), Noto (a wide draw, then the blade slides home). Sheathing ends the string; if the Noto landed, the silent cut opens 18 frames (0.3 s) after the click, unblockable, 12 damage, knockdown. | Its own Iai Counter (lands on frame 2, 14 damage, critical) that sheathes at once and leaves a 6-damage silent cut. Every other button is the katana's. Shizuka now wears a saya at the left hip; the hilt shows at its mouth while the blade is home. Footwork violet. |
 | **Tsubame** (twin blades) | Twin Storm | Volume and speed. The fastest feet; momentum builds with every landed blow. | Walk and run × 1.12, dash × 1.15; +6 % playback per landed blow up to +36 %, held 50 frames, then drains; a landed blade blow can dash-cancel the rest of the move; posture × 0.75 (many light blows). Footwork lightning. |
 | **Onikiri** (cleaver) | Oni Cleaver | Commitment. Slow feet and heavy steps, but nothing light stops a swing, and a guard is no shelter. | Walk and run × 0.84, dash × 0.85; every Weapon swing is armoured against light blows from its first frame to its last blow; a guarded blade blow chips 25 % of its damage through and shoves the guard back × 1.7; posture × 1.35; footfalls and landings thud. Footwork flame. |
-| **Yari** (槍, glaive) | Sun Wheel | Weapon three times chains Dawn Arc, Returning Light and the two hits of Sun Wheel. Dash + Weapon or Punch opens with Sunbeam and can link directly to Sun Wheel. | Down + Weapon sweeps low, Up + Weapon launches, Forward + Weapon brings Daybreak down. Back + Weapon keeps the spear counter. Golden sparks trail each dash. |
+| **Yari** (槍, glaive, legendary) | Sun Wheel | Weapon three times chains Dawn Arc, Returning Light and the two hits of Sun Wheel. Dash + Weapon or Punch opens with Sunbeam and can link directly to Sun Wheel. | Down + Weapon sweeps low, Up + Weapon launches, Forward + Weapon brings Daybreak down. Back + Weapon keeps the spear counter. Golden sparks trail each dash; prismatic sparks on what lands. |
 | **Mizuchi** (spear) | Tide Spear | Spacing. The outer third of the reach is the sweet spot; a foe inside the shaft takes less. | Tip (outer 34 % of the blade line): × 1.35 damage, × 1.45 push, a "TIP" splash; inner 30 %: × 0.8 damage. Walk and run × 0.96. Footwork water. |
-| **Yamigama** (chain sickle, legendary) | Reaper Chain | Hook and reap. A blade blow marks the foe; the next one spends the mark. | The mark lasts 90 frames ("HOOKED"); the blow that spends it deals × 1.4 and drags the foe in instead of knocking it away ("REAP"). Footwork shadow; prismatic sparks. Three moves of its own since 2026-12-25 ([legendary-arts.md](legendary-arts.md#yamigama)). |
+| **Yamigama** (chain sickle) | Reaper Chain | Hook and reap. A blade blow marks the foe; the next one spends the mark. | The mark lasts 90 frames ("HOOKED"); the blow that spends it deals × 1.4 and drags the foe in instead of knocking it away ("REAP"). Footwork shadow. Three moves of its own since 2026-12-25 ([yamigama-moves.md](yamigama-moves.md)). |
 | **Iwakudaki** (war hammer, legendary) | Earthbreaker | The slowest and the heaviest. The Weapon button is the hammer's own two-blow string: **Rock Smash** (raised high and held, down into the floor in front, armoured, 30; the head splits the ground and a fissure races 4 m along the floor, a low blow) then **Rising Break** (from low behind up through the foe, 24, throws it). Every smash shakes the floor. | The tremor: the Rock Smash and the cleaver's Ground Slam (Down + Weapon) stun every grounded foe within 2.4 m for 22 frames ("QUAKE"), guarding or not; walk and run × 0.78, dash × 0.8, heavy steps, posture × 1.5. It still fights with the cleaver family underneath (no hammer family yet, ADR-0006). Footwork earth (dust, thrown rock, gold); prismatic sparks. Three moves of its own since 2026-12-25 ([legendary-arts.md](legendary-arts.md#iwakudaki)). |
 | **Raikō no Tachi** (heavy tachi) | Thunder Poise | Few cuts, all heavy. Turn a blow aside, then break the guard with one stroke. | A parry takes × 1.25 posture and holds the foe 8 frames longer; walk and run × 0.94, dash × 0.95. The cuts are the family's, with the most posture of any (× 2.2 to 3.0). |
 | **Mumei** (katana, common) | Plain Steel | The starter: the katana set exactly, nothing added. | none |
@@ -94,27 +96,170 @@ Pictures of the game with every weapon are in the [review pictures](../Screensho
 
 ## The rage arts
 
-Special + Down with a full Rage bar, on the ground, with a foe, and with a Legendary weapon whole in his hands. With any other weapon the press throws a kunai. Beats, frames and damage are in [legendary-arts.md](legendary-arts.md), the look in the briefs above.
+**One button**: I on the keyboard, the right stick pressed in (R3) on a gamepad (`GameAction.RageArt`), with a full Rage bar, on the ground, with a foe, and with the weapon whole in his hands. A press at the end of a blow waits for it as any other does. The Special is on U and V, and Special + Down is the kunai at any Rage. Mumei and bare hands have no art: RAGE READY and the mark over a boss never show, and the button does nothing.
 
-| Weapon | Art | Word | What happens |
+| Tier | Weapon | Art | Word | Seconds | Damage | What happens |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Legendary** | Yari | Heavenly Wheel 天輪 | TENRIN | 6 | 41 | He lights the glaive spoke by spoke, lifts the foe into the middle of a wheel of the sun that grows with every turn, and drives the whole wheel into the deck from above. [Frames](legendary-arts.md#yari) |
+| | Iwakudaki | Earthsplitter 岩砕 | EARTHSPLITTER | 6 | 42 | He lifts the hammer slowly, and slabs of basalt come up off the deck. The first slam cracks the ground and the screen, and two waves run out along the deck. He whirls the hammer once and brings down the second slam. If that kills, the whole screen shatters like glass. [Frames](legendary-arts.md#iwakudaki) |
+| **Epic** | Yamigama | Reaper's Requiem 闇鎌 | REQUIEM | 4.8 | 35 | Three shadows of his rise out of ink round the foe. His chain and theirs bind it. On three commands of his hand a shadow goes through it, and each leaves a crescent in the air. He leaps, and two giant scythes shut through the foe as he comes down. [Frames](#reapers-requiem) |
+| | Shizuka | Silent Moon 静月 | SILENCE | 4.4 | 36 | The blade clicks home, petals stop in the air, and nothing moves. One line across the screen, and he stands behind the foe. Eight cuts show on it that it has not felt. The blade slides home again, *click*, and all of them open. [Frames](#silent-moon) |
+| | Onikiri | Hell Splitter 鬼斬 | HELL SPLIT | 4.2 | 37 | The iron goes white and the deck cracks under his boots. He leaps, and a slab of molten iron as long as two men comes down through the foe and breaks. The deck tears open, three pairs of columns stand up along it, and the largest comes up under the foe. [Frames](#hell-splitter) |
+| | Mizuchi | Rising Water Dragon 水龍 | MIZUCHI | 4.2 | 37 | Water runs in along the deck and winds up the spear. The dragon bursts out of the point, coils round the foe, over it and behind it, and carries it up. Then it turns over and dives into the deck with it. [Frames](#rising-water-dragon) |
+| **Rare** | Kagetsu | Crimson Moon 紅月 | MOONFALL | 2.7 | 30 | Two strokes of the brush, the blade goes home, and the last draw takes him past the foe. A full moon stands behind the cut and comes apart along it. [Frames](#crimson-moon) |
+| | Tsubame | Thousand Swallows 雷燕 | RAIJIN | 2.75 | 30 | Arcs jump from fang to fang. Six strikes from six places round the foe, each a bolt through it, each leaving a torn shade of him. He lands behind it, and all the shades strike at once. [Frames](#thousand-swallows) |
+
+Damage is the art's own, before the weapon's factor.
+
+**What the tier decides:**
+
+| | Legendary | Epic | Rare |
 | --- | --- | --- | --- |
-| Yamigama | Reaper's Requiem 闇鎌 | REQUIEM | 5.6 s. Three shadows of his rise out of ink round the foe. His chain and theirs bind it. On three commands of his hand a shadow goes through it, and each leaves a crescent in the air. He leaps, and two giant scythes shut through the foe as he comes down. 35 damage |
-| Iwakudaki | Earthsplitter 岩砕 | EARTHSPLITTER | 6 s. He lifts the hammer slowly, and slabs of basalt come up off the deck. The first slam cracks the ground and the screen, and two waves run out along the deck. He whirls the hammer once and brings down the second slam. If that kills, the whole screen shatters like glass. 42 damage |
+| Length | 5.5 to 6.2 s | 3.5 to 4.8 s | 2.2 to 3.2 s |
+| His picture | Earthsplitter has a clip of its own; Heavenly Wheel is cut out of the Yari's own clips until it has one | the Requiem has one; the others are cut out of the weapon's own clips | cut out of the weapon's own clips |
+| Behind them | a world of its own (`ArtScene`) | the arena, dark from its edges in the weapon's colour, with a few motes (`ArtTint`) | the arena, dimmed |
+| On the screen | a sign of its own on a knock-out; prismatic accents | none | none |
+| Band and word (`Hud.ArtTier`) | rainbow lines and letters | amethyst and gold lines, letters in the weapon's colours, a little smaller | thin blue steel lines, letters in the weapon's colours, smaller again |
 
-What both share (`Combat/RageArts/`):
+What all of them share (`Combat/RageArts/`):
 
 - **The world is held** from the first frame to the finisher. Nothing touches Kage meanwhile.
 - **The blows can't be blocked or parried.** The ones before the finisher leave a foe its last point, so the knock-out always comes with the word.
 - **A sub-boss or a boss reads it.** It turns the art aside unless it is reeling, thrown up, on the floor or committed to an attack. The Rage is spent, and Kage reels for 48 frames (`rageArtCounter.json`). While his bar is full, a gold 怒 mark over the boss shows that it is open. Every other foe takes the art wherever it stands.
-- **On the screen**: RAGE READY on the full bar, a band with the name as the art begins, and the word with the finisher.
-- **A scene of its own** opens behind the fighters with the first landed blow and is gone after the last (`Stage/ArtScenes/`). This is the one place where something large stands behind a fight.
+- **On the screen**: RAGE READY with its button on the full bar, a band with the name as the art begins, and the word with the finisher.
+- **The backdrop** opens behind the fighters with the first landed blow and is gone after the last (`Stage/ArtScenes/`).
+- **Cut short** (a new round, a story scene, his removal) it gives everything back at once, and what it has in the air is gone within 8 frames. `RageArtTests` holds every art to it.
 - A boss's phase that comes due during an art waits until the art is over.
+- **Its sounds** are its own (`art_<weapon>_<beat>`, 2026-12-29): the key and frame of every cue are in the [foley README](../Tools/sfx/foley/README.md).
 
-Each has one clip of its own, `ReaperRequiem` and `Earthsplitter`, that shows him from the first frame to the last. Both were photographed in the game, once with a foe that lives and once with one that dies of it. Nobody has played either.
+The frames below are fight frames, 60 a second. Hit-stop and slow motion come on top.
+
+### Reaper's Requiem
+
+`ReaperRequiemArt`, 288 frames. Drawn whole by one clip, `ReaperRequiem`: 84 exposures of 24/7 frames each. Its strikes are `[22, 32, 38, 44, 61]`: the binding, the three commands, the guillotine. The strip stays on the spot and holds the height of the leap (about 1.6 m). It was a Legendary art of 336 frames until 2026-12-29; the beats are the same, a seventh quicker.
+
+"Ahead" is from Kage toward the foe, "behind it" is beyond the foe.
+
+| Frame | Kage | The clones | Blow |
+| --- | --- | --- | --- |
+| 0-33 | lets the weight fall and draws the chain round himself, his head bowed | **3**: the dark opens at his feet. **10-33**: it carries him to 2.0 m from the foe | |
+| 34-61 | the arms open from crossed to wide, his head comes up | pools of ink at **31, 38, 45**; out of each a clone rises in 17 frames: A 1.3 m behind the foe, B 1.0 m before it, C 2.3 m behind it | |
+| 62-74 | the cast drawn back | the clones draw theirs back with him | |
+| **75** | **the binding cast**, a straight line to the foe's chest | the arena goes dark. The clones' chains land at **81, 86, 91**, and all four tighten at **96** | 4 |
+| **110** | **first command**: the sickle hand falls | A goes through the foe from behind, level: a flat crescent stays in the air. A is ash ten frames later, as the others | 5 |
+| **130** | **second command**: the hand is torn up | B goes through from the front, rising | 5 |
+| **151** | **third command**: the hand closes into a fist | C comes down on the foe from above | 5 |
+| 165-181 | lets the chain go and sinks into a crouch | the three crescents hang and turn slowly about the foe | |
+| 182-208 | **the leap** | **192**: the two giant scythes stand open to the left and the right of the foe | |
+| **209** | **the guillotine**, on the deck at 213 | the scythes shut through the foe and cross in it. REQUIEM. The world runs again | 16 |
+| 213-287 | kneels over the blade, winds the chain in from **254** and stands up | ash falls | |
+
+If the guillotine doesn't kill, the foe is thrown away from him; if it does, it falls where it stands. **Walls:** his place, 2.0 m from the foe, shrinks to the room there is on his side. With less than 1.3 m, and more on the other side, the dark swallows him at frame 14 and gives him back beyond the foe at frame 22, turned round. A shadow with no room behind the foe rises on Kage's side of it.
+
+### Silent Moon
+
+`SilentMoonArt`, 264 frames, 4.4 s. Effects: `VFX/Weapons/Vfx.ShizukaArt.cs`.
+
+| Frame | Kage | Stand-in | The scene | Blow |
+| --- | --- | --- | --- | --- |
+| 0-21 | the blade goes home | `Noto` 4.6-7.4 | | |
+| **22** | **click** | `Noto` 7.4-9.2 | the arena goes dark, a ring of hush runs out, twelve petals come to rest in 15 frames | |
+| 40-87 | sinks into the crouch of the draw, thumb on the guard | `FinisherBladeCut` 50.4-53 | nothing moves; the camera creeps in from 62 | |
+| **88** | **the draw**: he stands 1.75 m past the foe, his back to it | `FinisherBladeCut` 54-60.6 | one hair across the screen, 7 cm thick and over 8 m long; three outlines along his way, folded by 104. The foe goes on looking at where he was | 4 |
+| **104, 111, 117, 122, 127, 131, 135, 139** | low, the blade held out | | a cut shows on the foe each time: two frames of ink, then violet, then a hair that stays | 8 x 2 |
+| 146-157 | flicks the blade clean | 60.6-62.4 | five slivers off the point | |
+| 158-195 | slides it home, slowly | 62.4-67.9 | the camera closes in on both | |
+| **196** | **click** | 67.9-68.9 | a needle at the scabbard's mouth | |
+| **202** | **the release** | `Noto` 7.2-11.9 | all eight cuts open on one frame, the hair goes, the petals drop. SILENCE. The world runs again | 16 |
+| 203-263 | stands, and draws again | | | |
+
+Damage 4 + 8 x 2 + 16 = **36**. If the foe lives it is thrown 0.9 m/s away and 1.5 up: it drops where it stood. A knock-out has none of the usual star of light and rings over it (`RageArt.QuietKnockOut`): only the cuts.
+
+**Walls.** With less than 1 m behind the foe, and more on Kage's side, he goes through it and is out again on the side he came from, his back to it. His outlines still run through the foe.
+
+### Hell Splitter
+
+`HellSplitterArt`, 252 frames, 4.2 s. Effects: `VFX/Weapons/Vfx.OnikiriArt.cs`.
+
+| Frame | Kage | Stand-in | The scene | Blow |
+| --- | --- | --- | --- | --- |
+| 0-59 | sinks under the cleaver | `Idle` 0-1.2, from 6 `Crouch` 0-4.9 | the fuller fills and goes white, 6 to 54. The deck cracks under his boots at **12, 28, 44**, wider each time; the arena goes dark at 12 | |
+| **60** | **the leap**, 1.2 m, up by 82 | `Jump` 0-1.2, from 65 `cleaver.airPlunge` 0-1.6 | thud and slag where he stood | |
+| 76-92 | hangs, the blade behind his head | `airPlunge` 1.6-2.5 | molten iron gathers round the blade: a slab 2.55 m long and .92 broad | |
+| 93-103 | the plunge, down 1.15 m before the foe | `airPlunge` 2.5-4 | the slab turns over with him | |
+| **104** | **the split**, kneeling over it | `airPlunge` 4-7.2 | the slab lies in the deck through the foe for the hit-stop, breaks at 106 into 14 blocks. The deck tears open 4.6 m both ways, one length after another | 14; 6 on others within 1.5 m |
+| **118, 130, 142** | the blade is stuck | | a pair of magma columns each time, 1.95, 3.1 and 4.25 m either side, 1.25, 1.6 and 2 m high, each with a tusk | 3 x 3; 5 on others within .75 m of a column |
+| 156-167 | the wrench | `cleaver.hack2` 1.9-2.9 | | |
+| **168** | **the burst**: the blade comes up out of the deck | `cleaver.hack2` 3-7.9 | a column 3.5 m high and 1.2 broad under the foe, through the hit-stop, two tusks before it. HELL SPLIT. The world runs again | 14; 6 on others within 1.5 m, thrown |
+| 194-251 | shoulders the cleaver | from 232 `Idle` 0-1.8 | the column crusts over and falls apart, about a second after the burst | |
+
+Damage 14 + 3 x 3 + 14 = **37**. If the foe lives it is thrown 1.5 m/s away and 7.4 up.
+
+**Walls.** With no room for his feet 1.15 m before the foe he leaps over it and comes down facing back. A column more than .4 m outside the stage is left out, with its blow on others.
+
+### Rising Water Dragon
+
+`WaterDragonArt`, 252 frames, 4.2 s. Effects: `VFX/Weapons/Vfx.MizuchiArt.cs`.
+
+| Frame | Kage | Stand-in | The scene | Blow |
+| --- | --- | --- | --- | --- |
+| **4** | the spear out before him | `IronGuard` 0-6.2 | the arena goes dark, water runs in along the deck from both sides | |
+| 10-31 | the water carries him to 2.35 to 3.1 m from the foe, if he is nearer or further | | two threads wind up the shaft, thicker until 50 | |
+| 24-55 | the spear lifted upright | `spear.skewer` .3-4.6 | | |
+| 56-75 | **thrown down and forward** | `spear.skewer` 4.7-7.4 | **60**: the dragon bursts off the spear | |
+| **64** | | | **the bite**: its head goes across the foe | 6 |
+| **76, 87, 98, 108, 117** | the spear swung up, and held up from 90 | `spear.vault` .8-6.2 | two coils and a half round the foe, near ones over it, far ones behind. They lift it 1.55 m by 122 | 5 x 3 |
+| 122-154 | whirls the spear over his head | `FinisherSpearImpale` 22.4-27.9 | the dragon climbs clear, turns over at about 3.9 m; the foe hangs at 1.95 m | |
+| 155-165 | slams it down | `FinisherSpearImpale` 28-29.8 | the dive: the head takes the foe down by the chest | |
+| **166** | **the crash** | `spear.crescentCleave` 6-10.9 | the body goes into the deck after the head. Two pairs of water talons, 2.15 and 1.45 m, two walls of foam rolling out, heavy drops. MIZUCHI. The world runs again | 16 |
+| 190-251 | stands up into his stance | from 230 `Idle` 0-1.6 | the flood drains in .8 s from 190 | |
+
+Damage 6 + 5 x 3 + 16 = **37**. If the foe lives it is thrown 2.2 m/s away and 4.2 up.
+
+**Walls.** His place shrinks to the room behind him. With less than 1.4 m there, and more on the other side, the water carries him past the foe and he turns round. The coils may reach over the end of the stage: they are picture only.
+
+### What these three share
+
+- The third column of their tables is what stands in for a clip of their own, with its exposures: no set has `SilentMoon`, `HellSplitter` or `WaterDragon` yet, and one that gets them plays those instead.
+- The art opens the tint itself, before its first blow.
+- With reduced flashes the additive light is taken down and Onikiri's iron gets no hotter than red. The shapes stay.
+- The small blows (Shizuka's draw and cuts, Onikiri's heat, Mizuchi's coils) do not flash the foe white: it takes a short tint of the weapon instead, or five to eight of them would hide the effect on it.
+
+### Crimson Moon
+
+`CrimsonMoonArt`, 162 frames. The last draw is the one of his finisher (`FinisherBladeCut`, exposures 50 to 70), the cuts are `CrossCut` and the same draw, the blade goes home with `Noto`.
+
+| Frame | Kage | What is seen | Blow |
+| --- | --- | --- | --- |
+| 0-13 | low, his thumb on the guard | a hand's breadth of the steel is lit | |
+| **14** | slides in to 1.15 m from the foe, by frame 25 | | |
+| **27** | **the draw**, level | the first stroke: a crescent of red paint | 6 |
+| **44** | **the cut back up** | the second, rising | 7 |
+| 54-73 | the blade goes home, *click* at **68** | | |
+| 74-89 | he sinks and is still | the camera closes in | |
+| **90-95** | **the last draw** takes him 1.25 m past the foe | a low brush stroke under his feet | |
+| **96** | kneels behind it, the blade held out | **the full moon**, 1.95 m in radius, stands behind both, split along the cut. MOONFALL. The world runs again. The halves shear apart over 58 frames, their paint lets go in strokes, and embers climb | 17 |
+| 128-161 | the blade goes home, he stands up | | |
+
+**Walls:** with less than .75 m behind the foe he goes up to it and not past.
+
+### Thousand Swallows
+
+`ThousandSwallowsArt`, 165 frames, out of the twin blades' own blows.
+
+| Frame | Kage | What is seen | Blow |
+| --- | --- | --- | --- |
+| 0-28 | crouches, then raises both fangs | arcs jump from point to point, closer and closer; now and then one goes into the deck | |
+| **32, 41, 50, 59, 68, 77** | **six strikes**: gone three frames before each, and standing in the next place with it. Behind the foe; before it in the air; behind it in the air; above it; low before it; and 2 m past it | each time one bolt from where he was, through the foe, to where he is, and a torn shade of him that stays (not at the last: there he stands himself) | 3 each |
+| 84-103 | stands past the foe, his back to it | nothing moves. **99**: a hair of light up each fang | |
+| **104** | | **every shade strikes at once**, and over them a cross of two bolts nearly four metres long. RAIJIN. The world runs again | 12 |
+| 104-164 | lowers the fangs, stands | | |
+
+**Walls:** with less than .7 m behind the foe the strikes from there come from his own side.
 
 ## History: the rage arts of 2026-11-23
 
-Removed on 2026-12-22 (SAN-172). The arts below, their code and their effects are gone. The two of today are described above.
+Removed on 2026-12-22 (SAN-172). The arts below, their code and their effects are gone. Those of today are described above; they took their ideas and their words from these.
 
 Special + Down with full Rage, on the ground (ADR-0004). Every art except Thousand Shadows follows Crimson Moon's rules (ADR-0002): the world is held at scale 0 with Kage exempt from the first frame to the finisher, a cut-in band slides across with the art's name and kanji, the arena takes the art's deep colour (`Hud.ArtGrade`), the camera closes in through the rig's override, every blow is unblockable and lands only on the foe the art started on (the floor arts' blows also catch foes standing in them), and **the finisher's word is slammed onto the screen** (`Hud.ArtStamp`: the word in the brush font, the kanji large behind it, the art's name under it). Bare hands and the heavy tachi keep Thousand Shadows. With no foe (the training bag) the press is spent and the art announced, as before.
 
@@ -198,11 +343,12 @@ What Back + Weapon did before stays for the legacy (unprofiled) AI only: the spe
 
 ## Not played yet
 
-**Nobody has played the work of 2026-12-25.** The project's tests ran on it for the first time on 2026-12-29. Try these first:
+**Nobody has played the work of 2026-12-25 and 2026-12-29.** It has been photographed in the game and tested. Try these first:
 
-- Both rage arts in a real fight: against a foe of the road, against a sub-boss that is open, and against one that is not.
+- Every rage art in a real fight: against a foe of the road, against a sub-boss that is open, and against one that is not.
+- The new keys: the rage art on I, the Special and the kunai on U.
 - A rage art that a new round or a story scene breaks off: the world has to run again, and nothing of the art may stay on the screen.
-- The six new moves of the two Legendary weapons by their presses ([combat-flow.md](combat-flow.md#2c-3-what-the-two-legendary-weapons-add-2026-12-25)).
+- The six moves of Yamigama and Iwakudaki by their presses ([combat-flow.md](combat-flow.md#2c-3-what-yamigama-and-iwakudaki-add-2026-12-25-and-the-rage-arts)).
 
 The commands, with the Editor closed:
 
@@ -210,10 +356,10 @@ The commands, with the Editor closed:
 $unity = 'C:\Program Files\Unity\Hub\Editor\6000.6.9f1\Editor\Unity.exe'
 # pictures of the game, one weapon at a time (fists mumei kagetsu tsubame shizuka onikiri mizuchi nichirin yamigama iwakudaki). They need a graphics card
 & $unity -batchmode -projectPath . -logFile Logs/mumei.log -executeMethod Kage.Tests.KageGallery.CommandLine -weapon mumei -what strips,hits,finisher -out Logs/kage-gallery | Out-Null
-& $unity -batchmode -projectPath . -logFile Logs/arts.log -executeMethod Kage.Tests.KageGallery.CommandLine -weapon yamigama,iwakudaki -what art -out Logs/kage-gallery | Out-Null
+& $unity -batchmode -projectPath . -logFile Logs/arts.log -executeMethod Kage.Tests.KageGallery.CommandLine -weapon nichirin,iwakudaki,yamigama,shizuka,onikiri,mizuchi,kagetsu,tsubame -what art -out Logs/kage-gallery | Out-Null
 # the tests
 python Tools/kage_test.py . "WeaponStyleTests|WeaponTierTests|WeaponDrawingTests|WeaponCounterTests|KageInkTests|InkBannerTests" weapons
-python Tools/kage_test.py . "FullRageTests|HudJsModelTests|WorldTimeScaleTests|KageArtsTests|WeaponFamilyTests" rage
+python Tools/kage_test.py . "RageArtTests|FullRageTests|HudJsModelTests|WorldTimeScaleTests|KageArtsTests|WeaponFamilyTests" rage
 python Tools/kage_test.py . "PacingTuningTests|MoveFrameDataTests|CombatFlowTests" shared      # what the new moves must not change
 ```
 

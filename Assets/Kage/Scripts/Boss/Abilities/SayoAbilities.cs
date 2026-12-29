@@ -75,7 +75,12 @@ namespace Kage
         public static string CueFor(string id, string beat) => CueFor(id) + "_" + beat;
 
         /// <summary>Steel on the mouth of the scabbard, wood on the spine of the sword, and the warning every boss has for what no guard stops.</summary>
-        static string SoundOf(string beat) => beat switch { Click => "tell_light", Tap => "def_bokken", Danger => "tell_danger", _ => null };
+        static string SoundOf(string beat) => beat switch
+        {
+            Click => "boss_sayo_tell_click", Tap => "boss_sayo_tell_tap", Danger => "tell_danger",
+            Draw => "boss_sayo_draw", Home => "boss_sayo_home",
+            _ => null,
+        };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
@@ -85,12 +90,12 @@ namespace Kage
                 RegisterCue(CueFor(id), id, null);
                 foreach (var beat in Beats) RegisterCue(CueFor(id, beat), id + ":" + beat, SoundOf(beat));
             }
-            EffectCues.Register(CueFor(LateMoon, Line), (Vector2 pos, in CueArgs args) =>
+            EffectCues.Register(CueFor(LateMoon, Line), "boss_sayo_line", (Vector2 pos, in CueArgs args) =>
             {
                 Vfx.I?.SayoMoveCue(LateMoon + ":" + Line, pos, args);
                 if (PlainLines) Hazard.PlayTelegraph(pos, Pale(args));
             });
-            EffectCues.Register(CueFor(LateMoon, Fall), (Vector2 pos, in CueArgs args) =>
+            EffectCues.Register(CueFor(LateMoon, Fall), "boss_sayo_fall", (Vector2 pos, in CueArgs args) =>
             {
                 Vfx.I?.SayoMoveCue(LateMoon + ":" + Fall, pos, args);
                 if (PlainLines) Hazard.PlayStrike(pos, Pale(args));
@@ -109,7 +114,9 @@ namespace Kage
         // ---------------------------------------------------------------------------------------------- how a move is written
         /// <summary>A move with its own cue on its first frame.</summary>
         internal static MoveDef New(string id, string name, int total) => new MoveDef(id, name, total).Cue(0, CueFor(id), sound: false);
-        internal static MoveDef Beat(this MoveDef m, int frame, string beat) => m.Cue(frame, CueFor(m.id, beat), sound: SoundOf(beat) != null);
+        internal static MoveDef Beat(this MoveDef m, int frame, string beat) => beat is Draw or Home
+            ? m.Accent(frame, CueFor(m.id, beat))
+            : m.Cue(frame, CueFor(m.id, beat), sound: SoundOf(beat) != null);
         /// <summary>The guard clicks open: <see cref="SayoMoves.Count"/> frames to the cut. The blade is out two frames before it lands.</summary>
         internal static MoveDef Clicks(this MoveDef m, int frame) => m.Beat(frame, Click).Beat(frame + SayoMoves.Count - 2, Draw);
         /// <summary>The scabbard is tapped on the spine of the sword: the same count.</summary>

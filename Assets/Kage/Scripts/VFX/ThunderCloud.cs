@@ -96,19 +96,21 @@ namespace Kage
         {
             var c = Near(x);
             if (c == null) c = Gather(x, width, form, power, null, owner, 0.7f);
-            if (playSfx) PlayStrikeSfx(owner, power);
+            if (playSfx) PlayStrikeSfx(owner, power, new Vector2(x, groundY));
             return c != null ? c.Strike(x) : new Vector2(x, groundY + 7.5f);
         }
 
         /// <summary>
-        /// The bolt's own thunder (the synthesised <c>boss_raikon_thunder_strike</c>: leader sizzle, crack, boom, rolling tail), louder and a little
+        /// The bolt's own thunder (the layered <c>boss_raikon_thunder_strike</c>: leader sizzle, crack, boom, rolling tail), louder and a little
         /// lower with the storm's power. Callers with their own bespoke bolt clip pass <c>playSfx: false</c> to <see cref="StrikeOver"/>.
         /// </summary>
-        internal static void PlayStrikeSfx(Fighter owner, int power)
+        internal static void PlayStrikeSfx(Fighter owner, int power, Vector2 at, string key = "boss_raikon_thunder_strike")
         {
             var audio = owner != null && owner.CombatAudio != null ? owner.CombatAudio : KageGame.I != null ? KageGame.I.Audio : null;
             int p = Mathf.Clamp(power, 0, 3);
-            audio?.Play("boss_raikon_thunder_strike", 0.68f + 0.10f * p, 1.04f - 0.04f * p);
+            // Overload has its own low register and five cracks spaced to match StormFall.
+            float pitch = key == "boss_raikon_overload" ? 1f : 1.04f - 0.04f * p;
+            audio?.PlayAt(at, key, intensity: 0.68f + 0.10f * p, pitch: pitch);
         }
 
         void Init(float x, float width, float form, int power, Transform follow, Fighter owner, float linger)

@@ -50,9 +50,10 @@ namespace Kage.Tests
         [TestCase("shizuka", 1100)]
         [TestCase("onikiri", 1400)]
         [TestCase("mizuchi", 1700)]
-        [TestCase("yamigama", 2600)]
+        [TestCase("yamigama", 2100)]       // Unity's own price: it is below the two legendary weapons
+        [TestCase("nichirin", 2600)]
         [TestCase("iwakudaki", 3200)]
-        public void Shop_weapons_are_bought_at_their_JS_prices(string id, int price)
+        public void Shop_weapons_are_bought_at_their_prices(string id, int price)
         {
             var s = Fresh();
             s.coins = price - 1;

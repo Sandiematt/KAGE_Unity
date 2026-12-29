@@ -169,6 +169,7 @@ namespace Kage
                     case GamepadButton.LeftTrigger: name = "LT"; break;
                     case GamepadButton.Select: name = "View"; break;
                     case GamepadButton.Start: name = "Start"; break;
+                    case GamepadButton.RightStick: name = "R3"; break;
                     default: name = b.ToString(); break;
                 }
                 if (!parts.Contains(name)) parts.Add(name);
@@ -189,6 +190,7 @@ namespace Kage
                 new[] { "Kick", Keys(GameAction.Kick) },
                 new[] { "Katana", Keys(GameAction.Weapon) },
                 new[] { "Shadow art", Keys(GameAction.Special) + "     kunai: ↓ + " + art },
+                new[] { "Rage art", Keys(GameAction.RageArt) + "     at a full Rage bar" },
                 new[] { "Guard", Keys(GameAction.Guard) + "     low: ↓ + guard" },
                 new[] { "Dash", Keys(GameAction.Dash) },
                 new[] { "Pause", "Esc  ·  P" },
@@ -208,6 +210,7 @@ namespace Kage
                 new[] { "Kick", Buttons(GameAction.Kick) },
                 new[] { "Katana", Buttons(GameAction.Weapon) },
                 new[] { "Shadow art", art + "     kunai: ↓ + " + art },
+                new[] { "Rage art", Buttons(GameAction.RageArt) + "     at a full Rage bar" },
                 new[] { "Guard", Buttons(GameAction.Guard) + "     low: ↓ + guard" },
                 new[] { "Dash", Buttons(GameAction.Dash) },
                 new[] { "Pause", "Start" },

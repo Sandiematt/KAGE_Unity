@@ -45,44 +45,49 @@ namespace Kage
         static void RegisterExpansionCues()
         {
             // tells
-            EffectCues.Register(SteelSayaCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(SayaMouth(a, p), 0.34f, OnScabbard(a.owner)));
+            EffectCues.Register(SteelSayaCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) =>
+            {
+                var mouth = SayaMouth(a, p);
+                RaikonAbilities.Sfx(mouth, a, "boss_raikon_saya");
+                V?.SteelGlint(mouth, 0.34f, OnScabbard(a.owner));
+            });
             EffectCues.Register(EyeCloudCue, "boss_raikon_tell_eye", PlayEyeCloud);
             // phase 1
             EffectCues.Register(BackstepDustCue, "boss_raikon_ground_scrape", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.BackstepDust(RaikonAnchors.Floor(a.owner, boot: SpritePoint.FootL), a.owner.facing, a.owner.Sprites != null); });
-            EffectCues.Register(DrawArcCue, "boss_raikon_swing", (Vector2 p, in CueArgs a) => PlayDrawArc(a, false));
-            EffectCues.Register(DrawArcReverseCue, "boss_raikon_swing", (Vector2 p, in CueArgs a) => PlayDrawArc(a, true));
+            EffectCues.Register(DrawArcCue, "boss_raikon_draw", (Vector2 p, in CueArgs a) => PlayDrawArc(a, false));
+            EffectCues.Register(DrawArcReverseCue, "boss_raikon_draw", (Vector2 p, in CueArgs a) => PlayDrawArc(a, true));
             EffectCues.Register(AirConeCue, "boss_raikon_air_shear", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.AirCone(Bone(a, B.HandF, p) + Vector2.right * a.owner.facing * (a.owner.Sprites == null ? .1f : 0f), a.owner.facing); });
             EffectCues.Register(RingSparkCue, "boss_raikon_spark", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.RingSpark(Bone(a, B.HandF, p), a.owner.facing); });
             EffectCues.Register(WindSplitCue, "boss_raikon_air_shear", PlayWindSplit);
-            EffectCues.Register(FeintSmearCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.FeintSmear(RaikonAnchors.BladeOn(a.owner, a.owner.moveFrame - 2, out _, out var tip) ? tip : a.owner.Pos + new Vector2(-a.owner.facing * 1.2f, 1.2f), a.owner.facing); });
+            EffectCues.Register(FeintSmearCue, "boss_raikon_air_shear", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.FeintSmear(RaikonAnchors.BladeOn(a.owner, a.owner.moveFrame - 2, out _, out var tip) ? tip : a.owner.Pos + new Vector2(-a.owner.facing * 1.2f, 1.2f), a.owner.facing); });
             EffectCues.Register(SkidCue, "boss_raikon_ground_scrape", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.Skid(RaikonAnchors.Floor(a.owner, boot: a.owner.moveFrame < 21 ? SpritePoint.FootR : SpritePoint.FootL), a.owner.facing); });
-            EffectCues.Register(NeedleCue, "boss_raikon_arc_slice", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.NeedleFlash(RaikonAnchors.Hilt(a.owner), RaikonAnchors.Blade(a.owner, 1f) - RaikonAnchors.Hilt(a.owner)); });
+            RegisterPhaseCue(NeedleCue, (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.NeedleFlash(RaikonAnchors.Hilt(a.owner), RaikonAnchors.Blade(a.owner, 1f) - RaikonAnchors.Hilt(a.owner)); });
             // phase 2
             EffectCues.Register(StaticCrossMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.StaticCrossMark(p + Vector2.up * StaticCrossHeight, p.y, a.seconds));
             EffectCues.Register(StaticCrossSnapCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => { V?.StaticCrossSnap(p + Vector2.up * StaticCrossHeight, p.y); });
             EffectCues.Register(VeeMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => { float f = Face(a); V?.VeeMark(p - Vector2.right * f * a.size.x * 0.5f, f, a.size.x, a.seconds); });
             EffectCues.Register(VeeStrikeCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => { float f = Face(a); V?.VeeStrike(p - Vector2.right * f * a.size.x * 0.5f, f, a.size.x); });
-            EffectCues.Register(RoosterCue, "boss_raikon_ground_scrape", PlayRooster);
+            EffectCues.Register(RoosterCue, "boss_raikon_drag", PlayRooster);
             EffectCues.Register(NeedleFanCue, "boss_raikon_arc_slice", (Vector2 p, in CueArgs a) => V?.NeedleFan(Tip(a, p, 1f), Face(a)));
             EffectCues.Register(GougeMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.SparkLineMark(p - Vector2.right * 0.45f, p + Vector2.right * 0.45f, a.seconds));
-            EffectCues.Register(GougePillarCue, "boss_raikon_slam_fissure", (Vector2 p, in CueArgs a) => { V?.GougePillar(p); });
+            EffectCues.Register(GougePillarCue, "boss_raikon_pillar", (Vector2 p, in CueArgs a) => { V?.GougePillar(p); });
             EffectCues.Register(AnchorFlightCue, "boss_raikon_tether", PlayAnchorFlight);
             EffectCues.Register(AnchorLandCue, "boss_raikon_anchor", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.AnchorLand(p, a.owner.Pos.y, Face(a)); });
             EffectCues.Register(AnchorArriveCue, "boss_raikon_blink", PlayAnchorArrive);
             EffectCues.Register(AnchorRecallCue, "boss_raikon_tether", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.AnchorRecall(StateOf(a.owner).anchorAt, Bone(a, B.HandF, p)); });
             EffectCues.Register(RadialSlashCue, "boss_raikon_arc_slice", (Vector2 p, in CueArgs a) => { V?.RadialSlash(p, RaikonAnchors.Point(a.owner, SpritePoint.Chest, p + Vector2.up), Face(a)); });
             EffectCues.Register(VacuumBladeCue, "boss_raikon_air_shear", (Vector2 p, in CueArgs a) => PlayCrescent(p, a, Vfx.CrescentKind.Vacuum, true));
-            EffectCues.Register(LowCrescentCue, "boss_raikon_air_shear", (Vector2 p, in CueArgs a) => PlayCrescent(p, a, Vfx.CrescentKind.Low, false));
-            EffectCues.Register(XCrescentCue, "boss_raikon_air_shear", (Vector2 p, in CueArgs a) => PlayCrescent(p, a, Vfx.CrescentKind.X, true));
+            EffectCues.Register(LowCrescentCue, "boss_raikon_gale_low", (Vector2 p, in CueArgs a) => PlayCrescent(p, a, Vfx.CrescentKind.Low, false));
+            EffectCues.Register(XCrescentCue, "boss_raikon_gale_cross", (Vector2 p, in CueArgs a) => PlayCrescent(p, a, Vfx.CrescentKind.X, true));
             EffectCues.Register(CrescentEndCue, "boss_raikon_arc_slice", (Vector2 p, in CueArgs a) => V?.CrescentEnd(p));
-            EffectCues.Register(ResidueCue, "boss_raikon_mark_static", PlayResidue);
+            EffectCues.Register(ResidueCue, "boss_raikon_residue", PlayResidue);
             // phase 3
             EffectCues.Register(HiltSlamCue, "boss_raikon_slam_fissure", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.HiltSlam(a.owner.Sprites != null ? RaikonAnchors.Floor(a.owner, true) : new Vector2(Tip(a, p, 1f).x, a.owner.Pos.y), a.owner.facing); });
             EffectCues.Register(CageCloudsCue, "boss_raikon_cloud_gather", PlayCageClouds);
             EffectCues.Register(CageCue, PlayCage);
             EffectCues.Register(CageSliceCue, "boss_raikon_arc_slice", PlayCageSlice);
             EffectCues.Register(CageShatterCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => { if (a.owner == null || V == null) return; V.BreakCage(); GameFeel.Shake(0.3f); });
-            EffectCues.Register(ZenithColumnCue, "boss_raikon_mantle", PlayZenithRise);
+            EffectCues.Register(ZenithColumnCue, "boss_raikon_zenith_rise", PlayZenithRise);
             EffectCues.Register(ZenithRingCue, "boss_raikon_cloud_gather", (Vector2 p, in CueArgs a) => RaikonZenithRing.Play(a.owner, ZenithRingSeconds));
             EffectCues.Register(MeteorCue, PlayMeteor);
             EffectCues.Register(DischargeCue, "boss_raikon_ground_wave", (Vector2 p, in CueArgs a) => { if (a.owner == null || V == null) return; V.DeckSurge(RaikonAnchors.Floor(a.owner), 4.2f, 0.62f, 0.34f); GameFeel.Shake(0.35f); });
@@ -234,7 +239,7 @@ namespace Kage
             int power = RaikonStorm.PowerOf(a.owner);
             var feet = CageFeet(a.owner);
             float c = StateOf(a.owner).cageCentre;
-            foreach (var _ in feet) ThunderCloud.PlayStrikeSfx(a.owner, power);
+            if (!a.muteSound) ThunderCloud.PlayStrikeSfx(a.owner, power, new Vector2(c, feet[0].y), "boss_raikon_cage");
             for (int side = -1; side <= 1; side += 2)
             {
                 var foot = feet[side > 0 ? 0 : 3];
@@ -287,7 +292,9 @@ namespace Kage
             var v = V;
             if (v == null || a.owner == null) return;
             var s = StateOf(a.owner);
-            ThunderCloud.StrikeOver(s.zenithX, s.zenithGround, RaikonStorm.PowerOf(a.owner), a.owner, 2.2f);
+            // Only the blade whistles on f34. The thunder belongs to the slam on f38.
+            ThunderCloud.StrikeOver(s.zenithX, s.zenithGround, RaikonStorm.PowerOf(a.owner), a.owner, 2.2f, playSfx: false);
+            RaikonAbilities.Sfx(new Vector2(s.zenithX, s.zenithGround), a, "boss_raikon_meteor");
             var f = a.owner;
             bool Falling() => f != null && f.IsAttacking && f.move == ZenithGuillotine && f.moveFrame <= 50 && (f.moveFrame < 36 || !f.Grounded);
             v.Meteor((out Vector2 at) => { bool on = Falling(); at = on ? RaikonAnchors.Blade(f, 1f) : default; return on; },

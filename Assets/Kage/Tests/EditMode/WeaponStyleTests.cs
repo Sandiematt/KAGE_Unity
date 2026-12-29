@@ -97,7 +97,7 @@ namespace Kage.Tests
         public void The_two_legendary_weapons_are_marked_and_no_other()
         {
             foreach (var s in WeaponStyles.All)
-                Assert.AreEqual(s.weaponId == "yamigama" || s.weaponId == "iwakudaki", s.legendary, s.weaponId);
+                Assert.AreEqual(s.weaponId == "nichirin" || s.weaponId == "iwakudaki", s.legendary, s.weaponId);
         }
 
         [Test]

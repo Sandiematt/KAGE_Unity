@@ -10,7 +10,7 @@ namespace Kage
     /// A fight action the player can bind (ADR-0004). Directions on a gamepad are the left stick and the d-pad. <see cref="Confirm"/> and
     /// <see cref="SkipScene"/> are the story scene's (SAN-135): Confirm (or an attack) finishes a line or moves to the next, Skip scene ends it.
     /// </summary>
-    public enum GameAction { Left, Right, Up, Down, Jump, Punch, Kick, Weapon, Special, Guard, Dash, Confirm, SkipScene, Interact }
+    public enum GameAction { Left, Right, Up, Down, Jump, Punch, Kick, Weapon, Special, Guard, Dash, Confirm, SkipScene, Interact, RageArt }
 
     /// <summary>Which kind of device a prompt shows the binding for.</summary>
     public enum InputDeviceKind { Keyboard, Gamepad }
@@ -21,8 +21,9 @@ namespace Kage
     /// gamepad also come from the left stick and the d-pad, which the input source reads as axes.
     /// <para>
     /// Keyboard: A/D or ←/→ move, W/↑/Space jump, S/↓ down, J (or Z) punch, K (or X) kick, L (or C) weapon,
-    /// I (or V) special, O (or B) guard, Shift dash.
-    /// Gamepad: stick or d-pad, X/□ punch, A/✕ kick, Y/△ weapon, B/○ special, RB/R1 or RT/R2 guard, LB/L1 or LT/L2 dash.
+    /// I rage art, U (or V) special, O (or B) guard, Shift dash.
+    /// Gamepad: stick or d-pad, X/□ punch, A/✕ kick, Y/△ weapon, B/○ special, right stick click (R3) rage art, RB/R1 or RT/R2 guard, LB/L1 or LT/L2 dash.
+    /// The rage art has a key of its own (I, by the owner's word, 2026-12-29), so the Special moved from I to its neighbour U.
     /// </para>
     /// </summary>
     public static class KeyBindings
@@ -37,7 +38,8 @@ namespace Kage
             [GameAction.Punch] = new[] { Key.J, Key.Z },
             [GameAction.Kick] = new[] { Key.K, Key.X },
             [GameAction.Weapon] = new[] { Key.L, Key.C },
-            [GameAction.Special] = new[] { Key.I, Key.V },
+            [GameAction.Special] = new[] { Key.U, Key.V },
+            [GameAction.RageArt] = new[] { Key.I },
             [GameAction.Guard] = new[] { Key.O, Key.B },
             [GameAction.Dash] = new[] { Key.LeftShift, Key.RightShift },
             [GameAction.Confirm] = new[] { Key.Enter, Key.Space, Key.NumpadEnter },
@@ -56,6 +58,7 @@ namespace Kage
             [GameAction.Kick] = new[] { GamepadButton.South },
             [GameAction.Weapon] = new[] { GamepadButton.North },
             [GameAction.Special] = new[] { GamepadButton.East },
+            [GameAction.RageArt] = new[] { GamepadButton.RightStick },
             [GameAction.Guard] = new[] { GamepadButton.RightShoulder, GamepadButton.RightTrigger },
             [GameAction.Dash] = new[] { GamepadButton.LeftShoulder, GamepadButton.LeftTrigger },
             [GameAction.Confirm] = new[] { GamepadButton.South },
@@ -128,6 +131,7 @@ namespace Kage
             GamepadButton.RightShoulder => "RB / R1", GamepadButton.RightTrigger => "RT / R2",
             GamepadButton.LeftShoulder => "LB / L1", GamepadButton.LeftTrigger => "LT / L2",
             GamepadButton.Select => "View / Share",
+            GamepadButton.RightStick => "R3",
             GamepadButton.DpadLeft => "←", GamepadButton.DpadRight => "→", GamepadButton.DpadUp => "↑", GamepadButton.DpadDown => "↓",
             _ => b.ToString(),
         };

@@ -35,7 +35,7 @@ namespace Kage.Tests
             var v = View(MidGame(), ArmoryTab.Weapons);
             // the owner's tiers (docs/weapon-styles.md): one common, rare, epic, then the two legendary weapons last
             CollectionAssert.AreEqual(
-                new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki" },
+                new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "yamigama", "nichirin", "iwakudaki" },
                 v.Tiles.Select(t => t.Id).ToArray());
         }
 

@@ -143,7 +143,8 @@ namespace Kage
         /// <item><b>Movement</b>: jumps, landings, heavy steps, skids, a body settling after a fall.</item>
         /// <item><b>Hud</b> / <b>Ui</b> / <b>Ambient</b>: <c>hud_</c> (but the rage arts' screen crack and shatter), <c>ui_</c>, <c>amb_</c>,
         /// and a boss's phase change.</item>
-        /// <item><b>Attack</b>: everything else in the fight: swings, hits, guards, throws, counters, Raikon's lightning.</item>
+        /// <item><b>Swing</b>: the air and blade passes that duck behind parries.</item>
+        /// <item><b>Attack</b>: hits, guards, throws, counters and Raikon's lightning.</item>
         /// </list>
         /// </summary>
         public static SfxCategory CategoryOf(string key)
@@ -159,8 +160,11 @@ namespace Kage
                 case "def_perfect_dodge": case "wpn_tsubame_dash_cancel": case "kind_whoosh": case "kind_timeslice":
                     return SfxCategory.Dodge;
                 case "move_jump": case "move_air_jump": case "move_land_light": case "move_land_heavy": case "move_heavy_step":
-                case "move_skid": case "body_down": case "kind_land":
+                case "move_skid": case "body_down": case "kind_land": case "boss_raikon_ground_scrape":
                     return SfxCategory.Movement;
+                case "boss_raikon_swing": case "boss_raikon_draw": case "boss_raikon_air_shear":
+                case "boss_raikon_needle": case "boss_raikon_meteor":
+                    return SfxCategory.Swing;
                 case "hud_screen_crack": case "hud_screen_shatter":
                     return SfxCategory.Attack;
                 case "boss_phase_shift": case "kind_gong":
@@ -201,6 +205,14 @@ namespace Kage
             new KeyTrim { key = "off_crit_accent", trim = 0.75f },
             new KeyTrim { key = "boss_raikon_spark", trim = 0.6f },
             new KeyTrim { key = "boss_raikon_swing", trim = 0.85f },         // under the hit it leads into
+            new KeyTrim { key = "boss_raikon_saya", trim = 0.65f },
+            new KeyTrim { key = "boss_raikon_ignite", trim = 0.72f },
+            new KeyTrim { key = "boss_raikon_drag", trim = 0.74f },
+            new KeyTrim { key = "boss_raikon_pillar", trim = 0.72f },
+            new KeyTrim { key = "boss_raikon_residue", trim = 0.78f },
+            new KeyTrim { key = "boss_raikon_tell_steel", trim = 0.74f },
+            new KeyTrim { key = "boss_raikon_tell_eye", trim = 0.90f },
+            new KeyTrim { key = "boss_raikon_tell_aura", trim = 0.73f },
             // Quiet tells and repeated textures precede the broader boss trims (first match wins).
             new KeyTrim { key = "boss_*_tell_*", trim = 0.64f },
             new KeyTrim { key = "boss_*_charge_*", trim = 0.55f },
@@ -220,6 +232,7 @@ namespace Kage
             new KeyTrim { key = "wpn_shizuka_saya_click", trim = 0.75f },
             new KeyTrim { key = "wpn_shizuka_silent_cut_small", trim = 0.75f },
             new KeyTrim { key = "art_earth_rise", trim = 0.8f },
+            new KeyTrim { key = "art_cutin_freeze", trim = .28f },         // leave the first material of each art audible
             // the HUD's and menus' own balance
             new KeyTrim { key = "hud_wave_start", trim = 0.75f },
             new KeyTrim { key = "hud_wave_clear", trim = 0.8f },

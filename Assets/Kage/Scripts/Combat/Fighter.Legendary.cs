@@ -5,7 +5,8 @@ namespace Kage
     public partial class Fighter
     {
         bool LegendaryArmed => Style?.legendary == true && !SwordBroken;
-        bool ReaperBlade => WeaponId == "yamigama";
+        /// <summary>The Yari: quick and even, so its holds are shorter than the hammer's. Its shapes are its own (NichirinFx); what is here stands in where they are not.</summary>
+        bool SunBlade => WeaponId == "nichirin";
         bool _legendaryChainEnd;
 
         bool FinishingWindow(HitWindow w) =>
@@ -20,8 +21,8 @@ namespace Kage
         int LegendaryHold(HitWindow w, bool crit)
         {
             if (!w.sword || !LegendaryArmed) return 0;
-            if (FinishingWindow(w)) return ReaperBlade ? 3 : 4;
-            if (crit || LegendaryHeavy(w)) return ReaperBlade ? 1 : 2;
+            if (FinishingWindow(w)) return SunBlade ? 3 : 4;
+            if (crit || LegendaryHeavy(w)) return SunBlade ? 1 : 2;
             return 0;
         }
 
@@ -33,15 +34,10 @@ namespace Kage
             Vector2 at = ActiveWeaponTipWorld(w);
             Vector2 dir = new Vector2(facing, w.strikeVector switch {
                 StrikeVector.Upward => 1f, StrikeVector.HighOverhead => -1f, _ => 0.08f }).normalized;
-            if (ReaperBlade)
+            if (SunBlade)
             {
-                var l = WeaponLook.Reaper;
-                if (w.chainWhip)
-                    Vfx.I.EclipseSeal(at, 0.42f * size, facing, 0.21f, 2);
-                else
-                    Vfx.I.ScytheCrescent(at - dir * size * 0.42f, Vector2.SignedAngle(Vector2.right, dir * facing),
-                        size * 0.67f, facing, l.col, l.hot, l.deep);
-                if (LegendaryHeavy(w) || final) Vfx.I.Ghost(rig, l.col.WithA(0.26f), 0.19f, -dir * 0.13f);
+                Vfx.I.Star(at, 0.3f * size, WeaponLook.Sun.hot, WeaponLook.Sun.col);
+                if (LegendaryHeavy(w) || final) Vfx.I.Ghost(rig, WeaponLook.Sun.col.WithA(0.24f), 0.17f, -dir * 0.1f);
             }
             else
             {
@@ -54,12 +50,10 @@ namespace Kage
         {
             bool final = FinishingWindow(info.w);
             float size = final ? 1.18f : info.crit ? 1f : LegendaryHeavy(info.w) ? 0.92f : 0.48f;
-            if (ReaperBlade)
+            if (SunBlade)
             {
-                Vfx.I?.EclipseSeal(info.contact, size * 0.71f, facing, final ? 0.46f : 0.29f);
-                if (final || info.crit)
-                    Vfx.I?.ArtLine(info.contact - dir * size, info.contact + dir * size,
-                        WeaponLook.Reaper.col, WeaponLook.Reaper.hot, 0.28f, 0.045f);
+                var sun = WeaponLook.Sun;
+                Vfx.I?.HitBurst(info.contact, dir, final || info.crit || LegendaryHeavy(info.w) ? 1.35f : 0.92f, true, sun.col, sun.hot, sun.deep, final || LegendaryHeavy(info.w));
             }
             else
             {
@@ -72,10 +66,10 @@ namespace Kage
         /// <param name="drawn">His weapon has drawn the clash itself (<see cref="WeaponFx.Parry"/>): only the sound is left.</param>
         void LegendaryParry(Vector2 at, Vector2 dir, bool drawn)
         {
-            if (ReaperBlade)
+            if (SunBlade)
             {
-                if (!drawn) Vfx.I?.EclipseSeal(at, LastParryPerfect ? 0.68f : 0.44f, -facing, 0.28f);
-                CombatAudio?.Play("art_requiem_chains", 0.58f, 1.24f);
+                if (!drawn) Vfx.I?.Star(at, LastParryPerfect ? 0.62f : 0.42f, WeaponLook.Sun.hot, WeaponLook.Sun.col);
+                CombatAudio?.Play("wpn_nichirin_hit_light", 0.5f, 1.3f);
             }
             else
             {

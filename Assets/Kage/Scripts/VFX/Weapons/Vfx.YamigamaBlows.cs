@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// The reaper chain in a fight: swings, casts, hits, the hook and its reap, the parry, and the new moves of docs/legendary-arts.md.
+    /// The reaper chain in a fight: swings, casts, hits, the hook and its reap, the parry, and the new moves of docs/yamigama-moves.md.
     /// <see cref="YamigamaFx"/> calls them. Swings and casts run on the fighter's own time, so a hit-stop holds them; contacts run on real time.
     /// </summary>
     public partial class Vfx
@@ -174,7 +174,7 @@ namespace Kage
         /// His blow lands: two frames of light along the cut, then the same place turned to black, and hooks that shut on it. No star and no ring: an
         /// eclipse.
         /// </summary>
-        internal ReaperContact ReaperHit(Vector2 at, Vector2 dir, float size, int hooks, int prism, float side, int seed)
+        internal ReaperContact ReaperHit(Vector2 at, Vector2 dir, float size, int hooks, float side, int seed)
         {
             var contact = new ReaperContact();
             bool heavy = size > .6f;
@@ -184,7 +184,6 @@ namespace Kage
             {
                 float f = ink.f;
                 if (f < 2f) Reap.Slit(ink, at, dir, size * (heavy ? 1f : .85f) * (f < 1f ? 1.15f : 1f), size * (f < 1f ? .13f : .17f));
-                Reap.PrismFall(ink, at, f - 2f, prism, size * 1.15f, seed, life + 3f);
                 if (contact.quiet) return;
                 if (f >= 2f)
                 {
@@ -242,7 +241,7 @@ namespace Kage
         /// REAP: the right half of the sign comes home, for a few frames the black sun is whole, and it goes out inwards while the foe is hauled along
         /// <paramref name="pull"/>.
         /// </summary>
-        internal void ReaperClose(Vector2 at, Vector2 pull, int prism, int seed)
+        internal void ReaperClose(Vector2 at, Vector2 pull, int seed)
         {
             const float R = .25f, Meets = 3f, Life = 20f;
             float side = pull.x <= 0f ? 1f : -1f;           // the other half comes from beyond the foe
@@ -258,7 +257,6 @@ namespace Kage
                 }
                 float g = f - Meets, u = g / Life;
                 if (g < 2f) Reap.Slit(ink, at, KMath.Dir(78f), R * 3.1f, R * (g < 1f ? .34f : .24f), 66);
-                Reap.PrismFall(ink, at, g - 1f, prism, .75f, seed, 24f);
                 if (u >= 1f) return;
                 if (g >= 1f)
                 {

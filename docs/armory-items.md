@@ -29,6 +29,8 @@ Pictures of the game show the tabs as described, and him in his gear ([review pi
 
 ## Weapons
 
+In the order of the Armory: by tier, and inside a tier by price. Yari and Yamigama changed places on 2026-12-29 (`GameRules.WeaponTiers`, `WeaponPrices`).
+
 | Item | Where from | Family | Class | Armory |
 | --- | --- | --- | --- | --- |
 | Mumei | starter (Unity's own row, 2026-11-23) | katana, common | (a) | listed |
@@ -37,8 +39,8 @@ Pictures of the game show the tabs as described, and him in his gear ([review pi
 | Shizuka | shop 1100 | katana, epic | (a) | listed |
 | Onikiri | shop 1400 | cleaver, epic | (a) | listed |
 | Mizuchi | shop 1700 | spear, epic | (a) | listed |
-| Yari | shop 2100 | glaive, epic | (a) | listed |
-| Yamigama | shop 2600 | chain sickle, legendary | (a) | listed |
+| Yamigama | shop 2100 (the JS table says 2600) | chain sickle, epic | (a) | listed |
+| Yari | shop 2600 (Unity's own row) | glaive, legendary | (a) | listed |
 | Iwakudaki | shop 3200 | hammer (its own style and smash string over the cleaver set), legendary | (a) | listed |
 | Raikō no Tachi | Act I boss (Raikon) | heavy tachi | (b) withheld | removed: Raikon no longer grants it (owner, 2026-11-23) |
 | Shinsen | boss weapon, "Defeat Akari" (later act) | katana | (b) | removed |

@@ -67,6 +67,14 @@ namespace Kage
 
         protected override void Frame(int f)
         {
+            // what the cues make is the art's own, so that a cut takes all of it along
+            V?.Making(this);
+            try { Beat(f); }
+            finally { V?.Making(null); }
+        }
+
+        void Beat(int f)
+        {
             if (f < Leap) Lift(f);
             else if (f < Slam) Fly(f);
             else if (f < Second) Between(f);
@@ -83,8 +91,10 @@ namespace Kage
                 Vector2 head = OnDeck(Kage.Pos.x + Facing * HeadReach);
                 Kage.EarthCue(WakeCue, head, 1f);
                 GameFeel.Shake(0.2f);
-                Sound("art_earth_rise", SfxKind.Thud, 0.8f, 0.8f);
+                Sound("art_earth_thud", SfxKind.Thud, .78f);
             }
+            if (f == LiftFrom) Sound("art_earth_rise", SfxKind.Thud, .64f);
+            if (f == LiftFrom) Sound("art_earth_strain", SfxKind.Whoosh, .68f);
             if (f == LiftFrom) Camera(1.6f, Kage.Pos.x + Facing * 0.3f, 1.25f, 0.6f);
             if (f > LiftFrom && f < Held && f % 6 == 0) GameFeel.Shake(Mathf.Lerp(0.03f, 0.12f, Mathf.InverseLerp(LiftFrom, Held, f)));
             for (int i = 0; i < Slabs.Length; i++)
@@ -97,7 +107,7 @@ namespace Kage
                     Vector2 deck = OnDeck(at);
                     Kage.EarthCue(SlabCue, deck, width, (Slam - f) / 60f);
                 }
-                Sound("art_earth_rise", SfxKind.Thud, 0.45f + 0.12f * i, 1.15f - 0.08f * i);
+                Sound("art_earth_slab", SfxKind.Thud, .45f + .1f * i, 1.18f - .08f * i);
             }
             if (f == Crouch) Camera(2.9f, Middle, 1.9f, 1.6f);
         }
@@ -117,11 +127,13 @@ namespace Kage
                 Vector2 feet = OnDeck(Kage.Pos.x);
                 Move(Mathf.Lerp(Kage.Pos.x, _lands, 0.7f), LeapHeight, Top - Leap, ease: Ease.OutQuad);
                 Kage.EarthCue(LeapCue, feet, 1f);
+                Sound("art_earth_leap", SfxKind.Thud, .78f);
                 GameFeel.Shake(0.14f);
             }
             if (f == Top) Bind();                                     // a foe caught in the air is on its feet by now
             if (f == Plunge)
             {
+                Sound("art_earth_plunge", SfxKind.Whoosh, .75f);
                 Face(_way);
                 Move(_lands, 0f, Down - Plunge, ease: Ease.InQuad);
                 Camera(2.45f, _slam.x, pace: 3f);
@@ -135,6 +147,8 @@ namespace Kage
             for (int i = 0; i < Waves.Length; i++) if (f == Waves[i]) SendWave(f, WaveReach[i], i);
             for (int i = _running.Count - 1; i >= 0; i--) RunWave(f, i);
             if (f == Waves[0]) Camera(2.9f, _slam.x, pace: 1.6f);
+            if (f == Wrench) Sound("art_earth_wrench", SfxKind.Grab, .69f);
+            if (f == Whirl) Sound("art_earth_whirl", SfxKind.Whoosh, .75f);
             if (f == Whirl) Camera(2.3f, Middle, pace: 1.4f);
             if (f == Raised) Camera(1.95f, Middle, 1.35f, 2.2f);
         }
@@ -148,8 +162,8 @@ namespace Kage
             GameFeel.Punch(0.14f);
             GameFeel.Kick(Vector2.down, 0.15f);
             GameFeel.Flash(Look.hot.WithA(0.18f), 0.1f);
-            Sound("art_earth_smash", SfxKind.Thud, 1f, 0.8f);
-            Sound("hud_screen_crack", SfxKind.HitHeavy);
+            Sound("art_earth_smash", SfxKind.Thud, .75f, .8f);
+            Sound("hud_screen_crack", SfxKind.HitHeavy, .65f);
         }
 
         // ---- a wave: its front runs along the deck both ways and strikes whoever it passes, once ----
@@ -158,7 +172,7 @@ namespace Kage
             _running.Add((f, reach));
             Kage.EarthCue(WaveCue, _slam, reach);
             GameFeel.Shake(0.24f);
-            Sound("art_earth_wave", SfxKind.Thud, 0.7f + 0.15f * index, 0.95f - 0.1f * index);
+            Sound("art_earth_wave", SfxKind.Thud, .55f + .12f * index, .95f - .1f * index);
         }
 
         void RunWave(int f, int index)
@@ -186,19 +200,22 @@ namespace Kage
             Vector2 at = Chest;
             GameFeel.ImpactFrame(Look.deep.WithA(0.72f), 2f / 60f);
             Camera(3.1f, _slam.x, pace: 6f);
-            Sound("art_earth_smash", SfxKind.Thud, 1f, 0.66f);
+            Sound("art_earth_smash", SfxKind.Thud, .85f, .66f);
+            Sound("art_earth_columns", SfxKind.Shatter, .66f);
+            Sound("art_earth_depth", SfxKind.Thud, .72f);
             bool killed = Finish(14, new Vector2(2.6f, 6.4f), at, hitstop: 11, slow: 0.32f, slowSeconds: 0.5f, shake: 0.85f, punch: 0.16f);
             // the world runs again: everybody else on the deck reels for as long as he stands over his work
             BlowAround(_slam.x, WholeStage, 12, new Vector2(1.2f, 0f), stun: 84);
             if (!killed) return;
             Shatter(at);
-            Sound("hud_screen_shatter", SfxKind.HitHeavy);
+            Sound("hud_screen_shatter", SfxKind.HitHeavy, .65f);
         }
 
         protected override void End(bool cut)
         {
             _running.Clear();
             Kage.EarthCue(ClearCue, OnDeck(Kage.Pos.x), cut ? 1f : 0f);
+            if (cut) V?.LetGo(this, 8f / 60f);
         }
 
         static Vector2 OnDeck(float x) => new(x, 0f);

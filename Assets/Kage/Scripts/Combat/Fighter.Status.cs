@@ -139,7 +139,7 @@ namespace Kage
                 _bindPrompted = true;
                 KageGame.I?.Hud?.Float(Pos + Vector2.up * 2.3f, "SPECIAL: BREAK THE LOTUS", new Color(1f, 0.62f, 0.8f), 0.9f);
             }
-            if (rage && inp.x)
+            if (rage && (inp.x || inp.rage))
             {
                 meter = 0f;
                 ReleaseBind(BindEnd.Broken);
@@ -170,6 +170,7 @@ namespace Kage
         internal void PushFromPetalRain(Fighter caster)
         {
             _presses.Clear();
+            _rageBuf = 99;
             if (state is FState.KO or FState.Down or FState.Launched or FState.Thrown or FState.Ultimate or FState.Intro or FState.Victory) return;
             float away = Pos.x == caster.Pos.x ? caster.facing : Mathf.Sign(Pos.x - caster.Pos.x);
             Stagger(24);
@@ -179,9 +180,9 @@ namespace Kage
         void PetalRainTick(ref FrameInput inp)
         {
             if (opponent == null || !opponent.CastingPetalRain) return;
-            // A press during the rain must never queue a kunai, a riposte or a combo for the opening.
+            // A press during the rain must never queue a kunai, a rage art, a riposte or a combo for the opening.
             // Movement, evasion and guard remain available.
-            inp.p = inp.k = inp.s = inp.x = false;
+            inp.p = inp.k = inp.s = inp.x = inp.rage = false;
             inp.ability = 0;
         }
 

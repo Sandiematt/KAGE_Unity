@@ -46,6 +46,10 @@ One temperature runs through all of it (`OnikiriCool`): white, core, red, crimso
 - **Footfall, landing**: thud and red sparks; a hard landing cracks the deck.
 - **Finisher** (his hands and boots): every blow opens the same wound a little further. The last lets out what has gathered: the widest crack, three tusks.
 
+## Hell Splitter, the rage art
+
+Beats and frames: [weapon-styles.md](../weapon-styles.md#hell-splitter). Code: `HellSplitterArt`, `Vfx.OnikiriArt.cs`. The light comes from under the deck (`HellSplitterTint`). The slab is his swing's own, grown to 2.55 m; it lies in the deck through the hit-stop and breaks into 14 blocks. The columns are stacked blocks that crust over from white to charcoal and fall apart, never flames.
+
 ## What it must never look like
 
 A cloud of fire round him. A thin arc. A clean ring. Smoke. Fire that only grows and fades. Sparks in every direction. Anything that floats up, but the tusks. A tusk from a blow that missed.

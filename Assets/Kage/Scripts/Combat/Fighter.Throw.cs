@@ -25,6 +25,7 @@ namespace Kage
             SetState(FState.Idle);
             v._inp = default;
             v._presses.Clear();
+            v._rageBuf = 99;
             v._techInput = false;
             Vector2 push = Vector2.right * (away * FairT.techPush);
             rb.linearVelocity = -push;

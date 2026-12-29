@@ -1,6 +1,8 @@
-# The two Legendary weapons: new moves and rage arts
+# The two Legendary weapons: moves and rage arts
 
-The move sheet for Yamigama and Iwakudaki. The moves (tickets 42 and 45), the drawings (41 and 44) and the effects (43 and 46) are all made to these tables. The code holds the same numbers as constants, so an effect asks the constant and not the table.
+The move sheet for Yari (`nichirin`) and Iwakudaki. The moves, the drawings and the effects are all made to these tables. The code holds the same numbers as constants, so an effect asks the constant and not the table.
+
+Since 2026-12-29 these two are the Legendary weapons: the Yari took the place of Yamigama, whose sheet is in [yamigama-moves.md](yamigama-moves.md). The rage arts of the Epic and the Rare weapons are in [weapon-styles.md](weapon-styles.md#the-rage-arts).
 
 How to read them:
 
@@ -9,127 +11,48 @@ How to read them:
 - **Lands at** is metres ahead of his feet and up from them. It is the aim: once the drawing is there, the drawn point counts and the move's chain keys follow it.
 - Damage is the move's own number, before the weapon's level.
 
-## Yamigama
+## Yari
 
-`Assets/Kage/Scripts/Combat/Styles/YamigamaMoves.cs`: the chain sickle's family with three moves of its own. Kasane and the Order's chainthrower fight with the family and get none of them. The **hook mark** (docs/weapon-styles.md) comes on top of the damage below: a blade blow marks the foe for 90 frames, the next one spends the mark for 1.4 times the damage and drags the foe in.
+Its moves are the glaive's own ([weapon-styles.md](weapon-styles.md#the-six-weapons)); this is its rage art, on the Rage Art button at a full bar.
 
-### The presses
+`Assets/Kage/Scripts/Combat/RageArts/HeavenlyWheelArt.cs` holds the beats as constants. The effects (`Vfx.NichirinArt.cs`, `Vfx.NichirinArtSlam.cs`) and the scene (`HeavenlyWheelScene.cs`) read the same ones.
 
-| Press | Move | Comes instead of |
-| --- | --- | --- |
-| **Up + Weapon in the air** | Reaper's Lasso `chain.lasso` | Moon Hook, while Up is still held. Weapon alone in the air is Moon Hook as before |
-| **Punch after the Iron Whip Lash** (S, S, P, or Forward + S, P) | Tether Wheel `chain.tether` | nothing: the lash had no Punch link |
-| **Special while the foe carries his hook mark**, 15 Rage | Shadow Reap `chain.shadowReap` | nothing from a stand. After a landed blow Special went into the Iron Whip Lash; it still does with no mark on the foe, or under 15 Rage |
-| Special + Down, full Rage | Reaper's Requiem `ReaperRequiem` | the kunai |
+**`HeavenlyWheel`** (天輪 on the band, TENRIN), 360 frames, 6 s. The clip's contract is 90 exposures of four frames each. **It is not drawn yet** (the motion library that `Tools/kage_combat/render.py` reads, `D:/SETUP's/kage_2`, was not on the PC on 2026-12-29): he plays the stand-ins in the last column, cut from approved clips of his Yari set. A set that gets a clip of this name plays that instead.
 
-A technique whose clip his drawings lack is not offered: the press does what it did before. The rage art then plays in the clips he has.
-
-Shadow Reap comes off the hook mark and not off the perfect parry: the mark is this weapon's own trait, it shows on the foe, and an answer to a parry is what the Iai Counter is.
-
-### Reaper's Lasso, `chain.lasso`
-
-He hangs in the air, whirls the weight over his head in two full turns and throws it down over the foe. The second turn is a blow of its own, so the windup is no gift to a foe in the air beside him.
-
-| Frames | Exposures | What happens |
-| --- | --- | --- |
-| 0-13 | 0-3 | the left fist goes up over his head, the first turn, slow and wide. From frame 4 he no longer falls |
-| **14-20** | **4-5** | the second turn, twice as fast: blow 1, the ring |
-| 21-23 | 6 | the weight runs out behind his head, the whole body arched back |
-| **24-29** | **7-8** | the cast, down and ahead, the chain a dead straight line by the first of them: blow 2. He falls again from frame 30 |
-| 30-49 | 9-13 | the arm hauls the foe in, the chain comes home, his legs go down for the deck |
-
-14 exposures, 50 frames, strikes `[4, 7]`, cancel 11. In the air (`Air`): the game gives the height, and landing ends it, usually at frame 40 to 46. So its last pose has to run into the last two exposures of `Jump`.
-
-| Blow | Damage | Reaction | Lands at |
+| Frames | What | What the art does | Stand-in (exposures) |
 | --- | --- | --- | --- |
-| 1, the ring | 3, Overhead | stun 20, stays where it is. Marks | a level circle of 1 m round the left fist, about 1.8 up: whoever is in the air beside him, ahead (frame 14) or behind (from 17) |
-| 2, the cast | 7, Overhead | stun 34, dragged toward him at 5.4 m/s | 1.75 ahead, .1 up: from the top of a jump the chest of a standing foe |
+| 0-15 | he turns the glaive point down | the world is held, the name slides across | `FinisherYariPillar` 0-5 |
+| 16-47 | **planted** at f16, he kneels at the shaft | flames fan out along the deck; from f20 the disc takes fire, a spoke every second frame; two golden cords climb round him | the same, 5-8 |
+| 48-67 | torn out, and low, moving to 1.45 m from the wheel's middle | the cords run off upward | the same, 38-40; `nichirin.rise` 1-4 |
+| **68** | **the launch** | 6. The foe is thrown up and hangs 1.3 m off the deck. The scene opens. 3 spokes, rim 1.15 m, the first turn of the braid round the foe | `nichirin.rise` 4-6 |
+| 76-146 | four whole turns, 20, 16 and 14 frames long after the first | **a pass at f96, 116, 132 and 146**, 4 each: 5, 7, 9 and 11 spokes, rim 1.35 to 1.85 m; a dark strand shows how far the wheel still has to go, the wheel turns 60 degrees, another turn of the braid | `nichirin.wheel` 2-9, then 3-9 again and again |
+| **168** | **the zenith**: the glaive held up to the wheel | 3. All 12 spokes, white-hot, rim 2.05 m; one whole turn, the braid drawn tight, the camera out | `nichirin.reverse` 3-6 |
+| 196-215 | nothing moves | the wheel stops dead at f196. Silence | the same; `Crouch` |
+| 216-254 | the vault, 4.8 m up at f242, a breath over the wheel | camera out and up; the disc on the glaive burns with twelve spokes | `nichirin.fall` 1-5; `FinisherYariPillar` 62-67 |
+| 255-266 | the plunge | two cords stand up out of the disc, the way he came. f263: the point is in the hub. The foe and the wheel go down with it | `FinisherYariPillar` 67-68 |
+| **267** | **the slam**, the point in the deck where the hub was | 16, throws the foe; 12 and a throw for every other grounded foe within 3.4 m. TENRIN. The world runs again | the same, 5 |
+| 267-315 | he kneels at the shaft | the wheel stands on the deck as half a sun and burns away from f293; the pillar, 8 m; the deck split 5.4 m both ways, flames running out along it; two waves of the cord; a prism ring. The halos of the scene break and fall | the same, 5-8 |
+| 316-359 | he draws it out, his stance | | the same, 37-39; `Idle` |
 
-### Tether Wheel, `chain.tether`
+Total 6 + 4 x 4 + 3 + 16 = 41 before the weapon's own factor.
 
-The weight bites into the deck, he hauls himself along the chain off his feet, turns over once round the scythe in mid-air and comes down on the cut.
+**A kill**: the scene's sky falls to night and a black sun (1.7 m, 3.7 m up) stands behind the word with its corona. The pillar is gone earlier, after 44 real frames instead of 64. 58 real frames after the slam the sun bursts in twelve rays and beads of every hue, and embers rain out of it. The scene goes by the clock of the effects here (`Vfx.HeavenlyBurst`), so the two cannot part.
 
-| Frames | Exposures | What happens |
+**The wall.** The wheel's middle stands where the foe does, but never nearer than 1.7 m to an end of the stage: a foe nearer than that is carried in by the launch. He turns 1.45 m from it on his own side, and lands .6 m short of it, so he is always inside the stage and never changes sides.
+
+**Cut short**, the wheel, the cords and the slam's effects and every contact it made are gone within six frames (`Vfx.LetGo`). Reduced Flashing takes all additive light to 0.4.
+
+### Cues
+
+The art calls its effects directly and has no named cues.
+
+| Call | When | Place |
 | --- | --- | --- |
-| 0-11 | 0-3 | out of the lash: the chain is torn back over the shoulder and thrown down ahead |
-| **12-17** | **4-5** | the weight bites into the deck: blow 1, low. Dust and splinters at frame 12 |
-| 18-24 | 6-7 | the chain taut, he leans back against it and it gives him the pull |
-| 25-31 | 8-9 | off his feet, drawn in along the chain; the weight tears out of the deck at frame 30 |
-| **32-38** | **10-11** | the wheel goes over, the crescent outermost: blow 2 |
-| **39-45** | **12-13** | the wheel comes down, feet on the deck at frame 42, the cut through the foe into the deck: blow 3 |
-| 46-75 | 14-21 | held low over the blade for 8 frames, the blade pulled free, the chain home, his stance |
-
-22 exposures, 76 frames, strikes `[4, 10, 12]`, cancel 18. **The strip holds the height of the flight** (about .6 m); in the game he stays on the deck line and is carried **2.0 m** ahead, evenly, from frame 22 to frame 45 (exposures 7 to 13), and stands still before and after. So the bite stays where it is in the deck. Light blows don't stop him from frame 22 to 45, and his body goes up and over with the drawing, so a low blow passes under him from 27 to 39.
-
-| Blow | Damage | Reaction | Lands at |
-| --- | --- | --- | --- |
-| 1, the bite | 4, Low | stun 30, held where it stands: the hook in its foot | 2.1 ahead, 0 up |
-| 2, the wheel | 6, Mid | stun 24, lifted a hand's breadth | 1.25 ahead, .85 up at frame 32; from 35 on the crescent is behind him |
-| 3, the cut | 9, Overhead, heavy | knockdown, thrown 1.8 m/s away | over the top at frame 39 (.6 ahead, 1.8 up), into the deck 1.1 ahead at 42 |
-
-### Shadow Reap, `chain.shadowReap`
-
-He sinks into his own shadow and stands behind the foe with both arms wide. They close through it, the crescent from one side and the chain's weight from the other, and are torn open again.
-
-| Frames | Exposures | What happens |
-| --- | --- | --- |
-| 0-11 | 0-3 | he sinks into a crouch, low over his feet. A pool of ink opens under him at frame 6 and one behind the foe at frame 9 |
-| 12-17 | 4-5 | gone (the game hides him). At frame 15 he is put .95 m behind the foe, facing it |
-| 18-26 | 6-8 | he rises out of the ink, both arms going wide: the tell |
-| **27-32** | **9-10** | the arms cross in front of him: blow 1 |
-| 33-35 | 11 | held crossed |
-| **36-41** | **12-13** | torn open again, up and out: blow 2 |
-| 42-69 | 14-20 | both arms hang wide for 6 frames, the chain comes home, his stance |
-
-21 exposures, 70 frames, strikes `[9, 12]`, cancel 17. Drawn facing the foe from exposure 6 on; the game turns him round at frame 15. Untouchable from frame 4 to 20, and the bodies don't push each other from 8 to 26. With a wall at the foe's back and no room there he comes up on the side he left, as close.
-
-| Blow | Damage | Reaction | Lands at |
-| --- | --- | --- | --- |
-| 1, the cross | 6, Mid. It spends the mark: 8 | stun 26, dragged toward him | 1.2 ahead: the crescent from .95 up to the shins, the weight at 1.2 up |
-| 2, the tear | 10, Mid, heavy | knockdown, thrown away from him at 2.6 m/s and up | up through the chest and the head: 1.0 ahead, 1.65 up at frame 36, over his head by 41 |
-
-### What they are worth
-
-| | Damage | Frames | a second |
-| --- | --- | --- | --- |
-| The string S, S, S as it was (7, 6, 4 + 7), each cut off at its cancel frame but the last | 24, with its marks 29 | 66 | 22, with marks 26 |
-| S, S, then the Tether Wheel (7, 6, 4 + 6 + 9) | 32, with its marks 40 | 100 | 19, with marks 24 |
-| Reaper's Lasso (3 + 7) | 10, with its mark 13 | 50 | 12, with its mark 16. Moon Hook: 10 |
-| Shadow Reap (6 + 10) | 16, with the mark it needs 18 | 70 | 14, with the mark 15 |
-
-The wheel pays for its reach and its knockdown in time, the lasso brings the foe to his feet as he lands, and the Shadow Reap costs Rage.
-
-### Reaper's Requiem, `ReaperRequiem`
-
-闇鎌. Special + Down with a full Rage bar. `Assets/Kage/Scripts/Combat/RageArts/ReaperRequiemArt.cs`; the frames below are its constants. The word is **REQUIEM**.
-
-Drawn whole by one clip: **84 exposures of 4 frames each, 336 frames, 5.6 seconds**, exposure = frame / 4. Strikes `[22, 32, 38, 44, 61]`: the binding, the three commands, the guillotine. Hit-stop and slow motion come on top and are not counted.
-
-The strip stays on the spot and holds the height of the leap (about 1.6 m). The game moves him in x alone: while the dark opens it carries him to 2.0 m from the foe, standing still on it, and in the leap to .8 m.
-
-"Ahead" is from Kage toward the foe, "behind it" is beyond the foe.
-
-| Frame | Exposures | Kage | The clones and the scene | Blow |
-| --- | --- | --- | --- | --- |
-| 0-39 | 0-9 | lets the weight fall and draws the chain round himself, slow, his head bowed | **4**: the dark opens at his feet. **12-39**: it carries him to 2.0 m from the foe | |
-| 40-71 | 10-17 | the arms open from crossed to wide, his head comes up | pools of ink at **36, 44, 52**; out of each a clone rises in 20 frames: A 1.3 m behind the foe, B 1.0 m before it, C 2.3 m behind it. Eyes open last | |
-| 72-87 | 18-21 | the cast drawn back | the clones draw theirs back with him | |
-| **88** | 22-25 | **the binding cast**, the chain a straight line to the foe's chest: 2.0 ahead, 1.15 up | the scene opens like an eye. The clones' chains land at **94, 100, 106** | 4 |
-| 104-119 | 26-29 | leans back, both fists on the chain, and hauls it taut | all four chains tighten together at **112** | |
-| **128** | 30-35 | **first command**: the sickle hand lifts for 8 frames and falls | A goes through the foe from behind, level: a flat crescent stays in the air. A is ash at 140 | 5 |
-| **152** | 36-41 | **second command**: the hand is torn up | B goes through from the front, rising: a crescent up. Ash at 164 | 5 |
-| **176** | 42-47 | **third command**: the hand closes into a fist | C comes down on the foe from above: a crescent down. Ash at 188 | 5 |
-| 192-211 | 48-52 | lets the chain go and sinks into a crouch | the three crescents hang there and turn slowly about the foe | |
-| 212-243 | 53-60 | **the leap**, hanging at the top from 228 to 238 with both arms wide | **224**: the two giant scythes stand open to the left and the right of the foe, and wait | |
-| **244** | 61-62 | **the guillotine**: down with both arms crossing, on the deck at 248 | the scythes shut through the foe and cross in it; the crescents break. REQUIEM. The world runs again | 16 |
-| 252-295 | 63-73 | kneels, still, the arms crossed over the blade | ash falls. The scene closes like an eye, gone by **276** | |
-| 296-335 | 74-83 | winds the chain in and stands up into his stance | | |
-
-Damage 4 + 3 x 5 + 16 = **35**, as the old art's, unblockable, on the foe it started on. The blows before the guillotine never kill: they leave the foe at least 1 health. If the guillotine doesn't kill, the foe is thrown away from him (3.6 m/s, and up); if it does, the foe falls where it stands and the kill's prism burst goes with it.
-
-**Walls.** Kage's place, 2.0 m from the foe, shrinks to the room there is on his side. With less than 1.3 m, and more on the other side, the dark swallows him at frame 16 and gives him back beyond the foe at frame 24, turned round. A shadow with no room behind the foe rises on Kage's side of it.
-
-If the art is cut off (story, a phase change, the end of the round), clones, chains, crescents and scythes fall to ash within 8 frames.
+| `HeavenlyBegin` | f0: the wheel, cords, wake and light, which follow the art until its end | |
+| `HeavenlyFoot` | f16, f216 | under the point, under his feet |
+| `HeavenlyBlow` | f68, 96, 116, 132, 146 | the foe's chest |
+| `HeavenlySlam` | f267 | the deck under the hub |
+| `HeavenlyEnd` | the end of the art, or whatever breaks it off | |
 
 ## Iwakudaki
 
@@ -144,7 +67,7 @@ Written by 45 (moves and art), drawn by 44 (clips), painted by 46 (effects). Fra
 | Weapon, **held** | Tremor Drag `iwakudaki.tremorDrag` | the Crushing Overhead Smash goes over into it at its frame 10 if the button is still down; a tap is the smash as ever |
 | **Forward + Weapon** out of a run or a forward dash | Meteor Vault `iwakudaki.meteorVault` | Meteor Sunder out of a run; Iron Ram out of a dash with Forward held. Dash + Punch, and Dash + Weapon without Forward, stay the Iron Ram; standing or walking, Forward + Weapon stays Meteor Sunder |
 | Up + Weapon, and **Weapon again as the foe rises** | Piledriver `iwakudaki.piledriver` | nothing: only a landed Rising Anvil opens it, from its frame 18 to 30, while the foe is in the air |
-| Special + Down, full Rage | Earthsplitter `Earthsplitter` | the kunai |
+| Rage Art, full Rage | Earthsplitter `Earthsplitter` | nothing: it has a button of its own |
 
 ### The moves
 

@@ -305,7 +305,7 @@ namespace Kage
             float pref = PreferredRange;
 
             // Kage played by the AI: his rage art, as soon as it would take hold
-            if (self.RageArtReady && !opp.WouldTurnAside(self)) { Enqueue(1, 0, -1, Btn.X); _comboLeft = 0; return; }
+            if (self.RageArtReady && !opp.WouldTurnAside(self)) { Enqueue(1, 0, 0, Btn.None, rage: true); _comboLeft = 0; return; }
 
             if (HasBook(self))
             {

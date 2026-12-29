@@ -43,6 +43,10 @@ Core `#e6f9ff` (additive, a third to a half of the width) / body `#38c8ff` (alph
 
 Cuts and shades run on his own time and hold through a hit-stop. Their flicker, contacts, sparks and parries run on real time. A move broken off: everything it left is gone within 8 frames. `GameFeel.reduceFlash`: a dimmer core and no swell on the first two frames.
 
+## Thousand Swallows, the rage art
+
+Beats and frames: [weapon-styles.md](../weapon-styles.md#thousand-swallows). `ThousandSwallowsArt` has a storm of its own (`TsubameStorm`, the art's part of it in `Vfx.TsubameArt.cs`), so what it leaves goes with it. He never slides from place to place: he is gone, and the bolt stands from where he was through the foe to where he is. The shades of the six strikes are the one exception to the quarter of a second below: they stand, quite still, until all of them strike at once. The arena is dimmed behind it (`ThousandSwallowsTint`). No screen effect and no prism.
+
 ## What it must never look like
 
 - **Raikon's lightning**: thick, violet-red, from the sky. This is thin, cyan, and always starts at his hands or feet.

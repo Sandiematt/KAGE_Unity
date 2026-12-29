@@ -82,9 +82,9 @@ namespace Kage
         /// </summary>
         void HoldBackIfWaiting(ref FrameInput inp)
         {
-            if (ctx == null || !(inp.p || inp.k || inp.s || inp.x || inp.ability > 0)) return;
+            if (ctx == null || !(inp.p || inp.k || inp.s || inp.x || inp.rage || inp.ability > 0)) return;
             if (ctx.Engagement.TryAttack(this)) return;
-            inp.p = inp.k = inp.s = inp.x = false;
+            inp.p = inp.k = inp.s = inp.x = inp.rage = false;
             inp.ability = 0;                 // an ability is an attack (SAN-95)
         }
     }

@@ -16,7 +16,7 @@ namespace Kage
     /// legs fall after them until calves and heels lie on the deck. A bounce plays it on, so he does not wait for the last time he touches it.</item>
     /// <item><b>Knocked out</b>, his body is a loose ragdoll. He is drawn at its hips all the way, in the air and as it slides.</item>
     /// <item><b>Felled</b> by a finisher that does not throw him (<see cref="Fighter.Topples"/>), he goes over stiff on his heels where he stands:
-    /// the clip <see cref="SpriteClips.KnockOutLoser"/>, turned about his heels and not about his hips.</item>
+    /// the clip <see cref="SpriteClips.KnockOutLoser"/>, turned about his heels and not about his hips. Without that clip he drops as a ragdoll.</item>
     /// <item><b>From behind</b> he falls the way he is thrown too: the drawing whips round to the blow, and stays turned until he is up.</item>
     /// </list>
     /// </summary>
@@ -110,7 +110,7 @@ namespace Kage
                     if (!falling) Begin(false);
                     _landed = true;
                     break;
-                case FState.KO when !falling && _f.Topples:
+                case FState.KO when !falling && _f.Topples && HasTopple:
                     Begin(false);
                     _felled = true;
                     _stoodAt = _f.transform.position.x;
@@ -131,6 +131,9 @@ namespace Kage
             }
             _was = _f.state;
         }
+
+        /// <summary>His set has the drawing of it. Some foes of the road have none, and drop as after any other knock-out.</summary>
+        bool HasTopple => _f.Sprites?.Set is { } set && set.Clips.ContainsKey(SpriteClips.KnockOutLoser);
 
         void Begin(bool turned)
         {

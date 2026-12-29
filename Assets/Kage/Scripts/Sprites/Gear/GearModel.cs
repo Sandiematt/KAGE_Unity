@@ -66,18 +66,21 @@ namespace Kage
         }
 
         /// <summary>The armour with this id; null for one that is not drawn on the sprite Kage.</summary>
-        public static GearModel Armor(string id) => Get(ArmorFolder, id);
+        public static GearModel Armor(string id) => Get(ArmorFolder, id, warnIfMissing: Rules.JsTables.Armor(id)?.Tier != "trophy");
 
         /// <summary>The hairstyle or helmet with this id, or null.</summary>
         public static GearModel Head(string id) => Get(HeadFolder, id);
 
-        static GearModel Get(string folder, string id)
+        static GearModel Get(string folder, string id, bool warnIfMissing = true)
         {
             if (string.IsNullOrEmpty(id)) return null;
             string path = folder + id;
             if (Read.TryGetValue(path, out var model)) return model;
             var file = Resources.Load<TextAsset>(path);
-            if (file == null) Debug.LogWarning($"No gear file Resources/{path}.bytes: the sprite Kage goes without it.");
+            if (file == null)
+            {
+                if (warnIfMissing) Debug.LogWarning($"No gear file Resources/{path}.bytes: the sprite Kage goes without it.");
+            }
             else
             {
                 try { model = new GearModel(file.bytes, id); }

@@ -67,6 +67,7 @@ namespace Kage
         readonly List<MenuCommand> commands = new List<MenuCommand>();
         Vector2 lastMouse;
         bool loading, syncAfterLoad;
+        NavItem submittedButton;
         readonly StageSprites sprites = new();
 
         /// <summary>A world is being built under the held ink stroke: the screens and input wait for it.</summary>
@@ -204,7 +205,7 @@ namespace Kage
             if (coverBuilds && Application.isPlaying && wipe != null && (splash == null || !splash.Active) && shown.HasValue
                 && FlowLoads.NeedsWorldWork(Controller.Screen, Worlds()))
             {
-                StartCoroutine(BuildUnderStroke());
+                StartCoroutine(BuildUnderStroke(submittedButton));
                 return;
             }
             SyncNow(true);
@@ -231,30 +232,42 @@ namespace Kage
         }
 
         /// <summary>
-        /// A screen change with a world to build: the ink stroke slides over the old screen and holds, the world and the new screen are
-        /// built under it, and it slides off once the new screen has been drawn.
+        /// A screen change with a world to build: when sprite sets still need reading from disk, a loading circle spins in the
+        /// clicked button while they prefetch so the click responds at once; then the ink stroke slides over the old screen,
+        /// the world and new screen are built under it, and it slides off.
         /// </summary>
-        System.Collections.IEnumerator BuildUnderStroke()
+        System.Collections.IEnumerator BuildUnderStroke(NavItem trigger)
         {
             loading = true;
             syncAfterLoad = false;
-            if (wipe.Running) wipe.Finish(true);
-            KageAudio.PlayUi("ui_ink_wipe");
-            wipe.BeginHold();
+            ButtonSpinner spinner = null;
+            bool needsReads = Controller.StageId != null && sprites.NeedsPrefetch(Controller.StageId, Controller.Save);
             try
             {
-                // from the map: the last stage's world is gone, and its sheets were only kept in case it was chosen again
-                if (World == null && Controller.StageId != null) sprites.ReleaseOthers(Controller.StageId, Controller.Save);
-                var reads = sprites.Prefetch(Controller.StageId, Controller.Save);
-                while (reads.MoveNext()) yield return null;
+                if (needsReads)
+                {
+                    spinner = ButtonSpinner.Attach(trigger);
+                    // Yield one frame first so the loading circle renders in the button immediately with zero click freeze.
+                    yield return null;
+                    // from the map: the last stage's world is gone, and its sheets were only kept in case it was chosen again
+                    if (World == null && Controller.StageId != null) sprites.ReleaseOthers(Controller.StageId, Controller.Save);
+                    var reads = sprites.Prefetch(Controller.StageId, Controller.Save);
+                    while (reads.MoveNext()) yield return null;
+                }
+                if (wipe.Running) wipe.Finish(true);
+                KageAudio.PlayUi("ui_ink_wipe");
+                wipe.BeginHold();
                 while (!wipe.Covered) yield return null;
                 yield return null;                      // one frame of the covered screen before the long one
+                if (!needsReads && World == null && Controller.StageId != null)
+                    sprites.ReleaseOthers(Controller.StageId, Controller.Save);
                 try { SyncNow(false); }
                 catch (System.Exception e) { Debug.LogException(e); }
                 yield return null;                      // the new screen's first frame draws under the stroke
             }
             finally
             {
+                if (spinner != null) spinner.Detach();
                 // A failed read or build must not leave input off under the stroke.
                 if (wipe != null) wipe.Release();
                 loading = false;
@@ -498,7 +511,12 @@ namespace Kage
                 }
                 return;
             }
-            if (Active.Handle(cmd) && cmd == MenuCommand.Back) KageAudio.PlayUi("ui_nav_back");
+            submittedButton = cmd == MenuCommand.Submit ? Active.Nav.Focus : null;
+            try
+            {
+                if (Active.Handle(cmd) && cmd == MenuCommand.Back) KageAudio.PlayUi("ui_nav_back");
+            }
+            finally { submittedButton = null; }
         }
 
         void Update()
@@ -540,6 +558,7 @@ namespace Kage
                     if (dragging != null) KageAudio.PlayUi("ui_nav_confirm");
                     else Send(MenuCommand.Submit);
                 }
+                else if (hit != null) KageAudio.PlayUi("ui_toast_alert");
             }
             if (!mouse.leftButton.isPressed) dragging = null;
             // a slider follows the mouse while the button is held; the screen is built again at each step, so it is found by its key

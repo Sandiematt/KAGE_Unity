@@ -85,6 +85,8 @@ namespace Kage.CombatLab
         }
 
         // In the Editor a slice can be loaded while its sheet is still on disk.
+        internal bool AllSheetsRead => _clips != null && _nextSlice >= Slices.Length && (depths == null || _nextDepth >= depths.Length);
+
         internal bool ReadNextSheet()
         {
             while (_nextSlice < Slices.Length)

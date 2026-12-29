@@ -71,9 +71,21 @@ namespace Kage
         void PlaySwingSfx(HitWindow w, float rate)
         {
             if (!PresentsCombat || !Passed(SwingFrame(w, rate)) || CombatAudio == null) return;
+            string key = SwingKey(w);
+            if (key != null) CombatAudio.PlayAt(Pos, key, w.sword ? SfxKind.SwordWhoosh : SfxKind.Whoosh);
+        }
+
+        /// <summary>One air pass per window. Null when a move already has its own pass.</summary>
+        public string SwingKey(HitWindow w)
+        {
             bool heavy = w.heavy || w.launch || w.knockdown;
             string weapon = !w.sword ? "fists" : moves is BokkenMoves ? "bokken" : SoundWeapon;
-            string key = weapon switch
+            if (CharacterId == Raikon.Id && weapon == "tachi")
+            {
+                if (RaikonAscendant.OwnsSwing(move, w)) return null;
+                if (RaikonStorm.PowerOf(this) >= 1 && !RaikonAscendant.BladeHidden(this)) return "boss_raikon_swing";
+            }
+            return weapon switch
             {
                 "fists" => heavy ? "swing_fist_heavy" : "swing_fist_light",
                 "bokken" => heavy ? "swing_wood_heavy" : "swing_wood_light",
@@ -85,7 +97,6 @@ namespace Kage
                 "onikiri" or "tachi" => heavy ? "swing_cleaver_heavy" : "swing_cleaver_light",
                 _ => heavy ? "swing_blade_heavy" : "swing_blade_light",
             };
-            CombatAudio.PlayAt(Pos, key, w.sword ? SfxKind.SwordWhoosh : SfxKind.Whoosh);
         }
 
         public static float ComboLift(int hits) => Mathf.Clamp(hits - 1, 0, 6) / 6f;
@@ -112,8 +123,8 @@ namespace Kage
             {
                 bool final = FinishingWindow(w);
                 if (final || info.crit)
-                    key = ReaperBlade ? "art_requiem_clone_cut" : "wpn_iwakudaki_ground_slam";
-                pitch = final ? (ReaperBlade ? 0.86f : 0.82f) : w.heavy ? 0.92f : 1f;
+                    key = SunBlade ? "wpn_nichirin_hit_heavy" : "wpn_iwakudaki_ground_slam";
+                pitch = final ? (SunBlade ? 0.86f : 0.82f) : w.heavy ? 0.92f : 1f;
             }
             if (SoundWeapon == "tsubame" && Style != null && Style.HasMomentum && Style.tempoMax > 0f)
                 pitch = 1f + 0.12f * Mathf.Clamp01(Momentum / Style.tempoMax);         // the storm builds: each cut a little higher
@@ -122,7 +133,7 @@ namespace Kage
             audio.PlayAt(info.contact, key, fallback, plated ? .38f : Mathf.Lerp(.88f, 1f, lift),
                 pitch * (1f + .075f * lift));
             if (plated) audio.PlayAt(info.contact, "def_armour_hit");
-            else if (counter) audio.PlayAt(info.contact, "off_counter_hit");
+            else if (counter) audio.PlayAt(info.contact, victim != null && victim.isPlayer ? "off_punished" : "off_counter_hit");
             else if (info.crit) audio.PlayAt(info.contact, "off_crit_accent");
             else if (comboCount == 3 || comboCount == 6)
                 audio.PlayAt(info.contact, "off_combo_edge", intensity: lift, pitch: 1f + lift * .14f);

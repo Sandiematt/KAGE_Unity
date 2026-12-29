@@ -89,11 +89,22 @@ namespace Kage
         static Mesh _kunai;
         static bool _registered;
 
+        static string SoundOf(string cue) => cue switch
+        {
+            VialOfferCue or VialLiveCue or WingFoldCue or DiveLockCue or PostCatchCue or UnsealGripCue => "boss_tsugumi_vial",
+            FanCastCue or StepCutCue or DashCutCue or RiseCutCue or LungeCutCue or ScissorCutCue or SlitCutCue or SweepCutCue or TalonCutCue or SkimCutCue or FlightCutCue or ExpressStabCue or PostHangCue => "boss_tsugumi_quill",
+            WingBurstCue or LettersWingsCue or StoopWingsCue or FlightPassCue or UnsealWingsCue => "boss_tsugumi_wings",
+            VialShatterCue or HuskShatterCue or UnsealCrackCue or UnsealShedCue or DiveLandCue or SealStampCue => "boss_tsugumi_shatter",
+            DiveFallCue or StoopFallCue => "boss_tsugumi_dive",
+            RecallCallCue or PostHomeCue => "boss_tsugumi_recall",
+            _ => null,
+        };
+
         /// <summary>Registers Tsugumi's cues. What each draws is in Vfx.TsugumiCues.cs, by its id; one it does not know draws nothing.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            foreach (string id in CueIds) EffectCues.Register(id, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiCue(id, p, a));
+            foreach (string id in CueIds) EffectCues.Register(id, SoundOf(id), (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiCue(id, p, a));
         }
 
         /// <summary>Registers the courier's moves and their cues. The JS slots stay first in the roster.</summary>
@@ -137,7 +148,7 @@ namespace Kage
             Reg(OverflightId, Overflight(), 7.5, 0.3f, 2.4f, 0.45f);
             Inside(TsugumiMoves.Express, 10.0);         // the phase cools it in less than half of that, and it takes a second and a half
             FalseAddressAnswer = TsugumiMoves.Stoop("tsugumi.falseAddress.answer", "False Address", 8)
-                .Vanish(1, 12).Invuln(0, 14).Cue(0, HuskShatterCue, sound: false).Fx(5, 5, FxKind.Glint);
+                .Vanish(1, 12).Invuln(0, 14).Accent(0, HuskShatterCue).Fx(5, 5, FxKind.Glint);
             Reg(FalseAddressId, FalseAddress(), 11.0, 0f, 1.8f, 0.4f, Swinging);
             PushAway.Reg(WingbeatId, Wingbeat(), 1.35f);
             BuildDeadLetters();
@@ -263,7 +274,7 @@ namespace Kage
             .Move(tell + 1, tell + 24, 17f).NoPush(tell + 1, tell + 28).Invuln(tell + 1, tell + 8)
             .Hit(tell + 4, tell + 23, TsugumiMoves.Knives, damage, HitLevel.Mid, new Vector2(0.9f, 0f), stun: 18, radius: 0.15f)
             .Vector(StrikeVector.Mid)
-            .Cue(12, StepTellCue, sound: false).Cue(tell + 4, StepCutCue, sound: false).Cue(tell + 24, StepArriveCue, sound: false).Cue(tell + 30, FadeCue, sound: false).Sword();
+            .Cue(12, StepTellCue, sound: false).Accent(tell + 4, StepCutCue).Cue(tell + 24, StepArriveCue, sound: false).Cue(tell + 30, FadeCue, sound: false).Sword();
 
         /// <summary>What Undelivered answers with: the same step, shorter, out of the breaking glass.</summary>
         static MoveDef Forwarded(int damage) => new MoveDef("tsugumi.undelivered.answer", "Forwarded", 64)
@@ -275,7 +286,7 @@ namespace Kage
             .Move(23, 37, 11.5f).NoPush(23, 40).Invuln(0, 8)
             .Hit(26, 36, TsugumiMoves.Knives, damage + 2, HitLevel.Mid, new Vector2(1.4f, 0.2f), stun: 22, hitstop: 7, shake: 0.16f, radius: 0.15f)
             .Vector(StrikeVector.Mid)
-            .Cue(0, VialShatterCue, sound: false).Cue(8, StepTellCue, sound: false).Cue(26, StepCutCue, sound: false).Cue(37, StepArriveCue, sound: false).Cue(44, FadeCue, sound: false).Sword();
+            .Accent(0, VialShatterCue).Cue(8, StepTellCue, sound: false).Accent(26, StepCutCue).Cue(37, StepArriveCue, sound: false).Cue(44, FadeCue, sound: false).Sword();
 
         /// <summary>Dash Cut: a long flat run-in behind the far knife.</summary>
         static MoveDef DashCut() => new MoveDef(DashCutId, "Dash Cut", 52)
@@ -287,7 +298,7 @@ namespace Kage
             .Travel(15, 28, 2.30f)
             .Hit(22, 29, TsugumiMoves.FarKnife, 6, HitLevel.Mid, new Vector2(2.4f, 0.3f), stun: 20, radius: 0.16f)
             .Vector(StrikeVector.Mid)
-            .Cue(12, DashTellCue, sound: false).Cue(22, DashCutCue, sound: false).Cue(33, FadeCue, sound: false).Fx(15, 15, FxKind.Dust).Sword();
+            .Cue(12, DashTellCue, sound: false).Accent(22, DashCutCue).Cue(33, FadeCue, sound: false).Fx(15, 15, FxKind.Dust).Sword();
 
         /// <summary>Rising Knife: out of a deep dip, the far knife straight up in front of her. Against a jump.</summary>
         static MoveDef Rising() => new MoveDef(RisingKnifeId, "Rising Knife", 48)
@@ -301,7 +312,7 @@ namespace Kage
             .Travel(12, 19, .32f).Travel(32, 42, -.24f)
             .Hit(18, 24, TsugumiMoves.FarKnife, 6, HitLevel.High, new Vector2(1.1f, 3.8f), stun: 22, launch: true, radius: 0.19f)
             .Vector(StrikeVector.Upward).Crit()
-            .Cue(4, RiseTellCue, sound: false).Cue(18, RiseCutCue, sound: false).Cue(30, FadeCue, sound: false).Sword();
+            .Cue(4, RiseTellCue, sound: false).Accent(18, RiseCutCue).Cue(30, FadeCue, sound: false).Sword();
 
         /// <summary>
         /// Backstep Toss: she is not there. One hop back out of his blow, untouchable while she leaves the ground, and a knife at his belt as she lands. She stands on
@@ -327,7 +338,7 @@ namespace Kage
             var m = new MoveDef(UndeliveredId, "Undelivered", 68)
                 .Key(10, offered, Ease.OutQuad).Key(44, offered.Clone())
                 .Key(68, Ready(), Ease.InOutQuad)
-                .Cue(2, VialOfferCue, sound: false).Cue(14, VialLiveCue, sound: false).Cue(46, FadeCue, sound: false).Fx(3, 3, FxKind.Glint);
+                .Accent(2, VialOfferCue).Accent(14, VialLiveCue).Cue(46, FadeCue, sound: false).Fx(3, 3, FxKind.Glint);
             m.counterFrom = 14;
             m.counterTo = 44;
             m.counterFrontOnly = true;
@@ -347,7 +358,7 @@ namespace Kage
             .Armour(19, 25).Move(23, 39, 13.8f)
             .Hit(26, 39, TsugumiMoves.FarKnife, Dmg(15), HitLevel.Mid, new Vector2(3.6f, 0.8f), stun: 24, heavy: true, radius: 0.18f)
             .Vector(StrikeVector.Thrust)
-            .Cue(10, LungeTellCue, sound: false).Cue(26, LungeCutCue, sound: false).Cue(47, FadeCue, sound: false).Fx(23, 23, FxKind.Dust).Sword();
+            .Cue(10, LungeTellCue, sound: false).Accent(26, LungeCutCue).Cue(47, FadeCue, sound: false).Fx(23, 23, FxKind.Dust).Sword();
 
         /// <summary>Glass Scissor: both arms wide, the far knife across him, a beat, and the two of them shut on him. The second one floors him.</summary>
         static MoveDef GlassScissor() => new MoveDef(GlassScissorId, "Glass Scissor", 71)
@@ -366,7 +377,7 @@ namespace Kage
             .Vector(StrikeVector.Mid)
             .Hit(37, 41, TsugumiMoves.Knives, 9, HitLevel.Mid, new Vector2(3.2f, 1.2f), stun: 24, knockdown: true, heavy: true, radius: 0.17f, postureMul: 1.5f)
             .Vector(StrikeVector.Mid)
-            .Cue(4, ScissorTellCue, sound: false).Cue(20, ScissorCutCue, sound: false).Cue(37, ScissorCutCue, sound: false).Cue(49, FadeCue, sound: false).Sword();
+            .Cue(4, ScissorTellCue, sound: false).Accent(20, ScissorCutCue).Accent(37, ScissorCutCue).Cue(49, FadeCue, sound: false).Sword();
 
         /// <summary>
         /// Return Post: a knife at his head from the near hand and one at his ankles from the far one. A knife that he guards or takes is spent. One he ducks, jumps or
@@ -404,7 +415,7 @@ namespace Kage
             .Travel(50, 57, .30f)
             .Hit(25, 29, UnderHer, 4, HitLevel.Overhead, new Vector2(0.4f, 0f), stun: 18, hitstop: 5, shake: 0.10f, radius: 0.13f).Vector(StrikeVector.HighOverhead)
             .Hit(57, 61, TsugumiMoves.Knives, 6, HitLevel.Mid, new Vector2(2.2f, 0.4f), stun: 22, hitstop: 7, shake: 0.16f, radius: 0.13f).Vector(StrikeVector.Thrust)
-            .Cue(4, FlightTellCue, sound: false).Cue(25, FlightPassCue, sound: false).Cue(39, FlightLandCue, sound: false).Cue(57, FlightCutCue, sound: false).Cue(66, FadeCue, sound: false)
+            .Cue(4, FlightTellCue, sound: false).Accent(25, FlightPassCue).Cue(39, FlightLandCue, sound: false).Accent(57, FlightCutCue).Cue(66, FadeCue, sound: false)
             .Fx(4, 4, FxKind.Glint).Fx(14, 14, FxKind.Dust).Fx(39, 39, FxKind.Dust).Sword();
         static readonly HitPoint[] UnderHer = { HitPoint.BladeN };
         static Pose Tucked(float bow, float hand) => T().Hip(0f, 0f, -14f).Chest(bow).Head(20f).LegN(86f, -128f).LegF(64f, -118f).HandN(0.20f, hand).BladeN(-88f).HandF(-0.34f, 1.02f).Blade(-170f);
@@ -419,7 +430,7 @@ namespace Kage
             .Key(19, Burst(), Ease.OutExpo).Key(30, Burst())
             .Key(53, Sender(), Ease.InOutQuad)
             .Travel(12, 19, .20f).Travel(32, 44, -.20f)
-            .Cue(3, WingFoldCue, sound: false).Cue(18, WingBurstCue, sound: false).Cue(30, FadeCue, sound: false), 18, 23, TsugumiMoves.Hands, 5, radius: .17f);
+            .Accent(3, WingFoldCue).Accent(18, WingBurstCue).Cue(30, FadeCue, sound: false), 18, 23, TsugumiMoves.Hands, 5, radius: .17f);
 
         /// <summary>
         /// False Address: the same shut wings, held. A blow from the front breaks an empty shell of glass, and she comes down on him from above
@@ -431,7 +442,7 @@ namespace Kage
                 .Key(8, Folded(), Ease.OutQuad).Key(43, Folded())
                 .Key(47, Burst().Hip(0f, -0.20f, 0f), Ease.OutQuad).Key(52, Burst().Hip(0f, -0.20f, 0f))
                 .Key(68, Sender(), Ease.InOutQuad)
-                .Cue(3, WingFoldCue, sound: false).Cue(14, VialLiveCue, sound: false).Cue(46, FadeCue, sound: false).Fx(3, 3, FxKind.Glint);
+                .Accent(3, WingFoldCue).Accent(14, VialLiveCue).Cue(46, FadeCue, sound: false).Fx(3, 3, FxKind.Glint);
             m.counterFrom = 14;
             m.counterTo = 42;
             m.counterFrontOnly = true;
@@ -452,7 +463,7 @@ namespace Kage
             .Key(96, T().Hip(0.02f, -0.18f, -6f).Chest(-14f).Head(12f).Feet(0.36f, -0.38f).HandF(0.42f, 1.02f).Blade(-150f).HandN(0.18f, 0.92f).BladeN(-150f), Ease.InOutQuad)
             .Key(118, Sender(), Ease.InOutQuad)
             .Invuln(0, 96).Armour(0, 118)
-            .Cue(4, UnsealCrackCue, sound: false).Cue(32, UnsealShedCue, sound: false).Cue(52, UnsealWingsCue, sound: false).Cue(90, UnsealGripCue, sound: false)
+            .Accent(4, UnsealCrackCue).Accent(32, UnsealShedCue).Accent(52, UnsealWingsCue).Accent(90, UnsealGripCue)
             .Fx(52, 52, FxKind.Dust).Gust(52, new Vector2(3f, 6f), 0.3f)
             .Step(117, FaceHim).Sword();
 
@@ -532,7 +543,7 @@ namespace Kage
                 var f = p.Owner;
                 if (Gone(f)) { p.Kill(); return; }
                 if ((f.Pos.x - p.Position.x) * p.Dir > 0.45f) return;
-                EffectCues.Play(PostCatchCue, p.Position, new CueArgs { owner = f, muteSound = true, dir = new Vector2(p.Dir, 0f), scale = 1f });
+                EffectCues.Play(PostCatchCue, p.Position, new CueArgs { owner = f, dir = new Vector2(p.Dir, 0f), scale = 1f });
                 p.Kill();
             };
             return d;
@@ -565,7 +576,7 @@ namespace Kage
                 .Key(206, Sender(), Ease.InOutQuad)
                 .Step(0, FaceHim)
                 .Step(36, f => Recall(f, HitLevel.High, 1.45f)).Step(58, f => Recall(f, HitLevel.Mid, 1.05f)).Step(80, f => Recall(f, HitLevel.Low, 0.36f))
-                .Cue(22, RecallTellCue, sound: false).Cue(36, RecallCallCue, sound: false).Cue(58, RecallCallCue, sound: false).Cue(80, RecallCallCue, sound: false)
+                .Cue(22, RecallTellCue, sound: false).Accent(36, RecallCallCue).Accent(58, RecallCallCue).Accent(80, RecallCallCue)
                 .Cue(146, RecallSpentCue, sound: false).Sword();
             DeadDive3 = Dive("tsugumi.deadLetters.dive3").Then(DeadRecall);
             DeadDive2 = Dive("tsugumi.deadLetters.dive2").Then(DeadDive3);
@@ -579,7 +590,7 @@ namespace Kage
                 .Key(64, T().Hip(0f, 0.04f, 2f).Chest(8f).Head(-14f).LegN(10f, -20f, -30f).LegF(-14f, -20f, -40f).HandF(0.10f, 1.70f).Blade(90f).HandN(0f, 1.66f).BladeN(90f))
                 .Armour(18, 48).Invuln(50, 64).Vanish(56, 64).NoPush(50, 64)
                 .Step(0, f => Of(f).ground = f.Pos.y)
-                .Cue(4, LettersTellCue, sound: false).Cue(20, LettersWingsCue, sound: false).Cue(56, LettersGoneCue, sound: false)
+                .Cue(4, LettersTellCue, sound: false).Accent(20, LettersWingsCue).Cue(56, LettersGoneCue, sound: false)
                 .Fx(4, 4, FxKind.Glint).Fx(50, 50, FxKind.Dust).Gust(20, new Vector2(2f, 7f), 0.3f)
                 .Then(DeadDive1).Sword();
         }
@@ -594,7 +605,7 @@ namespace Kage
             .Step(1, DiveMark).Step(16, DiveLock).Step(26, DiveShow).Step(38, DiveDrop)
             .Travel(51, 62, 1.90f)
             .Hit(44, 52, TsugumiMoves.Knives, 5, HitLevel.Overhead, new Vector2(1.2f, 0.4f), stun: 24, hitstop: 7, shake: 0.20f, heavy: true, radius: 0.13f).Vector(StrikeVector.HighOverhead)
-            .Cue(26, DiveShowCue, sound: false).Cue(38, DiveFallCue, sound: false).Cue(50, DiveLandCue, sound: false)
+            .Cue(26, DiveShowCue, sound: false).Accent(38, DiveFallCue).Accent(50, DiveLandCue)
             .Fx(26, 26, FxKind.Glint).Fx(50, 50, FxKind.Dust).Sword();
 
         /// <summary>Turns her to him where she stands.</summary>
@@ -618,7 +629,7 @@ namespace Kage
             s.side = f.Pos.x >= s.x ? 1f : -1f;
             float room = s.side > 0f ? f.StageRight - s.x : s.x - f.StageLeft;
             if (room < 0.9f) s.side = -s.side;
-            EffectCues.Play(DiveLockCue, new Vector2(s.x, s.ground), new CueArgs { owner = f, muteSound = true, scale = 1f, dir = new Vector2(-s.side, 0f), seconds = f.TicksUntil(44) / 60f });
+            EffectCues.Play(DiveLockCue, new Vector2(s.x, s.ground), new CueArgs { owner = f, scale = 1f, dir = new Vector2(-s.side, 0f), seconds = f.TicksUntil(44) / 60f });
         }
 
         static void DiveShow(Fighter f)

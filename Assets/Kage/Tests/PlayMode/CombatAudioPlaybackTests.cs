@@ -8,6 +8,46 @@ namespace Kage.Tests
 {
     public class CombatAudioPlaybackTests
     {
+        [TestCase(Tsugumi.Id, TsugumiAbilities.LungeCutCue, "boss_tsugumi_quill")]
+        [TestCase(Sayo.Id, "VFX_Kage_sayo_mistSweep_click", "boss_sayo_tell_click")]
+        [TestCase(Utsushi.Id, UtsushiAbilities.ReleaseCue, "boss_utsushi_mirror")]
+        [TestCase(Kasane.Id, KasaneAbilities.Chain + KasaneAbilities.Release, "boss_kasane_cast")]
+        [TestCase(Raikon.Id, RaikonAbilities.SkyStrikeCue, "boss_raikon_thunder_strike")]
+        [TestCase(Raikon.Id, RaikonAscendant.ReleaseCue, "boss_raikon_overload")]
+        public void VisualCueUsesTheFightersBankUnlessMuted(string id, string cue, string expected)
+        {
+            var root = new GameObject("Boss audio");
+            var previous = Vfx.I;
+            bool enabled = KageAudio.SfxOn;
+            var mode = Physics2D.simulationMode;
+            float dt = Time.fixedDeltaTime;
+            try
+            {
+                KageAudio.SfxOn = true;
+                root.AddComponent<Vfx>();
+                var builder = new FightBuilder(root.transform, 61, manualClock: false);
+                builder.Context.Audio = root.AddComponent<KageAudio>();
+                var boss = builder.Spawn(CharacterCatalog.Get(id), 1, 0f, -1f, null);
+                var sources = root.GetComponents<AudioSource>();
+                int Played() => sources.Count(s => s.clip && KageAudio.KeyOf(s.clip.name) == expected);
+                Assert.IsTrue(EffectCues.IsRegistered(cue), cue);
+                EffectCues.Play(cue, boss.Pos, new CueArgs { owner = boss, scale = 1f, muteSound = true });
+                Assert.Zero(Played());
+                EffectCues.Play(cue, boss.Pos, new CueArgs { owner = boss, scale = 1f });
+                Assert.AreEqual(1, Played(), expected);
+                if (cue == RaikonAscendant.ReleaseCue)
+                    Assert.AreEqual(1f, sources.Single(s => s.clip && s.clip.name == expected).pitch, .001f);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                Vfx.I = previous;
+                KageAudio.SfxOn = enabled;
+                Physics2D.simulationMode = mode;
+                Time.fixedDeltaTime = dt;
+            }
+        }
+
         [UnityTest]
         public IEnumerator CombatKeepsTheParryAndLimitsConcurrentSpots()
         {

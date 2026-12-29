@@ -66,9 +66,21 @@ namespace Kage
             MaskHangCue, MaskLightCue, MaskStepCue, MaskWornCue, MasksBreakCue, FaceCrackCue, KneelCue, StringsCutCue, FaceTurnCue, BodyTurnCue,
         };
 
+        static string SoundOf(string cue) => cue switch
+        {
+            BlinkVanishCue or MaskStepCue => "boss_utsushi_blink_out",
+            BlinkArriveCue or MaskWornCue or BodyTurnCue => "boss_utsushi_blink_in",
+            ReleaseCue => "boss_utsushi_mirror",
+            EchoStrikeCue or EchoLowStrikeCue or EchoFallStrikeCue => "boss_utsushi_echo",
+            MaskHangCue or FaceTurnCue or CounterOpenCue => "boss_utsushi_mask",
+            StringsCutCue or MaskLightCue => "boss_utsushi_strings",
+            MasksBreakCue or FaceCrackCue => "boss_utsushi_fracture",
+            _ => null,
+        };
+
         static void RegisterCues()
         {
-            foreach (string id in CueIds) EffectCues.Register(id, (Vector2 p, in CueArgs a) => Vfx.I?.UtsushiCue(id, a.owner, p));
+            foreach (string id in CueIds) EffectCues.Register(id, SoundOf(id), (Vector2 p, in CueArgs a) => Vfx.I?.UtsushiCue(id, a.owner, p));
             // the throw has no blow for Fighter.BlowTells to sound, and no guard stops it: its windup is heard here. Every other move mutes this cue
             EffectCues.Register(HeavyTellCue, "tell_danger", (Vector2 p, in CueArgs a) => Vfx.I?.UtsushiCue(HeavyTellCue, a.owner, p));
         }
@@ -183,7 +195,7 @@ namespace Kage
             .Travel(Lands + 13, Lands + 19, .24f).Travel(Lands + 32, Lands + 42, -.20f)
             .Hit(Lands + 19, Lands + 22, UtsushiMoves.Far, 4, HitLevel.Mid, new Vector2(1.6f, .3f), stun: 19, hitstop: 6, shake: .12f, radius: .10f).Vector(StrikeVector.Mid)
             .Fx(Lands + 16, Lands + 23, FxKind.TrailBlade)
-            .Cue(2, BlinkMarkCue, sound: false).Cue(Gone - 1, BlinkVanishCue, sound: false).Cue(Lands, BlinkArriveCue, sound: false).Sword().Staged(Lands + 6);
+            .Cue(2, BlinkMarkCue, sound: false).Accent(Gone - 1, BlinkVanishCue).Accent(Lands, BlinkArriveCue).Sword().Staged(Lands + 6);
 
         /// <summary>The same turned round: it always comes out at Kage's back with its own back to him, and cuts over its shoulder.</summary>
         public static readonly MoveDef BlinkBehind = new MoveDef(Blink + Turned, "Stolen Blink", Lands + 48)
@@ -197,7 +209,7 @@ namespace Kage
             .Travel(Lands + 12, Lands + 18, .20f).Travel(Lands + 34, Lands + 44, -.16f)
             .Hit(Lands + 18, Lands + 22, UtsushiMoves.Near, 5, HitLevel.Mid, new Vector2(1.8f, .3f), stun: 19, hitstop: 6, shake: .13f, radius: .10f).Vector(StrikeVector.Mid)
             .Fx(Lands + 15, Lands + 23, FxKind.TrailBladeN)
-            .Cue(2, BlinkMarkCue, sound: false).Cue(Gone - 1, BlinkVanishCue, sound: false).Cue(Lands, BlinkArriveCue, sound: false).Sword().Staged(Lands + 6);
+            .Cue(2, BlinkMarkCue, sound: false).Accent(Gone - 1, BlinkVanishCue).Accent(Lands, BlinkArriveCue).Sword().Staged(Lands + 6);
 
         /// <summary>Mirror Crescent: the far blade torn up from the floor, into a jump or a chin, and then the near one from overhead on whoever still guards low.</summary>
         public static readonly MoveDef CrescentMove = new MoveDef(Crescent, "Mirror Crescent", 68)
@@ -241,7 +253,7 @@ namespace Kage
             .Key(6, SleeveUp(), Ease.OutQuad).Key(17, SleeveUp()).Key(26, Face(), Ease.InOutQuad)
             .Step(1, f => MarkBeside(f, 1.25f)).Step(12, StepToMark)
             .Vanish(7, 15).Invuln(4, 17).NoPush(7, 15)
-            .Cue(2, BlinkMarkCue, sound: false).Cue(6, BlinkVanishCue, sound: false).Cue(16, BlinkArriveCue, sound: false);
+            .Cue(2, BlinkMarkCue, sound: false).Accent(6, BlinkVanishCue).Accent(16, BlinkArriveCue);
 
         /// <summary>Its smile in his face, a knee under the ribs, and an elbow from above.</summary>
         public static readonly MoveDef FaceToFaceMove = new MoveDef(FaceToFace, "Face to Face", 84)
@@ -288,13 +300,13 @@ namespace Kage
             .Travel(9, 16, .34f).Travel(40, 54, -.24f)
             .Hit(16, 21, UtsushiMoves.Both, 8, HitLevel.Mid, new Vector2(2.1f, .5f), stun: 24, hitstop: 9, shake: .24f, knockdown: true, heavy: true, radius: .11f).Vector(StrikeVector.Mid).Crit()
             .Fx(13, 22, FxKind.TrailBlade).Fx(13, 22, FxKind.TrailBladeN)
-            .Cue(0, BlinkArriveCue, sound: false).Sword().Staged(3);
+            .Accent(0, BlinkArriveCue).Sword().Staged(3);
 
         /// <summary>Borrowed Counter: blades crossed before the mask. Whoever strikes into them gets Reflected Cut. Whoever waits, or takes hold of it, finds it open.</summary>
         public static readonly MoveDef CounterMove = Turning(new MoveDef(Counter, "Borrowed Counter", 56)
             .Key(5, Barred(), Ease.OutQuad).Key(32, Barred())
             .Key(40, Unbarred(), Ease.OutQuad).Key(46, Unbarred()).Key(56, Worn(), Ease.InOutQuad)
-            .Cue(1, FangTellCue, sound: false).Cue(6, CounterOpenCue, sound: false).Cue(33, CounterShutCue, sound: false).Sword());
+            .Cue(1, FangTellCue, sound: false).Accent(6, CounterOpenCue).Cue(33, CounterShutCue, sound: false).Sword());
 
         static MoveDef Turning(MoveDef stance)
         {
@@ -335,7 +347,7 @@ namespace Kage
             .Key(48, Knelt(), Ease.InCubic).Key(100, Knelt())
             .Key(124, Worn(), Ease.InOutQuad)
             .Fx(48, 48, FxKind.Dust)
-            .Cue(2, MasksBreakCue, sound: false).Cue(22, FaceCrackCue, sound: false).Cue(48, KneelCue, sound: false).Cue(104, FadeCue, sound: false);
+            .Accent(2, MasksBreakCue).Accent(22, FaceCrackCue).Cue(48, KneelCue, sound: false).Cue(104, FadeCue, sound: false);
 
         /// <summary>Frames on which the opening hangs a mask in the air, the one that strikes first last.</summary>
         public static readonly int[] MasksHung = { 26, 36, 46 };
@@ -349,8 +361,8 @@ namespace Kage
             .Key(26, Conducting(), Ease.OutQuad).Key(64, Conducting()).Key(72, SleeveUp(), Ease.InOutQuad)
             .Armour(16, 46).Invuln(58, 71).Vanish(64, 71)
             .Fx(4, 4, FxKind.Glint)
-            .Cue(4, HeavyTellCue, sound: false).Cue(MasksHung[0], MaskHangCue, sound: false).Cue(MasksHung[1], MaskHangCue, sound: false).Cue(MasksHung[2], MaskHangCue, sound: false)
-            .Cue(63, BlinkVanishCue, sound: false).Then(UnmaskedMove);
+            .Cue(4, HeavyTellCue, sound: false).Accent(MasksHung[0], MaskHangCue).Accent(MasksHung[1], MaskHangCue).Accent(MasksHung[2], MaskHangCue)
+            .Accent(63, BlinkVanishCue).Then(UnmaskedMove);
 
         // ---------------------------------------------------------------- the phase change
         /// <summary>
@@ -362,7 +374,7 @@ namespace Kage
             .Key(52, Worn(), Ease.OutExpo).Key(88, Worn())
             .Invuln(0, 60).Armour(0, 88)
             .Fx(52, 52, FxKind.Dust)
-            .Cue(2, StringsCutCue, sound: false).Cue(20, FaceTurnCue, sound: false).Cue(28, FaceTurnCue, sound: false).Cue(36, FaceTurnCue, sound: false).Cue(52, BodyTurnCue, sound: false)
+            .Accent(2, StringsCutCue).Accent(20, FaceTurnCue).Accent(28, FaceTurnCue).Accent(36, FaceTurnCue).Accent(52, BodyTurnCue)
             .Gust(52, new Vector2(4f, 3f), .25f).Sword();
 
         // ---------------------------------------------------------------- what Kage has shown it

@@ -477,6 +477,116 @@ namespace Kage
         }
     }
 
+    /// <summary>
+    /// A rotating gold loading circle shown inside a clicked button while a stage's sprite sets are being prefetched,
+    /// replacing the button's label so the click gives immediate feedback instead of freezing.
+    /// </summary>
+    [AddComponentMenu("")]
+    public sealed class ButtonSpinner : MonoBehaviour
+    {
+        RectTransform rotor;
+        readonly List<Text> hidden = new List<Text>();
+
+        public static ButtonSpinner Attach(NavItem button)
+        {
+            if (button == null || button.Rt == null) return null;
+            var host = button.Rt;
+            // HomeKit rows carry a kanji diamond on the left: replace the kanji inside the diamond, keeping the label legible.
+            // Other buttons (Brush, Plate, Continue card) center the spinner over the button and hide their labels.
+            bool isRow = host.name.StartsWith("Row_", StringComparison.Ordinal);
+            var ringHost = new GameObject("LoadingSpinner", typeof(RectTransform));
+            ringHost.layer = 5;
+            var rt = (RectTransform)ringHost.transform;
+            rt.SetParent(host, false);
+
+            var spinner = ringHost.AddComponent<ButtonSpinner>();
+            float size;
+            if (isRow)
+            {
+                Transform dia = host.Find("Diamond");
+                size = Mathf.Clamp((dia is RectTransform drt ? drt.rect.height : host.rect.height) * 0.56f, 18f, 26f);
+                rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = dia is RectTransform d ? d.anchoredPosition : new Vector2(host.rect.height * 0.5f, -host.rect.height * 0.5f);
+                rt.sizeDelta = new Vector2(size, size);
+                foreach (var t in host.GetComponentsInChildren<Text>(false))
+                {
+                    if (t.alignment == TextAnchor.MiddleCenter && t.enabled)
+                    {
+                        t.enabled = false;
+                        spinner.hidden.Add(t);
+                    }
+                }
+            }
+            else
+            {
+                size = Mathf.Clamp(host.rect.height * 0.46f, 22f, 34f);
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = Vector2.zero;
+                rt.sizeDelta = new Vector2(size, size);
+                foreach (var t in host.GetComponentsInChildren<Text>(false))
+                {
+                    if (t.enabled)
+                    {
+                        t.enabled = false;
+                        spinner.hidden.Add(t);
+                    }
+                }
+            }
+
+            float half = size * 0.5f;
+            float r = half - 2.5f;
+            float stroke = Mathf.Clamp(size * 0.11f, 2.2f, 3.2f);
+            // Faint full-circle track
+            var track = Ui.Line(rt, ArcPoints(half, half, r, 0f, 360f, 28), stroke, Ui.A(Ui.Bone, 0.22f));
+            track.rectTransform.sizeDelta = new Vector2(size, size);
+
+            // Rotating bright gold arc (260 degrees)
+            var rotorGo = new GameObject("Arc", typeof(RectTransform));
+            rotorGo.layer = 5;
+            var rotorRt = (RectTransform)rotorGo.transform;
+            rotorRt.SetParent(rt, false);
+            rotorRt.anchorMin = rotorRt.anchorMax = new Vector2(0.5f, 0.5f);
+            rotorRt.pivot = new Vector2(0.5f, 0.5f);
+            rotorRt.anchoredPosition = Vector2.zero;
+            rotorRt.sizeDelta = new Vector2(size, size);
+            var arc = Ui.Line(rotorRt, ArcPoints(half, half, r, -90f, 170f, 22), stroke, Ui.Gold);
+            arc.rectTransform.sizeDelta = new Vector2(size, size);
+            spinner.rotor = rotorRt;
+            return spinner;
+        }
+
+        static Vector2[] ArcPoints(float cx, float cy, float r, float startDeg, float endDeg, int steps)
+        {
+            var pts = new Vector2[steps + 1];
+            for (int i = 0; i <= steps; i++)
+            {
+                float a = Mathf.Lerp(startDeg, endDeg, i / (float)steps) * Mathf.Deg2Rad;
+                pts[i] = new Vector2(cx + Mathf.Cos(a) * r, cy + Mathf.Sin(a) * r);
+            }
+            return pts;
+        }
+
+        void Update()
+        {
+            if (rotor == null || !UiClock.Animate) return;
+            rotor.Rotate(0f, 0f, -360f * Time.unscaledDeltaTime);
+        }
+
+        public void Detach()
+        {
+            for (int i = 0; i < hidden.Count; i++)
+                if (hidden[i] != null) hidden[i].enabled = true;
+            hidden.Clear();
+            if (this != null && gameObject != null)
+            {
+                if (Application.isPlaying) Destroy(gameObject);
+                else DestroyImmediate(gameObject);
+            }
+        }
+    }
+
     /// <summary>Small helpers the screens call to play JS animations on the nodes they build.</summary>
     public static class UiFx
     {

@@ -2,10 +2,15 @@
 from pathlib import Path
 import argparse
 from functools import lru_cache
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, resample_poly
+if __package__:
+    from . import rage_arts
+else:
+    import rage_arts
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2] / "Assets/Kage/Resources/Audio/SFX"
@@ -14,6 +19,9 @@ MS = RATE // 1000
 
 # Source plate, rough entry points and maximum length, milliseconds.
 CUTS = {
+    # Three separate fronts of the storm, followed by the more distant rolls.
+    "clap": ("storm", [1210, 2200, 4870], 1850),
+    "roll": ("storm", [2820, 4640, 6920], 2140),
     "thunder": ("storm", [20, 670], 2280),
     "thump": ("body", [28, 2230, 4610], 235),
     "stone": ("weight", [140, 1980, 3790, 5570], 1040),
@@ -24,6 +32,11 @@ CUTS = {
     "links": ("chain", [2930, 4850], 720),
     "scrape": ("chain", [550], 540),
     "ring": ("clang", [90, 4150], 1900),
+    "saya": ("tachi", [590], 165),
+    "sing": ("tachi", [1070], 800),
+    "grind": ("tachi", [4250, 4790], 606),
+    "coil": ("voltage", [1260], 1110),
+    "short": ("voltage", [2400], 370),
     "lock": ("draw", [945, 5300], 169),
     "wood": ("wood", [1610, 3510, 5890, 340], 210),
     "spark": ("zap", [200, 2410, 4510], 410),
@@ -70,8 +83,9 @@ def take(name, index, pitch, lo, hi, length, peak_ms):
     return norm(x)
 
 
-def render(layers, level, variant):
+def render(layers, level, variant, seed=0):
     mix = np.zeros(2300 * MS)
+    rng = None
     for name, db, pitch, delay, low, high, duration, anchor in layers:
         # Alternate the dry crack, body and edge balance as well as the take.
         if name in ("snap", "ring", "edge"):
@@ -79,8 +93,14 @@ def render(layers, level, variant):
         elif name == "thump":
             db += (0, 1.8, -1.5, .5, -1)[variant]
         speed = pitch * (1, .973, 1.042, .943, 1.067)[variant]
-        x = take(name, variant, speed, low, high, duration, anchor)
-        at = delay * MS
+        if callable(name):
+            # Synth layers have their own pitch curves, envelopes and seeded variation.
+            if rng is None:
+                rng = np.random.default_rng([seed, variant])
+            x = norm(name(np.arange(duration * MS) / RATE, rng))
+        else:
+            x = take(name, variant, speed, low, high, duration, anchor)
+        at = round(delay * MS)
         mix[at:at + len(x)] += x * 10 ** (db / 20)
     y = mix[:np.flatnonzero(abs(mix) > .0004)[-1] + MS * 12]
     y = np.tanh(norm(y) * 1.35)
@@ -146,7 +166,7 @@ def defence():
     for foe in (False, True):
         add("def_guard_break_foe" if foe else "def_guard_broken_player", 2 if foe else 1, -1.8,
             layer("snap"), body(-3, .68), sub(-3, .82, 480), layer("shards", -3, 1 if foe else .61, 38),
-            steel(1.04 if foe else .46, -7, 460, 7))
+            steel(1.04 if foe else .46, -7, 460, 7), steel(1.56 if foe else .31, -9, 510, 122))
     add("def_answer_tell", 1, -4, layer("lock"), steel(1.2, -6, 256, 12))
     add("tell_light", 2, -5, layer("lock"), steel(1.36, -10, 105))
     add("tell_heavy", 2, -4, layer("wood", -2, .69), layer("scrape", -6, 1.45, 0, 860, 12500, 205), steel(.62,-8,192))
@@ -155,7 +175,8 @@ def defence():
     add("off_combo_edge", 2, -6, layer("links", -4, 1.47), slice_(1.55, -4), sheen("scrape"))
     add("off_counter_hit", 2, -6, layer("snap", 0, .81), steel(.85, -8, 325), sub(-6))
     add("off_crit_accent", 2, -6, layer("shards", -2, 1.38), slice_(1.12, -3, 15))
-    add("off_whiff_punish", 2, -5, layer("lock"), steel(1.09, -6, 290, 36))
+    add("off_whiff_punish", 2, -5, layer("lock"), steel(1.09, -6, 290, 36), steel(1.63, -9, 260, 109))
+    add("off_punished", 2, -6, layer("snap",0,.81), sub(-6), steel(.64,-6,210,18), steel(.42,-7,311,93))
     add("proj_kunai_throw", 2, -5, slice_(1.53), layer("links", -10, 1.4, 0, 3300, 14000, 109))
     add("combat_ko", 1, -2, layer("wood", -2, .38), sub(-2, .78, 815), steel(.54,-6,1370), layer("grit", -10, .43, 163))
 
@@ -309,9 +330,60 @@ def bosses():
     # Individual electrical discharges keep Raikon's mark, tell and impact distinct.
     def arc(speed, delay=0):
         return layer("spark", -4, speed, delay, 175, 14500)
+    # The bolt cracks on the flash. Its lower front arrives behind the crack,
+    # then recedes below the next tell. Keep all three in one pooled voice.
+    def thunder(speed, length, db=0):
+        return (layer("clap", db - 2, speed, 19, 55, 2400, min(length, 740), 90),
+                layer("roll", db - 7, speed * .86, 126, 39, 445, length, 235))
     boss("raikon", [
-        ("blade_static", 2, -5, arc(.78), steel(.73, -7, 335), sheen("spark", -7, .79, 57)),
-        ("air_shear", 2, -4, arc(1.4), slice_(.9)),
+        # Bare tachi, cloth and deck. These also accompany the early moves in later phases.
+        ("blade_static", 2, -11, sheen("links", -3, 1.22), layer("sing", -7, .72, length=107)),
+        ("spark", 3, -7, layer("grind", -3, 1.53, 0, 2350, 15000, 110),
+         sheen("links", -4, 1.72), bite("lock", -8, 1.24)),
+        ("air_shear", 2, -8, slice_(1.32, -2, 14), layer("air", -6, 1.58, 0, 430, 9800, 161, 25)),
+        ("ground_scrape", 1, -6, layer("boot", -5, .88, length=131),
+         layer("grit", -2, .81, 13), layer("grind", -7, .69, 7, 255, 4900, 168)),
+        ("saya", 1, -7, layer("saya"), layer("wood", -5, 1.21, 5, length=83)),
+        ("draw", 2, -8, layer("sing", -3, .68, length=186), layer("scrape", -6, 1.62, 0, 840, 10500, 102)),
+        ("needle", 2, -9, layer("sing", -4, .82, length=149), sheen("scrape", -8, 1.55), bite("lock", -3, 1.27)),
+        ("slam_stone", 2, -4, layer("stone", -3, 1.12, 0, 65, 3100, 345, 17),
+         bite("snap", -2, .79), steel(.48, -7, 281), layer("grit", -8, .86, 31)),
+        ("plant", 1, -4, layer("wood", -3, .65), layer("snap", -1, 1.29, 4, 225, 7700, 135),
+         steel(.58, -5, 213), sub(-4, .93, 202), layer("shards", -8, .65, 32, 1400, 12300, 183)),
+
+        # The warnings live in different registers. Keep the metal free of discharge noise.
+        ("tell_steel", 2, -4, steel(.68, 0, 371), layer("sing", -7, .38, 6, 1250, 7100, 322), bite("lock", -9)),
+        ("tell_eye", 1, -5, layer("sing", 0, .97, 0, 3100, 12000, 335), steel(1.73, -4, 247, 8)),
+        ("tell_aura", 1, -5, layer("short", -4, 1.45, 0, 58, 1450, 254),
+         layer("coil", -2, 1.78, 0, 68, 960, 386), layer("spark", -8, .68, 0, 570, 4700, 175), sub(-7, .69, 362)),
+
+        # Storm Blade and Ascension. One air pass replaces the ordinary tachi swing.
+        ("swing", 3, -5, swoosh(.94, -2, 29), slice_(.88, -5, 29),
+         layer("spark", -5, 1.29, 0, 490, 12500, 154, 29)),
+        ("ignite", 1, -5, layer("sing", -2, .64, 45, 1000, 11000, 985),
+         steel(1.14, -5, 867, 65), layer("sing", -7, .96, 145, length=676)),
+        ("ascension", 1, -3, layer("snap", -1, .88, length=112), layer("spark", -3, .85, length=101),
+         sub(-3, .72, 480), *thunder(1.04, 1180, -5),
+         # From the chest burst, four flashes at +8/12/16/20 frames. Each crack clears the next.
+         *(layer("spark", -1-i*.5, 1.45-i*.17, round((8+4*i)*1000/60), 480, 13200, 42, 4) for i in range(4))),
+        ("boot_static", 1, -8, layer("boot", -4, 1.17, length=152), layer("spark", -2, 1.54, 9, 1700, 14700, 138),
+         layer("short", -7, 1.77, 56, 480, 8500, 122)),
+        ("kick_arc", 1, -6, body(-3, 1.25), layer("grit", -6, 1.52),
+         layer("spark", -2, 1.22, 0, 680, 10200, 144, 11)),
+        ("drag", 1, -6, layer("grind", -1, .91, 0, 230, 10100, 329), layer("scrape", -7, 1.13, length=311),
+         *(layer("spark", -7, speed, ms, 2200, 15400, 78) for ms, speed in [(6, 1.3), (113, 1.72), (238, 1.06)])),
+        ("pillar", 2, -7, layer("stone", -5, 1.34, 0, 95, 1280, 159, 12),
+         layer("spark", -2, -.97, 0, 480, 11500, 190, 58), slice_(-1.65, -4, 79), sheen("shards", -7, 1.52, 82)),
+        ("gale_low", 1, -6, swoosh(.81, -2, 31), slice_(.86, -5, 31), layer("spark", -9, 1.18, 14, 880, 9800, 154)),
+        ("gale_cross", 1, -5, slice_(1.31, -2, 17), slice_(.84, -4, 19, 36), arc(1.32, 22)),
+        ("residue", 1, -9, layer("short", -4, .53, 117, 1100, 12500, 678),
+         *(layer("spark", -3-i*2, 1.2-i*.14, ms, 2600, 15000, 165) for i, ms in enumerate([163, 385, 691, 935]))),
+        ("decoy_pop", 1, -6, bite("snap", -2, 1.71), layer("spark", -2, 1.64, 0, 340, 10800, 112), body(-6, 1.7)),
+        ("zenith_rise", 1, -6, swoosh(-1.22, -3, 121), layer("spark", -5, -1.07, 0, 590, 12500, 240, 148),
+         layer("sing", -6, .74, 129, length=145)),
+        # The falling blade has four frames until the deck hit. Leave the low end to the slam.
+        ("meteor", 1, -4, layer("edge", -1, 1.81, 0, 840, 15400, 54, 33),
+         layer("sing", -3, -.68, 0, 1500, 11500, 54, 29), layer("grind", -6, 1.8, 0, 3300, 15300, 54)),
         ("anchor", 1, -4, arc(.79), steel(.61), sub()),
         ("arc_detonate", 2, -3, arc(.7), layer("snap"), sub(-3)),
         ("arc_slice", 2, -4, arc(1.15), steel(.95,-7), slice_(1.05)),
@@ -319,23 +391,72 @@ def bosses():
         ("blink", 2, -4, arc(1.6), slice_(1.33), layer("lock")),
         ("charge_blade", 2, -4, arc(-.68), steel(.78,-5,650), layer("lock")),
         ("charge_palm", 1, -4, arc(-.78), swoosh(.6,-5,181), body()),
-        ("cloud_gather", 2, -5, arc(-.49), layer("stone",-4,-.81)),
-        ("finisher", 1, -2, arc(.54), *quake(.77), steel(.63,-7,990)),
-        ("ground_scrape", 1, -4, arc(.67), layer("grit",-4,.49), layer("scrape",-6,.74)),
-        ("ground_wave", 2, -4, arc(.82), swoosh(.61), sub()),
+        ("cloud_gather", 2, -5, arc(-.49), layer("stone",-4,-.81), layer("roll",-6,-.93,0,66,560,950,690)),
+        ("finisher", 1, -2, layer("saya", -3, .91), slice_(1.46, -2, 12), layer("sing", -1, .69, 9, length=885),
+         steel(.69, -5, 970, 47), layer("snap", -3, .66, 49), layer("thump", -3, .71, 51),
+         layer("stone", -1, .54, 53, 39, 225, 587, 39), layer("roll", -8, .81, 84, 47, 485, 1240, 162)),
+        ("ground_wave", 2, -4, arc(.82), swoosh(.61), sub(), layer("clap",-6,1.28,35,85,1300,480,85)),
         ("mantle", 1, -4, arc(.62), arc(-.62,144), steel(.6,-9,740)),
         ("mark_static", 1, -6, arc(1.13), sheen("spark", -8,.56,172)),
-        ("overload_pull", 1, -4, arc(-.57), swoosh(.52,-4,230), layer("links",-7)),
+        # The vacuum closes just before f48 (800 ms). Keep this at unity pitch.
+        ("overload_pull", 1, -4, layer("coil", -2, 1.41, 0, 55, 1450, 775),
+         layer("air", -6, -.51, 0, 85, 7400, 774, 632), layer("spark", -5, -.53, 0, 760, 14500, 775, 656),
+         layer("edge", -3, -.91, 591, 520, 15000, 184, 129), layer("saya", -4, .86, 733, 840, 10400, 42)),
         ("palm_release", 1, -3, arc(.78), body(), layer("thump"), sub()),
         ("redline_guard", 1, -3, arc(.99), steel(.56), layer("snap")),
-        ("slam_fissure", 2, -3, arc(.58), *quake(1.1)),
-        ("spark", 3, -5, arc(1.44), sheen("links",-9)),
-        ("swing", 3, -6, arc(1.23), sheen("scrape",-8,1.2)),
-        ("tell_aura", 1, -4, arc(-1.04), steel(.64,-6,350)),
-        ("tell_eye", 1, -4, arc(1.48), layer("lock"), steel(1.45,-7,204)),
-        ("tell_steel", 2, -4, arc(1.28), steel(.95,-4,291), bite("lock")),
+        ("slam_fissure", 2, -3, arc(.58), *quake(1.1), *thunder(1.14, 841, -4)),
         ("tether", 1, -4, arc(.84), layer("links",-5,.75), swoosh(1.14)),
-        ("thunder_strike", 3, -2, arc(.55), layer("stone", -2,.71), layer("snap"), arc(.82,130)),
+        ("thunder_strike", 3, -2, arc(.55), sub(-3,.71,525), layer("snap"), arc(.82,130),
+         *thunder(.9, 1720)),
+        ("cage", 1, -2.5, bite("snap", -1), arc(.89), arc(.62, 47), steel(.52,-8,590),
+         layer("snap",-4,.7,52), *thunder(.8, 1400)),
+        ("overload", 1, -2, layer("snap"), arc(.53), sub(-2,.62,780), *thunder(.71, 2070),
+         # Five smaller branches walk out from the central bolt, 11 + 4n frames later.
+         *(layer("spark", -6-i, 1.32-i*.12, round((11+4*i)*1000/60), 690, 10500, 119, 9) for i in range(5))),
+    ])
+
+    # Tsugumi: brittle vial lips, glass feathers opening, then their falling tips.
+    boss("tsugumi", [
+        ("vial", 2, -10, layer("lock",-2,1.48), steel(1.65,-5,180), sheen("shards",-7,1.35)),
+        ("quill", 3, -10, slice_(1.38,-3,14), layer("shards",-5,1.34,4,3200,16200,145), sheen("links",-8,1.6,31)),
+        ("wings", 2, -6, swoosh(.84,-3,61), layer("shards",-3,1.13,24,840,15000,540),
+         layer("links",-7,1.48,78), sheen("shards",-9,.82,155)),
+        ("shatter", 2, -5, layer("snap",-3,1.3), layer("shards",0,.94,7), body(-6,1.24), sheen("links",-6,1.4,102)),
+        ("recall", 2, -8, layer("shards",-4,-1.2,0,1600,15000,228,150), slice_(-1.1,-5,83), layer("lock",-5,1.42,144)),
+        ("dive", 2, -6, slice_(.84,-4,27), swoosh(.89,-5,60), layer("shards",-4,.77,0,1200,10700,255,76)),
+    ])
+
+    # Sayo: a dry scabbard count, thin silver draw and a much lower blade for Late Moon.
+    boss("sayo", [
+        ("tell_click", 2, -4, layer("lock",0,1.07,length=100), steel(1.26,-7,184,7)),
+        ("tell_tap", 2, -4, layer("wood",0,1.18,length=135), layer("lock",-8,.83,13), body(-7,1.37)),
+        ("draw", 3, -9, slice_(1.24,-3,24), layer("scrape",-6,1.6,0,1600,12200,143), steel(1.09,-8,275,24)),
+        ("home", 2, -12, layer("lock",0,.9), layer("wood",-7,1.34,14,length=100)),
+        ("line", 1, -9, steel(-.66,-3,388), layer("ring",-5,-.83,0,1100,6400,382,209)),
+        ("fall", 3, -5, slice_(.74,-2,13), steel(.64,-4,410,12), layer("air",-6,.64,0,145,1800,284,39)),
+    ])
+
+    # Utsushi: the same gesture again, quieter and pitched down, after the mask moves.
+    boss("utsushi", [
+        ("blink_out", 2, -7, swoosh(-.74,-2,108), layer("wood",-6,-.81,7,260,3500,157,109)),
+        ("blink_in", 2, -6, layer("wood",-3,.77), slice_(.83,-3,17), slice_(.64,-9,17,81)),
+        ("mirror", 3, -12, slice_(-1.28,-4,27), slice_(.91,-7,14,80), layer("wood",-8,.73,87,length=105)),
+        ("echo", 3, -7, slice_(.89,-3,12), layer("wood",-6,.93), slice_(.71,-7,12,80), layer("wood",-11,.74,80)),
+        ("mask", 3, -9, layer("wood",0,.68,length=125), layer("wood",-7,.58,65,length=109), sheen("grit",-10,.72)),
+        ("strings", 2, -7, bite("snap",-3,1.23), layer("scrape",-6,-1.32,0,900,9100,131,56), steel(.76,-8,353,72)),
+        ("fracture", 2, -5, layer("snap",0,.8), layer("wood",-3,.46,8), layer("snap",-6,.6,82),
+         layer("shards",-8,.49,96,450,6200,640), body(-5,.74)),
+    ])
+
+    # Kasane: free links on the cast, iron snapping taut only on a catch, slack on a miss.
+    boss("kasane", [
+        ("sickle", 2, -9, slice_(.93,-3,21), steel(.71,-7,224), layer("links",-6,.61,17,length=191)),
+        ("cast", 3, -8, layer("links",-2,.83,0,740,13000,315), swoosh(.81,-5,39), layer("scrape",-5,1.22,47,length=210)),
+        ("wheel", 2, -8, layer("links",-3,.71), layer("links",-5,.86,132), swoosh(.63,-5,102)),
+        ("lock", 2, -5, layer("lock",0,.61), layer("links",-3,.77,6), steel(.48,-6,418), body(-5,.81)),
+        ("slack", 2, -10, layer("links",-4,.59,0,300,7300,311), layer("grit",-5,.68,63), layer("boot",-6,.79,89)),
+        ("haul", 2, -7, layer("scrape",-2,.69,0,210,7100,397), layer("links",-6,.83,92), body(-7,.74)),
+        ("stamp", 2, -4, layer("wood",-2,.52), sub(-2,.73,515), layer("thump",-3,.64), steel(.36,-7,601,22), sheen("links",-7,.74,47)),
     ])
 
 
@@ -366,7 +487,7 @@ def interface():
             swoosh(speed, -5, 49), steel(speed, -6, 430, 60), sheen("links", -10, speed, 60))
     cue("UI", "ui_armor_select", 2, -9, layer("lock"), sheen("links", -7, 1.16))
     for key, layers in {
-        "nav_confirm": [layer("lock", 0, 1.32), body(-11, 1.6)],
+        "nav_confirm": [layer("lock", 0, 1.32), body(-11, 1.6), steel(1.16,-13,117,21)],
         "nav_back": [layer("wood", 0, .79), layer("grit", -11, 1.8)],
         "armory_buy": [layer("links", -4, 1.63), layer("wood", -4, 1.28)],
         "armory_equip_armor": [layer("links", -3, .75), layer("lock", -3, .8, 105)],
@@ -399,8 +520,10 @@ def stage():
     for key, layers in {
         "boss_phase": [steel(.49, -3, 950), layer("links", -8, .68), sub()],
         "fight_start": [layer("wood"), layer("wood", -4, .84, 89), sub(-3, .96, 400)],
-        "stage_clear": [layer("lock"), steel(.89, -5, 1320), sheen("shards", -9, 1.17, 80), swoosh(.64)],
-        "stage_fail": [layer("wood", 0, .44), layer("links", -7, .56, 110), sub(-4, .7, 745)],
+        "stage_clear": [layer("lock"), steel(.89, -5, 1320), sheen("shards", -9, 1.17, 80), swoosh(.64),
+                        steel(.59,-5,690,43), steel(1.18,-6,970,288)],
+        "stage_fail": [layer("wood", 0, .44), layer("links", -7, .56, 110), sub(-4, .7, 745),
+                       steel(.52,-6,590), steel(.35,-5,1190,228)],
         "title_card": [layer("wood", -3, .63), layer("scrape", -7, .8), steel(.56, -7, 740)],
         "wave_start": [layer("wood", 0, .86), layer("scrape", -6, 1.36), swoosh(1.14)],
         "wave_clear": [layer("lock"), steel(.87,-7,530), sheen("grit")],
@@ -415,8 +538,8 @@ def stage():
         "dlg_blip_whisper": [layer("grit", 0, 1.16, 0, 1900, 8800, 65)],
         "splash_reveal": [swoosh(.7, -3, 51), slice_(.93, -5, 58), steel(.77, -4, 976, 60),
                           layer("stone", -4, 1.12, 60), layer("snap", -5, .95, 60)],
-        "toast_alert": [layer("wood", 0, .94), layer("lock", -4, 1.22, 64)],
-        "toast_normal": [layer("wood", 0, 1.22), steel(1.31, -9, 172)],
+        "toast_alert": [layer("wood", 0, .94), layer("lock", -4, 1.22, 64), steel(.54,-7,155), steel(.36,-6,245,80)],
+        "toast_normal": [layer("wood", 0, 1.22), steel(.86, -7, 188), steel(1.29, -6, 357, 82), sheen("links",-12,1.52,88)],
     }.items():
         cue("UI", "ui_" + key, 2 if key == "dlg_blip_normal" else 1,
             -17 if "blip" in key else -5 if "splash" in key else -8, *layers)
@@ -432,33 +555,51 @@ def courtyard():
     return np.rint(norm(y) * 32768 * 10 ** (-15 / 20)).astype("<i2")
 
 
-def build(root, check=False):
+def build(root, check=False, arts_only=False):
     BANK.clear()
     expected = set()
-    for group in (defence, swings, hits, movement, bosses, core, interface, stage):
-        group()
-    # Retain the historical loop key for saved mix trims.
-    cue("Ambience", "amb_wind_taiko_loop", 1, -15)
+    if not arts_only:
+        for group in (defence, swings, hits, movement, bosses, core, interface, stage):
+            group()
+        # Retain the historical loop key for saved mix trims.
+        cue("Ambience", "amb_wind_taiko_loop", 1, -15)
+    rage_arts.register(cue, layer)
     files = 0
     for key, (folder, count, db, layers) in BANK.items():
         for i in range(count):
             name = key if count == 1 else f"{key}_{i + 1:02d}"
             path = root / folder / (name + ".wav")
             path.parent.mkdir(exist_ok=True, parents=True)
-            pcm = courtyard() if key == "amb_wind_taiko_loop" else render(layers, db, i)
+            pcm = courtyard() if key == "amb_wind_taiko_loop" else render(layers, db, i, int.from_bytes(key.encode(), "little"))
             if layers:
                 assert 20 * MS < pcm.size < 2400 * MS and not pcm[-1], name
             expected.add(path)
-            if layers and ("_hit_" in key or key.startswith(("def_parry_", "def_block_", "kind_clash", "ultimate_stomp"))):
+            if layers and (key in rage_arts.CONTACTS or "_hit_" in key or key.startswith(("def_parry_", "def_block_", "kind_clash", "ultimate_stomp"))):
                 if np.max(np.abs(pcm[:3 * MS])) < 328:
                     raise ValueError(f"Late contact in {name}")
             rate, existing = wavfile.read(path) if path.exists() else (0, None)
             if rate != RATE or existing.dtype != pcm.dtype or not np.array_equal(existing, pcm):
                 if check:
                     raise ValueError(f"Missing or out of date: {path}")
-                wavfile.write(path, RATE, pcm)
+                with NamedTemporaryFile(dir=path.parent, suffix="~", delete=False) as tmp:
+                    wavfile.write(tmp, RATE, pcm)
+                Path(tmp.name).replace(path)
             files += 1
-    if check:
+    if check and not arts_only:
+        # SAN-261 restored these original 44.1 kHz masters separately. Validate
+        # them in the game bank, but never render over them or require them in --out.
+        if root.resolve() == ROOT.resolve():
+            for stem in (
+                "Defence/def_rage_countered", "HUD/hud_rage_ready", "RageArts/art_cutin_freeze",
+                "RageArts/art_earth_rise", "RageArts/art_earth_smash", "RageArts/art_earth_wave_01",
+                "RageArts/art_earth_wave_02", "RageArts/art_requiem_dark", "RageArts/art_requiem_finisher",
+                "RageArts/hud_screen_crack", "RageArts/hud_screen_shatter",
+            ):
+                path = root / (stem + ".wav")
+                rate, pcm = wavfile.read(path)
+                if rate != 44100 or pcm.dtype != np.int16 or pcm.ndim != 1 or not pcm.any():
+                    raise ValueError(f"Invalid original master: {path}")
+                expected.add(path)
         extra = set(root.rglob("*.wav")) - expected
         if extra:
             raise ValueError(f"Unmanaged WAVs: {extra}")
@@ -469,6 +610,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT)
     parser.add_argument("--check", action="store_true", help="Compare without writing")
+    parser.add_argument("--rage-arts", action="store_true", help="Only the added rage-art cues, leaving the original masters alone")
     args = parser.parse_args()
-    build(args.out, args.check)
+    build(args.out, args.check, args.rage_arts)
 

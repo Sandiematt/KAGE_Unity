@@ -56,7 +56,7 @@ namespace Kage
             public bool right;
             public RectTransform root;
             public Vector2 basePos;
-            public Text name, sub, hpValue, rageIcon, rageReady, kunai;
+            public Text name, sub, hpValue, rageIcon, rageReady, rageKey, kunai;
             public HudBar chip, fill, posture;
             public Image postureTrack;
             public RawImage portrait;
@@ -249,7 +249,7 @@ namespace Kage
             return b;
         }
 
-        const float RageBarX = 28f, RageBarW = 251f, ReadyW = 104f;
+        const float RageBarX = 28f, RageBarW = 251f, ReadyW = 128f, ReadyKeyW = 21f;
 
         void BuildRageRow(Transform body, JsPanel p)
         {
@@ -267,7 +267,7 @@ namespace Kage
             p.rageFill.SetColors(Hex("#e8b45a"), Hex("#e8b45a"));
             // five segments: 2 px black dividers at every fifth
             for (int i = 1; i <= 4; i++) Ui.Box(bar, barW * i * 0.2f - 1f, 0f, 2f, barH, A(Color.black, 0.75f), "Seg");
-            // RAGE READY: a slanted gold slip at the bar's end, which gives way to it
+            // RAGE READY: a slanted gold slip at the bar's end, which gives way to it, with the button that spends it on a dark cap at its end
             var pill = Ui.Node(row, "Ready", 0, 0, ReadyW, 18.4f);
             pill.pivot = new Vector2(0.5f, 0.5f);
             p.ready = pill;
@@ -276,7 +276,10 @@ namespace Kage
             p.readyGlow.rectTransform.anchoredPosition = new Vector2(ReadyW * 0.5f, -9.2f);
             p.readyGlow.rectTransform.localScale = new Vector3(2.8f, 0.9f, 1f);
             p.readyPill = Ui.Shape(pill, 0, 0, ReadyW, 18.4f, Slant(ReadyW, 18.4f, 4.8f, true, 0f), Hex("#f3d48f"), Hex("#ffeec8"), null, true, "Pill");
-            p.rageReady = Lbl(pill, "RAGE READY", UiFont.Teko, 15, Hex("#1a0907"), -1.5f, 1.2f, ReadyW, 18.4f, TextAnchor.MiddleCenter, 2.3f, false);
+            p.rageReady = Lbl(pill, "RAGE READY", UiFont.Teko, 15, Hex("#1a0907"), -1.5f, 1.2f, ReadyW - ReadyKeyW, 18.4f, TextAnchor.MiddleCenter, 2.3f, false);
+            var cap = Ui.Node(pill, "Key", ReadyW - ReadyKeyW - 3.4f, 2f, ReadyKeyW, 14.4f);
+            Ui.Shape(cap, 0, 0, ReadyKeyW, 14.4f, Slant(ReadyKeyW, 14.4f, 3.8f, true, 0f), Hex("#1a0907"), null, null, false, "Cap");
+            p.rageKey = Lbl(cap, "", UiFont.Teko, 14, Hex("#ffe39b"), 0f, 1f, ReadyKeyW, 14.4f, TextAnchor.MiddleCenter, 0f, false);
             pill.gameObject.SetActive(false);
             // kunai: icon and count at the row's right end
             var k = Ui.Node(row, "Kunai", BodyW * 0.82f - 28f, 0, 28f, 18.4f);
@@ -411,7 +414,7 @@ namespace Kage
 
             if (p.right) return;
             if (p.spar) { ApplyTimingDots(p, v); return; }
-            // rage: a full bar with a Legendary weapon in hand makes room for RAGE READY and beats
+            // rage: a full bar with a weapon in hand that has a rage art makes room for RAGE READY and beats
             float beat = v.RageReady ? Mathf.PingPong(Time.unscaledTime * 1.4f, 1f) : 0f, barW = v.RageReady ? RageBarW - ReadyW - 8.8f : RageBarW;
             p.rageBar.localScale = new Vector3(barW / RageBarW, 1f, 1f);
             p.rageFill.SetFill(v.RageFill);
@@ -425,6 +428,8 @@ namespace Kage
                 p.ready.localScale = new Vector3(pop, pop, 1f);
                 p.readyGlow.color = A(Hex("#ffd98f"), 0.22f + 0.24f * beat + 0.4f * v.RageReadyPop);
                 p.readyPill.color = Color.Lerp(Hex("#f0e4cc"), Color.white, beat);
+                string key = KeyBindings.ShortLabel(GameAction.RageArt, InputDeviceTracker.LastUsed);
+                if (p.rageKey.text != key) p.rageKey.text = key;
             }
             if (p.kunaiRoot.gameObject.activeSelf != v.KunaiShown) p.kunaiRoot.gameObject.SetActive(v.KunaiShown);
             if (v.KunaiShown) { string ks = v.Kunai.ToString(); if (p.kunai.text != ks) p.kunai.text = ks; }
@@ -807,7 +812,8 @@ namespace Kage
                 Road = HudReader.Road(_stretch),
             };
             if (f.HasFoe) f.Foe = HudReader.Fighter(r, _foeName);
-            _model.RageArtInHand = l != null && l.HasRageArt;
+            // Petal Rain takes every attack press: RAGE READY waits until one would do something
+            _model.RageArtInHand = l != null && l.HasRageArt && HudReader.PetalRainFrame(l) < 0;
             if (f.Layout == HudLayout.Stretch) { HudReader.MiniBars(_stretch, _miniBars); f.MiniBars = _miniBars; }
             f.Speaker = _model.FightLine.Visible ? HudReader.FightLineAnchor(_lineSpeaker) : default;
             return f;

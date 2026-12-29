@@ -6,7 +6,7 @@ namespace Kage
     public enum FState
     {
         Intro, Idle, Walk, Crouch, Air, Land, Attack, Hitstun, Blockstun, Launched, Down, Thrown, KO, Victory,
-        /// <summary>Kage in the rage art of a Legendary weapon (RageArts/Fighter.RageArt.cs): nothing touches him, and there is no gravity.</summary>
+        /// <summary>Kage in the rage art of his weapon (RageArts/Fighter.RageArt.cs): nothing touches him, and there is no gravity.</summary>
         Ultimate,
         Run, Dash, Skid
     }
@@ -147,7 +147,7 @@ namespace Kage
         float _gaitPhase, _gaitRate, _gaitDir = 1f, _runBlend, _walkHeld;
         int _airFrame, _jumpDir, _airJumpFrame = 99;
         bool _airAttackUsed, _airJumpUsed, _airDashUsed, _jumpCut, _fromJump;
-        int _prevDy, _jumpBuf = 99, _dashBuf = 99, _dashCool;
+        int _prevDy, _jumpBuf = 99, _dashBuf = 99, _dashCool, _rageBuf = 99;
         int _dashFrame, _dashTotal, _dashDir;
         bool _dashAir;
         float _landHard;
@@ -275,6 +275,7 @@ namespace Kage
             move = null;
             comboCount = 0;
             if (FairT.queueInputs) _presses.Clear();
+            _rageBuf = 99;
             _landingLock = _pendingLanding = 0;
             _comboHits = _comboBounces = 0;
             _juggle = 0;
@@ -392,6 +393,9 @@ namespace Kage
             if (inp.k) Buffer(Btn.K, inp);
             if (inp.s) Buffer(Btn.S, inp);
             if (inp.x) Buffer(Btn.X, inp);
+            // the rage art: a press of its own beside the queue, so it is neither held up by a string nor breaks one (RageArts/Fighter.RageArt.cs)
+            _rageBuf++;
+            if (inp.rage) _rageBuf = 0;
             // jump: an explicit press, or up going from released to held (AI / stick)
             _jumpBuf++;
             if (_dashCool <= 0 || !FairT.keepDashThroughCooldown) _dashBuf++;

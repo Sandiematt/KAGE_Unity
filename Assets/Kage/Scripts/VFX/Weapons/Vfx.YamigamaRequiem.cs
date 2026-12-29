@@ -272,21 +272,19 @@ namespace Kage
         }
 
         /// <summary>
-        /// The blow of the two scythes: a cross of light, then the crescents, the scythes and the shadows all fall into one black sun, which goes out. With
-        /// <paramref name="kill"/> the prism bursts out of it.
+        /// The blow of the two scythes: a cross of light, then the crescents, the scythes and the shadows all fall into one black sun, which goes out.
         /// </summary>
-        public void RequiemClose(Vector2 at, float facing, bool kill)
+        public void RequiemClose(Vector2 at, float facing)
         {
             const float R = .62f;
             _requiemShut = 0f;
-            Note(Reap.Draw(this, "RequiemClose", kill ? 46f : 30f, true, ink =>
+            Note(Reap.Draw(this, "RequiemClose", 30f, true, ink =>
             {
                 float f = ink.f;
                 _requiemShut = f;
                 if (f < 3f)
                     for (int side = -1; side <= 1; side += 2)
                         Reap.Slit(ink, at, KMath.Dir(90f + 38f * side), 1.75f * (1f - .1f * f), (f < 1f ? .13f : .1f) * (1f - .2f * f), 70);
-                if (kill) Reap.PrismFall(ink, at, f - 3f, 38, 1.9f, 8, 40f, .018f);
                 float g = f - 1.5f, u = g / 24f;
                 if (g < 0f) return;
                 Reap.Sun(ink, at, R * (g < 2f ? 1.1f : 1f) * (1f - Reap.InCubic((g - 6f) / 10f)) * Reap.OutCubic((g + 1f) / 2f), 1f, 1.5f - .9f * Mathf.Clamp01((g - 6f) / 10f), g, 66);

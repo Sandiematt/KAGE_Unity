@@ -1,6 +1,6 @@
 # Kagetsu (影月): a crimson moon, laid down with a brush
 
-The rare katana, Kenjutsu. Every blow shows a phase of one moon. The point of a cut runs on a circle, so its stroke is a true lune on that circle. Only the Iai Counter and the last blow of the blade's finisher fill the circle.
+The rare katana, Kenjutsu. Every blow shows a phase of one moon. The point of a cut runs on a circle, so its stroke is a true lune on that circle. Only the Iai Counter, the last blow of the blade's finisher and the rage art fill the circle.
 
 | Phase | Blow |
 | --- | --- |
@@ -43,6 +43,10 @@ The shapes keep their colour to the end and get narrower instead of fading. On t
 | **Finisher with the blade** | the stroke of the draw at 216 | 276: a full moon, 1.6 m, behind the foe | as the Iai Counter | 26 later |
 
 Strokes run on the fight's time and creep on at three tenths of it through a hit-stop. Contacts run on real time.
+
+## Crimson Moon, the rage art
+
+Beats and frames: [weapon-styles.md](../weapon-styles.md#crimson-moon). `CrimsonMoonArt` draws with the same pen: two heavy strokes read from the drawings, the ink of a heavy cut on each, the low brush stroke of the dash under the last draw. Only the moon is its own (`Vfx.CrimsonMoonfall`, `Vfx.KagetsuArt.cs`): 1.95 m in radius, whole for four frames, still for ten with the cut open in it, gone at 58, and 30 embers climb out of the wound. The arena is dimmed behind it (`CrimsonMoonTint`). No screen effect and no prism: it is a Rare one.
 
 ## Effekseer accents
 

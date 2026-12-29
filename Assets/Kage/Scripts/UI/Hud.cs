@@ -50,7 +50,7 @@ namespace Kage
             _announce = MakeText("Announce", _root, 132, TextAnchor.MiddleCenter, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0, 90), new Vector2(1600, 200), true);
             _banner = MakeText("Banner", _root, 46, TextAnchor.MiddleCenter, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0, -150), new Vector2(1400, 80), true);
             _hint = MakeText("Hint", _root, 19, TextAnchor.LowerLeft, new Color(1, 1, 1, 0.62f), new Vector2(0f, 0f), new Vector2(380, 54), new Vector2(720, 90), false);
-            _hint.text = "MOVE  A/D   JUMP  W   CROUCH  S   GUARD  " + KeyBindings.Label(GameAction.Guard, InputDeviceKind.Keyboard) + " (+S low)\nPUNCH  J   KICK  K   KATANA  L   SHADOW ART  I   KUNAI  ↓+I\nTAB move list   F2 duel/training   F3 AI level   R restart";
+            _hint.text = "MOVE  A/D   JUMP  W   CROUCH  S   GUARD  " + KeyBindings.Label(GameAction.Guard, InputDeviceKind.Keyboard) + " (+S low)\nPUNCH  J   KICK  K   KATANA  L   SHADOW ART  U   KUNAI  ↓+U   RAGE ART  I\nTAB move list   F2 duel/training   F3 AI level   R restart";
             _training = MakeText("Training", _root, 24, TextAnchor.MiddleCenter, KMath.Hex("#F06F6E"), new Vector2(0.5f, 1f), new Vector2(0, -300), new Vector2(900, 34), true);
             _announce.text = _banner.text = "";
 
@@ -158,8 +158,8 @@ namespace Kage
                 "  tap O just before a blow: PARRY, then a COUNTER.   PARRIED by a foe: hold O or dash to recover early\n" +
                 "  A blow that connects can dash out of its recovery. A whiff can't: PUNISH a foe's whiff\n\n" +
                 "<b><color=#F06F6E>SHADOW ARTS</color></b>\n" +
-                "  I (35% meter) ........ Crimson Crescent (projectile)\n" +
-                "  ↓ + I ................ Kunai; with a Legendary weapon and full Rage, its RAGE ART\n\n" +
+                "  U (35% meter) ........ Crimson Crescent (projectile)      ↓ + U .... Kunai\n" +
+                "  I (full Rage) ........ RAGE ART: every weapon but the plain starter has its own (gamepad R3)\n\n" +
                 "<b><color=#F06F6E>MOVEMENT</color></b>\n" +
                 "  hold → walk, keep holding to run   Shift dash (→ / ← / air)   dash + hold → sprint\n" +
                 "  W / Space jump (tap = short hop), again in the air = double jump   ← walk back\n" +

@@ -19,7 +19,8 @@ namespace Kage.Tests
         [TestCase("Punch", "J", "Z")]
         [TestCase("Kick", "K", "X")]
         [TestCase("Katana", "L", "C")]
-        [TestCase("Shadow art", "I", "V")]
+        [TestCase("Shadow art", "U", "V")]
+        [TestCase("Rage art", "I")]
         [TestCase("Guard", "O", "B")]
         [TestCase("Dash", "Shift")]
         public void Keyboard_rows_name_every_bound_key(string row, params string[] keys)
@@ -32,6 +33,7 @@ namespace Kage.Tests
         [TestCase("Kick", "A")]
         [TestCase("Katana", "Y")]
         [TestCase("Shadow art", "B")]
+        [TestCase("Rage art", "R3")]
         [TestCase("Guard", "RB", "RT")]
         [TestCase("Dash", "LB", "LT")]
         public void Gamepad_rows_name_every_bound_button(string row, params string[] buttons)

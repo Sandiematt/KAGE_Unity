@@ -98,7 +98,7 @@ namespace Kage
                 .Key(44, Ready(), Ease.InOutQuad)
                 .Travel(8, 18, .32f).Travel(27, 38, -.32f)
                 .Hit(18, 21, FarKnife, 5, HitLevel.Mid, new Vector2(1.2f, 0.2f), stun: 20, hitstop: 5, shake: 0.09f, radius: 0.10f).Vector(StrikeVector.Mid)
-                .Cue(4, TsugumiAbilities.SlitTellCue, sound: false).Cue(18, TsugumiAbilities.SlitCutCue, sound: false).Cue(24, TsugumiAbilities.FadeCue, sound: false)
+                .Cue(4, TsugumiAbilities.SlitTellCue, sound: false).Accent(18, TsugumiAbilities.SlitCutCue).Cue(24, TsugumiAbilities.FadeCue, sound: false)
                 .Sword().Cancel(22);
 
             doorstep = new MoveDef("tsugumi.doorstep", "Doorstep", 48)
@@ -108,7 +108,7 @@ namespace Kage
                 .Key(48, Ready(), Ease.InOutQuad)
                 .Travel(8, 20, .34f).Travel(30, 42, -.34f)
                 .Hit(20, 25, Heel, 6, HitLevel.Low, new Vector2(1.5f, 0f), stun: 22, hitstop: 5, shake: 0.10f, radius: 0.12f).Vector(StrikeVector.Low)
-                .Cue(5, TsugumiAbilities.SweepTellCue, sound: false).Cue(20, TsugumiAbilities.SweepCutCue, sound: false).Cue(29, TsugumiAbilities.FadeCue, sound: false)
+                .Cue(5, TsugumiAbilities.SweepTellCue, sound: false).Accent(20, TsugumiAbilities.SweepCutCue).Cue(29, TsugumiAbilities.FadeCue, sound: false)
                 .Fx(18, 18, FxKind.Dust).Cancel(26);
 
             waxSeal = new MoveDef("tsugumi.waxSeal", "Wax Seal", 68)
@@ -118,7 +118,7 @@ namespace Kage
                 .Key(68, Ready(), Ease.InOutQuad)
                 .Travel(16, 26, .46f).Travel(46, 60, -.40f)
                 .Hit(26, 30, Knives, 9, HitLevel.Overhead, new Vector2(2.0f, 0.4f), stun: 26, hitstop: 9, shake: 0.26f, heavy: true, otg: true, radius: 0.11f, postureMul: 1.4f).Vector(StrikeVector.HighOverhead)
-                .Cue(4, TsugumiAbilities.SealTellCue, sound: false).Cue(26, TsugumiAbilities.SealStampCue, sound: false).Cue(40, TsugumiAbilities.FadeCue, sound: false)
+                .Cue(4, TsugumiAbilities.SealTellCue, sound: false).Accent(26, TsugumiAbilities.SealStampCue).Cue(40, TsugumiAbilities.FadeCue, sound: false)
                 .Fx(4, 4, FxKind.Glint).Fx(28, 28, FxKind.Dust).Sword();
 
             // out of her jump: she hangs with both knives up, then falls on them
@@ -130,7 +130,7 @@ namespace Kage
                 .Key(48, Ready(), Ease.InOutQuad)
                 .Travel(12, 21, 1.00f).Travel(22, 25, .12f)
                 .Hit(20, 25, FarKnife, 5, HitLevel.Mid, new Vector2(2.0f, 0.2f), stun: 20, hitstop: 5, shake: 0.10f, radius: 0.12f).Vector(StrikeVector.Mid)
-                .Cue(6, TsugumiAbilities.DashTellCue, sound: false).Cue(20, TsugumiAbilities.DashCutCue, sound: false).Cue(29, TsugumiAbilities.FadeCue, sound: false)
+                .Cue(6, TsugumiAbilities.DashTellCue, sound: false).Accent(20, TsugumiAbilities.DashCutCue).Cue(29, TsugumiAbilities.FadeCue, sound: false)
                 .Fx(12, 12, FxKind.Dust).Sword().Cancel(26);
 
             // ---------------------------------------------------------------- Return to Sender
@@ -145,7 +145,7 @@ namespace Kage
                 .Travel(9, 19, .34f).Travel(28, 36, .26f)
                 .Hit(19, 22, NearKnife, 4, HitLevel.High, new Vector2(0.6f, 0f), stun: 24, hitstop: 5, shake: 0.09f, radius: 0.11f).Vector(StrikeVector.HighOverhead)
                 .Hit(36, 40, FarKnife, 5, HitLevel.Mid, new Vector2(1.6f, 0.4f), stun: 22, hitstop: 6, shake: 0.12f, radius: 0.11f).Vector(StrikeVector.Upward)
-                .Cue(4, TsugumiAbilities.TalonTellCue, sound: false).Cue(19, TsugumiAbilities.TalonCutCue, sound: false).Cue(36, TsugumiAbilities.TalonCutCue, sound: false)
+                .Cue(4, TsugumiAbilities.TalonTellCue, sound: false).Accent(19, TsugumiAbilities.TalonCutCue).Accent(36, TsugumiAbilities.TalonCutCue)
                 .Cue(44, TsugumiAbilities.FadeCue, sound: false).Sword().Cancel(41);
 
             skim = new MoveDef("tsugumi.skim", "Skim", 52)
@@ -155,7 +155,7 @@ namespace Kage
                 .Key(52, Sender(), Ease.InOutQuad)
                 .Travel(9, 20, 1.05f).Travel(21, 26, .14f)
                 .Hit(20, 25, NearKnife, 6, HitLevel.Low, new Vector2(1.2f, 0f), stun: 24, hitstop: 5, shake: 0.12f, radius: 0.12f).Vector(StrikeVector.Low)
-                .Cue(5, TsugumiAbilities.SkimTellCue, sound: false).Cue(20, TsugumiAbilities.SkimCutCue, sound: false).Cue(30, TsugumiAbilities.FadeCue, sound: false)
+                .Cue(5, TsugumiAbilities.SkimTellCue, sound: false).Accent(20, TsugumiAbilities.SkimCutCue).Cue(30, TsugumiAbilities.FadeCue, sound: false)
                 .Fx(10, 10, FxKind.Dust).Sword().Cancel(26);
 
             flyingKnee = new MoveDef("tsugumi.flyingKnee", "Flying Knee", 58)
@@ -199,7 +199,7 @@ namespace Kage
             .Key(72, Sender(), Ease.InOutQuad)
             .Vault(12, 35, -0.72f, 1.9f, 0.3f, 0.35f).NoPush(12, 34)
             .Hit(32, 36, Knives, dmg, HitLevel.Overhead, new Vector2(2.2f, 0.6f), stun: 28, hitstop: 10, shake: 0.30f, heavy: true, otg: true, radius: 0.12f, postureMul: 1.4f).Vector(StrikeVector.HighOverhead)
-            .Cue(20, TsugumiAbilities.StoopWingsCue, sound: false).Cue(29, TsugumiAbilities.StoopFallCue, sound: false).Cue(35, TsugumiAbilities.StoopLandCue, sound: false).Cue(48, TsugumiAbilities.FadeCue, sound: false)
+            .Accent(20, TsugumiAbilities.StoopWingsCue).Accent(29, TsugumiAbilities.StoopFallCue).Cue(35, TsugumiAbilities.StoopLandCue, sound: false).Cue(48, TsugumiAbilities.FadeCue, sound: false)
             .Fx(12, 12, FxKind.Dust).Fx(35, 35, FxKind.Dust).Sword();
 
         /// <summary>The one blow she has in the air: a hang, both knives over her head, and straight down on them.</summary>
@@ -211,7 +211,7 @@ namespace Kage
             .Hang(1, 19)
             .Move(1, 19, 0f).Move(20, 20, 3.4f, -11.5f, true).Move(21, 33, 3.4f).Move(34, 66, 0f)
             .Hit(22, 33, Knives, dmg, HitLevel.Overhead, new Vector2(1.4f, 0f), stun: 24, hitstop: 7, shake: 0.18f, heavy: true, otg: true, radius: 0.12f).Vector(StrikeVector.HighOverhead)
-            .Cue(3, tell, sound: false).Cue(22, cut, sound: false).Cue(40, TsugumiAbilities.FadeCue, sound: false)
+            .Cue(3, tell, sound: false).Accent(22, cut).Cue(40, TsugumiAbilities.FadeCue, sound: false)
             .Fx(3, 3, FxKind.Glint).Sword().Air(endsOnLanding: false);
 
         /// <summary>The same leap knee as her lunge, thrown up instead of forward: her Rising Knife once she is the Sender (<see cref="AbilityDef"/>, MoveDef.variantFor).</summary>
@@ -223,7 +223,7 @@ namespace Kage
             .Key(56, Sender(), Ease.InOutQuad)
             .Travel(15, 25, .55f).Move(15, 15, 3f, 7.0f, true)
             .Hit(18, 25, Knee, 7, HitLevel.Mid, new Vector2(1.2f, 3.8f), stun: 24, hitstop: 7, shake: 0.18f, launch: true, radius: 0.20f).Vector(StrikeVector.Upward).Crit()
-            .Cue(4, TsugumiAbilities.RiseTellCue, sound: false).Cue(15, TsugumiAbilities.KneeLeapCue, sound: false).Cue(18, TsugumiAbilities.RiseCutCue, sound: false).Cue(42, TsugumiAbilities.FadeCue, sound: false)
+            .Cue(4, TsugumiAbilities.RiseTellCue, sound: false).Cue(15, TsugumiAbilities.KneeLeapCue, sound: false).Accent(18, TsugumiAbilities.RiseCutCue).Cue(42, TsugumiAbilities.FadeCue, sound: false)
             .Fx(15, 15, FxKind.Dust);
 
         // ---------------------------------------------------------------------------------------------- chest to chest
@@ -280,8 +280,8 @@ namespace Kage
             .Hit(33, 35, FarKnife, 2, HitLevel.High, new Vector2(0.4f, 0f), stun: 20, hitstop: 4, shake: 0.07f, radius: 0.11f).Vector(StrikeVector.Thrust)
             .Hit(50, 53, NearKnife, 3, HitLevel.Low, new Vector2(0.4f, 0f), stun: 22, hitstop: 5, shake: 0.09f, radius: 0.12f).Vector(StrikeVector.Low)
             .Hit(69, 73, Knives, 5, HitLevel.Mid, new Vector2(2.4f, 0.4f), stun: 24, hitstop: 8, shake: 0.20f, heavy: true, radius: 0.12f, postureMul: 1.3f).Vector(StrikeVector.Thrust)
-            .Cue(4, TsugumiAbilities.ExpressTellCue, sound: false).Cue(18, TsugumiAbilities.ExpressStabCue, sound: false).Cue(33, TsugumiAbilities.ExpressStabCue, sound: false)
-            .Cue(50, TsugumiAbilities.ExpressStabCue, sound: false).Cue(69, TsugumiAbilities.ExpressStabCue, sound: false).Cue(78, TsugumiAbilities.FadeCue, sound: false).Sword();
+            .Cue(4, TsugumiAbilities.ExpressTellCue, sound: false).Accent(18, TsugumiAbilities.ExpressStabCue).Accent(33, TsugumiAbilities.ExpressStabCue)
+            .Accent(50, TsugumiAbilities.ExpressStabCue).Accent(69, TsugumiAbilities.ExpressStabCue).Cue(78, TsugumiAbilities.FadeCue, sound: false).Sword();
 
         // ---------------------------------------------------------------------------------------------- buttons
         /// <summary>
