@@ -79,12 +79,14 @@ A clip `<clip>@<stance>` without a line follows the plain clip's, and the plain 
 | --- | --- |
 | `'Great Sword Pack/great sword slash'` | that path under `D:/GAME DEV/Combat Library`, without `.fbx` (`KAGE_TAKES` names another folder) |
 | `'raikon:Great Sword Slash(1)'` | the file of that name in any subfolder of `E:/PROJECTS/KAGE MATERIALS/RAIKON/raikon combat moves` |
+| `'akari:Female Walk'` | the file of that name in `D:/GAME DEV/Combat Library/Akari`. They sit on a female skeleton of their own, so always name them this way: as `'Akari/Female Walk'` her chest comes out back to front |
 
 - **A frame is always a thirtieth of a second, and a take starts at frame 1.** Raikon's 37 takes are recorded at 60 a second. The renderer converts them as it loads them, so for all of them `frames`, splice times, `period`, the warm-up and `FAR` mean what they mean for the old pack. `Great Sword Slash` has 212 recorded frames and runs from 1 to 106 here. For a frame number read in Blender or a player at 60, take `1 + (n - 1) / 2`. Use whole numbers in `frames` where you can; the last source frame of a clip may be a fraction (2026-12-25).
 - One splice may mix both folders: `source=[(0,'Great Sword Pack/great sword idle',1), (8,'raikon:Punching(1)',1), (20,'raikon:Punching(1)',13)]`.
 - **Size.** His skeleton is 8 times the master's by leg length, and `GROW` scales the hips by that. Checked against the takes that are in both folders: the hips of `Great Sword Jump Attack` go 5.25 units, and 5.13 in the old pack.
 - **Skeleton.** His spine, right arm and some leg bones are turned about their own length against the master's, by up to 180 degrees, and his thighs and shins have other proportions. `ROLLS` turns them back and `fit_legs` puts each ankle where it is in the take. Head and hands then come out within a millimetre of the same take in the old pack (he is 80 mm tall), the ankles within 6. A new folder of takes needs both checked: a cape or a breastplate on back to front is the sign.
 - To add a folder, name it in `FOLDERS` in `render.py`, with its bone turns in `ROLLS`.
+- **Bone turns without a take in both folders.** Akari's table (2026-12-29) is worked out from the two rest poses alone: source rest turn inverted, times the shortest turn from the master's bone direction to the source's, times the master's rest turn. That middle turn is left out for the trunk, neck, head, shoulders, feet and toes, and a hand takes its forearm's. The same sum gives Raikon's measured table to within 1.1 degrees.
 
 ## The master body
 
@@ -128,6 +130,7 @@ Several people can work on one fighter as well. `raikon.py` and Act II's sub-bos
    | `sayo.py` | A sword that lives in its scabbard (`bared` pushes it out a little), and the scabbard as the left hand's weapon (`off_carry`) |
    | `utsushi.py` | Two faces under one hood that go round (`face`), and a second stance with its back to the camera |
    | `kasane.py` | A chain that is wound on an arm, whirled and cast (`cast`, `swing`, `coil`, `taut`, `whip`). `land` puts its weight on a hit point of the reach file |
+   | `akari.py` | A costume in one file per part, each a mixin (`akari_head`, `akari_body`, `akari_skirt`, `akari_fans`), a palette for each phase (`phase`, `PHASES`), hands that come out in front of a wide skirt (`room`), a skirt traced from the painting (`akari_trace/`), and design sheets of her own (`akari_proof.py`). Design only so far: no combat clips |
    | `hollow_ward.py` | A gate for a costume: stiff boards on hinges that clear the arms, and a staff that slides (`slide`) |
    | `hollow_mimic.py` | Kage's own shape gone wrong, quills for hair, and hands that throw and catch what they hold (`kunai`, `open_hand`, `carry`) |
    | `young_kage.py`, `young_rem.py` | Two fighters on one costume module (`young_parts.py`) and one table (`young_school.py`), two stances, hips that sway over planted feet (`stand` with `sway`), a leap drawn at its height (`ground` as a number), open hands (`palm`) |

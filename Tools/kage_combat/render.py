@@ -40,7 +40,7 @@ OLD, LIBRARY = Path("D:/SETUP's/kage_2"), Path('D:/GAME DEV/Combat Library')
 source = Path(os.environ.get('KAGE_TAKES') or (OLD if OLD.exists() else LIBRARY))
 AGAIN = 'raikon'    # whose bone turns the takes of the Combat Library need: they were exported with the same model
 # More folders of takes. 'raikon:Great Sword Slash(1)' is the file of that name in any subfolder of his.
-FOLDERS = {'raikon': Path('E:/PROJECTS/KAGE MATERIALS/RAIKON/raikon combat moves')}
+FOLDERS = {'raikon': Path('E:/PROJECTS/KAGE MATERIALS/RAIKON/raikon combat moves'), 'akari': LIBRARY/'Akari'}
 # How each bone of a folder's skeleton is turned about itself against the master's: a source turn times this is the master's. Bones not named are the
 # same. Measured from takes that are in both folders ('Great Sword Power Up' and others), where it is constant to a tenth of a degree. Without it
 # Raikon's chest would sit back to front and his sword hand turned over.
@@ -52,6 +52,13 @@ ROLLS = {'raikon': {
     **dict.fromkeys(('LeftToeBase','LeftToe_End'),(-.9881,-.1109,-.0737,-.0768)),
     'RightLeg': (.955,0,-.2967,0), 'RightFoot': (.9499,.0077,.2957,-.1007),
     **dict.fromkeys(('RightToeBase','RightToe_End'),(.8879,.3072,.3149,-.1345)),
+}, 'akari': {   # the female skeleton of Combat Library/Akari. Worked out from the two rest poses: the same sum gives Raikon's table to within 1.1 degrees
+    'Hips': (0.7071,-0.7071,0,0), 'Neck': (0.7071,-0.7071,-0,0), 'Head': (0.7071,-0.7071,0,0),
+    'Spine': (0.9999,-0.0172,0,0), 'Spine1': (0.9999,-0.0171,0,0), 'Spine2': (0.9999,-0.0171,0,0),
+    'LeftShoulder': (0.9653,-0.2526,-0.0579,0.0311), 'LeftArm': (0.9974,0,-0.0719,-0), 'LeftForeArm': (0.9965,-0,-0.0833,0), 'LeftHand': (0.9965,-0,-0.0833,0),
+    'RightShoulder': (0.9659,-0.2482,0.0466,-0.0562), 'RightArm': (0.9989,-0,0.046,0), 'RightForeArm': (0.9983,-0,0.0577,-0), 'RightHand': (0.9983,0,0.0577,-0),
+    'LeftUpLeg': (1,0,0.0013,-0), 'LeftLeg': (0.9842,0,-0.1771,0), 'LeftFoot': (0.9822,0.1036,-0.0227,-0.1549), 'LeftToeBase': (0.9846,0.1139,0.1108,0.0725), 'LeftToe_End': (0.952,0.038,0.0701,-0.2955),
+    'RightUpLeg': (1,0,0.0015,-0), 'RightLeg': (0.9982,-0,-0.0598,-0), 'RightFoot': (0.9803,0.0722,-0.0777,0.1665), 'RightToeBase': (0.9349,0.3356,-0.1141,0.0177), 'RightToe_End': (0.9677,0.0307,-0.0295,0.2484),
 }}
 FPS = 30       # what a source frame counts in every clip table: frame 1 is the start of a take, frame 31 a second later
 master = 'Standing Melee Attack Horizontal'  # Same mesh as Front Facing, in the bind pose dynamics.py measures
