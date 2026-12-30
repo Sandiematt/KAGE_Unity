@@ -53,6 +53,8 @@ namespace Kage
 
         /// <summary>How much of the breath shows, 0 to 1, how far on this breath is, 0 to 1, and how far he is out of breath, 0 to 1.</summary>
         public float On => _on;
+        /// <summary>The same as it is drawn, eased at both ends.</summary>
+        public float Shown => Mathf.SmoothStep(0f, 1f, _on);
         public float Phase => _phase;
         public float Exertion => _spent;
 
@@ -89,7 +91,7 @@ namespace Kage
             Vector2 Units(Vector2 uv) => new((uv.x - clip.pivotNormalized[0]) * clip.cellWidth / clip.sprites[0].pixelsPerUnit, (uv.y - clip.pivotNormalized[1]) * clip.cellHeight / clip.sprites[0].pixelsPerUnit);
             var hips = image.pivot is { Length: 2 } p ? Units(new Vector2(p[0], p[1])) : new Vector2(0f, 1.4f);
             var chest = image.Point(SpritePoint.Chest, out var uv, out _) ? Units(uv) : hips + new Vector2(ChestAhead, ChestUp);
-            _at = new Vector4(feet.x + facing * chest.x * scale, feet.y + chest.y * scale, facing / scale, Mathf.SmoothStep(0f, 1f, _on));
+            _at = new Vector4(feet.x + facing * chest.x * scale, feet.y + chest.y * scale, facing / scale, Shown);
             float gust = _scarf ? .75f + .5f * Wind.Noise(457, _clock * .29f) : 0f;
             _body = new Vector4(hips.y - chest.y, -chest.y, Scarf * gust, Ripple * gust);
             Vector4 Along(float[] hilt, float[] tip)

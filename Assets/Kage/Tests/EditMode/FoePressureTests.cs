@@ -82,7 +82,8 @@ namespace Kage.Tests
                 // waits for the next. The longest wait of sixteen fights is an outlier there; it was the whole fight, fifteen seconds, for all five of them.
                 bool crowded = chapter != null;
                 Assert.LessOrEqual(t.GapP95, crowded || fights ? 6.5f : 5f, id + ", seconds without an attack\n" + t);
-                Assert.LessOrEqual(t.gap / 60f, crowded ? 14f : 8f, id + ", the longest without an attack\n" + t + "\n" + string.Join("\n", t.holes));
+                // and against a Kage who swings back, one who reels as his turn comes waits for the next one too
+                Assert.LessOrEqual(t.gap / 60f, crowded ? 14f : fights ? 11f : 8f, id + ", the longest without an attack\n" + t + "\n" + string.Join("\n", t.holes));
             }
         }
 

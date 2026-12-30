@@ -151,7 +151,7 @@ namespace Kage.Tests
             flow.Controller.OpenArmory();
             flow.Send(MenuCommand.Next);
             yield return Until(() => flow.ArmoryWorld.Fighters.Count == 1, 10f, "the hairstyle preview");       // his sheets are read in the background
-            Assert.AreEqual(6, Armory.View.Tiles.Length);
+            Assert.AreEqual(5, Armory.View.Tiles.Length);
             Assert.AreEqual("tile:spike", Focus);
             flow.Send(MenuCommand.Right);
             Assert.AreEqual("spike", flow.Controller.Save.equipped.hairstyle);
@@ -177,6 +177,16 @@ namespace Kage.Tests
                 Assert.AreEqual(tile.Id, Preview.Character.hairstyle);
                 Assert.AreEqual(tile.Id, Preview.Sprites?.HeadPiece?.Id, "on his sprites, as he fights in it");
             }
+            // helmets have a price since 2026-12-29: one he does not own is only tried on, and goes on as he buys it
+            Assert.AreEqual("messy_layers", new SaveStore(dir).Load().equipped.hairstyle);
+            flow.Active.Nav.SetFocus("primary");
+            flow.Send(MenuCommand.Submit);
+            Assert.IsFalse(GameRules.Owns(flow.Controller.Save, GearKind.Hairstyles, "ash_dragon"), "not with the coins he starts with");
+            flow.Controller.Save.coins = Hairstyles.Price("ash_dragon");
+            Armory.Select("ash_dragon");
+            flow.Active.Nav.SetFocus("primary");
+            flow.Send(MenuCommand.Submit);
+            Assert.AreEqual(0, new SaveStore(dir).Load().coins);
             Assert.AreEqual("ash_dragon", new SaveStore(dir).Load().equipped.hairstyle);
             flow.Send(MenuCommand.Back);
             flow.Controller.OpenCampaign();

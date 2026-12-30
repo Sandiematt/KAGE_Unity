@@ -181,12 +181,13 @@ namespace Kage.Tests
 
         /// <summary>
         /// The frames of a hole ("3.2 s: Hitstun 81, Launched 36, thinks 1") in which nothing of Kage's kept them from striking. Reeling, behind the guard, thrown, falling,
-        /// lying there and getting up are his doing, and so is the step back out of a blow of his. The seconds are rounded, so it may be three frames off.
+        /// lying there and getting up are his doing, and so is the step back out of a blow of his. Nor are they free in a move of their own, named here by its id, whose blows
+        /// come by themselves (Tsugumi on her knee, calling her letters back). The seconds are rounded, so it may be three frames off.
         /// </summary>
         internal static int Free(string hole)
         {
             float seconds = float.Parse(hole.Substring(0, hole.IndexOf(' ')), System.Globalization.CultureInfo.InvariantCulture);
-            int his = System.Text.RegularExpressions.Regex.Matches(hole, @"(?:: |, )(?:Hitstun|Blockstun|Launched|Down|Thrown|getUp\w*|backflip) (\d+)").Cast<System.Text.RegularExpressions.Match>().Sum(m => int.Parse(m.Groups[1].Value));
+            int his = System.Text.RegularExpressions.Regex.Matches(hole, @"(?:: |, )(?:Hitstun|Blockstun|Launched|Down|Thrown|getUp\w*|backflip|\w+(?:\.\w+)+) (\d+)").Cast<System.Text.RegularExpressions.Match>().Sum(m => int.Parse(m.Groups[1].Value));
             return Mathf.RoundToInt(seconds * 60f) - his;
         }
 

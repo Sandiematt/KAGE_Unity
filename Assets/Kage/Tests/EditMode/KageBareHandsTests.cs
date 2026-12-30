@@ -293,7 +293,7 @@ namespace Kage.Tests
         {
             var set = Bare;
             foreach (var clip in set.Clips.Values) Assert.AreEqual("sheathed", clip.weapon, clip.id);
-            Assert.Greater(BladePixels(Katana.Clips[SpriteClips.Idle]), 2000, "the check finds a drawn blade");
+            Assert.Greater(BladePixels(Katana.Clips[SpriteClips.Idle]), 1000, "the check finds a drawn blade");
             foreach (var clip in set.Clips.Values) Assert.Less(BladePixels(clip), 20, clip.id);
         }
 

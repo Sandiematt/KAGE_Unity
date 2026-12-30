@@ -73,11 +73,11 @@ namespace Kage.Tests
         static string Ring(RingCue cue, RingTone tone) => AkariRings.Cue(cue, tone);
         int Count(CombatEventType type, string move) => _events.Count(e => e.Source == _akari && e.Type == type && e.MoveId == move);
 
-        void Fight(float kageX = -1.5f, float akariX = 1.5f, int phase = 0, IInputSource his = null)
+        void Fight(float kageX = -1.5f, float akariX = 1.5f, int phase = 0, IInputSource his = null, int seed = 2718)
         {
             if (_root != null) Object.DestroyImmediate(_root);
             _root = new GameObject("AkariBoss");
-            var b = new FightBuilder(_root.transform, 2718, manualClock: true);
+            var b = new FightBuilder(_root.transform, seed, manualClock: true);
             b.AddGround();
             _kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, his ?? new StandStill());
             _akari = b.Spawn(CharacterCatalog.Get(Akari.Id), 1, new StandStill());
@@ -104,6 +104,15 @@ namespace Kage.Tests
         }
 
         void Unhurt() => _kage.health = _kage.maxHealth;
+
+        /// <summary>From here on she thinks for herself. An AI has her style and her knobs from her definition, which it takes at a spawn (<see cref="FightBuilder"/>).</summary>
+        AIInputSource Think(float level = .6f)
+        {
+            var ai = new AIInputSource { level = level };
+            ai.Configure(_akari.Character);
+            _akari.input = ai;
+            return ai;
+        }
 
         /// <summary>Until she is on this frame of this move.</summary>
         void Until(MoveDef move, int frame, int within = 900, System.Action each = null)
@@ -208,7 +217,7 @@ namespace Kage.Tests
         public void A_whip_that_is_parried_stops_her_as_any_blow_does()
         {
             Fight(-1.6f, 1.6f, 1);
-            _akari.input = new AIInputSource();
+            Think();
             _akari.QueueForcedMove(AkariFight.GoldWhip);
             Until(AkariFight.GoldWhip, 26);
             _kage.input = new ScriptedInput().Add(1).Add(8, buttons: "G");
@@ -590,9 +599,11 @@ namespace Kage.Tests
             Assert.AreEqual(10, Director.BeatsParried);
             Assert.AreEqual(hp, _kage.health);
             Assert.AreEqual(1, Cues(AkariRings.Shatter).Count());
-            Run(AkariFight.RequiemLands + 3);
+            for (int i = 0; i < 60 && !_akari.GuardBroken; i++) Run(1);          // the hit-stop of the shattering holds her first
             Assert.IsTrue(_akari.GuardBroken);
             Assert.IsTrue(_events.Any(e => e.Type == CombatEventType.GuardBroken && e.Target == _akari && e.MoveId == AkariFight.TenfoldJudgmentId));
+            Run(4);
+            Assert.IsTrue(_akari.GuardBroken);
             Assert.Less(_akari.Pos.y, .1f, "on the deck");
             Assert.AreEqual(HitResult.Hit, Strike2());
             Assert.IsTrue(_akari.LastHitCrit);
@@ -794,8 +805,8 @@ namespace Kage.Tests
                 int swept = 0;
                 for (int seed = 0; seed < 4; seed++)
                 {
-                    Fight(-.7f, .7f, phase, new Guarding());
-                    _akari.input = new AIInputSource { level = .7f + .1f * seed };
+                    Fight(-.7f, .7f, phase, new Guarding(), 2718 + seed);
+                    Think(.7f + .1f * seed);
                     _ctx.Events.Published += e => { if (e.Source == _akari && e.Type == CombatEventType.Hit && e.MoveId.StartsWith(AkariFight.AnkleSweepId)) swept++; };
                     Run(60 * 12, Unhurt);
                 }
@@ -823,7 +834,7 @@ namespace Kage.Tests
         public void Inside_two_metres_in_the_Crimson_Orbit_she_answers_on_her_first_free_frame(float apart)
         {
             Fight(-apart * .5f, apart * .5f, 1);
-            _akari.input = new AIInputSource { level = .8f };
+            Think(.8f);
             Run(2, Unhurt);
             string answer = null;
             for (int i = 0; i < 12 && answer == null; i++) { Run(1, Unhurt); if (_akari.IsAttacking) answer = _akari.move.id; }
@@ -834,7 +845,7 @@ namespace Kage.Tests
         public void She_never_gives_the_same_answer_three_times_running()
         {
             Fight(-.6f, .6f, 1);
-            _akari.input = new AIInputSource { level = .8f };
+            Think(.8f);
             var answers = new List<string>();
             MoveDef last = null;
             Run(60 * 40, () =>
@@ -849,13 +860,13 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void The_fourth_blow_in_a_row_meets_her_way_out()
+        public void The_third_blow_in_a_row_meets_her_way_out()
         {
             string[] outs = { AkariFight.WeaveSnapId, AkariFight.RingRepulseId, AkariFight.DemonUpperId };
             for (int phase = 0; phase < 3; phase++)
             {
                 Fight(-.6f, .6f, phase);
-                _akari.input = new AIInputSource { level = .8f };
+                Think(.8f).passive = true;         // her way out is not hers to choose, and she begins nothing before it
                 Run(2);
                 _akari.Stagger(4);
                 for (int blow = 1; blow <= AkariFight.BreaksOutAfter; blow++)
@@ -871,7 +882,7 @@ namespace Kage.Tests
         public void Her_AI_fights_through_every_phase_with_her_own_moves()
         {
             Fight(-1.6f, 1.6f);
-            _akari.input = new AIInputSource { level = 0.8f };
+            Think(0.8f);
             var played = new HashSet<string>();
             float[] at = { 1f, 0.7f, 0.35f, 0.12f };
             for (int p = 0; p < at.Length; p++)

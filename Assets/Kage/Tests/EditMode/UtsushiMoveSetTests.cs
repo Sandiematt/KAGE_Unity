@@ -61,6 +61,17 @@ namespace Kage.Tests
             Assert.AreEqual(UtsushiAbilities.TakenFall, UtsushiInside.TakenHands[0].variantFor(utsushi)?.id, "after " + blow.id);
         }
 
+        /// <summary>And for a kick, a kick.</summary>
+        [Test]
+        public void AKick_IsGivenBackWithTheLeg()
+        {
+            Fight(2.2f, new AIInputSource { level = .8f, passive = true });
+            var blow = kage.moves.All.First(m => m != null && m.hits.Count > 0 && !m.airborne && UtsushiMoves.KindOf(m) == Technique.Heel);
+            kage.StartMove(blow);
+            for (int i = 0; i < 10; i++) loop.StepHeadless();
+            Assert.AreEqual(UtsushiAbilities.TakenLeg, UtsushiInside.TakenHands[0].variantFor(utsushi)?.id, "after " + blow.id);
+        }
+
         void Until(Func<bool> condition, int limit = 180)
         {
             for (int i = 0; i < limit && !condition(); i++) loop.StepHeadless();

@@ -97,9 +97,12 @@ namespace Kage.Tests
             var moves = f.moves.All.ToList();
             foreach (string id in f.Character.abilities) moves.Add(f.AbilityMove(id));
             moves.Add(f.Style?.riposte);
-            if (f.Phases != null) moves.AddRange(f.Phases.Boss.phases.Select(p => p.enterMove));
+            if (f.Phases != null) moves.AddRange(f.Phases.Boss.phases.SelectMany(p => new[] { p.enterMove, p.lastStand }));
             if (f.CharacterId == Utsushi.Id) moves.AddRange(UtsushiInside.TakenHands);      // which of them he plays goes by Kage's last blow
             if (f.CharacterId == Raikon.Id) moves.Add(RaikonAscendant.ArcAnchorRecall);       // a frame of Arc Anchor starts it, so no move leads to it
+            // the brothers go on with their bare hands once the wooden swords are down
+            if (f.CharacterId == YoungKage.Id) moves.AddRange(SparHands.Elder.buildMoves(new MoveSets().Get(WeaponFamilies.Katana)).All);
+            if (f.CharacterId == YoungRem.Id) moves.AddRange(SparHands.Younger.buildMoves(new MoveSets().Get(WeaponFamilies.Katana)).All);
             moves.RemoveAll(m => m == null);
             for (int i = 0; i < (f.Phases?.Count ?? 0); i++)
             {
@@ -198,9 +201,14 @@ namespace Kage.Tests
             Assert.AreSame(all["Idle"], Shown(0, "Idle"));
             Assert.AreSame(all["Idle@crimson"], Shown(1, "Idle"));
             Assert.AreSame(all["Idle@demon"], Shown(2, "Idle"));
-            // both fans are open from the second phase on: what the last one has no drawing for is the second's, and never the plain one with a fan folded
-            foreach (string id in new[] { "Walk", "Run", "Block", "HitRecoil" }) Assert.AreSame(all[id + "@crimson"], Shown(2, id), id);
-            Assert.AreSame(all["Parry"], Shown(2, "Parry"), "one drawing for all three");
+            // the rings are out from the second phase on, and the demon moves in drawings of her own
+            foreach (string id in new[] { "Walk", "Run", "Block", "HitRecoil" })
+            {
+                Assert.AreSame(all[id + "@crimson"], Shown(1, id), id);
+                Assert.AreSame(all[id + "@demon"], Shown(2, id), id);
+            }
+            Assert.AreSame(all["Parry"], Shown(1, "Parry"), "what a stance has no drawing for is the one below it");
+            Assert.AreSame(all["Parry@demon"], Shown(2, "Parry"));
         }
 
         [Test]
@@ -313,7 +321,8 @@ namespace Kage.Tests
                 float gap = lands - (drawn - slide);
                 report.Add($"{move.id}: lands {lands:F2}, drawn {drawn - slide:F2}, gap {gap:F2}, slid {slide:F2}");
                 if (gap > SpriteBridge.MaxSlide) far.Add(move.id);
-                else if (lands - drawn >= .06f) loose.Add(report.Last());
+                // the dive's hits are baked from its drawings (YamigamaMoves.FitWeapons), to the centimetre. What is measured here is the chain of the hidden rig, and in the air no picture slides to it
+                else if (lands - drawn >= .06f && move.id != "chain.shadowFall") loose.Add(report.Last());
             }
             Debug.Log($"[Sprite reach] {id}\n" + string.Join("\n", report));
             CollectionAssert.IsEmpty(loose, "slid short of the blow");

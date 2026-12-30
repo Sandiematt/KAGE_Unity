@@ -648,13 +648,15 @@ namespace Kage
         }
 
         /// <summary>Heart of Ten: the one floor that will be spared.</summary>
-        static void OpenTheHeartsFloor(Fighter f) => LayIvory(f, HeartSafeHalf, HeartSafeNear, HeartSafeFar, 66);
+        static void OpenTheHeartsFloor(Fighter f) =>
+            LayIvory(f, HeartSafeHalf, HeartSafeNear, HeartSafeFar, 60, HeartBlast.strikeFrames + 2);      // the blast goes by the fight's frames, however fast she plays the move
 
         /// <summary>
-        /// Ivory ground: between <paramref name="near"/> and <paramref name="far"/> metres from him, clear of the walls and of her, until frame <paramref name="until"/> of the move.
+        /// Ivory ground: between <paramref name="near"/> and <paramref name="far"/> metres from him, clear of the walls and of her, until frame <paramref name="until"/> of the move
+        /// and <paramref name="after"/> frames of the fight more.
         /// He gets there on foot.
         /// </summary>
-        static void LayIvory(Fighter f, float half, float near, float far, int until)
+        static void LayIvory(Fighter f, float half, float near, float far, int until, int after = 0)
         {
             var d = AkariDirector.Of(f);
             var foe = Foe(f);
@@ -665,8 +667,9 @@ namespace Kage
             float Worth(float x) => Mathf.Min(Mathf.Abs(x - foe.Pos.x), near) + (aloft ? 0f : Mathf.Min(Mathf.Abs(x - f.Pos.x), half + 0.7f));
             float best = Mathf.Clamp(foe.Pos.x + side * off, left, right), other = Mathf.Clamp(foe.Pos.x - side * off, left, right);
             if (Worth(other) > Worth(best) + 0.05f) best = other;
-            (d.SafeX, d.SafeHalf, d.SafeUntil) = (best, half, d.Now + f.TicksUntil(until));
-            Ring(f, RingCue.Floor, RingTone.Ivory, new Vector2(best, Ground(f)), f.TicksUntil(until) / 60f, new Vector2(2f * half, 0.2f));
+            int lasts = f.TicksUntil(until) + after;
+            (d.SafeX, d.SafeHalf, d.SafeUntil) = (best, half, d.Now + lasts);
+            Ring(f, RingCue.Floor, RingTone.Ivory, new Vector2(best, Ground(f)), lasts / 60f, new Vector2(2f * half, 0.2f));
         }
 
         /// <summary>He stands on Ivory ground.</summary>

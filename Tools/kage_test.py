@@ -1,6 +1,6 @@
-"""EditMode tests for one worktree, safe to use from several agents at once on this 16 GB PC.
+"""EditMode or PlayMode tests for one worktree, safe to use from several agents at once on this 16 GB PC.
 
-  python Tools/kage_test.py <worktree> <filter-regex or ALL> [label]
+  python Tools/kage_test.py <worktree> <filter-regex or ALL> [label] [EditMode or PlayMode]
 
 Waits for a free Unity slot: one test run at a time, or two when 4 GB of memory is free. Puts back the ProjectSettings
 files Unity rewrites. Prints compile errors and failed tests, and writes Logs/<label>.xml and .log in the worktree.
@@ -10,6 +10,7 @@ import os, re, shutil, subprocess, sys, tempfile, time, xml.etree.ElementTree as
 from pathlib import Path
 tree, pattern = Path(sys.argv[1]).resolve(), sys.argv[2]
 label = sys.argv[3] if len(sys.argv) > 3 else 'run'
+mode = sys.argv[4] if len(sys.argv) > 4 else 'EditMode'
 logs = tree/'Logs'; logs.mkdir(exist_ok=True)
 xml, log = logs/f'{label}.xml', logs/f'{label}.log'
 xml.unlink(missing_ok=True)
@@ -24,13 +25,14 @@ def free_mb():
 start = time.time()
 while True:
     live = running()
-    mine = [l for l in live if str(tree).lower() in l.lower().replace('/','\\')]
+    # The path must end there: an agent's worktree lies inside the main tree.
+    mine = [l for l in live if re.search(re.escape(str(tree).lower())+r'(?![\\\w])', l.lower().replace('/','\\'))]
     # A second Unity only starts when 4 GB is free: this PC has 16 GB.
     if not mine and (not live or (len(live) < 2 and free_mb() > 4000)): break
     if time.time()-start > 540: sys.exit('No free Unity slot after 9 minutes. Try again.')
     time.sleep(5)
 keep = Path(tempfile.mkdtemp())/'ps'; shutil.copytree(tree/'ProjectSettings', keep)
-args = [os.path.expanduser('~/AppData/Local/Unity/bin/unity.exe'),'test',str(tree),'--mode','EditMode','-o',str(xml)]
+args = [os.path.expanduser('~/AppData/Local/Unity/bin/unity.exe'),'test',str(tree),'--mode',mode,'-o',str(xml)]
 if pattern != 'ALL': args += ['--filter', pattern]
 t = time.time()
 with open(log,'w',encoding='utf8',errors='replace') as f: code = subprocess.run(args, stdout=f, stderr=subprocess.STDOUT).returncode

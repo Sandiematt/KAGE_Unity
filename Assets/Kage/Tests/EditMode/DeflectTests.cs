@@ -92,7 +92,7 @@ namespace Kage.Tests
             Odds(1f, 0f);
             Fight(Shiden.Id, 12);
             _kage.StartMove(((KatanaMoves)_kage.moves).iai);
-            for (int i = 0; i < 14; i++) _loop.StepHeadless();
+            for (int i = 0; i < 40; i++) _loop.StepHeadless();         // he counts it once the hit-stop of the parry lets him go
             Assert.AreEqual(1, _ai.BlowsMet);
             Assert.Greater(BossTuning.Current.deflectRest, 60, "Kage has a whole string that is not met behind every one that is");
             Assert.LessOrEqual(BossTuning.Current.deflectRun, 2);

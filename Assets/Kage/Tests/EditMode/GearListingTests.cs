@@ -181,9 +181,9 @@ namespace Kage.Tests
                     all++;
                     if (ArmoryListing.Listed(kind, it.Id)) listed++;
                 }
-            // 13 weapons, 20 head cosmetics and 18 armors. Act I exposes nine weapons and ten armors.
-            Assert.AreEqual(51, all);
-            Assert.AreEqual(39, listed);
+            // 13 weapons, 19 head cosmetics (the low ponytail went on 2026-12-29) and 18 armors. Act I exposes nine weapons and ten armors.
+            Assert.AreEqual(50, all);
+            Assert.AreEqual(38, listed);
         }
     }
 }

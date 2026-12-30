@@ -29,7 +29,8 @@ namespace Kage
                 // the Act II boss fights above Raikon (2026-12-06, owner: "make her harder than raikon"): more defence than his .16, more damage than his ×1.1, a sharper brain than his
                 // +0.3, and a guard bar that breaks less easily than the spec's 100 / 1.45 (his phase tempo is matched and passed in AkariFight's phase tables)
                 defense = .2f,
-                damageMul = 1.2f,
+                // 1.2 until 2026-12-30: the blows of the rings are lighter than the fans' were, and she emptied Kage's bar no faster than Raikon (AkariDifficultyTests)
+                damageMul = 1.4f,
                 speedMul = 1.12f,
                 postureMax = 110f,
                 aiSkill = AiSkill,

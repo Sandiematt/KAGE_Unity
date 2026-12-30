@@ -51,7 +51,7 @@ namespace Kage.Tests
             Assert.AreSame(sets.For(shade), sets.For(tutorial), "one set a fight");
             Assert.IsInstanceOf<KatanaMoves>(sets.For(CharacterCatalog.Get(KageCharacter.Id)));
             Assert.AreEqual(0.75f, tutorial.moveRate);
-            Assert.AreEqual(0.3f, tutorial.attackRate);
+            Assert.AreEqual(0.25f, tutorial.attackRate);
             Assert.AreEqual(1f, shade.moveRate);
         }
 

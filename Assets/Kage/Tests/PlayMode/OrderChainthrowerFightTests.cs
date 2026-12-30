@@ -53,16 +53,19 @@ namespace Kage.Tests
             // Kage walks at him from 1.4 m: he fights from 1.5 m (fightRange), so he gives ground once Kage is inside that instead of trading, then throws his chain
             var f = Duel(-1.2f, 0.2f, Foe.Ai);
             f.KageInput.Add(2400, fwd: 1);
-            float foeStart = f.Ronin.Pos.x;
+            // he may come in for a blow first (CloseString): what counts is the ground he gives from where he came nearest
+            float nearest = f.Ronin.Pos.x, given = 0f;
             int away = 0;
             for (int i = 0; i < 12; i++)
             {
                 float x = f.Ronin.Pos.x;
                 f.Run(20);
                 if (f.Ronin.Pos.x > x + 0.02f) away++;
+                nearest = Mathf.Min(nearest, f.Ronin.Pos.x);
+                given = Mathf.Max(given, f.Ronin.Pos.x - nearest);
                 Debug.Log($"SAN-99 t={i * 20} gap {f.Ronin.Pos.x - f.Kage.Pos.x:0.00} foe x {f.Ronin.Pos.x:0.00}");
             }
-            Assert.Greater(f.Ronin.Pos.x, foeStart + 0.4f, "he backs off while Kage closes in");
+            Assert.Greater(given, 0.35f, "he backs off while Kage closes in");
             Assert.GreaterOrEqual(away, 3, "in several steps");
             f.KageInput.Add(2400);
             f.Run(2000);

@@ -22,7 +22,7 @@ namespace Kage.Tests
     {
         const int Seed = 2718, Cap = 60 * 600, MaxQuiet = 900, Settle = 60 * 4;
         const float Wall = 7.9f;
-        static readonly int MaxCaged = AkariFight.CageFrames + 90;       // its frames are her time, which a perfect dodge of his slows
+        static readonly int MaxCaged = AkariFight.CageFrames + 150;      // its frames are her time, which every hit-stop holds and a perfect dodge of his slows
         static readonly System.Reflection.FieldInfo LiveField = typeof(Vfx).GetField("_live", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
 
         GameObject _vfxGo;
@@ -77,13 +77,32 @@ namespace Kage.Tests
 
         /// <summary>
         /// Kage with Act I's last gear and twenty times the health (the pacing convention: his real damage against her real health), times
-        /// <paramref name="help"/> more for a driver that never guards.
+        /// <paramref name="help"/> more for a driver that never guards, whose blows may be <paramref name="harder"/>.
         /// </summary>
-        static CharacterDef Kage(float help = 1f)
+        static CharacterDef Kage(float help = 1f, float harder = 1f)
         {
             var d = PacingKit.Helped(PacingKit.LoadoutOf("act1.boss").Kage);
             d.healthMul *= help;
+            d.damageMul *= harder;
             return d;
+        }
+
+        /// <summary>
+        /// The bot, who has learnt one thing since she fights with rings: his guard goes up a few frames before each of them strikes. Without it he never came near her in the Crimson Orbit.
+        /// </summary>
+        sealed class RingBot : IInputSource
+        {
+            readonly ProfileAiTestKit.KageBot _bot = new();
+            public void Sample() => _bot.Sample();
+            public FrameInput Poll(Fighter self)
+            {
+                var his = _bot.Poll(self);
+                var d = AkariDirector.Peek(self.opponent);
+                if (d == null || self.IsAttacking) return his;
+                foreach (var p in d.Out)
+                    if (p != null && p.Alive && p.Tag is AkariFight.Flight s && s.beat - d.Now is >= 0 and <= 3) return new FrameInput { guard = true };
+                return his;
+            }
         }
 
         /// <summary>What one fight did, and the first frame that broke a rule (null when none did).</summary>
@@ -134,15 +153,15 @@ namespace Kage.Tests
 
         static bool Combat(CombatEvent e) => e.Type is CombatEventType.Hit or CombatEventType.Blocked or CombatEventType.Parried or CombatEventType.Clashed or CombatEventType.Countered;
 
-        IEnumerator Play(IInputSource kage, string label, int minMoves, float help = 1f, int cap = Cap)
+        IEnumerator Play(IInputSource kage, string label, int minMoves, float help = 1f, float harder = 1f)
         {
-            _fight = new HeadlessFight(Seed, Foe.Ai, -2.0f, 2.0f, foeDef: CharacterCatalog.Get(Akari.Id), kageDef: Kage(help));
+            _fight = new HeadlessFight(Seed, Foe.Ai, -2.0f, 2.0f, foeDef: CharacterCatalog.Get(Akari.Id), kageDef: Kage(help, harder));
             var f = _fight;
             f.Ai.level = StageWorld.FoeLevel(StageWorldKind.Boss);
             f.KageInput.fallback = kage;
             f.KageInput.Add(1);
             var w = new Watch();
-            while (w.Frames < cap && f.Kage.state != FState.KO && f.Ronin.state != FState.KO && w.Broken == null)
+            while (w.Frames < Cap && f.Kage.state != FState.KO && f.Ronin.state != FState.KO && w.Broken == null)
             {
                 f.Run(1);
                 w.Frame(f, Live);
@@ -172,7 +191,7 @@ namespace Kage.Tests
             Debug.Log(sb.ToString());
 
             Assert.IsNull(w.Broken, w.Broken);
-            Assert.IsTrue(ended, $"no knock-out of hers in {cap} frames (Kage {f.Kage.health:0.0}, Akari {f.Ronin.health:0.0})");
+            Assert.IsTrue(ended, $"no knock-out of hers in {Cap} frames (Kage {f.Kage.health:0.0}, Akari {f.Ronin.health:0.0})");
             CollectionAssert.AreEqual(new[] { 0, 1, 2 }, f.Events(CombatEventType.BossPhaseChanged).Select(e => e.Index).ToArray(), "three phases, in order");
             var allowed = new HashSet<string>(AkariStyle.Moves);
             var stray = w.Moves.Keys.Where(id => !allowed.Contains(id)).ToArray();
@@ -183,7 +202,7 @@ namespace Kage.Tests
             Assert.GreaterOrEqual(AkariFight.AllAbilityIds.Count(w.Moves.ContainsKey), minMoves, "what she has comes up in one fight");
             Assert.Greater(hers.Count, 10, "her blows land");
             Assert.Greater(_cues, fightFrames / 30, "her effects were drawn (more than two a second)");
-            Assert.Greater(w.MaxLive, 12, "and lived on the rendered frames");
+            Assert.Greater(w.MaxLive, 3, "and lived on the rendered frames");         // few at a time: her look was made calm on 2026-12-30
 
             int last = 0, quiet = 0;
             foreach (var e in f.Log.All.Where(Combat)) { quiet = Mathf.Max(quiet, e.Frame - last); last = e.Frame; }
@@ -223,14 +242,13 @@ namespace Kage.Tests
             Assert.Less(Live, 60, "her lights are out");
         }
 
-        // One rendered frame per tick. Allow the editor time to draw all 54,000 ticks on a long run.
+        // One rendered frame per tick. Allow the editor time to draw all 36,000 ticks on a long run.
         [UnityTest, Timeout(600000)]
         public IEnumerator A_Kage_bot_beats_her_through_every_phase_with_the_effects_live_and_nothing_breaks()
         {
-            // twice the helped health and half as long again: the bot never blocks or parries, and since her health went up (health.json
-            // akari 4.16) it ran out of twenty times the health at about 400 s with her a fifth left; with twice that it knocked her out at
-            // 584 s (2026-12-14). This test watches the fight's rules, not its balance.
-            yield return Play(new ProfileAiTestKit.KageBot(), "Kage bot", 22, help: 2f, cap: Cap * 3 / 2);
+            // twice the helped health, and blows twice as hard: the bot never blocks, parries nothing but her rings and seldom gets near her in the Crimson Orbit. With his own blows it had her at
+            // 7 % after 900 s (2026-12-30). This test watches the fight's rules, not its balance.
+            yield return Play(new RingBot(), "Kage bot", 22, help: 2f, harder: 2f);
         }
 
         [UnityTest]

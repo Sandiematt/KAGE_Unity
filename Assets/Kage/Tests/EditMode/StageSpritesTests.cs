@@ -13,6 +13,27 @@ namespace Kage.Tests
         readonly List<Object> _made = new();
         readonly List<string> _loads = new();
 
+        /// <summary>
+        /// What other fixtures drew stays in memory after them: a fighter's set, the idle preview of one, the sets they put together themselves. Each points at the sheets these tests ask about, and any
+        /// of them brings a sheet back. Here every one of those sheets starts on the disk.
+        /// </summary>
+        [SetUp]
+        public void StartCold()
+        {
+            var wanted = new[] { OrderIronclad.Id, OrderShieldbearer.Id, Shiden.Id, KageCharacter.Id }.SelectMany(SpriteSheetMemory.Sheets).ToHashSet();
+            var resident = SpriteSheetMemory.Resident(wanted).Values;
+            if (resident.Count == 0) return;
+            var sets = Resources.FindObjectsOfTypeAll<SpriteFighterSet>();
+            var slices = Resources.FindObjectsOfTypeAll<Sprite>().Where(s => wanted.Contains(AssetDatabase.GetAssetPath(s))).ToArray();
+            // the sheets, their slices and the sets go together, as StageSprites lets them go: a slice without its sheet stays empty
+            foreach (var set in sets) set.Forget();
+            foreach (var sheet in resident) Resources.UnloadAsset(sheet);
+            foreach (var slice in slices) Resources.UnloadAsset(slice);
+            foreach (var set in sets)
+                if (AssetDatabase.Contains(set)) Resources.UnloadAsset(set);
+                else Object.DestroyImmediate(set);
+        }
+
         [TearDown]
         public void TearDown()
         {
@@ -51,7 +72,7 @@ namespace Kage.Tests
                 ["act1.stretch4"] = "kage order_footman order_shieldbearer order_chainthrower order_runner order_ironclad hollow_husk",
                 ["act1.sub4"] = "kage shiden",
                 ["act1.boss"] = "kage raikon",
-                ["interlude.spar"] = "",
+                ["interlude.spar"] = "young_kage young_rem",
                 ["act2.stretch1"] = "kage hollow_shade hollow_flicker order_runner",
                 ["act2.sub1"] = "kage tsugumi",
                 ["act2.stretch2"] = "kage hollow_shade hollow_mimic hollow_flicker hollow_ward",
@@ -60,7 +81,7 @@ namespace Kage.Tests
                 ["act2.sub3"] = "kage utsushi",
                 ["act2.stretch4"] = "kage hollow_shade hollow_mimic hollow_flicker hollow_ward hollow_husk",
                 ["act2.sub4"] = "kage kasane",
-                ["act2.boss"] = "kage",
+                ["act2.boss"] = "kage akari",
             };
             CollectionAssert.AreEquivalent(GameRules.Stages.Select(s => s.Id), expected.Keys);
             foreach (var stage in GameRules.Stages)

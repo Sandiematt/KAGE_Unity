@@ -114,7 +114,7 @@ namespace Kage
         void TickLastStand()
         {
             var move = Current.lastStand;
-            if (move == null || LastStandSpent || HasDeferredEntry || _f.health > _f.maxHealth * Current.lastStandAt) return;
+            if (move == null || LastStandSpent || HasDeferredEntry || _f.health > (float)(_f.maxHealth * Current.lastStandAt)) return;     // the cast: the product may be kept finer than the health it is held against
             if (_f.IsAttacking && _f.move == move) { LastStandSpent = move.Invulnerable(_f.moveFrame); return; }
             if (InStance && _f.ForcedMove == null && !(_f.IsAttacking && _f.move == Current.enterMove)) _f.QueueForcedMove(move);
         }

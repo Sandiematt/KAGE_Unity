@@ -55,7 +55,6 @@ namespace Kage.Tests
             ("tsugumi.undelivered.answer", FoeCheck.Travel, HeldStride),
             ("tsugumi.lunge", FoeCheck.Travel, HeldStride),
             ("tsugumi.risingKnife.sender", FoeCheck.Used, "her answer to a jump: since she presses on (2026-12-29) this Kage never gets to jump at her. TsugumiFightTests has him jump"),
-            ("tsugumi.stoop.air", FoeCheck.Used, "what she does on a press in the air: she leaps with her abilities, and the shared AI makes her jump at him less than once in twelve minutes"),
             ("tsugumi.falseAddress", FoeCheck.Cast, "the stance is her shut wings, drawn from the fourth picture on; the clip's strike is the burst that ends it"),
         });
         // Late Moon breaks no Cast: she hangs its lines from a step of the move (SayoAbilities.HangLines), and that check knows only what the move's own data throw or lay.
@@ -78,6 +77,7 @@ namespace Kage.Tests
             ("utsushi.maskThrust", FoeCheck.Travel, DrawnSteps),
             ("utsushi.backToFront", FoeCheck.Travel, DrawnSteps),
             ("stolenFang", FoeCheck.Travel, DrawnSteps),
+            ("utsushi.takenHand.leg", FoeCheck.Used, "it gives back a kick, which this Kage throws too seldom among his last blows. UtsushiMoveSetTests has him kick"),
             ("utsushi.takenHand.fall", FoeCheck.Used, "it gives back a blow from above or a throw, and this Kage hardly has the time for either. UtsushiMoveSetTests has him strike one"),
         });
         [Test] public void Kasane_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Kasane.Id, allowed: new[]
@@ -87,10 +87,24 @@ namespace Kage.Tests
             (KasaneAbilities.Fang, FoeCheck.Travel, DrawnSteps),
             (KasaneAbilities.Closed, FoeCheck.Cast, "his seal opens on the floor while the third cast is still to come, and his heel brings it down long after it: the heel is no blow of the move"),
         });
-        [Test] public void Akari_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Akari.Id);
+        [Test] public void Akari_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Akari.Id, allowed: new[]
+        {
+            (AkariFight.IronSnapId, FoeCheck.Windup, "she plays it in her first phase alone, where it takes 10.7 frames. Her buttons hold it too, so it is measured here at the demon's pace"),
+            (AkariFight.TrappingHandsId, FoeCheck.Windup, "9.8 frames, a fifth of a frame under the ten"),
+            (AkariFight.FlyingKneeId, FoeCheck.Travel, HeldStride),
+            (AkariFight.FlyingKneeId + ".demon", FoeCheck.Travel, HeldStride),
+            (AkariFight.RingRepulseId, FoeCheck.Reach, "the shock ring round her boot is the blow, and goes as far as the boot is drawn"),
+            (AkariFight.GoldWhipId, FoeCheck.Reach, "four rings lash out from her hand: the line of them is the blow, and the drawn point is the end of it"),
+            (AkariFight.SkyStepVaultId, FoeCheck.Travel | FoeCheck.Reach, "she steps over him and strikes from behind, wherever he stands"),
+            (AkariFight.RingNodeBlitzId, FoeCheck.Travel, "she goes through him, three times, and the game carries her"),
+            (AkariFight.PrisonFlurryId, FoeCheck.Travel, "in the cage she goes as far as she needs to be a step from him"),
+            (AkariFight.SakuraReversalAnswerId, FoeCheck.Travel, "she turns round him, to his other side"),
+            (AkariFight.SakuraReversalAnswerId + ".demon", FoeCheck.Travel, "she turns round him, to his other side"),
+        });
         [Test] public void HollowWard_FightsWithMovesOfItsOwn() => FoeMoveSetChecks.Check(HollowWard.Id,
             allowed: new[]
             {
+                ("ward.lintel", FoeCheck.Used, "its answer to a jump it can still catch: this Kage jumps too seldom in front of it. HollowWardMimicFightTests has him jump"),
                 ("ward.wheel", FoeCheck.Cast, "the staff turns light blows aside while it whirls, before the first of its two drawn strikes"),
                 ("ward.reach", FoeCheck.Travel, "one lunge that leaves the floor (`ground` in its recipe): the game carries it the metre, and the rear foot is gathered in after it"),
             });

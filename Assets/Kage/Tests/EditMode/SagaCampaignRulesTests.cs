@@ -165,7 +165,9 @@ namespace Kage.Tests
             {
                 Assert.AreEqual(id, flow.SelectedStage, "the map lands on the stage that just opened");
                 Assert.IsTrue(flow.BeginLoadout(), id + " opens its loadout");
-                Assert.IsTrue(flow.StartStage());
+                // the brothers' spar has no loadout and begins at once
+                if (GameRules.Stage(id).Kind != StageKind.Spar) Assert.IsTrue(flow.StartStage(), id);
+                Assert.AreEqual(FlowScreen.Stage, flow.Screen, id);
                 flow.FinishStage(Win());
                 Assert.AreEqual(FlowScreen.Results, flow.Screen);
                 Assert.IsTrue(flow.LastOutcome.Win && flow.LastOutcome.FirstClear, id);

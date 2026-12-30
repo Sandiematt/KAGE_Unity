@@ -1,3 +1,4 @@
+using System.Linq;
 using NUnit.Framework;
 using Kage.Rules;
 
@@ -113,7 +114,8 @@ namespace Kage.Tests
         public void HairstylesAreFreeCosmetics()
         {
             var s = Fresh();
-            foreach (var id in Hairstyles.Ids)
+            // helmets share the slot and have a price since 2026-12-29
+            foreach (var id in Hairstyles.Ids.Where(id => Hairstyles.HelmetTier(id) == null))
             {
                 Assert.IsTrue(GameRules.EquipItem(s, GearKind.Hairstyles, id));
                 Assert.IsFalse(GameRules.BuyItem(s, GearKind.Hairstyles, id));
@@ -200,7 +202,9 @@ namespace Kage.Tests
             var loaded = GameRules.OpenSave("{\"coins\":1200,\"equipped\":{\"helmet\":\"kuro_zukin\"},\"owned\":{\"helmets\":{\"kuro_zukin\":4}}}").Save;
             Assert.AreEqual("spike", loaded.equipped.hairstyle);
             Assert.AreEqual(1200, loaded.coins);
-            StringAssert.DoesNotContain("helmet", SaveSerializer.Serialize(loaded));
+            Assert.IsEmpty(loaded.owned.helmets, "the JS game's helmets are no helmets of this one");
+            StringAssert.DoesNotContain("kuro_zukin", SaveSerializer.Serialize(loaded));
+            StringAssert.DoesNotContain("\"helmet\"", SaveSerializer.Serialize(loaded));
         }
 
         [Test]

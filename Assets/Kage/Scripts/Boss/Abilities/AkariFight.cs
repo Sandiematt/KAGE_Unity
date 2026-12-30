@@ -131,7 +131,7 @@ namespace Kage
         }
 
         /// <summary>Her way out of a beating: once this many blows in a row have landed on her.</summary>
-        public const int BreaksOutAfter = 4;
+        public const int BreaksOutAfter = 3;
 
         static void RegisterAbilities()
         {
@@ -143,7 +143,9 @@ namespace Kage
             Reg(AnkleSweepId, AnkleSweep, 2.4, 0f, 1.7f).move.variantFor = InPhaseThree(AnkleSweepDemon);
             Reg(AxeHeelId, AxeHeel, 3.2, 0f, 1.75f);
             Reg(CrimsonPalmId, CrimsonPalm, 5.0, 0f, 1.95f).pushAway = true;         // it clears a Kage who will not stop, too
-            Reg(WeaveSnapId, WeaveSnap, 4.0, 0f, 1.75f, 0.8f).escapeAfterHits = BreaksOutAfter;
+            var weave = Reg(WeaveSnapId, WeaveSnap, 4.0, 0f, 1.75f, 0.8f);
+            weave.escapeAfterHits = BreaksOutAfter;
+            weave.pushAway = true;              // under his blow and up behind it: the palm takes too long against a quick hand
             Reg(TrappingHandsId, TrappingHands, 3.4, 0f, 1.6f, 1.2f);
             Reg(IronBridgeId, IronBridge, 7.0, 0f, 2.2f, 0.7f);
             // II. Rings: 2.6 to 5.2 m, and four answers to whoever comes inside 2.1
@@ -164,7 +166,7 @@ namespace Kage
             Reg(HannyasPrisonId, HannyasPrison, 32.0, 0.6f, 2.8f, 1.6f);
             Reg(RingNodeBlitzId, RingNodeBlitz, 8.0, 0.8f, 3.2f, 1.2f);
             Reg(OrbitCycloneId, OrbitCyclone, 5.0, 0.7f, 3.0f, 1.2f);
-            Reg(DemonUpperId, DemonUpper, 5.0, 0f, 1.6f, 0.9f).escapeAfterHits = BreaksOutAfter;
+            Reg(DemonUpperId, DemonUpper, 5.0, 0f, 1.6f, 0.9f).escapeAfterHits = BreaksOutAfter;         // no shove: the demon wants him close
             Reg(IndependentCrossId, IndependentCross, 5.0, 0.6f, 2.4f, 1.3f);
             Reg(FallingStarId, FallingStar, 12.0, 1.0f, 5.5f, 1.2f);
             Reg(HeartOfTenId, HeartOfTen, 26.0, 1.2f, 6.5f, 1.4f);

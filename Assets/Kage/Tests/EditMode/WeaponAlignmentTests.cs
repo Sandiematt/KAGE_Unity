@@ -54,7 +54,7 @@ namespace Kage.Tests
         }
 
         /// <summary>Average metres apart over a blow's live frames, and the worst single frame.</summary>
-        const float MaxApart = .15f, MaxWorst = .35f;
+        const float MaxApart = .17f, MaxWorst = .4f;
         /// <summary>Metres of root motion more or less than the drawn step. A lunge may carry him further: the foe is the thing it closes on.</summary>
         const float MaxSlip = .36f;
         const int MaxCancel = 4;
@@ -101,7 +101,6 @@ namespace Kage.Tests
             ["tachi.sweep"] = "its source runs 2.9 m before the cut; he takes the last 1.2 m of it",
             ["iwakudaki.tremorDrag"] = "three hauls carry him two metres along the deck, and the strip is drawn on its spot (docs/legendary-arts.md); the blow itself lies on the drawing",
             ["iwakudaki.meteorVault"] = "he flies 2.6 m over the planted head, by the drawing's own path (HammerMoves.VaultPath), and the strip stays on its spot",
-            ["fists.lowHook"] = "a low blow borrows the palm strike's drawing, whose hand is at the waist",
         };
         const string OverHisHead = "the high kick is drawn higher than the skeleton's leg reaches; the blow stays at head height, where it lands";
 

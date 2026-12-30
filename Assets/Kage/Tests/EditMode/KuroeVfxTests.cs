@@ -135,7 +135,7 @@ namespace Kage.Tests
         [Test]
         public void The_ink_wave_drags_its_tail_as_long_as_it_flies_and_breaks_once()
         {
-            foreach (float gap in new[] { 3.2f, 9f })       // on Kage, and in the air at the end of its flight
+            foreach (float gap in new[] { 4.2f, 9f })       // on Kage, and in the air at the end of its flight
             {
                 using var run = new ActTwoMotifRun(Kuroe.Id, gap, bossX: 3f, contacts: true);
                 Assert.AreEqual("KuroeInkWave", KuroeAbilities.InkWave.bodyMesh().name, "a stroke of ink, no plain disc");

@@ -51,7 +51,7 @@ namespace Kage.CombatLab
         /// </summary>
         static void Deflects(Table t)
         {
-            t.For("Kuroe").Clip("Parry").Cut("Block", 4, 4).Cut("kuroe.haftShove", 4, 8).As("none");               // the haft driven forward against his blade
+            t.For("Kuroe").Clip("Parry").Cut("Block", 4, 4).Cut("kuroe.haftShove", 5, 8).As("none");               // the haft driven forward against his blade
             t.For("Hisame").Clip("Parry").Cut("Block", 4, 4).Cut("hisame.rainGust", 4, 6).Cut("hisame.rainGust", 8, 9).As("none");        // both fans flung open
             t.For("Garan").Clip("Parry").Cut("Block", 3, 3).Cut("garan.gateLift", 9, 12).As("none");              // the forearm turns the blade over his brow
             t.Clip("Parry@storm").Cut("Block@storm", 3, 3).Cut("cleaver.hack2", 5, 8).As("none");                 // the cleaver sweeps it down and away

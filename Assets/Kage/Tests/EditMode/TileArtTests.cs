@@ -39,7 +39,7 @@ namespace Kage.Tests
             }
         }
 
-        [TestCase(ArmoryTab.Hairstyles, 6)]
+        [TestCase(ArmoryTab.Hairstyles, 5)]
         [TestCase(ArmoryTab.Helmets, 14)]
         public void EveryHeadwearTileHasItsPortrait(ArmoryTab tab, int count)
         {

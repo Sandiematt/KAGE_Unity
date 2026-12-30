@@ -23,8 +23,11 @@ namespace Kage.Tests
         /// </summary>
         static readonly Color32 DarkBack = new(43, 45, 51, 255), Bone = new(217, 207, 184, 255), Needle = new(228, 230, 236, 255), Plum = new(47, 39, 56, 255);
 
-        /// <summary>Pixels of those paints that tell a blade or a grip: the plain katana's pictures have up to 64 of them, Shizuka's thin needle seen near its edge 82.</summary>
-        const int Tells = 73;
+        /// <summary>
+        /// Pixels of those paints that tell a blade in his hand, and a grip at his hip, on the sheets of half the size (docs/sprite-footprint.md). The plain katana's pictures have up to 31 of the first
+        /// and none of the second.
+        /// </summary>
+        const int Tells = 35, AtHisHip = 20;
 
         GameObject _root;
         SimulationMode2D _mode;
@@ -70,11 +73,16 @@ namespace Kage.Tests
                 var set = Set(weapon);
                 Assert.IsNotNull(set, weapon + " has a set of its own");
                 foreach (string id in new[] { SpriteClips.Idle, SpriteClips.Block, "LightCut1", "Thrust", "SpinSlashHigh" })
-                    for (int i = 0; i < set.Clips[id].images.Length; i += 5)
-                        Assert.Greater(Painted(set.Clips[id], i, back) + Painted(set.Clips[id], i, grip), Tells, $"{weapon}, {id} drawing {i}: this blade in his hand");
+                {
+                    // Shizuka's needle is too thin to be told in the middle of a cut, seen near its edge with the grip behind his hands: there it is before the cut and after it
+                    var told = Enumerable.Range(0, set.Clips[id].images.Length).Where(i => i % 5 == 0).Select(i => Painted(set.Clips[id], i, back) + Painted(set.Clips[id], i, grip)).ToList();
+                    string seen = $"{weapon}, {id}: this blade in his hand, on every fifth drawing: {string.Join(", ", told)}";
+                    Assert.Greater(told[0], Tells, seen);
+                    Assert.GreaterOrEqual(told.Count(t => t > Tells), weapon == Shizuka ? (told.Count + 1) / 2 : told.Count, seen);
+                }
                 foreach (string id in new[] { "HighKick", "PalmStrike1", "Throw" })
                     for (int i = 0; i < set.Clips[id].images.Length; i += 6)
-                        Assert.Greater(Painted(set.Clips[id], i, grip), Tells, $"{weapon}, {id} drawing {i}: its grip at his hip");
+                        Assert.Greater(Painted(set.Clips[id], i, grip), AtHisHip, $"{weapon}, {id} drawing {i}: its grip at his hip");
                 var plain = Set("mumei").Clips;
                 Assert.Less(Painted(plain[SpriteClips.Idle], 0, back) + Painted(plain[SpriteClips.Idle], 0, grip), Tells, weapon + ": his plain katana is another");
                 Assert.Less(Painted(plain["HighKick"], 0, grip), 15, weapon + ": in its scabbard too");

@@ -190,7 +190,7 @@ namespace Kage.Tests
         public void HisClips_AreTheGamesSet_AndEachAttackShowsOnAMove()
         {
             var set = SpriteRoster.Get(KageCharacter.Id);
-            Assert.AreEqual(28 + 14 + 5 + 13 + 4, set.Clips.Count, "the original clips plus four mixed knockout finishers");
+            Assert.AreEqual(28 + 14 + 5 + 13 + 4 + 3, set.Clips.Count, "the original clips plus four mixed knockout finishers and three quick ones");
             Assert.AreEqual("Assets/Kage/Art/Sprites/KageCombat/kage_combat_anims.json", UnityEditor.AssetDatabase.GetAssetPath(set.timing));
             CollectionAssert.IsEmpty(set.Clips.Keys.Where(SpriteClips.IsAttack).Except(ClipOf.Values), "attacks no move shows");
         }

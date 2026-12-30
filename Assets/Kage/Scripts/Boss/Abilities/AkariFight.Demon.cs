@@ -89,7 +89,7 @@ namespace Kage
                 .Blow(42, 47, FrontBoot, HitLevel.High, 8, Weight.Heavy, StrikeVector.Mid, 0.16f));
 
             // backward out of his blow, and up under his chin with a red ring round the fist
-            DemonUpper = Keep(2, new MoveDef(DemonUpperId, "Demon Backflip Upper", 52)
+            DemonUpper = Keep(2, new MoveDef(DemonUpperId, "Demon Backflip Upper", 52).TrueTime()          // no guard stops it: he has all sixteen frames to see it, however fast the demon is
                 .Key(5, Tucked(40f), Ease.OutQuad).Key(10, Sunk(-0.34f, -12f), Ease.OutQuad)
                 .Key(16, Into(0.10f, -0.16f, -8f).RearFist(0.80f, 1.20f), Ease.OutExpo).Key(21, Into(0.06f, 0.02f, 6f).RearFist(0.90f, 1.70f), Ease.OutQuad)
                 .Key(30, Into(0.04f, 0.0f, 6f).Hands(0.10f, 1.02f, 0.30f, 1.60f), Ease.OutQuad)

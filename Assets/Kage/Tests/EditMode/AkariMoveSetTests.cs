@@ -47,7 +47,7 @@ namespace Kage.Tests
             ("weaveSnap", 42, .30f, new[] { B(14, 17, Mid, 8, Front, 1.06f, 1.38f, 'h') }),
             ("trappingHands", 58, .55f, new[] { B(11, 13, Mid, 3, Rear, 1.00f, 1.36f), B(21, 23, Mid, 4, Front, .80f, 1.36f), B(33, 37, Mid, 8, Front, 1.12f, 1.22f, 't') }),
             ("ironBridge", 50, 0f, None),
-            ("ironBridge.answer", 44, .40f, new[] { B(14, 16, Mid, 5, Front, .80f, 1.36f), B(26, 30, Mid, 8, Rear, 1.18f, 1.32f, 'h', 1.8f) }),
+            ("ironBridge.answer", 44, .68f, new[] { B(14, 16, Mid, 5, Front, .80f, 1.36f), B(26, 30, Mid, 8, Rear, 1.18f, 1.32f, 'h', 1.8f) }),
 
             ("sakuraReversal", 60, 0f, None), ("sakuraReversal.demon", 60, 0f, None),
             ("sakuraReversal.answer", 46, 0f, new[] { B(18, 23, Red, 13, FrontHeel, 1.30f, 1.12f, 't') }), ("sakuraReversal.answer.demon", 46, 0f, new[] { B(18, 23, Red, 13, FrontHeel, 1.30f, 1.12f, 't') }),

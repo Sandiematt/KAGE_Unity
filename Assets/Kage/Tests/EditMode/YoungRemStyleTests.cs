@@ -126,9 +126,13 @@ namespace Kage.Tests
             foreach (var r in style.Rules)
             {
                 Assert.AreEqual(0, r.kageMashAtLeast, r.name + " does not ask the reader about Kage's flurries");
-                Assert.IsNull(r.when, r.name + " asks the reader about nothing");
             }
+            // the one thing a rule of his asks besides is what he has in his hands: his cuts want the sword, the others that it is gone
             var d = Fight(Stand(), -1.5f, 1.5f);
+            var v = new StyleView();
+            typeof(StyleView).GetMethod("Refresh", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(v, new object[] { d.rem, d.kage, 3f, null, null });
+            Assert.IsFalse(d.rem.HandsOnly);
+            foreach (var r in style.Rules) Assert.AreEqual(!r.name.StartsWith("hands: "), r.when(v), r.name);
             // the style cannot read a blow without a live opponent
             Assert.AreEqual(BlowRead.Pass, style.ReadBlow(new StyleView(), d.kage.moves.Select(Btn.P, 0, 0, false, d.kage)));
         }

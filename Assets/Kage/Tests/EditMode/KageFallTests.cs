@@ -190,7 +190,8 @@ namespace Kage.Tests
                     furthest = Mathf.Max(furthest, Mathf.Min(90f, b.lean));     // his shoulders go a little lower than his hips as he lands
                     bool moved = Mathf.Abs(b.y - a.y) > .004f || along > .004f;
                     still = b.drawing == a.drawing && b.clip == a.clip && moved && b.state == FState.Launched ? still + 1 : 0;
-                    if (still > 3) wrong.Add(at + $"one picture for {still + 1} frames in the air");
+                    // at 30 drawings a second (docs/sprite-footprint.md) one is on show for two frames of the fight, and in a slow fall for five at the most
+                    if (still > 4) wrong.Add(at + $"one picture for {still + 1} frames in the air");
                 }
                 var lying = shots.Where(x => x.state is FState.Down or FState.KO).ToList();
                 Assert.IsNotEmpty(lying, route + ": he comes down");
@@ -250,8 +251,10 @@ namespace Kage.Tests
                 {
                     var (a, b) = (shots[i - 1], shots[i]);
                     string at = $"{route} frame {i - touch} of the landing ({b.exposure:0.0}): ";
-                    if (!slow && i < right && b.right - b.y > a.right - a.y - .005f) wrong.Add(at + $"his right leg stops in the air, {b.right:0.00} m up");
-                    if (!slow && i < left && b.left - b.y > a.left - a.y - .005f) wrong.Add(at + $"his left leg stops in the air, {b.left:0.00} m up");
+                    // the next drawing has to take his legs further. The same one again says nothing: at 30 a second it is on show for two frames
+                    bool next = b.drawing != a.drawing;
+                    if (!slow && next && i < right && b.right - b.y > a.right - a.y - .005f) wrong.Add(at + $"his right leg stops in the air, {b.right:0.00} m up");
+                    if (!slow && next && i < left && b.left - b.y > a.left - a.y - .005f) wrong.Add(at + $"his left leg stops in the air, {b.left:0.00} m up");
                     if (i < lies) continue;
                     foreach (var (what, up) in new[] { ("right heel", b.right), ("left heel", b.left) })
                         if (up is > OnTheDeck or < -.02f) wrong.Add(at + $"his {what} lies at {up:0.00} m");

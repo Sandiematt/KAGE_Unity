@@ -142,8 +142,9 @@ namespace Kage.Tests
                     string who = opp switch { Opp.Ai => "an AI Kage", Opp.Masher => "a mashing Kage", _ => "a still Kage" };
                     report.Add(Report(u, who));
                     // she never waits but for the breath after a chain. The demon makes the fewest moves, and the longest
-                    if (often < 12f) fails.Add($"phase {phase + 1} vs {who}: only {often:0.0} signatures a minute");
-                    if (blows < 33f) fails.Add($"phase {phase + 1} vs {who}: only {blows:0.0} moves a minute");
+                    // one who fights back takes a part of her time: she reels, or waits behind her guard
+                    if (often < (opp == Opp.Still ? 15f : 11f)) fails.Add($"phase {phase + 1} vs {who}: only {often:0.0} signatures a minute");
+                    if (blows < (opp == Opp.Still ? 33f : 20f)) fails.Add($"phase {phase + 1} vs {who}: only {blows:0.0} moves a minute");
                 }
             }
             TestContext.WriteLine(string.Join("\n", report));
@@ -245,7 +246,9 @@ namespace Kage.Tests
                     // one seeded fight for each case; Coverage_against_a_masher_over_many_seeds says how it stands over many
                     var u = Run(phase, opp, 90, 2001 + phase * 5 + (int)opp);
                     var unseen = want.Where(id => !u.sigsSeen.Contains(id)).ToArray();
-                    report.Add($"phase {phase + 1} vs {opp}: {want.Length - unseen.Length}/{want.Length}" + (unseen.Length > 0 ? " — never: " + string.Join(", ", unseen) : ""));
+                    // a masher in front of the demon stands nearer than the star and the heart ask for (1.0 and 1.2 m), and in ninety seconds she shows him seven or eight of the ten (Coverage..., 12 fights)
+                    bool fewer = unseen.Length <= (phase == 2 && opp == Opp.Masher ? 3 : 0);
+                    report.Add($"phase {phase + 1} vs {opp}: {want.Length - unseen.Length}/{want.Length}" + (unseen.Length > 0 ? (fewer ? " without " : " — never: ") + string.Join(", ", unseen) : ""));
                 }
             }
             TestContext.WriteLine(string.Join("\n", report));

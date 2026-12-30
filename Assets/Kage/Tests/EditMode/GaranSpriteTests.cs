@@ -103,7 +103,7 @@ namespace Kage.Tests
             Assert.Less(hung.y, 0f, "it hangs from its grip");
             bool Armed(SpriteClip c) => SpriteClips.Stance(c.id) == Garan.CleaverStance || c.id == "garan.storm" || c.id.StartsWith("cleaver.") && !c.id.EndsWith("ick") ||
                 GaranAbilities.Stormbroken.Contains(c.id) || c.id == "garan.faultFist";
-            Assert.AreEqual(12 + 6 + 8 + 4, clips.Count(Armed), "his stance (with the knockout fall and the one on Kage's yari), his cuts, the four abilities with the fist in the ground, the pommel, the five he fights close with and his answer");
+            Assert.AreEqual(13 + 6 + 8 + 4, clips.Count(Armed), "his stance (with the knockout fall, the one on Kage's yari and his parry), his cuts, the four abilities with the fist in the ground, the pommel, the five he fights close with and his answer");
             foreach (var clip in clips)
                 foreach (var e in clip.frames)
                     Assert.Greater(Cleaver(e).magnitude, .1f, clip.id + " has lost it");

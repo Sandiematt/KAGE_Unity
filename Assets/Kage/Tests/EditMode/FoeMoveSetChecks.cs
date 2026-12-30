@@ -196,11 +196,12 @@ namespace Kage.Tests
             if (move.hits.Count > 0)
             {
                 var first = move.hits.OrderBy(w => w.from).First();
-                float frames = first.from / foe.PlaybackRate;
+                float frames = first.from / (move.trueTime ? 1f : foe.PlaybackRate);
                 bool sneaky = first.level is HitLevel.Overhead or HitLevel.Unblockable || first.unguardable;
                 int least = Floor(first);
                 if (frames < least) Wrong(FoeCheck.Windup, $"winds up for {frames:0.#} frames, fewer than the {least} a player needs{(sneaky ? " against an overhead or an unblockable" : "")}");
-                if ((first.level == HitLevel.Unblockable || first.unguardable) && !move.fx.Any(f => f.kind == FxKind.Glint && f.from < first.from) && move.cues.All(c => c.frame >= first.from))
+                // Akari's light is the crimson of her rings, sent from a step of the move: AkariKitUsageTests holds every blow of hers to it
+                if (foe.CharacterId != Akari.Id && (first.level == HitLevel.Unblockable || first.unguardable) && !move.fx.Any(f => f.kind == FxKind.Glint && f.from < first.from) && move.cues.All(c => c.frame >= first.from))
                     Wrong(FoeCheck.Windup, "can't be guarded, and nothing glints before it");
             }
             foreach (var (frame, shot) in Shots(move))

@@ -240,8 +240,18 @@ namespace Kage.Tests
         [TestCase(Kuroe.Id)]
         public void Where_no_rule_fires_the_shared_AI_decides_frame_for_frame_as_with_no_style(string foeId)
         {
-            string plain = Trace(foeId, null, out _);
-            string styled = Trace(foeId, Idle, out var ai);
+            // a sub-boss expects blows by himself only while no style reads them for him (AIInputSource.Deflect.cs), and this one says that it does: left out of the comparison
+            var alike = JsonUtility.FromJson<BossTuning>(JsonUtility.ToJson(BossTuning.Current));
+            alike.deflect = false;
+            string plain, styled;
+            AIInputSource ai;
+            Tuning.Override(alike);
+            try
+            {
+                plain = Trace(foeId, null, out _);
+                styled = Trace(foeId, Idle, out ai);
+            }
+            finally { Tuning.ClearOverrides(); }
             Assert.Greater(ai.StyleDecisionsAsked, 10, "the style was asked at the decision points");
             Assert.Greater(ai.Reader.AttacksSeen, 5, "and its reader watched Kage's attacks");
             Assert.AreEqual(0, ai.StyleRulesFired);

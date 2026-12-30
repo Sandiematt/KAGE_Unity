@@ -20,7 +20,7 @@ namespace Kage.Tests
             foreach (var p in boss.phases)
             {
                 if (p.enterMove != null && seen.Add(p.enterMove.id)) yield return p.enterMove.id;
-                if (p.lastStand != null && seen.Add(p.lastStand.id)) yield return p.lastStand.id;
+                for (var m = p.lastStand; m != null && seen.Add(m.id); m = m.then) yield return m.id;       // and what it goes on into
                 if (p.abilities == null) continue;
                 foreach (var a in p.abilities)
                 {

@@ -379,6 +379,8 @@ namespace Kage
             if (state is FState.Launched or FState.Down) return;      // on his way, or there already
             if (_victim != null) ReleaseVictim(false);
             float away = info.kb.x != 0f ? Mathf.Sign(info.kb.x) : -facing;
+            // a window of his own: the one that struck belongs to its move, and would floor everybody from then on
+            info.w = info.w?.Copy() ?? new HitWindow { level = HitLevel.Mid, stun = 20 };
             info.w.knockdown = true;
             info.kb = new Vector2(away * 2.4f, 2.6f);
             _juggle = 0;

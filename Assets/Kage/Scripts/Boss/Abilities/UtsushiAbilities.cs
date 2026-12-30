@@ -437,7 +437,9 @@ namespace Kage
             PushAway.Reg(BackHeel, BackHeelMove, 1.25f);
             // the AI asks these before anything else close up: every four seconds, by the phases' cooldowns. Three more in each phase share the time with them (UtsushiInside)
             Reg(FaceToFace, FaceToFaceMove, 7, 0f, CloseQuarters.Far, 1f).inside = true;
-            Reg(InsideOut, InsideOutMove, 7, 0f, CloseQuarters.Far, 1f).inside = true;
+            // the longest cooldown of the second phase's strings, so it gets the most weight when it is ready: next to the three quicker ones it hardly ever came up
+            var insideOut = Reg(InsideOut, InsideOutMove, 5, 0f, CloseQuarters.Far, 1f);
+            (insideOut.inside, insideOut.weight) = (true, 2f);
             Reg(Masquerade, MasqueradeMove, 40, 1.4f, 6f, .5f, MayPlay).followUp = Play;
 
             var t = BossTuning.Current;

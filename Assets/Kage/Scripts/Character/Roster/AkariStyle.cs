@@ -99,6 +99,7 @@ namespace Kage
             foreach (string id in all) { string it = id; Read("he missed: " + it, Play(it), v => Missed(v) && Best(v, Punishes) == it); }
             foreach (string id in all) { string it = id; Read("he swings: " + it, Play(it), v => Swings(v) && Best(v, IntoHisSwing) == it); }
 
+
             // ---- II. Whoever comes inside is answered at once
             foreach (string id in Answers) { string it = id; Read("too near: " + it, Play(it), v => v.Phase == 1 && v.Distance < TooNear && !Down(v) && Answer(v) == it); }
             Read("too near, and nothing left: out", StyleResponse.DashOut(), v => v.Phase == 1 && v.Distance < TooNear && !Down(v) && Answer(v) == "").OwnCornered(false).Cooldown(40);
@@ -263,7 +264,11 @@ namespace Kage
             return v.Chance(Mathf.Min(ParryCap, ParryRoll[t] + ParryPerRepeat * v.Reader.Repeats(blow.id, 4))) ? BlowRead.Parry : BlowRead.Pass;
         }
 
-        static readonly StyleResponse[] AfterHers = { Play(AkariFight.IronSnapId), Play(AkariFight.GoldWhipId), Play(AkariFight.IndependentCrossId) };
-        public override StyleResponse AfterParry(StyleView v) => AfterHers[Tier(v)];
+        /// <summary>What follows her parry, by phase, the best first and the last whatever its cooldown. In the first one a string that throws him: after a lone quick hand he was free again before she was.</summary>
+        static readonly string[][] AfterHers =
+        {
+            new[] { AkariFight.TrappingHandsId, AkariFight.QuadFlurryId, AkariFight.IronSnapId }, new[] { AkariFight.GoldWhipId }, new[] { AkariFight.IndependentCrossId },
+        };
+        public override StyleResponse AfterParry(StyleView v) => Play(Best(v, AfterHers) is { Length: > 0 } id ? id : AfterHers[Tier(v)][^1]);
     }
 }

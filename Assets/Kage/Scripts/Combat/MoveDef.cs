@@ -72,6 +72,9 @@ namespace Kage
         /// written as (<see cref="FairnessTuning.adjustStunForSpeed"/>), and a blow early in a long and quick string would leave him none.
         /// </summary>
         public bool trueStun;
+
+        /// <summary>One like it that can be changed without changing the move it is part of.</summary>
+        internal HitWindow Copy() => (HitWindow)MemberwiseClone();
     }
 
     /// <summary>A key of a move's blade extension curve (<see cref="MoveDef.Extend"/>).</summary>

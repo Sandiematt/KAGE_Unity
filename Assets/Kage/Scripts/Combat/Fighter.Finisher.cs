@@ -560,11 +560,16 @@ namespace Kage
             rig.Apply(_display);
             if (BareRig) rig.SecondaryHeadless(dt);
             else rig.Secondary(dt, Vector2.zero);
-            // the shaft goes on through its head as it sinks
-            if (Sprites?.Head is { } drawn) _prop?.Through(drawn.skull, drawn.crown);
-            else if (Sprites == null) _prop?.Through(rig.World(B.Head, Vector2.zero), rig.World(B.Head, new Vector2(0f, .24f)));
+            // the shaft goes on through its head as it sinks. A drawn head is only there once it is drawn (ShaftThroughDrawnHead)
+            if (Sprites == null) _prop?.Through(rig.World(B.Head, Vector2.zero), rig.World(B.Head, new Vector2(0f, .24f)));
             FadeTrails();
             return true;
+        }
+
+        /// <summary>After an impaled foe is drawn: the shaft is hidden in the head of the picture that is on show, not in the one before it.</summary>
+        void ShaftThroughDrawnHead()
+        {
+            if (_impaled && Sprites?.Head is { } drawn) _prop?.Through(drawn.skull, drawn.crown);
         }
 
         /// <summary>The held foe is left <paramref name="how"/>: its rig blends there at the blow's pace, its drawing shows it (SpriteBridge).</summary>

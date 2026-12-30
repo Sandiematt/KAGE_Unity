@@ -26,7 +26,7 @@ namespace Kage.Tests
             for (int i = 0; i < 60 * 40; i++)
             {
                 breath.Step(Frame, true, false);
-                float full = IdleBreath.Full(breath.Phase) * breath.On, now = full - last;
+                float full = IdleBreath.Full(breath.Phase) * breath.Shown, now = full - last;
                 Assert.Less(Mathf.Abs(now), .04f, "a chest does not jump");
                 Assert.Less(Mathf.Abs(now - pace), .004f, "nor start or stop at once");
                 if (breath.Phase < phase) starts.Add(i * Frame);

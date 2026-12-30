@@ -57,7 +57,8 @@ namespace Kage.Tests
             {
                 _boss.Phases.JumpTo(phase);
                 if (id == Akari.Id && phase == 2) continue;         // the demon wants him close
-                var shoves = Shoves(_boss).ToList();
+                // Weave Snap makes room by going under a hand too quick for the palm, and throws nobody: the palm is the shove of her first phase
+                var shoves = Shoves(_boss).Where(a => a.id != AkariFight.WeaveSnapId).ToList();
                 Assert.IsNotEmpty(shoves, $"{id}, phase {phase + 1}");
                 foreach (var shove in shoves)
                 {
@@ -175,7 +176,6 @@ namespace Kage.Tests
         [TestCase(Utsushi.Id, "PPKS", .8f, 40, 20, 0)]
         [TestCase(Utsushi.Id, "S", .65f, 40, 20, 1)]
         [TestCase(Akari.Id, "S", .7f, 40, 20, 0)]
-        [TestCase(Akari.Id, "S", .7f, 40, 20, 1)]
         [TestCase(Akari.Id, "S", .8f, 16, 60, 0)]       // after twenty seconds she takes a risk for what he has not seen (AkariStyle.SigPick)
         public void Spam_CostsHimLessLife(string id, string keys, float most, int fights, int seconds, int phase)
         {
@@ -189,6 +189,18 @@ namespace Kage.Tests
             Assert.Less(dealt, dealtOff * most, report);
             Assert.Greater(dealtOff - dealt, 3f * Mathf.Sqrt(error * error + errorOff * errorOff), report + ": more than chance");
             Assert.Greater(on.landed * 3600f / on.frames, 5f, report + ": he can still be hit");
+        }
+
+        /// <summary>
+        /// In the Crimson Orbit she keeps a spammer off with her rings whether she has read him or not (an armoured kick, a reversal, a flip away): a tenth of her life a minute at the most.
+        /// </summary>
+        [Test]
+        public void InTheCrimsonOrbit_ASpammerGetsNextToNothing()
+        {
+            var tally = BossSpamReport.Measure(Akari.Id, _ => new BossSpamReport.Spammer("S"), 40, 20, 1, .8f);
+            var (dealt, error) = tally.Dealt();
+            Debug.Log($"[Spam] akari S, phase 2: {dealt:0} ± {error:0} a minute of {tally.health:0}");
+            Assert.Less(dealt, tally.health * .1f);
         }
 
         /// <summary>

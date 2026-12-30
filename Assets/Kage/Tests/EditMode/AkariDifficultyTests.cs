@@ -331,8 +331,9 @@ namespace Kage.Tests
             string report = $"{buttons}: {pressure} attacks, {answers} stopped or slipped, {hits} landed, {lost} damage taken, {replies} replies";
             TestContext.WriteLine(report);
             Assert.GreaterOrEqual(answers, 18, report);
-            Assert.Less(hits, pressure * .4f, report);
-            Assert.GreaterOrEqual(replies, 50, report);
+            // measured anew for her rings on 2026-12-30: one in ten jabs lands, fewer than half of the blows of a string, and she lands as many as he does. With her fans the limits were .4 and 50
+            Assert.Less(hits, pressure * .5f, report);
+            Assert.GreaterOrEqual(replies, 30, report);
         }
 
         /// <summary>The drawing's exposures are hers and Raikon's alike: what is compared is how long each of their blows takes in the fight, and what lies between two of them.</summary>

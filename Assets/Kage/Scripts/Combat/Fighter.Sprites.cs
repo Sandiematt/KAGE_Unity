@@ -73,6 +73,7 @@ namespace Kage
             WeaponLeftWatch();        // the finisher may have ended since his last frame began (Fighter.Finisher.cs)
             if (Sprites == null) return;
             Sprites.Draw(dt);
+            ShaftThroughDrawnHead();
             if (PresentsCombat && HasWeaponTrails) UpdateTrails();
             Ink?.Draw(dt, real);
             DrawFx(dt, real);        // his weapon's own effects (Fighter.Weapon.cs)

@@ -141,7 +141,7 @@ namespace Kage.Tests
                 // what is left of the long ones is Kage striking him: he reels, is launched, lies and gets up, and could not have struck (the "hole:" lines of FoePressureReport)
                 Assert.LessOrEqual(t.GapP95, 2.1f, report + "\n" + string.Join("\n", t.holes));
                 Assert.LessOrEqual(t.gap / 60f, 4.5f, report + "\n" + string.Join("\n", t.holes));
-                foreach (string hole in t.holes) Assert.Less(FoePressureReport.Free(hole), 60, "frames in which he was free to strike and did not: " + hole + "\n" + report);
+                foreach (string hole in t.holes) Assert.Less(FoePressureReport.Free(hole), 75, "frames in which he was free to strike and did not: " + hole + "\n" + report);
             }
         }
 

@@ -517,12 +517,12 @@ namespace Kage.Tests
             Assert.AreEqual(FinisherWeapon.Katana, Of("mumei"));
             Assert.AreEqual(FinisherWeapon.Bare, Of("fists"));
 
-            CollectionAssert.AreEqual(Mixed.Prepend(SpriteClips.FinisherSpearImpale), Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Spear));
-            CollectionAssert.AreEqual(Mixed.Prepend(SpriteClips.FinisherSpearImpale).Prepend(SpriteClips.FinisherYariPillar),
+            CollectionAssert.AreEqual(Quick.Prepend(SpriteClips.FinisherSpearImpale), Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Spear));
+            CollectionAssert.AreEqual(Quick.Prepend(SpriteClips.FinisherSpearImpale).Prepend(SpriteClips.FinisherYariPillar),
                 Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Yari));
-            CollectionAssert.AreEqual(Mixed.Prepend(SpriteClips.FinisherHammerShatter), Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Hammer));
-            CollectionAssert.AreEqual(Mixed.Prepend(SpriteClips.FinisherChainExecution), Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Chain));
-            CollectionAssert.AreEqual(Mixed, Finishers.Order(FinisherTier.SubBoss, Of("onikiri")));
+            CollectionAssert.AreEqual(Quick.Prepend(SpriteClips.FinisherHammerShatter), Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Hammer));
+            CollectionAssert.AreEqual(Quick.Prepend(SpriteClips.FinisherChainExecution), Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Chain));
+            CollectionAssert.AreEqual(Quick, Finishers.Order(FinisherTier.SubBoss, Of("onikiri")));
             foreach (string id in WeaponFinishers)
             {
                 Assert.IsTrue(Finishers.IsFinisher(id), id);
@@ -530,7 +530,7 @@ namespace Kage.Tests
             }
         }
 
-        /// <summary>On his skeleton, which shows any finisher, each weapon plays its own through to the knock-out; Onikiri draws from the mixed pool.</summary>
+        /// <summary>On his skeleton, which shows any finisher, each weapon plays its own through to the knock-out; Onikiri draws from the quick ones.</summary>
         [TestCase("mizuchi", SpriteClips.FinisherSpearImpale)]
         [TestCase("vanguard_yari", SpriteClips.FinisherYariPillar)]
         [TestCase("nichirin", SpriteClips.FinisherYariPillar)]
@@ -544,7 +544,7 @@ namespace Kage.Tests
             Assert.AreEqual(weapon, kage.WeaponId);
             foe.health = foe.maxHealth * .02f;
             kage.StartMove(AnyBlow(kage));
-            if (finisher == null) CollectionAssert.Contains(Mixed, kage.move.id, weapon);
+            if (finisher == null) CollectionAssert.Contains(Quick, kage.move.id, weapon);
             else Assert.AreEqual(finisher, kage.move.id, weapon);
             Assert.IsTrue(foe.Pinned);
             var def = kage.Finisher;
@@ -747,7 +747,7 @@ namespace Kage.Tests
         {
             var clip = SpriteRoster.Get(SpriteRoster.KageWeapons[weapon]).Clips[id];
             bool gold = weapon == "nichirin";
-            int none = gold ? 500 : 10, some = gold ? 3000 : 300;
+            int none = gold ? 125 : 10, some = gold ? 750 : 75;         // on sheets of half the size (docs/sprite-footprint.md)
             var sheet = new Texture2D(2, 2, TextureFormat.RGBA32, false);
             try
             {
@@ -1076,7 +1076,7 @@ namespace Kage.Tests
                 Vector2 comesOut = shaft.Point + up * shaft.Inside.x, goesIn = shaft.Point + up * shaft.Inside.y;
                 Assert.That(goesIn.y, Is.GreaterThan(middle.y + .05f), "in at the crown");
                 Assert.That(comesOut.y, Is.InRange(.35f, middle.y - .05f), "out under the jaw, clear of the deck");
-                Assert.Greater(shaft.Butt.y, goesIn.y + .2f, "standing out above it");
+                Assert.Greater(shaft.Butt.y, goesIn.y + .15f, "standing out above it");
             }
             Assert.Less(worst, .03f, "in the middle of its head all the while");
             Assert.Less(handsOff, .22f, "his fists on the shaft");

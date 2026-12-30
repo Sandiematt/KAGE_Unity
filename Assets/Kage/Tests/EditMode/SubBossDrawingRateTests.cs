@@ -122,7 +122,7 @@ namespace Kage.Tests
                 if (whole < Rate * .99f) slow.Add($"{clip.id}: {whole:0.0} drawings a second");
                 if (slowest < 60f / 2.1f) slow.Add($"{clip.id}: {slowest:0.0} drawings a second at exposure {at}");
                 // nor does a pose freeze: only the pose a clip ends in may stay for an exposure, a fifteenth of a second
-                if (still > .07f) slow.Add($"{clip.id}: one picture for {still:0.000} s");
+                if (still > KageDrawingRateTests.Frozen) slow.Add($"{clip.id}: one picture for {still:0.000} s");
             }
             return lines;
         }
@@ -162,7 +162,15 @@ namespace Kage.Tests
                 {
                     var spots = Enumerable.Range(0, clip.drawings.Length + 1).Select(i => At(point, i)).ToList();
                     float wide = spots.Max(p => p.x) - spots.Min(p => p.x), high = spots.Max(p => p.y) - spots.Min(p => p.y);
-                    float quickest = spots.Zip(spots.Skip(1), (p, q) => Vector2.Distance(p, q)).Max() / step;
+                    // a drawing that stood for two steps is followed by the way of both (the sheets hold 30 a second, docs/sprite-footprint.md)
+                    float quickest = 0f;
+                    for (int i = 1, stood = 1; i < spots.Count; i++)
+                    {
+                        float went = Vector2.Distance(spots[i - 1], spots[i]);
+                        if (went <= 0f) { stood = Mathf.Min(stood + 1, 2); continue; }
+                        quickest = Mathf.Max(quickest, went / (stood * step));
+                        stood = 1;
+                    }
                     Debug.Log($"[Idle] {id} {clip.id}, {name}: {100 * wide:0.0} by {100 * high:0.0} cm, at most {100 * quickest:0} cm a second");
                     Assert.Less(Mathf.Max(wide, high), most, $"{clip.id}: {name} sways");
                     Assert.Less(quickest, .15f, $"{clip.id}: {name} jerks (metres a second)");

@@ -100,7 +100,7 @@ namespace Kage
                 .Key(21, Drawn(0.04f), Ease.OutQuad)
                 .Key(26, Into(0.16f, -0.18f, -18f).RearFist(1.18f, 1.32f), Ease.OutExpo).Key(32, Into(0.16f, -0.18f, -18f).RearFist(1.16f, 1.32f))
                 .Key(44, Stance(), Ease.InOutQuad)
-                .Travel(6, 14, 0.20f).Travel(20, 26, 0.20f)
+                .Travel(6, 14, 0.48f).Travel(20, 26, 0.20f)            // his blade turned aside carries him back a quarter of a metre: she goes after him
                 .Blow(14, 16, FrontRings, HitLevel.Mid, 5, Weight.Light, StrikeVector.Mid)
                 .Blow(26, 29, RearRings, HitLevel.Mid, 8, Weight.Heavy, StrikeVector.Thrust).Snaps(1.18f, 1.32f).Sword());
             IronBridge = Keep(0, new MoveDef(IronBridgeId, "Iron Bridge", 50)

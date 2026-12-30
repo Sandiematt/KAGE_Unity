@@ -119,8 +119,10 @@ namespace Kage.Tests
                 float cx = cam.transform.position.x;
                 if (gate - arenaL + 2f * StretchSession.CameraMargin > 2f * half)
                 {
-                    Assert.GreaterOrEqual(cx - half, arenaL - StretchSession.CameraMargin - 0.2f);
-                    Assert.LessOrEqual(cx + half, gate + StretchSession.CameraMargin + 0.2f);
+                    // what the damped follow may lag behind, seen from as far back as the camera stands
+                    float lag = 0.2f * CameraRig.PullBack;
+                    Assert.GreaterOrEqual(cx - half, arenaL - StretchSession.CameraMargin - lag);
+                    Assert.LessOrEqual(cx + half, gate + StretchSession.CameraMargin + lag);
                 }
             });
             Assert.Greater(n, 300, "a real fight at the gate");

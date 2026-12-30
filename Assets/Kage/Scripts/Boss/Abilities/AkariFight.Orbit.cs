@@ -25,7 +25,7 @@ namespace Kage
             (SakuraReversalDemon, SakuraReversalAnswerDemon) = Reversal(2, Demons);
 
             // out of my way: a heel, and a red ring with it
-            RingRepulse = Keep(1, new MoveDef(RingRepulseId, "Ring Repulse", 44)
+            RingRepulse = Keep(1, new MoveDef(RingRepulseId, "Ring Repulse", 44).TrueTime()          // no guard stops it: he has all sixteen frames to see it, whatever the phase
                 .Key(6, OnFrontLeg(0.02f, -0.06f, 8f, 8f).LegN(96f, -112f, 8f), Ease.OutQuad).Key(12, OnFrontLeg(0.02f, -0.06f, 8f, 8f).LegN(98f, -116f, 8f))
                 .Key(16, OnFrontLeg(0.18f, -0.02f, 16f, 12f).RearHeel(1.20f, 1.00f, 66f), Ease.OutExpo).Key(20, OnFrontLeg(0.22f, -0.02f, 18f, 12f).RearHeel(1.24f, 1.04f, 70f), Ease.OutQuad)
                 .Key(27, OnFrontLeg(0.10f, -0.05f, 8f, 6f).LegN(60f, -90f, 4f), Ease.OutQuad)
@@ -38,7 +38,7 @@ namespace Kage
             // backward over her own head and out of his reach, and three rings before he can follow
             BackflipVolley = Keep(1, new MoveDef(BackflipVolleyId, "Backflip Ring Volley", 66)
                 .Key(5, Sunk(-0.30f, -6f), Ease.OutQuad)
-                .Key(15, Tucked(50f), Ease.OutQuad).Key(25, Tucked(20f), Ease.InOutQuad)
+                .Key(15, Tucked(45f), Ease.OutQuad).Key(25, Tucked(20f), Ease.InOutQuad)
                 .Key(34, Sunk(-0.30f, -6f), Ease.OutQuad)
                 .Key(38, Into(0.06f, -0.20f, -10f).RearFist(0.96f, 1.30f), Ease.OutExpo).Key(44, Into(0.08f, -0.20f, -8f).FrontFist(1.00f, 1.44f), Ease.OutExpo).Key(50, Into(0.08f, -0.20f, -12f).RearFist(0.98f, 1.24f), Ease.OutExpo)
                 .Key(66, Stance(), Ease.InOutQuad)
