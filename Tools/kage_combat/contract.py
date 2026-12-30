@@ -40,7 +40,7 @@ REQUIRED = LOOPS+('Block','HitRecoil','Death')
 LATER = ('Launched','GetUp')        # every fighter needs them, but a set without them still plays
 KNEEL = 'Kneel'                     # the same, for sub-bosses
 FALLS = LATER+(KNEEL,'KnockOutLoser','Impaled')  # never loop
-OPTIONAL = ('Crouch','Jump','Roll','WalkBack','BackStep','Parry','PowerUp','IronGuard','DropWeapon','KnockOutLoser','Impaled')
+OPTIONAL = ('Crouch','Jump','Roll','WalkBack','Intro','BackStep','Parry','PowerUp','IronGuard','KnockOutLoser','Impaled','DropWeapon')
 
 # Where effects take hold of a fighter whose character file has anchors=True, for every drawing. Each field of the manifest holds x and y in cell
 # coordinates and 1 when his body hides the point, else 0; the pairs hold his right one, then his left. SpritePoint in SpriteClips.cs names the same.

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -94,6 +95,30 @@ namespace Kage.CombatLab.Editor
             CollectionAssert.AreEqual(SpriteClips.Later, List("LATER"));
             CollectionAssert.AreEqual(new[] { SpriteClips.Kneel }, List("KNEEL"));
             CollectionAssert.AreEqual(SpriteClips.Optional, List("OPTIONAL"));
+        }
+
+        /// <summary>
+        /// Every slice a baked set points at is in the .meta of its sheet. Read from the files, because the Editor that built a set shows it from its own cache whatever git has: until 2026-12-30
+        /// ninety-eight sheets were stored with half of their slices, and on any other machine those drawings were gone. Kage / Sprites / Build Roster mends it.
+        /// </summary>
+        [Test]
+        public void EverySliceOfABakedSet_IsInItsSheetsMeta()
+        {
+            var slices = new Dictionary<string, HashSet<string>>();
+            var sheets = new Dictionary<string, string>();
+            foreach (string meta in Directory.GetFiles("Assets/Kage/Art/Sprites", "*.png.meta", SearchOption.AllDirectories))
+            {
+                string text = File.ReadAllText(meta), guid = Regex.Match(text, @"^guid: (\w+)", RegexOptions.Multiline).Groups[1].Value;
+                slices[guid] = Regex.Matches(text, @"^\s+internalID: (-?\d+)\s*$", RegexOptions.Multiline).Select(m => m.Groups[1].Value).ToHashSet();
+                sheets[guid] = meta;
+            }
+            var missing = new SortedDictionary<string, int>();
+            foreach (string folder in new[] { "Assets/Kage/Content/Sprites", "Assets/Kage/Art/IdlePreviews" })
+                foreach (string set in Directory.GetFiles(folder, "*.asset"))
+                    foreach (var (file, guid) in Regex.Matches(File.ReadAllText(set), @"\{fileID: (-?\d+), guid: (\w+), type: 3\}").Select(m => (m.Groups[1].Value, m.Groups[2].Value)).Distinct())
+                        if (slices.TryGetValue(guid, out var has) && file != "2800000" && !has.Contains(file))
+                            missing[sheets[guid]] = missing.TryGetValue(sheets[guid], out int n) ? n + 1 : 1;
+            Assert.IsEmpty(missing.Select(m => $"{m.Key}: {m.Value}"));
         }
 
         [Test]

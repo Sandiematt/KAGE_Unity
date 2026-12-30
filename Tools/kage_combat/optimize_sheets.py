@@ -24,6 +24,9 @@ SLOW = {"Idle", "Walk", "Run", "Block", "Stun", "HitRecoil", "Death", "Kneel",
         "akari.requiem.judgment"}      # five seconds long: at 34 drawings a second it is larger than a sheet may be
 
 
+LANDS = .648                            # KageFall.Lands: where in Death his back touches the deck
+
+
 def select(c):
     """Preserve the original slot clock (including splices, travel and nonuniform starts).
     Sample at regular intervals (>=30 fps minimum), sliding samples onto strikes and their live follow-through.
@@ -40,10 +43,20 @@ def select(c):
     keep = {0}
     if not c["loop"]:
         keep.add(n - 1)
+    def slot(k):
+        return n if k >= frames else starts[k] if starts else k * n // frames
+
+    # The two exposures of a strike keep every drawing: the weapon goes furthest there, and with one fewer it is
+    # seen a frame behind its hit (WeaponAlignmentTests, up to a metre).
     for strike in c.get("strikes", []):
         for k in (strike, strike + 1):
             if 0 <= k < frames:
-                keep.add(starts[k] if starts else k * n // frames)
+                keep.update(range(slot(k), slot(k + 1)))
+    # The launch ends on the pose the landing goes on from (KageFall.Lands).
+    if c["id"].split("@")[0] == "Death":
+        e = LANDS * (frames - .01)
+        k = int(e)
+        keep.add(slot(k) + int((e - k) * (slot(k + 1) - slot(k))))
     images = c["images"]
 
     def motion(i):

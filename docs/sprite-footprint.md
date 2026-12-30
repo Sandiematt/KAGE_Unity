@@ -76,6 +76,8 @@ python Tools/kage_combat/optimize_sheets.py --dry-run
 python Tools/kage_combat/optimize_sheets.py --apply --backup ../KageSpriteBackup
 ~~~
 
+Since 2026-12-30 the tool keeps every drawing of a strike's two exposures, not only the first of each, because a weapon drawn a frame behind its hit was up to a metre off, and the pose of `Death` that the launch lands on. Thirteen clips were thinned again by that rule from the originals in commit 8f107cad, 22 pictures more in all: `iwakudaki.break`, `cleaver.sweep`, `nichirin.cut`, `.orbit`, `.reverse`, `.rush` and `.wheel`, `tachi.crownWheel` and `.overhead`, `chain.shadowFall`, `sayo.pocketCuts` and `.wholeFang`, and Shiden's `Death`. The other clips get it when their set is next exported.
+
 The tool skips clips marked `halfScale`. Re-export from full resolution before changing sampling rules. Use the complete exports for the lender and borrowers together. The legacy prototype in Art/Sprites/Kage and eight strips with no combat manifest entry are outside the conversion. Unity caps the old combat strips at import.
 
 Run **Kage / Sprites / Build Roster**, then **Kage / Sprites / Verify Roster** after reopening the project. Batch equivalents use `-batchmode -nographics -quit -executeMethod` with `Kage.CombatLab.Editor.SpriteSheetImport.BuildRoster` or `Kage.CombatLab.Editor.SpriteSheetImport.VerifyRoster`. Rebuild Addressables with the player for each target.
