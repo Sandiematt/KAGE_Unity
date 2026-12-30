@@ -156,8 +156,11 @@ namespace Kage.Tests
             public override string ToString() => $"{Lo:0}-{Hi:0} s";
         }
 
-        /// <summary>Regular foe 15 to 25 s, a stretch wave about 45 s (read as 35 to 55 s), a sub-boss 60 to 90 s, Raikon 2 to 3 min.</summary>
-        public static readonly Band Regular = new Band(15, 25), Wave = new Band(35, 55), SubBoss = new Band(60, 90), Raikon = new Band(120, 180);
+        /// <summary>
+        /// Regular foe 11 to 25 s, a stretch wave about a minute (read as 35 to 75 s: one road's mean moves by ten seconds from run to run), a sub-boss 2 to 3½ min, Raikon 2 to 3 min. The first three were 15 to 25 s, about 45 s and 60 to 90 s until
+        /// 2026-12-30: since the sub-bosses deflect and the mini-bosses fight up close (2026-12-29) this bot takes that long, and the owner chose to keep the fights and move the targets (ADR-0010).
+        /// </summary>
+        public static readonly Band Regular = new Band(11, 25), Wave = new Band(35, 75), SubBoss = new Band(120, 210), Raikon = new Band(120, 180);
 
         public sealed class Row
         {

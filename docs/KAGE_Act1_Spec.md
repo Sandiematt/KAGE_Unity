@@ -178,7 +178,7 @@ Make the Prologue and all of Act I playable in Unity, as fights only (no story y
 94. As the owner, I want input kept behind the shared input interface, so that a touch layout can be added for Android without touching combat.
 
 ### Tuning
-95. As a player on Normal, I want regular foes to take about 15–25 s, a stretch wave about 45 s, a sub-boss about 60–90 s and Raikon about 2–3 min with the gear I can have by then, so that pacing matches the design.
+95. As a player on Normal, I want regular foes to take about 11–25 s, a stretch wave about a minute, a sub-boss about 2–3½ min and Raikon about 2–3 min with the gear I can have by then, so that pacing matches the design. (Until 2026-12-30: 15–25 s, 45 s and 60–90 s. The owner kept the harder fights and moved the targets, ADR-0010.)
 96. As the owner, I want one shared health scale applied to all JS health values (enemies, Kage, gear bonuses) while Unity's damage values stay unchanged, so that I can tune pacing with a single number.
 
 ### Verification

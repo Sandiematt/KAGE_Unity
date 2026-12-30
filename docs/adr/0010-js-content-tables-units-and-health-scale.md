@@ -172,3 +172,18 @@ A full PlayMode run failed `PacingReportTests` again, and the owner chose to ret
 - **Close to the floor:** Kuroe (64.1 s) and Hisame (62.1 s) sit near the 60 s minimum.
 - **Bots with real health:** Kuroe 2/3, Garan 0/3, Hisame 3/3, Shiden 3/3, Raikon 0/3.
 - **Unchanged:** no damage, defence or frame data.
+
+## Implementation notes (2026-12-30: the targets move)
+
+The first full PlayMode run since the sub-bosses deflect, the mini-bosses fight up close and the difficulty setting went (all 2026-12-29) had three of the four reports out of their targets. Health is as it was on 2026-12-13. The fights got longer because of what the foes do.
+
+| Row | Target until now | TTK 2026-12-30 | Target from now |
+|---|---|---|---|
+| Regular foes | 15-25 | 11.9 (Chainthrower) to 19.8 (Footman), Shade 13.7 | 11-25 |
+| Mean wave, Stretch I to IV | 35-55 | 59.7, 55.7, 56.3, 58.8 in the full run; 71.0, 53.9, 51.9, 60.5 with the reports alone | 35-75, about a minute |
+| Kuroe, Garan, Hisame, Shiden | 60-90 | 152.6, 144.7, 164.7, 188.1 | 120-210 |
+| Raikon | 120-180 | 140.2 | 120-180 |
+
+- **The owner's choice** (2026-12-30): keep the fights as they are and move the targets, rather than take about half of the sub-bosses' health away. The question was about the sub-bosses. The other two rows moved with them, by a few seconds.
+- **What the numbers are worth:** the bots press the same buttons whether they are parried or not. A repeated blow is deflected more often (`deflectRepeat`), so a player who changes his blows should need less time. That was not measured.
+- **To look at again:** the sub-bosses now take the bot longer than Raikon does.

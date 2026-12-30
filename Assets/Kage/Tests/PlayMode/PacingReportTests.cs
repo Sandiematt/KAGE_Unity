@@ -35,7 +35,7 @@ namespace Kage.Tests
         // ---------------- regular foes ----------------
 
         [Test, Timeout(1800000)]
-        public void PacingReport_regular_foes_take_15_to_25_s()
+        public void PacingReport_regular_foes_take_11_to_25_s()
         {
             var loadouts = PacingKit.Loadouts();
             var rows = new List<PacingKit.Row>();
@@ -65,7 +65,7 @@ namespace Kage.Tests
         // ---------------- stretch waves ----------------
 
         [Test, Timeout(1800000)]
-        public void PacingReport_each_stretch_wave_takes_about_45_s()
+        public void PacingReport_each_stretch_wave_takes_about_a_minute()
         {
             var rows = new List<PacingKit.Row>();
             var loadouts = PacingKit.Loadouts();
@@ -99,7 +99,7 @@ namespace Kage.Tests
                 means.Add(mean);
             }
             Debug.Log(PacingKit.Table($"SAN-110 pacing: stretch waves (time a wave's foes are alive, spawn to last knock-out), RoadWalker AI Kage, foe level {StageWorld.FoeLevel(StageWorldKind.Road)}, {WaveSeeds} seeds; 'bot wins' is the whole road's", rows)
-                + "  mean wave per stretch (what the 45 s target is asserted on; a single wave scales with its foe count):\n    " + string.Join("\n    ", means.Select(m => m.Line()))
+                + "  mean wave per stretch (what the target is asserted on; a single wave scales with its foe count):\n    " + string.Join("\n    ", means.Select(m => m.Line()))
                 + "\n  whole roads (helped time = to the end of the stretch):\n    " + string.Join("\n    ", stretchRows));
             AssertBands(means);
         }
@@ -107,7 +107,7 @@ namespace Kage.Tests
         // ---------------- sub-bosses ----------------
 
         [Test, Timeout(1800000)]
-        public void PacingReport_each_sub_boss_takes_60_to_90_s()
+        public void PacingReport_each_sub_boss_takes_2_to_3_and_a_half_minutes()
         {
             var rows = new List<PacingKit.Row>();
             foreach (var l in PacingKit.Loadouts().Where(x => GameRules.WorldKindOf(x.Stage) == StageWorldKind.SubBoss))

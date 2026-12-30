@@ -197,7 +197,7 @@ The JS Stretch IV's last wave has a `hollow_husk` with no ticket; Ironclad stand
 - **Save:** the JS save schema as JSON in the persistent data path, written atomically, with a corrupt-file fallback (ADR-0009). A new save starts with Kagetsu, the starter helmet and the starter armour at level 1.
 - **Dev mode:** a save-level flag, **on by default for now**. Unlocks every stage, owns every weapon, helmet and armour, grants enough coins. Turning it off starts the real JS economy from a fresh save.
 - **Health scale:** one shared multiplier on JS health for foes, Kage and gear bonuses (`HealthScale` = 100 / 232). Unity's per-window damage values never change (ADR-0010).
-- **Pacing targets on Normal:** regular foes 15–25 s, a stretch wave about 45 s, a sub-boss 60–90 s, Raikon about 2–3 min with the gear available by then.
+- **Pacing targets on Normal:** regular foes 11–25 s, a stretch wave about a minute, a sub-boss 2–3½ min, Raikon about 2–3 min with the gear available by then (moved on 2026-12-30, ADR-0010).
 
 ### 8.3 UI
 Rebuilt to match the JS screens with the JS fonts (converted for Unity text, kanji subset) and images: title, campaign map, Armory, pre-fight loadout, results, settings, pause. HUD: Kage's panel (portrait, level, health with damage trail, Rage bar, kunai count), enemy panel, boss bar, clock and round pips where they apply, combo counter, pause button, plus **posture bars** for Kage and his current opponent.
