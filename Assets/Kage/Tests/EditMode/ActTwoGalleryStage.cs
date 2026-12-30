@@ -83,7 +83,7 @@ namespace Kage.Tests
 
         static void Show(bool on) => ShownByHand?.SetValue(null, on);
 
-        /// <param name="id">A stage of the campaign: act2.stretch1 to 4, act2.sub1 to 4.</param>
+        /// <param name="id">A stage of the campaign: act1.sub1 to 4, act2.stretch1 to 4, act2.sub1 to 4, act2.boss.</param>
         /// <param name="backdrop">"stage", or a plain "dark" or "bright" ground that shows the effects alone.</param>
         public ActTwoGalleryStage(string id, string backdrop = "stage")
         {

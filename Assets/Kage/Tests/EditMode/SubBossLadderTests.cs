@@ -7,8 +7,8 @@ namespace Kage.Tests
 {
     /// <summary>
     /// The Act I sub-boss ladder (<see cref="SubBossTier"/>, docs/act1-subbosses-vfx.md §5): sub-boss I is the gentlest and IV the hardest on every
-    /// knob; they walk and run faster than before; their abilities string together on their rank's chance and beat; and, their old effects gone
-    /// (SAN-173), they all take the bare combat look (<see cref="BareLook"/>).
+    /// knob; they walk and run faster than before; their abilities string together on their rank's chance and beat; and each
+    /// takes a combat look of its own (<see cref="CombatLook"/>).
     /// </summary>
     public class SubBossLadderTests
     {
@@ -199,12 +199,12 @@ namespace Kage.Tests
         // ------------------------------------------------------------------------------------------------ the looks
 
         [Test]
-        public void Each_sub_boss_takes_the_bare_look_and_Kage_the_generic_one()
+        public void Each_sub_boss_takes_its_own_look_and_Kage_the_generic_one()
         {
             foreach (var id in ActOrder)
             {
                 var (_, kage, boss) = Spawn(id, new StandStill(), -2f, 2f);
-                Assert.IsInstanceOf<BareLook>(boss.Look, id);
+                Assert.AreEqual(id, boss.Look.GetType().Name.Replace("Look", "").ToLowerInvariant(), "its own look");
                 Assert.IsNull(kage.Look, "Kage keeps the generic trails and bursts");
             }
         }

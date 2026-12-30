@@ -197,10 +197,14 @@ namespace Kage
             EffectCues.Register("VFX_Kage_HazardStrike", PlayStrike);
         }
 
-        /// <summary>A pulsing red mark on the floor, as wide as the box, that lasts as long as the telegraph.</summary>
+        /// <summary>
+        /// A pulsing red mark on the floor, as wide as the box, that lasts as long as the telegraph. A fighter's own look may draw its own instead
+        /// (<see cref="CombatLook.Telegraph"/>).
+        /// </summary>
         internal static void PlayTelegraph(Vector2 pos, in CueArgs a)
         {
             if (a.follow == null) return;
+            if (a.owner != null && a.owner.Look != null && a.owner.Look.Telegraph(a.owner, pos, a)) return;
             var mark = new GameObject("TelegraphMark");
             mark.transform.SetParent(a.follow, false);
             mark.transform.localPosition = Vector3.zero;

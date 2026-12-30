@@ -22,7 +22,7 @@ namespace Kage
     /// <item>Redacted adds Crossed Seal's bolt and wave, and Ink Undertow's two inward floor strikes.</item>
     /// </list>
     /// Every blow and cast is timed and measured from its drawing (SAN-183, docs/foe-move-sets.md): the ink leaves the brush on the frame the
-    /// picture lets it go. Her cues only sound; her hazards and projectile show plain shapes (SAN-173).
+    /// picture lets it go. What her cues, hazards and ink wave show is in Vfx.Kuroe*.cs (docs/act1-subbosses-vfx.md §3).
     /// </summary>
     public static class KuroeAbilities
     {
@@ -161,7 +161,7 @@ namespace Kage
                 flightCue = InkWaveFlightCue,
                 hitCue = InkWaveHitCue,
                 endCue = InkWaveHitCue,
-                bodyMesh = ProjectileDef.PlainBody(0.28f, KuroePalette.InkDeep, KuroePalette.Gold),
+                bodyMesh = Vfx.KuroeWaveBody,
             };
 
             SumiNidanMove = BuildSumiNidan(false);
@@ -381,23 +381,26 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- cues
-        // Sound only (SAN-173): the floor line and the seal are hazards and show the plain telegraph and strike.
+        // Every cue is drawn by one method, Vfx.KuroeCue, and keeps its sound.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.RegisterSound(SealGlintCue, "boss_kuroe_tell_seal");
-            EffectCues.RegisterSound(InkArcDownCue, "boss_kuroe_brush_down");
-            EffectCues.RegisterSound(InkArcUpCue, "boss_kuroe_brush_up");
-            EffectCues.RegisterSound(InkPunishCue, "boss_kuroe_ink_cut");
-            EffectCues.RegisterSound(InkSweepCue, "boss_kuroe_brush_down");
-            EffectCues.RegisterSound(InkSlamCue, "boss_kuroe_ink_slam");
-            EffectCues.RegisterSound(InkSoakCue, "boss_kuroe_charge_ink");
-            EffectCues.RegisterSound(InkWaveFlightCue, "boss_kuroe_ink_wave");
-            EffectCues.RegisterSound(InkWaveHitCue, "boss_kuroe_ink_splat");
-            EffectCues.Register(InkLineMarkCue, "boss_kuroe_tell_seal", Hazard.PlayTelegraph);
-            EffectCues.Register(InkLineStrikeCue, "boss_kuroe_ink_cut", Hazard.PlayStrike);
-            EffectCues.Register(RedactionMarkCue, "boss_kuroe_tell_seal", Hazard.PlayTelegraph);
-            EffectCues.Register(RedactionBoltCue, "boss_kuroe_redaction_bolt", Hazard.PlayStrike);
+            Show(SealGlintCue, "boss_kuroe_tell_seal");
+            Show(InkArcDownCue, "boss_kuroe_brush_down");
+            Show(InkArcUpCue, "boss_kuroe_brush_up");
+            Show(InkPunishCue, "boss_kuroe_ink_cut");
+            Show(InkSweepCue, "boss_kuroe_brush_down");
+            Show(InkSlamCue, "boss_kuroe_ink_slam");
+            Show(InkSoakCue, "boss_kuroe_charge_ink");
+            Show(InkWaveFlightCue, "boss_kuroe_ink_wave");
+            Show(InkWaveHitCue, "boss_kuroe_ink_splat");
+            Show(InkLineMarkCue, "boss_kuroe_tell_seal");
+            Show(InkLineStrikeCue, "boss_kuroe_ink_cut");
+            Show(RedactionMarkCue, "boss_kuroe_tell_seal");
+            Show(RedactionBoltCue, "boss_kuroe_redaction_bolt");
         }
+
+        static void Show(string cue, string sound) =>
+            EffectCues.Register(cue, sound, (Vector2 pos, in CueArgs args) => Vfx.I?.KuroeCue(cue, pos, args));
     }
 }

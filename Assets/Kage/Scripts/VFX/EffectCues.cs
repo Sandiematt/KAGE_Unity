@@ -58,7 +58,7 @@ namespace Kage
             });
         }
 
-        /// <summary>A cue that only sounds: it draws nothing (Act I's sub-bosses, SAN-173).</summary>
+        /// <summary>A cue that only sounds: it draws nothing.</summary>
         public static void RegisterSound(string cueId, string soundKey) => Register(cueId, soundKey, (Vector2 pos, in CueArgs args) => { });
 
         public static void Unregister(string cueId) { Players.Remove(cueId); Warned.Remove(cueId); }

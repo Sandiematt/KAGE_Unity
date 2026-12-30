@@ -2,7 +2,7 @@
 
 This document covers the martial-arts movesets, weapon redesign, difficulty ladder and attack strings of the four Act I sub-bosses (**Kuroe**, **Garan**, **Hisame**, **Shiden**).
 
-They have **no effects of their own** at present (SAN-173): their old ones were removed ahead of the sprite redesign, and no new ones are designed yet. §3 says what a player sees instead.
+Their effects were drawn anew on 2026-12-30, for sprite fighters. §3 says what a player sees.
 
 ---
 
@@ -30,31 +30,99 @@ In a fight all four are drawn from sprite sets ([ADR-0015](adr/0015-sprite-fight
 
 ## 3. What a player sees
 
-No auras, phase bursts, weapon trails or contact effects of their own. All four take `BareLook` (`CombatLook.cs`): its trail draws nothing, and a blow that lands or is guarded shows the shared `HitBurst` / `BlockBurst`. `SubBossAura` still holds their phase state; entering phase two stirs their cloth and shakes the screen. Phase wind is unchanged. The effects a move's own data asks for (dust, shockwave, glint, afterimage, dark charge) are the shared ones and still play.
+Since 2026-12-30 each of the four has effects of his own again (the old ones were taken out in SAN-173). They are drawn for sprite fighters and follow Act II's rules ([act2-subbosses-vfx.md](act2-subbosses-vfx.md#rules-they-share)): small warnings, large pieces only where a blow lands, flat shapes with a dark outline, and `#FF2D55` only for what no guard stops. The code is in `Assets/Kage/Scripts/VFX/SubBoss`.
 
-**Cues.** Every cue id in `*Abilities.cs` is still registered and still asks for its sound. Most draw nothing (`EffectCues.RegisterSound`).
+| Boss | The idea | Colours | Raikon's echo | Files |
+|---|---|---|---|---|
+| Kuroe | Sumi strokes and the censor's square seal. What she cuts is written, what she hits is struck out | Void black `#060607` on an edge of paper `#ECE5D3`, a line of nib gold `#C9A45C` | Skyfall as a stamp that comes down with one jagged stroke of ink | `Vfx.Kuroe*.cs` |
+| Garan | Weight and broken ground. Bare hands press the air, the cleaver burns along its edge | Iron `#0D0E10`, ember `#FF6A52`, bone-white heat | Static Palm in Broken Palm, Storm Break in the quake | `Vfx.Garan*.cs` |
+| Hisame | Steel rain. Thin blades of water off both fans, fan ribs, low mist | Rain blue `#7FB8FF`, deep blue `#3E6A9E`, a pale edge, outlined in `#07090C` | Thunder Swing in the thunder-fan, Blink Flurry in the late cut | `Vfx.Hisame*.cs` |
+| Shiden | Drill. Straight lines and right angles, never a wild bolt | Violet `#B07CFF` on violet-black `#0B0812`, a silver core `#E6E9EE` | Raijin Arc, squared off | `Vfx.Shiden*.cs` |
 
-**Hazards** show the game's plain telegraph and strike (`Hazard.cs`):
+### What they hang on
 
-| Boss | Hazard | Sound at the mark · at the strike |
-|---|---|---|
-| Kuroe | Sumi Nidan's floor line (P2), Ink Undertow's two strikes (`InkSparkLine`) | `boss_kuroe_tell_seal` · `boss_kuroe_ink_cut` |
-| Kuroe | Thunder Redaction's and Crossed Seal's seal (`RedactionSeal`) | `boss_kuroe_tell_seal` · `boss_kuroe_redaction_bolt` |
-| Garan | Storm Fist's shock | none · `boss_garan_palm_shock` |
-| Garan | Shiko Stomp's floor line (`ShikoSparkLine`), Faultline Fist's and Walking Faults' (`GaranMoves.Faultline`, P2) | none · `boss_garan_fissure` |
-| Garan | Stormfall Quake's shock (`QuakeShock`, P2) | none · `boss_garan_palm_shock` |
-| Hisame | Inazuma Mist Step's delayed slash (`InazumaDelayedSlash`) | `boss_hisame_tell_fan` · `boss_hisame_rain_cleave` |
-| Shiden | Vanguard Break's and Skyfall Smash's shock | none · `boss_shiden_spear_shock` |
+- **Places** come from the drawing on show, with the rig as fallback: `ActOnePlaces` (weapon, second weapon, contact, hands, eyes, feet, floor).
+- **Cuts** need no cue. `DrawnCutTrail` opens with the hit windows of the move that is on, so a retimed move keeps its cut. With `Turns` it swings the weapon round the hand between two drawings, and lays a flattened ring where he spins.
+- **Cues** of a boss all go to one method: `Vfx.KuroeCue`, `Vfx.GaranCue`, `Vfx.HisameCue`, `Vfx.ShidenCue`. Ids and sounds are the ones from before.
+- **Looks** (`CombatLook.cs`): `KuroeLook`, `GaranLook`, `HisameLook`, `ShidenLook` draw the trail, the blow that lands and the guard. Two hooks are new and off for everybody else: `Telegraph` draws the mark of a hazard that has no telegraph cue of its own, and `Charge` takes the place of the shared dark charge (three particles a frame, which put Storm Fist over the budget).
+- **Phases**: `SubBossAura` asks for the motif between moves and for the burst as phase two begins. No blow lands there, so a burst stays under about a metre and is gone in half a second.
 
-A shock that is a blow meeting the ground (`HazardDef.endsWithMove`: all of Garan's and Shiden's) never comes when its owner is knocked out of the move first.
+### Kuroe
 
-**Projectiles** show a placeholder disc the size of their hit radius with a pale rim (`ProjectileDef.PlainBody`): Kuroe's ink wave, Hisame's rain gust and smoke bomb, Shiden's Raijin wave.
+| Moment | What it shows |
+|---|---|
+| A blow with the brush | A stroke along the drawn point: a wet round head, a dry tail, gold on its outer edge. Boot, palm and the butt of the staff write nothing |
+| Seal glint · ink soak | Gold corners close on the nib · beads of ink run up into the brush |
+| Arc down, arc up, sweep · punish · slam | Drops flicked off the brush · a split gold nib · a crown of ink on the deck |
+| `censure` | An open seal before her palm, whose border runs out with the counter window. A blow into it shuts it black and it is struck out. Broken, it is gone at once |
+| `kuroe.inkWave` | A bowed stroke with a gold front and a dry tail, and one blot where it ends |
+| `InkSparkLine` (Sumi Nidan and Blot Out in P2, Ink Undertow, Red Line) | Gold brackets as wide as the box, ink welling up between them. Then leaning tongues of ink with a gold thread of lightning |
+| `RedactionSeal` (Thunder Redaction, Crossed Seal) | Gold corners follow Kage for 12 frames, then the seal assembles on the deck. One jagged stroke brings the stamp down |
+| Hit · guard | A blot struck through, and a seal behind both for a heavy one · a bar that breaks in two |
+| Phase two | Three lines struck out at her back and her seal. Between moves a drip off the brush and short bars |
 
-**Raikon.** His Storm Break shock had been drawn by Garan's cue player. That drawing is now his own (`Vfx.StormBreak.cs`), unchanged.
+### Garan
+
+| Moment | What it shows |
+|---|---|
+| Gathering | Embers and a bow of air close on the fist, the shin or the cleaver that will strike |
+| Fist, palm, shin | A blunt front of pressed air at the drawn contact. Broken Palm cracks like thunder when it lands |
+| `charge` | Air folds before the horns and the deck flies up behind him, for as long as he runs |
+| `garan.clinch` | Red round both hands while the grab is live, since no guard stops it. The deck breaks only under a Kage he has caught |
+| Marks | A thin fault as wide as the box. It rises in slabs, tallest at the fist (from the middle out for the quake), for as long as it hurts: `stormFist`, `ShikoSparkLine`, `QuakeShock`, `Faultline` |
+| `garan.draw` | His scar breaks open. Fire runs up the cleaver from the hand to its nose, and embers fly with the roar |
+| The cleaver | A broad arc of chipped iron with an ember lip, then a gust of embers. No cleaver effect shows while it hangs on his back |
+| Hit · guard | A burst of iron and heat, with a piece of its own for Storm Fist, the quake, Falling Gate, Broken Palm and the clinch slam · a bow thrown back |
+| Phase two | A coal now and then off the cleaver |
+
+### Hisame
+
+| Moment | What it shows |
+|---|---|
+| A cut with a fan | A thin blade of water along the rim of the fan that strikes, breaking into drops. Both fans leave two |
+| Glint · crackle · atemi | A bead runs up the fan that strikes next · static on a fan · thin bows of air |
+| `lightningCut` | The thunder-fan: ribs of light opened by the cut |
+| `hisame.kasumiMai` | The fan is followed through its turn as a hair of water, from 9 frames before the cut |
+| `hisame.rainGust`, and the gust of `partingFan` on f37 | A notched, bowed blade that drags rain and breaks once |
+| `smokeBomb` | A corded bomb with a spitting fuse. Its cloud stands behind both for half a second, with only low puffs in front |
+| `hisameKocho`, `hisame.inazumaStep` | Low mist where she leaves and where she comes out |
+| `InazumaDelayedSlash` | A line of water as wide as the box. Then one blade from corner to corner, whose edge shows in front of whoever it hits, and which falls as rain |
+| Hit · guard | A crossing blade and splinters, and a thunder-fan behind both for a heavy one · the blade splits in two |
+| Phase two | A small fan of rain opens over her hood and falls. Between moves thin rain and a little mist |
+
+In her drawings the near fan is `Weapon`, on the rig it is the second one. `HisameFans.At` knows both.
+
+### Shiden
+
+| Moment | What it shows |
+|---|---|
+| Tip glint · crackle | A three-pointed glint on the point · one stepped bolt along the last of the shaft |
+| `shidenBrace` · `vanguardGuard` | Barbs closed on the set point · two rails either side of the upright shaft. Each shows for exactly the frames in which it catches |
+| A thrust | A needle of silver light along the shaft and past the point. A heavy one that lands drives one long stepped stroke through the target |
+| `greatWheel` | Two flattened rings, the first at chest height, the second low |
+| Turns: beat, reap, rising fang | A ribbon along the point's path and short strokes the way it went |
+| `vanguardBreak`, `shiden.skyfall` | A measure on the deck as wide as the box, whose two points run together until it strikes. Then squared bolts to both sides and a spike in the middle |
+| `shiden.raijinWave` (Raijin Arc, Storm Furrow) | A cross-bladed spearhead that skims the deck with a stepped wake. Two rails snap apart where it ends |
+| Hit · guard | Points and stepped bolts across the blow · the same in silver, thrown back |
+| Phase two | Two rails run up the spear and end in one point of light. Between moves a little static |
+
+**Skyfall Smash's shock lies in the wrong place, and did before.** `Fighter.SpawnMoveHazard` lays it on f24, when he is four frames into his leap, from where he is in the air. So its box, and the mark and shock drawn on it, hang short of where the spear comes down. That is gameplay and waits for the owner.
+
+A shock that is a blow meeting the ground (`HazardDef.endsWithMove`: all of Garan's and Shiden's) never comes when its owner is knocked out of the move first, and its mark goes with it.
 
 **No clips yet:** `boss_garan_charge_rush`, `boss_garan_clinch_slam` and `boss_hisame_smoke_lob` are asked for but have no file under `Resources/Audio/SFX`, so those three cues are silent (as they were before).
 
-**Tests:** `SubBossStrippedVfxTests`.
+### Tests and pictures
+
+- `ActOneSubBossVfxTests`: what all four share. Every cue is registered and keeps its sound, every look draws its own hits and guards, no plain disc or plain mark is left, at most 18 effects and 40 particles in any move, nothing left 1.5 s after it, and nothing left 8 frames after a windup is broken off.
+- `KuroeVfxTests`, `GaranVfxTests`, `HisameVfxTests`, `ShidenVfxTests`: each boss's own pieces, on the drawn weapon, as wide as what hurts, and for as long.
+- **None of these five has been run yet** (2026-12-30). They compile. The effects were judged in pictures from the game:
+
+```
+py Tools/kage_unity.py act1 -executeMethod Kage.Tests.ActTwoGalleryRender.CommandLine -quit -who kuroe,garan,hisame,shiden -what strips,phases
+```
+
+They land in `Screenshots/review/act1-sprites`. Each strip's heading says how many effects and particles its busiest frame had: over 129 moves, answers and variants of the four, never more than 13 effects and 28 particles. Moves without a cue are left out of the strips unless `-moves` names them.
 
 ---
 

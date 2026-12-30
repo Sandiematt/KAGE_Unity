@@ -152,7 +152,7 @@ namespace Kage
                         break;
                     case FxKind.Glint: if (Passed(e.from) && !OwnsMoveFx(e.kind, m, e.from, SeenWeapon(0.6f)) && (Look == null || !Look.Glint(this))) Vfx.I?.Glint(SeenWeapon(0.6f), fxCore); break;
                     case FxKind.SlashLine: if (Passed(e.from) && !OwnsMoveFx(e.kind, m, e.from, Pos + Vector2.up * 1.05f) && Ink == null) Vfx.I?.SlashLine(Pos + Vector2.up * 1.05f - Vector2.right * facing * 1.2f, Pos + Vector2.up * 1.05f + Vector2.right * facing * 0.6f, fxMain, fxCore); break;
-                    case FxKind.ChargeDark: if (Touches(e.from, e.to) && !OwnsMoveFx(e.kind, m, f, SeenWeapon(0f, rig.World(B.HandF, Vector2.zero)))) Vfx.I?.ChargeDark(SeenWeapon(0f, rig.World(B.HandF, Vector2.zero)), fxMain, fxDark); break;
+                    case FxKind.ChargeDark: if (Touches(e.from, e.to) && !OwnsMoveFx(e.kind, m, f, SeenWeapon(0f, rig.World(B.HandF, Vector2.zero))) && (Look == null || !Look.Charge(this))) Vfx.I?.ChargeDark(SeenWeapon(0f, rig.World(B.HandF, Vector2.zero)), fxMain, fxDark); break;
                 }
             }
 

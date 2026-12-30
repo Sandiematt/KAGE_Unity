@@ -9,8 +9,8 @@ using Object = UnityEngine.Object;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The pictures of one character of Act II (<see cref="ActTwoGalleryRender"/>), all taken on one stage with one fight: filmstrips of his effects, moments of
-    /// his fight, his blows with where they land, his change of phase, his states and his clips.
+    /// The pictures of one character of Act II or an Act I sub-boss (<see cref="ActTwoGalleryRender"/>), all taken on one stage with one fight:
+    /// filmstrips of his effects, moments of his fight, his blows with where they land, his change of phase, his states and his clips.
     /// </summary>
     internal sealed partial class ActTwoGalleryPictures : IDisposable
     {
@@ -100,7 +100,9 @@ namespace Kage.Tests
             var found = new List<GalleryMove>();
             foreach (string name in _o.moves)
             {
-                var m = _all.FirstOrDefault(a => a.move.id == name) ?? _all.FirstOrDefault(a => GalleryMove.Named(a.move, name));
+                var m = _all.FirstOrDefault(a => a.move.id == name)
+                    ?? _all.FirstOrDefault(a => GalleryMove.Named(a.move, name))
+                    ?? (Foe.AbilityMove(name) is { } ab ? _all.FirstOrDefault(a => a.move == ab) : null);
                 if (m != null) found.Add(m);
                 else if (!_o.several) Failed.Add($"{_id} has no move {name}. He has {string.Join(", ", _all.Select(a => a.move.id))}");
             }
@@ -348,7 +350,9 @@ namespace Kage.Tests
                 return;
             }
 
-            var m = _all.FirstOrDefault(a => a.move.id == at[0]) ?? _all.FirstOrDefault(a => GalleryMove.Named(a.move, at[0]));
+            var m = _all.FirstOrDefault(a => a.move.id == at[0])
+                ?? _all.FirstOrDefault(a => GalleryMove.Named(a.move, at[0]))
+                ?? (Foe.AbilityMove(at[0]) is { } ab ? _all.FirstOrDefault(a => a.move == ab) : null);
             if (m == null && _o.several) { Debug.Log($"[Act2 gallery] {asked} is no moment of {_id}"); return; }
             if (m == null) throw new ArgumentException($"no move of {_id}. He has {string.Join(", ", _all.Select(a => a.move.id))}");
             bool later = asks > m.phase;

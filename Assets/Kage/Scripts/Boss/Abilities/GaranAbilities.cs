@@ -21,7 +21,7 @@ namespace Kage
     /// All of those are his hands and feet, and belong to "Thunderstruck". Once he is "Stormbroken" the cleaver is out and stays out (the owner's
     /// rework, 2026-12-23), and he has four others: Falling Gate (a leaping cleave that closes the distance), Iron Tempest (two full turns with the
     /// cleaver), and into the ground Stormfall Quake (both fists) and Walking Faults (a fist and a step, twice). Both of those knock Kage down.
-    /// His cues only sound; his hazards show the plain telegraph and strike (SAN-173).
+    /// His cues, floor warnings and ruptures are drawn in Vfx.Garan and Vfx.GaranGround.
     /// </summary>
     public static class GaranAbilities
     {
@@ -549,22 +549,25 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- cues
-        // Sound only (SAN-173): the Storm Fist shock and the Shiko line are hazards and show the plain telegraph and strike.
+        // Every cue is drawn by one method, Vfx.GaranCue, and keeps its sound.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.RegisterSound(ScarChargeCue, "boss_garan_charge_earth");
-            EffectCues.RegisterSound(PalmWaveCue, "boss_garan_palm_wave");
-            EffectCues.RegisterSound(HeavyPalmWaveCue, "boss_garan_palm_shock");
-            EffectCues.RegisterSound(ShikoChargeCue, "boss_garan_charge_earth");
-            EffectCues.RegisterSound(ShikoStompCue, "boss_garan_shiko_stomp");
-            EffectCues.RegisterSound(SeikenCue, "boss_garan_seiken");
-            EffectCues.RegisterSound(GedanKickCue, "boss_garan_gedan");
-            EffectCues.RegisterSound(ChargeRushCue, "boss_garan_charge_rush");
-            EffectCues.RegisterSound(ClinchSlamCue, "boss_garan_clinch_slam");
-            EffectCues.Register(ShockCue, "boss_garan_palm_shock", Hazard.PlayStrike);
-            EffectCues.Register(ShikoLineMarkCue, Hazard.PlayTelegraph);
-            EffectCues.Register(ShikoLineStrikeCue, "boss_garan_fissure", Hazard.PlayStrike);
+            Show(ScarChargeCue, "boss_garan_charge_earth");
+            Show(PalmWaveCue, "boss_garan_palm_wave");
+            Show(HeavyPalmWaveCue, "boss_garan_palm_shock");
+            Show(ShikoChargeCue, "boss_garan_charge_earth");
+            Show(ShikoStompCue, "boss_garan_shiko_stomp");
+            Show(SeikenCue, "boss_garan_seiken");
+            Show(GedanKickCue, "boss_garan_gedan");
+            Show(ChargeRushCue, "boss_garan_charge_rush");
+            Show(ClinchSlamCue, "boss_garan_clinch_slam");
+            Show(ShockCue, "boss_garan_palm_shock");
+            Show(ShikoLineMarkCue, null);
+            Show(ShikoLineStrikeCue, "boss_garan_fissure");
         }
+
+        static void Show(string cue, string sound) =>
+            EffectCues.Register(cue, sound, (Vector2 pos, in CueArgs args) => Vfx.I?.GaranCue(cue, pos, args));
     }
 }

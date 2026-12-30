@@ -48,6 +48,18 @@ namespace Kage
         /// <summary>The weapon of <paramref name="f"/> catches the light before a blow (<see cref="FxKind.Glint"/>). False: draw the generic <see cref="Vfx.Glint"/>.</summary>
         public virtual bool Glint(Fighter f) => false;
 
+        /// <summary>
+        /// <paramref name="f"/> gathers for a heavy blow (<see cref="FxKind.ChargeDark"/>), asked on every frame of it. False: draw the generic
+        /// <see cref="Vfx.ChargeDark"/>, three particles a frame. True when the look shows the gathering itself, by a cue of the move.
+        /// </summary>
+        public virtual bool Charge(Fighter f) => false;
+
+        /// <summary>
+        /// A hazard of <paramref name="f"/>'s that names no telegraph cue of its own warns at <paramref name="ground"/> (Storm Fist's shock): <c>follow</c> is the
+        /// <see cref="Hazard"/>, <c>size</c> its floor box, <c>seconds</c> the telegraph. False: draw the plain <see cref="HazardMark"/>.
+        /// </summary>
+        public virtual bool Telegraph(Fighter f, Vector2 ground, in CueArgs a) => false;
+
         static Dictionary<string, CombatLook> _looks;
 
         static void Ensure()
@@ -55,10 +67,10 @@ namespace Kage
             if (_looks != null) return;
             _looks = new Dictionary<string, CombatLook>
             {
-                [Kuroe.Id] = new BareLook(),
-                [Garan.Id] = new BareLook(),
-                [Hisame.Id] = new BareLook(),
-                [Shiden.Id] = new BareLook(),
+                [Kuroe.Id] = new KuroeLook(),                   // sub-boss I, ink and the censor's seal: void-black strokes with a gold nib edge, square stamps
+                [Garan.Id] = new GaranLook(),                   // sub-boss II, broken ground: shocks off his bare hands, then the cleaver's ember arcs
+                [Hisame.Id] = new HisameLook(),                 // sub-boss III, steel rain: thin water blades off two fans, low mist where she steps
+                [Shiden.Id] = new ShidenLook(),                 // sub-boss IV, the drilled point: straight violet lightning on a silver spear
                 [Raikon.Id] = new RaikonLook(),         // the Act I boss: crimson lightning on every blade path and contact, grown by phase
                 // Act II's sub-bosses stay under Akari (docs/act2-subbosses-vfx.md): one story idea each, in its own costume's colours, small contacts
                 [Tsugumi.Id] = new TsugumiLook(),       // sub-boss I, sealed glass: vial-pink glints, kunai trails and knife arcs, smoke at the step
@@ -80,21 +92,6 @@ namespace Kage
 
         /// <summary>True once the fighter's boss fight is in its second phase (the Raikon-trained escalation of every look).</summary>
         public static bool PhaseTwo(Fighter f) => f != null && f.Phases != null && f.Phases.Index >= 1;
-    }
-
-    /// <summary>
-    /// Nothing of its own: no weapon trail, and a blow that lands or is guarded shows the shared sparks. Act I's four sub-bosses, until they
-    /// get new effects (SAN-173).
-    /// </summary>
-    public sealed class BareLook : CombatLook
-    {
-        sealed class NoTrail : WeaponTrail
-        {
-            public override void Tick(bool emit, Vector2 inner, Vector2 outer) { }
-            public override void Dispose() { }
-        }
-
-        public override WeaponTrail Trail(Fighter f, TrailSlot slot, Transform parent, int order) => new NoTrail();
     }
 
     /// <summary>

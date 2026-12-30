@@ -62,8 +62,8 @@ desktop.ini
 # Raw Tripo FBX exports exceed GitHub's 100 MB file limit
 Tools/3d_pipeline/kage/raw/*.fbx
 
-# Python caches of the art tools
-/Tools/**/__pycache__/
+# Python caches of the tools
+__pycache__/
 
 # Local review captures and render outputs (not required for the game)
 /Screenshots/

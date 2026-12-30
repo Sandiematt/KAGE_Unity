@@ -15,15 +15,18 @@ using Object = UnityEngine.Object;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The pictures of Act II's foes for review: everyone beside Kage, their sheets, their blows, moments of their fights, their changes of phase, filmstrips
-    /// of their effects and the waves of the four roads. It draws and writes files, and judges nothing. It lies in the test assembly because the picture
-    /// helpers of Act I do, and the test runner knows nothing of it. Unity runs it from the command line, in batch mode with a graphics card:
+    /// The pictures of Act II's foes (and Act I's four sub-bosses) for review: everyone beside Kage, their sheets, their blows, moments of their fights,
+    /// their changes of phase, filmstrips of their effects and Act II's road waves. It draws and writes files, and judges nothing. It lies in the test
+    /// assembly because the picture helpers of Act I do, and the test runner knows nothing of it. Unity runs it from the command line, in batch mode with
+    /// a graphics card:
     /// <code>Unity -batchmode -projectPath . -executeMethod Kage.Tests.ActTwoGalleryRender.CommandLine -quit -who tsugumi -what strips</code>
+    /// <code>Unity -batchmode -projectPath . -executeMethod Kage.Tests.ActTwoGalleryRender.CommandLine -quit -who kuroe -what strips,shots,phases</code>
     /// <list type="bullet">
-    /// <item><c>-who</c> akari, tsugumi, sayo, utsushi, kasane, ward, mimic, shade, flicker, husk, several with commas, or all (all when left out).</item>
+    /// <item><c>-who</c> akari, tsugumi, sayo, utsushi, kasane, ward, mimic, shade, flicker, husk, Act I's kuroe, garan, hisame, shiden, several with commas,
+    /// or all (all — or leaving <c>-who</c> out — still means Act II's ten only).</item>
     /// <item><c>-what</c> lineup, sheet, blows, fight, phases, strips, shots, roads, wave, several with commas (needed). <c>index</c> takes none: it writes README.md anew
     /// from the pictures that lie in the folder, such as after they were made smaller. Every other run writes that page as well.</item>
-    /// <item><c>-out</c> the folder, else Screenshots/review/act2-sprites.</item>
+    /// <item><c>-out</c> the folder, else Screenshots/review/act1-sprites when photographing Act I's sub-bosses alone, or Screenshots/review/act2-sprites.</item>
     /// <item><c>-moves</c> for strips and blows: these moves alone, by id or name. <c>-part</c> 2/3: the second third of them.</item>
     /// <item><c>-shots</c> single moments at 1920 x 1080: a move and its own frame, tsugumi.lunge@25, and with colons how it is staged: tsugumiFan@51:right:close.
     /// <c>ward.shut@9:caught</c> is nine frames after the stance caught a light blow of Kage's, <c>mimic.borrowed@69:miss</c> has Kage so far off that what is thrown
@@ -42,14 +45,19 @@ namespace Kage.Tests
         const string Tag = "[Act2 gallery] ";
         static readonly string[] Kinds = { "lineup", "sheet", "blows", "fight", "phases", "strips", "shots", "roads", "wave", "index" };
 
-        /// <summary>The ten, and the stage of the act each is photographed on: a sub-boss in his arena, a mini-boss on the first road that sends him.</summary>
+        /// <summary>Act II's ten and Act I's four sub-bosses, with the stage each is photographed on: a sub-boss in his arena, a mini-boss on the first road that sends him.</summary>
         static readonly (string id, string stage)[] Cast =
         {
             (Akari.Id, "act2.boss"),
             (Tsugumi.Id, "act2.sub1"), (Sayo.Id, "act2.sub2"), (Utsushi.Id, "act2.sub3"), (Kasane.Id, "act2.sub4"),
             (HollowWard.Id, "act2.stretch2"), (HollowMimic.Id, "act2.stretch2"),
             (HollowShade.Id, "act2.stretch1"), (HollowFlicker.Id, "act2.stretch1"), (HollowHusk.Id, "act2.stretch3"),
+            (Kuroe.Id, "act1.sub1"), (Garan.Id, "act1.sub2"), (Hisame.Id, "act1.sub3"), (Shiden.Id, "act1.sub4"),
         };
+
+        static bool IsActOne(string stage) => stage.StartsWith("act1.", StringComparison.Ordinal);
+        static (string id, string stage)[] ActTwoCast => Cast.Where(c => !IsActOne(c.stage)).ToArray();
+        static (string id, string stage)[] ActOneCast => Cast.Where(c => IsActOne(c.stage)).ToArray();
 
         static readonly List<string> Written = new(), Failed = new();
         /// <summary>Kage is in every picture, so his sheets stay while the others come and go.</summary>
@@ -105,6 +113,7 @@ namespace Kage.Tests
             public readonly int[] roads;
             /// <summary>Character ids for the wave; empty for the act's fullest.</summary>
             public readonly string[] wave;
+            public readonly bool actOne;
             public readonly ActTwoGalleryPictures.Options options;
 
             public Arguments(string[] all)
@@ -115,11 +124,11 @@ namespace Kage.Tests
                 foreach (string kind in what) if (!Kinds.Contains(kind)) throw new ArgumentException($"-what {kind}: it is one of {string.Join(", ", Kinds)}");
                 foreach (string name in List("-who"))
                 {
-                    var found = name == "all" ? Cast : Cast.Where(c => c.id == name || c.id == "hollow_" + name).ToArray();
+                    var found = name == "all" ? ActTwoCast : Cast.Where(c => c.id == name || c.id == "hollow_" + name).ToArray();
                     if (found.Length == 0) throw new ArgumentException($"-who {name}: it is one of {string.Join(", ", Cast.Select(c => c.id))} or all");
                     who.AddRange(found.Where(c => !who.Contains(c)));
                 }
-                if (who.Count == 0) who.AddRange(Cast);
+                if (who.Count == 0) who.AddRange(ActTwoCast);
                 roads = List("-roads").Select(r => int.TryParse(r, out int n) && n is >= 1 and <= 4 ? n : throw new ArgumentException($"-roads {r}: it is 1 to 4")).ToArray();
                 if (roads.Length == 0) roads = new[] { 1, 2, 3, 4 };
                 wave = List("-wave").Select(name => new[] { name, "hollow_" + name, "order_" + name }.FirstOrDefault(id => CharacterCatalog.Get(id) != null) ?? throw new ArgumentException($"-wave {name}: no such character")).ToArray();
@@ -129,9 +138,10 @@ namespace Kage.Tests
                     throw new ArgumentException("-part is a share such as 2/3");
                 string backdrop = One("-backdrop") ?? "stage";
                 if (backdrop is not ("stage" or "dark" or "bright")) throw new ArgumentException("-backdrop is stage, dark or bright");
+                actOne = who.Count > 0 && who.All(c => IsActOne(c.stage)) && !what.Contains("roads") && !what.Contains("wave");
                 options = new ActTwoGalleryPictures.Options
                 {
-                    folder = Path.GetFullPath(One("-out") ?? Path.Combine(Application.dataPath, "..", "Screenshots", "review", "act2-sprites")),
+                    folder = Path.GetFullPath(One("-out") ?? Path.Combine(Application.dataPath, "..", "Screenshots", "review", actOne ? "act1-sprites" : "act2-sprites")),
                     backdrop = backdrop, moves = List("-moves"), shots = List("-shots"), clips = List("-clips"), rows = List("-rows"), part = part, parts = parts,
                     several = who.Count > 1,
                 };
@@ -190,7 +200,7 @@ namespace Kage.Tests
                 }
             if (a.what.Contains("roads")) foreach (int road in a.roads) { Try("road " + road, () => Road(road, a.options)); LetGo(); }
             if (a.what.Contains("wave")) { Try("the wave", () => Crowd(a.wave, a.options)); LetGo(); }
-            Index(a.options.folder);
+            Index(a.options.folder, a.actOne);
         }
 
         static void Try(string what, Action draw)
@@ -218,8 +228,9 @@ namespace Kage.Tests
         {
             const int W = 640, H = 480;
             const float Size = 1.62f, Middle = 1.3f, Apart = 1.9f;         // Act I's gallery
-            using var sheet = new ActTwoGallerySheet(3, W, H, "Act II, the City of Echoes: everyone beside Kage, at one scale");
-            using var second = new ActTwoGallerySheet(2, W, H, "Act II: the sub-bosses in their second phase, at the same scale");
+            string prefix = a.actOne ? "Act1" : "Act2";
+            using var sheet = new ActTwoGallerySheet(a.actOne ? 2 : 3, W, H, a.actOne ? "Act I: the sub-bosses beside Kage, at one scale" : "Act II, the City of Echoes: everyone beside Kage, at one scale");
+            using var second = new ActTwoGallerySheet(2, W, H, a.actOne ? "Act I: the sub-bosses in their second phase, at the same scale" : "Act II: the sub-bosses in their second phase, at the same scale");
             foreach (var (id, where) in a.who)
             {
                 Try(id, () =>
@@ -239,8 +250,8 @@ namespace Kage.Tests
                 });
                 LetGo();
             }
-            Written.AddRange(sheet.Save(Path.Combine(a.options.folder, "Act2-gallery.png")));
-            Written.AddRange(second.Save(Path.Combine(a.options.folder, "Act2-gallery-phase2.png")));
+            Written.AddRange(sheet.Save(Path.Combine(a.options.folder, prefix + "-gallery.png")));
+            Written.AddRange(second.Save(Path.Combine(a.options.folder, prefix + "-gallery-phase2.png")));
         }
 
         // ------------------------------------------------------------------------------------------------ the roads
@@ -356,9 +367,9 @@ namespace Kage.Tests
         // ------------------------------------------------------------------------------------------------ the page
 
         /// <summary>
-        /// README.md: every picture that lies in the folder, a part for each of the nine and one for the roads. A picture that lies there as PNG and as JPEG is named once, by the newer file.
+        /// README.md: every picture that lies in the folder, a part for each character of the act (and Act II's roads). A picture that lies there as PNG and as JPEG is named once, by the newer file.
         /// </summary>
-        static void Index(string folder)
+        static void Index(string folder, bool actOne)
         {
             string Bare(string file) => Path.GetFileNameWithoutExtension(file);
             var all = Directory.GetFiles(folder, "*.*", SearchOption.AllDirectories).Where(f => Path.GetExtension(f) is ".png" or ".jpg")
@@ -371,13 +382,24 @@ namespace Kage.Tests
                 return links.Count == 0 ? "" : $"- {what}: {string.Join(", ", links)}\n";
             }
             var s = new StringBuilder();
-            s.Append("# Act II: the pictures\n\nWritten by `ActTwoGalleryRender` (no test: a class that draws). Its summary lists what it can be asked for. Unity's arguments for one character:\n\n");
-            s.Append("```\n-batchmode -projectPath . -executeMethod Kage.Tests.ActTwoGalleryRender.CommandLine -quit -who tsugumi -what sheet,blows,fight,phases,strips\n```\n\n");
-            s.Append(Picture("Act2-gallery", "Everyone beside Kage, at one scale")).Append(Picture("Act2-gallery-phase2", "The sub-bosses in their second phase"));
+            string gallery = actOne ? "Act1-gallery" : "Act2-gallery";
+            s.Append(actOne ? "# Act I: the pictures\n\n" : "# Act II: the pictures\n\n");
+            s.Append("Written by `ActTwoGalleryRender` (no test: a class that draws). Its summary lists what it can be asked for. Unity's arguments for one character:\n\n");
+            s.Append(actOne
+                ? "```\n-batchmode -projectPath . -executeMethod Kage.Tests.ActTwoGalleryRender.CommandLine -quit -who kuroe -what sheet,blows,fight,phases,strips\n```\n\n"
+                : "```\n-batchmode -projectPath . -executeMethod Kage.Tests.ActTwoGalleryRender.CommandLine -quit -who tsugumi -what sheet,blows,fight,phases,strips\n```\n\n");
+            s.Append(Picture(gallery, "Everyone beside Kage, at one scale")).Append(Picture(gallery + "-phase2", "The sub-bosses in their second phase"));
             s.Append("- **blows**: every blow in the game. The red cross is where the hit lands, the blue one is where the drawing strikes. **contact** shows the same on the drawings alone, with the gap in metres.\n");
             s.Append("- **clips** and **states**: every clip, and standing, walking, guarding, reeling and falling on a stage.\n");
             s.Append("- A **filmstrip** shows a move at the fight's distance, then close, then broken off by a blow.\n");
-            foreach (var (id, _) in Cast)
+            var entries = actOne
+                ? ActOneCast
+                : ActTwoCast.Concat(ActOneCast.Where(c =>
+                {
+                    string w = ActTwoGalleryPictures.FileName(c.id);
+                    return all.Any(f => Bare(f) == w || Bare(f).StartsWith(w + "-", StringComparison.Ordinal) || f.StartsWith($"strips/{w}/", StringComparison.Ordinal));
+                })).ToArray();
+            foreach (var (id, _) in entries)
             {
                 string who = ActTwoGalleryPictures.FileName(id), name = CharacterCatalog.Get(id).displayName;
                 var own = all.Where(f => Bare(f) == who || Bare(f).StartsWith(who + "-", StringComparison.Ordinal)).ToList();
@@ -387,9 +409,12 @@ namespace Kage.Tests
                 s.Append(Line("Single moments", own.Where(f => f.StartsWith("shots/", StringComparison.Ordinal)), who));
                 s.Append(Line("Filmstrips", all.Where(f => f.StartsWith($"strips/{who}/", StringComparison.Ordinal)), who));
             }
-            s.Append("\n## The four roads\n\n");
-            for (int road = 1; road <= 4; road++) s.Append(Line(GameRules.Stage("act2.stretch" + road).Name, all.Where(f => Bare(f) == "Act2-road" + road), "Act2-road" + road, "a moment of each wave"));
-            s.Append(Line("Four foes at once", all.Where(f => Bare(f).StartsWith("Act2-wave-", StringComparison.Ordinal)), "Act2-wave"));
+            if (!actOne)
+            {
+                s.Append("\n## The four roads\n\n");
+                for (int road = 1; road <= 4; road++) s.Append(Line(GameRules.Stage("act2.stretch" + road).Name, all.Where(f => Bare(f) == "Act2-road" + road), "Act2-road" + road, "a moment of each wave"));
+                s.Append(Line("Four foes at once", all.Where(f => Bare(f).StartsWith("Act2-wave-", StringComparison.Ordinal)), "Act2-wave"));
+            }
             File.WriteAllText(Path.Combine(folder, "README.md"), s.ToString());
         }
     }

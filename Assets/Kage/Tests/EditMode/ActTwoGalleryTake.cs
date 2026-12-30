@@ -40,6 +40,19 @@ namespace Kage.Tests
                     if (f.Phases?.Boss.phases[p].abilities is not { } own || Array.IndexOf(own, id) >= 0) first = p;
                 Add(f.AbilityMove(id), first);
             }
+            if (f.Phases != null && f.CharacterId is Kuroe.Id or Garan.Id or Hisame.Id or Shiden.Id)
+            {
+                for (int p = 0; p < phases; p++)
+                {
+                    f.Phases.JumpTo(p);
+                    foreach (var b in new[] { Btn.P, Btn.K, Btn.S })
+                        for (int fwd = -1; fwd <= 1; fwd++)
+                            for (int dy = -1; dy <= 1; dy++)
+                                foreach (var air in new[] { false, true })
+                                    Add(f.moves.Select(b, fwd, dy, air, f), p);
+                }
+                f.Phases.JumpTo(0);
+            }
             foreach (var m in f.moves.All) Add(m, 0);       // after the abilities: a move that is both belongs to the phase that has the ability
             for (int p = 0; p < phases; p++)
             {

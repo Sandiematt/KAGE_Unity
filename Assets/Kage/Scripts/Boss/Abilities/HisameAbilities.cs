@@ -17,7 +17,7 @@ namespace Kage
     /// through Kage that leaves a delayed slash hanging where she passed (a single-dash Blink Flurry).</item>
     /// </list>
     /// Every blow and cast is timed and measured from her drawings (SAN-185, docs/foe-move-sets.md): the far fan comes high, the near one through
-    /// his middle or at his legs. Her cues only sound; her delayed slash and projectiles show plain shapes (SAN-173).
+    /// his middle or at his legs. What her cues, delayed slash and throws show is in Vfx.Hisame*.cs (docs/act1-subbosses-vfx.md §3).
     /// </summary>
     public static class HisameAbilities
     {
@@ -164,7 +164,7 @@ namespace Kage
                 flightCue = RainGustFlightCue,
                 hitCue = RainGustHitCue,
                 endCue = RainGustHitCue,
-                bodyMesh = ProjectileDef.PlainBody(0.24f, HisamePalette.Accent, HisamePalette.Pale),
+                bodyMesh = Vfx.HisameGustBody,
             };
 
             InazumaDelayedSlash = new HazardDef
@@ -403,7 +403,7 @@ namespace Kage
                 gravityScale = Metres(p.Grav) / -Physics2D.gravity.y,
                 radius = Metres(p.R), lifeFrames = Frames(p.Life), maxHits = 1,
                 flightCue = SmokeBombCue, hitCue = SmokeBurstCue, endCue = SmokeBurstCue,
-                bodyMesh = ProjectileDef.PlainBody(Metres(p.R), HisamePalette.RainLit, HisamePalette.Pale),
+                bodyMesh = () => Vfx.HisameBombBody(Metres(p.R)),
             };
         }
 
@@ -421,25 +421,28 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- cues
-        // Sound only (SAN-173): the delayed slash is a hazard and shows the plain telegraph and strike.
+        // Every cue is drawn by one method, Vfx.HisameCue, and keeps its sound.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.RegisterSound(KochoGlintCue, "boss_hisame_tell_fan");
-            EffectCues.RegisterSound(CrackleCue, "boss_hisame_mist_static");
-            EffectCues.RegisterSound(CutGlintCue, "boss_hisame_tell_fan");
-            EffectCues.RegisterSound(SmokeBombCue, "boss_hisame_smoke_lob");
-            EffectCues.RegisterSound(SmokeBurstCue, "boss_hisame_mist");
-            EffectCues.RegisterSound(KochoSmokeCue, "boss_hisame_mist");
-            EffectCues.RegisterSound(FanSlashCue, "boss_hisame_fan_cut");
-            EffectCues.RegisterSound(StormFanSlashCue, "boss_hisame_storm_fan");
-            EffectCues.RegisterSound(FanWheelCue, "boss_hisame_fan_wheel");
-            EffectCues.RegisterSound(RainGhostCue, "boss_hisame_blink_mist");
-            EffectCues.RegisterSound(RainGustFlightCue, "boss_hisame_rain_gust");
-            EffectCues.RegisterSound(RainGustHitCue, "boss_hisame_rain_cut");
-            EffectCues.RegisterSound(AtemiCue, "boss_hisame_atemi");
-            EffectCues.Register(InazumaMarkCue, "boss_hisame_tell_fan", Hazard.PlayTelegraph);
-            EffectCues.Register(InazumaDetonateCue, "boss_hisame_rain_cleave", Hazard.PlayStrike);
+            Show(KochoGlintCue, "boss_hisame_tell_fan");
+            Show(CrackleCue, "boss_hisame_mist_static");
+            Show(CutGlintCue, "boss_hisame_tell_fan");
+            Show(SmokeBombCue, "boss_hisame_smoke_lob");
+            Show(SmokeBurstCue, "boss_hisame_mist");
+            Show(KochoSmokeCue, "boss_hisame_mist");
+            Show(FanSlashCue, "boss_hisame_fan_cut");
+            Show(StormFanSlashCue, "boss_hisame_storm_fan");
+            Show(FanWheelCue, "boss_hisame_fan_wheel");
+            Show(RainGhostCue, "boss_hisame_blink_mist");
+            Show(RainGustFlightCue, "boss_hisame_rain_gust");
+            Show(RainGustHitCue, "boss_hisame_rain_cut");
+            Show(AtemiCue, "boss_hisame_atemi");
+            Show(InazumaMarkCue, "boss_hisame_tell_fan");
+            Show(InazumaDetonateCue, "boss_hisame_rain_cleave");
         }
+
+        static void Show(string cue, string sound) =>
+            EffectCues.Register(cue, sound, (Vector2 pos, in CueArgs args) => Vfx.I?.HisameCue(cue, pos, args));
     }
 }

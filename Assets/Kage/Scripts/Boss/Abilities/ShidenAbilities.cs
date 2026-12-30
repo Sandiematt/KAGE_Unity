@@ -17,7 +17,7 @@ namespace Kage
     /// in an armoured lightning call and slashes out a ground-skimming wave (an apprentice Raijin Arc).</item>
     /// </list>
     /// Timed and measured from his drawings (SAN-186); the poses they share with his normal moves are in <see cref="ShidenMoves"/>. The brace and the
-    /// counter-guard are reactions (<see cref="AbilityDef.reactive"/>): one answers a run-in, the other a blow. His cues only sound; his shock and wave show plain shapes (SAN-173).
+    /// counter-guard are reactions (<see cref="AbilityDef.reactive"/>): one answers a run-in, the other a blow. Vfx.Shiden draws both while they are live.
     /// </summary>
     public static class ShidenAbilities
     {
@@ -264,7 +264,7 @@ namespace Kage
                 maxHits = 1,
                 hit = new HitWindow { dmg = Dmg(7), level = HitLevel.Mid, kb = new Vector2(2.8f, 1.8f), stun = 22, hitstop = 7, shake = 0.22f, heavy = true },
                 flightCue = RaijinWaveFlightCue,
-                bodyMesh = ProjectileDef.PlainBody(0.25f, ShidenPalette.Accent, ShidenPalette.Pale),
+                bodyMesh = Vfx.ShidenWaveBody,
             };
 
             // Give ground with the point withdrawn, then take it all back behind one thrust.
@@ -547,19 +547,22 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- cues
-        // Sound only (SAN-173): the Vanguard Break shock is a hazard and shows the plain telegraph and strike.
+        // Every cue is drawn by one method, Vfx.ShidenCue, and keeps its sound.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.RegisterSound(ChargeGlintCue, "boss_shiden_tell_tip");
-            EffectCues.RegisterSound(CrackleCue, "boss_shiden_charge_tip");
-            EffectCues.RegisterSound(SpearPierceCue, "boss_shiden_pierce");
-            EffectCues.RegisterSound(StormPierceCue, "boss_shiden_storm_pierce");
-            EffectCues.RegisterSound(RisingFangCue, "boss_shiden_rising_fang");
-            EffectCues.RegisterSound(RaijinWaveFlightCue, "boss_shiden_vanguard_wave");
-            EffectCues.RegisterSound(MakiBeatCue, "boss_shiden_spear_bind");
-            EffectCues.RegisterSound(LowSweepCue, "boss_shiden_low_sweep");
-            EffectCues.Register(ShockCue, "boss_shiden_spear_shock", Hazard.PlayStrike);
+            Show(ChargeGlintCue, "boss_shiden_tell_tip");
+            Show(CrackleCue, "boss_shiden_charge_tip");
+            Show(SpearPierceCue, "boss_shiden_pierce");
+            Show(StormPierceCue, "boss_shiden_storm_pierce");
+            Show(RisingFangCue, "boss_shiden_rising_fang");
+            Show(RaijinWaveFlightCue, "boss_shiden_vanguard_wave");
+            Show(MakiBeatCue, "boss_shiden_spear_bind");
+            Show(LowSweepCue, "boss_shiden_low_sweep");
+            Show(ShockCue, "boss_shiden_spear_shock");
         }
+
+        static void Show(string cue, string sound) =>
+            EffectCues.Register(cue, sound, (Vector2 pos, in CueArgs args) => Vfx.I?.ShidenCue(cue, pos, args));
     }
 }

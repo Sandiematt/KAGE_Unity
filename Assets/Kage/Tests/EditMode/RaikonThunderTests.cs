@@ -139,7 +139,7 @@ namespace Kage.Tests
         }
 
         // EffectCues.Play skips presentation in Edit Mode. Exercise the registered players directly,
-        // as SubBossStrippedVfxTests does, and check the actual voices from the fighter's bank.
+        // as ActOneSubBossVfxTests does, and check the actual voices from the fighter's bank.
         [TestCase(RaikonAscendant.BladeChargeCue, 0)]
         [TestCase(RaikonAscendant.BladeChargeCue, 1, "charge_blade")]
         [TestCase(RaikonAscendant.BladeStaticCue, 0, "blade_static")]

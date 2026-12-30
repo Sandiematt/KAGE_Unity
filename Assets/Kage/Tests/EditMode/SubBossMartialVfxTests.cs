@@ -7,7 +7,7 @@ namespace Kage.Tests
 {
     /// <summary>
     /// Act I sub-boss martial-arts kits and Raikon's lightning lineage: weapon geometry, ability registration, cue registration, phases and
-    /// wind, and headless combat execution of the hazards and projectiles. What they look like is in <see cref="SubBossStrippedVfxTests"/>.
+    /// wind, and headless combat execution of the hazards and projectiles. What they look like is in <see cref="ActOneSubBossVfxTests"/>.
     /// </summary>
     public class SubBossMartialVfxTests
     {

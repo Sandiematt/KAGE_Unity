@@ -3,10 +3,9 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Each sub-boss's phase state (wired to <see cref="PhaseDef.onEnter"/>, parallel to <see cref="RaikonStorm"/>), and for Act II's four
-    /// (Tsugumi, Sayo, Utsushi and Kasane) the standing motif between moves and the burst on entering phase two, each boss's own drawing
-    /// (Vfx.Tsugumi.cs, Vfx.Sayo.cs, Vfx.Utsushi.cs, Vfx.Kasane.cs). None of these ambient cues uses a tell shape
-    /// (docs/raikon-ascendant-vfx.md). Act I's four draw nothing (SAN-173): entering phase two only stirs their cloth and shakes the screen.
+    /// Each sub-boss's phase state (wired to <see cref="PhaseDef.onEnter"/>, parallel to <see cref="RaikonStorm"/>), the standing motif between moves and the
+    /// burst on entering phase two, each boss's own drawing (Vfx.Kuroe.cs, Vfx.Garan.cs, Vfx.Hisame.cs, Vfx.Shiden.cs, Vfx.Tsugumi.cs, Vfx.Sayo.cs,
+    /// Vfx.Utsushi.cs, Vfx.Kasane.cs). None of these ambient cues uses a tell shape (docs/raikon-ascendant-vfx.md).
     /// Draws nothing headless or after knock-out.
     /// </summary>
     public sealed class SubBossAura : MonoBehaviour
@@ -49,6 +48,10 @@ namespace Kage
             if (v == null || _f.rig == null) return;
             switch (_kind)
             {
+                case Kind.Kuroe: v.KuroePhaseBurst(_f); break;
+                case Kind.Garan: v.GaranPhaseBurst(_f); break;
+                case Kind.Hisame: v.HisamePhaseBurst(_f); break;
+                case Kind.Shiden: v.ShidenPhaseBurst(_f); break;
                 case Kind.Tsugumi: v.TsugumiPhaseBurst(_f); break;
                 case Kind.Sayo: v.SayoPhaseBurst(_f); break;
                 case Kind.Kasane: v.KasanePhaseBurst(_f); break;
@@ -67,6 +70,10 @@ namespace Kage
             _next = Level == 0 ? Random.Range(0.55f, 0.85f) : Random.Range(0.22f, 0.36f);
             switch (_kind)
             {
+                case Kind.Kuroe: v.KuroeAura(_f, Level); break;
+                case Kind.Garan: v.GaranAura(_f, Level); break;
+                case Kind.Hisame: v.HisameAura(_f, Level); break;
+                case Kind.Shiden: v.ShidenAura(_f, Level); break;
                 case Kind.Tsugumi: v.TsugumiAura(_f, Level); break;
                 case Kind.Sayo: v.SayoAura(_f, Level); break;
                 case Kind.Kasane: v.KasaneAura(_f, Level); break;
