@@ -206,6 +206,7 @@ namespace Kage
         //  THE FINISHER
         // =====================================================================================
         public override bool OwnFinisherStroke(string finisherId) => finisherId == SpriteClips.FinisherChainExecution;
+        public override bool SwingsExecutions => true;
 
         public override bool Finisher(string finisherId, int blow, bool last, Vector2 at, Vector2 dir)
         {

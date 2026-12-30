@@ -359,7 +359,7 @@ namespace Kage.CombatLab
             foreach (var splice in SpriteSplices.Of(_library.id))
             {
                 // An older set can lack a loan. Leave just that mixed finish out of the draw. Bad cuts still throw.
-                if (Finishers.IsMixed(splice.id) && splice.cuts.Exists(c => !own.ContainsKey(c.clip))) continue;
+                if ((Finishers.IsMixed(splice.id) || Finishers.IsTakedown(splice.id)) && splice.cuts.Exists(c => !own.ContainsKey(c.clip))) continue;
                 var clip = splice.Build(own);
                 if (own.TryGetValue(clip.id, out var was))
                     foreach (string move in was.moves ?? Array.Empty<string>()) moves[move] = clip;

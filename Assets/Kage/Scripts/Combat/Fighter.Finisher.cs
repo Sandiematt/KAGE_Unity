@@ -19,7 +19,8 @@ namespace Kage
     /// <see cref="PillarStep"/>). The knock-out frame takes what health is left and knocks it out, and a sprite foe falls with
     /// <see cref="SpriteClips.KnockOutLoser"/> (<see cref="FinisherKO"/>); the spear's leaves it slumped on the weapon driven through it into the deck
     /// (<see cref="Impaled"/>, <see cref="FinisherProp"/>). Should the finisher be cut short (a new round, Kage knocked out of it), the foe is
-    /// knocked out at once, so a beaten foe always falls.
+    /// knocked out at once, so a beaten foe always falls. A mini-boss gets a chained execution (<see cref="ChainExecutions"/>), which goes its own way from
+    /// here on (Fighter.ChainExecution.cs): cut short before its lethal blow, it lets the foe go.
     /// </summary>
     public partial class Fighter
     {
@@ -130,6 +131,7 @@ namespace Kage
         {
             FinisherKO = Topples = false;
             var kage = info.attacker;
+            if (WaitsForTheChain(kage)) return true;
             if (kage == null || kage == this || isPlayer || yields || !kage.FinishersOn || !kage.CanFinish || Pinned) return false;
             if (state is FState.Thrown || Mathf.Abs(kage.Pos.x - Pos.x) > Finishers.MaxDistance) return false;
             var def = Finishers.For(kage, this);
@@ -147,6 +149,7 @@ namespace Kage
             FinisherKO = Topples = false;
             if (_victim != null) ReleaseVictim(false);
             _finishedBy = kage;
+            HoldForChain(def);
             controlEnabled = false;
             ClearForcedMove();
             float falling = Mathf.Min(0f, rb.linearVelocity.y);
@@ -175,6 +178,7 @@ namespace Kage
             foe._impaleHead = null;
             LeaveYari();
             FaceFinished(foe);
+            if (def.Chained) { TakeExecution(def, foe); return; }
             if (!PresentsCombat) return;
             if (!Finishers.IsMixed(def.id)) GameFeel.SlowMo(.4f, .35f);    // save it for the last blow of a mixed finish
             GameFeel.Punch(.12f);
@@ -214,7 +218,7 @@ namespace Kage
             {
                 // he dashes in through the wind-up, however far the foe was when it started
                 FaceFinished(foe);
-                _finisherFrom = _finisher != null ? FinisherSpot(foe) : Pos.x;
+                _finisherFrom = _finisher != null && !shown.Chained ? FinisherSpot(foe) : Pos.x;
                 _finisherBeat = 0;
                 _finisherFlying = _finisherLanded = false;
                 LeaveYari();
@@ -222,6 +226,7 @@ namespace Kage
             while (_finisher != null && _finisherBlow < _finisher.blows.Length && _finisher.blows[_finisherBlow] <= moveFrame)
             {
                 int i = _finisherBlow++;
+                if (_finisher.Chained) SwingExecution(_finisher, i);
                 if (foe != null && foe._finishedBy == this && _finisher.blows[i] < _finisher.knockOut) foe.TakeFinisherBlow(this, _finisher, i, false, true);
             }
             while (shown != null && _finisherBeat < shown.beats.Length && shown.beats[_finisherBeat].frame <= moveFrame)
@@ -233,6 +238,7 @@ namespace Kage
                 PlayFinisherCues(beat.cues, foe, on, Fx is { } fx && fx.TryFinisherBeat(shown.id, n, beat.cues, on));
             }
             if (_finisher != null && moveFrame >= _finisher.knockOut) EndFinisher(true);
+            if (shown is { Chained: true }) { CarryThroughExecution(shown, foe); return true; }
             if (!PillarStep(m, shown)) CarryThroughFinisher(m, shown, foe);
             return true;
         }
@@ -380,7 +386,7 @@ namespace Kage
         {
             WeaponLeftWatch();
             if (_yariStands && !(state == FState.Attack && move == _finisherMove)) LeaveYari();
-            if (_finisher == null) return;
+            if (_finisher == null) { ExecutionWatch(); return; }
             if (ForcedMove == _finisher.move) return;
             if (state == FState.Attack && move == _finisher.move) return;
             EndFinisher(false);
@@ -427,6 +433,13 @@ namespace Kage
             var foe = _finishing;
             _finisher = null;
             _finishing = null;
+            if (!completed && def is { Chained: true })
+            {
+                // struck out of an execution before its lethal blow: the victim is let go, and nobody is knocked out by a kill that was not made
+                if (foe != null && foe._finishedBy == this) foe.LetGoOfExecution();
+                EndChain(ChainEnd.Broken);
+                return;
+            }
             if (foe != null && foe._finishedBy == this) foe.TakeFinisherBlow(this, def, def != null ? def.blows.Length - 1 : -1, true, completed);
         }
 
@@ -442,10 +455,12 @@ namespace Kage
             float side = by != null && Mathf.Abs(Pos.x - by.Pos.x) > .05f ? Mathf.Sign(Pos.x - by.Pos.x) : by != null ? by.facing : -facing;
             Vector2 away = new(side, 0f);
             if (by?.Sprites is { } view && view.Clip?.id == def.id) at = new Vector2(at.x, Mathf.Max(Pos.y + .4f, view.Contact.y));
+            if (def.Chained) at.y = Mathf.Min(at.y, Pos.y + 1.55f);        // a spear's point goes out over its head: the wound is in it
             // the knock-out plays the effects of the blow it lands on; one after a pause (the blade cut's, the chain's) only its own
             var fx = def.Blow(blow);
             bool onBlow = !last || (completed && def.blows != null && def.blows.Length > 0 && def.knockOut == def.blows[^1]);
-            Present(by, def, blow, onBlow ? fx.cues : FinisherCue.None, at, away, last);
+            if (def.Chained) PresentExecution(by, def, blow, fx.cues, at, away, last);
+            else Present(by, def, blow, onBlow ? fx.cues : FinisherCue.None, at, away, last);
             if (!last)
             {
                 health = Mathf.Max(maxHealth * .001f, health * .55f);      // the bar ticks down with each blow and empties on the last
@@ -455,15 +470,18 @@ namespace Kage
                 return;
             }
             _finishedBy = null;
+            _heldForChain = false;
             _shoveFrame = -1;
             FinisherKO = true;
             health = 0f;
-            Vector2 launch = def.launch.sqrMagnitude > .01f ? def.launch : new Vector2(2f, 3f);
-            Topples = completed && def.Fells;
+            // with another mini-boss for Kage to go on to, this one falls where it stands: thrown, it would land in the next kill. Only the last of a chain flies
+            bool goesOn = completed && def.Chained && ChainExecutions.Another(by, this);
+            Vector2 launch = goesOn ? new Vector2(.5f, .4f) : def.launch.sqrMagnitude > .01f ? def.launch : new Vector2(2f, 3f);
+            Topples = completed && (def.Fells || goesOn);
             var info = new HitInfo
             {
                 attacker = by, moveId = def.id, window = -1, contact = at,
-                kb = new Vector2(away.x * launch.x, launch.y),
+                kb = new Vector2(away.x * launch.x, launch.y), chained = goesOn,
             };
             if (def.impale && completed) Impale(by, info, side);
             else KnockOut(info);
@@ -774,6 +792,13 @@ namespace Kage
             var by = _finishedBy;
             bool lost = by == null || by._finishing != this || by.state == FState.KO;
             if (!lost && state == FState.Hitstun && _stun > 1) return;
+            if (_heldForChain)
+            {
+                // Kage is down or gone, or the hold ran out: the execution is off, and the foe is its own master again
+                if (by != null && by._finishing == this) { by._finisher = null; by._finishing = null; by.EndChain(ChainEnd.Broken); }
+                LetGoOfExecution();
+                return;
+            }
             var def = !lost ? by._finisher : null;
             if (!lost) { by._finisher = null; by._finishing = null; }
             TakeFinisherBlow(by, def, -1, true, false);
@@ -800,6 +825,7 @@ namespace Kage
             _finisherFlying = _finisherLanded = false;
             LeaveYari();
             TakeWeaponBack();
+            ResetExecution();
             _finishedBy = null;
             _heldAs = _roseFrom = FinisherReaction.Stagger;
             _heldFrames = 0;

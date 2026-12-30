@@ -1,6 +1,7 @@
 // A screen's own look (UI/Default) with a round hole in it that grows or closes: Act II's opening on the campaign map (ActOpening.cs).
 // The edge is ragged like wet ink, a line of light runs along it, and ahead of it the colours already turn to those that come.
-// The numbers are global, in the world's units, so that one step of the opening moves every part of the screen that goes, on whatever canvas it lies.
+// The numbers are global, so that one step of the opening moves every part of the screen that goes, on whatever canvas it lies. Places are taken from where a point lands on the screen:
+// on an overlay canvas, which the game's is, unity_ObjectToWorld is not the canvas's place in the world, and an opening measured with it began beside the screen and ended half way over it.
 Shader "Kage/ActOpening"
 {
     Properties
@@ -56,7 +57,7 @@ Shader "Kage/ActOpening"
                 half4 color : COLOR;
                 float2 uv : TEXCOORD0;
                 float4 mask : TEXCOORD1;
-                float2 from : TEXCOORD2;        // how far from the opening's centre, screen px
+                float2 from : TEXCOORD2;        // how far from the opening's centre, the middle of the screen, px of the stage
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -68,7 +69,7 @@ Shader "Kage/ActOpening"
             int _UIVertexColorAlwaysGammaSpace;
 
             sampler2D _ActOpenNoise;
-            float4 _ActOpenAt;          // xy the centre in the world, z px for one unit of the world, w the radius in px
+            float4 _ActOpenAt;          // xy half the screen's size in px of the stage, w the radius in px
             float4 _ActOpenHow;         // x +1: what is outside stays, -1: what is inside; y how ragged the edge is, z how far ahead of it the colours turn, w how wide its light is, all px
             half4 _ActOpenLight;        // the light along the edge, a how strong
             half4 _ActOpenTurn;         // the colour what goes turns to, a how much
@@ -82,7 +83,7 @@ Shader "Kage/ActOpening"
                 float2 pixel = o.vertex.w / abs(mul((float2x2)UNITY_MATRIX_P, _ScreenParams.xy));
                 float4 rect = clamp(_ClipRect, -2e10, 2e10);
                 o.mask = float4(v.vertex.xy * 2 - rect.xy - rect.zw, .25 / (.25 * half2(_UIMaskSoftnessX, _UIMaskSoftnessY) + abs(pixel)));
-                o.from = (mul(unity_ObjectToWorld, v.vertex).xy - _ActOpenAt.xy) * _ActOpenAt.z;
+                o.from = o.vertex.xy / o.vertex.w * _ActOpenAt.xy;
                 o.uv = TRANSFORM_TEX(v.uv, _MainTex);
                 if (_UIVertexColorAlwaysGammaSpace && !IsGammaSpace()) v.color.rgb = UIGammaToLinear(v.color.rgb);
                 o.color = v.color * _Color;

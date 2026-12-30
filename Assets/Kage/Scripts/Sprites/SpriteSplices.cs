@@ -21,7 +21,7 @@ namespace Kage.CombatLab
         internal string attackType, weapon;
         internal string[] moves = Array.Empty<string>();
         internal int cancel = -1;
-        internal bool loop;
+        internal bool loop, each;
         public SpriteSplice(string id) => this.id = id;
 
         /// <summary>Exposures <paramref name="first"/> to <paramref name="last"/> of a clip, both included, after what is there already. The same exposure again holds it.</summary>
@@ -34,6 +34,8 @@ namespace Kage.CombatLab
         public SpriteSplice Strikes(params int[] exposures) { strikes = exposures; return this; }
         /// <summary><see cref="SpriteClip.attackType"/> and <see cref="SpriteClip.weapon"/>, when they are not those of the first cut.</summary>
         public SpriteSplice As(string attackType, string weapon = null) { (this.attackType, this.weapon) = (attackType, weapon); return this; }
+        /// <summary>Each strike is the kind of blow its own source is (<see cref="SpriteClip.TypeAt"/>), a cut in one place and a thrust in another.</summary>
+        public SpriteSplice EachAsDrawn() { each = true; return this; }
         /// <summary>Game moves it shows besides the one of its own name.</summary>
         public SpriteSplice Moves(params string[] ids) { moves = ids; return this; }
         /// <summary>The first exposure the next move may interrupt; without it, the end.</summary>
@@ -110,7 +112,7 @@ namespace Kage.CombatLab
                 frameCount = count, fps = head.fps, loop = loop, cancelFrame = cancel >= 0 ? cancel : count,
                 activeStartFrame = strikes.Length > 0 ? strikes[0] : -1, activeEndFrame = strikes.Length > 0 ? Mathf.Min(count - 1, strikes[^1] + 1) : -1,
                 strikes = strikes, moves = moves, frames = frames.ToArray(), travel = travel.ToArray(), drawings = drawings.ToArray(), starts = starts.ToArray(),
-                images = images.ToArray(), sprites = sprites.ToArray(), sources = sources.ToArray(),
+                images = images.ToArray(), sprites = sprites.ToArray(), sources = sources.ToArray(), typedBySource = each,
             };
         }
     }

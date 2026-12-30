@@ -11,11 +11,11 @@ namespace Kage
     {
         static readonly Color Ink = Hex("#631831"), Mist = Hex("#ff97b3"), Lamp = Hex("#ffe1e4");
 
-        public static void Build(Transform root, CameraRig cam)
+        public static Transform Build(Transform root, CameraRig cam, float start, float end)
         {
             var top = new GameObject("Backdrop_CityOfEchoes").transform;
             top.SetParent(root, false);
-            var c = new BackdropCanvas(top, cam, -BossArena.ArenaHalf, BossArena.ArenaHalf, 418);
+            var c = new BackdropCanvas(top, cam, start, end, 418);
             var pulse = EchoPulseFx.Make(top, "CityPulse");
             var clouds = RoseSky(c);
             Shore(c);
@@ -27,6 +27,7 @@ namespace Kage
             c.Band(Mid, "ReflectedLight", c.From(Mid), c.To(Mid), 0, 2.25f,
                 Mist.WithA(.34f), Mist.WithA(0), 6);
             SakuraFall.Create(c.Layer(Mid), BackdropCanvas.OrderOf(Mid) + 7, tree, clouds);
+            return top;
         }
 
         static Transform RoseSky(BackdropCanvas c)

@@ -128,27 +128,8 @@ namespace Kage
             scenery.SetParent(Root, false);
 
             // the location's background (SAN-138): one builder for roads and arenas, over the road's whole length.
-            // City of Echoes roads carry their per-stretch JS prop layout (echo houses, lantern posts, fixed signs, bridge shrine; SAN-161).
             Location? location = Screenplay.TryLocationOf(Data.Id, out var l) ? l : (Location?)null;
-            if (location == Location.CityOfEchoes && Data.Props.Length > 0)
-            {
-                var cityProps = new List<CityOfEchoesProp>(Data.Props.Length);
-                foreach (var p in Data.Props)
-                {
-                    float px = (float)p.X;
-                    cityProps.Add(p.Type switch
-                    {
-                        "echo_house" => CityOfEchoesProp.House(px, alt: p.Alt, unfinished: p.Unfinished),
-                        "lantern_post" => CityOfEchoesProp.LanternPost(px),
-                        "sign" => CityOfEchoesProp.Sign(px, p.Text),
-                        "shrine" => CityOfEchoesProp.BridgeShrine(px),
-                        _ => CityOfEchoesProp.House(px, alt: p.Alt, unfinished: p.Unfinished),
-                    });
-                }
-                if (!SpringBackdrop.TryBuild(scenery, cam, Data.Id, 0f, len, cityProps))
-                    CityOfEchoesBackdrop.Build(scenery, cam, 0f, len, cityProps);
-            }
-            else LocationBackdrop.Build(scenery, cam, location, 0f, len);
+            StageBackdrop.Build(scenery, cam, Data.Id, location, 0f, len);
 
             var floor = Group(scenery, "Gates");
 

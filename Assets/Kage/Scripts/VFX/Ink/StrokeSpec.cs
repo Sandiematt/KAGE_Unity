@@ -28,7 +28,7 @@ namespace Kage.CombatLab
             Vector2 Anchor(float[] uv) => uv == null || uv.Length < 2 ? feet + Vector2.up * (1.2f * SpriteClips.KageSize * scale) :
                 SpriteFighterView.Anchor(clip, uv, feet, facing, scale);
             SpriteExposure frame = clip.frames[strike], windup = clip.frames[Mathf.Max(0, strike - 1)];
-            var kind = clip.attackType switch {
+            var kind = clip.TypeAt(strike) switch {
                 "thrust" => StrokeKind.Thrust, "low" => StrokeKind.Low, "spin" => StrokeKind.Spin,
                 "kick" => StrokeKind.Kick, "palm" => StrokeKind.Palm, "burst" => StrokeKind.Burst,
                 _ => StrokeKind.Slash

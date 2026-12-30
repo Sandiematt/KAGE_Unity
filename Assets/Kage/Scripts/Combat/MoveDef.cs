@@ -260,6 +260,21 @@ namespace Kage
         public bool trueTime;
         public MoveDef TrueTime() { trueTime = true; return this; }
 
+        /// <summary>
+        /// Its first <see cref="leadTo"/> frames are given <see cref="leadExtra"/> more (a chained execution's warp to a victim far off): the drawing goes
+        /// slower through them and is back in step at their end. <see cref="total"/> counts them.
+        /// </summary>
+        internal int leadTo, leadExtra;
+        /// <summary>The frame of the drawing's own clock that <paramref name="frame"/> shows.</summary>
+        internal float Drawn(float frame) => leadExtra <= 0 ? frame
+            : frame < leadTo + leadExtra ? frame * leadTo / (leadTo + leadExtra) : frame - leadExtra;
+        /// <summary>The move frame that shows <paramref name="exposure"/> of a drawing with <paramref name="exposures"/> in all, for a move without hit windows.</summary>
+        internal float Shown(float exposure, int exposures)
+        {
+            float frame = exposure * (total - leadExtra) / Mathf.Max(1, exposures);
+            return leadExtra <= 0 ? frame : frame < leadTo ? frame * (leadTo + leadExtra) / leadTo : frame + leadExtra;
+        }
+
         public MoveDef(string id, string display, int total) { this.id = id; this.display = display; this.total = total; }
 
         public MoveDef Key(int frame, Pose p, Ease e = Ease.OutQuad)

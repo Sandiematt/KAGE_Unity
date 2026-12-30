@@ -73,6 +73,7 @@ namespace Kage
         // =====================================================================================
         public override bool OwnStroke(MoveDef move) => true;       // plates, not ink, for every blow of his body
         public override bool OwnFinisherStroke(string finisherId) => true;
+        public override bool SwingsExecutions => true;
 
         public override void Equip() => Forget();
         public override void Unequip() => Forget();

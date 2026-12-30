@@ -197,6 +197,55 @@ namespace Kage
         /// <summary>The weapon's sound and look: its own blows' keys and sparks.</summary>
         public FinisherWeapon weapon;
 
+        // ---- a chained execution (ChainExecutions, Fighter.ChainExecution.cs): its marks, in move frames at 60 a second. -1 in every other finisher
+        /// <summary>He is carried to the victim from the first to the last of these, and is at <see cref="syncGap"/> on the last.</summary>
+        public int warpStart = -1, warpEnd = -1;
+        /// <summary>The frame that commits the kill: the last blow, and the knock-out.</summary>
+        public int lethalFrame = -1;
+        /// <summary>An attack button from the first to the last of these asks for the next link.</summary>
+        public int chainInputFrom = -1, chainInputTo = -1;
+        /// <summary>The first frame the next link may start on: what is left after it is recovery, and skipped.</summary>
+        public int chainTransitionFrame = -1;
+        /// <summary>Before the kill he may break off from the first to the last of these, and after the lethal frame until the end (<see cref="CanCancelAt"/>).</summary>
+        public int cancelFrom = -1, cancelTo = -1;
+        /// <summary>Metres from his feet to the victim's at the end of the warp.</summary>
+        public float syncGap;
+        /// <summary>He goes through the victim, along <see cref="gaps"/>: below 0 he is past it. Otherwise he keeps his feet where the drawing plants them.</summary>
+        public bool crosses;
+        /// <summary>The weapon family it is a kill of (<see cref="WeaponFamilies"/>), and its place in the chain, from 1.</summary>
+        public string family;
+        public int link;
+        /// <summary>Frames the warp was given beyond the drawing's own, for a victim further off.</summary>
+        public int warpExtra;
+        /// <summary>The drawing it plays, and the world size of a unit of it; null on the skeleton.</summary>
+        public SpriteClip drawing;
+        internal float scale = 1f;
+        /// <summary>The furthest it lets a lunge carry him from the end of the warp, so that he never stands in the victim.</summary>
+        internal float furthestStep;
+        /// <summary>Each blow as a stroke of the weapon, for its sounds and effects only: nothing is hit with them.</summary>
+        public HitWindow[] strokes;
+
+        /// <summary>It is a chained execution.</summary>
+        public bool Chained => lethalFrame >= 0;
+        /// <summary>He may guard or dodge out of it on this frame, whatever threatens him: on the way in, and once the kill is made.</summary>
+        public bool CanCancelAt(int frame) => Chained && (frame > lethalFrame || frame >= cancelFrom && frame <= cancelTo);
+
+        /// <summary>
+        /// Metres his feet have gone forward since the warp ended, by the steps of the drawing itself: carried by them his planted foot stays where it is.
+        /// </summary>
+        public float StepAt(float frame) => drawing == null || frame <= warpEnd ? 0f
+            : Mathf.Min((TravelAt(drawing, drawing.Exposure(move, frame)) - TravelAt(drawing, drawing.Exposure(move, warpEnd))) * scale, Mathf.Max(0f, furthestStep));
+
+        /// <summary>The travel of a drawing at a time counted in exposures, from one of its pictures to the next.</summary>
+        internal static float TravelAt(SpriteClip clip, float exposure)
+        {
+            if (clip.travel is not { Length: > 0 } way) return 0f;
+            int slot = clip.Slot(exposure), k = Mathf.Clamp((int)exposure, 0, clip.frameCount - 1);
+            if (clip.starts == null || clip.starts.Length <= clip.frameCount) return way[slot];
+            float into = clip.starts[k] + (exposure - k) * (clip.starts[k + 1] - clip.starts[k]) - slot;
+            return Mathf.Lerp(way[slot], way[Mathf.Min(slot + 1, way.Length - 1)], Mathf.Clamp01(into));
+        }
+
         /// <summary>The reaction and effects of blow <paramref name="i"/>.</summary>
         public FinisherBlow Blow(int i) => blowFx != null && i >= 0 && i < blowFx.Length ? blowFx[i] : new FinisherBlow(FinisherReaction.Stagger);
 
@@ -240,7 +289,7 @@ namespace Kage
     /// weapon's own finisher if he has one. Otherwise it gets one of the <see cref="Quick"/> ones: until 2026-12-29 it was a mini-boss's, three seconds of it, and the owner said
     /// "very slow, does not feel like a finisher".
     /// </summary>
-    public static class Finishers
+    public static partial class Finishers
     {
         /// <summary>Off: every foe is knocked out at once, as before the finishers.</summary>
         public static bool Enabled = true;
@@ -307,9 +356,9 @@ namespace Kage
             return best;
         }
 
-        /// <summary>True for a mini-boss or a sub-boss with a little health left, that a finisher could hold now. Never a brother in the spar (<see cref="Fighter.yields"/>).</summary>
+        /// <summary>True for a mini-boss, a sub-boss or a foe a chain takes with a little health left, that a finisher could hold now. Never a brother in the spar (<see cref="Fighter.yields"/>).</summary>
         public static bool NearlyBeaten(Fighter foe) =>
-            foe != null && TierOf(foe) != FinisherTier.None && !foe.yields && !foe.Pinned && foe.health > 0f && foe.maxHealth > 0f &&
+            foe != null && (TierOf(foe) != FinisherTier.None || ChainExecutions.Takes(foe)) && !foe.yields && !foe.Pinned && foe.health > 0f && foe.maxHealth > 0f &&
             foe.health <= foe.maxHealth * LowHealth &&
             foe.state is not (FState.KO or FState.Thrown or FState.Down or FState.Intro or FState.Victory or FState.Ultimate);
 
@@ -340,7 +389,10 @@ namespace Kage
         public static FinisherDef For(Fighter kage, Fighter foe)
         {
             var tier = TierOf(foe);
-            if (tier == FinisherTier.None || kage == null) return null;
+            if (kage == null || (tier == FinisherTier.None && !ChainExecutions.Takes(foe))) return null;
+            // with another foe about, a mini-boss or a footman dies by the weapon in his hands and the next with it (ChainExecutions.cs)
+            if (tier != FinisherTier.SubBoss && ChainExecutions.Opens(kage, foe) && ChainExecutions.For(kage, foe, 1) is { } execution) return execution;
+            if (tier == FinisherTier.None) return null;         // a footman with nobody beside him falls at once
             foreach (string id in Order(tier, WeaponOf(kage)))
                 if (!IsMixed(id) && Drawn(kage, id)) return Build(id, tier, kage);
 
@@ -410,7 +462,7 @@ namespace Kage
         public static bool Kicks(MoveDef m) => m != null && m.hits.Count > 0 && Kicks(m.hits[0]);
 
         /// <summary>Kage drawn from the skeleton shows any of them; a sprite set only those it has.</summary>
-        static bool Drawn(Fighter kage, string id) => kage.Sprites == null || kage.Sprites.Set.Clips.ContainsKey(id);
+        internal static bool Drawn(Fighter kage, string id) => kage.Sprites == null || kage.Sprites.Set.Clips.ContainsKey(id);
 
         // ---------------------------------------------------------------- the finishers
 
@@ -429,6 +481,10 @@ namespace Kage
             public FinisherBeat[] beats = System.Array.Empty<FinisherBeat>();
             public FinisherSpot[] gaps = System.Array.Empty<FinisherSpot>(), arc = System.Array.Empty<FinisherSpot>();
             public FinisherPillar pillar;
+            /// <summary>A chained execution's weapon family, its strokes, and whether he goes through the victim (Finishers.Chain.cs). Null for every other finisher.</summary>
+            public string family;
+            public HitWindow[] strokes;
+            public bool crosses;
             /// <summary>The skeleton's keys, from the weapon family's own moves and poses of its own (<see cref="FinisherRigs"/>).</summary>
             public System.Func<FinisherRigs.Parts> rig;
             public string display;
@@ -844,7 +900,9 @@ namespace Kage
         /// frames, each strike exposure lands a blow, and the foe stands where the first strike's fist, boot or tip reaches. The beats, gaps and
         /// flight follow the drawing's blows wherever it moves them.
         /// </summary>
-        public static FinisherDef Build(string id, FinisherTier tier, Fighter kage)
+        public static FinisherDef Build(string id, FinisherTier tier, Fighter kage) => Build(id, tier, kage, Pace.Drawn);
+
+        static FinisherDef Build(string id, FinisherTier tier, Fighter kage, Pace pace)
         {
             var spec = Specs[id];
             var def = new FinisherDef
@@ -867,6 +925,7 @@ namespace Kage
                 // an authored first reach is the first blow's design (a stomp's shock lands on a foe further off than the boot); the others measure it
                 if (spec.gaps.Length == 0) def.reach = ReachOf(clip, kage.Sprites.Scale, spec.blade);
             }
+            if (spec.family != null) total = Mark(def, spec, total, drawn ? clip : null, kage, pace);
             var time = new Retime(spec.blows, spec.total, def.blows, total);
             def.beats = System.Array.ConvertAll(spec.beats, b => new FinisherBeat(time.Frame(b.frame), b.cues, b.rise));
             def.gaps = System.Array.ConvertAll(spec.gaps, k => new FinisherSpot(time.Frame(k.frame), k.gap, k.up, k.ease));
@@ -883,6 +942,7 @@ namespace Kage
             }
             if (spec.impale && drawn) def.knockOut = def.blows[^1];
             def.move = Move(id, spec, total, def.blows, time, def.emptyFrom);
+            if (spec.family != null) Time(def);
             if (def.pillar != null) def.move.Sheath(def.pillar.letGo, def.pillar.grab - 1);      // the yari is in the deck, not in his hands
             return def;
         }
@@ -934,7 +994,7 @@ namespace Kage
         static MoveDef Move(string id, Spec spec, int total, int[] blows, Retime time, int emptyFrom)
         {
             var m = new MoveDef(id, spec.display, total).Invuln(0, total).NoPush(0, total).Cancel(999);
-            if (IsMixed(id)) m.Sheath(0, total + 1);
+            if (IsMixed(id) || spec.family == WeaponFamilies.Fists) m.Sheath(0, total + 1);
             else if (emptyFrom >= 0) m.Sheath(emptyFrom, total + 1);
             var parts = spec.rig();
             var keys = new List<PoseKey>();

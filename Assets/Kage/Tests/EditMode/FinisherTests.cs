@@ -27,10 +27,16 @@ namespace Kage.Tests
         {
             Finishers.InHeadless = false;
             Finishers.Enabled = true;
+            Tuning.ClearOverrides();
             if (_root != null) Object.DestroyImmediate(_root);
             GameFeel.ManualClock = null;
             Physics2D.simulationMode = _mode;
         }
+
+        /// <summary>
+        /// With another mini-boss about, one gets a chained execution since 2026-12-30 (ChainExecutionTests). Alone it has the four mixed finishers it always had, as with the executions switched off.
+        /// </summary>
+        static void WithoutExecutions() => Tuning.Override(new ChainExecutionTuning { enabled = false });
 
         static CharacterDef KageWith(string weapon)
         {
@@ -133,6 +139,7 @@ namespace Kage.Tests
         [Test]
         public void AKick_IntoANearlyBeatenMiniBoss_StartsAMixedFinish()
         {
+            WithoutExecutions();
             var (loop, kage, foe) = Fight("mumei", "hollow_shade");
             Assert.AreEqual(FinisherTier.MiniBoss, Finishers.TierOf(foe), "a Hollow mini-boss");
             foe.health = foe.maxHealth * .02f;
@@ -276,7 +283,7 @@ namespace Kage.Tests
             Assert.AreEqual(FinisherTier.MiniBoss, Finishers.TierOf(foe));
             Beat(kage, foe);
             Assert.IsTrue(foe.Pinned);
-            CollectionAssert.Contains(Mixed, kage.Finisher.id);
+            CollectionAssert.Contains(Mixed, kage.Finisher.id, "alone, he gets the whole of it");
             StepUntil(loop, () => foe.state == FState.KO, "the last blow", 300);
             Assert.IsTrue(foe.FinisherKO);
         }
@@ -377,6 +384,7 @@ namespace Kage.Tests
         [TestCase("mumei", 171), TestCase("iwakudaki", 172), TestCase("yamigama", 173), TestCase("fists", 174)]
         public void CheckpointFinishers_FollowTheSeed_AndNeverRepeat(string weapon, int seed)
         {
+            WithoutExecutions();
             var (loop, kage, foe) = Fight(weapon, "order_ironclad", sprites: false, seed: seed);
             var stream = new FightRandom(seed).Stream("finisher/" + kage.FighterId);
             string previous = null;

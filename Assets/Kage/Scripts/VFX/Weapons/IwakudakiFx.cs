@@ -66,6 +66,7 @@ namespace Kage
         }
 
         public override bool OwnStroke(MoveDef move) => Hammered(move);
+        public override bool SwingsExecutions => true;
 
         public override void MoveStart(MoveDef move)
         {

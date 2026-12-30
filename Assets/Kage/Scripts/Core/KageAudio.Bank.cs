@@ -20,7 +20,7 @@ namespace Kage
 
         readonly Dictionary<string, AudioClip[]> _bank = new();
         readonly Dictionary<string, int> _lastVariant = new();
-        readonly Dictionary<string, float> _lastPlayed = new();
+        readonly Dictionary<string, double> _lastPlayed = new();
 
         /// <summary>Keep tonal cues in tune and authored bolt sequences in time.</summary>
         static readonly HashSet<string> Steady = new()
@@ -30,6 +30,7 @@ namespace Kage
             "hud_stage_fail", "hud_wave_clear", "hud_prompt_clear", "boss_phase_shift",
             "wpn_tsubame_storm_max", "ui_splash_reveal", "ui_toast_normal", "ui_toast_alert", "ui_clue_hint", "ui_results_stamp", "amb_wind_taiko_loop",
             "kind_ko", "kind_gong", "kind_counter", "kind_perfectchime",
+            AkariRings.RequiemBellKey, AkariRings.RequiemLastBellKey,
         };
 
         /// <summary>The fight's sounds, and the menus' (<see cref="CoreContent"/>).</summary>
@@ -96,9 +97,9 @@ namespace Kage
             if (key == null || !_bank.TryGetValue(key, out var arr)) return false;
             if (!SfxOn) return true;
             var cat = Mix.Get(id);
-            var voices = _voices[(int)id];
-            float now = (float)AudioSettings.dspTime;
-            if (_lastPlayed.TryGetValue(key, out float at) && now >= at && now - at < .03) return true;
+            var voices = _voices[(int)id] ?? BuildGroup(cat);
+            double now = AudioSettings.dspTime;
+            if (_lastPlayed.TryGetValue(key, out double at) && now >= at && now - at < .03) return true;
             if (cat.cooldown > 0f && now >= voices.last && now - voices.last < cat.cooldown) return true;
             _lastPlayed[key] = now;
             voices.last = now;
@@ -107,8 +108,12 @@ namespace Kage
             int i = _variation.Next(arr.Length);
             if (arr.Length > 1)
             {
-                if (_lastVariant.TryGetValue(key, out int last) && i == last)
-                    i = (last + 1 + _variation.Next(arr.Length - 1)) % arr.Length;                     // never the variant that played last
+                if (_lastVariant.TryGetValue(key, out int last))
+                {
+                    // Rotate through every take in a flurry, starting at a random offset.
+                    if (key.StartsWith("boss_akari_", System.StringComparison.Ordinal)) i = (last + 1) % arr.Length;
+                    else if (i == last) i = (last + 1 + _variation.Next(arr.Length - 1)) % arr.Length;
+                }
                 _lastVariant[key] = i;
             }
             // Art pitches follow the frame choreography. Jitter can reverse a rising cut

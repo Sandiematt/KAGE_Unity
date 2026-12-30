@@ -642,7 +642,7 @@ namespace Kage
             cy += 8;
 
             // the strip above the body: the stage's own location, as the stage draws it (a sunset over the bridge for a stage with none)
-            if (Screenplay.TryLocationOf(card.StageId, out var location)) PlaceStrip(rt, location, w, top);
+            if (Screenplay.TryLocationOf(card.StageId, out var location)) PlaceStrip(rt, card.StageId, location, w, top);
             else Strip(rt, w, top);
             Ui.Box(rt, 0, 0, w, 2, Ui.Gold);
             Ui.Frame(rt, 0, 0, w, cardH, 1.5f, Ui.Gold);
@@ -936,13 +936,13 @@ namespace Kage
         /// The top of a stage card: a picture of the stage's location (<see cref="ProfileKage.EnsurePlace"/>: the same backdrop and weather
         /// the stage is fought in), its name on a tag, fading into the card's body.
         /// </summary>
-        void PlaceStrip(Transform card, Location location, float w, float h)
+        void PlaceStrip(Transform card, string stageId, Location location, float w, float h)
         {
             if (h < 20f) return;
             var rt = Ui.Node(card, "Place", 0, 0, w, h);
             rt.gameObject.AddComponent<RectMask2D>();
             Ui.Box(rt, 0, 0, w, h, Ui.Sky3);
-            var k = ProfileKage.EnsurePlace(ref place, flow.transform, Root, location, w, h);
+            var k = ProfileKage.EnsurePlace(ref place, flow.transform, Root, location, stageId, w, h);
             var pic = Ui.Node(rt, "Scene", 0, 0, w, h).gameObject.AddComponent<RawImage>();
             pic.raycastTarget = false;
             ProfilePicture.Show(pic, k, w, h);
@@ -954,6 +954,7 @@ namespace Kage
         /// <summary>Where the stage is fought: a gold diamond and the location's name, small caps, over the picture.</summary>
         static void PlaceTag(Transform p, Location location, float x, float y, float w)
         {
+            Ui.Grad(p, 0, y - 5, x + w, 28, Ui.PanelA(0.72f), Ui.PanelA(0f), true, Ui.PanelA(0.68f));       // Act II's blossoms and moons are as bright as the letters
             Ui.Diamond(p, x + 5, y + 9, 9, Ui.Gold, Ui.Gold, 0);
             var t = Ui.Label(p, Screenplay.NameOf(location).ToUpperInvariant(), UiFont.Title, 12, Ui.Bone, x + 18, y, w - 18, 18, TextAnchor.MiddleLeft, 3.6f);
             var sh = t.gameObject.AddComponent<Shadow>();

@@ -180,15 +180,55 @@ namespace Kage.Tests
         [Test]
         public void The_ceremony_runs_in_order_and_ends_open()
         {
-            Assert.Less(ActTwoUnlock.StrainAt, ActTwoUnlock.CrackAt[0]);
-            Assert.That(ActTwoUnlock.CrackAt, Is.Ordered);
-            Assert.Less(ActTwoUnlock.CrackAt.Last(), ActTwoUnlock.BreakAt);
-            Assert.Less(ActTwoUnlock.BreakAt, ActTwoUnlock.TitleAt);
-            Assert.LessOrEqual(ActTwoUnlock.BreakAt + ActTwoUnlock.OpenFor, ActTwoUnlock.LandAt, "the night is gone before the map comes alive");
+            Assert.Less(ActTwoUnlock.WakeAt, ActTwoUnlock.TurnAt);
+            Assert.Less(ActTwoUnlock.TurnAt, ActTwoUnlock.SpillAt);
+            Assert.Less(ActTwoUnlock.SpillAt, ActTwoUnlock.TitleAt);
+            Assert.LessOrEqual(ActTwoUnlock.SpillAt + ActTwoUnlock.OpenFor, ActTwoUnlock.LandAt, "the night is gone before the map comes alive");
             Assert.LessOrEqual(ActTwoUnlock.LandAt + ActTwoUnlock.TitleFlight, ActTwoUnlock.End);
-            Assert.That(ActTwoUnlock.End, Is.InRange(3f, 4f));
-            Assert.AreEqual(0f, ActTwoUnlock.Opened(ActTwoUnlock.BreakAt), 1e-4f);
-            Assert.AreEqual(1f, ActTwoUnlock.Opened(ActTwoUnlock.BreakAt + ActTwoUnlock.OpenFor), 1e-4f);
+            Assert.That(ActTwoUnlock.End, Is.InRange(4f, 6f));
+            Assert.AreEqual(0f, ActTwoUnlock.Opened(ActTwoUnlock.TurnAt), 1e-4f);
+            Assert.AreEqual(ActTwoUnlock.Face, ActTwoUnlock.Opened(ActTwoUnlock.SpillAt), 1e-4f);
+            Assert.AreEqual(1f, ActTwoUnlock.Opened(ActTwoUnlock.SpillAt + ActTwoUnlock.OpenFor), 1e-4f);
+            float last = 0f;
+            for (float t = 0f; t < ActTwoUnlock.End; t += .02f)
+            {
+                float now = ActTwoUnlock.Opened(t);
+                Assert.GreaterOrEqual(now, last - 1e-4f);
+                last = now;
+            }
+        }
+
+        [Test]
+        public void The_flow_starts_in_the_middle_and_is_followed_to_every_corner()
+        {
+            Assert.AreEqual(new UnityEngine.Vector2(800f, 450f), ActOpening.Centre);
+            Assert.Less(ActOpening.Radius(0f), -75f, "nothing of the ragged edge is seen before it starts");
+            Assert.Greater(ActOpening.Radius(1f), new UnityEngine.Vector2(800f, 450f).magnitude + 75f, "it has passed the corners before the old map is put away");
+            // the outer half of the way takes about as long as the inner one
+            float Until(System.Func<float, float> openAt, float radius)
+            {
+                float t = 0f;
+                while (ActOpening.Radius(openAt(t)) < radius && t < 10f) t += .01f;
+                return t;
+            }
+            foreach (var openAt in new System.Func<float, float>[] { ActTwoUnlock.Opened, t => MapChange.OpenAt(t, 0f, true) })
+                Assert.Greater(Until(openAt, 900f) - Until(openAt, 450f), .5f);
+        }
+
+        [Test]
+        public void A_slow_frame_holds_the_flow_and_does_not_jump_over_it()
+        {
+            try
+            {
+                UiClock.Freeze(10f);
+                var time = new UiSteadyTime();
+                Assert.AreEqual(0f, time.Step());
+                UiClock.Advance(.02f);
+                Assert.AreEqual(.02f, time.Step(), 1e-4f);
+                UiClock.Advance(.8f);
+                Assert.AreEqual(.02f + UiSteadyTime.MaxStep, time.Step(), 1e-4f);
+            }
+            finally { UiClock.Reset(); }
         }
 
         [Test]

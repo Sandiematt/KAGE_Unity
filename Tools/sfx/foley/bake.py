@@ -557,15 +557,81 @@ def courtyard():
     return np.rint(norm(y) * 32768 * 10 ** (-15 / 20)).astype("<i2")
 
 
-def build(root, check=False, arts_only=False):
+def akari():
+    """Ten iron rings. Fast wrist and contact spots leave room for the live resonance layer."""
+    def add(key, n, db, *layers):
+        cue("Boss", "boss_akari_" + key, n, db, *layers)
+
+    def bronze(hz, length, db=0, delay=0, swell=2):
+        # Inharmonic modes. Close partials beat together, with the rim decaying first.
+        def modes(t, rng):
+            y = np.zeros_like(t)
+            for ratio, amp, decay in ((1, .72, 4), (1.014, .31, 5), (2.67, .44, 7),
+                                      (4.12, .23, 10), (5.94, .13, 18), (8.29, .08, 23)):
+                phase = 2 * np.pi * hz * ratio * t + rng.uniform(-.25, .25)
+                y += amp * np.sin(phase) * np.exp(-decay * t * 1000 / length)
+            return y * (1 - np.exp(-t * 3000 / swell))
+        return layer(modes, db, delay=delay, length=length)
+
+    # Single bright warning, lower double warning, and the suspended purple lock.
+    add("tell_gold", 2, -4, bite("lock", -1, 1.45), bronze(936, 183, -4), sheen("links", -15))
+    add("tell_crimson", 2, -3, bite("wood", -2, .68), bronze(348, 310, -3),
+        bite("lock", -3, .83, 65), bronze(698, 215, -6, 65), sub(-8, 1.3, 195))
+    add("purple_plant", 2, -5, layer("saya", -2), bronze(582, 345, -5), bronze(617, 330, -8, 24))
+    add("purple_close", 2, -4, bite("snap", -2, 1.43), slice_(1.24, -4, 20), steel(.81, -7, 214, 9))
+    add("ivory_floor", 1, -5, layer("grit", -3, .67), bronze(780, 685, -5, 20, 90),
+        sheen("shards", -8, .91, 36))
+
+    # The moving sleeve, bracelets and foot contact. No impact thump until resolution.
+    add("wrist", 3, -5, layer("links", -3, 1.58, 0, 950, 12400, 102),
+        layer("grit", -4, 1.24, 6, 320, 7800, 117), bite("lock", -6, 1.3, 24))
+    add("ring_step", 2, -3, layer("boot", -1, 1.14, length=161), bronze(1110, 183, -8, 9),
+        layer("links", -8, 1.5, 12, 1200, 11000, 114))
+    add("ring_whip", 3, -4, slice_(1.37, -3, 27), swoosh(1.42, -4, 35), sheen("links", -9, 1.67))
+    add("ring_return", 2, -4, slice_(-1.38, -5, 17), layer("lock", -1, 1.28, 32),
+        bronze(876, 219, -7, 34), layer("grit", -8, 1.35, 47))
+    add("ring_saw", 2, -3, layer("grind", -2, 1.63, 0, 350, 8500, 367),
+        swoosh(.83, -2, 84), sheen("links", -8), sheen("links", -10, 1.31, 112))
+    add("ring_wave", 2, -3, layer("scrape", -4, .83), swoosh(.64, -1, 66), sub(-4, 1.16, 385))
+    add("ring_hold", 1, -6, layer("links", -5, .68), bronze(381, 670, -6, 30, 115),
+        layer("sing", -3, -.89, 0, 380, 8300, 610, 480))
+
+    # Dry edge, short midrange body and a pitched ring. The dark halo swells under later phases.
+    add("ring_clang_light", 3, -4, bite("lock", -1, 1.41), steel(1.48, -4, 135), bronze(1043, 182, -9, 4))
+    add("ring_clang_mid", 3, -3, bite("wood", -2, 1.23), steel(1.09, -3, 185),
+        body(-4, 1.17), bronze(697, 287, -7, 4))
+    add("ring_clang_heavy", 2, -3, bite("snap", -3, .91), steel(.72, -3, 253),
+        body(-3, .79), sub(-6, .94), bronze(324, 426, -7, 5))
+    add("ring_tail", 3, -5, bronze(187, 650, -4, 14, 80), bronze(492, 485, -8, 23, 105),
+        layer("sing", -5, .63, 27, 700, 7100, 557, 82))
+    add("blade_catch", 2, -4, layer("lock", -2, .85), steel(1.29, -3, 354), sheen("links", -8, 1.54, 22))
+    add("ring_burst", 2, -3, bite("snap", -2, .71), body(-3, .86), sub(-2, .8, 480),
+        steel(.53, -5, 554, 12), swoosh(.62, -5, 57))
+    add("prison_lock", 1, -4, layer("links", -3, .72), layer("lock", -1, .57, 46), bronze(291, 543, -7, 52))
+    add("prison_shatter", 2, -3, bite("snap", -1), layer("shards", -2, 1.19, 12),
+        steel(1.13, -5, 283), sub(-4, .9, 416))
+    add("heart_gather", 1, -6, swoosh(-.52, -4, 330), layer("scrape", -5, -.73, 0, 180, 4700, 560, 420),
+        bronze(213, 803, -4, 14, 245))
+    add("heart_open", 1, -3, layer("snap"), sub(-1, .62, 694), steel(.59, -3, 700),
+        layer("shards", -6, .78, 53), bronze(151, 980, -6, 13))
+    # Nine short tolls follow the director's pitch ramp. The tenth has its own breaking rim.
+    add("requiem_bell", 1, -4, bite("lock", -3), steel(.86, -6, 163), bronze(488, 462, -2))
+    add("requiem_last", 1, -3, bite("wood", -2, .71), steel(.46, -3, 659), sub(-2, .84, 675),
+        bronze(146, 1710, -4), bronze(391, 1170, -9, 11), layer("shards", -8, .76, 78))
+
+
+def build(root, check=False, arts_only=False, akari_only=False):
     BANK.clear()
     expected = set()
     if not arts_only:
+        akari()
+    if not arts_only and not akari_only:
         for group in (defence, swings, hits, movement, bosses, core, interface, stage):
             group()
         # Retain the historical loop key for saved mix trims.
         cue("Ambience", "amb_wind_taiko_loop", 1, -15)
-    rage_arts.register(cue, layer)
+    if not akari_only:
+        rage_arts.register(cue, layer)
     files = 0
     game = root.resolve() == ROOT.resolve()
     menu = MENU if game else root
@@ -578,7 +644,8 @@ def build(root, check=False, arts_only=False):
             if layers:
                 assert 20 * MS < pcm.size < 2400 * MS and not pcm[-1], name
             expected.add(path)
-            if layers and (key in rage_arts.CONTACTS or "_hit_" in key or key.startswith(("def_parry_", "def_block_", "kind_clash", "ultimate_stomp"))):
+            if layers and (key in rage_arts.CONTACTS or "_hit_" in key or key.startswith(("def_parry_", "def_block_", "kind_clash", "ultimate_stomp",
+                                                                                     "boss_akari_ring_clang", "boss_akari_blade_catch", "boss_akari_requiem"))):
                 if np.max(np.abs(pcm[:3 * MS])) < 328:
                     raise ValueError(f"Late contact in {name}")
             rate, existing = wavfile.read(path) if path.exists() else (0, None)
@@ -589,7 +656,11 @@ def build(root, check=False, arts_only=False):
                     wavfile.write(tmp, RATE, pcm)
                 Path(tmp.name).replace(path)
             files += 1
-    if check and not arts_only:
+    if check and akari_only:
+        extra = set((root / "Boss").glob("boss_akari_*.wav")) - expected
+        if extra:
+            raise ValueError(f"Unmanaged Akari WAVs: {extra}")
+    elif check and not arts_only:
         # SAN-261 restored these original 44.1 kHz masters separately. Validate
         # them in the game bank, but never render over them or require them in --out.
         if game:
@@ -614,7 +685,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT)
     parser.add_argument("--check", action="store_true", help="Compare without writing")
-    parser.add_argument("--rage-arts", action="store_true", help="Only the added rage-art cues, leaving the original masters alone")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--rage-arts", action="store_true", help="Only the added rage-art cues, leaving the original masters alone")
+    scope.add_argument("--akari", action="store_true", help="Only Akari's ten rings")
     args = parser.parse_args()
-    build(args.out, args.check, args.rage_arts)
+    build(args.out, args.check, args.rage_arts, args.akari)
 

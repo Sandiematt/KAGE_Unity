@@ -59,6 +59,23 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void AkariResonanceBuildsWithPhaseAndForceWhileWarningsCarry()
+        {
+            Assert.AreEqual(0f, AkariRings.TailGain(0, 0f));
+            Assert.Less(AkariRings.TailGain(1, .4f), AkariRings.TailGain(2, .4f));
+            Assert.Less(AkariRings.TailGain(2, 0f), AkariRings.TailGain(2, 1f));
+            Assert.AreEqual(1f, AkariRings.DistanceGain(1f, false));
+            Assert.Less(AkariRings.DistanceGain(10f, false), AkariRings.DistanceGain(5f, false));
+            Assert.Greater(AkariRings.DistanceGain(10f, true), .8f);
+            var mix = Asset();
+            Assert.IsTrue(mix.Get(SfxCategory.RingImpact).ducks);
+            Assert.IsTrue(mix.Get(SfxCategory.RingTail).ducked);
+            Assert.IsTrue(mix.Get(SfxCategory.RingFoley).ducked);
+            Assert.Less(mix.Get(SfxCategory.RingImpact).priority, mix.Get(SfxCategory.RingTail).priority);
+            Assert.Greater(mix.Get(SfxCategory.RingTail).cooldown, mix.Get(SfxCategory.RingFoley).cooldown);
+        }
+
+        [Test]
         public void MovementIsJitteredAndRateLimited()
         {
             var c = Asset().Get(SfxCategory.Movement);

@@ -247,6 +247,14 @@ namespace Kage.Tests
                 // he stands in one drawing of it, and the shader breathes at the screen's own rate (IdleBreathTests)
                 if (clip.id == SpriteClips.Idle) continue;
                 var (whole, slowest, at, still, stillAt) = Measure(clip, stay);
+                // The kills of a chain are cut from blows that the quicker weapons play faster than they were drawn for, and run at the drawing's own pace: 34 a second and over is what
+                // was asked of them, and a link plays faster (ChainExecutionTests). A picture may not stand still in them either.
+                if (Finishers.IsTakedown(clip.id))
+                {
+                    if (whole < 34f) slow.Add($"{clip.id}: {whole:0.0} drawings a second");
+                    if (still > Frozen + .001f) slow.Add($"{clip.id}: one picture for {still:0.000} s at exposure {stillAt}");
+                    continue;
+                }
                 // the clock of its slots. The Yari's run is a twentieth slower than it was drawn for
                 if (whole < 45f * .94f) slow.Add($"{clip.id}: {whole:0.0} drawings a second");
                 if (slowest < 60f / 2.1f) slow.Add($"{clip.id}: {slowest:0.0} drawings a second at exposure {at}");
@@ -306,7 +314,8 @@ namespace Kage.Tests
             foreach (var (clip, _) in Own(id))
             {
                 // the drawn sword is not in the hand of a bare blow, and a draw from the scabbard begins there
-                if (!SpriteClips.IsAttack(clip.id) || Aloft.Any(clip.id.Contains) || GoesOn.Contains(clip.id)) continue;
+                // a kill of a chain begins on his way to the victim, out of the kill before it
+                if (!SpriteClips.IsAttack(clip.id) || Aloft.Any(clip.id.Contains) || GoesOn.Contains(clip.id) || Finishers.IsTakedown(clip.id)) continue;
                 float unit = clip.cellWidth / clip.sprites[0].pixelsPerUnit * .6376f;
                 float From(int drawing, System.Func<SpriteDrawing, float[]> point) => unit * idle.images.Min(i => Distance(point(i), point(clip.images[drawing])));
                 float hips = From(clip.drawings[0], d => d.pivot), tip = From(clip.drawings[0], d => d.Blade_Tip), wound = From(clip.At(1f), d => d.Blade_Tip);

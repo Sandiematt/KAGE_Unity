@@ -185,6 +185,40 @@ namespace Kage
         }
     }
 
+    /// <summary>
+    /// The background a campaign stage is fought before: its location's (<see cref="LocationBackdrop"/>), or the look the stage has of its own, as every stage of Act II has. The one place
+    /// that chooses, for the road, the arena and the picture on the stage's card alike.
+    /// </summary>
+    public static class StageBackdrop
+    {
+        /// <summary>Builds it over <paramref name="start"/>..<paramref name="end"/> under <paramref name="root"/>. A road's own props stand <paramref name="shift"/> metres further back (a card shows a piece of the road's middle).</summary>
+        public static Transform Build(Transform root, CameraRig cam, string stageId, Location? location, float start, float end, float shift = 0f)
+        {
+            var stage = GameRules.Stage(stageId);
+            if (stage == null || location != Location.CityOfEchoes) return LocationBackdrop.Build(root, cam, location, start, end);
+            if (stage.Enemy == Akari.Id) return AkariCourt.Build(root, cam, start, end);
+            var props = StretchData.FromStage(stageId)?.Props;
+            if (props == null || props.Length == 0)
+                return (stage.Kind == StageKind.SubBoss ? SpringBackdrop.Build(root, cam, stageId, start, end) : null) ?? LocationBackdrop.Build(root, cam, location, start, end);
+
+            // City of Echoes roads carry their per-stretch JS prop layout (echo houses, lantern posts, fixed signs, bridge shrine; SAN-161).
+            var cityProps = new List<CityOfEchoesProp>(props.Length);
+            foreach (var p in props)
+            {
+                float x = (float)p.X - shift;
+                if (shift != 0f && (x < start || x > end)) continue;
+                cityProps.Add(p.Type switch
+                {
+                    "lantern_post" => CityOfEchoesProp.LanternPost(x),
+                    "sign" => CityOfEchoesProp.Sign(x, p.Text),
+                    "shrine" => CityOfEchoesProp.BridgeShrine(x),
+                    _ => CityOfEchoesProp.House(x, alt: p.Alt, unfinished: p.Unfinished),
+                });
+            }
+            return SpringBackdrop.Build(root, cam, stageId, start, end, cityProps) ?? CityOfEchoesBackdrop.Build(root, cam, start, end, cityProps);
+        }
+    }
+
     /// <summary>The painter of each location (SAN-138). A location whose look isn't built yet paints the neutral <see cref="FallbackBackdrop"/>.</summary>
     public static class LocationLooks
     {

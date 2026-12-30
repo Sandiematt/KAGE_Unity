@@ -26,7 +26,10 @@ namespace Kage
         CounterHit,       // Source's MoveId was a counter hit on Target, the fighter Source parried (after the Hit; Damage = the Hit's)
         SceneStarted,     // a story scene began: Name = scene id (SAN-135, StoryDirector)
         SceneEnded,       // a story scene ended: Name = scene id, Index = 1 when it was skipped, 0 when it played to its end (SAN-135)
-        FightLineSaid     // a foe said a fight line: Source = the speaking fighter, SourceId = the speaker id, Name = the text, MoveId = the voice clip id (null until voice), Index = the line's number in the script (SAN-140, FightLines)
+        FightLineSaid,    // a foe said a fight line: Source = the speaking fighter, SourceId = the speaker id, Name = the text, MoveId = the voice clip id (null until voice), Index = the line's number in the script (SAN-140, FightLines)
+        ChainStarted,     // Source (Kage) began a chained execution on Target with MoveId; Index = 1
+        ChainLinked,      // the chain went over to Target with MoveId; Index = the link, from 2
+        ChainEnded        // the chain is over; Index = its links, Name = how (ChainEnd), Target = the last victim
     }
 
     /// <summary>
@@ -142,6 +145,17 @@ namespace Kage
         /// </summary>
         public static CombatEvent FightLineSaid(int frame, Fighter who, string speaker, string text, string voice, int line) =>
             new(frame, CombatEventType.FightLineSaid, who, null, speaker, null, voice, index: line, name: text);
+
+        /// <summary>
+        /// Kage's chained execution <paramref name="moveId"/> takes hold of <paramref name="victim"/>: ChainStarted for the first <paramref name="link"/> of a
+        /// chain, ChainLinked for each after it. The kill itself is the KnockedOut that follows.
+        /// </summary>
+        public static CombatEvent ChainLink(int frame, Fighter kage, Fighter victim, string moveId, int link) =>
+            new(frame, link > 1 ? CombatEventType.ChainLinked : CombatEventType.ChainStarted, kage, victim, null, null, moveId, index: link);
+
+        /// <summary>The chain is over after <paramref name="links"/> links: it ran out, he broke off, or he was struck out of it.</summary>
+        public static CombatEvent ChainEnded(int frame, Fighter kage, Fighter victim, string moveId, int links, ChainEnd how) =>
+            new(frame, CombatEventType.ChainEnded, kage, victim, null, null, moveId, index: links, name: how.ToString());
 
         /// <summary>
         /// The canonical line: the baseline replay format and every "identical event log" check.

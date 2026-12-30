@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace Kage
 {
     /// <summary>
-    /// The way Act II opens on the campaign map: a hole with a ragged, lit edge grows in the screen that goes, or closes in it on the way back, and what comes lies under it. One look for the
+    /// The way Act II opens on the campaign map: a hole with a ragged, lit edge grows out of the middle of the screen that goes, or closes into it on the way back, and what comes lies under it. One look for the
     /// unlock (<see cref="ActTwoCeremony"/>) and for every change after it (<see cref="MapChange"/>). The parts that go wear one material (Kage/ActOpening); a step of the opening is five shader
     /// numbers, so nothing is drawn anew for it. Px of the 1600 x 900 stage, y down.
     /// </summary>
@@ -14,6 +14,9 @@ namespace Kage
     {
         /// <summary>How far the ink of the edge runs ahead and stays behind.</summary>
         const float Ragged = 150f;
+
+        /// <summary>The middle of the stage: what the opening comes out of.</summary>
+        public static readonly Vector2 Centre = new Vector2(800f, 450f);
 
         static readonly int AtId = Shader.PropertyToID("_ActOpenAt"), HowId = Shader.PropertyToID("_ActOpenHow"), LightId = Shader.PropertyToID("_ActOpenLight"),
             TurnId = Shader.PropertyToID("_ActOpenTurn"), NoiseId = Shader.PropertyToID("_ActOpenNoise");
@@ -46,25 +49,20 @@ namespace Kage
             return true;
         }
 
-        /// <summary>The radius at which the opening has passed everything on the stage, from a centre.</summary>
-        public static float Reach(Vector2 centre)
-        {
-            float x = Mathf.Max(centre.x, 1600f - centre.x), y = Mathf.Max(centre.y, 900f - centre.y);
-            return Mathf.Sqrt(x * x + y * y) + Ragged * .55f;
-        }
+        /// <summary>The radius at which the opening has passed everything on the stage.</summary>
+        static readonly float Reach = Centre.magnitude + Ragged * .55f;
 
         /// <summary>The radius of an opening that is <paramref name="open"/> wide, 0 to 1: at 0 nothing of it is seen and at 1 it has passed every corner.</summary>
-        public static float Radius(Vector2 centre, float open) { return Mathf.Lerp(-Ragged * .55f, Reach(centre), open); }
+        public static float Radius(float open) { return Mathf.Lerp(-Ragged * .55f, Reach, open); }
 
         /// <summary>
         /// Puts the opening at <paramref name="open"/>, 0 to 1. <paramref name="outside"/>: what goes lies around it (Act II opens); else it lies in it (Act II closes). The colours of what goes turn as the opening starts, or before
         /// that by <paramref name="early"/>, 0 to 1.
         /// </summary>
-        public static void Set(RectTransform stage, Vector2 centre, float open, bool outside, Color light, Color turn, float early = 0f)
+        public static void Set(RectTransform stage, float open, bool outside, Color light, Color turn, float early = 0f)
         {
-            Vector2 corner = stage.rect.min + new Vector2(0f, stage.rect.height);
-            Vector3 at = stage.TransformPoint(new Vector3(corner.x + centre.x, corner.y - centre.y, 0f));
-            Shader.SetGlobalVector(AtId, new Vector4(at.x, at.y, 1f / Mathf.Max(1e-6f, stage.lossyScale.x), Radius(centre, open)));
+            Vector2 half = ((RectTransform)stage.GetComponentInParent<Canvas>().rootCanvas.transform).rect.size * .5f;       // the screen in px of the stage, which stands in its middle
+            Shader.SetGlobalVector(AtId, new Vector4(half.x, half.y, 0f, Radius(open)));
             Shader.SetGlobalVector(HowId, new Vector4(outside ? 1f : -1f, Ragged, 720f, outside ? 26f : 13f));
             Shader.SetGlobalVector(LightId, Shown(light));
             Shader.SetGlobalVector(TurnId, Shown(Ui.A(turn, turn.a * Mathf.Clamp01((outside ? open : 1f - open) * 9f + early))));
@@ -140,18 +138,10 @@ namespace Kage
             if (Map != null) yield return Map;
             if (Card != null) yield return Card;
         }
-
-        /// <summary>The middle of an act's row in the rail, stage px.</summary>
-        public Vector2 RowCentre(string chapter)
-        {
-            foreach (var r in Rows)
-                if (r.name == "Chapter_" + chapter) return new Vector2(r.anchoredPosition.x + r.sizeDelta.x * .5f, -r.anchoredPosition.y + r.sizeDelta.y * .5f);
-            return new Vector2(198f, 442f);
-        }
     }
 
     /// <summary>
-    /// The change between Act II and the other chapters on the map: Act II opens out of its row in the rail, or closes into it again, a little quicker. The map that goes is not drawn a second
+    /// The change between Act II and the other chapters on the map: Act II opens out of the middle of the screen, or closes into it again, a little quicker. The map that goes is not drawn a second
     /// time: its own parts are taken aside before the screen is built again (<see cref="Leave"/>) and laid over the new ones (<see cref="Arrive"/>), which take input from the first moment.
     /// The parts both maps have stand in the same places the whole time and move from one act's to the other's, so nothing jumps.
     /// <para>All of it is a function of how far Act II is open, so a press in the middle turns it round where it is.</para>
@@ -159,9 +149,10 @@ namespace Kage
     [AddComponentMenu("")]
     public sealed class MapChange : MonoBehaviour
     {
-        public const float OpenSeconds = .85f, CloseSeconds = .7f;
+        public const float OpenSeconds = 1.6f, CloseSeconds = 1.3f;
 
-        static readonly CubicBezier Eased = new CubicBezier(.25f, .15f, .5f, 1f);
+        // nearly even: the edge can be followed all the way over the screen, its second half as well as its first
+        static readonly CubicBezier Eased = new CubicBezier(.4f, .15f, .75f, .8f);
         static readonly Color OpenLight = Ui.A(Ui.Hex("#ff9dba"), .95f), OpenTurn = Ui.A(Ui.Hex("#c84f78"), .9f);
         static readonly Color CloseLight = Ui.A(Ui.Hex("#f0483c"), .85f), CloseTurn = Ui.A(Ui.Hex("#7c1a20"), .9f);
 
@@ -177,9 +168,10 @@ namespace Kage
         RectTransform stage;
         CanvasGroup group;
         RectTransform stroke;
-        Vector2 centre;
-        bool opening, arrived, inked, started;
-        float open, from, startedAt, seconds;
+        readonly List<(CanvasGroup group, float far)> going = new List<(CanvasGroup, float)>();      // the nodes of the map that goes, and how far each is from the centre
+        bool opening, arrived, inked;
+        float open, from, seconds;
+        UiSteadyTime time;
 
         /// <summary>How far Act II is open, 0 to 1.</summary>
         public float Open { get { return open; } }
@@ -232,7 +224,7 @@ namespace Kage
             transform.SetParent(screen, false);
             transform.SetAsLastSibling();
             stage = screen;
-            bool first = !started && group == null;
+            bool first = !time.Started && group == null;
             if (first)
             {
                 // its own canvas: what moves on it must not make the new map batch again
@@ -245,26 +237,23 @@ namespace Kage
             arrived = true;
             var old = new MapParts(transform);
             var now = new MapParts(screen);
-            centre = (opening ? now : old).RowCentre(ActTwoUnlock.Chapter);
             Pair(old, now);
 
             // the new panel lies whole under the old one: its own fade would show the hills through both
             if (now.Map != null) Settle(now.Map);
-            float past = started ? UiClock.Now - startedAt : 0f;        // carried on: part of the way is behind it
+            float past = time.Seconds;        // carried on: part of the way is behind it
             for (int i = 0; i < now.Nodes.Count; i++) UiFx.In(now.Nodes[i], UiAnims.NodePop(Mathf.Max(0f, Reached(now, now.Nodes[i]) - .06f - past)));
             if (first)
             {
-                for (int i = 0; i < old.Nodes.Count; i++) UiFx.In(old.Nodes[i], GoAway(Mathf.Max(0f, Reached(old, old.Nodes[i]) - .2f)));
+                foreach (var node in old.Nodes)
+                {
+                    Settle(node);
+                    going.Add((node.TryGetComponent<CanvasGroup>(out var g) ? g : node.gameObject.AddComponent<CanvasGroup>(), Far(old, node)));
+                }
                 if (old.Card != null && old.Card.childCount > 0) UiFx.In(old.Card, new UiAnim("cardOut", .18f).Eased(UiEase.EaseIn).FromTo(UiProp.Alpha, 1f, 0f));
             }
-            if (first && opening) PetalRush.Loose(screen, centre, PlatformQuality.Constrained ? 26 : 44);
+            if (first && opening) PetalRush.Loose(screen, PlatformQuality.Constrained ? 26 : 44);
             Step(open);
-        }
-
-        /// <summary>A node of the map that goes: it shrinks away just before the opening comes to it.</summary>
-        static UiAnim GoAway(float delay)
-        {
-            return new UiAnim("cpGo", .2f, delay).Eased(UiEase.EaseIn).FromTo(UiProp.Alpha, 1f, 0f).FromTo(UiProp.Scale, 1f, .6f);
         }
 
         /// <summary>Ends the entrances of a part at once.</summary>
@@ -273,14 +262,20 @@ namespace Kage
             foreach (var a in part.GetComponents<UiAnimator>()) a.Cancel();
         }
 
+        /// <summary>How far the middle of a node is from the centre of the opening.</summary>
+        static float Far(MapParts map, RectTransform node)
+        {
+            Vector2 at = map.Map.anchoredPosition + node.anchoredPosition + new Vector2(node.sizeDelta.x, -node.sizeDelta.y) * .5f;
+            return Vector2.Distance(new Vector2(at.x, -at.y), ActOpening.Centre);
+        }
+
         /// <summary>When the opening's edge comes to a node, seconds from the start.</summary>
         float Reached(MapParts map, RectTransform node)
         {
-            Vector2 at = map.Map.anchoredPosition + node.anchoredPosition + new Vector2(node.sizeDelta.x, -node.sizeDelta.y) * .5f;
-            float far = Vector2.Distance(new Vector2(at.x, -at.y), centre);
+            float far = Far(map, node);
             for (float t = 0f; t < seconds; t += .02f)
             {
-                float r = ActOpening.Radius(centre, OpenAt(t, from, opening));
+                float r = ActOpening.Radius(OpenAt(t, from, opening));
                 if (opening ? r >= far : r <= far) return t;
             }
             return seconds;
@@ -326,8 +321,12 @@ namespace Kage
         void Step(float share)
         {
             open = share;
-            if (inked) ActOpening.Set(stage, centre, open, opening, opening ? OpenLight : CloseLight, opening ? OpenTurn : CloseTurn);
+            if (inked) ActOpening.Set(stage, open, opening, opening ? OpenLight : CloseLight, opening ? OpenTurn : CloseTurn);
             else group.alpha = opening ? 1f - open : open;
+            // the nodes that go fade just ahead of the edge
+            float edge = ActOpening.Radius(open);
+            foreach (var (node, far) in going)
+                if (node != null) node.alpha = Mathf.SmoothStep(0f, 1f, ((opening ? far - edge : edge - far) - 60f) / 170f);
             float done = opening ? open : 1f - open;
             for (int i = 0; i < shared.Count; i++)
             {
@@ -370,8 +369,7 @@ namespace Kage
             if (!arrived) return;
             if (!UiClock.Animate) { End(); return; }
             // the frame that built the new map was a long one: the change starts after it
-            if (!started) { started = true; startedAt = UiClock.Now; }
-            float t = UiClock.Now - startedAt;
+            float t = time.Step();
             if (t >= seconds) { End(); return; }
             Step(OpenAt(t, from, opening));
         }

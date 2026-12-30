@@ -22,6 +22,8 @@ namespace Kage
     /// (<see cref="Fighter.PollInput"/>), whatever drives it. Together with rule 3 this means every foe in an attack move is
     /// engaged, so no more than maxAttackers foes are ever <see cref="Fighter.InAttackMove"/> on the same frame.
     /// With one foe it is always engaged and nothing changes.
+    /// <para>While Kage is in a chained execution (<see cref="ChainExecutions"/>) the foes it has not taken strike one at a time and early in a kill
+    /// (<see cref="WaitsForTheKill"/>), and the one he holds gives up its place.</para>
     /// </summary>
     public sealed class EngagementManager
     {
@@ -45,10 +47,28 @@ namespace Kage
         public bool MayAttack(Fighter f)
         {
             if (!Limits(f)) return true;
-            if (!IsEngaged(f)) return false;
+            if (!IsEngaged(f) || WaitsForTheKill(f)) return false;
             if (!Coordinated) return true;
             if (_answer != null && f != _answer && IsEngaged(_answer) && _answer.input is AIInputSource { passive: false } && CanAnswer(_answer)) return false;
             return _token == null ? !LeavesTheTurn(f) : _token == f;
+        }
+
+        int _sinceBystander = 9999;          // frames since a foe last began a blow at a Kage in a chained execution
+
+        /// <summary>
+        /// Kage is killing somebody else in a chain, and <paramref name="f"/> may not start a blow at him now: another's is on its way, the last was a moment
+        /// ago, or his would land in the kill itself, where nothing touches Kage and no guard is raised. What he has begun he ends.
+        /// </summary>
+        bool WaitsForTheKill(Fighter f)
+        {
+            var kage = f.opponent;
+            if (kage == null || !kage.InChain || f.InAttackMove) return false;
+            var t = Tuning.Get<ChainExecutionTuning>();
+            if (!t.paceBystanders) return false;
+            if (_sinceBystander < t.bystanderGap || !kage.ExecutionLetsIn) return true;
+            foreach (var other in kage.Targets)
+                if (other != f && !other.Pinned && other.InAttackMove && other.moveFrame <= Fighter.LastActiveFrame(other.move)) return true;
+            return false;
         }
 
         /// <summary>
@@ -93,6 +113,7 @@ namespace Kage
         internal bool TryAttack(Fighter fighter)
         {
             if (!MayAttack(fighter)) return false;
+            if (Limits(fighter) && fighter.opponent != null && fighter.opponent.InChain && !fighter.InAttackMove) _sinceBystander = 0;
             if (!Coordinated || !Limits(fighter)) return true;
             _token = fighter;
             _since[fighter] = 0;
@@ -165,7 +186,7 @@ namespace Kage
             int foes = 0;
             foreach (var fighter in fighters)
             {
-                if (!InFight(fighter)) continue;
+                if (!InFight(fighter) && !(fighter != null && fighter.HeldForChain)) continue;
                 if (fighter.input is AIInputSource { LegacyReplay: true }) return false;
                 if (Limits(fighter)) foes++;
             }
@@ -225,6 +246,7 @@ namespace Kage
         /// <summary>The fight loop, each frame: applies the three rules above to <paramref name="fighters"/> (tick order).</summary>
         public void Update(List<Fighter> fighters)
         {
+            if (_sinceBystander < 9999) _sinceBystander++;
             for (int i = _engaged.Count - 1; i >= 0; i--)
                 if (!InFight(_engaged[i]) || !fighters.Contains(_engaged[i])) _engaged.RemoveAt(i);
 
@@ -306,8 +328,8 @@ namespace Kage
             return best;
         }
 
-        /// <summary>Taking part: built, active, not knocked out, with a target.</summary>
-        static bool InFight(Fighter f) => f != null && f.isActiveAndEnabled && f.rb != null && f.state != FState.KO && f.opponent != null;
+        /// <summary>Taking part: built, active, not knocked out nor held by a chained execution, with a target.</summary>
+        static bool InFight(Fighter f) => f != null && f.isActiveAndEnabled && f.rb != null && f.state != FState.KO && f.opponent != null && !f.HeldForChain;
 
         /// <summary>His distance as places are given out: a mini-boss counts nearer than he is (<see cref="EngagementTuning.miniBossLead"/>).</summary>
         static float Rank(Fighter f) => Distance(f) - (MiniBoss(f) ? Tuning.Get<EngagementTuning>().miniBossLead : 0f);

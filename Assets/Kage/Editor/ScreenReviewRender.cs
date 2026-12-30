@@ -18,7 +18,7 @@ namespace KageEditor
     /// <code>py Tools/kage_unity.py screens -executeMethod KageEditor.ScreenReviewRender.CommandLine -screenOut DIR -shots title,map:act1,map:act2,map:act2:act2.boss,loadout:act1.boss -at 0.3,1,6</code>
     /// A shot is <c>title</c>, <c>map:CHAPTER</c>, <c>map:CHAPTER:STAGE</c> (that stage's card open) or <c>loadout:STAGE</c>. <c>-at</c> lists seconds after the screen opened (6 when left out); a shot can have its own: <c>unlock@0.5/1.4/3</c>.
     /// <c>change:CHAPTER:CHAPTER</c> goes from one chapter to another on the map, and <c>-at</c> counts from the press; more chapters are more presses, the last after half of the change.
-    /// <c>unlock</c> is Act II unlocked as he comes from the results, <c>unlock:CHAPTER</c> as he picks it on the map from that chapter; <c>+skip</c> after a shot presses a key 1.6 s into it.
+    /// <c>unlock</c> is Act II unlocked as he comes from the results, <c>unlock:CHAPTER</c> as he picks it on the map from that chapter; <c>+skip</c> after a shot presses a key 1.6 s into it, <c>+hitch</c> has one frame of 0.8 s after 0.7 s.
     /// Everything is unlocked, unless <c>-cleared STAGE</c> says how far the save has come: all stages up to and with that one. A card's fighter is not drawn: his studio only runs in play.
     /// </summary>
     public static class ScreenReviewRender
@@ -88,7 +88,7 @@ namespace KageEditor
                 cam.targetTexture = target;
                 var flow = root.AddComponent<GameFlow>();         // for the screens to ask things of. Its own start, which opens the player's save, does not run here
                 var part = shot.Split('+')[0].Split(':');
-                bool unlock = part[0] == "unlock", skips = shot.EndsWith("+skip");
+                bool unlock = part[0] == "unlock", skips = shot.EndsWith("+skip"), hitch = shot.EndsWith("+hitch");
                 var save = Save(cleared ?? (unlock ? "interlude.spar" : null));
                 if (unlock) save.storyFlags.Clear();
                 var control = new FlowController(save, _ => { });
@@ -156,7 +156,7 @@ namespace KageEditor
                     {
                         float dt = Mathf.Min(Dt, when - t);
                         t += dt;
-                        UiClock.Advance(dt);
+                        UiClock.Advance(hitch && t >= .7f && t - dt < .7f ? .8f : dt);
                         Step(root);
                         if (skips && t >= 1.6f && t - dt < 1.6f) panel.Handle(Kage.MenuCommand.Submit);
                     }
@@ -196,6 +196,7 @@ namespace KageEditor
         {
             foreach (var t in root.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 0;
             Canvas.ForceUpdateCanvases();
+            foreach (var studio in root.GetComponentsInChildren<ProfileKage>()) studio.GetComponentInChildren<Camera>().Render();       // the place on a card; its fighter only comes in play
             cam.Render();
             var before = RenderTexture.active;
             RenderTexture.active = target;

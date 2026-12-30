@@ -46,6 +46,8 @@ namespace Kage
         public float strikeTime;
         /// <summary>Authored strike vector tag for contact-matched parrying.</summary>
         public StrikeVector strikeVector;
+        /// <summary>A kill of a chained execution with another mini-boss in reach: its knock-out neither slows nor darkens the fight.</summary>
+        public bool chained;
 
         /// <summary>The hit's striking part for <see cref="ParryContactSolver"/> (a made-up one from the contact and level when there is none).</summary>
         public StrikeGeometry Strike => new()
@@ -449,7 +451,7 @@ namespace Kage
                 case FState.Launched: LaunchedUpdate(); break;
                 case FState.Down:
                     rb.linearVelocity = new Vector2(Mathf.MoveTowards(v.x, 0f, CombatT.downDecel * Time.fixedDeltaTime), v.y);
-                    if (health > 0 && (stateFrame > CombatT.wakeFrames || (stateFrame > CombatT.quickWakeFrames && inp.Any)))
+                    if (health > 0 && (stateFrame > CombatT.wakeFrames || (stateFrame > CombatT.quickWakeFrames && (inp.Any || RisesForChain))))
                     {
                         _juggle = 0;
                         StartMove(_liePose == _lieFront ? moves.getUpFront : moves.getUp);

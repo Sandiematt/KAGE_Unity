@@ -160,6 +160,11 @@ namespace Kage
         public virtual bool Finisher(string finisherId, int blow, bool last, Vector2 at, Vector2 dir) => false;
         /// <summary>A beat of the finisher that is no blow: a leap, a landing, a flourish. True leaves out what its cues draw.</summary>
         public virtual bool FinisherBeat(string finisherId, int beat, FinisherCue cues, Vector2 at) => false;
+        /// <summary>
+        /// True: a blow of a chained execution is swung with <see cref="Swing"/>, as any blow of his. For a weapon whose strokes begin there; one that reads
+        /// them off the strikes of the drawing has them already. Its contacts are <see cref="Hit"/>'s in every weapon, not <see cref="Finisher"/>'s.
+        /// </summary>
+        public virtual bool SwingsExecutions => false;
         /// <summary>True keeps the shared strokes of ink off his finisher.</summary>
         public virtual bool OwnFinisherStroke(string finisherId) => false;
 
@@ -225,6 +230,11 @@ namespace Kage
             Vfx.I.Making(this);
             try { SwingEnd(s, landed); } catch (Exception e) { Fail(nameof(SwingEnd), e); }
             Vfx.I.Making(null);
+        }
+
+        internal bool TrySwingsExecutions()
+        {
+            try { return SwingsExecutions; } catch (Exception e) { return Fail(nameof(SwingsExecutions), e); }
         }
 
         internal bool TryMoveFx(FxKind kind, MoveDef move, int frame, Vector2 at)

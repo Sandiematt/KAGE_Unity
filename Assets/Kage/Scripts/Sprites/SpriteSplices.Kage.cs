@@ -4,6 +4,8 @@ namespace Kage.CombatLab
     {
         static partial void OfKage(Table t)
         {
+            Takedowns(t);               // SpriteSplices.Finishers.cs
+
             // The old katana guard caught the blow with an empty fist. Brace the sword in both hands, tip it up
             // into the blow, hold it overhead, then roll the edge out and settle behind the same guard.
             foreach (string set in new[] { "Kage", "KageKagetsu", "KageShizuka" })

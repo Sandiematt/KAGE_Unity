@@ -97,12 +97,20 @@ namespace Kage
                 {
                     var (moment, colour) = (cue, tone);
                     string id = Cue(cue, tone);
-                    EffectCues.Register(id, Sounds.TryGetValue(id, out string sound) ? sound : null, (Vector2 p, in CueArgs a) => Vfx.I?.AkariRing(moment, colour, p, a));
+                    EffectCues.Register(id, (Vector2 p, in CueArgs a) =>
+                    {
+                        PlaySound(id, p, a, moment);
+                        Vfx.I?.AkariRing(moment, colour, p, a);
+                    });
                 }
             foreach (string piece in SetPieces)
             {
                 string id = piece;
-                EffectCues.Register(id, Sounds.TryGetValue(id, out string sound) ? sound : null, (Vector2 p, in CueArgs a) => Vfx.I?.AkariSetPiece(id, p, a));
+                EffectCues.Register(id, (Vector2 p, in CueArgs a) =>
+                {
+                    PlaySound(id, p, a);
+                    Vfx.I?.AkariSetPiece(id, p, a);
+                });
             }
         }
     }

@@ -259,6 +259,7 @@ namespace Kage
             _voice = Approach(_voice, MusicDirector.VoiceDuck(Current, speaking), speaking ? 0.12f : 0.7f, dt);
             _pause = Approach(_pause, _paused ? PausedLevel : 1f, 0.25f, dt);
             float hit = MusicDirector.HitDuck((float)(now - _hitAt));
+            if (_audio != null) hit = Mathf.Min(hit, _audio.RingDuck(now));
             float master = Volume * BaseLevel * _voice * _pause * hit;
 
             bool audible = false;

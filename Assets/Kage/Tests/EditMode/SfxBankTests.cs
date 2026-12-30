@@ -181,6 +181,27 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void AkariCuesHaveContiguousTakesAndSeparateContactKeys()
+        {
+            var bank = Bank();
+            foreach (var key in AkariRings.Sounds.Values.Append(AkariRings.TailKey).Distinct())
+            {
+                Assert.IsTrue(bank.ContainsKey(key), key);
+                int count = bank[key].Count;
+                CollectionAssert.AreEquivalent(Enumerable.Range(1, count).Select(i => count == 1 ? key : $"{key}_{i:00}"),
+                    bank[key].Select(clip => clip.name), key);
+                foreach (var clip in bank[key]) Assert.AreEqual(48000, clip.frequency, clip.name);
+            }
+            foreach (var tone in new[] { RingTone.Gold, RingTone.Crimson, RingTone.Pink, RingTone.Purple })
+            {
+                string Key(RingCue cue) => AkariRings.Sounds[AkariRings.Cue(cue, tone)];
+                Assert.AreNotEqual(Key(RingCue.Hit), Key(RingCue.Strike));
+                Assert.AreNotEqual(Key(RingCue.Guard), Key(RingCue.Snap));
+                Assert.GreaterOrEqual(bank[Key(RingCue.Hit)].Count, 2);
+            }
+        }
+
+        [Test]
         public void CombatFoleyHasVariations()
         {
             var bank = Bank();

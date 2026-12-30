@@ -103,6 +103,33 @@ MonoBehaviour:
     cooldown: 0
     ducked: 0
     ducks: 0
+  - id: 10
+    level: 0.48
+    priority: 125
+    voices: 3
+    pitchVariance: 0.055
+    volumeJitter: 0.065
+    cooldown: 0.022
+    ducked: 1
+    ducks: 0
+  - id: 11
+    level: 0.38
+    priority: 145
+    voices: 2
+    pitchVariance: 0.025
+    volumeJitter: 0.05
+    cooldown: 0.095
+    ducked: 1
+    ducks: 0
+  - id: 12
+    level: 0.8
+    priority: 36
+    voices: 3
+    pitchVariance: 0.025
+    volumeJitter: 0.035
+    cooldown: 0
+    ducked: 0
+    ducks: 1
   duckDepth: 0.55
   duckAttack: 0.012
   duckHold: 0.15

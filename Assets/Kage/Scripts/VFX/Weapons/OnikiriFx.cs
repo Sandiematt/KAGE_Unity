@@ -69,6 +69,7 @@ namespace Kage
         // =========================================================================================== a move
 
         public override bool OwnStroke(MoveDef move) => WayOf(move, out _);
+        public override bool SwingsExecutions => true;
 
         public override void MoveStart(MoveDef move)
         {

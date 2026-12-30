@@ -226,7 +226,11 @@ namespace Kage.CombatLab
         [NonSerialized] public Sprite[] sprites;
         /// <summary>Of a clip cut together from others (<see cref="SpriteSplice"/>), the clip and the picture each of its images is; null for every other.</summary>
         [NonSerialized] public (SpriteClip clip, int image)[] sources;
+        [NonSerialized] internal bool typedBySource;
         [NonSerialized] SpriteClip _kick;
+
+        /// <summary><see cref="attackType"/>, or that of the source of an exposure in a splice whose strikes are of different kinds (<see cref="SpriteSplice.EachAsDrawn"/>).</summary>
+        public string TypeAt(int exposure) => typedBySource && sources != null ? sources[At(exposure)].clip.attackType : attackType;
 
         /// <summary>
         /// The strike at <paramref name="exposure"/> lands with a hand or a foot in a clip of the weapon: the kicks off the yari standing in the deck.
@@ -248,6 +252,7 @@ namespace Kage.CombatLab
                 if (_kick != null) return _kick;
                 _kick = (SpriteClip)MemberwiseClone();
                 _kick.attackType = "kick";
+                _kick.typedBySource = false;
                 return _kick;
             }
         }
@@ -286,7 +291,7 @@ namespace Kage.CombatLab
             float last = frameCount - Short;
             frame = Mathf.Max(0, frame);
             if (move.hits.Count == 0 || strikes == null || strikes.Length == 0)
-                return Mathf.Min(last, frame * frameCount / Mathf.Max(1, move.total));
+                return Mathf.Min(last, move.Drawn(frame) * frameCount / Mathf.Max(1, move.total - move.leadExtra));
 
             // The windows in order, x to y.
             Span<Vector2Int> spans = stackalloc Vector2Int[move.hits.Count];

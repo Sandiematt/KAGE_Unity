@@ -10,7 +10,7 @@ namespace Kage
     /// stands out; dodges and dashes are a clear whoosh under the hits; movement (steps, jumps, landings, skids) stays low and grounded.
     /// The HUD, the menus and the stage ambience have their own.
     /// </summary>
-    public enum SfxCategory { Parry, Attack, Dodge, Movement, Hud, Ui, Ambient, Swing, Tell, Splash }
+    public enum SfxCategory { Parry, Attack, Dodge, Movement, Hud, Ui, Ambient, Swing, Tell, Splash, RingFoley, RingTail, RingImpact }
 
     /// <summary>
     /// The game's mix, in one place (Content/CoreUI/Audio/AudioMix.asset, read by <see cref="KageAudio"/> on every sound so a change made in the
@@ -152,6 +152,16 @@ namespace Kage
             if (string.IsNullOrEmpty(key)) return SfxCategory.Attack;
             switch (key)
             {
+                case "boss_akari_wrist": case "boss_akari_ring_whip": case "boss_akari_ring_return":
+                case "boss_akari_ring_step": case "boss_akari_ring_saw": case "boss_akari_ring_wave":
+                    return SfxCategory.RingFoley;
+                case "boss_akari_ring_tail": return SfxCategory.RingTail;
+                case "boss_akari_ring_burst": case "boss_akari_heart_open": case "boss_akari_prison_shatter":
+                case "boss_akari_ring_clang_heavy": case "boss_akari_requiem_last":
+                    return SfxCategory.RingImpact;
+                case "boss_akari_blade_catch": return SfxCategory.Parry;
+                case "boss_akari_requiem_bell": return SfxCategory.Hud;
+                case "boss_akari_purple_plant": case "boss_akari_ivory_floor": return SfxCategory.Tell;
                 case "def_guard_broken_player": case "def_guard_break_foe": case "ultimate_stomp":
                 case "def_bokken": case "def_parry_kage": case "def_parry_perfect": case "def_parry_foe":
                 case "kind_clang": case "kind_clashring": case "kind_foeparry": case "kind_perfectchime":
@@ -195,6 +205,9 @@ namespace Kage
             new Category { id = SfxCategory.Swing, level = 0.45f, priority = 115, voices = 4, pitchVariance = .045f, cooldown = .025f, ducked = true },
             new Category { id = SfxCategory.Tell, level = .72f, priority = 28, voices = 3, pitchVariance = .01f, volumeJitter = 0f },
             new Category { id = SfxCategory.Ambient, level = 0.6f, priority = 200, voices = 2, pitchVariance = 0.04f, volumeJitter = 0.03f, ducked = true },
+            new Category { id = SfxCategory.RingFoley, level = .48f, priority = 125, voices = 3, pitchVariance = .055f, volumeJitter = .065f, cooldown = .022f, ducked = true },
+            new Category { id = SfxCategory.RingTail, level = .38f, priority = 145, voices = 2, pitchVariance = .025f, volumeJitter = .05f, cooldown = .095f, ducked = true },
+            new Category { id = SfxCategory.RingImpact, level = .8f, priority = 36, voices = 3, pitchVariance = .025f, volumeJitter = .035f, ducks = true },
         };
 
         /// <summary>The keys that sit under their category's level (the old call sites' balance, moved here).</summary>

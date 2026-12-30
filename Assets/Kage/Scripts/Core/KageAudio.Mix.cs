@@ -15,7 +15,7 @@ namespace Kage
             public AudioSource[] sources;
             int _next;
             /// <summary>When this category last sounded (unscaled), for its cooldown.</summary>
-            public float last = -10;
+            public double last = -10;
 
             public float[] gains;
 
@@ -51,20 +51,31 @@ namespace Kage
             _voices = new Voices[ids.Length];
             foreach (var id in ids)
             {
-                var cat = Mix.Get(id);
-                var v = new Voices { sources = new AudioSource[Mathf.Max(1, cat.voices)] };
-                v.gains = new float[v.sources.Length];
-                for (int i = 0; i < v.sources.Length; i++)
-                {
-                    var s = gameObject.AddComponent<AudioSource>();
-                    s.playOnAwake = false;
-                    s.spatialBlend = 0f;
-                    s.priority = cat.priority;
-                    v.sources[i] = s;
-                }
-                _voices[(int)id] = v;
+                // Keep Akari's eight extra sources out of menus and other fights.
+                if (id is SfxCategory.RingFoley or SfxCategory.RingTail or SfxCategory.RingImpact) continue;
+                BuildGroup(Mix.Get(id));
             }
         }
+
+        Voices BuildGroup(AudioMix.Category cat)
+        {
+            var v = new Voices { sources = new AudioSource[Mathf.Max(1, cat.voices)] };
+            v.gains = new float[v.sources.Length];
+            for (int i = 0; i < v.sources.Length; i++)
+            {
+                var s = gameObject.AddComponent<AudioSource>();
+                s.playOnAwake = false;
+                s.spatialBlend = 0f;
+                s.priority = cat.priority;
+                v.sources[i] = s;
+            }
+            return _voices[(int)cat.id] = v;
+        }
+
+        // Key the score from admitted impacts only. Muting SFX also removes their sidechain.
+        internal float RingDuck(double now) =>
+            SfxOn && SfxVolume > 0f && _voices[(int)SfxCategory.RingImpact] is { } impacts
+                ? MusicDirector.HitDuck((float)(now - impacts.last), .23f * SfxVolume) : 1f;
 
         /// <summary>How far the ducked categories are turned down right now (1 = not at all).</summary>
         public float DuckLevel => _duck;
@@ -119,9 +130,10 @@ namespace Kage
             if (_voices != null)
                 for (int c = 0; c < _voices.Length; c++)
                 {
+                    var voices = _voices[c];
+                    if (voices == null) continue;
                     var cat = Mix.Get((SfxCategory)c);
                     float vol = BusGain(cat);
-                    var voices = _voices[c];
                     for (int i = 0; i < voices.sources.Length; i++)
                     {
                         var s = voices.sources[i];

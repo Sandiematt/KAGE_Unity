@@ -527,7 +527,8 @@ namespace Kage
             a is { Length: >= 2 } && b is { Length: >= 2 } && Mathf.Abs(a[0] - b[0]) + Mathf.Abs(a[1] - b[1]) < 1e-4f;
 
         /// <summary>A swing as this frame's picture has it. <paramref name="was"/> is the way it went a frame ago, zero as it begins.</summary>
-        SwingFx DrawnSwing(MoveDef m, HitWindow w, int index, Vector2 was)
+        /// <param name="slides">The picture steps out to the window's hit point. Not one that hits nothing (<see cref="FinisherDef.strokes"/>).</param>
+        SwingFx DrawnSwing(MoveDef m, HitWindow w, int index, Vector2 was, bool slides = true)
         {
             Vector2 grip, tip, dir;
             var part = w.points is { Length: > 0 } ? w.points[0] : HitPoint.Blade;
@@ -538,7 +539,7 @@ namespace Kage
             }
             else
             {
-                var shown = DrawnBlow(m, w);
+                var shown = DrawnBlow(m, slides ? w : null);
                 var image = shown.image;
                 bool off = SamePlace(image.contact, image.Off_Tip), limb = !off && !w.sword && !SamePlace(image.contact, image.Blade_Tip);
                 if (limb)

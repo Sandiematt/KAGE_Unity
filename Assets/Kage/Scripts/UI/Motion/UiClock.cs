@@ -5,6 +5,32 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
+    /// The time of an animation that must be seen whole: it goes on by the frame, never by more than <see cref="MaxStep"/>, so a slow frame (a map drawn for the first time) holds it for a
+    /// moment and does not jump over a piece of it.
+    /// </summary>
+    public struct UiSteadyTime
+    {
+        public const float MaxStep = .05f;
+
+        float last;
+
+        public bool Started { get; private set; }
+
+        /// <summary>Seconds seen so far.</summary>
+        public float Seconds { get; private set; }
+
+        /// <summary>Call once a frame; the first call starts it at 0.</summary>
+        public float Step()
+        {
+            float now = UiClock.Now;
+            if (Started) Seconds += Mathf.Clamp(now - last, 0f, MaxStep);
+            Started = true;
+            last = now;
+            return Seconds;
+        }
+    }
+
+    /// <summary>
     /// The one clock every menu animation reads, and the switches that turn motion down. Animations are pure functions of this clock
     /// (<see cref="UiAnim.Sample"/>), so a test or a screenshot fixture can freeze it (<see cref="Freeze"/>), step it (<see cref="Advance"/>) or
     /// ask every animation to jump to its end (<see cref="Skip"/>).

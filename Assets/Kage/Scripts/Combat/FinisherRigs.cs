@@ -73,11 +73,38 @@ namespace Kage
         static SpearMoves _spear;
         static HammerMoves _hammer;
         static ChainMoves _chain;
+        static TwinMoves _twin;
+        static CleaverMoves _cleaver;
+        static TachiMoves _tachi;
 
         static KatanaMoves KatanaSet => _katana ??= KatanaMoves.Build();
         static SpearMoves SpearSet => _spear ??= SpearMoves.Build(KatanaSet);
         static HammerMoves HammerSet => _hammer ??= new HammerMoves(CleaverMoves.Build(KatanaSet));
         static ChainMoves ChainSet => _chain ??= ChainMoves.Build(KatanaSet);
+
+        /// <summary>The move sets a chained execution takes its blows from, each built when it is first asked for.</summary>
+        internal readonly struct Sets
+        {
+            public KatanaMoves katana => KatanaSet;
+            public TwinMoves twin => _twin ??= TwinMoves.Build(KatanaSet);
+            public SpearMoves spear => SpearSet;
+            public ChainMoves chain => ChainSet;
+            public CleaverMoves cleaver => _cleaver ??= CleaverMoves.Build(KatanaSet);
+            public TachiMoves tachi => _tachi ??= TachiMoves.Build(KatanaSet);
+        }
+
+        /// <summary>
+        /// A chained execution on his skeleton: a move of the weapon's own for each blow, from just after the blow before it, so that a heavy windup does not
+        /// reach back into it.
+        /// </summary>
+        internal static Parts Kill(int[] frames, System.Func<Sets, MoveDef[]> moves)
+        {
+            var parts = new Parts();
+            var list = moves(default);
+            for (int i = 0; i < list.Length; i++)
+                parts.Strike(list[i], i, i > 0 ? frames[i - 1] + 3 : int.MinValue, i + 1 < list.Length ? frames[i] + 5 : int.MaxValue);
+            return parts;
+        }
 
         /// <summary>The first four: one katana move a blow, each running to just before the next, as they always have.</summary>
         public static Parts Katana(System.Func<KatanaMoves, (MoveDef move, int at)[]> pieces)

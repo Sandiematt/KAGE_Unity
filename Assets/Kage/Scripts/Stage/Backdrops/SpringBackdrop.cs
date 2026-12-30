@@ -6,14 +6,15 @@ using static Kage.KMath;
 
 namespace Kage
 {
-    // Stage-specific views of the City. The location's default night painter is still
-    // used by all other callers, including the act finale and the profile screen.
+    // Stage-specific views of the City, chosen by StageBackdrop. The location's default night
+    // painter is only for callers that name the location and no stage.
     static class SpringBackdrop
     {
         static readonly Color Wine = Hex("#64213e"), Ink = Hex("#38152e"), Gold = Hex("#ffcc91"),
             Paper = Hex("#ffe7d2"), Rose = Hex("#f37998");
 
-        public static bool TryBuild(Transform root, CameraRig cam, string stage, float start, float end,
+        /// <summary>The spring look of an Act II road or sub-boss court, or null for a stage that has none.</summary>
+        public static Transform Build(Transform root, CameraRig cam, string stage, float start, float end,
             IReadOnlyList<CityOfEchoesProp> props = null)
         {
             // The district grows darker as the road climbs. Each arena breaks the
@@ -30,7 +31,7 @@ namespace Kage
                 "act2.sub4"     => ("#3e1334", "#972250", "#ff8097", 1.28f),
                 _ => default
             };
-            if (light.sky == null) return false;
+            if (light.sky == null) return null;
 
             var top = new GameObject("Backdrop_CityOfEchoes").transform;
             top.SetParent(root, false);
@@ -49,7 +50,7 @@ namespace Kage
             c.Band(Near, "SpringMist", c.From(Near), c.To(Near), 0f, 2.45f,
                 Rose.WithA(.41f), Rose.WithA(0f), 18);
             Ground(c, pulse, river);
-            return true;
+            return top;
         }
 
         static void Horizon(BackdropCanvas c, EchoPulseFx pulse, Color zenith, Color sky, Color mist,

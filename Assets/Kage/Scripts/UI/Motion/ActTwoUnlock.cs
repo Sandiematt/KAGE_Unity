@@ -52,26 +52,33 @@ namespace Kage
 
         /// <summary>Until here a press does nothing: it may be the one that brought him.</summary>
         public const float SkipFrom = .5f;
-        /// <summary>The seal strains against what is behind it, and light comes through its cracks one after another.</summary>
-        public const float StrainAt = .5f;
-        public static readonly float[] CrackAt = { .62f, .9f, 1.12f };
-        /// <summary>It bursts: the night opens from here on.</summary>
-        public const float BreakAt = 1.32f;
-        public const float OpenFor = 1.15f;
-        public const float TitleAt = 1.7f;
+        /// <summary>A light wakes in the middle of Act I's night.</summary>
+        public const float WakeAt = .1f;
+        /// <summary>It tears a small hole in the night, and petals come out of it.</summary>
+        public const float TurnAt = .6f;
+        /// <summary>The hole grows over the whole screen.</summary>
+        public const float SpillAt = 1.3f;
+        public const float OpenFor = 2f;
+        public const float TitleAt = 2.5f;
         /// <summary>The title goes to its place on the map, the rail and the nodes arrive, and the player has the map.</summary>
-        public const float LandAt = 3.0f;
+        public const float LandAt = 3.9f;
         public const float TitleFlight = .45f;
-        public const float End = 3.75f;
+        public const float End = 4.7f;
         /// <summary>How long what is left of it takes to fade when he skips it.</summary>
         public const float SkipFade = .28f;
 
-        static readonly CubicBezier Opens = new CubicBezier(.2f, .2f, .35f, 1f);
+        /// <summary>How far Act II is open when it begins to spread.</summary>
+        public const float Face = .125f;
 
-        /// <summary>How far the night has opened, 0 to 1.</summary>
-        public static float Opened(float t) { return Opens.Evaluate((t - BreakAt) / OpenFor); }
+        static readonly CubicBezier Turns = new CubicBezier(.4f, 0f, .7f, .7f), Flows = new CubicBezier(.4f, .2f, .75f, .85f);       // nearly even, to the last corner
 
-        /// <summary>How hard the seal strains, 0 to 1 the moment before it bursts.</summary>
-        public static float Strain(float t) { float k = Math.Max(0f, Math.Min(1f, (t - StrainAt) / (BreakAt - StrainAt))); return k * k; }
+        /// <summary>How far Act II is open, 0 to 1.</summary>
+        public static float Opened(float t)
+        {
+            return t < SpillAt ? Face * Turns.Evaluate((t - TurnAt) / (SpillAt - TurnAt)) : Face + (1f - Face) * Flows.Evaluate((t - SpillAt) / OpenFor);
+        }
+
+        /// <summary>How bright the light in the middle is, 0 to 1 at the moment the hole begins to grow.</summary>
+        public static float Wake(float t) { float k = Math.Max(0f, Math.Min(1f, (t - WakeAt) / (SpillAt - WakeAt))); return k * k * (3f - 2f * k); }
     }
 }

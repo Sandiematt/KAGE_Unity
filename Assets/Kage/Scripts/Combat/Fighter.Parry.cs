@@ -432,7 +432,12 @@ namespace Kage
         }
 
         // Act II sprite moves also carry silent drawing cues and audible accents.
-        bool Scored(MoveDef m) => SpriteRoster.IsActTwos(CharacterId) ? m.HasAuthoredTell : m.cues.Count > 0;
+        bool Scored(MoveDef m)
+        {
+            // AkariFight.Keep places a ring tell on a move step for each hit window.
+            if (CharacterId == Akari.Id && AkariFight.AllMoves.Contains(m)) return true;
+            return SpriteRoster.IsActTwos(CharacterId) ? m.HasAuthoredTell : m.cues.Count > 0;
+        }
 
         /// <summary>The frame of the move on which the tell for a blow shows: <see cref="ParryTuning.tellFrames"/> before it at this playback rate, but after the blow before it; -1 when tells are off.</summary>
         public static int TellFrame(MoveDef m, HitWindow w, float rate)

@@ -54,8 +54,10 @@ namespace Kage
         const float LightAt = 1.4f;         // seconds into the light of a Legendary armour that are shown, as in the story portraits
         int shots;
         const float Room = 0.07f;
+        const float RoadShift = 6f;         // a road's first houses stand a few metres in: a card shows them, not the bare start
         // the location painted behind (null: the red sun), and what the painted backdrop was built for
         Location? place;
+        string placeStage;
         bool hideForeground;
         string builtBackdrop;
 
@@ -91,7 +93,7 @@ namespace Kage
             existing.owner = ownerRoot;
             existing.stageW = w; existing.stageH = h;
             existing.resting = false;
-            existing.place = location;
+            (existing.place, existing.placeStage) = (location, stageId);
             existing.hideForeground = true;     // the location's front occluders would cover his feet in a frame this tight
             float s = Mathf.Max(1f, def.bodyScale);
             float minHalf = HalfHeight * s;
@@ -105,17 +107,17 @@ namespace Kage
         }
 
         /// <summary>
-        /// <paramref name="location"/> as its stage shows it (<see cref="LocationBackdrop"/>: the same painter, layers and weather), framed like
+        /// <paramref name="location"/> as the stage <paramref name="stageId"/> shows it (<see cref="StageBackdrop"/>: the same painter, layers and weather), framed like
         /// the fight camera frames the floor, drawn for a box of <paramref name="w"/> x <paramref name="h"/> stage px while
         /// <paramref name="ownerRoot"/> is on show. Nobody stands in it.
         /// </summary>
-        public static ProfileKage EnsurePlace(ref ProfileKage existing, Transform parent, RectTransform ownerRoot, Location location, float w, float h)
+        public static ProfileKage EnsurePlace(ref ProfileKage existing, Transform parent, RectTransform ownerRoot, Location location, string stageId, float w, float h)
         {
             if (existing == null) existing = Create(parent, "PlacePortrait", PlaceStudioX);
             existing.owner = ownerRoot;
             existing.stageW = w; existing.stageH = h;
             existing.resting = false;
-            existing.place = location;
+            (existing.place, existing.placeStage) = (location, stageId);
             existing.hideForeground = false;
             // the fight camera's framing (CameraRig: centre at 0.64 of the size above the floor), wide enough for about 8 m of the road
             float aspect = Mathf.Max(0.3f, w / Mathf.Max(1f, h));
@@ -201,7 +203,7 @@ namespace Kage
             else PaintBackdrop();
         }
 
-        string BackdropSignature => (place.HasValue ? place.Value.ToString() : "sun") + "|" + halfHeight + "|" + centreY + "|" + cam.aspect + "|" + hideForeground;
+        string BackdropSignature => (place.HasValue ? place.Value + ":" + placeStage : "sun") + "|" + halfHeight + "|" + centreY + "|" + cam.aspect + "|" + hideForeground;
 
         void PaintBackdrop()
         {
@@ -236,7 +238,7 @@ namespace Kage
             var holder = new GameObject("PlaceBackdrop");
             holder.transform.position = Vector3.zero;
             float half = BackdropCanvas.ViewHalf;
-            var top = LocationBackdrop.Build(holder.transform, null, location, -half, half);
+            var top = StageBackdrop.Build(holder.transform, null, placeStage, location, -half, half, RoadShift);
             foreach (Transform layer in top)
             {
                 int cut = layer.name.IndexOf('_');

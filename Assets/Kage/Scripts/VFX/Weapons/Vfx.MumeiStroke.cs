@@ -40,7 +40,7 @@ namespace Kage
             {
                 Clip = clip;
                 _facing = facing < 0f ? -1f : 1f;
-                _thrust = !limb && clip.attackType == "thrust";
+                _thrust = !limb && clip.TypeAt(strike) == "thrust";
                 _seed = seed;
                 _laid = 0;
                 _side = 0f;

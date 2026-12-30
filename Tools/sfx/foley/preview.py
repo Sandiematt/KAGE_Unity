@@ -252,12 +252,72 @@ def rage_arts(kill=False):
         (267, "slam"), (267, "pillar", .82), (293, "sunset", .65), *([(267, "eclipse", .72)] if kill else [])])
 
 
+def akari():
+    """Dry stereo proof. Nominal mix levels, no runtime jitter or stage bed."""
+    def ring(ms, key, gain, pan=.15, pitch=1):
+        spot(ms, "boss_akari_" + key, pan, gain, pitch, ROOT / "Boss")
+
+    # Tell palette, then a clean miss and four progressively heavier contacts.
+    for i, key in enumerate(("tell_gold_01", "tell_crimson_01", "purple_plant_01")):
+        ring(150 + i * 520, key, .72 * (.64 if i < 2 else 1))
+    ring(1880, "tell_gold_02", .46)
+    spot(1997, "swing_fist_light_01", .15, .45)
+    ring(2030, "wrist_01", .48)
+    frozen = 0
+    for i, (frame, tell, stop) in enumerate(((13, 3, 4), (23, 16, 4), (34, 26, 6), (47, 37, 9))):
+        ms = 2600 + (frame / 1.12 + frozen) * 1000 / 60
+        ring(ms - (frame - tell) * 1000 / 67.2, f"tell_gold_0{i%2+1}", .46)
+        spot(ms - (67 if i == 3 else 33), "swing_fist_" + ("heavy_01" if i == 3 else f"light_0{i+1}"), .15, .45)
+        ring(ms, ("wrist_02", "wrist_03", "ring_whip_01", "ring_whip_02")[i], .48)
+        spot(ms, "unarmed_punch_" + ("heavy_01" if i == 3 else f"hit_0{i+1}"), .06, .71)
+        force = (stop - 4) / 6
+        ring(ms, "ring_clang_" + ("heavy_01" if i == 3 else f"mid_0{i+1}"), .8 * (.72 + .22*force), .06, 1-.07*force)
+        frozen += stop
+
+    # Returning orbit crosses the arena. Repeat the heavy hit in the mask with a darker decay.
+    ring(4380, "ring_hold", .8)
+    ring(4940, "ring_burst_01", .8)
+    ring(4940, "ring_tail_01", .38 * .67, pitch=.91)
+    ring(5840, "ring_whip_03", .40, .26)
+    ring(6240, "ring_clang_light_01", .8, -.26)
+    ring(6490, "ring_whip_01", .48, -.24)
+    ring(6840, "ring_return_01", .41, .21)
+    ring(7430, "purple_plant_02", .72, -.18)
+    ring(7940, "purple_close_01", .8, -.18)
+    ring(8020, "blade_catch_01", 1, -.08)
+    ring(8740, "heart_gather", .8)
+    ring(9470, "ring_clang_light_02", .8)
+    ring(9680, "ring_burst_02", .8)
+    ring(9680, "ring_tail_02", .38, pitch=.82)
+    ring(10620, "tell_crimson_02", .46)
+    ring(10930, "ring_clang_heavy_02", .75, -.12, .93)
+    ring(10930, "ring_tail_03", .36, -.12, .82)
+    ring(11700, "ring_hold", .8)
+    # Uninterrupted Tenfold Judgment, including the safe floor and last gather.
+    for i, frame in enumerate((0, 28, 54, 78, 90, 112, 123, 134, 154, 188)):
+        ms = 12500 + frame * 1000 / 60
+        ring(ms - 300, f"tell_gold_0{i%2+1}", .72 * .64 * .68, .18 - .04*i)
+        if i < 9:
+            ring(ms, "requiem_bell", .8, -.04, .9 + .045*i)
+        else:
+            ring(ms, "requiem_last", .8, -.04)
+    ring(12500 + 110 * 1000 / 60, "ivory_floor", .72, -.16)
+    ring(15100, "heart_gather", .8)
+    ring(16200, "ring_step_01", .48)
+
+
 parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--akari", action="store_true", help="Render Akari's rings and Tenfold Judgment")
 parser.add_argument("--rage-arts", action="store_true", help="One 60 Hz reel per rage art")
 parser.add_argument("--kill", action="store_true", help="Render the knock-out versions of the rage arts")
 parser.add_argument("--raikon", action="store_true", help="Render just Raikon's tells and phase progression")
 parser.add_argument("--before", type=Path, help="Prepend the original pass using a pre-edit Boss folder")
 args = parser.parse_args()
+if args.akari:
+    mix = np.zeros((RATE * 18, 2))
+    akari()
+    finish("Akari.wav")
+    raise SystemExit
 if args.rage_arts or args.kill:
     rage_arts(args.kill)
     raise SystemExit

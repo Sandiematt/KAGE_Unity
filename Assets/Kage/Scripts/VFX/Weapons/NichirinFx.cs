@@ -96,7 +96,7 @@ namespace Kage
             if (clip == null || clip.id != move.id || clip.strikes == null) return;
             foreach (int strike in clip.strikes)
             {
-                int at = Mathf.RoundToInt(strike * move.total / (float)clip.frameCount);
+                int at = Mathf.RoundToInt(move.Shown(strike, clip.frameCount));
                 bool limb = clip.Unarmed || clip.ByLimb(strike);
                 var stroke = Next();
                 stroke.Begin(Kage, move, limb ? Vfx.NichirinStroke.Kind.Limb : Vfx.NichirinStroke.Turns(Kage, move, at, at + 6, true) ? Vfx.NichirinStroke.Kind.Arc

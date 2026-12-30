@@ -54,6 +54,7 @@ namespace Kage
         {
             if (m == null) return;
             m = FinisherInstead(m) ?? m;         // a nearly beaten mini-boss or sub-boss in reach: the knockout finisher (Fighter.Finisher.cs)
+            m = ExecutionFromHere(m);            // one that waited for him to land warps from where he stands now (Fighter.ChainExecution.cs)
             EndFxMove(state == FState.Attack ? m : null);        // his weapon's effects let go of the move before (Fighter.Weapon.cs)
             _legendaryChainEnd = LegendaryArmed && state == FState.Attack &&
                 ((moves is NichirinMoves sun && move == sun.reverse && m == sun.wheel) ||
@@ -99,6 +100,7 @@ namespace Kage
             int f = moveFrame;
             if (_moveTicks == 1) BeginFxMove(m);                  // the first sign of it on his weapon (Fighter.Weapon.cs)
             if (BraceStep(m)) return;                             // a rush onto a braced spear sets off the thrust (SAN-106)
+            if (ExecutionStep(m, inp, fwd)) return;               // a chained execution: on to the next mini-boss, or out by a guard or a dash (Fighter.ChainExecution.cs)
 
             if (TryLink(m)) return;
 

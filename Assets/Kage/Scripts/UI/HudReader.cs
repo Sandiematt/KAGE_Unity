@@ -100,7 +100,8 @@ namespace Kage
 
         /// <summary>Kage is under Akari's Tenfold Judgment: its name stands on the screen.</summary>
         public static bool UnderRequiem(Fighter kage) =>
-            kage != null && kage.health > 0f && kage.opponent is { isActiveAndEnabled: true, CastingRequiem: true };
+            // by Unity's own null: a road takes a beaten foe away between two steps of the fight, and he may still have it for his opponent on that frame
+            kage != null && kage.health > 0f && kage.opponent != null && kage.opponent.isActiveAndEnabled && kage.opponent.CastingRequiem;
 
         /// <summary>
         /// The point over <paramref name="speaker"/>'s head that a fight line's popup points at (SAN-140): above the head bone;

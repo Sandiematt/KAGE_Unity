@@ -353,8 +353,17 @@ namespace Kage
             if (pinned) { if (_ragdoll != null) { _ragdoll.Restore(); _ragdoll = null; } }
             else if (FallingPhysically) _ragdoll.Release(impulse, info.contact);     // a fall becomes the free KO ragdoll
             else _ragdoll = Ragdoll2D.Activate(rig, impulse, info.contact);
-            GameFeel.SlowMo(0.25f, 0.9f);
-            if (PresentsCombat)
+            if (!info.chained) GameFeel.SlowMo(0.25f, 0.9f);
+            if (PresentsCombat && info.chained)
+            {
+                // the streak goes on: its weight is the blow's own hit-stop, and nothing slows or darkens the next kill
+                var t = Tuning.Get<ChainExecutionTuning>();
+                GameFeel.Shake(t.lethalShake);
+                GameFeel.Punch(t.lethalPunch);
+                GameFeel.Kick(impulse, 0.12f);
+                CombatAudio?.Play("combat_ko", SfxKind.KO, .55f, 1.12f);
+            }
+            else if (PresentsCombat)
             {
                 if (info.attacker == null || info.attacker.Art is not { QuietKnockOut: true })
                     Vfx.I?.KoBurst(info.contact, fxMain, info.attacker != null ? info.attacker.fxMain : fxMain);

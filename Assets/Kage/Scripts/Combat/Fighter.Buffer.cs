@@ -27,6 +27,7 @@ namespace Kage
 
         void Buffer(Btn button, FrameInput inp)
         {
+            if (ExecutionTakes(button, inp)) return;        // in a chained execution it asks for the next link (Fighter.ChainExecution.cs)
             var t = FairT;
             if (!t.queueInputs) _presses.Clear();
             else if (_presses.Count >= Mathf.Max(1, t.queueSize)) return;

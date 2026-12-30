@@ -11,7 +11,7 @@ namespace Kage
         public const string RequiemBellKey = "boss_akari_requiem_bell";
         public const string RequiemLastBellKey = "boss_akari_requiem_last";
 
-        static int _requiemBeat;
+        public const string TailKey = "boss_akari_ring_tail";
 
         /// <summary>Pitch for zero-based beat <paramref name="beat"/> of Tenfold Judgment (0..8).</summary>
         public static float RequiemPitch(int beat) => 0.90f + 0.045f * Mathf.Clamp(beat, 0, 8);
@@ -25,18 +25,11 @@ namespace Kage
             Sounds[Cue(RingCue.Tell, RingTone.Purple)] = "boss_akari_purple_plant";
 
             // Strikes, snaps, flights and returns.
-            Sounds[Cue(RingCue.Strike, RingTone.Gold)] = "boss_akari_ring_clang_mid";
-            Sounds[Cue(RingCue.Strike, RingTone.Crimson)] = "boss_akari_ring_clang_heavy";
-            Sounds[Cue(RingCue.Strike, RingTone.Pink)] = "boss_akari_ring_whip";
-            Sounds[Cue(RingCue.Strike, RingTone.Purple)] = "boss_akari_purple_close";
-
-            Sounds[Cue(RingCue.Snap, RingTone.Gold)] = "boss_akari_ring_clang_light";
-            Sounds[Cue(RingCue.Snap, RingTone.Crimson)] = "boss_akari_ring_clang_heavy";
-            Sounds[Cue(RingCue.Snap, RingTone.Pink)] = "boss_akari_ring_whip";
-            Sounds[Cue(RingCue.Snap, RingTone.Purple)] = "boss_akari_purple_close";
-
             foreach (RingTone tone in System.Enum.GetValues(typeof(RingTone)))
             {
+                // A missed punch has a sleeve and bracelets, never the confirmed hit's clang.
+                Sounds[Cue(RingCue.Strike, tone)] = "boss_akari_wrist";
+                Sounds[Cue(RingCue.Snap, tone)] = "boss_akari_ring_whip";
                 Sounds[Cue(RingCue.Flight, tone)] = "boss_akari_ring_whip";
                 Sounds[Cue(RingCue.Turn, tone)] = "boss_akari_ring_clang_light";
                 Sounds[Cue(RingCue.Catch, tone)] = "boss_akari_ring_return";
@@ -76,6 +69,8 @@ namespace Kage
             Sounds[StarRise] = "boss_akari_ring_step";
             Sounds[StarFall] = "boss_akari_ring_burst";
             Sounds[BlitzPass] = "boss_akari_ring_whip";
+            Sounds[Leap] = "boss_akari_wrist";
+            Sounds[Land] = Sounds[Spent] = "boss_akari_ring_step";
             Sounds[OrbitRise] = "boss_akari_ring_hold";
             Sounds[OrbitWave] = "boss_akari_ring_burst";
             Sounds[MaskDim] = "boss_akari_heart_gather";
@@ -85,32 +80,61 @@ namespace Kage
             Sounds[JudgmentHalo] = "boss_akari_ring_hold";
             Sounds[JudgmentWave] = "boss_akari_ring_burst";
             Sounds[BeatMark] = "boss_akari_tell_gold";
+            Sounds[BeatStrike] = RequiemBellKey;
             Sounds[LastGather] = "boss_akari_heart_gather";
             Sounds[LastBell] = RequiemLastBellKey;
             Sounds[Shatter] = "boss_akari_prison_shatter";
 
-            // BeatStrike plays with rising pitch across beats 1..9 instead of a fixed bank entry.
-            EffectCues.Played += OnCuePlayed;
         }
 
-        static void OnCuePlayed(string cueId, Vector2 pos, in CueArgs args)
+        /// <summary>World metres from Kage. Keep warnings intelligible even across the arena.</summary>
+        public static float DistanceGain(float metres, bool warning) =>
+            Mathf.Lerp(1f, warning ? .86f : .48f, Mathf.InverseLerp(1.5f, 9f, metres));
+
+        /// <summary>Dry in the duel. The orbit and the mask bring out a second, darker resonance.</summary>
+        public static float TailGain(int phase, float force) =>
+            Mathf.Clamp01(.33f * phase + .34f * force);
+
+        // Runs inside the registered animation/contact cue, so the presentation, mute and
+        // hit-stop rules are identical for picture and sound. No delayed gameplay callbacks.
+        static void PlaySound(string id, Vector2 pos, in CueArgs args, RingCue? moment = null)
         {
-            if (cueId == JudgmentRise || cueId == JudgmentHalo || cueId == Spent || cueId == Shatter)
-            {
-                _requiemBeat = 0;
-                return;
-            }
-            if (cueId != BeatStrike || args.muteSound || !Application.isPlaying || Vfx.I == null) return;
-            if (args.owner != null && !args.owner.PresentsCombat) return;
-            var audio = args.owner != null ? args.owner.CombatAudio : KageGame.I?.Audio;
+            if (args.muteSound || !KageAudio.SfxOn || !Sounds.TryGetValue(id, out string key)) return;
+            var owner = args.owner;
+            var audio = owner != null ? owner.CombatAudio : KageGame.I?.Audio;
             if (audio == null) return;
-            int beat = AkariDirector.Peek(args.owner) is { } dir && dir.BeatNow >= 0 ? dir.BeatNow : _requiemBeat++;
+            // Judgment spawns a stationary ring on BeatMark. Only the mark sounds until the toll.
+            bool judgment = AkariFight.InRequiem(owner);
+            if (judgment && moment == RingCue.Flight) return;
+
+            var w = args.window;
+            bool heavy = w != null && (w.heavy || w.knockdown || w.launch);
+            if (moment == RingCue.Hit && heavy && !judgment) key = "boss_akari_ring_clang_heavy";
+            var bus = AudioMix.CategoryOf(key);
+            bool warning = bus == SfxCategory.Tell || id == BeatStrike || id == LastBell;
+            var foe = owner != null ? owner.opponent : null;
+            float distance = foe == null ? 0f : Vector2.Distance(pos, foe.Pos + Vector2.up);
+            float gain = DistanceGain(distance, warning);
             var cam = Camera.main;
             float pan = cam == null ? 0f : KageAudio.Pan(cam.WorldToViewportPoint(pos).x);
-            if (beat < 9)
-                audio.PlayKeyIn(RequiemBellKey, SfxCategory.Hud, 1f, RequiemPitch(beat), pan);
-            else
-                audio.PlayKeyIn(RequiemLastBellKey, SfxCategory.Hud, 1f, 1f, pan);
+            int phase = AkariFight.PhaseOf(owner);
+            float pitch = id == BeatStrike ? RequiemPitch(BeatOf(args)) : 1f;
+            float force = Mathf.InverseLerp(4f, 10f, w?.hitstop ?? 4);
+            bool contact = moment == RingCue.Hit;
+            if (contact)
+            {
+                // Leave space for the underlying combat hit and for each judgment bell.
+                gain *= judgment ? .42f : Mathf.Lerp(.72f, .94f, force);
+                pitch -= .07f * force;
+            }
+            if (moment == RingCue.Strike) gain *= Mathf.Lerp(1f, .32f, phase * .5f);
+            if (id == BeatMark) gain *= .68f;
+            audio.PlayKeyIn(key, bus, gain, pitch, pan);
+
+            if (judgment || (!contact && bus != SfxCategory.RingImpact)) return;
+            float tail = TailGain(phase, contact ? force : 1f);
+            if (tail > 0f)
+                audio.PlayKeyIn(TailKey, SfxCategory.RingTail, gain * tail, 1f - .09f * phase, pan);
         }
     }
 }

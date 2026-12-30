@@ -135,7 +135,7 @@ namespace Kage
             var w = move.hits.Count > 0 ? move.hits[Mathf.Min(which, move.hits.Count - 1)] : null;
             bool heavy = finisher ? which == clip.strikes.Length - 1 : Heavy(w), limb = clip.Unarmed || clip.ByLimb(strike) || (w != null && !w.sword);
             var kind = limb ? (Boot(clip, strike) ? Vfx.KagetsuKind.Kick : Vfx.KagetsuKind.Fist)
-                : clip.attackType == "thrust" ? Vfx.KagetsuKind.Thrust
+                : clip.TypeAt(strike) == "thrust" ? Vfx.KagetsuKind.Thrust
                 : w != null && w.launch ? Vfx.KagetsuKind.Rise : Vfx.KagetsuKind.Cut;
             return new Vfx.KagetsuStroke(clip, strike, kind, heavy, Kage.Sprites.Scale, Seed);
         }

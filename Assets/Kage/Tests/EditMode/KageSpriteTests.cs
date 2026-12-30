@@ -143,6 +143,9 @@ namespace Kage.Tests
             [Finishers.BreakingWave] = Finishers.BreakingWave, [Finishers.RisingReed] = Finishers.RisingReed,
             [Finishers.IronGate] = Finishers.IronGate, [Finishers.TurningSky] = Finishers.TurningSky,
             [Finishers.Thunderclap] = Finishers.Thunderclap, [Finishers.Hailfall] = Finishers.Hailfall, [Finishers.BrokenGate] = Finishers.BrokenGate,
+            // and the kills of a chained execution, the katana's and the bare hands' (Finishers.Chain.cs)
+            [Finishers.PassingMoon] = Finishers.PassingMoon, [Finishers.StillHeart] = Finishers.StillHeart, [Finishers.CrossedRain] = Finishers.CrossedRain, [Finishers.ReedCutter] = Finishers.ReedCutter,
+            [Finishers.BrokenReed] = Finishers.BrokenReed, [Finishers.KneeGate] = Finishers.KneeGate, [Finishers.HeelGate] = Finishers.HeelGate, [Finishers.IronCross] = Finishers.IronCross,
         };
 
         /// <summary>Every move he can do with what is in his hand: the move set's, his style's iai counter and the kunai, which no set holds.</summary>
@@ -190,7 +193,7 @@ namespace Kage.Tests
         public void HisClips_AreTheGamesSet_AndEachAttackShowsOnAMove()
         {
             var set = SpriteRoster.Get(KageCharacter.Id);
-            Assert.AreEqual(28 + 14 + 5 + 13 + 4 + 3, set.Clips.Count, "the original clips plus four mixed knockout finishers and three quick ones");
+            Assert.AreEqual(28 + 14 + 5 + 13 + 4 + 3 + 8, set.Clips.Count, "the original clips plus four mixed knockout finishers, three quick ones and eight kills of a chain");
             Assert.AreEqual("Assets/Kage/Art/Sprites/KageCombat/kage_combat_anims.json", UnityEditor.AssetDatabase.GetAssetPath(set.timing));
             CollectionAssert.IsEmpty(set.Clips.Keys.Where(SpriteClips.IsAttack).Except(ClipOf.Values), "attacks no move shows");
         }

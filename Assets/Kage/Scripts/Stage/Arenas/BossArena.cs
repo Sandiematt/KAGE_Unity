@@ -38,14 +38,7 @@ namespace Kage
             var st = GameRules.Stage(stageId);
             if (st == null || st.Kind == "stretch" || !Screenplay.TryLocationOf(stageId, out var location)) return false;
             ArenaBuilder.BuildPhysics(root);
-            if (location == Location.CityOfEchoes && st.Enemy == Akari.Id)
-            {
-                AkariCourt.Build(root, cam);
-                return true;
-            }
-            if (location == Location.CityOfEchoes && st.Kind == "subboss" &&
-                SpringBackdrop.TryBuild(root, cam, stageId, -ArenaHalf, ArenaHalf)) return true;
-            LocationBackdrop.Build(root, cam, location, -ArenaHalf, ArenaHalf);
+            StageBackdrop.Build(root, cam, stageId, location, -ArenaHalf, ArenaHalf);
             return true;
         }
     }

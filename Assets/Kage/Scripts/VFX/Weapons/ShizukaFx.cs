@@ -98,6 +98,7 @@ namespace Kage
         // =====================================================================================
         public override bool OwnStroke(MoveDef move) => true;               // the brush is loud: every blow with this sword at his side is a line
         public override bool OwnFinisherStroke(string finisherId) => true;
+        public override bool SwingsExecutions => true;
 
         public override void Unequip()
         {
