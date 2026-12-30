@@ -99,6 +99,8 @@ namespace Kage
         public Color Accent = new Color(0.784f, 0.137f, 0.184f);
         /// <summary>Where each later phase opens, as a health fraction (the dividers on the track).</summary>
         public float[] Marks = new float[0];
+        /// <summary>Where a phase holds a last stand back (<see cref="PhaseDef.lastStand"/>), as a health fraction: a small mark, and no phase.</summary>
+        public float[] LastStands = new float[0];
         /// <summary>The phases' names, in order (the JS phase names).</summary>
         public string[] PhaseNames = new string[0];
         public int PhaseCount => PhaseNames != null && PhaseNames.Length > 0 ? PhaseNames.Length : Marks.Length + 1;

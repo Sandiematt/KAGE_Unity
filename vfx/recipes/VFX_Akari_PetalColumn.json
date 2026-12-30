@@ -1,0 +1,720 @@
+{
+  "id": "VFX_Akari_PetalColumn",
+  "name": "Petal Storm",
+  "category": "element",
+  "element": "wind",
+  "duration": 1.15,
+  "loop": false,
+  "attach": "ground",
+  "peak": 0.05,
+  "impact": 0,
+  "light": [
+    1,
+    0.85,
+    0.6
+  ],
+  "seed": 1729,
+  "layers": [
+    {
+      "name": "Body",
+      "renderer": "None",
+      "life": 46,
+      "bind": {
+        "scale": [
+          "@In0",
+          "@In0",
+          "@In0"
+        ]
+      },
+      "children": [
+        {
+          "name": "Ink bed",
+          "renderer": "Ring",
+          "color": [
+            46,
+            15,
+            34,
+            255
+          ],
+          "life": 46,
+          "delay": 0,
+          "blend": "Blend",
+          "billboard": "Fixed",
+          "rotation": [
+            -90,
+            0,
+            0
+          ],
+          "ring": {
+            "vertices": 64,
+            "outer": [
+              0.9752000000000001,
+              0
+            ],
+            "inner": [
+              0.8152,
+              0
+            ],
+            "outer_color": [
+              46,
+              15,
+              34,
+              255
+            ],
+            "center_color": [
+              46,
+              15,
+              34,
+              255
+            ],
+            "inner_color": [
+              46,
+              15,
+              34,
+              255
+            ],
+            "angle_start": 0,
+            "angle_end": [
+              0,
+              360
+            ],
+            "angle_easing": "EaseOutCubic"
+          },
+          "fade_in": 0,
+          "fade_out": 3,
+          "position": [
+            0,
+            0.03,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Bed",
+          "renderer": "Ring",
+          "color": [
+            200,
+            35,
+            63,
+            255
+          ],
+          "life": 44,
+          "delay": 1,
+          "blend": "Blend",
+          "billboard": "Fixed",
+          "rotation": [
+            -90,
+            0,
+            0
+          ],
+          "ring": {
+            "vertices": 64,
+            "outer": [
+              0.9384,
+              0
+            ],
+            "inner": [
+              0.8684000000000001,
+              0
+            ],
+            "outer_color": [
+              200,
+              35,
+              63,
+              255
+            ],
+            "center_color": [
+              200,
+              35,
+              63,
+              255
+            ],
+            "inner_color": [
+              200,
+              35,
+              63,
+              255
+            ],
+            "angle_start": 180,
+            "angle_end": [
+              180,
+              540
+            ],
+            "angle_easing": "EaseOutCubic"
+          },
+          "fade_in": 0,
+          "fade_out": 3,
+          "position": [
+            0,
+            0.04,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Thrown crown",
+      "renderer": "Model",
+      "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_PetalCrown.efkmodel",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 12,
+      "blend": "Blend",
+      "culling": "Front",
+      "fade_in": 0,
+      "fade_out": 0,
+      "scale_start": [
+        0.41400000000000003,
+        1.15,
+        0.41400000000000003
+      ],
+      "scale_end": [
+        0.7728,
+        0.3,
+        0.7728
+      ],
+      "easing": "EaseOutCubic",
+      "position": [
+        0,
+        0.02,
+        0
+      ],
+      "spin": [
+        0,
+        5,
+        0
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Body",
+      "renderer": "None",
+      "life": 45,
+      "bind": {
+        "scale": [
+          "@In0",
+          "@In0",
+          "@In0"
+        ]
+      },
+      "children": [
+        {
+          "name": "First coil",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_SilkCoil.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": 24,
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 0,
+          "alpha_texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Dot01.png",
+          "alpha_wrap": "Clamp",
+          "alpha_scroll": [
+            -0.05708333333333334,
+            0
+          ],
+          "cutoff": 0.9,
+          "delay": 1,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0.04,
+            0
+          ],
+          "scale_start": [
+            0.8464,
+            1.8800000000000001,
+            0.8464
+          ],
+          "scale_end": [
+            0.6072000000000001,
+            2.35,
+            0.6072000000000001
+          ],
+          "spin": [
+            0,
+            11,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Second coil",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_SilkCoil.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": 26,
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 0,
+          "alpha_texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Dot01.png",
+          "alpha_wrap": "Clamp",
+          "alpha_scroll": [
+            -0.0526923076923077,
+            0
+          ],
+          "cutoff": 0.9,
+          "delay": 4,
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "position": [
+            0,
+            0.04,
+            0
+          ],
+          "scale_start": [
+            0.552,
+            1.8800000000000001,
+            0.552
+          ],
+          "scale_end": [
+            0.8280000000000001,
+            2.35,
+            0.8280000000000001
+          ],
+          "spin": [
+            0,
+            13,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Third coil",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_SilkCoil.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": 28,
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 0,
+          "alpha_texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Dot01.png",
+          "alpha_wrap": "Clamp",
+          "alpha_scroll": [
+            -0.04892857142857143,
+            0
+          ],
+          "cutoff": 0.9,
+          "delay": 17,
+          "rotation": [
+            0,
+            137,
+            0
+          ],
+          "position": [
+            0,
+            0.04,
+            0
+          ],
+          "scale_start": [
+            0.8280000000000001,
+            1.8800000000000001,
+            0.8280000000000001
+          ],
+          "scale_end": [
+            0.644,
+            2.35,
+            0.644
+          ],
+          "spin": [
+            0,
+            10,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Whirl",
+      "renderer": "None",
+      "life": 52,
+      "delay": 3,
+      "spin": [
+        0,
+        9,
+        0
+      ],
+      "children": [
+        {
+          "name": "Climbing petals",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_PetalRose.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": [
+            24,
+            32
+          ],
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 4,
+          "count": 12,
+          "size": [
+            0.16,
+            0.27
+          ],
+          "rotation": [
+            [
+              -180,
+              180
+            ],
+            [
+              -180,
+              180
+            ],
+            [
+              -180,
+              180
+            ]
+          ],
+          "spin": [
+            [
+              -9,
+              9
+            ],
+            [
+              -14,
+              14
+            ],
+            [
+              -6,
+              6
+            ]
+          ],
+          "interval": 2.2,
+          "spawn": {
+            "shape": "Circle",
+            "radius": [
+              0.41400000000000003,
+              0.8280000000000001
+            ],
+            "rotate": false
+          },
+          "travel": {
+            "end": [
+              0,
+              [
+                1.4,
+                2.35
+              ],
+              0
+            ],
+            "easing": "EaseOutQuadratic"
+          },
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Dark petals",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_PetalCrimson.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": [
+            22,
+            30
+          ],
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 4,
+          "count": 6,
+          "size": [
+            0.15,
+            0.24
+          ],
+          "rotation": [
+            [
+              -180,
+              180
+            ],
+            [
+              -180,
+              180
+            ],
+            [
+              -180,
+              180
+            ]
+          ],
+          "spin": [
+            [
+              -9,
+              9
+            ],
+            [
+              -14,
+              14
+            ],
+            [
+              -6,
+              6
+            ]
+          ],
+          "delay": 2,
+          "interval": 4,
+          "spawn": {
+            "shape": "Circle",
+            "radius": [
+              0.23,
+              0.7360000000000001
+            ],
+            "rotate": false
+          },
+          "travel": {
+            "end": [
+              0,
+              [
+                1.1,
+                2.2325
+              ],
+              0
+            ],
+            "easing": "EaseOutQuadratic"
+          },
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Riser",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Streak01.png",
+      "color": [
+        255,
+        217,
+        226,
+        255
+      ],
+      "life": 8,
+      "delay": 2,
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "position": [
+        0,
+        1.1,
+        0
+      ],
+      "scale_start": [
+        0.9,
+        0.9,
+        1
+      ],
+      "scale_end": [
+        3.0,
+        0.12,
+        1
+      ],
+      "easing": "EaseOutQuartic",
+      "fade_in": 0,
+      "fade_out": 3,
+      "emissive": 1.7,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Burst",
+      "renderer": "Model",
+      "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_Star.efkmodel",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 5,
+      "blend": "Blend",
+      "culling": "Front",
+      "fade_in": 0,
+      "fade_out": 0,
+      "delay": 2,
+      "billboard": "RotatedBillboard",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale_start": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "scale_curve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          48,
+          0.9
+        ],
+        [
+          100,
+          0.08
+        ]
+      ],
+      "emissive": 1.18,
+      "position": [
+        0,
+        0.4,
+        0.2
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Let go",
+      "renderer": "Model",
+      "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_PetalRose.efkmodel",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": [
+        24,
+        32
+      ],
+      "blend": "Blend",
+      "culling": "Front",
+      "fade_in": 0,
+      "fade_out": 4,
+      "count": 9,
+      "size": [
+        0.16,
+        0.27
+      ],
+      "rotation": [
+        [
+          -180,
+          180
+        ],
+        [
+          -180,
+          180
+        ],
+        [
+          -180,
+          180
+        ]
+      ],
+      "spin": [
+        [
+          -9,
+          9
+        ],
+        [
+          -14,
+          14
+        ],
+        [
+          -6,
+          6
+        ]
+      ],
+      "delay": 32,
+      "interval": 0.6,
+      "spawn": {
+        "shape": "Circle",
+        "radius": [
+          0.2,
+          0.6
+        ],
+        "rotate": false
+      },
+      "travel": {
+        "start": [
+          0,
+          [
+            1.2,
+            2.3
+          ],
+          0
+        ],
+        "end": [
+          [
+            -0.82,
+            0.82
+          ],
+          [
+            0.9,
+            2.3
+          ],
+          [
+            -0.5,
+            0.5
+          ]
+        ],
+        "easing": "EaseOutCubic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.0026,
+            0
+          ]
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    }
+  ],
+  "design": "A flower is thrown up from the deck, silk with a dark back climbs round an open middle with petals between it, and at the end the petals are let go.",
+  "delivery": {
+    "kind": "targeted"
+  },
+  "inputs": [
+    1,
+    0,
+    0,
+    0
+  ]
+}

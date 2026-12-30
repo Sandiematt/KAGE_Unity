@@ -12,7 +12,7 @@ namespace Kage.Rules
         SubBoss,
         /// <summary>The Act I boss stage (Raikon): the same, in the boss's own arena.</summary>
         Boss,
-        /// <summary>The Interlude spar (SAN-158): one round on a clock with no knock-out and no boss bar, young Kage against Young Rem.</summary>
+        /// <summary>The Interlude spar (SAN-158): one round with no clock, no knock-out and no boss bar, young Kage against Young Rem.</summary>
         Spar,
     }
 

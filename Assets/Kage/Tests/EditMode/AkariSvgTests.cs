@@ -137,54 +137,6 @@ namespace Kage.Tests
             Vector2.Angle(rs[side + "_guard0"].transform.TransformVector(Vector3.right), rs[side + "_guard1"].transform.TransformVector(Vector3.right));
 
         [Test]
-        public void BothFansStayInTheirFistsOffTheFloorAndSnapOpenOnTheirCutsThroughTheWaltz()
-        {
-            var root = new GameObject("Akari waltz");
-            try
-            {
-                var fighter = root.AddComponent<Fighter>();
-                var visual = new GameObject("Visual");
-                visual.transform.SetParent(root.transform, false);
-                var rig = visual.AddComponent<FighterRig>();
-                rig.Build(Definition(), 0);
-                var rs = rig.Renderers.ToDictionary(r => r.name);
-                AkariAbilities.Register();
-                var move = AkariAbilities.PetalWaltzMove;
-                fighter.move = move;
-                fighter.state = FState.Attack;
-                var start = PoseLib.Stance();
-                var pose = new Pose();
-                var paint = rs["torso"].transform.parent.parent;
-                float gathered = 999f, flung = 0f, closing = 0f;
-                for (int i = 0; i <= move.total + 20; i++)
-                {
-                    if (i == move.total) fighter.state = FState.Idle;
-                    fighter.moveFrame = Mathf.Min(i, move.total);
-                    if (i < move.total) { move.Evaluate(rig.def, i, start, pose); rig.Apply(pose); }
-                    else rig.Apply(PoseLib.Stance());
-                    rig.Secondary(1f / 60f, Vector2.zero);
-                    foreach (bool near in new[] { false, true })
-                    {
-                        string side = near ? AkariFans.Near : AkariFans.Far;
-                        var fist = rs[near ? "fist" : "fist_far"].transform;
-                        Assert.Less(Vector2.Distance(fist.position, rs[side + "_pivot"].transform.position), .08f, $"{side} pivot in its fist at {i}");
-                        foreach (var r in rs.Values.Where(r => r.name.StartsWith(side + "_") && !r.name.Contains("ribbon") && !r.name.Contains("tassel")))
-                            Assert.That(Bottom(r), Is.GreaterThanOrEqualTo(rig.groundY - .003f), $"{r.name} below the floor at {i}");
-                    }
-                    Assert.That(paint.localScale.x, Is.EqualTo(1f).Within(.0001f), $"side profile at frame {i}");
-                    if (i == 9) gathered = Mathf.Max(Spread(rs, "fanN"), Spread(rs, "fanF"));
-                    if (i == 19) flung = Spread(rs, "fanN");
-                    if (i == 49) closing = Mathf.Min(Spread(rs, "fanN"), Spread(rs, "fanF"));
-                }
-                Assert.Less(gathered, 75f, "both fans gathered shut in the wind-up");
-                Assert.Greater(flung, 115f, "lead fan open on the horizontal cut");
-                Assert.Greater(closing, 115f, "both fans open on the closing cut");
-                Assert.That(paint.localScale.x, Is.EqualTo(1f).Within(1e-4f), "and faces front again after it");
-            }
-            finally { Object.DestroyImmediate(root); }
-        }
-
-        [Test]
         public void RunContactsAndTheFirstLandingFramePlantThePaintedSole()
         {
             var root = new GameObject("Akari foot contacts");

@@ -91,7 +91,6 @@ namespace Kage
             at = default;
             if (kage == null || !kage.HasRageArt || kage.meter < 100f || kage.health <= 0f || !kage.Grounded || kage.state is FState.Hitstun or
                 FState.Launched or FState.Down or FState.Thrown or FState.KO or FState.Ultimate or FState.Intro or FState.Victory) return false;
-            if (PetalRainFrame(kage) >= 0) return false;            // the rain takes the press
             var foe = kage.opponent;
             if (foe == null || !foe.isActiveAndEnabled || foe.health <= 0f || foe.Pinned || foe.state == FState.KO) return false;
             if (foe.Tier is not (CombatTier.Sub or CombatTier.Boss) || foe.WouldTurnAside(kage)) return false;
@@ -99,12 +98,9 @@ namespace Kage
             return true;
         }
 
-        public static int PetalRainFrame(Fighter kage)
-        {
-            if (kage == null || kage.health <= 0f) return -1;
-            var caster = kage.opponent;
-            return caster != null && caster.isActiveAndEnabled && caster.CastingPetalRain ? caster.moveFrame : -1;
-        }
+        /// <summary>Kage is under Akari's Tenfold Judgment: its name stands on the screen.</summary>
+        public static bool UnderRequiem(Fighter kage) =>
+            kage != null && kage.health > 0f && kage.opponent is { isActiveAndEnabled: true, CastingRequiem: true };
 
         /// <summary>
         /// The point over <paramref name="speaker"/>'s head that a fight line's popup points at (SAN-140): above the head bone;
@@ -125,12 +121,15 @@ namespace Kage
             var info = new HudBossInfo { Id = boss != null ? boss.FighterId : def.id, Name = def.name, Title = def.title };
             info.PhaseNames = new string[def.Count];
             var marks = new List<float>();
+            var stands = new List<float>();
             for (int i = 0; i < def.Count; i++)
             {
                 info.PhaseNames[i] = def.phases[i].name ?? "";
                 if (i > 0) marks.Add(def.phases[i].at);
+                if (def.phases[i].lastStand != null) stands.Add(def.phases[i].lastStandAt);
             }
             info.Marks = marks.ToArray();
+            info.LastStands = stands.ToArray();
             string art = !string.IsNullOrEmpty(def.artCard) ? def.artCard : PaintedCards.Contains(def.id) ? "boss_" + def.id : null;
             info.ArtId = art;
             var js = Rules.JsTables.Enemy(def.id);

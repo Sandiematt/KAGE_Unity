@@ -149,8 +149,7 @@ namespace Kage.Tests
                 string text = $"f{i + 1} {take.Beat(i)}  {At(m)}  [{effects} fx, {particles} pt]{take.Played(seen, i)}";
                 _stage.Game();
                 sheet.Add(_stage.Shoot(StripWidth, StripHeight), text);
-                _stage.Close();
-                close.Add((_stage.Shoot(StripWidth, StripHeight), "close " + text));
+                close.Add((_stage.ShootClose(StripWidth, StripHeight), "close " + text));
                 seen = i;
                 return ++next < moments.Count;
             });
@@ -314,7 +313,7 @@ namespace Kage.Tests
         /// <list type="bullet">
         /// <item>"caught": Kage strikes a light blow into the stance, and the frames are those of the screen since it was caught: 0 is the catch, 18 in the answer.</item>
         /// <item>"miss": Kage is further off than anything flies, so what is thrown passes and ends by itself. "guard": he guards.</item>
-        /// <item>"left" or "right": the way the foe faces. "close": the camera on him. "phase2": in his second phase, whatever phase the move is from.</item>
+        /// <item>"left" or "right": the way the foe faces. "close": the camera on him. "phase2", "phase3": in that phase, whatever earlier one the move is from.</item>
         /// </list>
         /// parry@3 and block@3 are no moves: Kage's light blow three frames after the foe parried it, or took it on his guard.
         /// </summary>
@@ -323,11 +322,11 @@ namespace Kage.Tests
             var parts = asked.Split(':');
             var at = parts[0].Split('@');
             foreach (string part in parts.Skip(1))
-                if (part is not ("caught" or "miss" or "guard" or "left" or "right" or "close" or "phase2")) throw new ArgumentException($"\"{part}\" is nothing a moment can be asked for");
+                if (part is not ("caught" or "miss" or "guard" or "left" or "right" or "close" or "phase2" or "phase3")) throw new ArgumentException($"\"{part}\" is nothing a moment can be asked for");
             if (at.Length != 2 || !int.TryParse(at[1], out int frame)) throw new ArgumentException("it is a name, an @ and a frame, such as tsugumi.lunge@25");
             float face = parts.Contains("right") ? 1f : -1f;
-            bool second = parts.Contains("phase2");
-            if (second && Phases < 2) throw new ArgumentException($"{_id} has one phase");
+            int asks = parts.Contains("phase3") ? 2 : parts.Contains("phase2") ? 1 : 0;
+            if (asks >= Phases) throw new ArgumentException($"{_id} has {Phases} phases");
             void Keep(string text, bool far = false)
             {
                 if (parts.Contains("close")) _stage.Close(); else if (far) _stage.Flight(); else _stage.Game();
@@ -338,7 +337,7 @@ namespace Kage.Tests
             if (at[0] is "parry" or "block")
             {
                 bool kept = false;
-                bool done = ActTwoGalleryTake.Defends(_stage, second ? 1 : 0, face, at[0] == "parry", i =>
+                bool done = ActTwoGalleryTake.Defends(_stage, asks, face, at[0] == "parry", i =>
                 {
                     if (i < frame) return true;
                     Keep($"{i} frames after Kage's blow met his {(at[0] == "parry" ? "parry" : "guard")}, {Foe.state}");
@@ -352,10 +351,11 @@ namespace Kage.Tests
             var m = _all.FirstOrDefault(a => a.move.id == at[0]) ?? _all.FirstOrDefault(a => GalleryMove.Named(a.move, at[0]));
             if (m == null && _o.several) { Debug.Log($"[Act2 gallery] {asked} is no moment of {_id}"); return; }
             if (m == null) throw new ArgumentException($"no move of {_id}. He has {string.Join(", ", _all.Select(a => a.move.id))}");
-            if (second && m.phase == 0) m = new GalleryMove { move = m.move, phase = 1 };
+            bool later = asks > m.phase;
+            if (later) m = new GalleryMove { move = m.move, phase = asks };
             bool caught = parts.Contains("caught");
             if (caught && !m.Catches) throw new ArgumentException($"{m.move.id} catches nothing. These do: {string.Join(", ", _all.Where(a => a.Catches).Select(a => a.move.id))}");
-            var take = second && m.phase == 1 ? ActTwoGalleryTake.Find(_stage, m) : Take(m);
+            var take = later ? ActTwoGalleryTake.Find(_stage, m) : Take(m);
             if (caught && take.Catch < 0) throw new InvalidOperationException("it caught none of Kage's light blows");
             var against = caught ? Against.Strikes : parts.Contains("guard") ? Against.Guards : parts.Contains("miss") ? Against.Away : Against.Stands;
             int past = 0;
@@ -520,8 +520,7 @@ namespace Kage.Tests
                     string text = $"f{i + 1}  {doing}  [{effects} fx, {particles} pt]{(played == "" ? "" : "  < " + played)}";
                     _stage.Game();
                     sheet.Add(_stage.Shoot(Wide, High), text);
-                    _stage.Close();
-                    close.Add((_stage.Shoot(Wide, High), "close " + text));
+                    close.Add((_stage.ShootClose(Wide, High), "close " + text));
                     seen = i;
                     return ++next < chosen.Count;
                 });

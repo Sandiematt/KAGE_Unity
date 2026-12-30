@@ -8,7 +8,7 @@ namespace Kage
     /// The title screen (JS "Home Screen", wonder.css .hm-*): the key art over the lake, the side menu, the Continue card, the Armory tile, the
     /// four utility diamonds and the Codex button. The painted hero and the wordmark are the JS images; the sky, hills, castle and water are
     /// drawn here from the JS SVG's shapes. It moves like the JS screen: the key art fades in, the brand and the menu rows rise one after another,
-    /// the red moon breathes, clouds drift, the Continue card's hills slide, hovering a row grows its
+    /// the red moon breathes, clouds drift, red cherry petals ride the wind behind and before Kage, the Continue card's hills slide, hovering a row grows its
     /// wedge, a tile lifts. Echo Trials and Boss Rush are out of scope (spec) and left out.
     /// </summary>
     public sealed class TitleScreen : FlowPanel
@@ -108,6 +108,11 @@ namespace Kage
             // Static feathered scene (ui_hero_bg) behind cut-out animated Kage (ui_hero_char): top/side cuts dissolved cleanly, only Kage moves
             var hero = TitleHeroLive.Build(p, "ui_hero_bg", "ui_hero_char", 340, 20, 692, 880);
             if (fresh) UiFx.In(hero, UiAnims.WFade(.9f));
+            // the far petals go into the key art, between its painted scene and Kage
+            var far = Blossom(hero, "PetalsFar", 14f, false);
+            far.anchoredPosition = new Vector2(-hero.anchoredPosition.x, -hero.anchoredPosition.y);
+            var kage = hero.Find("HeroChar");
+            if (kage != null) far.SetSiblingIndex(kage.GetSiblingIndex());
 
             // restrained low atmospheric drift well clear of Kage's head
             UiCloudView.Build(p, "CloudsNear", new[]
@@ -115,8 +120,25 @@ namespace Kage
                 Cloud(560, 520, 95, -20, 0.28f, false), Cloud(650, 640, 110, -70, 0.24f, false),
             }, dark, lit);
 
+            // the near petals, larger and fewer, pass before him but never before his face; the shade below dims those behind the menu
+            Blossom(p, "PetalsNear", 31f, true);
+
             // the dark side behind the menu
             Ui.Grad(p, 0, 0, 620, 900, Ui.A(Ui.Sky3, 0.88f), Color.clear, true, Ui.A(Ui.Sky3, 0.56f));
+        }
+
+        // the home screen's cherry petals: scarlet, a light coral and a deep crimson, to show on the dark ground and on the red moon alike
+        static readonly Color[] Reds = { Ui.Hex("#ff3548"), Ui.Hex("#ff7880"), Ui.Hex("#e01a34") };
+        const int PetalCount = 56, NearEvery = 4;       // a quarter of them are the near ones
+        static readonly Vector3 Face = new Vector3(738f, 318f, 96f);       // Kage's head and eye on the screen
+
+        /// <summary>One depth of the petals over the whole screen.</summary>
+        static RectTransform Blossom(Transform p, string name, float leaf, bool near)
+        {
+            var petals = SakuraSprites.Petals(p, name, 1600, 900, PetalCount, PetalField.Direction.Fall, leaf, leaf * 0.72f, Reds[1], Reds[2], Color.white);
+            var drawn = petals.GetComponentInChildren<SakuraPetals>();
+            if (drawn != null) drawn.Dress(Reds, NearEvery, near, near ? Face : default);
+            return petals;
         }
 
         static CloudBand Cloud(float y, float w, float seconds, float delay, float opacity, bool lit)
@@ -151,7 +173,7 @@ namespace Kage
             UiParts.Make(rt, Nav, key, onSubmit, f => tween.Set(f)).press = 0.97f;
         }
 
-        /// <summary>Play and the Continue card: the next stage's loadout, or the map once every stage is cleared (there is no next stage, only replays).</summary>
+        /// <summary>Play and the Continue card: the next stage's loadout (the brothers' spar has none and begins at once), or the map once every stage is cleared (there is no next stage, only replays) or while Act II is still to be shown opening.</summary>
         void Continue(SaveData save)
         {
             if (GameRules.NextStage(save) != null) C.Continue(); else C.OpenCampaign();

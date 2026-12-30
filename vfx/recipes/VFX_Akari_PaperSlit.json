@@ -1,0 +1,293 @@
+{
+  "id": "VFX_Akari_PaperSlit",
+  "name": "Paper Slit",
+  "category": "status",
+  "element": "wind",
+  "duration": 0.76,
+  "loop": false,
+  "attach": "body",
+  "peak": 0.06666666666666667,
+  "impact": 0,
+  "light": [
+    1,
+    0.85,
+    0.6
+  ],
+  "seed": 1729,
+  "layers": [
+    {
+      "name": "Cut 1",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariSlit01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 13,
+      "delay": 1,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "flipbook": {
+        "x": 8,
+        "y": 2,
+        "frame_length": 1,
+        "start": 0,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        0.6881720430107527,
+        2.752688172043011,
+        1
+      ],
+      "scale_end": [
+        0.6881720430107527,
+        2.752688172043011,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Cut 2",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariSlit01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 6,
+      "delay": 14,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "flipbook": {
+        "x": 8,
+        "y": 2,
+        "frame_length": 2,
+        "start": 13,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        0.6881720430107527,
+        2.752688172043011,
+        1
+      ],
+      "scale_end": [
+        0.6881720430107527,
+        2.752688172043011,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Out of it, right",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariSakura01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "count": 4,
+      "life": [
+        32,
+        38
+      ],
+      "delay": 3,
+      "blend": "Blend",
+      "billboard": "RotatedBillboard",
+      "rotation": [
+        0,
+        0,
+        [
+          -180,
+          180
+        ]
+      ],
+      "spin": [
+        0,
+        0,
+        [
+          -7,
+          7
+        ]
+      ],
+      "size": [
+        0.15,
+        0.22
+      ],
+      "size_end": [
+        0.07,
+        0.1
+      ],
+      "easing": "EaseInQuintic",
+      "interval": 1.2,
+      "spawn": {
+        "shape": "Line",
+        "start": [
+          0,
+          0.86,
+          0
+        ],
+        "end": [
+          0,
+          -0.62,
+          0
+        ],
+        "division": 4,
+        "order": "Order",
+        "rotate": false
+      },
+      "travel": {
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          [
+            0.1,
+            0.52
+          ],
+          [
+            -0.42,
+            0.1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "easing": "EaseOutQuartic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.0014,
+            0
+          ]
+        }
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Out of it, left",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariSakura01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "count": 3,
+      "life": [
+        32,
+        38
+      ],
+      "delay": 4,
+      "blend": "Blend",
+      "billboard": "RotatedBillboard",
+      "rotation": [
+        0,
+        0,
+        [
+          -180,
+          180
+        ]
+      ],
+      "spin": [
+        0,
+        0,
+        [
+          -7,
+          7
+        ]
+      ],
+      "size": [
+        0.15,
+        0.22
+      ],
+      "size_end": [
+        0.07,
+        0.1
+      ],
+      "easing": "EaseInQuintic",
+      "interval": 1.2,
+      "spawn": {
+        "shape": "Line",
+        "start": [
+          0,
+          0.58,
+          0
+        ],
+        "end": [
+          0,
+          -0.3,
+          0
+        ],
+        "division": 3,
+        "order": "Order",
+        "rotate": false
+      },
+      "travel": {
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          [
+            -0.52,
+            -0.1
+          ],
+          [
+            -0.42,
+            0.1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "easing": "EaseOutQuartic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.0014,
+            0
+          ]
+        }
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    }
+  ],
+  "design": "The picture is cut open from her head to her heels, light stands in the cut for a breath, it shuts sideways like a page and petals drop out of it.",
+  "delivery": {
+    "kind": "self"
+  }
+}

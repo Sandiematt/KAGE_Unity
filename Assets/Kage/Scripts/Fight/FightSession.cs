@@ -17,23 +17,21 @@ namespace Kage
         public readonly float Timer;
 
         /// <summary>
-        /// The spar's threshold (SAN-158): a health fraction nobody falls below (no knock-out) and at which the round is interrupted with no
-        /// winner. 0 = an ordinary fight.
+        /// The spar (SAN-158; JS <c>preventKO</c>): nobody is knocked out. A fighter with no health left goes down, and the round ends interrupted,
+        /// with no winner.
         /// </summary>
-        public readonly float InterruptAt;
+        public readonly bool Interrupts;
 
-        public FightFormat(string name, int roundsToWin, float timer, float interruptAt = 0f) { Name = name; RoundsToWin = roundsToWin; Timer = timer; InterruptAt = interruptAt; }
+        public FightFormat(string name, int roundsToWin, float timer, bool interrupts = false) { Name = name; RoundsToWin = roundsToWin; Timer = timer; Interrupts = interrupts; }
 
         public bool HasClock => Timer > 0f;
         public bool HasRounds => RoundsToWin > 1;
-        /// <summary>The spar format: nobody is knocked out, and the round ends interrupted (JS fightFormat 'spar', <c>preventKO</c>).</summary>
-        public bool Interrupts => InterruptAt > 0f;
 
         public static readonly FightFormat Duel = new("duel", 2, 60f);
         public static readonly FightFormat Boss = new("boss", 1, 0f);
         public static readonly FightFormat Stretch = new("stretch", 1, 0f);
-        /// <summary>The Interlude spar (SAN-158): one round on the JS 45 s clock, no knock-out, interrupted at 30% health for either side or at the clock.</summary>
-        public static readonly FightFormat Spar = new("spar", 1, (float)Rules.GameRules.SparTimer, (float)Rules.GameRules.SparInterruptAt);
+        /// <summary>The Interlude spar (SAN-158): one round, no clock, no knock-out, interrupted when either brother has no health left (<see cref="Rules.GameRules.SparInterrupted"/>).</summary>
+        public static readonly FightFormat Spar = new("spar", 1, 0f, interrupts: true);
 
         /// <summary>The format a fight against this foe uses: boss when the character has phases (<see cref="CharacterDef.bossId"/>), else the duel.</summary>
         public static FightFormat For(CharacterDef foe) => foe != null && foe.bossId != null ? Boss : Duel;
@@ -79,12 +77,10 @@ namespace Kage
         readonly string _stageId;
         bool _koHandled, _beatShown, _beatSilent;
 
-        /// <summary>The health at which the swords go down, as a share of the maximum: the middle between a fresh brother and Takashi's call.</summary>
-        public const float SwordsDownAt = .66f;
-        /// <summary>Nobody falls below this before they have, however long the string: the second half is always fought.</summary>
-        public const float SwordsFloor = .56f;
-        /// <summary>The second half has at least this long on the clock, seconds.</summary>
-        public const float HandsSeconds = 30f;
+        /// <summary>The health at which the swords go down, as a share of the maximum: about half.</summary>
+        public const float SwordsDownAt = .55f;
+        /// <summary>Nobody falls below this before they have, however long the string: the second half is always fought, with this much health or more.</summary>
+        public const float SwordsFloor = .45f;
 
         /// <summary>Which half of the spar is fought. Always <see cref="SparPart.Swords"/> in every other fight.</summary>
         public SparPart Part { get; private set; }
@@ -153,15 +149,17 @@ namespace Kage
             State = Stage.Intro;
             StateTime = 0f;
             TimeLeft = Format.Timer;
-            // the spar: nobody's health falls below the interrupt threshold, so nobody is ever knocked out (JS preventKO)
+            // the spar: nobody is knocked out (JS preventKO). Who runs out of health goes down (Fighter.Reaction.cs)
             Part = SparPart.Swords;
             if (Format.Interrupts)
             {
                 if (_player.HandsOnly) _player.RestoreSword();
                 foreach (var f in _foes) if (f.HandsOnly) f.RestoreSword();
                 DroppedBokken.Clear();
-                // the first half is fought down to its middle, the second to Takashi's call
-                FloorAt(Fighter.CanDropSwords(_player, Lead) ? SwordsFloor : Format.InterruptAt);
+                _player.yields = true;
+                foreach (var f in _foes) f.yields = true;
+                // the first half is fought down to its middle, the second until a bar is empty
+                FloorAt(Fighter.CanDropSwords(_player, Lead) ? SwordsFloor : 0f);
             }
             RoundStarting?.Invoke();
         }
@@ -188,10 +186,11 @@ namespace Kage
                     }
                     break;
                 case Stage.Fight:
-                    if (Format.HasClock && Part != SparPart.SwordsDown) TimeLeft = Mathf.Max(0f, TimeLeft - scaledDt);
+                    if (Format.HasClock) TimeLeft = Mathf.Max(0f, TimeLeft - scaledDt);
                     if (Format.Interrupts)
                     {
-                        if (!Halfway() && SparOver()) Interrupt();
+                        if (SparOver()) Interrupt();
+                        else Halfway();
                     }
                     else if (Format.HasClock && TimeLeft <= 0f) TimeUp();
                     break;
@@ -231,40 +230,38 @@ namespace Kage
         }
 
         /// <summary>
-        /// The middle of the spar. When either brother is down to <see cref="SwordsDownAt"/>, or half the clock has run, both lose their bokken as soon as both stand, and
-        /// go on with hands and legs only. True while it holds the bout: nothing ends it before the second half has begun.
+        /// The middle of the spar. When either brother is down to <see cref="SwordsDownAt"/>, both lose their bokken as soon as both stand, and
+        /// go on with hands and legs only, down to their last health.
         /// </summary>
-        bool Halfway()
+        void Halfway()
         {
-            if (Part == SparPart.Hands) return false;
+            if (Part == SparPart.Hands) return;
             if (Part == SparPart.SwordsDown)
             {
-                if (_player.DroppingSword || Lead.DroppingSword) return true;
+                if (_player.DroppingSword || Lead.DroppingSword) return;
                 Part = SparPart.Hands;
-                FloorAt(Format.InterruptAt);
-                TimeLeft = Mathf.Max(TimeLeft, HandsSeconds);
+                FloorAt(0f);
                 _player.controlEnabled = Lead.controlEnabled = true;
                 HandsBegan?.Invoke();
-                return false;
+                return;
             }
-            if (!Fighter.CanDropSwords(_player, Lead)) return false;
-            if (Mathf.Min(_player.health / _player.maxHealth, Lead.health / Lead.maxHealth) > SwordsDownAt && Elapsed < Format.Timer * .5f) return false;
-            if (!(_player.FreeForTheDrop && Lead.FreeForTheDrop)) return true;      // one is in the air, on his back or in a throw: it is let end
+            if (!Fighter.CanDropSwords(_player, Lead)) return;
+            if (Mathf.Min(_player.health / _player.maxHealth, Lead.health / Lead.maxHealth) > SwordsDownAt) return;
+            if (!(_player.FreeForTheDrop && Lead.FreeForTheDrop)) return;      // one is in the air, on his back or in a throw: it is let end
             Part = SparPart.SwordsDown;
             _player.controlEnabled = Lead.controlEnabled = false;
             _player.DropSwordWith(Lead);
             Lead.DropSwordWith(_player);
             SwordsWentDown?.Invoke();
-            return true;
         }
 
-        /// <summary>Takashi's call (<see cref="Rules.GameRules.SparInterrupted"/>): either side at the threshold, or the clock run out.</summary>
+        /// <summary>Takashi's call (<see cref="Rules.GameRules.SparInterrupted"/>): either side with no health left.</summary>
         bool SparOver()
         {
             float Frac(Fighter f) => f.health / Mathf.Max(1e-3f, f.maxHealth);
             float foes = 1f;
             foreach (var f in _foes) foes = Mathf.Min(foes, Frac(f));
-            return Rules.GameRules.SparInterrupted(Frac(_player), foes, Elapsed);
+            return Rules.GameRules.SparInterrupted(Frac(_player), foes);
         }
 
         /// <summary>The spar is stopped: everyone is held, the round ends with no winner, and the match after it (SAN-158).</summary>

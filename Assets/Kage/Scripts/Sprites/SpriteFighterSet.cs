@@ -35,7 +35,7 @@ namespace Kage.CombatLab
 
         /// <summary>
         /// The same sheets with the clips of a stance in place of the plain ones: "Idle@storm" answers to Idle. A set without such clips stays
-        /// as it is, and so does any clip that has no version for the stance.
+        /// as it is, and so does any clip that has no version for the stance, nor for the one it is drawn over (<see cref="SpriteClips.Under"/>).
         /// </summary>
         public SpriteFighterSet InStance(string stance)
         {
@@ -44,7 +44,7 @@ namespace Kage.CombatLab
             Load();
             _stances ??= new Dictionary<string, SpriteFighterSet>();
             if (_stances.TryGetValue(stance, out var found) && found) return found;
-            var clips = new Dictionary<string, SpriteClip>(_clips);
+            var clips = SpriteClips.Under(stance) is string under ? new Dictionary<string, SpriteClip>(InStance(under)._clips) : new Dictionary<string, SpriteClip>(_clips);
             foreach (var clip in _library.clips)
                 if (SpriteClips.Stance(clip.id) == stance) clips[SpriteClips.Base(clip.id)] = clip;
             foreach (var pair in _clips)        // and those cut together from others (SpriteSplices)

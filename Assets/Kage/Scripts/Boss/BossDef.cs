@@ -48,6 +48,12 @@ namespace Kage
         /// </summary>
         public MoveDef enterMove;
         /// <summary>
+        /// A move of this phase that comes once in a fight: forced as <see cref="enterMove"/> is, when his health falls to <see cref="lastStandAt"/> (Akari's Requiem). It opens no phase. Cut
+        /// short before nothing can touch him any more, it comes again. The boss bar shows a small mark at its place. Null: none.
+        /// </summary>
+        public MoveDef lastStand;
+        public float lastStandAt;
+        /// <summary>
         /// The stance he stands, walks, guards and falls in while the phase lasts, where his sprite set has clips for it ("Idle@storm"): Garan with
         /// his cleaver drawn. He takes it as <see cref="enterMove"/> begins, which shows the change. Null: the plain clips.
         /// </summary>
@@ -109,6 +115,9 @@ namespace Kage
             for (int i = 1; i < phases.Count; i++)
                 if (!(phases[i].at < phases[i - 1].at && phases[i].at > 0f))
                     throw new InvalidOperationException($"boss {id}: phase {i} opens at {phases[i].at}, which does not fall below phase {i - 1} ({phases[i - 1].at})");
+            for (int i = 0; i < phases.Count; i++)
+                if (phases[i].lastStand != null && !(phases[i].lastStandAt < phases[i].at && phases[i].lastStandAt > (i + 1 < phases.Count ? phases[i + 1].at : 0f)))
+                    throw new InvalidOperationException($"boss {id}: the last stand of phase {i} at {phases[i].lastStandAt} is not inside it");
         }
 
         /// <summary>Validate the finished kit after the roster has registered moves and cues.</summary>
@@ -171,6 +180,7 @@ namespace Kage
             foreach (var phase in phases)
             {
                 CheckMove(phase.enterMove);
+                CheckMove(phase.lastStand);
                 if (phase.abilities != null) foreach (var slot in phase.abilities) CheckSlot(slot);
             }
         }
@@ -200,7 +210,7 @@ namespace Kage
             Register(Kasane.Boss());
             Register(Raikon.Boss());               // Raikon: the Lightning Ascendant's three phases and the Final Overload
             Register(Tsugumi.Boss());              // Tsugumi: Delivery and Return to Sender (SAN-163)
-            Register(Akari.Boss());                // Akari: the Crimson Blossom fans, three phases and the Thousand Petal Requiem
+            Register(Akari.Boss());                // Akari: ten iron rings, three phases and Tenfold Judgment
         }
 
         /// <summary>Adds or replaces a boss (validated).</summary>

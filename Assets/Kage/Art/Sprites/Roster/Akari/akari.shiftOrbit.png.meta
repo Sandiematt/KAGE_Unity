@@ -1,0 +1,1456 @@
+fileFormatVersion: 2
+guid: c98b3f03bdf989647835475e1a2acc48
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: akari.shiftOrbit_00
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 352
+        width: 294
+        height: 322
+      alignment: 9
+      pivot: {x: 0.6377551, y: 0.006055901}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96a5bf2f1d61d1c43a653ddf6133c7f3
+      internalID: 1565178685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 352
+        width: 296
+        height: 328
+      alignment: 9
+      pivot: {x: 0.6402027, y: 0.008993902}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13b0cd788185444c92f63585618bdf7
+      internalID: -1018644024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_02
+      rect:
+        serializedVersion: 2
+        x: 2308
+        y: 2
+        width: 298
+        height: 328
+      alignment: 9
+      pivot: {x: 0.6409396, y: 0.010518293}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c874eb7de40e6949a74ba5aeb6a6d41
+      internalID: 1223201775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_03
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 352
+        width: 300
+        height: 324
+      alignment: 9
+      pivot: {x: 0.6433333, y: 0.0075617284}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e71d55c91317cf40b3e7bf1bce4c250
+      internalID: 67161434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_04
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 352
+        width: 302
+        height: 320
+      alignment: 9
+      pivot: {x: 0.6490066, y: 0.00609375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94886737e65727240b86f48445ddc15d
+      internalID: -1837997769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_05
+      rect:
+        serializedVersion: 2
+        x: 2224
+        y: 684
+        width: 308
+        height: 312
+      alignment: 9
+      pivot: {x: 0.6525974, y: 0.00625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e81794bf13fac645b525f375efb083b
+      internalID: 21897838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_06
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 1320
+        width: 308
+        height: 306
+      alignment: 9
+      pivot: {x: 0.65422076, y: 0.008006536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6b5ebb240b90f9479662bf50d4b1821
+      internalID: -1738548362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_07
+      rect:
+        serializedVersion: 2
+        x: 1946
+        y: 1320
+        width: 308
+        height: 306
+      alignment: 9
+      pivot: {x: 0.65097404, y: 0.01127451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a0b6115dd3b65c4c9ff1fa175e8039c
+      internalID: -266311106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_08
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 684
+        width: 306
+        height: 318
+      alignment: 9
+      pivot: {x: 0.6535948, y: 0.010849057}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd7daa43e4f192c45998dc7230557a62
+      internalID: -1645353440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 684
+        width: 308
+        height: 318
+      alignment: 9
+      pivot: {x: 0.65422076, y: 0.00927673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 600a4b8f3b5583240a8f375302df73b6
+      internalID: 1153712901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_10
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 684
+        width: 310
+        height: 314
+      alignment: 9
+      pivot: {x: 0.65806454, y: 0.009394905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5104ff7c70b1b9f489691d28e4ec1daf
+      internalID: 2141243392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_11
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 1320
+        width: 314
+        height: 306
+      alignment: 9
+      pivot: {x: 0.65923566, y: 0.01127451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c777f96c6f950b4c9e6b4e2b6c3ba96
+      internalID: 1652325445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_12
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 1634
+        width: 312
+        height: 292
+      alignment: 9
+      pivot: {x: 0.65544873, y: 0.011815068}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72b0382c42bab954c8ce210d9aca9593
+      internalID: -1174880134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_13
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 1634
+        width: 308
+        height: 286
+      alignment: 9
+      pivot: {x: 0.65584415, y: 0.006818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e4123b3a26de9e4496fe35319d7cc01
+      internalID: 102828200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_14
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 1634
+        width: 306
+        height: 284
+      alignment: 9
+      pivot: {x: 0.6503268, y: 0.010387324}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 429fe9bb7fc761b40b6143eb80fbeaf5
+      internalID: 964460547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_15
+      rect:
+        serializedVersion: 2
+        x: 1932
+        y: 1634
+        width: 302
+        height: 284
+      alignment: 9
+      pivot: {x: 0.6490066, y: 0.010387324}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb3ee503d20db25479637e5f9cbeda85
+      internalID: 2015574331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_16
+      rect:
+        serializedVersion: 2
+        x: 2238
+        y: 1634
+        width: 298
+        height: 284
+      alignment: 9
+      pivot: {x: 0.6392617, y: 0.012147888}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22e0b5d08848b6e48bf91a322b74cb89
+      internalID: 1875959352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1942
+        width: 294
+        height: 282
+      alignment: 9
+      pivot: {x: 0.6394558, y: 0.010460993}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bce537a5cf7cb94d8f1e04521686b31
+      internalID: -1059009213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_18
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1942
+        width: 292
+        height: 280
+      alignment: 9
+      pivot: {x: 0.6369863, y: 0.010535714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3678175596983b48b4eec67ae205beb
+      internalID: -941030792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_19
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 1942
+        width: 288
+        height: 274
+      alignment: 9
+      pivot: {x: 0.6319444, y: 0.008941606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dd2d651b67fde14d85fc30fb80b1941
+      internalID: -1632585141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_20
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 1942
+        width: 286
+        height: 272
+      alignment: 9
+      pivot: {x: 0.62762237, y: 0.012683824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17547462b04827545a37945665f0cd35
+      internalID: 1224331913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_21
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 1942
+        width: 282
+        height: 268
+      alignment: 9
+      pivot: {x: 0.6187943, y: 0.012873135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54a61418232f52c4ab01fea9d14a571d
+      internalID: 707023444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_22
+      rect:
+        serializedVersion: 2
+        x: 2300
+        y: 1942
+        width: 278
+        height: 266
+      alignment: 9
+      pivot: {x: 0.61690646, y: 0.007330827}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52298dd0f52d6ed468ad47c4b41be9d1
+      internalID: 116171371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_23
+      rect:
+        serializedVersion: 2
+        x: 2020
+        y: 1942
+        width: 276
+        height: 268
+      alignment: 9
+      pivot: {x: 0.6123188, y: 0.011007463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 334c5e6f8e1723247bd0f428b46c1fef
+      internalID: -1835359809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_24
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 1942
+        width: 274
+        height: 270
+      alignment: 9
+      pivot: {x: 0.6076642, y: 0.007222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cee646b424a81a0418606f739cfb3876
+      internalID: -1449915726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_25
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 1942
+        width: 274
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6076642, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b07b751f695228b44922c5d8619688c5
+      internalID: -944579317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_26
+      rect:
+        serializedVersion: 2
+        x: 1918
+        y: 684
+        width: 302
+        height: 314
+      alignment: 9
+      pivot: {x: 0.64403975, y: 0.007802548}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34d1d6b59a2baf043a7dec807aec4ac5
+      internalID: 761051766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_27
+      rect:
+        serializedVersion: 2
+        x: 1990
+        y: 2
+        width: 314
+        height: 328
+      alignment: 9
+      pivot: {x: 0.6576433, y: 0.007469512}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bc8573e95aade24ba7cf3b1be82bd9d
+      internalID: 1316009293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_28
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 2
+        width: 322
+        height: 336
+      alignment: 9
+      pivot: {x: 0.65993786, y: 0.0058035715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a14db223fba72949b5099bc8240c28b
+      internalID: -445754405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_29
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 2
+        width: 326
+        height: 344
+      alignment: 9
+      pivot: {x: 0.6733129, y: 0.01002907}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd37823d14f8d864fbeb67731748a1f1
+      internalID: 470717519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 328
+        height: 346
+      alignment: 9
+      pivot: {x: 0.6753049, y: 0.009971098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb0f103fdb272754fa7348c207047a60
+      internalID: 307039617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_31
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 2
+        width: 330
+        height: 342
+      alignment: 9
+      pivot: {x: 0.67424244, y: 0.008625731}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16f7617392086d344be78e4d7f27c305
+      internalID: -912147657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_32
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 2
+        width: 328
+        height: 340
+      alignment: 9
+      pivot: {x: 0.6768293, y: 0.00867647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f16f96c85680e64d95d66be2fbf67b2
+      internalID: -1096583216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_33
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 2
+        width: 330
+        height: 332
+      alignment: 9
+      pivot: {x: 0.6757576, y: 0.010391566}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e943f99cd501ef47a5c89f5c49524c4
+      internalID: -1514016629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_34
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 352
+        width: 330
+        height: 324
+      alignment: 9
+      pivot: {x: 0.67727274, y: 0.010648148}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb21e3ee27081bc49a450d07323bb7c5
+      internalID: -1939399776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_35
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 684
+        width: 330
+        height: 316
+      alignment: 9
+      pivot: {x: 0.67727274, y: 0.0077531645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f9d97fe3d0617c46ad017ba323d9806
+      internalID: 2023301967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_36
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 1320
+        width: 328
+        height: 306
+      alignment: 9
+      pivot: {x: 0.6768293, y: 0.009640523}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68aba6e48d6de9a48be8aa94e5b8f83f
+      internalID: -353639632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_37
+      rect:
+        serializedVersion: 2
+        x: 2258
+        y: 1320
+        width: 328
+        height: 304
+      alignment: 9
+      pivot: {x: 0.6737805, y: 0.009703947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fc18f03b0fecc44eaa6c4b11c954b11
+      internalID: 325068379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_38
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1634
+        width: 328
+        height: 304
+      alignment: 9
+      pivot: {x: 0.6722561, y: 0.00805921}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c40e94c4dba8a4990a927101204b0d
+      internalID: -1373369933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_39
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 1634
+        width: 326
+        height: 304
+      alignment: 9
+      pivot: {x: 0.67484665, y: 0.0064144735}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7a8fdb5fd26eeb4488a332225289589
+      internalID: 1140014352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_40
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 1634
+        width: 326
+        height: 304
+      alignment: 9
+      pivot: {x: 0.67177916, y: 0.0064144735}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65ac15ea86c87dc40911d0b7f2f1f99a
+      internalID: 1227800953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_41
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 1320
+        width: 324
+        height: 308
+      alignment: 9
+      pivot: {x: 0.6728395, y: 0.0095779225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4c76c94fb66d8c41940ef1571dc8451
+      internalID: 1041518484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_42
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 1320
+        width: 324
+        height: 308
+      alignment: 9
+      pivot: {x: 0.6697531, y: 0.006331169}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea76dccca711e6349baecaf41e935ffc
+      internalID: 919179552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_43
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1006
+        width: 324
+        height: 310
+      alignment: 9
+      pivot: {x: 0.66820985, y: 0.009516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c7531e008309de46935d1421fd28a14
+      internalID: 730668997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_44
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 1006
+        width: 322
+        height: 310
+      alignment: 9
+      pivot: {x: 0.6708075, y: 0.009516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: decf64682bdbe8f4a97856e7ddd59639
+      internalID: -1695456004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_45
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 1006
+        width: 322
+        height: 310
+      alignment: 9
+      pivot: {x: 0.66925466, y: 0.007903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e04076e5e0e70e4f81001a3441f4d8d
+      internalID: 367760680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_46
+      rect:
+        serializedVersion: 2
+        x: 1966
+        y: 1006
+        width: 322
+        height: 310
+      alignment: 9
+      pivot: {x: 0.66925466, y: 0.007903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b13d4d7b233f2d643ac751108f6ce7c9
+      internalID: 644175322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_47
+      rect:
+        serializedVersion: 2
+        x: 2292
+        y: 1006
+        width: 322
+        height: 310
+      alignment: 9
+      pivot: {x: 0.6708075, y: 0.0062903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa9767d673f964f478341a929ee3e191
+      internalID: -1936079218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_48
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1320
+        width: 322
+        height: 310
+      alignment: 9
+      pivot: {x: 0.6708075, y: 0.0062903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74aaaef655a23ba44a28f82bf608bfe8
+      internalID: 285460293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_49
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 1006
+        width: 324
+        height: 310
+      alignment: 9
+      pivot: {x: 0.66820985, y: 0.0062903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e0387451ff31a74db2a9ef3f9173dcb
+      internalID: 992374474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_50
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 1006
+        width: 324
+        height: 310
+      alignment: 9
+      pivot: {x: 0.6697531, y: 0.0062903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 046f0862ee86f7b42b322672742a4b49
+      internalID: -728241581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_51
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 1006
+        width: 324
+        height: 310
+      alignment: 9
+      pivot: {x: 0.66820985, y: 0.0062903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2140785431a1536468fb84f40fa1bda5
+      internalID: -1532960201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_52
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 684
+        width: 320
+        height: 314
+      alignment: 9
+      pivot: {x: 0.66875, y: 0.009394905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9747ca49c005a724cbd71334361aad55
+      internalID: -1149285514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_53
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 684
+        width: 318
+        height: 316
+      alignment: 9
+      pivot: {x: 0.663522, y: 0.0077531645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64fbc80f7d580694698d2b264d66261b
+      internalID: 1973383459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_54
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 352
+        width: 314
+        height: 318
+      alignment: 9
+      pivot: {x: 0.6624204, y: 0.0077044023}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8e238657d0377143b68a477f6e05f67
+      internalID: -333833312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_55
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 352
+        width: 310
+        height: 320
+      alignment: 9
+      pivot: {x: 0.6548387, y: 0.00609375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2b14fdf9829ab14baf944f70d8a9976
+      internalID: 529152703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.shiftOrbit_56
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 352
+        width: 298
+        height: 322
+      alignment: 9
+      pivot: {x: 0.6409396, y: 0.0076086954}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bd5a15a72314a74f903fa3dca070257
+      internalID: 2033314000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: db290c37342537949847222bea81e81f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      akari.shiftOrbit_00: 1565178685
+      akari.shiftOrbit_01: -1018644024
+      akari.shiftOrbit_02: 1223201775
+      akari.shiftOrbit_03: 67161434
+      akari.shiftOrbit_04: -1837997769
+      akari.shiftOrbit_05: 21897838
+      akari.shiftOrbit_06: -1738548362
+      akari.shiftOrbit_07: -266311106
+      akari.shiftOrbit_08: -1645353440
+      akari.shiftOrbit_09: 1153712901
+      akari.shiftOrbit_10: 2141243392
+      akari.shiftOrbit_11: 1652325445
+      akari.shiftOrbit_12: -1174880134
+      akari.shiftOrbit_13: 102828200
+      akari.shiftOrbit_14: 964460547
+      akari.shiftOrbit_15: 2015574331
+      akari.shiftOrbit_16: 1875959352
+      akari.shiftOrbit_17: -1059009213
+      akari.shiftOrbit_18: -941030792
+      akari.shiftOrbit_19: -1632585141
+      akari.shiftOrbit_20: 1224331913
+      akari.shiftOrbit_21: 707023444
+      akari.shiftOrbit_22: 116171371
+      akari.shiftOrbit_23: -1835359809
+      akari.shiftOrbit_24: -1449915726
+      akari.shiftOrbit_25: -944579317
+      akari.shiftOrbit_26: 761051766
+      akari.shiftOrbit_27: 1316009293
+      akari.shiftOrbit_28: -445754405
+      akari.shiftOrbit_29: 470717519
+      akari.shiftOrbit_30: 307039617
+      akari.shiftOrbit_31: -912147657
+      akari.shiftOrbit_32: -1096583216
+      akari.shiftOrbit_33: -1514016629
+      akari.shiftOrbit_34: -1939399776
+      akari.shiftOrbit_35: 2023301967
+      akari.shiftOrbit_36: -353639632
+      akari.shiftOrbit_37: 325068379
+      akari.shiftOrbit_38: -1373369933
+      akari.shiftOrbit_39: 1140014352
+      akari.shiftOrbit_40: 1227800953
+      akari.shiftOrbit_41: 1041518484
+      akari.shiftOrbit_42: 919179552
+      akari.shiftOrbit_43: 730668997
+      akari.shiftOrbit_44: -1695456004
+      akari.shiftOrbit_45: 367760680
+      akari.shiftOrbit_46: 644175322
+      akari.shiftOrbit_47: -1936079218
+      akari.shiftOrbit_48: 285460293
+      akari.shiftOrbit_49: 992374474
+      akari.shiftOrbit_50: -728241581
+      akari.shiftOrbit_51: -1532960201
+      akari.shiftOrbit_52: -1149285514
+      akari.shiftOrbit_53: 1973383459
+      akari.shiftOrbit_54: -333833312
+      akari.shiftOrbit_55: 529152703
+      akari.shiftOrbit_56: 2033314000
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

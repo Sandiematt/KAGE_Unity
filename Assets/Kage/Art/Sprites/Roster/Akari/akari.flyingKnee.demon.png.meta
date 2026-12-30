@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: 2c4eed071d0b2bd46a039f61bc7ae3ae
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_00
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 750
+        width: 304
+        height: 326
+      alignment: 9
+      pivot: {x: 0.6513158, y: 0.009049079}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 380ace7541f7e014e8233ccf29327cc3
+      internalID: -10028585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1094
+        width: 292
+        height: 320
+      alignment: 9
+      pivot: {x: 0.6729452, y: 0.01078125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9624b26c9503b4549be5eea3d0860374
+      internalID: -31488276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_02
+      rect:
+        serializedVersion: 2
+        x: 2102
+        y: 390
+        width: 274
+        height: 342
+      alignment: 9
+      pivot: {x: 0.669708, y: 0.008625731}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fe8372097c64b9448e738596b3fe444
+      internalID: 437073820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_03
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 390
+        width: 280
+        height: 352
+      alignment: 9
+      pivot: {x: 0.68392855, y: 0.008380682}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d874c3af7415ce449e13cb7c799e094
+      internalID: 1243586604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_04
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 390
+        width: 292
+        height: 350
+      alignment: 9
+      pivot: {x: 0.72602737, y: 0.0055714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4271305c0f95b94ca21477df3bf29da
+      internalID: -171327722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_05
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 390
+        width: 310
+        height: 352
+      alignment: 9
+      pivot: {x: 0.7419355, y: 0.004119318}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c21a0d64bb3538944859e75a3519cd2e
+      internalID: -349516160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_06
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 390
+        width: 316
+        height: 352
+      alignment: 9
+      pivot: {x: 0.6471519, y: 0.0055397726}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0934b2f49c304d947aa6c51eb282a648
+      internalID: 753056337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_07
+      rect:
+        serializedVersion: 2
+        x: 1902
+        y: 2
+        width: 308
+        height: 368
+      alignment: 9
+      pivot: {x: 0.6201299, y: 0.005298913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7654cf7c6b0d06341871f7c0384fdc06
+      internalID: -1622225141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_08
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 2
+        width: 302
+        height: 376
+      alignment: 9
+      pivot: {x: 0.6092715, y: 0.0051861703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea025ad194e3ed54bbc24233862832bc
+      internalID: 1151535456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_09
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 2
+        width: 314
+        height: 384
+      alignment: 9
+      pivot: {x: 0.6178344, y: 0.007682292}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dc8f8d8d5e9dbe43b3277330049ab5b
+      internalID: -1730236840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 316
+        height: 384
+      alignment: 9
+      pivot: {x: 0.6186709, y: 0.007682292}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3865d5dca7b58fa42b9180d96086c8d7
+      internalID: 366007945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_11
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 2
+        width: 316
+        height: 382
+      alignment: 9
+      pivot: {x: 0.625, y: 0.0037958114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e887370c368a6b439b331c6154742b5
+      internalID: -2011039910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_12
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 2
+        width: 316
+        height: 380
+      alignment: 9
+      pivot: {x: 0.62974685, y: 0.0064473683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c926f4e86f03d0248beb52ed83b49c0a
+      internalID: -137870118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_13
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 2
+        width: 312
+        height: 374
+      alignment: 9
+      pivot: {x: 0.63782054, y: 0.007887701}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46c0bfffde7de514cbd736224266ecdb
+      internalID: -1097275807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 390
+        width: 290
+        height: 356
+      alignment: 9
+      pivot: {x: 0.6448276, y: 0.009691011}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10a54b52505f39c42858fe77e48bec91
+      internalID: 1905024300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_15
+      rect:
+        serializedVersion: 2
+        x: 1808
+        y: 390
+        width: 290
+        height: 344
+      alignment: 9
+      pivot: {x: 0.6103448, y: 0.0056686047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b397193a9afc02a4f8f2f65da8fbaec1
+      internalID: -271297257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_16
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 750
+        width: 292
+        height: 332
+      alignment: 9
+      pivot: {x: 0.57020545, y: 0.005873494}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59515be07e436a6439042ea0254cb01f
+      internalID: 1275523291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_17
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 750
+        width: 294
+        height: 330
+      alignment: 9
+      pivot: {x: 0.5680272, y: 0.010454546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17b8eb3f8685dea44bce167c6c4e1c8a
+      internalID: -717934233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_18
+      rect:
+        serializedVersion: 2
+        x: 2090
+        y: 750
+        width: 296
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5692568, y: 0.00765625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16e28bff9e69c7745b9aff18ceb6d581
+      internalID: 106465121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_19
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 1094
+        width: 294
+        height: 316
+      alignment: 9
+      pivot: {x: 0.5714286, y: 0.010917721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73e579d1f8cc0ee428912dfcf9a81b0e
+      internalID: -181577887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_20
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 1094
+        width: 288
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5815972, y: 0.011057693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22bae972dea4e0b4ebe5fa80c2daf4aa
+      internalID: 2099915261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_21
+      rect:
+        serializedVersion: 2
+        x: 2022
+        y: 1094
+        width: 272
+        height: 306
+      alignment: 9
+      pivot: {x: 0.6084559, y: 0.01127451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee5d1e90e23edf64493cb70c5923eda6
+      internalID: 834176841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_22
+      rect:
+        serializedVersion: 2
+        x: 1742
+        y: 1094
+        width: 276
+        height: 306
+      alignment: 9
+      pivot: {x: 0.59782606, y: 0.008006536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 997933ebb3074b14098724d04b064b52
+      internalID: -430328630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_23
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 1094
+        width: 278
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5935252, y: 0.007954545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98b9e8fe89b4cde4281e65081670f53a
+      internalID: 1761949806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_24
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 1094
+        width: 280
+        height: 310
+      alignment: 9
+      pivot: {x: 0.5875, y: 0.0062903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db3af58433f5cfd4586da2e7f1ff2e58
+      internalID: -961067036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_25
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 1094
+        width: 284
+        height: 318
+      alignment: 9
+      pivot: {x: 0.5739437, y: 0.0061320756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 494096b9253c96348aba3c84b17ae729
+      internalID: -798518299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_26
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 750
+        width: 286
+        height: 324
+      alignment: 9
+      pivot: {x: 0.5699301, y: 0.009104938}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e8c91da0d04a1a4aa3522aedf3ea551
+      internalID: 1123173015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_27
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 750
+        width: 286
+        height: 330
+      alignment: 9
+      pivot: {x: 0.57342654, y: 0.0074242423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47576b166b18afb41b30022acad69e34
+      internalID: 986782451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 750
+        width: 290
+        height: 340
+      alignment: 9
+      pivot: {x: 0.5724138, y: 0.010147058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf4c51d7a2f66d94487f7d9b09c8a9e8
+      internalID: 886560690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_29
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 390
+        width: 294
+        height: 344
+      alignment: 9
+      pivot: {x: 0.58843535, y: 0.01002907}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9058b9f471fa4a740ac01d0c8d27bc81
+      internalID: 658644938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: akari.flyingKnee.demon_30
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 750
+        width: 308
+        height: 334
+      alignment: 9
+      pivot: {x: 0.64123374, y: 0.0103293415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9222870c8cabe824fa3b2352cc25a077
+      internalID: 971673170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e400d95cefa11ee4bafc2a5e854b8aa3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      akari.flyingKnee.demon_00: -10028585
+      akari.flyingKnee.demon_01: -31488276
+      akari.flyingKnee.demon_02: 437073820
+      akari.flyingKnee.demon_03: 1243586604
+      akari.flyingKnee.demon_04: -171327722
+      akari.flyingKnee.demon_05: -349516160
+      akari.flyingKnee.demon_06: 753056337
+      akari.flyingKnee.demon_07: -1622225141
+      akari.flyingKnee.demon_08: 1151535456
+      akari.flyingKnee.demon_09: -1730236840
+      akari.flyingKnee.demon_10: 366007945
+      akari.flyingKnee.demon_11: -2011039910
+      akari.flyingKnee.demon_12: -137870118
+      akari.flyingKnee.demon_13: -1097275807
+      akari.flyingKnee.demon_14: 1905024300
+      akari.flyingKnee.demon_15: -271297257
+      akari.flyingKnee.demon_16: 1275523291
+      akari.flyingKnee.demon_17: -717934233
+      akari.flyingKnee.demon_18: 106465121
+      akari.flyingKnee.demon_19: -181577887
+      akari.flyingKnee.demon_20: 2099915261
+      akari.flyingKnee.demon_21: 834176841
+      akari.flyingKnee.demon_22: -430328630
+      akari.flyingKnee.demon_23: 1761949806
+      akari.flyingKnee.demon_24: -961067036
+      akari.flyingKnee.demon_25: -798518299
+      akari.flyingKnee.demon_26: 1123173015
+      akari.flyingKnee.demon_27: 986782451
+      akari.flyingKnee.demon_28: 886560690
+      akari.flyingKnee.demon_29: 658644938
+      akari.flyingKnee.demon_30: 971673170
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

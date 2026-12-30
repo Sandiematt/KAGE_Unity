@@ -1,0 +1,1042 @@
+fileFormatVersion: 2
+guid: e8ddc266a814e6b419d03704fe74fa48
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WalkBack@demon_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 354
+        width: 298
+        height: 344
+      alignment: 9
+      pivot: {x: 0.6761745, y: 0.007122093}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddbf3b0606579ae4e989d7265846c67e
+      internalID: -50637478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_01
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 2
+        width: 300
+        height: 346
+      alignment: 9
+      pivot: {x: 0.675, y: 0.009971098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59f44d4045ae57042adc5bd319a7374d
+      internalID: -1884843946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_02
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 2
+        width: 302
+        height: 344
+      alignment: 9
+      pivot: {x: 0.6754967, y: 0.007122093}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ffe3b0a1adf1bd45a16eb63a7cce9c9
+      internalID: -93571289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_03
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 354
+        width: 306
+        height: 342
+      alignment: 9
+      pivot: {x: 0.67156863, y: 0.0071637426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f998e7f3032ebd4cb5d04ccd7860a40
+      internalID: -1622951770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_04
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 354
+        width: 316
+        height: 338
+      alignment: 9
+      pivot: {x: 0.6566456, y: 0.005769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d8b7248ae83f5d4889181b8fa95188a
+      internalID: -1588995181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_05
+      rect:
+        serializedVersion: 2
+        x: 1836
+        y: 702
+        width: 332
+        height: 328
+      alignment: 9
+      pivot: {x: 0.64006025, y: 0.007469512}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbbc22882bebe8d47b0d39681714783c
+      internalID: -313488439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_06
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 1376
+        width: 342
+        height: 320
+      alignment: 9
+      pivot: {x: 0.62865496, y: 0.00453125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f22fe3ff8ffb5b04dbe21e7e9406f40d
+      internalID: -1117871181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_07
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 1376
+        width: 348
+        height: 318
+      alignment: 9
+      pivot: {x: 0.62068963, y: 0.0077044023}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0868975da118bb3498de8a30956edcba
+      internalID: -1957162682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_08
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 1704
+        width: 352
+        height: 316
+      alignment: 9
+      pivot: {x: 0.6150568, y: 0.010917721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cff1549a5b6da1458d91e32546b9111
+      internalID: 624792518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_09
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 1704
+        width: 358
+        height: 314
+      alignment: 9
+      pivot: {x: 0.60055864, y: 0.010987261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 076ac8c389c00044780a6cd26c90fd69
+      internalID: 994712325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_10
+      rect:
+        serializedVersion: 2
+        x: 1794
+        y: 1704
+        width: 360
+        height: 312
+      alignment: 9
+      pivot: {x: 0.59444445, y: 0.004647436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea4521d1676b5f147a059868510fbefc
+      internalID: 2077468750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_11
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 1704
+        width: 360
+        height: 314
+      alignment: 9
+      pivot: {x: 0.5888889, y: 0.010987261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e074bebc23540d4084979182cd4e837
+      internalID: 341737070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_12
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 1704
+        width: 354
+        height: 316
+      alignment: 9
+      pivot: {x: 0.58474576, y: 0.009335443}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 429e6fb9c3cccf74bbb7df12d0df83cb
+      internalID: 1556292442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1704
+        width: 348
+        height: 318
+      alignment: 9
+      pivot: {x: 0.58908045, y: 0.0061320756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c885bae79f1e094d84d4da4bc2cf1af
+      internalID: 632988901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_14
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 1376
+        width: 328
+        height: 324
+      alignment: 9
+      pivot: {x: 0.61585367, y: 0.0075617284}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 142295c057237c2438986b8710b0c99e
+      internalID: 987228318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_15
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 1044
+        width: 314
+        height: 326
+      alignment: 9
+      pivot: {x: 0.64012736, y: 0.0059815953}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e115ad9a0f191a4a9fe828c33b6f34a
+      internalID: 1532236702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_16
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 1044
+        width: 300
+        height: 328
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.005945122}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b5d01e2b327a4d49a650d469839b728
+      internalID: 1780342977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_17
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 702
+        width: 294
+        height: 332
+      alignment: 9
+      pivot: {x: 0.6802721, y: 0.005873494}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cb1b4f0151c9cb49b7774be9df0dd4d
+      internalID: 252579074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_18
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 354
+        width: 292
+        height: 342
+      alignment: 9
+      pivot: {x: 0.6832192, y: 0.010087719}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ca720b19e8e6b042a14c863ada0dcc2
+      internalID: 1346657913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_19
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 354
+        width: 292
+        height: 344
+      alignment: 9
+      pivot: {x: 0.6832192, y: 0.008575581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1d0764f0dc46b540aab7108d6d18a83
+      internalID: 1039782539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_20
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 2
+        width: 292
+        height: 346
+      alignment: 9
+      pivot: {x: 0.6849315, y: 0.008526011}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab6746582b305dc4a90207aacdd6dd15
+      internalID: -1493710770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_21
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 2
+        width: 296
+        height: 348
+      alignment: 9
+      pivot: {x: 0.6807432, y: 0.0056034485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbaf87f264b27fa458fba5be055d250d
+      internalID: 1657504203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_22
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 2
+        width: 298
+        height: 348
+      alignment: 9
+      pivot: {x: 0.6812081, y: 0.0056034485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7f1f65d9ab62b641887e0100e822dff
+      internalID: 689515293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 300
+        height: 348
+      alignment: 9
+      pivot: {x: 0.68, y: 0.0056034485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51d0221b27c5b6a4a9a34c0771753b57
+      internalID: -1023765138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_24
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 2
+        width: 304
+        height: 346
+      alignment: 9
+      pivot: {x: 0.67763156, y: 0.005635838}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d9d1fc801880da4fbaa8ba3e5ba280e
+      internalID: 322673643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_25
+      rect:
+        serializedVersion: 2
+        x: 1828
+        y: 354
+        width: 310
+        height: 338
+      alignment: 9
+      pivot: {x: 0.68225807, y: 0.007248521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77e834a10bce5f041965260ef39a7662
+      internalID: 999887145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_26
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 702
+        width: 314
+        height: 334
+      alignment: 9
+      pivot: {x: 0.683121, y: 0.0103293415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1560b89b60b8884b9a08d0d0000fb43
+      internalID: -1988848410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_27
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1044
+        width: 322
+        height: 328
+      alignment: 9
+      pivot: {x: 0.6708075, y: 0.010518293}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9939223e539014d42ae870cf2ef976bd
+      internalID: -1510544376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_28
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 1376
+        width: 334
+        height: 322
+      alignment: 9
+      pivot: {x: 0.6437126, y: 0.0045031058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66b10770c2bc843419e133ac5499f8ce
+      internalID: -657411126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_29
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 1376
+        width: 338
+        height: 324
+      alignment: 9
+      pivot: {x: 0.6316568, y: 0.009104938}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2febc97fe21be8448a8f57ee3e8a37f8
+      internalID: 1206595183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1376
+        width: 340
+        height: 324
+      alignment: 9
+      pivot: {x: 0.62352943, y: 0.0075617284}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9f2297a17ed24442a45e14ae80552de
+      internalID: 743496495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_31
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 1044
+        width: 336
+        height: 326
+      alignment: 9
+      pivot: {x: 0.61904764, y: 0.0075153373}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec2fd85d78d1bac419627fef0d050667
+      internalID: 1007503340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_32
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1044
+        width: 330
+        height: 328
+      alignment: 9
+      pivot: {x: 0.6257576, y: 0.010518293}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3726a49dea82614298ad2d3d76a1910
+      internalID: -1870190480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_33
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 1044
+        width: 322
+        height: 328
+      alignment: 9
+      pivot: {x: 0.63819873, y: 0.007469512}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a113545bdc0b4849b8bec4d99b08c19
+      internalID: 2065963311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_34
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 702
+        width: 304
+        height: 330
+      alignment: 9
+      pivot: {x: 0.6694079, y: 0.008939394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6031bb7bfaf7a3498c66f170a79bb1e
+      internalID: 690890505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_35
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 702
+        width: 300
+        height: 330
+      alignment: 9
+      pivot: {x: 0.675, y: 0.0074242423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7768a467972a8cd44bd22a1beb78fa03
+      internalID: -1579470760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_36
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 702
+        width: 300
+        height: 332
+      alignment: 9
+      pivot: {x: 0.67333335, y: 0.007379518}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 128b78fd27946c34786dfb809a5af42e
+      internalID: -2083462547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_37
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 702
+        width: 298
+        height: 338
+      alignment: 9
+      pivot: {x: 0.6761745, y: 0.00872781}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ccbb700183f9444dae75fef2e6ba0de
+      internalID: -2045639166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkBack@demon_38
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 354
+        width: 298
+        height: 342
+      alignment: 9
+      pivot: {x: 0.6761745, y: 0.0071637426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1f5afbb68ea1d048927be1f7be012f1
+      internalID: -835802235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e0144d5383f285a49b3934584aace64e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WalkBack@demon_00: -50637478
+      WalkBack@demon_01: -1884843946
+      WalkBack@demon_02: -93571289
+      WalkBack@demon_03: -1622951770
+      WalkBack@demon_04: -1588995181
+      WalkBack@demon_05: -313488439
+      WalkBack@demon_06: -1117871181
+      WalkBack@demon_07: -1957162682
+      WalkBack@demon_08: 624792518
+      WalkBack@demon_09: 994712325
+      WalkBack@demon_10: 2077468750
+      WalkBack@demon_11: 341737070
+      WalkBack@demon_12: 1556292442
+      WalkBack@demon_13: 632988901
+      WalkBack@demon_14: 987228318
+      WalkBack@demon_15: 1532236702
+      WalkBack@demon_16: 1780342977
+      WalkBack@demon_17: 252579074
+      WalkBack@demon_18: 1346657913
+      WalkBack@demon_19: 1039782539
+      WalkBack@demon_20: -1493710770
+      WalkBack@demon_21: 1657504203
+      WalkBack@demon_22: 689515293
+      WalkBack@demon_23: -1023765138
+      WalkBack@demon_24: 322673643
+      WalkBack@demon_25: 999887145
+      WalkBack@demon_26: -1988848410
+      WalkBack@demon_27: -1510544376
+      WalkBack@demon_28: -657411126
+      WalkBack@demon_29: 1206595183
+      WalkBack@demon_30: 743496495
+      WalkBack@demon_31: 1007503340
+      WalkBack@demon_32: -1870190480
+      WalkBack@demon_33: 2065963311
+      WalkBack@demon_34: 690890505
+      WalkBack@demon_35: -1579470760
+      WalkBack@demon_36: -2083462547
+      WalkBack@demon_37: -2045639166
+      WalkBack@demon_38: -835802235
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_ButterflyPass",
+  "role": "Akari in the Requiem: she streaks down a lane, left to right, and leaves this in the air behind her for ten frames",
+  "style": "Stylized hard-edged sumi ink and lacquer on flat shapes: ink outline, flat values, a hair of gold. It lies over a bright pink street and over a dark stage",
+  "dominant_shape": "A butterfly seen from above, two crimson wings with gold veins either side of a thin lane",
+  "palette": {
+    "core": [
+      255,
+      241,
+      214
+    ],
+    "body": [
+      142,
+      21,
+      48
+    ],
+    "dark": [
+      26,
+      13,
+      20
+    ],
+    "matter": [
+      206,
+      18,
+      44
+    ],
+    "accent": [
+      232,
+      199,
+      126
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "body",
+  "beats": [
+    {
+      "frame": 2,
+      "name": "opens",
+      "expect": "The wings open from flat along the lane"
+    },
+    {
+      "frame": 7,
+      "name": "beats",
+      "expect": "They have been spread once and dip"
+    },
+    {
+      "frame": 11,
+      "name": "hangs",
+      "expect": "Spread again and still, the whole butterfly"
+    },
+    {
+      "frame": 18,
+      "name": "panes drop",
+      "expect": "Panes fall out, veins and rim stay"
+    },
+    {
+      "frame": 26,
+      "name": "exit",
+      "expect": "Short hairs of the veins near the joint, and falling panes"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Far wing 1",
+      "role": "body: opens and beats, on ones",
+      "primitive": "pages (drawn flipbook T_AkariWing01)",
+      "exit": "gone by absolute f9"
+    },
+    {
+      "name": "1:Far wing 2",
+      "role": "body: hangs, on twos",
+      "primitive": "pages (drawn flipbook T_AkariWing01)",
+      "exit": "gone by absolute f17"
+    },
+    {
+      "name": "2:Far wing 3",
+      "role": "body: panes drop, the veins draw in, on threes",
+      "primitive": "pages (drawn flipbook T_AkariWing01)",
+      "exit": "gone by absolute f29"
+    },
+    {
+      "name": "3:Near wing 1",
+      "role": "body: the same, a frame later",
+      "primitive": "pages (drawn flipbook T_AkariWing01)",
+      "exit": "gone by absolute f10"
+    },
+    {
+      "name": "4:Near wing 2",
+      "role": "body: the same, a frame later",
+      "primitive": "pages (drawn flipbook T_AkariWing01)",
+      "exit": "gone by absolute f18"
+    },
+    {
+      "name": "5:Near wing 3",
+      "role": "body: the same, a frame later",
+      "primitive": "pages (drawn flipbook T_AkariWing01)",
+      "exit": "gone by absolute f30"
+    },
+    {
+      "name": "6:Lane ink",
+      "role": "ink behind the lane",
+      "primitive": "slice_line",
+      "exit": "gone by absolute f13"
+    },
+    {
+      "name": "7:Lane",
+      "role": "the way she went",
+      "primitive": "slice_line",
+      "exit": "gone by absolute f16"
+    },
+    {
+      "name": "8:Contact",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f7"
+    },
+    {
+      "name": "8:Contact/0:Head",
+      "role": "contact at the front",
+      "primitive": "flash",
+      "exit": "gone by absolute f7"
+    },
+    {
+      "name": "9:Contact",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f38"
+    },
+    {
+      "name": "9:Contact/0:Scales of gold",
+      "role": "secondary: dust off the wings",
+      "primitive": "drops",
+      "exit": "gone by absolute f28"
+    },
+    {
+      "name": "9:Contact/1:Panes",
+      "role": "secondary: panes that fell out",
+      "primitive": "petals",
+      "exit": "gone by absolute f38"
+    }
+  ],
+  "acceptance": [
+    "Reads as a butterfly at once",
+    "One beat: open, dip, open",
+    "It comes apart into veins and panes instead of fading"
+  ],
+  "avoid": [
+    "Neon magenta, haze, soft glows or fog",
+    "A light that hides the drawing for longer than 5 frames",
+    "A cartoon insect with a face or feelers",
+    "More than one beat"
+  ]
+}

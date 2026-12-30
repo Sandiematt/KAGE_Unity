@@ -777,14 +777,10 @@ namespace Kage
             _model.Handle(e, perfectParry);
             if (e.Type == CombatEventType.BossPhaseChanged && _boss != null && e.TargetId == _model.Boss.Id && e.Index > 0)
             {
-                // A single hit can cross several thresholds. Retire the previous phase's banner too.
-                if (_boss.EntersPetalRain(e.Index)) _bannerT = _bannerDur;
-                else
-                {
-                    _phaseBanner = "PHASE " + FightHudModel.Roman(e.Index + 1) + "  ·  " + (e.Name ?? "").ToUpperInvariant();
-                    if (_lFighter == null || _lFighter.Art == null) ShowPhaseBanner();      // else it waits until the rage art is over, as the phase does
-                }
+                _phaseBanner = "PHASE " + FightHudModel.Roman(e.Index + 1) + "  ·  " + (e.Name ?? "").ToUpperInvariant();
+                if (_lFighter == null || _lFighter.Art == null) ShowPhaseBanner();      // else it waits until the rage art is over, as the phase does
             }
+            if (e.Type == CombatEventType.MoveStarted && _boss != null && e.MoveId == AkariFight.RequiemId) _bannerT = _bannerDur;     // its own title takes the place of a phase's banner
         }
 
         string _phaseBanner;
@@ -812,8 +808,7 @@ namespace Kage
                 Road = HudReader.Road(_stretch),
             };
             if (f.HasFoe) f.Foe = HudReader.Fighter(r, _foeName);
-            // Petal Rain takes every attack press: RAGE READY waits until one would do something
-            _model.RageArtInHand = l != null && l.HasRageArt && HudReader.PetalRainFrame(l) < 0;
+            _model.RageArtInHand = l != null && l.HasRageArt;
             if (f.Layout == HudLayout.Stretch) { HudReader.MiniBars(_stretch, _miniBars); f.MiniBars = _miniBars; }
             f.Speaker = _model.FightLine.Visible ? HudReader.FightLineAnchor(_lineSpeaker) : default;
             return f;

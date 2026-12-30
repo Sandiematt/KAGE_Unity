@@ -18,7 +18,7 @@ namespace Kage
     /// too late) costs the next 0.33 s, and mashing Guard gives at most one window in twenty frames.</item>
     /// <item><b>What parries.</b> A melee window that isn't Unblockable, on a fighter that
     /// <see cref="IsGuarding"/>. The hit level doesn't matter (the JS game has none): a standing guard parries a low sweep.
-    /// A projectile is only blocked unless <see cref="ParryTuning.parryProjectiles"/>; a hazard never is.</item>
+    /// A projectile is only blocked unless <see cref="ParryTuning.parryProjectiles"/> or its own <see cref="ProjectileDef.parryable"/>; a hazard never is.</item>
     /// <item><b>Defender.</b> No damage, no posture, no blockstun: it keeps its guard and can answer at once. It gains
     /// <see cref="ParryTuning.meterGain"/> Rage and the <c>VFX_Kage_Parry</c> cue plays with a short hit-stop.</item>
     /// <item><b>Attacker.</b> <see cref="GetParried"/>: it reels for its tier's stagger frames (<see cref="Tier"/>: regular, elite, sub-boss,
@@ -158,7 +158,7 @@ namespace Kage
             if (w == null || w.level == HitLevel.Unblockable || info.attacker == null || ReferenceEquals(info.attacker, this)) return;
             if (info.origin == HitOrigin.Hazard) return;
             var t = ParryT;
-            if (info.origin == HitOrigin.Projectile && !t.parryProjectiles) return;
+            if (info.origin == HitOrigin.Projectile && !t.parryProjectiles && !info.parryable) return;
             if (!IsGuarding || _parryAge > t.windowFrames || !ParryAllowed) return;
             c.resolved = true;
             c.result = HitResult.Parried;
@@ -186,10 +186,10 @@ namespace Kage
             else if (info.origin == HitOrigin.Melee) LastParryPosture = attacker.GetParried(this, info, sol, perfect);
             StyleAfterParry();                                             // the weapon's own reward (Fighter.Style.cs)
             rig?.Impulse(new Vector2(-facing * 7.6f, 2.5f), 1.1f);
-            attacker.rig?.Impulse(new Vector2(-attacker.facing * 5.2f, 1.9f), 1.1f);
+            if (!info.parryable) attacker.rig?.Impulse(new Vector2(-attacker.facing * 5.2f, 1.9f), 1.1f);      // a thrown ring is turned aside metres from the hand that threw it
             bool wood = moves is BokkenMoves && attacker.moves is BokkenMoves && info.w.sword;
             if (wood) GameFeel.Hitstop(LastParryPerfect ? 7 : 4);
-            else if (goesOn && !attacker.GuardBroken) GameFeel.Hitstop(t.stringHitstopFrames);
+            else if ((goesOn || info.parryable) && !attacker.GuardBroken) GameFeel.Hitstop(t.stringHitstopFrames);      // rings come one after the other, as the blows of a string do
             else GameFeel.Hitstop((!isPlayer ? t.foeHitstopFrames : old ? ParryTuning.OldHitstop : t.playerHitstopFrames) + (perfect ? t.perfectHitstopBonus : 0) + (LegendaryArmed && LastParryPerfect ? (SunBlade ? 1 : 2) : 0));
             NoteDefended();                                                // a parry opens the weapon's riposte (Fighter.Style.cs)
             if (PresentsCombat) GameFeel.Shake(wood ? .14f : t.shake);
@@ -201,7 +201,7 @@ namespace Kage
             {
                 if (LegendaryArmed) LegendaryParry(at, dir, _fxParried);
                 rig.HitShake(-dir, 0.017f, 0.11f);
-                attacker.rig?.HitShake(dir, 0.021f, 0.11f);
+                if (!info.parryable) attacker.rig?.HitShake(dir, 0.021f, 0.11f);
             }
             if (wood)
             {
@@ -297,6 +297,7 @@ namespace Kage
         /// </summary>
         bool CarriesOnThrough(in HitInfo info)
         {
+            if (CastingRequiem) return true;                    // nothing he turns aside ends that
             if (!ParryT.stringsGoOn || OldRules || isPlayer || info.w == null || state != FState.Attack || move == null || move.id != info.moveId) return false;
             if (input is not AIInputSource { IsProfiled: true, LegacyReplay: false }) return false;
             foreach (var w in move.hits) if (w.from > info.w.to) return true;
@@ -309,6 +310,7 @@ namespace Kage
             var t = ParryT;
             rig.Squash(0.04f);
             rig.Flash(Color.white, 0.35f, 12f);
+            if (CastingRequiem) return 0f;
             float share = t.PostureShareFor(Tier) * t.stringPostureMul * ParryWeight(by, perfect);
             return AddPosture(PostureMax * share, true, new HitInfo { attacker = by, moveId = info.moveId, window = info.window, contact = by.LastParryContact });
         }

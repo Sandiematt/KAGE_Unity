@@ -37,7 +37,7 @@ namespace Kage
                 case FlowScreen.Loadout:
                     return !w.FitsTableau;                                  // a new tableau for this stage and loadout
                 case FlowScreen.Stage:
-                    return !w.FitsTableau && !w.IsThisAttempt;              // a retry or a fresh fight; the loadout's tableau just begins
+                    return !w.FitsTableau && !w.IsThisAttempt;              // a retry, a fresh fight or the spar, which has no loadout; the loadout's tableau just begins
                 case FlowScreen.Results:
                     return !w.Stage && w.HasStageId;                        // back from the Armory: the fighters stand up again
                 case FlowScreen.Armory:

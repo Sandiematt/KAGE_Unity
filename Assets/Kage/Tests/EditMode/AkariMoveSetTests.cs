@@ -7,323 +7,319 @@ using Object = UnityEngine.Object;
 namespace Kage.Tests
 {
     /// <summary>
-    /// Akari's fan arts (AkariFight.FanArts.cs, the 2026-12-21 combat pass): Skyward Bloom, Spring Gale, the Hazy Moon and the Peony Wheel. They
-    /// register as her abilities, join her phases where they should, carry a tell and a punish window with damage in line with her kit, land from the
-    /// middle of their bands, and her AI really plays each one in the phase that brings it.
+    /// Akari's moves against the contract her drawings and her effects are made to (docs/act2-sprite-moves/akari.md): the ids, the frames, every blow with its window, its level, its damage and the
+    /// place it lands on, how far her rings reach beyond it, and how far she travels. A number that changes in the fight has to change there, and in what is drawn to it.
     /// </summary>
     public class AkariMoveSetTests
     {
-        sealed class StandStill : IInputSource
+        const HitLevel High = HitLevel.High, Mid = HitLevel.Mid, Low = HitLevel.Low, Over = HitLevel.Overhead, Red = HitLevel.Unblockable;
+        const HitPoint Rear = HitPoint.Fist, Front = HitPoint.FistF, RearHeel = HitPoint.FootN, FrontHeel = HitPoint.FootF, Knee = HitPoint.KneeN;
+
+        /// <summary>A blow of the contract: its frames, level, JS damage, what strikes and where, what it does (h heavy, f floors, l launches, t throws, r trips) and how far its rings get.</summary>
+        sealed class Blow
         {
-            public void Sample() { }
-            public FrameInput Poll(Fighter self) => default;
+            public int from, to;
+            public HitLevel level;
+            public double js;
+            public HitPoint with;
+            public Vector2 at;
+            public char does;
+            public float rings;
         }
 
-        /// <summary>Holds his guard, standing or crouching, and never moves.</summary>
-        sealed class Guarding : IInputSource
-        {
-            readonly bool _low;
-            public Guarding(bool low) { _low = low; }
-            public void Sample() { }
-            public FrameInput Poll(Fighter self) => new FrameInput { guard = true, dy = _low ? -1 : 0 };
-        }
+        static Blow B(int from, int to, HitLevel level, double js, HitPoint with, float x, float y, char does = ' ', float rings = 0f) =>
+            new() { from = from, to = to, level = level, js = js, with = with, at = new Vector2(x, y), does = does, rings = rings };
 
-        /// <summary>A pressing player: walks in and mashes in reach (as AkariKitUsageTests').</summary>
-        sealed class Masher : IInputSource
+        static readonly Blow[] None = new Blow[0];
+
+        /// <summary>A ring snapped off the fist needs four frames to be at its furthest, so such a blow is open for five.</summary>
+        static readonly (string id, int total, float travel, Blow[] blows)[] Contract =
         {
-            int _t;
-            public void Sample() { }
-            public FrameInput Poll(Fighter self)
+            ("ironSnap", 32, .25f, new[] { B(12, 14, Mid, 5, Rear, 1.22f, 1.36f) }),
+            ("quadFlurry", 66, .80f, new[] { B(13, 15, Mid, 4, Front, 1.05f, 1.40f), B(23, 25, Mid, 4, Rear, 1.08f, 1.38f), B(34, 38, High, 5, Front, 1.08f, 1.44f, ' ', 1.8f), B(47, 51, Mid, 8, Rear, 1.16f, 1.34f, 'h', 1.8f) }),
+            ("elbowSky", 48, .55f, new[] { B(13, 15, Mid, 5, Front, .80f, 1.38f), B(25, 29, High, 9, Rear, .92f, 1.62f, 'l') }),
+            ("flyingKnee", 52, 1.70f, new[] { B(15, 19, Mid, 7, Knee, .78f, 1.10f), B(27, 31, Mid, 8, Rear, 1.20f, 1.30f, 'h', 1.8f) }),
+            ("flyingKnee.demon", 52, 1.70f, new[] { B(15, 19, Mid, 7, Knee, .78f, 1.10f), B(27, 31, Mid, 8, Rear, 1.20f, 1.30f, 'h', 1.8f) }),
+            ("ankleSweep", 40, .30f, new[] { B(16, 20, Low, 6, FrontHeel, 1.24f, .12f, 'r') }),
+            ("ankleSweep.demon", 40, .30f, new[] { B(16, 20, Low, 6, FrontHeel, 1.24f, .12f, 'r') }),
+            ("axeHeel", 48, .30f, new[] { B(22, 26, Over, 10, FrontHeel, 1.30f, 1.10f, 'f') }),
+            ("crimsonPalm", 54, .25f, new[] { B(25, 30, Red, 11, Rear, 1.16f, 1.24f, 't') }),
+            ("weaveSnap", 42, .30f, new[] { B(14, 17, Mid, 8, Front, 1.06f, 1.38f, 'h') }),
+            ("trappingHands", 58, .55f, new[] { B(11, 13, Mid, 3, Rear, 1.00f, 1.36f), B(21, 23, Mid, 4, Front, .80f, 1.36f), B(33, 37, Mid, 8, Front, 1.12f, 1.22f, 't') }),
+            ("ironBridge", 50, 0f, None),
+            ("ironBridge.answer", 44, .40f, new[] { B(14, 16, Mid, 5, Front, .80f, 1.36f), B(26, 30, Mid, 8, Rear, 1.18f, 1.32f, 'h', 1.8f) }),
+
+            ("sakuraReversal", 60, 0f, None), ("sakuraReversal.demon", 60, 0f, None),
+            ("sakuraReversal.answer", 46, 0f, new[] { B(18, 23, Red, 13, FrontHeel, 1.30f, 1.12f, 't') }), ("sakuraReversal.answer.demon", 46, 0f, new[] { B(18, 23, Red, 13, FrontHeel, 1.30f, 1.12f, 't') }),
+            ("ringRepulse", 44, -.12f, new[] { B(16, 20, Red, 7, RearHeel, 1.24f, 1.04f, 't') }),
+            ("backflipVolley", 66, -2.80f, None),
+            ("goldWhip", 50, .35f, new[] { B(16, 19, Mid, 6, Front, 1.10f, 1.34f, ' ', 3.8f), B(28, 32, High, 8, Rear, 1.14f, 1.42f, 'h', 3.7f) }),
+            ("returningOrbit", 46, 0f, None), ("returningOrbit.demon", 46, 0f, None),
+            ("crimsonWave", 50, .20f, None), ("crimsonWave.demon", 50, .20f, None),
+            ("purpleSnare", 38, 0f, None),
+            ("skyStepVault", 48, 0f, new[] { B(24, 30, Over, 8, FrontHeel, .95f, .70f) }),
+            ("chainOfFive", 84, .85f, new[] { B(22, 26, High, 5, Front, 1.02f, 1.50f, ' ', 3.4f), B(40, 44, Low, 6, Rear, .95f, .50f, ' ', 3.4f), B(62, 67, Over, 10, Front, 1.05f, 1.00f, 'f', 3.3f) }),
+            ("ringLock", 118, 0f, None),
+            ("ringSaw", 44, 0f, None),
+
+            ("hannyasPrison", 26, 0f, None),
+            ("hannyasPrison.flurry", 130, 0f, new[]
             {
-                _t++;
-                var foe = self.opponent;
-                if (foe == null) return default;
-                float dx = foe.Pos.x - self.Pos.x;
-                var i = new FrameInput();
-                if (Mathf.Abs(dx) > 1.3f) i.dx = dx > 0 ? 1 : -1;
-                else if (_t % 14 == 0) { if (_t % 3 == 0) i.k = true; else i.p = true; }
-                return i;
-            }
-        }
+                B(14, 16, Mid, 3, Front, 1.05f, 1.40f), B(24, 26, Mid, 3, Rear, 1.08f, 1.38f), B(35, 37, High, 4, Front, 1.08f, 1.44f), B(63, 66, Mid, 5, Rear, 1.16f, 1.34f),
+                B(74, 78, High, 7, RearHeel, 1.16f, 1.62f), B(104, 109, Over, 11, FrontHeel, 1.20f, 1.00f, 'f'),
+            }),
+            ("ringNodeBlitz", 96, 10.2f, new[] { B(18, 24, Mid, 5, Front, 1.05f, 1.30f), B(44, 50, Mid, 5, Rear, 1.05f, 1.25f), B(70, 76, High, 8, FrontHeel, 1.20f, 1.45f, 'h') }),
+            ("orbitCyclone", 68, 2.20f, new[] { B(18, 21, Mid, 4, FrontHeel, 1.36f, 1.12f), B(30, 33, Mid, 4, FrontHeel, 1.36f, 1.12f), B(42, 47, High, 8, FrontHeel, 1.36f, 1.48f, 'h') }),
+            ("demonUpper", 52, .30f, new[] { B(16, 21, Red, 10, Rear, .90f, 1.70f, 'l') }),
+            ("independentCross", 60, 1.15f, new[] { B(18, 21, Mid, 5, Front, .80f, 1.36f), B(30, 34, Mid, 7, Rear, 1.12f, 1.32f, 'h') }),
+            ("fallingStar", 92, 0f, None),
+            ("heartOfTen", 140, 0f, None),
 
-        /// <summary>A turtle: walks in close (1.3 m) and holds his guard there, standing, a crouch now and then.</summary>
-        sealed class Turtle : IInputSource
-        {
-            int _t;
-            public void Sample() { }
-            public FrameInput Poll(Fighter self)
-            {
-                _t++;
-                var foe = self.opponent;
-                if (foe == null) return default;
-                float dx = foe.Pos.x - self.Pos.x, d = Mathf.Abs(dx);
-                if (d > 1.3f) return new FrameInput { dx = dx > 0 ? 1 : -1 };
-                return new FrameInput { guard = true, dy = (_t / 90) % 3 == 2 ? -1 : 0 };
-            }
-        }
+            ("shiftOrbit", 108, 0f, None), ("shiftHannya", 126, 0f, None),
+            ("requiem", 90, 0f, None), ("requiem.judgment", 250, 0f, None), ("requiem.spent", 130, 0f, None),
+        };
 
-        /// <summary>A jumper: keeps two to three metres off and jumps every 50 frames.</summary>
-        sealed class Hopper : IInputSource
-        {
-            int _t;
-            public void Sample() { }
-            public FrameInput Poll(Fighter self)
-            {
-                _t++;
-                var foe = self.opponent;
-                if (foe == null) return default;
-                float dx = foe.Pos.x - self.Pos.x, d = Mathf.Abs(dx);
-                var i = new FrameInput();
-                if (d > 3f) i.dx = dx > 0 ? 1 : -1;
-                else if (d < 2f) i.dx = dx > 0 ? -1 : 1;
-                if (_t % 50 == 0) i.jump = true;
-                return i;
-            }
-        }
+        public static IEnumerable<string> Ids => Contract.Select(c => c.id);
+        static (string id, int total, float travel, Blow[] blows) Sheet(string id) => Contract.Single(c => c.id == id);
+        static MoveDef Move(string id) => AkariFight.Move("akari." + id);
+
+        /// <summary>The id without the word that names the demon's drawing. (Demon Backflip Upper has it at the front.)</summary>
+        static string Plain(string id) => id != null && id.EndsWith(".demon") ? id[..^6] : id;
 
         GameObject _root;
         SimulationMode2D _simMode;
 
-        [SetUp]
-        public void SetUp() { _simMode = Physics2D.simulationMode; CharacterCatalog.Get(Akari.Id); }
+        [SetUp] public void SetUp() { _simMode = Physics2D.simulationMode; CharacterCatalog.Get(Akari.Id); }
 
         [TearDown]
         public void TearDown()
         {
             if (_root != null) Object.DestroyImmediate(_root);
-            _root = null;
             GameFeel.ManualClock = null;
             Physics2D.simulationMode = _simMode;
         }
 
-        (FightLoop loop, FightContext ctx, Fighter kage, Fighter akari) Fight(float gap, int phase, IInputSource hers, IInputSource his, int seed)
-        {
-            if (_root != null) Object.DestroyImmediate(_root);
-            _root = new GameObject("AkariMoveSet");
-            var b = new FightBuilder(_root.transform, seed, manualClock: true);
-            b.AddGround();
-            var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, his);
-            var akari = b.Spawn(CharacterCatalog.Get(Akari.Id), 1, hers);
-            var ctx = b.Build();
-            ctx.Begin();
-            kage.ResetForRound(-gap * 0.5f, 1f); kage.BeginFight();
-            akari.ResetForRound(gap * 0.5f, -1f); akari.BeginFight();
-            kage.maxHealth = kage.health = 1e6f;
-            akari.health = akari.maxHealth * Hp[phase];
-            akari.Phases.JumpTo(phase);
-            b.Loop.StepHeadless();
-            return (b.Loop, ctx, kage, akari);
-        }
-
-        static readonly float[] Hp = { 0.95f, 0.6f, 0.28f, 0.1f };
-        static readonly string[] Melee = { AkariFight.SpringGaleId, AkariFight.HazyMoonId, AkariFight.PeonyWheelId };
-
-        // ================================================================ data
-
         [Test]
-        public void Fan_arts_register_and_each_phase_enables_its_own()
+        public void She_has_the_moves_of_the_contract_and_no_other()
         {
-            var def = CharacterCatalog.Get(Akari.Id);
-            var b = BossCatalog.Get(Akari.Id);
-            Assert.AreEqual(4, AkariFight.FanArtIds.Count(), "four new moves");
-            foreach (var id in AkariFight.FanArtIds)
+            CollectionAssert.AreEquivalent(Contract.Select(c => "akari." + c.id), AkariFight.AllMoveIds);
+            var hers = AkariFight.AllAbilityIds.ToArray();
+            CollectionAssert.AllItemsAreUnique(hers);
+            CollectionAssert.AreEqual(hers, CharacterCatalog.Get(Akari.Id).abilities);
+            // what no button starts: the answers, the flurry in the cage, the shifts, Tenfold Judgment, and the demon's drawings of what she has already
+            var led = new[]
+            {
+                AkariFight.IronBridgeAnswerId, AkariFight.SakuraReversalAnswerId, AkariFight.PrisonFlurryId, AkariFight.ShiftOrbitId, AkariFight.ShiftHannyaId, AkariFight.RequiemId,
+                AkariFight.TenfoldJudgmentId, AkariFight.RequiemSpentId,
+            };
+            CollectionAssert.AreEquivalent(AkariFight.AllMoveIds.Where(id => !id.EndsWith(".demon")).Except(led), hers);
+            foreach (string id in hers)
             {
                 var a = AbilityCatalog.Get(id);
                 Assert.IsNotNull(a?.move, id);
-                Assert.IsFalse(a.when(null, null), id + ": the shared AI never picks it; her style presses it");
-                CollectionAssert.Contains(def.abilities, id);
-                Assert.Greater(a.cooldownFrames, 0, id + " has a cooldown");
-                CollectionAssert.Contains(AkariFight.AllMoves, a.move, id + " is one of her moves");
+                Assert.Greater(a.cooldownFrames, 0, id);
+                Assert.AreEqual(id, a.move.id, "a clip is found by the id of the move");
             }
-            CollectionAssert.IsSubsetOf(AkariFight.FanArtsI, b.phases[0].abilities);
-            foreach (var id in AkariFight.FanArtsII) { CollectionAssert.DoesNotContain(b.phases[0].abilities, id); CollectionAssert.Contains(b.phases[1].abilities, id); }
-            foreach (var id in AkariFight.FanArtsIII) { CollectionAssert.DoesNotContain(b.phases[1].abilities, id); CollectionAssert.Contains(b.phases[2].abilities, id); }
-            CollectionAssert.IsSubsetOf(AkariFight.FanArtIds.ToArray(), b.phases[3].abilities, "the Requiem keeps them all");
-            var moves = AkariStyle.Moves;
-            foreach (var id in new[] { AkariFight.SkywardBloomId, AkariFight.SpringGaleId, AkariFight.HazyMoonId, AkariFight.HazyMoonHighId, AkariFight.HazyMoonLowId, AkariFight.PeonyWheelId })
-                CollectionAssert.Contains(moves, id, id + " is a move her style may play");
         }
 
         [Test]
-        public void Each_fan_art_has_a_tell_a_punish_window_and_damage_in_line_with_her_kit()
+        public void The_demon_has_drawings_of_her_own_for_what_she_keeps()
         {
-            AkariFight.Register();
-            int lightest = AkariFight.Dmg(3), heaviest = AkariFight.Dmg(15), comboCap = AkariFight.Dmg(30);
-            var cut = new Dictionary<MoveDef, int>
+            _root = new GameObject("Akari the demon");
+            var b = new FightBuilder(_root.transform, 1, manualClock: true);
+            b.AddGround();
+            var her = b.Spawn(CharacterCatalog.Get(Akari.Id), 1, new ScriptedInput());
+            b.Build().Begin();
+            foreach (string id in AkariFight.KeptIds)
             {
-                // the frames before the first blow, counted from the press (the Hazy Moon's endings follow its feint)
-                [AkariFight.SpringGale] = 0, [AkariFight.HazyMoonHigh] = AkariFight.HazyMoonFeint, [AkariFight.HazyMoonLow] = AkariFight.HazyMoonFeint,
-                [AkariFight.PeonyWheel] = 0,
-            };
-            var tells = new HashSet<string> { AkariFight.GemCue, AkariFight.GemNearCue, AkariFight.ArcHighCue };
-            foreach (var (m, lead) in cut)
-            {
-                var first = m.hits.OrderBy(w => w.from).First();
-                int last = m.hits.Max(w => w.to);
-                Assert.GreaterOrEqual(first.from + lead, 18, m.id + ": a wind-up he can see (18 frames or more)");
-                Assert.IsTrue(m.cues.Any(c => c.frame < first.from && tells.Contains(c.cue)) || (lead > 0 && AkariFight.HazyMoon.cues.Any(c => tells.Contains(c.cue))),
-                    m.id + ": a tell cue before the blow");
-                Assert.GreaterOrEqual(m.total - last, 18, m.id + ": a recovery he can punish");
-                foreach (var w in m.hits)
-                {
-                    Assert.IsTrue(w.fixedDamage, m.id);
-                    Assert.That(w.dmg, Is.InRange(lightest, heaviest), m.id + " window damage");
-                }
-                Assert.LessOrEqual(m.hits.Sum(w => w.dmg), comboCap, m.id + ": no more than Thousand Cuts in all");
+                her.Phases.JumpTo(0);
+                Assert.IsNull(AkariFight.Ability(id).move.variantFor(her), id);
+                her.Phases.JumpTo(2);
+                Assert.IsTrue(her.AbilityEnabled(id), id);
+                var hers = AkariFight.Ability(id).move.variantFor(her);
+                Assert.AreEqual(id + ".demon", hers.id);
+                Assert.AreEqual(AkariFight.Ability(id).move.total, hers.total);
             }
-            // the mix-up: one feint, two endings that cut on the same frame, one over a crouching guard and one under a standing one
-            Assert.AreEqual(HitLevel.Overhead, AkariFight.HazyMoonHigh.hits.Single().level);
-            Assert.AreEqual(HitLevel.Low, AkariFight.HazyMoonLow.hits.Single().level);
-            Assert.AreEqual(AkariFight.HazyMoonHigh.hits[0].from, AkariFight.HazyMoonLow.hits[0].from, "both endings cut on the same beat");
-            CollectionAssert.AreNotEquivalent(AkariFight.HazyMoonHigh.cues.Select(c => c.cue).ToArray(), AkariFight.HazyMoonLow.cues.Select(c => c.cue).ToArray(),
-                "each ending has a cue of its own");
-            Assert.IsTrue(AkariFight.HazyMoonHigh.hits.Concat(AkariFight.HazyMoonLow.hits).All(w => !w.unguardable), "both are guardable: it is a guess, not a gift");
-            // the Peony Wheel's low is delayed after its two mids, with its own glint between
-            var wheel = AkariFight.PeonyWheel.hits.OrderBy(w => w.from).ToArray();
-            Assert.AreEqual(HitLevel.Low, wheel[2].level);
-            Assert.GreaterOrEqual(wheel[2].from - wheel[1].to, 8, "the low comes after a beat");
-            Assert.IsTrue(AkariFight.PeonyWheel.cues.Any(c => c.cue == AkariFight.GemNearCue && c.frame > wheel[1].to && c.frame < wheel[2].from), "a glint warns of the low");
-            // Skyward Bloom: thrown on its wind-up, a launcher in line with her blade, and she stays open until it is home
-            Assert.AreEqual(AkariFight.SkywardWindup, AkariFight.SkywardBloom.steps.Min(s => s.frame));
-            Assert.That(AkariFight.Kite.hit.dmg, Is.InRange(lightest, heaviest));
-            Assert.IsTrue(AkariFight.Kite.hit.launch && AkariFight.Kite.hit.fixedDamage);
-            Assert.GreaterOrEqual(AkariFight.SkywardBloom.total - AkariFight.SkywardWindup, 40, "open while the blade is out");
+            Assert.AreEqual(AkariFight.SakuraReversalAnswerId + ".demon", AkariFight.SakuraReversalDemon.counterAnswer.id);
         }
 
-        // ================================================================ reach
-
-        /// <summary>Presses <paramref name="id"/> in phase III with a still Kage <paramref name="d"/> metres off: her windows that hit or were guarded.</summary>
-        HashSet<string> Probe(string id, float d, IInputSource his = null, int seed = 2718)
+        [TestCaseSource(nameof(Ids))]
+        public void Its_frames_and_blows_are_the_sheet_s(string id)
         {
-            var def = CharacterCatalog.Get(Akari.Id);
-            int slot = def.abilities.IndexOf(id) + 1;
-            var (loop, ctx, kage, akari) = Fight(d, 2, new ScriptedInput().Add(2).Add(1, ability: slot).Add(600), his ?? new StandStill(), seed);
-            var landed = new HashSet<string>();
-            void On(CombatEvent e)
+            var (_, total, travel, blows) = Sheet(id);
+            var m = Move(id);
+            Assert.AreEqual(total, m.total, "frames");
+            Assert.AreEqual(blows.Length, m.hits.Count, "blows");
+            for (int i = 0; i < blows.Length; i++)
             {
-                if (e.Source == akari && e.Target == kage && (e.Type == CombatEventType.Hit || e.Type == CombatEventType.Blocked)) landed.Add(e.MoveId + "#" + e.Window);
+                var (want, w) = (blows[i], m.hits[i]);
+                Assert.AreEqual((want.from, want.to, want.level), (w.from, w.to, w.level), $"blow {i + 1}");
+                Assert.AreEqual(AkariFight.Dmg(want.js), w.dmg, $"blow {i + 1}: damage");
+                Assert.IsTrue(w.fixedDamage, $"blow {i + 1}: the number of the sheet");
+                Assert.AreEqual(want.does is 'f' or 'r', w.knockdown, $"blow {i + 1}: floors him");
+                Assert.AreEqual(want.does == 'l', w.launch, $"blow {i + 1}: launches");
+                Assert.AreEqual(want.does is 'h' or 'f' or 't' || want.level == Red, w.heavy, $"blow {i + 1}: heavy");
+                CollectionAssert.Contains(w.points, want.with, $"blow {i + 1}: what strikes");
+                Assert.IsFalse(w.unguardable, "gold can be guarded, and red can't be parried either");
+                Assert.AreEqual(want.rings > 0f, w.line != null, $"blow {i + 1}: rings thrown out");
+                if (want.rings > 0f) Assert.AreEqual(want.rings, Enumerable.Range(w.from, w.to - w.from + 1).Max(f => w.line(f).to.x), .06f, $"blow {i + 1}: how far they get");
             }
-            ctx.Events.Published += On;
-            bool started = false;
-            int idle = 0;
-            for (int i = 0; i < 900 && idle < 30; i++)
-            {
-                loop.StepHeadless();
-                started |= akari.IsAttacking;
-                idle = started && !akari.IsAttacking ? idle + 1 : 0;
-            }
-            ctx.Events.Published -= On;
-            Assert.IsTrue(started, id + " started");
-            return landed;
+            Assert.AreEqual(travel, m.motions.Sum(e => e.vel.x * (e.to - e.from + 1) / 60f), .02f, "travel");
         }
 
+        /// <summary>The drawings are made to these places and may slide 0.45 m to them. The skeleton itself is held to 0.12.</summary>
         [Test]
-        public void Every_blow_of_each_melee_fan_art_lands_from_the_middle_of_its_band()
+        public void Every_blow_lands_where_the_sheet_says()
         {
+            _root = new GameObject("Akari's reach");
+            var b = new FightBuilder(_root.transform, 1, manualClock: true);
+            b.AddGround();
+            var her = b.Spawn(CharacterCatalog.Get(Akari.Id), 1, new ScriptedInput());
+            b.Build().Begin();
             var bad = new List<string>();
-            foreach (var id in Melee)
-            {
-                var a = AbilityCatalog.Get(id);
-                float mid = Mathf.Max(0.6f, Mathf.Lerp(a.range.x, a.range.y, 0.5f));
-                int windows = id == AkariFight.HazyMoonId ? 1 : a.move.hits.Count;
-                var got = Probe(id, mid);
-                if (got.Count < windows) bad.Add($"{id}: {got.Count} of {windows} from {mid:0.00} m ({string.Join(", ", got)})");
-            }
+            foreach (var (id, _, _, blows) in Contract)
+                for (int i = 0; i < blows.Length; i++)
+                {
+                    var (m, w) = (Move(id), Move(id).hits[i]);
+                    float nearest = float.MaxValue;
+                    for (int frame = w.from; frame <= w.to; frame++)
+                        nearest = Mathf.Min(nearest, Vector2.Distance(blows[i].at, SpriteBridge.Furthest(her, m, new HitWindow { from = frame, to = frame, points = new[] { blows[i].with } }).at));
+                    if (nearest > .12f) bad.Add($"{id}, blow {i + 1}: {nearest:0.00} m from {blows[i].at}");
+                }
             Assert.IsEmpty(bad, string.Join("\n", bad));
         }
 
         [Test]
-        public void Skyward_Bloom_cuts_a_Kage_in_the_air_and_comes_home()
+        public void What_strikes_near_the_body_strikes_too()
         {
-            var def = CharacterCatalog.Get(Akari.Id);
-            int slot = def.abilities.IndexOf(AkariFight.SkywardBloomId) + 1;
-            var (loop, ctx, kage, akari) = Fight(3.2f, 0, new ScriptedInput().Add(2).Add(1, ability: slot).Add(600), new StandStill(), 4040);
-            var hits = new List<string>();
-            ctx.Events.Published += e => { if (e.Source == akari && e.Target == kage && e.Type == CombatEventType.Hit) hits.Add(e.MoveId); };
-            bool thrown = false;
-            for (int i = 0; i < 160; i++)
+            foreach (var w in AkariFight.AllMoves.SelectMany(m => m.hits))
             {
-                // he hangs at the top of a jump, 1.6 m up, until the blade has passed
-                if (hits.Count == 0) { kage.rb.position = new Vector2(kage.rb.position.x, 1.6f); kage.rb.linearVelocity = Vector2.zero; }
-                loop.StepHeadless();
-                thrown |= ctx.Projectiles.Any(p => p.Def == AkariFight.Kite);
+                if (w.points.Contains(HitPoint.Fist) || w.points.Contains(HitPoint.FistF)) CollectionAssert.Contains(w.points, HitPoint.Ring, "a fist counts with the rings on its forearm");
+                if (w.points.Contains(HitPoint.FootF)) CollectionAssert.Contains(w.points, HitPoint.ShinF, "and a heel with its shin");
+                if (w.points.Contains(HitPoint.FootN)) CollectionAssert.Contains(w.points, HitPoint.ShinN);
             }
-            Assert.IsTrue(thrown, "the blade flew");
-            CollectionAssert.Contains(hits, AkariFight.SkywardBloomId, "it cut him in the air: " + string.Join(", ", hits));
-            Assert.IsFalse(ctx.Projectiles.Any(p => p.Def == AkariFight.Kite), "caught, or gone with her move");
-            Assert.IsFalse(akari.IsAttacking && akari.move == AkariFight.SkywardBloom, "her recovery ran out");
         }
 
         [Test]
-        public void Hazy_Moon_shows_both_endings_and_leans_against_the_guard_he_holds()
+        public void Every_button_gives_a_move_of_the_phase_and_none_of_the_family_s()
         {
-            int Count(bool lowGuard, out int moons)
-            {
-                int roots = 0;
-                moons = 0;
-                for (int seed = 0; seed < 30; seed++)
-                {
-                    var (loop, _, _, akari) = Fight(1.2f, 1, new ScriptedInput(), new Guarding(lowGuard), 900 + seed);
-                    akari.QueueForcedMove(AkariFight.HazyMoon);
-                    for (int i = 0; i < AkariFight.HazyMoonFeint + 6; i++) loop.StepHeadless();
-                    if (akari.move == AkariFight.HazyMoonLow) roots++;
-                    else if (akari.move == AkariFight.HazyMoonHigh) moons++;
-                }
-                return roots;
-            }
-            int rootsStanding = Count(false, out int moonsStanding);
-            int rootsCrouching = Count(true, out int moonsCrouching);
-            string report = $"standing guard: {rootsStanding} low, {moonsStanding} high; crouching guard: {rootsCrouching} low, {moonsCrouching} high";
-            Assert.AreEqual(30, rootsStanding + moonsStanding, "every feint ends in one of the two: " + report);
-            Assert.AreEqual(30, rootsCrouching + moonsCrouching, report);
-            Assert.Greater(rootsStanding, moonsStanding, "under a standing guard she goes low more often: " + report);
-            Assert.Greater(moonsCrouching, rootsCrouching, "over a crouching one she goes high more often: " + report);
-            Assert.Greater(moonsStanding + rootsCrouching, 0, "and the other ending still comes: " + report);
-        }
-
-        // ================================================================ her AI plays them
-
-        [Test]
-        public void Her_AI_plays_every_fan_art_in_the_phases_that_have_it()
-        {
-            var bring = new[] { AkariFight.FanArtsI, AkariFight.FanArtsII, AkariFight.FanArtsIII };
-            var report = new List<string>();
-            var fails = new List<string>();
-            var played = new HashSet<string>();
+            _root = new GameObject("Akari's buttons");
+            var b = new FightBuilder(_root.transform, 1, manualClock: true);
+            b.AddGround();
+            b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new ScriptedInput());
+            var her = b.Spawn(CharacterCatalog.Get(Akari.Id), 1, new ScriptedInput());
+            b.Build().Begin();
+            Assert.IsInstanceOf<AkariMoves>(her.moves);
+            Assert.IsFalse(her.moves.All.Any(m => m.id.StartsWith("twin.") && m != her.moves.throwGrab && m != her.moves.throwWhiff), "none of the twin family's");
+            var given = new HashSet<MoveDef>();
             for (int phase = 0; phase < 3; phase++)
             {
-                var counts = new Dictionary<string, int>();
-                foreach (var (name, make) in new (string, System.Func<IInputSource>)[] { ("masher", () => new Masher()), ("turtle", () => new Turtle()), ("hopper", () => new Hopper()) })
-                {
-                    var ai = new AIInputSource { level = 0.8f };
-                    var (loop, _, kage, akari) = Fight(3.2f, phase, ai, make(), 5100 + phase * 13 + name.Length);
-                    MoveDef last = null;
-                    int lastFrame = -1;
-                    for (int f = 0; f < 60 * 60; f++)
-                    {
-                        loop.StepHeadless();
-                        kage.health = kage.maxHealth;
-                        if (akari.health < akari.maxHealth * (Hp[phase] - 0.04f)) akari.health = akari.maxHealth * Hp[phase];
-                        if (!akari.IsAttacking || akari.move == null) { last = null; continue; }
-                        bool started = akari.move != last || akari.moveFrame < lastFrame;
-                        last = akari.move; lastFrame = akari.moveFrame;
-                        if (started && AkariFight.FanArtIds.Contains(akari.move.id)) counts[akari.move.id] = counts.TryGetValue(akari.move.id, out int n) ? n + 1 : 1;
-                    }
-                    Assert.AreEqual(phase, akari.Phases.Index, "the phase held");
-                }
-                report.Add($"phase {phase + 1}: " + string.Join(", ", counts.OrderByDescending(kv => kv.Value).Select(kv => kv.Key.Replace("akari.", "") + " " + kv.Value)));
-                if (counts.Count == 0) fails.Add($"phase {phase + 1} played no fan art");
-                foreach (var id in counts.Keys)
-                {
-                    played.Add(id);
-                    if (!BossCatalog.Get(Akari.Id).phases[phase].abilities.Contains(id)) fails.Add($"phase {phase + 1} played {id}, which it does not enable");
-                }
+                her.Phases.JumpTo(phase);
+                var has = her.Phases.Current.abilities;
+                foreach (var button in new[] { Btn.P, Btn.K, Btn.S })
+                    foreach (int fwd in new[] { -1, 0, 1 })
+                        foreach (int dy in new[] { -1, 0, 1 })
+                        {
+                            var m = her.moves.Select(button, fwd, dy, false, her);
+                            CollectionAssert.Contains(has, Plain(m?.id), $"phase {phase + 1}, {button} {fwd} {dy}");
+                            Assert.AreEqual(phase == 2 && AkariFight.KeptIds.Contains(Plain(m.id)), m.id.EndsWith(".demon"), "drawn as she is seen now");
+                            given.Add(m);
+                            Assert.IsNull(her.moves.Select(button, fwd, dy, true, her), "nothing in the air");
+                        }
             }
-            // each one comes up in a phase that has it (they are rare beside her signatures, which come first: the owner wants those on screen)
-            foreach (var id in AkariFight.FanArtIds)
-                if (!played.Contains(id)) fails.Add($"{id} was never played (enabled from phase {System.Array.FindIndex(bring, b => b.Contains(id)) + 1})");
-            TestContext.WriteLine(string.Join("\n", report));
-            Assert.IsEmpty(fails, string.Join("\n", fails) + "\n" + string.Join("\n", report));
+            CollectionAssert.AreEquivalent(((FoeMoves)her.moves).Own, given, "and all of them come from a button");
+        }
+
+        [Test]
+        public void She_can_not_be_touched_only_where_the_sheet_says_so()
+        {
+            void From(string id, int from, int to) => Assert.AreEqual((from, to), (Move(id).invulnFrom, Move(id).invulnTo), id);
+            From("weaveSnap", 3, 10);
+            From("backflipVolley", 6, 34);
+            From("demonUpper", 0, 11);
+            From("shiftOrbit", 0, 90);
+            From("shiftHannya", 0, 108);
+            From("requiem", AkariFight.RequiemHolds, 90);
+            From("requiem.judgment", 0, 250);
+            Assert.AreEqual((6, 28), (AkariFight.IronBridge.counterFrom, AkariFight.IronBridge.counterTo));
+            Assert.AreEqual((6, 36), (AkariFight.SakuraReversal.counterFrom, AkariFight.SakuraReversal.counterTo));
+            foreach (var hold in new[] { AkariFight.IronBridge, AkariFight.SakuraReversal, AkariFight.SakuraReversalDemon })
+            {
+                Assert.IsTrue(hold.counterFrontOnly, hold.id);
+                Assert.AreEqual(Plain(hold.id) + ".answer" + (hold.id.EndsWith(".demon") ? ".demon" : ""), hold.counterAnswer.id);
+                Assert.GreaterOrEqual(hold.total - hold.counterTo, 22, hold.id + ": left alone she is open");
+            }
+            foreach (var m in AkariFight.AllMoves) foreach (var w in m.hits) Assert.IsFalse(m.Invulnerable(w.from) || m.Vanished(w.from), m.id + ": who strikes can be struck");
+        }
+
+        [Test]
+        public void Every_move_is_well_formed()
+        {
+            foreach (var m in AkariFight.AllMoves)
+            {
+                for (int i = 1; i < m.keys.Count; i++) Assert.Less(m.keys[i - 1].frame, m.keys[i].frame, m.id + ": poses in the order of their frames");
+                Assert.AreEqual(m.total, m.keys[^1].frame, m.id + ": it ends in a pose");
+                Assert.IsTrue(m.steps.All(s => s.frame <= m.total), m.id + ": nothing happens after its end");
+            }
+        }
+
+        // ================================================================ fair, however fast
+
+        static float RateOf(MoveDef m) => m.trueTime ? 1f : AkariFight.PhaseRate[m.id.EndsWith(".demon") || AkariFight.HannyaIds.Any(m.id.StartsWith) ? 2 : AkariFight.OrbitIds.Any(m.id.StartsWith) ? 1 : 0];
+
+        [Test]
+        public void Between_two_blows_of_a_string_a_guard_can_go_up_and_after_the_last_she_is_open()
+        {
+            foreach (var m in AkariFight.AllMoves.Where(m => m.hits.Count > 0))
+            {
+                float rate = RateOf(m);
+                for (int i = 1; i < m.hits.Count; i++)
+                {
+                    float apart = (m.hits[i].from - m.hits[i - 1].from) / rate;
+                    Assert.GreaterOrEqual(apart, 7.8f, m.id + ": the short lockout after a parry is over");
+                    Assert.IsTrue(m.hits[i - 1].trueStun);
+                    Assert.Less(m.hits[i - 1].stun, apart, $"{m.id}, blow {i}: he can guard the next one, whether this one landed or not");
+                }
+                Assert.GreaterOrEqual((m.total - m.hits[^1].to) / rate, 10f, m.id + ": the last one's recovery stands");
+            }
+        }
+
+        [Test]
+        public void Nothing_of_hers_strikes_within_ten_frames_of_a_blow_of_the_cage()
+        {
+            float rate = AkariFight.PhaseRate[2];
+            int Tick(int frame) => Mathf.CeilToInt(frame / rate - 1e-3f);
+            int shut = Tick(16), begins = Tick(AkariFight.HannyasPrison.total);
+            for (int pulse = AkariFight.FirstPulse; pulse <= AkariFight.CageFrames; pulse += AkariFight.PulseEvery)
+                foreach (var w in AkariFight.PrisonFlurry.hits)
+                    Assert.GreaterOrEqual(Mathf.Abs(begins + Tick(w.from) - shut - pulse), AkariFight.BetweenParries, $"the blow on {w.from} and the ring on {pulse}");
+        }
+
+        [Test]
+        public void The_beats_of_the_judgment_and_of_the_contest_can_all_be_parried()
+        {
+            CollectionAssert.AreEqual(new[] { 0, 28, 54, 78, 90, 112, 123, 134, 154, 188 }, AkariFight.Beats);
+            foreach (var beats in new[] { AkariFight.Beats, AkariFight.LockBeats })
+                for (int i = 1; i < beats.Length; i++) Assert.GreaterOrEqual(beats[i] - beats[i - 1], AkariFight.BetweenParries);
+            Assert.IsTrue(AkariFight.TenfoldJudgment.trueTime && AkariFight.RingLock.trueTime, "in true sixtieths, whatever her rate");
+            Assert.GreaterOrEqual(AkariFight.BeatShown, 18, "seen before it strikes");
+            Assert.Less(AkariFight.LockBeats[^1], AkariFight.LockOver);
+            Assert.GreaterOrEqual(AkariFight.RequiemKneels - AkariFight.RequiemLands, 50, "and then she is open");
+        }
+
+        [Test]
+        public void Her_chains_stay_in_the_phase_that_has_them()
+        {
+            var strings = BossTuning.Current.Table(Akari.Id);
+            CollectionAssert.AreEqual(new[] { .72f, .88f, .96f }, strings.chance);
+            CollectionAssert.AreEqual(new[] { 8, 5, 2 }, strings.beat);
+            for (int phase = 0; phase < 3; phase++)
+            {
+                var has = AkariFight.PhaseAbilities(phase);
+                foreach (string id in has.Where(id => AkariFight.Ability(id).chain != null && !(phase == 0 && id == AkariFight.TrappingHandsId)))
+                    Assert.IsTrue(AkariFight.Ability(id).chain.Any(has.Contains), $"{id} leads somewhere in phase {phase + 1}");
+            }
+            foreach (string id in AkariFight.AllAbilityIds) Assert.AreEqual(AkariFight.Ability(id).move.hits.Count == 0, AkariFight.Ability(id).landsLater, id + ": what her rings do later is no miss");
         }
     }
 }

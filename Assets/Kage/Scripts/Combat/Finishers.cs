@@ -307,9 +307,9 @@ namespace Kage
             return best;
         }
 
-        /// <summary>True for a mini-boss or a sub-boss with a little health left, that a finisher could hold now.</summary>
+        /// <summary>True for a mini-boss or a sub-boss with a little health left, that a finisher could hold now. Never a brother in the spar (<see cref="Fighter.yields"/>).</summary>
         public static bool NearlyBeaten(Fighter foe) =>
-            foe != null && TierOf(foe) != FinisherTier.None && !foe.Pinned && foe.health > 0f && foe.maxHealth > 0f &&
+            foe != null && TierOf(foe) != FinisherTier.None && !foe.yields && !foe.Pinned && foe.health > 0f && foe.maxHealth > 0f &&
             foe.health <= foe.maxHealth * LowHealth &&
             foe.state is not (FState.KO or FState.Thrown or FState.Down or FState.Intro or FState.Victory or FState.Ultimate);
 

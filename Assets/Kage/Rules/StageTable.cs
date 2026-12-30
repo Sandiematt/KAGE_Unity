@@ -7,7 +7,7 @@ namespace Kage.Rules
     // and clue positions. Road positions are JS pixels, as the JS game authored them; StretchData turns them into metres (JsUnits, ADR-0010).
     // Edit the values here. Readers go through GameRules (Chapters, Stages, Stage, Chapter) and StretchData.FromStage, never this class.
 
-    /// <summary>The kinds of stage in this scope. <see cref="Spar"/> is the Interlude's (SAN-158): one round on a clock that nobody wins.</summary>
+    /// <summary>The kinds of stage in this scope. <see cref="Spar"/> is the Interlude's (SAN-158): one round that nobody wins.</summary>
     public static class StageKind
     {
         public const string Stretch = "stretch", SubBoss = "subboss", Boss = "boss", Spar = "spar";

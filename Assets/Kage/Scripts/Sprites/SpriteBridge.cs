@@ -44,6 +44,8 @@ namespace Kage
         public readonly IdleBreath Breath;
         /// <summary>His own sprite is drawn with the breath in it. Raikon has a material of his own for that (<see cref="RaikonCloth"/>).</summary>
         bool Breathes => Breath != null && _f.CharacterId != Raikon.Id;
+        /// <summary>His drawing is turned into the paints of his phase (<see cref="AkariPaint"/>).</summary>
+        readonly bool _repaints;
         readonly SpriteFall _fall;
         SpriteClip _clip;
         Vector2 _feet;
@@ -83,7 +85,8 @@ namespace Kage
                 Raikon.Id => new IdleBreath(.8f, false),
                 _ => null,
             };
-            _view.body.sharedMaterial = Breathes && IdleBreath.Material != null ? IdleBreath.Material : MeshKit.Alpha;
+            _repaints = f.CharacterId == Akari.Id && AkariPaint.Material != null;
+            _view.body.sharedMaterial = _repaints ? AkariPaint.Material : Breathes && IdleBreath.Material != null ? IdleBreath.Material : MeshKit.Alpha;
             _fall = new SpriteFall(f);
             MakeDresser();
             _lastX = f.transform.position.x;
@@ -166,6 +169,7 @@ namespace Kage
             _block.SetVector(MeshKit.PropColor, new Vector4(1f, 1f, 1f, alpha));
             _block.SetColor(MeshKit.PropFlashColor, colour);
             _block.SetFloat(MeshKit.PropFlash, flash);
+            if (_repaints) _block.SetFloat(AkariPaint.LevelId, AkariPaint.Level(_f));
             if (Breathes)
             {
                 Breath.Give(_block, upright);
@@ -438,7 +442,7 @@ namespace Kage
                     when Has("Parry", out var parry) && _sinceParry * parry.fps < parry.frameCount && (_sinceParry == 0f || _f.state is FState.Idle or FState.Crouch):
                     return Once(parry, _sinceParry);
                 case FState.Idle or FState.Crouch or FState.Walk when _guard > 0f && !_f.InGuardStance: return Guard(_guard);     // coming down
-                case FState.Walk or FState.Run or FState.Skid when !Kage: return Steps(Set.Clips[_runs > 0f ? SpriteClips.Run : SpriteClips.Walk], moved);
+                case FState.Walk or FState.Run or FState.Skid when !Kage: return _runs <= 0f && _f.GaitDir < 0f && Has(SpriteClips.WalkBack, out var back) ? Steps(back, -moved) : Steps(Set.Clips[_runs > 0f ? SpriteClips.Run : SpriteClips.Walk], moved);
                 case FState.Walk: return Steps(Set.Clips[SpriteClips.Walk], moved);
                 case FState.Dash when !_f.Grounded: return Airborne();
                 case FState.Dash when !_f.IsForwardDash: return Guard(_clock);
@@ -449,6 +453,8 @@ namespace Kage
                     float landing = Mathf.Clamp01(_clock * 60f / _f.LandingFrames);
                     return (jump, jump.frameCount - 2 + landing * (Kage ? 1.99f : 1f));
                 case FState.Blockstun: return Guard(Kage ? float.MaxValue : _guard);
+                case FState.Hitstun when AkariFight.KneelsBroken(_f) && Has(AkariFight.RequiemSpentId, out var spent):       // ten of ten parried
+                    return Part(spent, Mathf.Lerp(AkariFight.KneelingPart.x, AkariFight.KneelingPart.y, _clock / 2f));
                 case FState.Hitstun: return Stagger();
                 case FState.Thrown: return Once(Set.Clips[SpriteClips.HitRecoil], _clock);      // taken hold of; off his feet he falls (SpriteFall)
                 case FState.Idle or FState.Crouch when _f.InGuardStance: return Guard(Kage ? _clock : _guard);

@@ -27,6 +27,8 @@ namespace Kage
         public int window;
         /// <summary>What delivered the hit: a fighter's melee window (the default), a projectile or a hazard. The parry reads it (SAN-91).</summary>
         public HitOrigin origin;
+        /// <summary>It was thrown, and can be parried all the same (<see cref="ProjectileDef.parryable"/>). A melee blow needs no leave.</summary>
+        public bool parryable;
         /// <summary>The attacker's weapon style's posture multiplier (docs/weapon-styles.md); 0 (the default) counts as 1.</summary>
         public float posture;
         public float PostureScale => posture > 0f ? posture : 1f;
@@ -123,10 +125,15 @@ namespace Kage
         // ---- stats ----
         public float maxHealth = 100f, health = 100f, meter;
         /// <summary>
-        /// Health no blow takes this fighter below (SAN-158): the spar's interrupt threshold (<see cref="FightFormat.InterruptAt"/> × max), so
-        /// nobody is knocked out; 0 in every other fight. Set by <see cref="FightSession"/>.
+        /// Health no blow takes this fighter below (SAN-158): in the first half of the brothers' spar, so that the second is always fought
+        /// (<see cref="FightSession.SwordsFloor"/> × max). 0 in every other fight. Set by <see cref="FightSession"/>.
         /// </summary>
         public float healthFloor;
+        /// <summary>
+        /// A brother in the spar: with no health left he is not knocked out. He goes off his feet and stays down (Fighter.Reaction.cs), with no
+        /// K.O. and no finisher on him. Set by <see cref="FightSession"/>.
+        /// </summary>
+        public bool yields;
         public int roundsWon;
 
         // ---- state ----
@@ -270,7 +277,7 @@ namespace Kage
             _decayFrames = 0;
             ResetAscendantHooks();              // a phase entry or escape queued last round is dropped (Fighter.Ascendant.cs)
             ResetFinisher();                    // no finisher running or holding him (Fighter.Finisher.cs)
-            ResetStatus();                      // no poison or lotus bind carries into a new round (Fighter.Status.cs)
+            ResetStatus();                      // no cage or lotus bind carries into a new round (Fighter.Status.cs)
             Phases?.Reset();                    // a boss starts again from its first phase (SAN-102)
             SetFacing(face, true);
             move = null;
@@ -384,7 +391,7 @@ namespace Kage
             if (state == FState.KO) return;
             var inp = _inp;
             _inp = default;
-            StatusTick(ref inp);     // poison, and a lotus bind that holds the fighter and eats its input (Fighter.Status.cs)
+            StatusTick(ref inp);     // a lotus bind that holds the fighter and eats its input (Fighter.Status.cs)
             if (state == FState.KO) return;
             stateFrame++;
             AgeBuffer();

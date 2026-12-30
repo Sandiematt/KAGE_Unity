@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_JadeDart",
+  "role": "Akari in every phase: poison goes in, a petal dart or the needle of a seal",
+  "style": "Stylized hard-edged sumi ink and lacquer on flat shapes: ink outline, flat values, a hair of gold. It lies over a bright pink street and over a dark stage",
+  "dominant_shape": "A splash of jade drops back to the left, no two alike, out of a small jade flower with pointed petals",
+  "palette": {
+    "core": [
+      230,
+      255,
+      244
+    ],
+    "body": [
+      70,
+      214,
+      155
+    ],
+    "dark": [
+      18,
+      48,
+      42
+    ],
+    "matter": [
+      31,
+      122,
+      88
+    ],
+    "accent": [
+      169,
+      242,
+      210
+    ]
+  },
+  "delivery": {
+    "kind": "targeted"
+  },
+  "anchor": "impact",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "in",
+      "expect": "A hard point and the first of the splash"
+    },
+    {
+      "frame": 4,
+      "name": "splash",
+      "expect": "Drops with long tails stand out to the left, the flower is open"
+    },
+    {
+      "frame": 12,
+      "name": "lets go",
+      "expect": "The drops have left the wound and get small"
+    },
+    {
+      "frame": 24,
+      "name": "exit",
+      "expect": "Small jade teardrops and two petals of hers falling"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Splash 1",
+      "role": "body: the splash shoots out and the flower opens, on ones",
+      "primitive": "pages (drawn flipbook T_AkariJade01)",
+      "exit": "gone by absolute f9"
+    },
+    {
+      "name": "1:Splash 2",
+      "role": "body: the drops let go and shrink, on twos",
+      "primitive": "pages (drawn flipbook T_AkariJade01)",
+      "exit": "gone by absolute f36"
+    },
+    {
+      "name": "2:The dart 1",
+      "role": "secondary: what is left of the petal that hit",
+      "primitive": "petals",
+      "exit": "gone by absolute f36"
+    },
+    {
+      "name": "3:The dart 2",
+      "role": "secondary: what is left of the petal that hit",
+      "primitive": "petals",
+      "exit": "gone by absolute f40"
+    },
+    {
+      "name": "4:Point",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f4"
+    },
+    {
+      "name": "4:Point/0:Long arm",
+      "role": "contact",
+      "primitive": "needles",
+      "exit": "gone by absolute f4"
+    },
+    {
+      "name": "4:Point/1:Short arm",
+      "role": "contact",
+      "primitive": "needles",
+      "exit": "gone by absolute f4"
+    }
+  ],
+  "acceptance": [
+    "Jade is the only strong colour",
+    "The way it came, left to right, is plain: the splash goes back against it",
+    "Small: no more than half a fighter across"
+  ],
+  "avoid": [
+    "Neon magenta, haze, soft glows or fog",
+    "A light that hides the drawing for longer than 5 frames",
+    "A cloud, gas or bubbles",
+    "A snowflake with equal arms"
+  ]
+}

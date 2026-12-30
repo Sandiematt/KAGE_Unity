@@ -7,7 +7,7 @@ using UnityEngine.TestTools;
 
 namespace Kage.Tests
 {
-    [Explicit("Capture the court, the phase I pressure response or Petal Rain with graphics enabled.")]
+    [Explicit("Capture the court, the phase I pressure response or Tenfold Judgment with graphics enabled.")]
     public class AkariCourtReview
     {
         enum Scene { Court, Pressure, Showdown }
@@ -25,7 +25,7 @@ namespace Kage.Tests
         {
             string dir = Path.Combine(Application.dataPath, "../Logs/akari-" + scene.ToString().ToLowerInvariant());
             bool pressure = scene == Scene.Pressure;
-            int frames = scene switch { Scene.Showdown => AkariFight.RequiemEnd + 90, Scene.Pressure => 840, _ => 600 };
+            int frames = scene switch { Scene.Showdown => 30 + AkariFight.ShiftHannya.total + AkariFight.Requiem.total + AkariFight.TenfoldJudgment.total + AkariFight.RequiemSpent.total + 90, Scene.Pressure => 840, _ => 600 };
             int stride = scene == Scene.Showdown ? 1 : 2;
             int cast = scene switch { Scene.Showdown => 30, Scene.Court => 380, _ => -1 };
             Directory.CreateDirectory(dir);
@@ -35,7 +35,7 @@ namespace Kage.Tests
             var rt = new RenderTexture(w,h,24) { antiAliasing = 4 };
             var shot = new Texture2D(w,h,TextureFormat.RGB24,false);
             var world = new GameObject("AkariCourtReview");
-            void Relay(string id, Vector2 pos, in CueArgs args) => AkariFight.PlayerOf(id)?.Invoke(pos, args);
+            void Relay(string id, Vector2 pos, in CueArgs args) => AkariFightPlayTests.Draw(id, pos, args);
             try
             {
                 Time.captureDeltaTime = 1f/60;
@@ -76,18 +76,17 @@ namespace Kage.Tests
                     }
                     if (i == cast)
                     {
-                        AkariAura.Attach(fight.Ronin,3);
+                        AkariAura.Attach(fight.Ronin,2);
                         fight.Ronin.health = fight.Ronin.maxHealth*.14f;
                     }
                     fight.Run(1);
                     yield return null;
-                    if (scene == Scene.Showdown && fight.Ronin.move == AkariFight.Requiem &&
-                        fight.Ronin.moveFrame >= 60 && fight.Ronin.moveFrame <= 500)
+                    if (scene == Scene.Showdown && fight.Ronin.move == AkariFight.TenfoldJudgment && fight.Ronin.moveFrame > 30)
                     {
                         Vector3 head = cam.WorldToViewportPoint(fight.Ronin.rig.Bone(B.Head).position);
-                        Assert.That(head.y, Is.InRange(.05f, .94f), "keep Akari's head in frame through each dive");
+                        Assert.That(head.y, Is.InRange(.05f, .94f), "she hangs in the picture and not over it");
                     }
-                    seen |= fight.Ronin.move == (pressure ? AkariFight.UtsusemiEvade[0] : AkariFight.Requiem);
+                    seen |= fight.Ronin.move == (pressure ? AkariFight.WeaveSnap : AkariFight.Requiem);
                     if (i % stride != 0) continue;
                     cam.Render();
                     RenderTexture.active = rt;

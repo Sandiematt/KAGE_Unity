@@ -1,6 +1,6 @@
 # ADR-0013: Status effects, hazard and projectile hooks, and shades
 
-- Status: Accepted (2026-12-05). Amended 2026-12-22 (SAN-172): breaking a bind spends the whole Rage bar and staggers the binder; no rage art follows.
+- Status: Accepted (2026-12-05). Amended 2026-12-22 (SAN-172): breaking a bind spends the whole Rage bar and staggers the binder; no rage art follows. Amended 2026-12-30: Akari fights with rings and uses none of poison, traps, drifting hazards or shades. No other foe did, so they are out of the code. The bind stays, and so do the projectile hooks and the one-director rule. New, and opt-in like the rest: a projectile Kage may parry (`ProjectileDef.parryable`), a cage that only limits where he walks (`Fighter.Cage`), a line of rings that is one window with the fist (`HitWindow.line`), moves in true time (`MoveDef.TrueTime`), and a rule asked before any start of an ability (`AbilityDef.mayStart`).
 - Affects: Akari's fight (docs/akari-fans-combat.md). Any later foe that poisons, binds, lays traps or leaves decoys.
 
 ## Context

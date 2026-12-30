@@ -130,7 +130,7 @@ namespace Kage
         {
             FinisherKO = Topples = false;
             var kage = info.attacker;
-            if (kage == null || kage == this || isPlayer || !kage.FinishersOn || !kage.CanFinish || Pinned) return false;
+            if (kage == null || kage == this || isPlayer || yields || !kage.FinishersOn || !kage.CanFinish || Pinned) return false;
             if (state is FState.Thrown || Mathf.Abs(kage.Pos.x - Pos.x) > Finishers.MaxDistance) return false;
             var def = Finishers.For(kage, this);
             if (def == null) return false;

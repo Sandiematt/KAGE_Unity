@@ -8,7 +8,7 @@ using Object = UnityEngine.Object;
 namespace Kage.Tests
 {
     /// <summary>
-    /// How hard Akari is (docs/akari-fans-combat.md, "Difficulty"): whole headless fights against three scripted Kages in the gear the campaign
+    /// How hard Akari is (docs/act2-sprite-moves/akari.md, "How she fights"): whole headless fights against three scripted Kages in the gear the campaign
     /// gives him by her stage, and the same fights against Raikon as the yardstick. Nothing here is refilled: a fight ends in a knock-out.
     /// </summary>
     public class AkariDifficultyTests
@@ -291,41 +291,12 @@ namespace Kage.Tests
             return (b.Loop, ctx, kage, akari, hands);
         }
 
-        [TestCase(0, 21, HitOrigin.Melee, true)]
-        [TestCase(0, 60, HitOrigin.Melee, false)]
-        [TestCase(0, 21, HitOrigin.Projectile, false)]
-        [TestCase(1, 21, HitOrigin.Melee, false)]
-        public void Only_close_phase_one_melee_pressure_can_trigger_an_early_escape(int phase, int gap, HitOrigin origin, bool escapes)
-        {
-            var ai = new AIInputSource { passive = true };
-            var (loop, ctx, kage, akari, _) = Duel(1.05f, phase, ai);
-            ai.passive = false;
-            var moves = (KatanaMoves)kage.moves;
-            kage.StartMove(moves.cleave);
-            ai.Reader.Observe(kage, ctx.Clock.Frame - gap);
-            kage.StartMove(moves.jab);
-            ai.Reader.Observe(kage, ctx.Clock.Frame);
-            float before = akari.health;
-            akari.ReceiveHit(new HitInfo
-            {
-                attacker = kage, w = moves.jab.hits[0], dmg = 2, moveId = moves.jab.id,
-                origin = origin, contact = akari.Pos + Vector2.up
-            });
-            Assert.Less(akari.health, before, "the blow still lands");
-            Assert.AreEqual(escapes, akari.ForcedMove == AkariFight.UtsusemiEvade[0]);
-            if (!escapes) return;
-            for (int i = 0; i < 16; i++) loop.StepHeadless();
-            Assert.Less(akari.Pos.x, kage.Pos.x, "she crossed behind him");
-            Assert.Positive(akari.AbilityCooldownLeft(AkariFight.UtsusemiEvadeId));
-            Assert.IsFalse(akari.move.Invulnerable(akari.move.hits[0].from), "she can be hit on the return cut");
-        }
-
         [TestCase("S")]
         [TestCase("P")]
         [TestCase("PPKS")]
-        public void Phase_one_evades_continuous_close_attacks(string buttons)
+        public void Phase_one_answers_continuous_close_attacks(string buttons)
         {
-            int evades = 0, hits = 0, replies = 0, pressure = 0;
+            int answers = 0, hits = 0, replies = 0, pressure = 0;
             float lost = 0;
             for (int seed = 0; seed < 6; seed++)
             {
@@ -333,6 +304,8 @@ namespace Kage.Tests
                 var (loop, ctx, kage, akari, hands) = Duel(1.05f, 0, ai, 700 + seed * 31);
                 ctx.Events.Published += e =>
                 {
+                    // his blade stopped on her rings: guarded, parried or caught
+                    if (e.Source == kage && e.Type is CombatEventType.Blocked or CombatEventType.Parried or CombatEventType.Countered) answers++;
                     if (e.Type != CombatEventType.Hit) return;
                     if (e.Source == akari) replies++;
                     if (e.Source == kage) hits++;
@@ -347,117 +320,34 @@ namespace Kage.Tests
                     }
                     float hp = akari.health;
                     if (!loop.StepHeadless()) continue;
-                    if (akari.IsAttacking && akari.moveFrame == 1 &&
-                        akari.move.id is AkariFight.UtsusemiEvadeId or AkariFight.KawarimiId or "backflip" or AkariFight.GaleCheckId) evades++;     // or shoves him off (2026-12-24)
+                    if (akari.IsAttacking && akari.moveFrame == 1 && akari.move.id is AkariFight.WeaveSnapId or "backflip") answers++;       // or she is under it
                     lost += hp - akari.health;
                     // Keep measuring the first phase even if one fighter would run out of life.
                     kage.health = kage.maxHealth;
-                    if (akari.health < akari.maxHealth * .8f) akari.health = akari.maxHealth * .95f;
+                    if (akari.health < akari.maxHealth * .85f) akari.health = akari.maxHealth;
                 }
                 pressure += ai.Reader.AttacksSeen;
             }
-            string report = $"{buttons}: {pressure} attacks, {evades} evades, {hits} landed, {lost} damage taken, {replies} replies";
+            string report = $"{buttons}: {pressure} attacks, {answers} stopped or slipped, {hits} landed, {lost} damage taken, {replies} replies";
             TestContext.WriteLine(report);
-            Assert.GreaterOrEqual(evades, 18, report);
+            Assert.GreaterOrEqual(answers, 18, report);
             Assert.Less(hits, pressure * .4f, report);
             Assert.GreaterOrEqual(replies, 50, report);
         }
 
+        /// <summary>The drawing's exposures are hers and Raikon's alike: what is compared is how long each of their blows takes in the fight, and what lies between two of them.</summary>
         [Test]
-        public void The_third_blow_in_a_row_lands_on_her_and_then_she_is_behind_him()
+        public void She_is_quicker_than_Raikon()
         {
-            Assert.AreEqual(AkariFight.KawarimiAfterHits, AbilityCatalog.Get(AkariFight.KawarimiId).escapeAfterHits);
-            var (loop, _, kage, akari, _) = Duel(1f, 0, new ScriptedInput());
-            var jab = new HitWindow { dmg = 2, level = HitLevel.Mid, stun = 20, kb = Vector2.zero };
-            float side = Mathf.Sign(kage.Pos.x - akari.Pos.x);
-            for (int blow = 1; blow <= 3; blow++)
+            var her = BossCatalog.Get(Akari.Id);
+            var him = BossCatalog.Get(Raikon.Id);
+            float Windup(BossDef b, int phase) => b.phases[phase].abilities.Select(id => AbilityCatalog.Get(id)?.move).Where(m => m != null && m.hits.Count > 0).Average(m => m.hits[0].from / b.phases[phase].moveRateMul);
+            for (int phase = 0; phase < 3; phase++)
             {
-                float hp = akari.health;
-                akari.ReceiveHit(new HitInfo { attacker = kage, w = jab, dmg = 2, contact = akari.Pos + Vector2.up, moveId = "test.jab" });
-                Assert.Less(akari.health, hp, $"blow {blow} lands");
-                for (int i = 0; i < 6; i++) loop.StepHeadless();
-                Assert.AreEqual(blow == 3, akari.IsAttacking && akari.move.id == AkariFight.KawarimiId, $"after blow {blow} she is in {akari.move?.id ?? akari.state.ToString()}");
+                Assert.Less(Windup(her, phase), Windup(him, phase), $"phase {phase + 1}: her blows come sooner");
+                Assert.Less(BossTuning.Current.Table(Akari.Id).beat[phase], BossTuning.Current.Table(Raikon.Id).beat[phase], $"phase {phase + 1}: and her strings have less air in them");
+                Assert.Greater(BossTuning.Current.Table(Akari.Id).chance[phase], BossTuning.Current.Table(Raikon.Id).chance[phase]);
             }
-            for (int i = 0; i < 20; i++) loop.StepHeadless();
-            Assert.AreNotEqual(side, Mathf.Sign(kage.Pos.x - akari.Pos.x), "she is on his other side");
-        }
-
-        [TestCase(0, 0)]
-        [TestCase(1, 1)]
-        public void The_returning_blade_cuts_on_its_way_home_only_from_phase_II(int phase, int cuts)
-        {
-            var (loop, ctx, kage, akari, _) = Duel(3.6f, phase, new ScriptedInput());
-            akari.QueueForcedMove(AkariFight.ReturningBloom);
-            var hits = new List<string>();
-            ctx.Events.Published += e => { if (e.Source == akari && e.Type == CombatEventType.Hit) hits.Add(e.MoveId); };
-            for (int i = 0; i < 130; i++)
-            {
-                loop.StepHeadless();
-                // he jumps the blade going out and stands again before it comes back
-                bool outbound = ctx.Projectiles.Any(p => p.Def == AkariFight.Bloom && !p.Harmless);
-                if (outbound) { kage.rb.position = new Vector2(kage.rb.position.x, 3.5f); kage.rb.linearVelocity = Vector2.zero; }
-                else if (kage.rb.position.y > .5f && i > 40) kage.Warp(new Vector2(kage.Pos.x, 0f));
-            }
-            CollectionAssert.DoesNotContain(hits, AkariFight.ReturningBloomId, "the outbound blade passed under him");
-            Assert.AreEqual(cuts, hits.Count(id => id == AkariFight.ReturningBloomId + ".home"), string.Join(", ", hits));
-            Assert.IsEmpty(ctx.Projectiles, "caught");
-        }
-
-        [Test]
-        public void In_phase_III_she_is_behind_him_as_the_blade_turns()
-        {
-            var (loop, ctx, kage, akari, _) = Duel(4f, 2, new ScriptedInput());
-            int slot = CharacterCatalog.Get(Akari.Id).abilities.IndexOf(AkariFight.ReturningBloomId) + 1;
-            ((ScriptedInput)akari.input).Add(1, ability: slot);
-            var hits = new List<string>();
-            int imprint = -1, cut = -1;
-            ctx.Events.Published += e =>
-            {
-                if (e.Source != akari || e.Type != CombatEventType.Hit) return;
-                hits.Add(e.MoveId + "#" + e.Window);
-                if (e.Window == 0 && e.MoveId == AkariFight.ReturningBloomId) cut = e.Frame;
-            };
-            CueObserver obs = (string id, Vector2 at, in CueArgs a) => { if (id == AkariFight.ImprintCue) imprint = ctx.Clock.Frame; };
-            EffectCues.Played += obs;
-            try { for (int i = 0; i < 130; i++) loop.StepHeadless(); }
-            finally { EffectCues.Played -= obs; }
-            Assert.AreSame(AkariFight.ReturningBloomDemon, AbilityCatalog.Get(AkariFight.ReturningBloomId).move.variantFor(akari));
-            Assert.Less(akari.Pos.x, kage.Pos.x, "she crossed");
-            Assert.Greater(cut, 0, "her cut lands from behind: " + string.Join(", ", hits));
-            Assert.Greater(cut - imprint, 20, "and the floor showed where, with time to turn and guard");
-        }
-
-        [Test]
-        public void A_Kage_she_launches_is_met_in_the_air()
-        {
-            int met = 0, launched = 0, landed = 0;
-            var log = new List<string>();
-            for (int seed = 0; seed < 4; seed++)
-            {
-                // passive through the duel's first frame: a string she picks then would sit gated behind the forced launcher and play out after it
-                // whatever he does (the harness's doing, not hers; 2026-12-21, when a reshuffled pick landed on a string there)
-                var ai = new AIInputSource { level = .85f, passive = true };
-                var (loop, _, kage, akari, _) = Duel(1.1f, 1, ai, 100 + seed);
-                akari.QueueForcedMove(AkariFight.Fan4DiagUp);
-                ai.passive = false;
-                bool up = false;
-                float top = 0f;
-                for (int i = 0; i < 70; i++)
-                {
-                    loop.StepHeadless();
-                    up |= kage.state == FState.Launched;
-                    if (kage.state == FState.Launched) top = Mathf.Max(top, kage.Pos.y - akari.Pos.y);
-                    if (up && ai.LastStyleRule is AkariStyle.JuggleRule or AkariStyle.JuggleLowRule or AkariStyle.JuggleSkyRule) { met++; break; }
-                }
-                float hp = kage.health;
-                for (int i = 0; i < 24; i++) loop.StepHeadless();
-                if (kage.health < hp) landed++;
-                if (up) launched++;
-                log.Add($"seed {seed}: launched {up}, top {top:0.00} m, rule {ai.LastStyleRule}, she {akari.move?.id ?? akari.state.ToString()}");
-            }
-            Assert.AreEqual(4, launched, string.Join("\n", log));
-            Assert.GreaterOrEqual(met, 3, string.Join("\n", log));
-            Assert.GreaterOrEqual(landed, 3, "and the follow-up lands: " + string.Join("\n", log));
         }
 
         [Test]
@@ -478,9 +368,9 @@ namespace Kage.Tests
                     string at = $"spent on {kage.moveFrame} of {kage.move?.total}, her gap {akari.Pos.x - kage.Pos.x:0.00}";
                     ai.passive = false;
                     float hp = kage.health;
-                    for (int i = 0; i < 26; i++) loop.StepHeadless();
+                    for (int i = 0; i < 10; i++) loop.StepHeadless();
                     last = $"{at}; {ai.LastStyleRule} / {akari.move?.id ?? akari.state.ToString()} / Kage {kage.move?.id} {kage.moveFrame} {kage.state}";
-                    if (ai.LastStyleRule is AkariStyle.PunishRiseRule or AkariStyle.PunishRule or AkariStyle.PunishStepRule) punished[phase]++;
+                    if (ai.LastStyleRule != null && ai.LastStyleRule.StartsWith("he missed")) punished[phase]++;
                 }
             Assert.GreaterOrEqual(punished[0], 4, string.Join(", ", punished) + "; the last: " + last);
             Assert.GreaterOrEqual(punished[2], 8, string.Join(", ", punished));

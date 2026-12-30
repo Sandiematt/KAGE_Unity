@@ -345,6 +345,7 @@ namespace Kage
         /// </summary>
         public bool OpenToRageArt(Fighter by)
         {
+            if (CastingRequiem) return true;                    // the one thing that ends it, wherever she is on her way through it
             if (Vanished) return false;
             return state switch
             {

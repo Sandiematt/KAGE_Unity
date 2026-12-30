@@ -1,0 +1,437 @@
+{
+  "id": "VFX_Akari_HannyaFlare",
+  "name": "Hannya Flare",
+  "category": "boss",
+  "element": "dark",
+  "duration": 0.72,
+  "loop": false,
+  "attach": "caster",
+  "peak": 0.06666666666666667,
+  "impact": 0.2,
+  "light": [
+    0.8,
+    0.15,
+    0.2
+  ],
+  "seed": 1729,
+  "layers": [
+    {
+      "name": "Wave",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariWave01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 20,
+      "delay": 3,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "flipbook": {
+        "x": 2,
+        "y": 2,
+        "frame_length": 5,
+        "start": 0,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        0.5,
+        0.5,
+        1
+      ],
+      "scale_end": [
+        5.2,
+        5.2,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "easing": "EaseOutQuadratic",
+      "spin": [
+        0,
+        0,
+        0.6
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Eyes 1",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariGaze01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 4,
+      "delay": 1,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 1,
+        "start": 0,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        1.35,
+        0.675,
+        1
+      ],
+      "scale_end": [
+        1.35,
+        0.675,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Eyes 2",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariGaze01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 18,
+      "delay": 5,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 3,
+        "start": 4,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        1.35,
+        0.675,
+        1
+      ],
+      "scale_end": [
+        1.35,
+        0.675,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Eyes 3",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariGaze01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 12,
+      "delay": 23,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 2,
+        "start": 10,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        1.35,
+        0.675,
+        1
+      ],
+      "scale_end": [
+        1.35,
+        0.675,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Contact",
+      "renderer": "None",
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "life": 42,
+      "children": [
+        {
+          "name": "Left eye",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Flare01.png",
+          "color": [
+            255,
+            241,
+            214,
+            255
+          ],
+          "life": 5,
+          "delay": 3,
+          "size": 0.75,
+          "size_curve": [
+            [
+              0,
+              0.55
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              100,
+              0.15
+            ]
+          ],
+          "rotation": [
+            0,
+            0,
+            -19
+          ],
+          "fade_in": 0,
+          "fade_out": 3.0,
+          "emissive": 1.6,
+          "position": [
+            -0.29,
+            0.02,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+        },
+        {
+          "name": "Right eye",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Flare01.png",
+          "color": [
+            255,
+            241,
+            214,
+            255
+          ],
+          "life": 5,
+          "delay": 3,
+          "size": 0.75,
+          "size_curve": [
+            [
+              0,
+              0.55
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              100,
+              0.15
+            ]
+          ],
+          "rotation": [
+            0,
+            0,
+            19
+          ],
+          "fade_in": 0,
+          "fade_out": 3.0,
+          "emissive": 1.6,
+          "position": [
+            0.29,
+            0.02,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+        },
+        {
+          "name": "Struck gold",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariDrop01.png",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "count": 10,
+          "life": [
+            16,
+            24
+          ],
+          "delay": 4,
+          "blend": "Blend",
+          "billboard": "DirectionalBillboard",
+          "size": [
+            0.1,
+            0.15
+          ],
+          "size_end": [
+            0.02,
+            0.03
+          ],
+          "easing": "EaseInCubic",
+          "spawn": {
+            "shape": "Circle",
+            "axis": "ZAxis",
+            "radius": [
+              0.35,
+              0.5
+            ],
+            "rotate": true,
+            "division": 10,
+            "order": "Order",
+            "angle_noise": 16
+          },
+          "travel": {
+            "start": [
+              0,
+              0,
+              0
+            ],
+            "end": [
+              0,
+              [
+                0.9,
+                1.6
+              ],
+              0
+            ],
+            "easing": "EaseOutQuartic"
+          },
+          "forces": [
+            {
+              "type": "Gravity",
+              "gravity": [
+                0,
+                -0.0012,
+                0
+              ]
+            }
+          ],
+          "fade_in": 0,
+          "fade_out": 0,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Blown petals",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariPetal01.png",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "count": 16,
+          "life": [
+            26,
+            34
+          ],
+          "delay": 4,
+          "blend": "Blend",
+          "billboard": "RotatedBillboard",
+          "rotation": [
+            0,
+            0,
+            [
+              -180,
+              180
+            ]
+          ],
+          "spin": [
+            0,
+            0,
+            [
+              -7,
+              7
+            ]
+          ],
+          "size": [
+            0.17,
+            0.28
+          ],
+          "size_end": [
+            0.03,
+            0.06
+          ],
+          "easing": "EaseInQuartic",
+          "interval": 0.2,
+          "spawn": {
+            "shape": "Circle",
+            "axis": "ZAxis",
+            "radius": [
+              0.7,
+              1.0
+            ],
+            "rotate": true,
+            "division": 16,
+            "order": "Order",
+            "angle_noise": 16
+          },
+          "travel": {
+            "start": [
+              0,
+              0,
+              0
+            ],
+            "end": [
+              0,
+              [
+                0.7,
+                1.7
+              ],
+              0
+            ],
+            "easing": "EaseOutQuartic"
+          },
+          "forces": [
+            {
+              "type": "Gravity",
+              "gravity": [
+                0,
+                -0.0024,
+                0
+              ]
+            }
+          ],
+          "fade_in": 0,
+          "fade_out": 0,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    }
+  ],
+  "design": "Two slanted eyes tear open to white gold, one broken brush ring of blood crimson with thorns on its back is thrown wide and dries, and petals are blown out with it.",
+  "delivery": {
+    "kind": "self"
+  }
+}

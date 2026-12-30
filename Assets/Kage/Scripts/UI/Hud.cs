@@ -235,7 +235,7 @@ namespace Kage
             _rFighter = r;
             var frame = ReadFrame(l, r, timer, showTimer);
             _model.Tick(dt, frame);
-            ApplyRequiem(HudReader.PetalRainFrame(l));
+            ApplyRequiem(HudReader.UnderRequiem(l), dt);
             ApplyPanel(_pl, _model.Player, l, dt);
             ApplyPanel(_pr, _model.Foe, r, dt);
             ApplyBoss(_model.Boss, dt);

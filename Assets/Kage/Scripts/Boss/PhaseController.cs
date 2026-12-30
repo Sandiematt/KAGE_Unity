@@ -11,6 +11,7 @@ namespace Kage
     /// (<see cref="Fighter.SetEnabledAbilities"/>), the AI's profile and <c>aggressive</c> flag (<see cref="AIInputSource.SetProfile"/>), the
     /// speed, move rate and damage multipliers, the character flags (<see cref="Fighter.Flags"/>), the ability cooldown scale
     /// (<c>berserk</c>) and <see cref="Fighter.SecondWaveDelay"/>. It then publishes <see cref="CombatEventType.BossPhaseChanged"/>.
+    /// A phase may hold one move back for the last of his health (<see cref="PhaseDef.lastStand"/>). It is no phase of its own.
     /// A boss driven by a player input (no AI) still gets everything but the AI's two settings.
     /// </para>
     /// </summary>
@@ -35,6 +36,10 @@ namespace Kage
         /// taking it. Until then he has the last phase's drawings, and nothing of the new phase may be played.
         /// </summary>
         public bool InStance { get; private set; } = true;
+        /// <summary>The phase he is still seen in: the open one, or until its entry move begins the one he had before it. One blow may take him past two.</summary>
+        public int Worn => InStance ? Index : WornBefore;
+        /// <summary>The phase he was seen in before the open one: what its entry move turns him out of.</summary>
+        public int WornBefore { get; private set; }
         MoveDef _stanceMove;
 
         /// <summary>Draws him in his stance. The entry move waits until he can act, so the stance waits for it.</summary>
@@ -99,6 +104,19 @@ namespace Kage
                 if (enter != null) _f.QueueForcedMove(enter);         // a later phase's entry replaces an earlier one still waiting
                 Publish();
             }
+            TickLastStand();
+        }
+
+        /// <summary>True once the phase's last stand (<see cref="PhaseDef.lastStand"/>) is under way or over: it does not come twice.</summary>
+        public bool LastStandSpent { get; private set; }
+
+        /// <summary>Forces the phase's one last move once he is hurt enough, after whatever the phase opened with. It is spent when nothing can stop it any more.</summary>
+        void TickLastStand()
+        {
+            var move = Current.lastStand;
+            if (move == null || LastStandSpent || HasDeferredEntry || _f.health > _f.maxHealth * Current.lastStandAt) return;
+            if (_f.IsAttacking && _f.move == move) { LastStandSpent = move.Invulnerable(_f.moveFrame); return; }
+            if (InStance && _f.ForcedMove == null && !(_f.IsAttacking && _f.move == Current.enterMove)) _f.QueueForcedMove(move);
         }
 
         /// <summary>One of the eight on the two acts' ladders. Neither Raikon nor Akari is.</summary>
@@ -195,6 +213,7 @@ namespace Kage
         {
             _deferredEntry = -1;
             Apply(UnityEngine.Mathf.Clamp(index, 0, Count - 1));
+            WornBefore = UnityEngine.Mathf.Max(0, Index - 1);
             TickStance();
             Publish();
         }
@@ -207,7 +226,9 @@ namespace Kage
 
         void Apply(int index, bool triggerVisuals = true)
         {
+            WornBefore = Worn;
             Index = index;
+            LastStandSpent = false;
             var p = Boss.phases[index];
             var c = _f.Character;
             _stanceMove = null;

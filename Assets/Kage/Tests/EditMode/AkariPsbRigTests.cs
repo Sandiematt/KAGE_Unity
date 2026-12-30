@@ -253,13 +253,13 @@ namespace Kage.Tests
             Assert.Greater(middle.y - opening.y, .3f, "combat start lifts the blade from her hip into guard");
             Assert.Greater(Spread(a.rs, "fanN"), 105f, "near blade snaps open when combat starts");
             Assert.Greater(Spread(a.rs, "fanF"), 100f, "far blade snaps open when combat starts");
-            a.fighter.move = AkariFight.Fan2DiagDown;
+            a.fighter.move = AkariFight.AnkleSweep;
             Hold(FState.Attack);
             var low = Hold(FState.Idle);
-            a.fighter.move = AkariFight.Fan4DiagUp;
+            a.fighter.move = AkariFight.ElbowSky;
             Hold(FState.Attack);
             var high = Hold(FState.Idle);
-            Assert.Greater(middle.y - low.y, .06f, "falling cut settles low");
+            Assert.Greater(middle.y - low.y, .06f, "a sweep settles low");
             Assert.Greater(high.y - middle.y, .1f, "launcher settles high");
             Assert.Greater(Vector2.Distance(opening, high), .08f, "high guard differs from the opening");
             var nextRound = Hold(FState.Intro);
@@ -651,7 +651,7 @@ namespace Kage.Tests
         [TestCase(2.8f, .2f)]
         [TestCase(3.2f, .2f)]
         [TestCase(1.2f, .3f)]
-        public void AShadeAndAKnockoutDrawThePsbPaintingAboveTheFloor(float kbX, float kbY)
+        public void AKnockoutDrawsThePsbPaintingAboveTheFloor(float kbX, float kbY)
         {
             var root = new GameObject("Akari PSB fight");
             var previousMode = Physics2D.simulationMode;
@@ -669,12 +669,6 @@ namespace Kage.Tests
                 Step(30);
                 var paint = akari.rig.Painting as AkariPsbMotion;
                 Assert.NotNull(paint, "the fight draws her PSB painting");
-
-                var shade = AkariShade.Make(akari, AkariShade.Kind.Clone, akari.Pos + Vector2.left * 1.6f, akari.facing, 600, 1f);
-                var drawn = shade.GetComponentsInChildren<MeshRenderer>();
-                Assert.GreaterOrEqual(drawn.Count(r => r.sharedMaterial != null && r.sharedMaterial.HasProperty("_MainTex") && r.sharedMaterial.GetTexture("_MainTex") == Psb.Texture), Psb.Layers.Count,
-                    "a shade is her PSB painting, frozen");
-                Assert.That(drawn.Where(r => r.name == "Torso_Full").Select(r => r.bounds.center.x).Single(), Is.EqualTo(akari.Pos.x - 1.6f).Within(.6f), "at the shade's place");
 
                 akari.health = 1f;
                 var blow = new HitWindow { dmg = 30, level = HitLevel.Mid, stun = 12, kb = new Vector2(kbX, kbY) };
@@ -722,56 +716,6 @@ namespace Kage.Tests
         }
 
         // ------------------------------------------------------------------------------------------------ motion
-
-        [Test]
-        public void BothFansStayInTheirFistsOffTheFloorAndSnapOpenOnTheirCutsThroughTheWaltz()
-        {
-            using var a = new Lone("Akari waltz");
-            AkariAbilities.Register();
-            var move = AkariAbilities.PetalWaltzMove;
-            a.fighter.move = move;
-            a.fighter.state = FState.Attack;
-            var start = PoseLib.Stance();
-            var pose = new Pose();
-            float gathered = 999f, flung = 0f, closing = 0f;
-            int torso = a.rs["Torso_Full"].sortingOrder;
-            for (int i = 0; i <= move.total + 20; i++)
-            {
-                if (i == move.total) a.fighter.state = FState.Idle;
-                a.fighter.moveFrame = Mathf.Min(i, move.total);
-                if (i < move.total) { move.Evaluate(a.rig.def, i, start, pose); a.rig.Apply(pose); }
-                else a.rig.Apply(PoseLib.Stance());
-                a.rig.Secondary(Dt, Vector2.zero);
-                foreach (bool near in new[] { false, true })
-                {
-                    string side = near ? AkariFans.Near : AkariFans.Far, hand = near ? "HandN" : "HandF";
-                    Vector2 pivot = a.rs[side + "_pivot"].transform.position;
-                    Assert.Less(Vector2.Distance(a.At(hand, Psb.Grips[hand].fanPivot), pivot), .002f, $"{side} pivot in its fist at {i}");
-                    var fist = a.rs[near ? "Hand_Near" : "Hand_Far"].bounds;
-                    fist.Expand(.06f);
-                    Assert.True(fist.Contains(new Vector3(pivot.x, pivot.y, fist.center.z)), $"{side} pivot within its painted fist at {i}");
-                    foreach (var r in a.rs.Values.Where(r => r.name.StartsWith(side + "_") && !r.name.Contains("ribbon") && !r.name.Contains("tassel")))
-                        Assert.That(Bottom(r), Is.GreaterThanOrEqualTo(a.rig.groundY - .003f), $"{r.name} below the floor at {i}");
-                }
-                foreach (var name in new[] { "Arm_Far_Upper", "Arm_Far_Fore", "Hand_Far", "fanF_pivot" })
-                    Assert.Less(a.rs[name].sortingOrder, torso, $"{name} behind her chest at frame {i}");
-                Assert.Greater(a.rs["Hand_Near"].sortingOrder, torso);
-                if (i == 9) gathered = Mathf.Max(Spread(a.rs, "fanN"), Spread(a.rs, "fanF"));
-                if (i == 19)
-                {
-                    flung = Spread(a.rs, "fanN");
-                    Assert.Greater(a.rs["Hand_Far"].bounds.center.x, a.rs["Torso_Full"].bounds.center.x,
-                        "far fist stays poised in front during the lead cut");
-                }
-                if (i == 28)
-                    Assert.Greater(a.rs["Hand_Near"].bounds.min.y, a.rs["Hand_Far"].bounds.max.y,
-                        "the waiting lead hand clears the backhand");
-                if (i == 49) closing = Mathf.Min(Spread(a.rs, "fanN"), Spread(a.rs, "fanF"));
-            }
-            Assert.Less(gathered, 75f, "both fans gathered shut in the wind-up");
-            Assert.Greater(flung, 115f, "lead fan open on the horizontal cut");
-            Assert.Greater(closing, 115f, "both fans open on the closing cut");
-        }
 
         [Test]
         public void StandingRunningAndLandingPlantThePaintedSoles()

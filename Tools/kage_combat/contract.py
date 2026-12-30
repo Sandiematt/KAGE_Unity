@@ -9,6 +9,7 @@
   GetUp                 from the last picture of Death to the Idle stance
   Kneel                 sub-bosses only: beaten, on one knee for the after-scene. It holds its last exposure
   Crouch Jump Roll      optional, and not attacks: a fighter may have them
+  WalkBack              a loop: stepping away from the other. A set without it shows Walk
   BackStep Parry PowerUp
   IronGuard
   DropWeapon            the brothers' spar: the bokken is knocked out of his hands, and he goes from Idle to Idle@bare. No blow
@@ -39,7 +40,7 @@ REQUIRED = LOOPS+('Block','HitRecoil','Death')
 LATER = ('Launched','GetUp')        # every fighter needs them, but a set without them still plays
 KNEEL = 'Kneel'                     # the same, for sub-bosses
 FALLS = LATER+(KNEEL,'KnockOutLoser','Impaled')  # never loop
-OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp','IronGuard','DropWeapon','KnockOutLoser','Impaled')
+OPTIONAL = ('Crouch','Jump','Roll','WalkBack','BackStep','Parry','PowerUp','IronGuard','DropWeapon','KnockOutLoser','Impaled')
 
 # Where effects take hold of a fighter whose character file has anchors=True, for every drawing. Each field of the manifest holds x and y in cell
 # coordinates and 1 when his body hides the point, else 0; the pairs hold his right one, then his left. SpritePoint in SpriteClips.cs names the same.
@@ -113,6 +114,14 @@ def problems(who):
     found += [f'{k} is missing' for k in REQUIRED if k not in clips]
     for key,spec in clips.items():
         attack = is_attack(key)
+        for field,choices in who.get('switches',{}).items():
+            if field not in spec:
+                continue
+            value = spec[field]
+            if isinstance(value,list) and len(value)!=len(spec['frames']):
+                found.append(f'{key} needs one {field} value per exposure')
+            if any(v not in choices for v in (value if isinstance(value,list) else [value])):
+                found.append(f'{key} needs {field} values from {tuple(choices)}')
         if 'cloth_hold' in spec and not cloth_hold(spec):
             found.append(f'{key} needs cloth_hold=(first exposure of a breathing hold, source time between the preceding pose and the hold)')
         if base(key) in LOOPS and not spec.get('loop'):

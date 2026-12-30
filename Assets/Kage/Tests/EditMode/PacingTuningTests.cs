@@ -26,6 +26,7 @@ namespace Kage.Tests
             { "kuroe", 1.05f }, { "garan", 1.0f }, { "hisame", 1.74f }, { "shiden", 1.75f }, { "raikon", 2.6f },
             { "tsugumi", 2.40f }, { "sayo", 2.20f }, { "utsushi", 2.80f }, { "kasane", 2.60f },
             { "akari", 4.16f },     // Act II boss, half again Raikon's health (2026-12-06), checked against Raikon in Act2StretchesTests
+            { "young_kage", 1.5f }, { "young_rem", 1.5f },      // the brothers' spar is fought until a bar is empty (GameRules.Spar.cs)
         };
 
         static readonly string[] Foes =
@@ -189,6 +190,53 @@ namespace Kage.Tests
             "ability:tsugumiFan|tsugumiFan|",
         };
 
+        /// <summary>What Akari had in the hash while she fought with the fans of December (docs/akari-fans-combat.md). Her four later patterns and her shove never were in it.</summary>
+        static readonly string[] OldAkari =
+        {
+            "ability:akari.aerialDive|akari.aerialDive|",
+            "ability:akari.akariCrossEvade|akari.akariCrossEvade|24-28:6",
+            "ability:akari.akariCross|akari.akariCross|41-45:6",
+            "ability:akari.akariKawarimi|akari.akariKawarimi|34-39:9",
+            "ability:akari.akariSkyKunai|akari.akariSkyKunai|",
+            "ability:akari.akariSweep|akari.akariSweep|20-28:3,32-37:7",
+            "ability:akari.blink|akari.blink|",
+            "ability:akari.blossomArc|akari.blossomArc|26-33:10,38-45:6",
+            "ability:akari.falseOpening|akari.falseOpening|",
+            "ability:akari.fan1Fwd|akari.fan1Fwd|4-8:4",
+            "ability:akari.fan1|akari.fan1|3-6:4",
+            "ability:akari.fan2DiagDown|akari.fan2DiagDown|4-8:5",
+            "ability:akari.fan2|akari.fan2|3-6:4",
+            "ability:akari.fan3Up|akari.fan3Up|4-7:4,11-14:4",
+            "ability:akari.fan3|akari.fan3|3-6:4",
+            "ability:akari.fan4DiagUp|akari.fan4DiagUp|4-8:5",
+            "ability:akari.fan4|akari.fan4|3-6:5",
+            "ability:akari.fanAir|akari.fanAir|11-17:6",
+            "ability:akari.fanCounter|akari.fanCounter|2-7:11",
+            "ability:akari.hazyMoon|akari.hazyMoon|",
+            "ability:akari.kunaiFan|akari.kunaiFan|",
+            "ability:akari.lotusBind|akari.lotusBind|",
+            "ability:akari.mirrorClones|akari.mirrorClones|",
+            "ability:akari.peonyWheel|akari.peonyWheel|20-24:4,29-33:4,42-47:7",
+            "ability:akari.petalBurst|akari.petalBurst|",
+            "ability:akari.petalCross|akari.petalCross|43-47:8,49-54:12",
+            "ability:akari.petalStorm|akari.petalStorm|",
+            "ability:akari.petalTornado|akari.petalTornado|",
+            "ability:akari.petalWaltz|akari.petalWaltz|16-20:3,26-30:3,36-40:3,47-51:7",
+            "ability:akari.phantomDash|akari.phantomDash|",
+            "ability:akari.poisonKunai|akari.poisonKunai|",
+            "ability:akari.poisonTrap|akari.poisonTrap|",
+            "ability:akari.returningBloom|akari.returningBloom|",
+            "ability:akari.risingFang|akari.risingFang|6-9:4,13-16:4",
+            "ability:akari.shadowFlip|akari.shadowFlip|",
+            "ability:akari.skywardBloom|akari.skywardBloom|",
+            "ability:akari.smokeStep|akari.smokeStep|50-55:8",
+            "ability:akari.springGale|akari.springGale|18-23:5",
+            "ability:akari.tellShort|akari.tellShort|",
+            "ability:akari.tell|akari.tell|",
+            "ability:akari.thousandCuts|akari.thousandCuts|24-26:2,29-31:2,34-36:2,39-41:2,44-46:2,49-51:2,64-70:10",
+            "ability:akari.twinFang|akari.twinFang|25-34:6,40-49:10",
+        };
+
         /// <summary>The abilities of Act II's four sub-bosses, by how their lines begin.</summary>
         static bool OfActTwosSubBosses(string line) => new[]
         {
@@ -198,7 +246,8 @@ namespace Kage.Tests
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()
         {
-            var lines = DamageSignature().Split('\n');
+            // Akari is a sprite fighter with moves of her own since 2026-12-30: AkariMoveSetTests holds every blow of hers, and the hash holds for everybody else
+            var lines = DamageSignature().Split('\n').Where(line => !line.StartsWith("ability:akari.")).Concat(OldAkari).ToArray();
             var actTwo = lines.Where(OfActTwosSubBosses).ToArray();
             CollectionAssert.AreEquivalent(new[]
             {
@@ -309,7 +358,7 @@ namespace Kage.Tests
             lines = lines.Except(echoes).ToArray();
             // The shoves (2026-12-24, PushAway) are additions, one for every boss and two for Garan. The boots of the Ironclad and the Chainthrower are moves they had.
             var shoves = lines.Where(line => new[] { KuroeAbilities.HaftShoveId, GaranAbilities.ShoulderId, GaranAbilities.PommelId, HisameAbilities.SquallId,
-                ShidenAbilities.KneeCheckId, AkariFight.GaleCheckId,
+                ShidenAbilities.KneeCheckId,
                 OrderIronclad.BootId, OrderChainthrower.ShoveId }.Any(id => line.StartsWith("ability:" + id + "|"))).ToArray();
             CollectionAssert.AreEquivalent(new[]
             {
@@ -318,7 +367,6 @@ namespace Kage.Tests
                 "ability:garan.pommel|garan.pommel|20-23:6",
                 "ability:hisame.squall|hisame.squall|20-23:4",
                 "ability:shiden.kneeCheck|shiden.kneeCheck|16-21:3",
-                "ability:akari.galeCheck|akari.galeCheck|18-22:6",
             }, shoves);
             lines = lines.Except(shoves).ToArray();
             // So are the close-range attacks of Act I's sub-bosses (2026-12-24, CloseQuarters): every blow with its frames and its damage before the ladder's.
@@ -374,16 +422,6 @@ namespace Kage.Tests
                 "fists|fists.lowHook|7-11:5",
                 "fists|fists.risingPalm|7-13:8",
             }, techniques);
-            // The four later fan patterns are additions. Keep the original damage signature for every earlier move.
-            var fans = lines.Where(line => line.StartsWith("ability:akari.demonReel|") || line.StartsWith("ability:akari.foldingSky|")
-                || line.StartsWith("ability:akari.nightParade|") || line.StartsWith("ability:akari.silkReversal|")).ToArray();
-            CollectionAssert.AreEqual(new[]
-            {
-                "ability:akari.demonReel|akari.demonReel|18-22:3,29-33:4,50-55:9",
-                "ability:akari.foldingSky|akari.foldingSky|",
-                "ability:akari.nightParade|akari.nightParade|26-30:3,35-39:3,62-67:8",
-                "ability:akari.silkReversal|akari.silkReversal|19-24:4,40-45:9",
-            }, fans);
             var kuroe = lines.Where(line => line.StartsWith("ability:kuroe.")).ToArray();
             CollectionAssert.AreEqual(new[]
             {
@@ -448,7 +486,7 @@ namespace Kage.Tests
                 "ability:vanguardBreak|shiden.vanguardBreak|40-44:12",
                 "ability:vanguardGuard|shiden.holdTheLine|",
             }, shiden);
-            var sig = string.Join("\n", lines.Except(techniques).Except(fans).Except(kuroe).Except(hisame).Except(garan).Except(shiden));
+            var sig = string.Join("\n", lines.Except(techniques).Except(kuroe).Except(hisame).Except(garan).Except(shiden));
             Assert.AreEqual(DamageHash, Fnv(sig), $"{sig.Split('\n').Length} moves; the signature:\n{sig}");
         }
     }

@@ -19,7 +19,7 @@ namespace Kage
         public WeaponCombat Weapon { get; private set; } = WeaponCombat.One;
 
         /// <summary>Attack playback rate: the character's move rate × the weapon's speed. 1 = authored frames.</summary>
-        public float PlaybackRate => DroppingSword ? 1f : MoveRate * Weapon.speed;       // the brothers lose their swords on the same frame, though Rem is the quicker
+        public float PlaybackRate => DroppingSword || state == FState.Attack && move != null && move.trueTime ? 1f : MoveRate * Weapon.speed;       // the brothers lose their swords on the same frame, though Rem is the quicker
 
         /// <summary>True when the family has a blade (every family but the fists).</summary>
         public bool HasBlade => Family == null || Family.HasBlade;

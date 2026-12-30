@@ -1,4 +1,4 @@
-"""Akari's body: a slim sumi bodice with a gold collar, one gold-edged pauldron with a blossom (on her near, right shoulder), sleeves to crimson-and-gold cuffs,
+"""Akari's body: a slim sumi bodice with a gold collar, one gold-edged pauldron with a blossom (on her near, right shoulder), sleeves under the rings,
 gloved hands, leggings, and heeled ankle boots with gold V's. Millimetres, upright: +X her left, -Y ahead, +Z up."""
 from math import atan2, cos, exp, hypot, pi, radians, sin, tau
 import numpy as np
@@ -6,7 +6,6 @@ from mathutils import Matrix, Vector as V
 from costume import X, Y, Z, smooth
 from parts import Solid, radial
 from wardrobe import SIDES, axes
-from characters.akari import FAN_PIVOT, FAN_RIM, FAN_SPREAD
 from characters.akari_kit import blossom, outline
 from characters.kuroe_parts import keyed
 from characters.raikon_parts import Drape, Flat, RaikonCostume, Shape, panel, shine
@@ -103,46 +102,6 @@ class Body:
         self.articulated('Throat','Neck',throat)
 
     # ---- arms ----
-    def reach_arms(self, frame):
-        """Shoulder, elbow, hand and the way a fan runs through it, for each arm."""
-        out = {}
-        chest = self.frame('Spine2')
-        for held in self.held:
-            side = held.side
-            sign = -1 if side=='Right' else 1
-            joint, bend, hand = self.position(side+'Arm'), self.position(side+'ForeArm'), self.grip(side)
-            shoulder = joint-chest@V(((1.5 if side=='Right' else 2.5)*sign,0,.15 if side=='Right' else .9))
-            upper, lower = (bend-joint).length, (hand-bend).length
-            free = self.beside(side,hand,8.6,7.0)
-            near = self.room(held,free)
-            if not hasattr(held,'home'):
-                held.home = held.rest.copy()
-            unit = self.rig.matrix_world.to_scale().x
-            turn = (self.rig.matrix_world@self.bone(side+'Hand').matrix).to_quaternion().inverted()
-            held.rest = held.home+turn@((free-X*near-hand)/1000/unit)
-            haft = self.aimed(held)@X if held.at=='hand' else None
-            elbow = self.bent(shoulder,bend-chest@V((1.0*sign,0,0)),free,upper*1.02,lower*1.02)
-            # Nobody sees the arm come toward us: only what covers what.
-            out[side] = shoulder, elbow-X*(near*.55), free-X*near, haft
-        return out
-
-    def room(self, held, hand):
-        """How far toward the camera a hand must come for it and its fan to pass in front of the skirt, mm. The picture is flat, so only what covers what changes.
-        A hand on her far side stays behind her."""
-        if not self.sheets:
-            return 0
-        cloth = np.concatenate([sheet.p.reshape(-1,3) for sheet in self.sheets.values()])
-        line = [hand]
-        if held.at=='hand':
-            axes_ = self.aimed(held)
-            wide = radians(8+(FAN_SPREAD/2-8)*min(1,max(0,self.at_frame('open' if held is self.held[0] else 'off_open',0. if held is self.held[0] else 1.,self.now))))
-            line += [hand+axes_@V((FAN_PIVOT+r*cos(a*wide),0,r*sin(a*wide))) for r in (0,FAN_RIM*.5,FAN_RIM) for a in (-1,-.5,0,.5,1)]
-        line = np.array([tuple(p) for p in line])
-        side = min(1,max(0,(self.position('Hips').x+1.5-hand.x)/3))
-        aside = np.sqrt(((line[:,None,1:]-cloth[None,:,1:])**2).sum(2))
-        over = (line[:,0][:,None]-cloth[None,:,0]+4.2)*np.clip(2.6-aside/2,0,1)
-        return min(22,max(0,over.max()))*side
-
     def arm(self, side):
         shoulder, elbow, hand, haft = self.arms_now[side]
         fore = hand-elbow
@@ -156,11 +115,6 @@ class Body:
         sleeve.cord(smooth(path),[1.5,1.95,2.05,1.98,1.86,1.74,1.64,1.56,1.52,1.50,1.52,1.56,1.52,1.36,1.22,1.08,1.0],'sumi',n=18)
         sleeve.marks.append((0,36,0))
         self.articulated(side+' sleeve',side+'Arm',sleeve)
-        u, v = axes(fore,self.frame(side+'ForeArm')@Y)
-        cuff, n = Shape(), 22
-        stations = [(long-3.5,1.15),(long-3.45,1.78),(long-2.95,1.80),(long-2.9,1.62),(long-.85,1.50),(long-.8,1.70),(long-.3,1.68),(long-.25,1.0)]
-        cuff.profile(elbow,u,v,[(h,w,w) for h,w in stations],lambda i,j: ('golddark','gold','gold','crimson','gold','gold','golddark')[i],n=n)
-        self.articulated(side+' cuff',side+'ForeArm',cuff)
         self.slim = np.array(tuple(hand))
         plain, self.dye = self.dye, dict(red='glove',plate='glove',reddark='glove',rose='glovelit')
         RaikonCostume.hand(self,side,elbow,hand,haft,low)

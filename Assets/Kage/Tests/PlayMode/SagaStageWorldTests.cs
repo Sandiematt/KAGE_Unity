@@ -54,7 +54,7 @@ namespace Kage.Tests
             }
         }
 
-        /// <summary>Opens the loadout of a stage from the map (the stage must be open).</summary>
+        /// <summary>Opens the loadout of a stage from the map (the stage must be open). The spar has none: its fight begins at once.</summary>
         void ToLoadout(string stage)
         {
             if (flow.Controller.Screen == FlowScreen.Title) flow.Controller.OpenCampaign();
@@ -72,7 +72,7 @@ namespace Kage.Tests
             ToLoadout(stage);
             var w = flow.World;
             Assert.IsNotNull(w, "the world stands behind the loadout");
-            Assert.AreEqual(StageWorld.Phase.Tableau, w.phase);
+            Assert.AreEqual(GameRules.IsSpar(stage) ? StageWorld.Phase.Intro : StageWorld.Phase.Tableau, w.phase, "the spar begins with no loadout");
             Assert.AreEqual(GameRules.WorldKindOf(stage), w.Kind);
             var st = GameRules.Stage(stage);
 
@@ -92,8 +92,8 @@ namespace Kage.Tests
             {
                 Assert.IsNotNull(w.Match, "the boss fight's match");
                 Assert.IsNull(w.Stretch);
-                // the campaign's single fight is one round with no clock; the interlude spar is one round on its own clock (SAN-158)
-                Assert.AreSame(w.Kind == StageWorldKind.Spar ? FightFormat.Spar : FightFormat.Boss, w.Match.Format, "one round; no clock but the spar's");
+                // the campaign's single fight is one round with no clock; the interlude spar's has no knock-out either (SAN-158)
+                Assert.AreSame(w.Kind == StageWorldKind.Spar ? FightFormat.Spar : FightFormat.Boss, w.Match.Format, "one round; no clock");
                 Assert.AreEqual(st.Enemy, w.Foe.Character.id, "the stage's boss");
             }
 
@@ -115,7 +115,6 @@ namespace Kage.Tests
             StartFlow(devMode: true);
             yield return null;
             ToLoadout("interlude.spar");
-            flow.Controller.StartStage();
             yield return Until(() => flow.World.phase == StageWorld.Phase.Fight, 6f, "the spar");
             var w = flow.World;
             var events = w.Fight.Events;
@@ -155,7 +154,6 @@ namespace Kage.Tests
             StartFlow(devMode: true);
             yield return null;
             ToLoadout("interlude.spar");
-            flow.Controller.StartStage();
             yield return Until(() => flow.World.phase == StageWorld.Phase.Fight, 6f, "the spar");
             var w = flow.World;
             Assert.IsFalse(w.Player.rig.wind.IsCalm);
@@ -174,6 +172,8 @@ namespace Kage.Tests
             yield return null;
             Assert.IsTrue(icons.All(icon => icon.color.a == 1f && icon.texture is Texture2D));
             w.ForceKnockOut(true);
+            Assert.AreEqual(0f, w.Foe.health);
+            Assert.AreNotEqual(FState.KO, w.Foe.state, "nobody is knocked out of the spar");
             yield return Until(() => w.Match.Interrupted && w.Match.StateTime > .32f, 3f, "the call");
             var panel = w.Hud.GetComponentsInChildren<CanvasGroup>().Single(g => g.name == "TakashiCall");
             Assert.AreEqual(1f, panel.alpha, .01f);
@@ -183,6 +183,7 @@ namespace Kage.Tests
             Assert.Greater(((RectTransform)panel.transform).anchoredPosition.y, 0);
             Assert.IsFalse(w.Player.controlEnabled || w.Foe.controlEnabled);
             yield return Until(() => w.Match.Over, 6f, "the end of the interruption");
+            Assert.AreEqual(FState.Down, w.Foe.state, "the beaten one is on the ground");
             Assert.IsFalse(panel.gameObject.activeSelf);
             Assert.IsNull(w.Match.MatchWinner);
         }

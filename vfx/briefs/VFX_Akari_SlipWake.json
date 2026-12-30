@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_SlipWake",
+  "role": "Akari phase III: what is left in the air where she passed through him, from the left to the right",
+  "style": "Stylized hard-edged sumi ink and lacquer on flat shapes: ink outline, flat values, a hair of gold. It lies over a bright pink street and over a dark stage",
+  "dominant_shape": "One long petal of two silk strokes that meet in a point at the front, open in the middle",
+  "palette": {
+    "core": [
+      255,
+      241,
+      214
+    ],
+    "body": [
+      142,
+      21,
+      48
+    ],
+    "dark": [
+      26,
+      13,
+      20
+    ],
+    "matter": [
+      206,
+      18,
+      44
+    ],
+    "accent": [
+      232,
+      199,
+      126
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "body",
+  "beats": [
+    {
+      "frame": 2,
+      "name": "runs out",
+      "expect": "The strokes run to the point"
+    },
+    {
+      "frame": 5,
+      "name": "whole",
+      "expect": "The long petal is closed at its front, a gold hair in the middle"
+    },
+    {
+      "frame": 12,
+      "name": "dries",
+      "expect": "The tails have come after, slits open in them"
+    },
+    {
+      "frame": 27,
+      "name": "exit",
+      "expect": "A thin gold point is left, petals sink"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Silk 1",
+      "role": "body: the strokes run out, on ones",
+      "primitive": "pages (drawn flipbook T_AkariSmear01)",
+      "exit": "gone by absolute f9"
+    },
+    {
+      "name": "1:Silk 2",
+      "role": "body: the tails catch up and dry, on twos",
+      "primitive": "pages (drawn flipbook T_AkariSmear01)",
+      "exit": "gone by absolute f33"
+    },
+    {
+      "name": "2:Contact",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f27"
+    },
+    {
+      "name": "2:Contact/0:Point",
+      "role": "contact at the front",
+      "primitive": "flash",
+      "exit": "gone by absolute f7"
+    },
+    {
+      "name": "2:Contact/1:Struck gold",
+      "role": "secondary: sparks",
+      "primitive": "drops",
+      "exit": "gone by absolute f27"
+    },
+    {
+      "name": "3:Left in the air",
+      "role": "secondary: petals hang along the way and sink",
+      "primitive": "petals",
+      "exit": "gone by absolute f35"
+    }
+  ],
+  "acceptance": [
+    "The direction, left to right, is plain",
+    "Whoever stands in the middle stays visible",
+    "Long and thin: over three metres, under one high"
+  ],
+  "avoid": [
+    "Neon magenta, haze, soft glows or fog",
+    "A light that hides the drawing for longer than 5 frames",
+    "An arrow or a rocket",
+    "Motion blur or smoke"
+  ]
+}

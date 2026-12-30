@@ -32,6 +32,11 @@ namespace Kage
         /// </summary>
         public System.Func<Fighter, Fighter, bool> when;
         /// <summary>
+        /// Asked before anything may start it, whoever wants it: a decision, a chain, a reaction, a shove or an escape (<see cref="Fighter.AbilityReady"/>). For a rule the character never breaks:
+        /// Akari's of a fair fight. Null: none.
+        /// </summary>
+        public System.Func<Fighter, bool> mayStart;
+        /// <summary>
         /// A reaction (Raikon's Iron Guard Counter vs light-attack spam, Sky-Splitter vs a jump): the AI checks it on every frame it is free to act,
         /// not only when it next decides, so <see cref="when"/> is answered the moment it holds. Range, cooldown, phase and chance still apply.
         /// </summary>
@@ -63,6 +68,11 @@ namespace Kage
         /// </summary>
         public string[] chain;
         public float whiffChainMul;
+        /// <summary>
+        /// What this one sends out strikes by itself, later than the move is over (Akari's rings): that it has touched nobody yet is no miss, and its string goes on. Off: a move that met
+        /// nothing leaves an opening (<see cref="BossTuning.whiffOpenings"/>).
+        /// </summary>
+        public bool landsLater;
         /// <summary>The chance a <see cref="chain"/> is followed, asked of the fighter (by boss phase); defaults to <see cref="AiTuning.defaultChainChance"/>.</summary>
         public System.Func<Fighter, float> chainChance;
         /// <summary>Frames the AI holds between the end of this ability and the chained one (the string's beat), asked of the fighter; defaults to <see cref="AiTuning.defaultChainBeat"/>.</summary>

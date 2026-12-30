@@ -101,11 +101,18 @@ namespace Kage
             Raise();
         }
 
-        /// <summary>The title's Continue: straight to the loadout of the next stage.</summary>
+        /// <summary>The title's Continue: straight to the loadout of the next stage, or into the brothers' spar when that is next. When Act II is next and
+        /// was never shown opening it leads to the map, where it opens.</summary>
         public bool Continue()
         {
             if (Screen != FlowScreen.Title) return false;
             SelectedStage = FrontierOrLast();
+            if (ActTwoUnlock.DueAt(Save, SelectedStage))
+            {
+                Screen = FlowScreen.Campaign;
+                Raise();
+                return true;
+            }
             return BeginLoadoutFor(SelectedStage);
         }
 
@@ -125,9 +132,21 @@ namespace Kage
             return true;
         }
 
+        /// <summary>
+        /// The map is up on Act II for the first time with the act open: it is unlocked before the player's eyes (<see cref="ActTwoUnlock"/>). Every way into the act leads over the map, and the
+        /// map asks here when it is built. True once in a save, which is written at once.
+        /// </summary>
+        public bool TakeActTwoUnlock()
+        {
+            if (Screen != FlowScreen.Campaign || !ActTwoUnlock.DueAt(Save, SelectedStage)) return false;
+            ActTwoUnlock.Remember(Save);
+            Persist();
+            return true;
+        }
+
         // ---------------- loadout and stage ----------------
 
-        /// <summary>The map's Fight button: opens the loadout of the selected stage when it is unlocked.</summary>
+        /// <summary>The map's Fight button: opens the loadout of the selected stage when it is unlocked, or begins the fight of a spar.</summary>
         public bool BeginLoadout()
         {
             return Screen == FlowScreen.Campaign && BeginLoadoutFor(SelectedStage);
@@ -138,6 +157,8 @@ namespace Kage
             var st = GameRules.Stage(id);
             if (st == null || st.ComingSoon || !GameRules.IsStageUnlocked(Save, id)) return false;
             StageId = id;
+            // the spar has no loadout: the brothers fight with wooden swords whatever Kage owns, so the fight begins at once
+            if (st.Kind == StageKind.Spar) { BeginAttempt(); return true; }
             Screen = FlowScreen.Loadout;
             Raise();
             return true;

@@ -26,8 +26,6 @@ namespace Kage
         /// <summary>The current phase (0 = the first) and how many there are.</summary>
         public int PhaseIndex => _v.PhaseIndex;
         public int PhaseCount => _def.Count;
-        internal bool EntersPetalRain(int index) => index >= 0 && index < _def.Count &&
-            _def.phases[index].enterMove != null && _def.phases[index].enterMove == AkariFight.Requiem;
         /// <summary>The current phase's name.</summary>
         public string PhaseName => _v.PhaseName;
         /// <summary>The health fractions the track marks: where each phase after the first opens.</summary>
@@ -61,9 +59,12 @@ namespace Kage
 
         RectTransform _requiem;
 
-        void ApplyRequiem(int frame)
+        float _requiemSince;
+
+        void ApplyRequiem(bool on, float dt)
         {
-            if (frame < 0)
+            _requiemSince = on ? _requiemSince + dt : 0f;
+            if (!on)
             {
                 if (_requiem != null && _requiem.gameObject.activeSelf) _requiem.gameObject.SetActive(false);
                 return;
@@ -74,12 +75,12 @@ namespace Kage
                 var blush = Hex("#ffbad1");
                 var ink = Hex("#180b23");
                 Ui.Grad(_requiem, -30, -7, 510, 71, A(ink, .82f), A(ink, 0f), true, A(ink, .65f));
-                Lbl(_requiem, "IV   /   PETAL RAIN", UiFont.Title, 14, blush, 1, 0, 440, 18, TextAnchor.MiddleLeft, 2f);
+                Lbl(_requiem, "III   /   THE LAST OF HER", UiFont.Title, 14, blush, 1, 0, 440, 18, TextAnchor.MiddleLeft, 2f);
                 var title = Lbl(_requiem, AkariFight.Requiem.display, UiFont.Mincho, 30, Bone, 0, 17, 460, 42, TextAnchor.MiddleLeft);
                 title.gameObject.AddComponent<Outline>().effectColor = new Color(.12f, .02f, .07f, .8f);
             }
             _requiem.gameObject.SetActive(true);
-            float enter = KMath.Smooth01(frame / 18f);
+            float enter = KMath.Smooth01(_requiemSince / .3f);
             _requiem.anchoredPosition = new Vector2(HudLayoutRects.PanelInset - 12f * (1f - enter), -122f);
         }
 
@@ -169,6 +170,15 @@ namespace Kage
                 var gold = Ui.Box(track, x - 2f, 0f, 4f, BossTrackH, A(Gold, 0.35f), "DivGold");
                 var ink = Ui.Box(track, x - 1f, 0f, 2f, BossTrackH, Hex("#0a0505"), "Div");
                 _bossMarks.Add(gold.gameObject); _bossMarks.Add(ink.gameObject);
+            }
+            // a last stand is no phase: a petal stands on the track at its place
+            foreach (float at in info.LastStands)
+            {
+                const float petal = 6f;
+                var tick = Ui.Diamond(track, 0, 0, petal, A(Gold, .9f), Hex("#0a0505"), 1f);
+                float half = petal * .7071f + 1f;
+                tick.rectTransform.anchoredPosition = new Vector2(at * BossW - half, -(BossTrackH * .5f - half));
+                _bossMarks.Add(tick.gameObject);
             }
             _bossName.text = (info.Name ?? "").ToUpperInvariant();
             _bossTitle.text = info.Title ?? "";

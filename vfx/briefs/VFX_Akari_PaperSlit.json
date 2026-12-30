@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_PaperSlit",
+  "role": "Akari in every phase: she leaves through a cut in the picture, or comes in by one",
+  "style": "Stylized hard-edged sumi ink and lacquer on flat shapes: ink outline, flat values, a hair of gold. It lies over a bright pink street and over a dark stage",
+  "dominant_shape": "An upright slit as tall as she is, light in it, one lip torn and one folded back like a page",
+  "palette": {
+    "core": [
+      255,
+      233,
+      240
+    ],
+    "body": [
+      244,
+      167,
+      192
+    ],
+    "dark": [
+      58,
+      21,
+      48
+    ],
+    "matter": [
+      192,
+      76,
+      124
+    ],
+    "accent": [
+      212,
+      175,
+      106
+    ]
+  },
+  "delivery": {
+    "kind": "self"
+  },
+  "anchor": "body",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "cut",
+      "expect": "A hair from head to heel"
+    },
+    {
+      "frame": 4,
+      "name": "open",
+      "expect": "The slit stands open, a hand wide, its lip folded back"
+    },
+    {
+      "frame": 10,
+      "name": "shuts",
+      "expect": "It has shut to half, sideways"
+    },
+    {
+      "frame": 16,
+      "name": "breaks",
+      "expect": "Only a hair is left and it runs out up and down"
+    },
+    {
+      "frame": 28,
+      "name": "exit",
+      "expect": "Petals fall where it was"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Cut 1",
+      "role": "body: it opens and shuts, on ones",
+      "primitive": "pages (drawn flipbook T_AkariSlit01)",
+      "exit": "gone by absolute f14"
+    },
+    {
+      "name": "1:Cut 2",
+      "role": "body: the hair breaks and runs out, on twos",
+      "primitive": "pages (drawn flipbook T_AkariSlit01)",
+      "exit": "gone by absolute f20"
+    },
+    {
+      "name": "2:Out of it, right",
+      "role": "secondary: petals drop out of the cut",
+      "primitive": "petals",
+      "exit": "gone by absolute f45"
+    },
+    {
+      "name": "3:Out of it, left",
+      "role": "secondary: petals drop out of the cut",
+      "primitive": "petals",
+      "exit": "gone by absolute f45"
+    }
+  ],
+  "acceptance": [
+    "Reads as a cut in paper with light behind it, not as a blade or a beam",
+    "Opens in three frames and shuts sideways",
+    "Never wider than a hand and a half"
+  ],
+  "avoid": [
+    "Neon magenta, haze, soft glows or fog",
+    "A light that hides the drawing for longer than 5 frames",
+    "A portal, a vortex or an oval door",
+    "A pillar of light"
+  ]
+}

@@ -94,19 +94,6 @@ namespace Kage
             roll = 1f;
             if (f == null) return .8f;
             if (f.state == FState.Ultimate) return 1f;
-            if (f.IsAttacking && f.move == AkariFight.Requiem)
-            {
-                if (!near)
-                {
-                    float spread = AkariFight.RearFanSpread(f.moveFrame);
-                    roll = Mathf.Lerp(.55f, 1f, spread);
-                    return Mathf.Lerp(.08f, .98f, spread);
-                }
-                // The lead fan folds edge-on between the first burst and the second lift.
-                float fold = Mathf.InverseLerp(220, 228, f.moveFrame) * Mathf.InverseLerp(244, 233, f.moveFrame);
-                roll = 1f - .55f * fold;
-                return .98f - .85f * fold;
-            }
             if (!f.IsAttacking || f.move.hits.Count == 0) { roll = .7f; return .22f; }
             int frame = f.moveFrame, first = int.MaxValue;
             bool laterCut = false;
@@ -141,10 +128,8 @@ namespace Kage
                 var move = fighter.move;
                 recovery = move.id switch
                 {
-                    AkariFight.AshibariId or AkariFight.Fan2DiagDownId or AkariFight.FanAirId
-                        or AkariFight.AerialDiveId or AkariAbilities.PetalWaltzId => Low,
-                    AkariFight.Fan3Id or AkariFight.Fan3UpId or AkariFight.Fan4DiagUpId
-                        or AkariFight.RisingBloomId or AkariFight.Fan4Id => High,
+                    AkariFight.AnkleSweepId or AkariFight.CrimsonWaveId or AkariFight.RingSawId or AkariFight.RingLockId => Low,
+                    AkariFight.ElbowSkyId or AkariFight.DemonUpperId or AkariFight.AxeHeelId => High,
                     _ => move.hits.Count == 0 ? Cast : Middle,
                 };
                 return recovery;

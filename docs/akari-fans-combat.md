@@ -1,5 +1,7 @@
 # Akari, the Memory Blade: the Crimson Blossom fan fight and its VFX brief
 
+> **Replaced on 2026-12-30.** This is the record of her fight as a painted cut-out, December 2026. She is a sprite fighter now, and the war fans are gone: she fights with ten iron rings ([the ring kit](act2-sprite-moves/akari.md)). What still holds here: why she was made hard ("Difficulty"). Poison, traps, drifting hazards and shades went with the fans.
+
 Source: `KAGE MATERIALS/akari_revised.md` (the revised spec). It replaces the scythe and chain kit described in `docs/akari.md`, which records the JS original. Akari fights with two Crimson Blossom war fans. Every chain and scythe ability became a fan, petal or magic equivalent. Units are 60 Hz frames, JS px (115 px = 1 m) and JS damage converted with `GaranAbilities.UnityPerJsDamage`. Every hit window carries `fixedDamage`.
 
 | Part | File |

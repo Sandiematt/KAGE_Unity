@@ -138,7 +138,7 @@ namespace Kage.Rules
 
     /// <summary>
     /// The Interlude spar's settings (JS <c>SPAR</c>, 10-data.js; SAN-154): the round's clock (s), the health fraction either brother falls to
-    /// before Takashi stops it, and young Kage's fixed character.
+    /// before Takashi stops it, and young Kage's fixed character. The first two are not used: the spar is fought until a bar is empty (GameRules.Spar.cs).
     /// </summary>
     public sealed class JsSpar
     {

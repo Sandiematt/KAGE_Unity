@@ -1,0 +1,321 @@
+{
+  "id": "VFX_Akari_SlipWake",
+  "name": "Slip Wake",
+  "category": "slash",
+  "element": "dark",
+  "duration": 0.6,
+  "loop": false,
+  "attach": "body",
+  "peak": 0.05,
+  "impact": 0,
+  "light": [
+    1,
+    0.85,
+    0.6
+  ],
+  "seed": 1729,
+  "layers": [
+    {
+      "name": "Silk 1",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariSmear01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 8,
+      "delay": 1,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "flipbook": {
+        "x": 2,
+        "y": 8,
+        "frame_length": 1,
+        "start": 0,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        4.0,
+        1.0,
+        1
+      ],
+      "scale_end": [
+        4.0,
+        1.0,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Silk 2",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariSmear01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 24,
+      "delay": 9,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "flipbook": {
+        "x": 2,
+        "y": 8,
+        "frame_length": 3,
+        "start": 8,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        4.0,
+        1.0,
+        1
+      ],
+      "scale_end": [
+        4.0,
+        1.0,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Contact",
+      "renderer": "None",
+      "position": [
+        1.74,
+        0,
+        0
+      ],
+      "life": 27,
+      "children": [
+        {
+          "name": "Point",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Flare01.png",
+          "color": [
+            255,
+            241,
+            214,
+            255
+          ],
+          "life": 5,
+          "delay": 2,
+          "size": 0.7,
+          "size_curve": [
+            [
+              0,
+              0.55
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              100,
+              0.15
+            ]
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "fade_in": 0,
+          "fade_out": 3.0,
+          "emissive": 1.6,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+        },
+        {
+          "name": "Struck gold",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariDrop01.png",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "count": 6,
+          "life": [
+            15,
+            24
+          ],
+          "delay": 3,
+          "blend": "Blend",
+          "billboard": "DirectionalBillboard",
+          "size": [
+            0.085,
+            0.13
+          ],
+          "size_end": [
+            0.02,
+            0.03
+          ],
+          "easing": "EaseInCubic",
+          "spawn": {
+            "shape": "Circle",
+            "axis": "ZAxis",
+            "radius": [
+              0.06,
+              0.1
+            ],
+            "rotate": true,
+            "division": 6,
+            "order": "Order",
+            "angle_noise": 16
+          },
+          "travel": {
+            "start": [
+              0,
+              0,
+              0
+            ],
+            "end": [
+              0,
+              [
+                0.3,
+                0.6
+              ],
+              0
+            ],
+            "easing": "EaseOutQuartic"
+          },
+          "forces": [
+            {
+              "type": "Gravity",
+              "gravity": [
+                0,
+                -0.0012,
+                0
+              ]
+            }
+          ],
+          "fade_in": 0,
+          "fade_out": 0,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Left in the air",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariPetal01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "count": 9,
+      "life": [
+        20,
+        27
+      ],
+      "delay": 4,
+      "blend": "Blend",
+      "billboard": "RotatedBillboard",
+      "rotation": [
+        0,
+        0,
+        [
+          -180,
+          180
+        ]
+      ],
+      "spin": [
+        0,
+        0,
+        [
+          -7,
+          7
+        ]
+      ],
+      "size": [
+        0.15,
+        0.25
+      ],
+      "size_end": [
+        0.03,
+        0.06
+      ],
+      "easing": "EaseInQuartic",
+      "interval": 0.5,
+      "spawn": {
+        "shape": "Line",
+        "start": [
+          -1.5,
+          [
+            -0.4,
+            0.4
+          ],
+          0
+        ],
+        "end": [
+          1.4,
+          [
+            -0.4,
+            0.4
+          ],
+          0
+        ],
+        "division": 9,
+        "order": "Order",
+        "rotate": false
+      },
+      "travel": {
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          [
+            0.05,
+            0.4
+          ],
+          [
+            -0.2,
+            0.2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "easing": "EaseOutQuartic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.0022,
+            0
+          ]
+        }
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    }
+  ],
+  "design": "Two silk strokes run out like the edges of one long petal and close in a point ahead of her, open in the middle, then dry into bristles from the tail.",
+  "delivery": {
+    "kind": "melee"
+  }
+}

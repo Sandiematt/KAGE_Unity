@@ -31,6 +31,7 @@ namespace Kage
                 case HitPoint.ShinF: into.Add(rig.World(B.LegFL, ShinLocal)); break;
                 case HitPoint.KneeN: into.Add(rig.World(B.LegNL, Vector2.zero)); break;
                 case HitPoint.Head: into.Add(rig.World(B.Head, BrowLocal)); break;
+                case HitPoint.Ring: RingPoints(w, into); break;
                 case HitPoint.Blade:
                 {
                     if (w != null && w.chainWhip && TryChainWhipWorld(0f, out var chHand, out var chWeight, out var chCtrl, out float chExt) && chExt > 0.04f)
@@ -89,6 +90,30 @@ namespace Kage
         {
             Vector2 elbow = rig.World(lower, Vector2.zero), wrist = rig.World(hand, Vector2.zero);
             for (int i = 0; i < 3; i++) into.Add(Vector2.Lerp(elbow, wrist, i / 2f));
+        }
+
+        /// <summary>How many places along a thrown line of rings strike: one about every quarter of a metre of the longest.</summary>
+        const int RingSamples = 12;
+
+        /// <summary>The ringed forearm behind each striking fist, and the line of rings thrown out from it (<see cref="HitWindow.line"/>).</summary>
+        void RingPoints(HitWindow w, List<Vector2> into)
+        {
+            if (w == null) return;
+            foreach (var hand in w.points)
+            {
+                if (hand == HitPoint.FistF) ArmLine(B.ArmFL, B.HandF, into);
+                else if (hand == HitPoint.Fist) ArmLine(B.ArmNL, B.HandN, into);
+            }
+            if (w.line == null) return;
+            var (from, to) = RingLine(w, _moveTime);
+            for (int i = 0; i < RingSamples; i++) into.Add(Vector2.Lerp(from, to, i / (RingSamples - 1f)));
+        }
+
+        /// <summary>The two ends of a window's line of rings at a time of the move, in the world.</summary>
+        internal (Vector2 from, Vector2 to) RingLine(HitWindow w, float at)
+        {
+            var (from, to) = w.line(at);
+            return (Pos + new Vector2(from.x * facing, from.y), Pos + new Vector2(to.x * facing, to.y));
         }
 
         // =====================================================================================
@@ -182,6 +207,19 @@ namespace Kage
             int pi = fi < 0 ? ctx.Props.IndexOf(t) : -1;
             int order = fi >= 0 ? fi : pi >= 0 ? 10000 + pi : 20000 + _targets.Count;
             _targets.Add((t, order));
+        }
+
+        /// <summary>A hazard that is part of the running move's blow has struck <paramref name="t"/>: no window of the move strikes it again.</summary>
+        internal void CountAsStruck(IHittable t)
+        {
+            if (move != null) foreach (var w in move.hits) _hitLog.Add((w, t));
+        }
+
+        /// <summary>A window of the running move has met <paramref name="t"/>, whatever came of it: a hit, a guard, a parry or a perfect dodge.</summary>
+        internal bool HasMet(IHittable t)
+        {
+            if (move != null) foreach (var w in move.hits) if (Logged(w, t)) return true;
+            return false;
         }
 
         bool Logged(HitWindow w, IHittable t)
@@ -336,6 +374,11 @@ namespace Kage
         {
             if (moves is YamigamaMoves y && kind is HitPoint.Blade or HitPoint.BladeN &&
                 y.Strike(kind, w, _moveTime, Weapon.reach, RootFrame.Of(rig.transform), null, out a, out b)) return;
+            if (kind == HitPoint.Ring)
+            {
+                if (w?.line != null) { (a, b) = RingLine(w, _moveTime); return; }
+                kind = System.Array.IndexOf(w?.points ?? System.Array.Empty<HitPoint>(), HitPoint.FistF) >= 0 ? HitPoint.FistF : HitPoint.Fist;
+            }
             switch (kind)
             {
                 case HitPoint.Blade:
@@ -387,6 +430,11 @@ namespace Kage
             if (!frame.Valid) return false;
             if (moves is YamigamaMoves y && kind is HitPoint.Blade or HitPoint.BladeN &&
                 y.Strike(kind, w, at, Weapon.reach, frame, null, out a, out b)) return true;
+            if (kind == HitPoint.Ring)
+            {
+                if (w?.line != null) { (a, b) = RingLine(w, at); return true; }
+                kind = System.Array.IndexOf(w?.points ?? System.Array.Empty<HitPoint>(), HitPoint.FistF) >= 0 ? HitPoint.FistF : HitPoint.Fist;
+            }
             if (_strikeFk == null || _strikeFk.def != def) _strikeFk = new PoseFK(def);
             move.Evaluate(def, at, _start, StrikePoseTmp);
             ApplyGrip(StrikePoseTmp);

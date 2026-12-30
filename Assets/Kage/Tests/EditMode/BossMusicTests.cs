@@ -20,6 +20,7 @@ namespace Kage.Tests
             foreach (var p in boss.phases)
             {
                 if (p.enterMove != null && seen.Add(p.enterMove.id)) yield return p.enterMove.id;
+                if (p.lastStand != null && seen.Add(p.lastStand.id)) yield return p.lastStand.id;
                 if (p.abilities == null) continue;
                 foreach (var a in p.abilities)
                 {
@@ -39,7 +40,10 @@ namespace Kage.Tests
             var boss = BossOf(id);
             Assert.AreEqual(boss.phases.Count, score.phaseSections.Length, "one section per phase");
             Assert.AreEqual(MusicSection.Combat, score.PhaseSection(0), "the first phase states the motif");
-            Assert.AreEqual(MusicSection.Ultimate, score.PhaseSection(boss.phases.Count - 1), "the last phase holds the peak");
+            // Raikon's last phase is his peak. Akari keeps hers for the Requiem inside the last one, which lifts the music as an ultimate does
+            bool heldBack = boss.phases[^1].lastStand != null;
+            Assert.AreEqual(heldBack ? MusicSection.Final : MusicSection.Ultimate, score.PhaseSection(boss.phases.Count - 1), "the last phase");
+            if (heldBack) Assert.IsTrue(score.IsSurge(boss.phases[^1].lastStand.id), "and its last stand is the peak");
             for (int i = 1; i < score.phaseSections.Length; i++)
                 Assert.GreaterOrEqual((int)score.phaseSections[i], (int)score.phaseSections[i - 1], "the music never steps down as the phases go on");
         }

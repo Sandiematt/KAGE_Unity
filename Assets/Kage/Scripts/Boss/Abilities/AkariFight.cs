@@ -1,363 +1,233 @@
 using System.Collections.Generic;
-using Kage.Rules;
+using System.Linq;
 using UnityEngine;
 
 namespace Kage
 {
     /// <summary>
-    /// Akari, the Memory Blade: her whole boss fight with the two Crimson Blossom war fans (KAGE MATERIALS/akari_revised.md;
-    /// docs/akari-fans-combat.md; ADR-0013). Three phases and the Thousand Petal Requiem, eleven fan normals, twenty-three signatures, six style moves,
-    /// four fan arts and the two phase shifts. Every number is the spec's JS one converted once here: seconds × 60 = frames, JS px / 115 = metres, JS damage ×
-    /// <see cref="GaranAbilities.UnityPerJsDamage"/>, fixed on every window (her weapon family's multiplier does not count).
+    /// Akari, the Memory Blade, and her ten iron rings (docs/act2-sprite-moves/akari.md; ADR-0015). Five sit on each forearm and strike with every punch. As the fight goes on they leave her: four
+    /// circle her in the second phase, all ten stand behind the demon in the third and strike by themselves, and once, at 15 %, they come at him one after the other in Tenfold Judgment.
     /// <list type="bullet">
-    /// <item>This file: ids, phase tables, units, poses and the fan normals.</item>
-    /// <item>AkariFight.Signatures.cs: the signatures, the style moves, the phase shifts and the Requiem.</item>
-    /// <item>AkariFight.Systems.cs: the petal darts and poison, the returning blade, the lotus seal and bind, the petal volley, storms, traps,
-    /// mist and the tornado, blinks, the decoy, the clones and <see cref="AkariDirector"/> (cleanup, one-at-a-time rules, ambient drift).</item>
-    /// <item>AkariFight.FanArts.cs: the four fan arts (Skyward Bloom, Spring Gale, the Hazy Moon, the Peony Wheel) and the thrown bloom's blade.</item>
-    /// <item>AkariFight.Cues.cs and Vfx.AkariFans.cs: the effect cues and their procedural and Effekseer layers.</item>
+    /// <item>This file: ids, phases, units, and the list of her abilities.</item>
+    /// <item>AkariFight.Poses.cs: the poses of the hidden skeleton, written by where a fist or a heel lands, and what a blow does.</item>
+    /// <item>AkariFight.Duelist.cs, .Orbit.cs, .Demon.cs: the moves of the three phases. AkariFight.Requiem.cs: the two shifts and Tenfold Judgment.</item>
+    /// <item>AkariFight.Rings.cs: the rings that fly, hang, roll and shut him in. <see cref="AkariDirector"/> keeps count of them and calls them back.</item>
+    /// <item>AkariFight.Fair.cs: the four rules that keep her fair, however fast she is.</item>
     /// </list>
-    /// Her AI is <see cref="AkariStyle"/>: press and rest, strings, guard reads, anti-air and evades. The abilities here are never picked by the shared
-    /// AI (their <c>when</c> is false): the style presses each one.
+    /// Every damage number is the JS one through <see cref="Dmg"/>, fixed on every window. Her AI is <see cref="AkariStyle"/>, which presses every move, and her chains are in <see cref="BossTuning"/>.
+    /// Her effects are asked for by the names in <see cref="AkariRings"/>.
     /// </summary>
     public static partial class AkariFight
     {
         const string P = "akari.";
+        /// <summary>A move of the second phase, or of the first, that the demon has too: the same frames and numbers under an id of its own, drawn with bare wrists and the mask.</summary>
+        const string Demons = ".demon";
 
-        // ---------------------------------------------------------------------------------------------- ids: the fan normals (spec §4)
-        public const string Fan1Id = P + "fan1", Fan2Id = P + "fan2", Fan3Id = P + "fan3", Fan4Id = P + "fan4";
-        /// <summary>fan5 is the Petal Waltz (<see cref="AkariAbilities.PetalWaltzId"/>), the advancing four-cut combination.</summary>
-        public const string Fan5Id = AkariAbilities.PetalWaltzId;
-        public const string FanAirId = P + "fanAir", FanCounterId = P + "fanCounter";
-        public const string Fan1FwdId = P + "fan1Fwd", Fan2DiagDownId = P + "fan2DiagDown", Fan4DiagUpId = P + "fan4DiagUp", Fan3UpId = P + "fan3Up";
-        /// <summary>The string tells: a fan gem glints before a string's first cut (.24 s and .22 s).</summary>
-        public const string TellId = P + "tell", TellShortId = P + "tellShort";
+        // ---------------------------------------------------------------------------------------------- ids
+        /// <summary>Phase I, the Iron-Ring Duelist.</summary>
+        public const string IronSnapId = P + "ironSnap", QuadFlurryId = P + "quadFlurry", ElbowSkyId = P + "elbowSky", FlyingKneeId = P + "flyingKnee", AnkleSweepId = P + "ankleSweep",
+            AxeHeelId = P + "axeHeel", CrimsonPalmId = P + "crimsonPalm", WeaveSnapId = P + "weaveSnap", TrappingHandsId = P + "trappingHands", IronBridgeId = P + "ironBridge";
+        /// <summary>Phase II, the Crimson Orbit.</summary>
+        public const string SakuraReversalId = P + "sakuraReversal", RingRepulseId = P + "ringRepulse", BackflipVolleyId = P + "backflipVolley", GoldWhipId = P + "goldWhip",
+            ReturningOrbitId = P + "returningOrbit", CrimsonWaveId = P + "crimsonWave", PurpleSnareId = P + "purpleSnare", SkyStepVaultId = P + "skyStepVault", ChainOfFiveId = P + "chainOfFive",
+            RingLockId = P + "ringLock", RingSawId = P + "ringSaw";
+        /// <summary>Phase III, Hannya, the Demon Unbound.</summary>
+        public const string HannyasPrisonId = P + "hannyasPrison", RingNodeBlitzId = P + "ringNodeBlitz", OrbitCycloneId = P + "orbitCyclone", DemonUpperId = P + "demonUpper",
+            IndependentCrossId = P + "independentCross", FallingStarId = P + "fallingStar", HeartOfTenId = P + "heartOfTen";
 
-        // ---------------------------------------------------------------------------------------------- ids: signatures (spec §5)
-        public const string TwinFangId = P + "twinFang", SmokeStepId = P + "smokeStep", BlinkId = P + "blink", PoisonKunaiId = P + "poisonKunai";
-        public const string ShadowFlipId = P + "shadowFlip", BlossomArcId = P + "blossomArc", ReturningBloomId = P + "returningBloom";
-        public const string FalseOpeningId = P + "falseOpening", PetalStormId = P + "petalStorm", KunaiFanId = P + "kunaiFan", AerialDiveId = P + "aerialDive";
-        public const string PoisonTrapId = P + "poisonTrap", PetalBurstId = P + "petalBurst";
-        public const string PetalCrossId = P + "petalCross", PhantomDashId = P + "phantomDash", ThousandCutsId = P + "thousandCuts";
-        public const string PetalTornadoId = P + "petalTornado", MirrorClonesId = P + "mirrorClones", LotusBindId = P + "lotusBind";
-        public const string FoldingSkyId = P + "foldingSky", SilkReversalId = P + "silkReversal";
-        public const string DemonReelId = P + "demonReel", NightParadeId = P + "nightParade";
-        /// <summary>The Requiem is not an ability: it is the last phase's entry move (once, at 15 %).</summary>
-        public const string RequiemId = P + "demonRequiem";
+        /// <summary>What a blow caught on the rings sets off, and what she does in the cage. No abilities: the move before starts them.</summary>
+        public const string IronBridgeAnswerId = IronBridgeId + ".answer", SakuraReversalAnswerId = SakuraReversalId + ".answer", PrisonFlurryId = HannyasPrisonId + ".flurry";
+        /// <summary>The shifts (<see cref="PhaseDef.enterMove"/>) and Tenfold Judgment (<see cref="PhaseDef.lastStand"/>). No abilities either.</summary>
+        public const string ShiftOrbitId = P + "shiftOrbit", ShiftHannyaId = P + "shiftHannya", RequiemId = P + "requiem", TenfoldJudgmentId = RequiemId + ".judgment", RequiemSpentId = RequiemId + ".spent";
 
-        // ---------------------------------------------------------------------------------------------- ids: style moves (spec §7)
-        public const string UtsusemiId = P + "akariCross", UtsusemiEvadeId = P + "akariCrossEvade", KawarimiId = P + "akariKawarimi";
-        public const string AshibariId = P + "akariSweep", SkyPetalsId = P + "akariSkyKunai", RisingBloomId = P + "risingFang";
-
-        // ---------------------------------------------------------------------------------------------- phase shifts
-        public const string ShiftIIId = P + "shiftCrimsonPetal", ShiftIIIId = P + "shiftDemonOfPetals";
-
-        /// <summary>The fan normals the style strings press.</summary>
-        public static readonly string[] NormalIds =
+        public static readonly string[] DuelistIds =
         {
-            Fan1Id, Fan2Id, Fan3Id, Fan4Id, Fan5Id, FanAirId, FanCounterId, Fan1FwdId, Fan2DiagDownId, Fan4DiagUpId, Fan3UpId, TellId, TellShortId,
+            IronSnapId, QuadFlurryId, ElbowSkyId, FlyingKneeId, AnkleSweepId, AxeHeelId, CrimsonPalmId, WeaveSnapId, TrappingHandsId, IronBridgeId,
         };
+        public static readonly string[] OrbitIds =
+        {
+            SakuraReversalId, RingRepulseId, BackflipVolleyId, GoldWhipId, ReturningOrbitId, CrimsonWaveId, PurpleSnareId, SkyStepVaultId, ChainOfFiveId, RingLockId, RingSawId,
+        };
+        public static readonly string[] HannyaIds = { HannyasPrisonId, RingNodeBlitzId, OrbitCycloneId, DemonUpperId, IndependentCrossId, FallingStarId, HeartOfTenId };
+        /// <summary>What the demon keeps of the two before her.</summary>
+        public static readonly string[] KeptIds = { SakuraReversalId, ReturningOrbitId, CrimsonWaveId, FlyingKneeId, AnkleSweepId };
 
-        /// <summary>The style moves (the style presses them; every phase has them). Her fan arts are AkariFight.FanArts.cs.</summary>
-        public static readonly string[] StyleIds = { UtsusemiId, UtsusemiEvadeId, KawarimiId, AshibariId, SkyPetalsId, RisingBloomId };
-
-        public static readonly string[] PhaseISignatures = { TwinFangId, SmokeStepId, BlinkId, PoisonKunaiId, ShadowFlipId, BlossomArcId, ReturningBloomId, FoldingSkyId, SilkReversalId };
-        public static readonly string[] PhaseIISignatures = { FalseOpeningId, PetalStormId, KunaiFanId, AerialDiveId, PoisonTrapId, PetalBurstId, PetalTornadoId };
-        /// <summary>Lotus Prison is enabled from phase II (the style's guard read throws it, and it is in the style's signature pool from then).</summary>
-        public static readonly string[] PhaseIIISignatures = { PetalCrossId, PhantomDashId, ThousandCutsId, MirrorClonesId, LotusBindId, DemonReelId, NightParadeId };
+        /// <summary>What she can do in each phase.</summary>
+        public static string[] PhaseAbilities(int phase) => phase switch { 0 => DuelistIds, 1 => OrbitIds, _ => HannyaIds.Concat(KeptIds).ToArray() };
 
         /// <summary>Every ability she has, in slot order.</summary>
-        public static IEnumerable<string> AllAbilityIds
-        {
-            get
-            {
-                foreach (var id in NormalIds) yield return id;
-                foreach (var id in StyleIds) yield return id;
-                foreach (var id in PhaseISignatures) yield return id;
-                foreach (var id in PhaseIISignatures) yield return id;
-                foreach (var id in PhaseIIISignatures) yield return id;
-                foreach (var id in FanArtIds) yield return id;
-                yield return GaleCheckId;
-            }
-        }
+        public static IEnumerable<string> AllAbilityIds => DuelistIds.Concat(OrbitIds).Concat(HannyaIds);
 
-        // ---------------------------------------------------------------------------------------------- phases (spec §2)
-        public const float Phase2At = 0.66f, Phase3At = 0.33f, RequiemAt = 0.15f;
-        public static readonly string[] PhaseNames = { "The Silent Assassin", "The Crimson Petal", "The Demon of Petals", "Thousand Petal Requiem" };
+        // ---------------------------------------------------------------------------------------------- phases
+        public const float OrbitAt = 0.80f, HannyaAt = 0.40f, RequiemAt = 0.15f;
+        public static readonly string[] PhaseNames = { "The Iron-Ring Duelist", "The Crimson Orbit", "Hannya, the Demon Unbound" };
+        public static readonly string[] PhaseStances = { null, "crimson", "demon" };
         /// <summary>
-        /// Speed, cooldown and damage per phase (the Requiem's own). Her wind-ups are never compressed: move rate stays 1. Cooldowns and damage sit
-        /// past the spec's (1 / .85 / .7 and 1 / 1.12 / 1.25) and past Raikon's (<see cref="RaikonAscendant.PhaseCooldown"/>,
-        /// <see cref="RaikonAscendant.PhaseDamage"/>), so her signatures come round often and she is the harder boss (2026-12-06; both up again on
-        /// 2026-12-15, when she still emptied Kage's bar slower than Raikon did: docs/akari-fans-combat.md, "Difficulty").
+        /// Speed, cooldown, damage and the rate of her moves by phase, all past Raikon's (<see cref="RaikonAscendant.PhaseCooldown"/>, <see cref="RaikonAscendant.PhaseDamage"/>): she is the
+        /// harder boss and the faster one. Tenfold Judgment quickens and hardens what is left of phase III.
         /// </summary>
-        public static readonly float[] PhaseSpeed = { 1.05f, 1.2f, 1.35f, 1.35f };
-        public static readonly float[] PhaseCooldown = { 0.56f, 0.47f, 0.38f, 0.34f };
-        public static readonly float[] PhaseDamage = { 1.36f, 1.48f, 1.6f, 1.7f };
+        public static readonly float[] PhaseSpeed = { 1.12f, 1.24f, 1.36f }, PhaseCooldown = { 0.52f, 0.44f, 0.36f }, PhaseDamage = { 1.36f, 1.48f, 1.6f }, PhaseRate = { 1.12f, 1.20f, 1.28f };
+        public const float RequiemCooldown = 0.34f, RequiemDamage = 1.7f;
 
-        /// <summary>The phase palettes (base / highlight / dark, and the eye): the effects read them by her phase.</summary>
-        public static readonly Color[] PhaseBase = { KMath.Hex("#F4A7C0"), KMath.Hex("#C8233F"), KMath.Hex("#8E1530"), KMath.Hex("#8E1530") };
-        public static readonly Color[] PhaseHigh = { KMath.Hex("#FF98AD"), KMath.Hex("#FF98AD"), KMath.Hex("#E91C55"), KMath.Hex("#E91C55") };
-        public static readonly Color[] PhaseDark = { KMath.Hex("#3A1530"), KMath.Hex("#3B0B18"), KMath.Hex("#10091D"), KMath.Hex("#10091D") };
-        public static readonly Color[] PhaseEye = { KMath.Hex("#ffb3d9"), KMath.Hex("#ff5aa8"), KMath.Hex("#ff1f8e"), KMath.Hex("#ff1f8e") };
+        /// <summary>What the shared parts of the game draw her in by phase: the body of an effect, its edge and its ink. Her rings have colours of their own (<see cref="AkariRings.Body"/>).</summary>
+        public static readonly Color[] PhaseBase = { KMath.Hex("#F4A7C0"), KMath.Hex("#C8233F"), KMath.Hex("#8E1530") };
+        public static readonly Color[] PhaseHigh = { KMath.Hex("#D4AF6A"), KMath.Hex("#D4AF6A"), KMath.Hex("#E8C77E") };
+        public static readonly Color[] PhaseDark = { KMath.Hex("#3A1530"), KMath.Hex("#2E0F22"), KMath.Hex("#1A0D14") };
 
-        /// <summary>Her boss phase (0 without phases; 3 is the Requiem).</summary>
-        public static int PhaseOf(Fighter f) => f?.Phases != null ? f.Phases.Index : 0;
-        /// <summary>Her phase for a per-phase table of three (the Requiem uses phase III's).</summary>
-        static int Tier(Fighter f) => Mathf.Min(PhaseOf(f), 2);
-        /// <summary>The spec's cooldown factor per phase, which its exit glints read; her cooldowns run faster (<see cref="PhaseCooldown"/>), her tells do not.</summary>
-        static readonly float[] GlintFactor = { 1f, 0.85f, 0.7f, 0.7f };
-        /// <summary>The phase's glint factor: the "factor" of the spec's exit glints, max(a, b × factor).</summary>
-        static float Factor(int tier) => GlintFactor[Mathf.Clamp(tier, 0, 3)];
-        /// <summary>An exit glint of max(<paramref name="min"/>, <paramref name="k"/> × factor) seconds in frames.</summary>
-        static int Glint(int tier, float min, float k) => F(Mathf.Max(min, k * Factor(tier)));
+        /// <summary>Her phase, 0 to 2. Without phases she is the duelist.</summary>
+        public static int PhaseOf(Fighter f) => f?.Phases != null ? Mathf.Min(f.Phases.Index, 2) : 0;
 
         // ---------------------------------------------------------------------------------------------- units
-        /// <summary>JS px → metres.</summary>
-        public static float M(double px) => (float)JsUnits.PxToMetres(px);
         /// <summary>Seconds → 60 Hz frames.</summary>
         public static int F(double s) => Mathf.RoundToInt((float)(s * 60.0));
         /// <summary>JS damage → Unity damage (at least 1).</summary>
         public static int Dmg(double js) => Mathf.Max(1, Mathf.RoundToInt((float)js * GaranAbilities.UnityPerJsDamage));
-        /// <summary>JS health per poison tick → Unity health (fractional: poison takes health directly).</summary>
-        public static float Hp(double js) => (float)js * GaranAbilities.UnityPerJsDamage;
 
-        static readonly HitPoint[] Far = { HitPoint.Blade };
-        static readonly HitPoint[] Near = { HitPoint.BladeN };
-        static readonly HitPoint[] Fans = { HitPoint.Blade, HitPoint.BladeN };
+        // ---------------------------------------------------------------------------------------------- the moves
+        /// <summary>Every move of her fight, for the tests and the style's list.</summary>
+        public static readonly List<MoveDef> AllMoves = new();
+        public static IEnumerable<string> AllMoveIds => AllMoves.Select(m => m.id).Distinct();
 
-        /// <summary>A fan's hit circle: a light cut, and a heavy or wide one.</summary>
-        const float LightR = 0.13f, HeavyR = 0.16f;
-
-        // ---------------------------------------------------------------------------------------------- poses
-        // Hands are metres from her root, x toward Kage, y up; a fan's angle is in world degrees as she faces (0 points at Kage, 90 up).
-        // The far fan follows HandF/Blade, the near one HandN/BladeN; each painted fan snaps open on its cut (AkariMotion).
-        static Pose T() => new Pose().Dual();
-
-        static Pose Body(float hx, float hy, float hr, float chest, float head, float fn, float ff, float footY = 0.13f) =>
-            T().Hip(hx, hy, hr).Chest(chest).Head(head).Feet(fn, ff, footY);
-
-        static Pose Fans2(this Pose p, float nx, float ny, float na, float fx, float fy, float fa) => p.HandN(nx, ny).BladeN(na).HandF(fx, fy).Blade(fa);
-
-        /// <summary>Her ready stance: both fans half open, the near one forward and low, the far one high (the Petal Waltz's rest).</summary>
-        public static Pose Ready() => Body(-.02f, -.08f, 2f, -5f, 3f, .26f, -.25f).Fans2(.44f, 1.06f, 24f, -.14f, 1.2f, 142f);
-        internal static Pose LowGuard() => Body(.02f, -.16f, -3f, -7f, 4f, .34f, -.28f)
-            .Fans2(.48f, .87f, -22f, -.09f, 1.29f, 110f);
-        static Pose HighGuard() => Body(-.03f, -.06f, 3f, -2f, 1f, .23f, -.31f)
-            .Fans2(.39f, 1.39f, 74f, .28f, .93f, 12f);
-        /// <summary>Weight sunk into the back leg, both fans drawn back: a wind-up.</summary>
-        static Pose Coil(float dip = 0f) => Body(-0.06f, -0.16f - dip, 6f, 12f, -5f, 0.26f, -0.32f).Fans2(0.12f, 1.02f, 150f, -0.1f, 0.94f, 168f);
-        /// <summary>A long lunge: the hips forward and low, the chest leaning into the cut.</summary>
-        static Pose Lunge(float depth = 1f) => Body(.085f * depth, -.11f - .045f * depth, -5f * depth, -12f * depth, 8f * depth, .33f + .07f * depth, -.28f);
-        /// <summary>A low crouch, knees bent deep.</summary>
-        static Pose Crouch(float dip = 0f) => Body(0f, -0.4f - dip, -2f, -22f, 13f, 0.34f, -0.32f);
-        /// <summary>Both fans crossed in front of the chest: the guard and the ritual cross.</summary>
-        static Pose Crossed(Pose body) => body.Fans2(.36f, 1.22f, 83f, .23f, .99f, 54f);
-        /// <summary>Both fans crossed high over the head (Lotus Prison, the Requiem).</summary>
-        static Pose CrossedHigh(Pose body) => body.Fans2(0.16f, 1.58f, 128f, 0.2f, 1.6f, 52f);
-        /// <summary>Arms flung out to both sides, the fans level (a turn, a conducting pose).</summary>
-        static Pose Spread(Pose body, float lift = 0f) => body.Fans2(0.64f, 1.2f + lift, 6f + 30f * lift, -.28f, 1.03f - lift, 138f - 48f * lift);
-        /// <summary>Spent: fans lowered, knees flexed, shoulders dropped (the Requiem's recovery, the opening after a burst).</summary>
-        static Pose Spent() => Body(-0.02f, -0.24f, 8f, 16f, 14f, 0.26f, -0.3f).Fans2(0.36f, 0.62f, -70f, 0.18f, 0.6f, -96f);
-        /// <summary>In the air, legs tucked.</summary>
-        static Pose Tuck() => Body(0f, -0.02f, -6f, -10f, 6f, 0.2f, -0.12f, 0.36f);
-
-        // ---------------------------------------------------------------------------------------------- moves
-        public static MoveDef Fan1, Fan2, Fan3, Fan4, FanAir, FanCounter, Fan1Fwd, Fan2DiagDown, Fan4DiagUp, Fan3Up, Tell, TellShort;
+        /// <summary>The move of an id.</summary>
+        public static MoveDef Move(string id) { Register(); return AllMoves.Find(m => m.id == id); }
 
         static bool _built;
 
         /// <summary>Builds every move and registers every ability and cue. Idempotent.</summary>
         public static void Register()
         {
-            AkariAbilities.Register();
+            AkariRings.Register();
+            AkariRings.Away = f => AkariDirector.Peek(f)?.RingsAway ?? 0;
             if (!_built)
             {
                 _built = true;
-                BuildSystems();
-                BuildNormals();
-                BuildSignatures();
+                BuildRings();
+                BuildMoves();
             }
-            RegisterCues();
-            // the fan normals and the tells: the style strings press them
-            Reg(Fan1Id, Fan1, 0f, 0, 175);
-            Reg(Fan2Id, Fan2, 0f, 0, 175);
-            Reg(Fan3Id, Fan3, 0f, 0, 175);
-            Reg(Fan4Id, Fan4, 0f, 0, 175);
-            Reg(FanAirId, FanAir, 0f, 0, 220);
-            Reg(FanCounterId, FanCounter, 0f, 0, 200);
-            Reg(Fan1FwdId, Fan1Fwd, 0f, 150, 300);
-            Reg(Fan2DiagDownId, Fan2DiagDown, 0f, 0, 175);
-            Reg(Fan4DiagUpId, Fan4DiagUp, 0f, 0, 175);
-            Reg(Fan3UpId, Fan3Up, 0f, 0, 175);
-            Reg(TellId, Tell, 0f, 0, 400);
-            Reg(TellShortId, TellShort, 0f, 0, 400);
-            RegisterSignatures();
-            RegisterFanArts();
-            // her ability ids for the scripted presses: the waltz is fan5, already registered by AkariAbilities
-            var waltz = AbilityCatalog.Get(Fan5Id);
-            if (waltz != null) waltz.when = Never;
+            RegisterAbilities();
         }
 
-        /// <summary>The shared AI never picks one of her abilities: the style presses each (AkariStyle).</summary>
-        static bool Never(Fighter self, Fighter opp) => false;
-
-        /// <summary>
-        /// Registers ability <paramref name="id"/>: cooldown in seconds, the AI band in JS px and the roll (read by <see cref="AkariStyle"/>'s
-        /// signature pick; the shared AI never picks it).
-        /// </summary>
-        static AbilityDef Reg(string id, MoveDef m, float cdSeconds, double nearPx, double farPx, float chance = 1f)
+        /// <summary>The moves alone. They stand without what she throws and lays, so that they can be measured outside a fight.</summary>
+        static void BuildMoves()
         {
-            var d = new AbilityDef
-            {
-                id = id, move = m, cooldownFrames = Mathf.RoundToInt(cdSeconds * 60f), range = new Vector2(M(nearPx), M(farPx)), chance = chance, when = Never,
-            };
-            AbilityCatalog.Register(d);
-            return d;
-        }
-
-        /// <summary>The move's damage is the authored (JS) number on every window.</summary>
-        static MoveDef Fixed(this MoveDef m)
-        {
-            foreach (var w in m.hits) w.fixedDamage = true;
-            return m;
-        }
-
-        /// <summary>The fan normals (spec §4): S/A/R in seconds become wind-up, active and recovery frames.</summary>
-        static void BuildNormals()
-        {
-            // fan1: the lead fan snaps open into a short horizontal cut. .05/.05/.13, 5.
-            Fan1 = new MoveDef(Fan1Id, "Blossom Cut", 14)
-                .Key(3, Body(-0.02f, -0.12f, 4f, 6f, -3f, 0.26f, -0.28f).Fans2(0.36f, 1.0f, 24f, -0.06f, 1.12f, 150f), Ease.OutQuad)
-                .Key(6, Lunge(0.8f).Fans2(0.22f, 0.98f, 44f, 0.66f, 1.08f, -6f), Ease.OutExpo)
-                .Key(9, Lunge(0.8f).Fans2(0.22f, 0.98f, 40f, 0.52f, 0.98f, -24f))
-                .Key(14, Ready(), Ease.InOutQuad)
-                .Move(2, 6, 1.4f)
-                .Hit(3, 6, Far, Dmg(5), HitLevel.Mid, new Vector2(0.9f, 0f), stun: 16, hitstop: 4, shake: 0.06f, radius: LightR)
-                .Fx(3, 9, FxKind.TrailBlade).Cue(3, CutCue, sound: false)
-                .Sword().Fixed();
-
-            // fan2: the rear fan's diagonal return on a hip pivot; the opposing crescent. .05/.05/.13, 5.
-            Fan2 = new MoveDef(Fan2Id, "Returning Blossom", 14)
-                .Key(3, Body(0.02f, -0.1f, 8f, 4f, -2f, 0.28f, -0.26f).Fans2(0.1f, 1.32f, 132f, 0.3f, 0.96f, 30f), Ease.OutQuad)
-                .Key(6, Lunge(0.7f).Fans2(0.62f, 0.86f, -30f, 0.18f, 1.02f, 60f), Ease.OutExpo)
-                .Key(9, Lunge(0.7f).Fans2(0.44f, 0.72f, -52f, 0.2f, 1.0f, 56f))
-                .Key(14, Ready(), Ease.InOutQuad)
-                .Move(2, 6, 1.2f)
-                .Hit(3, 6, Near, Dmg(5), HitLevel.Mid, new Vector2(0.9f, 0f), stun: 16, hitstop: 4, shake: 0.06f, radius: LightR)
-                .Fx(3, 9, FxKind.TrailBladeN).Cue(3, CutCue, sound: false)
-                .Sword().Fixed();
-
-            // fan3: a rising scoop with a shoulder lift; upward petal streaks. .05/.05/.13, 5.
-            Fan3 = new MoveDef(Fan3Id, "Scooping Blossom", 14)
-                .Key(3, Body(0.02f, -0.2f, 2f, -6f, 8f, 0.3f, -0.28f).Fans2(0.3f, 1.06f, 20f, 0.22f, 0.6f, -64f), Ease.OutQuad)
-                .Key(6, Body(0.06f, -0.04f, -4f, 4f, -4f, 0.32f, -0.24f).Fans2(0.24f, 1.0f, 30f, 0.5f, 1.5f, 82f), Ease.OutExpo)
-                .Key(9, Body(0.06f, -0.04f, -4f, 4f, -4f, 0.32f, -0.24f).Fans2(0.24f, 1.0f, 30f, 0.4f, 1.56f, 100f))
-                .Key(14, HighGuard(), Ease.InOutQuad)
-                .Move(2, 5, 0.9f)
-                .Hit(3, 6, Far, Dmg(5), HitLevel.Mid, new Vector2(0.7f, 1.2f), stun: 16, hitstop: 4, shake: 0.06f, radius: LightR)
-                .Fx(3, 9, FxKind.TrailBlade).Cue(3, RiseCue, sound: false)
-                .Sword().Fixed();
-
-            // fan4: a cross-body rising double-fan flourish (one defined hit); two narrow intersecting trails. .05/.05/.14, 6.
-            Fan4 = new MoveDef(Fan4Id, "Crossing Blossoms", 15)
-                .Key(3, Crouch(-0.18f).Fans2(0.18f, 0.7f, -110f, 0.12f, 0.72f, -70f), Ease.OutQuad)
-                .Key(6, Body(0.08f, -0.06f, -6f, -6f, 4f, 0.36f, -0.24f).Fans2(0.5f, 1.4f, 70f, 0.56f, 1.36f, 110f), Ease.OutExpo)
-                .Key(9, Body(0.08f, -0.06f, -6f, -6f, 4f, 0.36f, -0.24f).Fans2(0.42f, 1.48f, 84f, 0.48f, 1.46f, 98f))
-                .Key(15, HighGuard(), Ease.InOutQuad)
-                .Move(2, 6, 1.3f)
-                .Hit(3, 6, Fans, Dmg(6), HitLevel.Mid, new Vector2(1.1f, 1.6f), stun: 18, hitstop: 5, shake: 0.08f, radius: LightR)
-                .Fx(3, 9, FxKind.TrailBlade).Fx(3, 9, FxKind.TrailBladeN).Cue(3, CrossCutCue, sound: false)
-                .Sword().Fixed();
-
-            // fanAir: abilities start on the ground, so a hop and then the airborne diagonal cut; legs tucked, gravity kept; falling petals. .06/.10/.16, 7.
-            FanAir = new MoveDef(FanAirId, "Falling Blossom", 40)
-                .Key(5, Crouch(-0.2f).Fans2(0.3f, 0.98f, 40f, 0.1f, 1.0f, 120f), Ease.OutQuad)
-                .Key(10, Tuck().Fans2(0.3f, 1.2f, 60f, -0.02f, 1.42f, 140f), Ease.OutQuad)
-                .Key(14, Tuck().Fans2(0.24f, 1.1f, 50f, 0.6f, 0.72f, -42f), Ease.OutExpo)
-                .Key(20, Tuck().Fans2(0.24f, 1.1f, 50f, 0.5f, 0.62f, -60f))
-                .Key(40, LowGuard(), Ease.InOutQuad)
-                .Move(6, 6, 1.5f, 5.0f, setY: true).Move(7, 20, 1.5f)
-                .Hit(11, 17, Far, Dmg(7), HitLevel.Overhead, new Vector2(1.2f, -0.6f), stun: 18, hitstop: 5, shake: 0.08f, radius: HeavyR)
-                .Fx(10, 18, FxKind.TrailBlade).Cue(11, FallCutCue, sound: false)
-                .Sword().Fixed();
-
-            // fanCounter: from the crossed guard she advances, a fan snapping open; a compact bright bloom. .04/.08/.22, 14.
-            FanCounter = new MoveDef(FanCounterId, "Counter Blossom", 21)
-                .Key(1, Crossed(Body(-0.02f, -0.12f, 4f, 6f, -2f, 0.26f, -0.28f)), Ease.OutQuad)
-                .Key(4, Lunge(1.1f).Fans2(0.26f, 0.92f, -16f, 0.74f, 1.06f, 2f), Ease.OutExpo)
-                .Key(8, Lunge(1.1f).Fans2(0.26f, 0.9f, -20f, 0.66f, 1.0f, -14f))
-                .Key(21, Ready(), Ease.InOutQuad)
-                .Move(0, 6, 3.6f)
-                .Hit(2, 7, Far, Dmg(14), HitLevel.Mid, new Vector2(2.4f, 0.6f), stun: 24, hitstop: 8, shake: 0.18f, heavy: true, radius: HeavyR)
-                .Fx(2, 9, FxKind.TrailBlade).Cue(2, CutHeavyCue)
-                .Sword().Fixed();
-
-            // fan1_fwd: a real advancing step and a horizontal rim cut; a narrow wind wave. .06/.07/.13, 5.3.
-            Fan1Fwd = new MoveDef(Fan1FwdId, "Stepping Blossom", 16)
-                .Key(4, Body(0.04f, -0.14f, 2f, 2f, 0f, 0.3f, -0.3f).Fans2(0.34f, 1.0f, 20f, -0.08f, 1.12f, 156f), Ease.OutQuad)
-                .Key(8, Lunge(1.2f).Fans2(0.2f, 0.96f, 40f, 0.72f, 1.06f, -4f), Ease.OutExpo)
-                .Key(11, Lunge(1.2f).Fans2(0.2f, 0.96f, 40f, 0.58f, 0.98f, -22f))
-                .Key(16, Ready(), Ease.InOutQuad)
-                .Move(0, 8, 3.0f)
-                .Hit(4, 8, Far, Dmg(5.3), HitLevel.Mid, new Vector2(1.0f, 0f), stun: 16, hitstop: 4, shake: 0.06f, radius: LightR)
-                .Fx(4, 10, FxKind.TrailBlade).Cue(4, WindCutCue, sound: false)
-                .Sword().Fixed();
-
-            // fan2_diagDown: a downward fold-and-open cut that knocks down, gb 40; a descending petal streak. .06/.07/.137, 5.8.
-            Fan2DiagDown = new MoveDef(Fan2DiagDownId, "Falling Petal Cut", 16)
-                .Key(4, Body(-0.02f, -0.06f, 6f, 8f, -6f, 0.28f, -0.28f).Fans2(0.18f, 1.5f, 122f, 0.3f, 0.98f, 28f), Ease.OutQuad)
-                .Key(8, Lunge(1f).Fans2(0.62f, 0.6f, -58f, 0.18f, 1.0f, 54f), Ease.OutExpo)
-                .Key(11, Lunge(1f).Fans2(0.52f, 0.5f, -72f, 0.2f, 1.0f, 50f))
-                .Key(16, LowGuard(), Ease.InOutQuad)
-                .Move(1, 8, 1.6f)
-                .Hit(4, 8, Near, Dmg(5.8), HitLevel.Overhead, new Vector2(1.6f, -0.8f), stun: 24, hitstop: 6, shake: 0.12f, knockdown: true, radius: LightR,
-                    postureMul: 1.6f)
-                .Fx(4, 10, FxKind.TrailBladeN).Cue(4, DownCutCue, sound: false)
-                .Sword().Fixed();
-
-            // fan4_diagUp: the rising diagonal launcher; a vertical crescent. .06/.07/.14, 6.6.
-            Fan4DiagUp = new MoveDef(Fan4DiagUpId, "Rising Petal Cut", 16)
-                .Key(4, Crouch(-0.16f).Fans2(0.36f, 1.02f, 30f, 0.3f, 0.58f, -82f), Ease.OutQuad)
-                .Key(8, Body(0.08f, -0.02f, -6f, 6f, -8f, 0.36f, -0.22f).Fans2(0.28f, 1.0f, 40f, 0.48f, 1.56f, 96f), Ease.OutExpo)
-                .Key(11, Body(0.08f, -0.02f, -6f, 6f, -8f, 0.36f, -0.22f).Fans2(0.28f, 1.0f, 40f, 0.4f, 1.62f, 108f))
-                .Key(16, HighGuard(), Ease.InOutQuad)
-                .Move(1, 8, 1.4f)
-                .Hit(4, 8, Far, Dmg(6.6), HitLevel.Mid, new Vector2(1.0f, 6.4f), stun: 26, hitstop: 6, shake: 0.12f, launch: true, radius: LightR)
-                .Fx(4, 10, FxKind.TrailBlade).Cue(4, RiseCue)
-                .Sword().Fixed();
-
-            // fan3_up: the two-window anti-air scoop; twin upward crescents. .06/.07/.137, 5.5 per window.
-            Fan3Up = Scoop(Fan3UpId, "Twin Rising Blossoms", 4);
-            Tell = TellMove(TellId, F(0.24));
-            TellShort = TellMove(TellShortId, F(0.22));
+            BuildDuelist();
+            BuildOrbit();
+            BuildDemon();
+            BuildShifts();
+            BuildRequiem();
         }
 
         /// <summary>
-        /// The two-window rising scoop (fan3_up, and Rising Bloom's own copy): a knee dip, then near and far fans rising one after the other. Each fan
-        /// starts its window low and forward and rises inside it, so both scoops pass through a Kage standing in front of her, not only over him.
+        /// One of her abilities: its cooldown in seconds before the phase's factor, the band in metres she plays it in, and how much it weighs among what she could do.
+        /// Whoever asks for one is held to the rules of a fair fight (<see cref="Fair"/>).
         /// </summary>
-        static MoveDef Scoop(string id, string display, int startup)
+        static AbilityDef Reg(string id, MoveDef m, double cooldown, float near, float far, float weight = 1f)
         {
-            int a = startup, b = startup + 7;
-            return new MoveDef(id, display, b + 14)
-                .Key(a, Crouch(-0.12f).Fans2(0.4f, 0.62f, -38f, 0.22f, 0.66f, -60f), Ease.OutQuad)
-                .Key(a + 3, Body(0.04f, -0.1f, -2f, 2f, -4f, 0.32f, -0.24f).Fans2(0.42f, 1.52f, 88f, 0.22f, 0.66f, -56f), Ease.OutExpo)
-                .Key(b, Body(0.04f, -0.1f, -2f, 2f, -4f, 0.32f, -0.24f).Fans2(0.4f, 1.48f, 92f, 0.4f, 0.66f, -36f), Ease.InOutQuad)
-                .Key(b + 3, Body(0.06f, -0.02f, -4f, 6f, -8f, 0.32f, -0.22f).Fans2(0.36f, 1.4f, 96f, 0.46f, 1.6f, 94f), Ease.OutExpo)
-                .Key(b + 6, Body(0.06f, -0.02f, -4f, 6f, -8f, 0.32f, -0.22f).Fans2(0.34f, 1.44f, 100f, 0.4f, 1.64f, 104f))
-                .Key(b + 14, HighGuard(), Ease.InOutQuad)
-                .Hit(a, a + 3, Near, Dmg(5.5), HitLevel.Mid, new Vector2(0.5f, 3.2f), stun: 18, hitstop: 4, shake: 0.08f, radius: HeavyR)
-                .Hit(b, b + 3, Far, Dmg(5.5), HitLevel.Mid, new Vector2(0.8f, 4.6f), stun: 22, hitstop: 5, shake: 0.1f, launch: true, radius: HeavyR)
-                .Fx(a, a + 5, FxKind.TrailBladeN).Fx(b, b + 5, FxKind.TrailBlade)
-                .Cue(a, RiseCue).Cue(b, RiseCue, sound: false)
-                .Sword().Fixed();
+            var a = BossAbility.Reg(id, m, cooldown, near, far, 1f, (self, foe) => FairToString(self, id));
+            a.weight = weight;
+            a.mayStart = self => Fair(self, id);
+            a.landsLater = m.hits.Count == 0;           // her rings strike after the hand that sent them is home again, and she does not wait for them
+            return a;
         }
 
-        /// <summary>A string's tell: both fans gathered at the chest and one fan gem glints (the spec's tell before a string's first cut).</summary>
-        static MoveDef TellMove(string id, int frames) => new MoveDef(id, "Fan Gem", frames)
-            .Key(Mathf.Max(2, frames / 2), Body(-0.02f, -0.12f, 4f, 4f, -2f, 0.26f, -0.28f).Fans2(0.3f, 1.18f, 96f, 0.24f, 1.12f, 84f), Ease.OutQuad)
-            .Key(frames, Ready(), Ease.InOutQuad)
-            .Cue(1, GemCue)
-            .Sword();
+        /// <summary>Her way out of a beating: once this many blows in a row have landed on her.</summary>
+        public const int BreaksOutAfter = 4;
+
+        static void RegisterAbilities()
+        {
+            // I. Close, fast hands: 1.0 to 2.2 m
+            Reg(IronSnapId, IronSnap, 0.4, 0f, 1.85f, 1.3f);
+            Reg(QuadFlurryId, QuadFlurry, 2.6, 0f, 1.75f, 1.3f);
+            Reg(ElbowSkyId, ElbowSky, 2.6, 0f, 1.5f);
+            Reg(FlyingKneeId, FlyingKnee, 3.2, 1.7f, 3.4f, 1.4f).move.variantFor = InPhaseThree(FlyingKneeDemon);
+            Reg(AnkleSweepId, AnkleSweep, 2.4, 0f, 1.7f).move.variantFor = InPhaseThree(AnkleSweepDemon);
+            Reg(AxeHeelId, AxeHeel, 3.2, 0f, 1.75f);
+            Reg(CrimsonPalmId, CrimsonPalm, 5.0, 0f, 1.95f).pushAway = true;         // it clears a Kage who will not stop, too
+            Reg(WeaveSnapId, WeaveSnap, 4.0, 0f, 1.75f, 0.8f).escapeAfterHits = BreaksOutAfter;
+            Reg(TrappingHandsId, TrappingHands, 3.4, 0f, 1.6f, 1.2f);
+            Reg(IronBridgeId, IronBridge, 7.0, 0f, 2.2f, 0.7f);
+            // II. Rings: 2.6 to 5.2 m, and four answers to whoever comes inside 2.1
+            Reg(SakuraReversalId, SakuraReversal, 4.0, 0f, 2.4f).move.variantFor = InPhaseThree(SakuraReversalDemon);
+            var repulse = Reg(RingRepulseId, RingRepulse, 3.0, 0f, 1.8f);
+            repulse.escapeAfterHits = BreaksOutAfter;
+            repulse.pushAway = true;
+            Reg(BackflipVolleyId, BackflipVolley, 4.0, 0f, 2.4f);
+            Reg(SkyStepVaultId, SkyStepVault, 5.0, 0.7f, 2.6f);
+            Reg(GoldWhipId, GoldWhip, 3.0, 1.3f, 4.1f, 1.2f);
+            Reg(ReturningOrbitId, ReturningOrbit, 4.5, 1.3f, 6.0f, 1.2f).move.variantFor = InPhaseThree(ReturningOrbitDemon);
+            Reg(CrimsonWaveId, CrimsonWave, 8.0, 1.7f, 6.5f, 0.8f).move.variantFor = InPhaseThree(CrimsonWaveDemon);
+            Reg(PurpleSnareId, PurpleSnare, 6.0, 2.0f, 6.5f);
+            Reg(ChainOfFiveId, ChainOfFive, 7.0, 1.2f, 3.7f, 1.2f);
+            Reg(RingLockId, RingLock, 16.0, 2.3f, 5.6f, 1.4f);
+            Reg(RingSawId, RingSaw, 8.0, 1.8f, 5.2f, 1.1f);
+            // III. All over him, and the rings strike by themselves
+            Reg(HannyasPrisonId, HannyasPrison, 32.0, 0.6f, 2.8f, 1.6f);
+            Reg(RingNodeBlitzId, RingNodeBlitz, 8.0, 0.8f, 3.2f, 1.2f);
+            Reg(OrbitCycloneId, OrbitCyclone, 5.0, 0.7f, 3.0f, 1.2f);
+            Reg(DemonUpperId, DemonUpper, 5.0, 0f, 1.6f, 0.9f).escapeAfterHits = BreaksOutAfter;
+            Reg(IndependentCrossId, IndependentCross, 5.0, 0.6f, 2.4f, 1.3f);
+            Reg(FallingStarId, FallingStar, 12.0, 1.0f, 5.5f, 1.2f);
+            Reg(HeartOfTenId, HeartOfTen, 26.0, 1.2f, 6.5f, 1.4f);
+
+            // straight from one into the next. Each list goes from what fits best to what is left, and one that belongs to another phase is passed over
+            var strings = BossTuning.Current;
+            void Chain(string from, params string[] next) => strings.Chain(Akari.Id, from, next);
+            Chain(IronSnapId, QuadFlurryId, AnkleSweepId, AxeHeelId, TrappingHandsId);
+            Chain(FlyingKneeId, ElbowSkyId, CrimsonPalmId, IndependentCrossId, OrbitCycloneId);
+            Chain(AnkleSweepId, AxeHeelId, WeaveSnapId, DemonUpperId);
+            Chain(TrappingHandsId, IronBridgeId, CrimsonPalmId);
+            Chain(WeaveSnapId, TrappingHandsId, AnkleSweepId);
+            Chain(ReturningOrbitId, RingNodeBlitzId, FlyingKneeId, GoldWhipId, PurpleSnareId, CrimsonWaveId);
+            Chain(GoldWhipId, CrimsonWaveId, RingSawId);
+            Chain(PurpleSnareId, CrimsonWaveId, ChainOfFiveId, ReturningOrbitId);
+            Chain(CrimsonWaveId, FallingStarId, FlyingKneeId, ReturningOrbitId, RingLockId);
+            Chain(RingSawId, GoldWhipId, PurpleSnareId);
+            Chain(BackflipVolleyId, ReturningOrbitId, RingLockId);
+            Chain(SkyStepVaultId, GoldWhipId, PurpleSnareId);
+            Chain(IndependentCrossId, HannyasPrisonId, AnkleSweepId, DemonUpperId);
+            Chain(RingNodeBlitzId, OrbitCycloneId, CrimsonWaveId);
+            Chain(OrbitCycloneId, DemonUpperId, AnkleSweepId, IndependentCrossId);
+            Chain(DemonUpperId, FallingStarId);
+        }
+
+        static System.Func<Fighter, MoveDef> InPhaseThree(MoveDef demons) => f => PhaseOf(f) >= 2 ? demons : null;
+
+        /// <summary>The cooldown, band and weight of one of her abilities (the style's pick reads them).</summary>
+        public static AbilityDef Ability(string id) => AbilityCatalog.Get(id);
+
+        /// <summary>The ability a move of hers is, whichever of its two drawings it has; null for one that another move starts.</summary>
+        internal static string AbilityOf(MoveDef m)
+        {
+            string id = m.id.EndsWith(Demons, System.StringComparison.Ordinal) ? m.id.Substring(0, m.id.Length - Demons.Length) : m.id;
+            return System.Array.IndexOf(DuelistIds, id) >= 0 || System.Array.IndexOf(OrbitIds, id) >= 0 || System.Array.IndexOf(HannyaIds, id) >= 0 ? id : null;
+        }
+
+        /// <summary>How many of the rings about her a move holds on this frame: the chain in her hand, the two before her hands, the ten between her palms.</summary>
+        internal static int HeldIn(MoveDef m, int frame)
+        {
+            int Between(int from, int to, int rings) => frame >= from && frame <= to ? rings : 0;
+            if (m == GoldWhip) return Between(16, 42, 4);
+            if (m == ChainOfFive) return Between(14, 77, 4);
+            if (m == SakuraReversal || m == SakuraReversalDemon) return Between(4, 36, 2);
+            if (m == SakuraReversalAnswer || m == SakuraReversalAnswerDemon) return Between(0, 26, 2);
+            if (m == SkyStepVault) return Between(10, 24, 2);
+            if (m == FlyingKneeDemon) return Between(27, 37, 1);
+            if (m == FallingStar) return Between(14, 62, 10);
+            if (m == HeartOfTen) return Between(4, 84, 10);
+            return 0;
+        }
+
+        /// <summary>A phase opened (or the fight was reset): her rings are called back, and what the shared parts of the game draw takes the phase's colours.</summary>
+        public static void EnterPhase(Fighter f, int index)
+        {
+            AkariDirector.Of(f)?.Cleanup();
+            if (f == null) return;
+            int p = Mathf.Clamp(index, 0, 2);
+            (f.fxMain, f.fxCore, f.fxDark) = (PhaseBase[p], PhaseHigh[p], PhaseDark[p]);
+            // she runs him down in the first phase and the third; in the second he is where she wants him
+            if (AIInputSource.Of(f) is { } ai) ai.runInBeyond = p == 1 ? 99f : Akari.RunsInBeyond;
+            if (f.rig != null && f.rig.Painting is AkariPsbMotion paint) paint.DressForPhase(p);
+            if (f.PresentsCombat) AkariAura.Attach(f, p);
+        }
     }
 }

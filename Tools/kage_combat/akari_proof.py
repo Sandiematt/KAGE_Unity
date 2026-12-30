@@ -1,13 +1,13 @@
 """Quick looks at Akari while she is being designed, and the sheets of her design proof.
 
   python akari_proof.py look <folder> [--full] Clip ...   render these clips and lay them side by side in <folder>/look.png. Drafts, 384 px a cell, unless --full
-  python akari_proof.py render <folder>                   every picture the sheets need, at full size, in a few Blenders at once
+  python akari_proof.py render <folder>                   every picture the sheets need, at full size, one batch at a time
   python akari_proof.py sheets <folder>                   the sheets out of what is there:
       turnaround.png     front, three quarters, side and back
       line_up.png        beside Kage and Raikon at the scale the game draws them, all three out of the 384 px cells the game shows
       cells_384.png      Idle, Idle@crimson, Idle@demon and the three pose tests, pixel for pixel as in a sheet that optimize_sheets.py has shrunk
       against_the_painting.png     the painting, turned to face right, beside the sprite at the same height
-      idle.gif, idle_crimson.gif   the two idles as they breathe
+      idle.gif, idle_crimson.gif, idle_demon.gif   the three idles as they breathe
 
 Everything goes to the folder it is given, never to Assets.
 """
@@ -15,7 +15,6 @@ import json
 import os
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -26,7 +25,7 @@ GROUND, DARK, WORDS = (150,132,142,255), (26,20,30,255), (44,26,38,255)
 CELL = 768
 TURNS = (('TurnFront','Front'),('TurnThree','Three quarters'),('TurnSide','Side'),('TurnBack','Back'))
 TESTS = (('TestWalk','Walk'),('TestKick','High kick'),('TestSpin','Spin'))
-JOBS = (['TurnFront','TurnThree','TurnSide','TurnBack','Look','Look@crimson','Look@demon'],['Idle'],['Idle@crimson'],['TestWalk','TestKick','TestSpin'])
+JOBS = (['TurnFront','TurnThree','TurnSide','TurnBack','Look','Look@crimson','Look@demon'],['Idle'],['Idle@crimson'],['Idle@demon'],['TestWalk','TestKick','TestSpin'])
 STEPPED = ('Test',)         # clips whose exposures are enough: rendered as drafts, which are 384 px a cell already
 
 
@@ -50,7 +49,8 @@ def pictures(out, clip):
 def exposures(out, clip):
     entry = json.loads((Path(out)/f'{clip}.json').read_text())
     n, total = entry['frameCount'], len(entry['drawings'])
-    return [pictures(out,clip)[min(total-1,-(-k*total//n))] for k in range(n)]
+    starts = entry.get('starts') or [min(total-1,-(-k*total//n)) for k in range(n)]
+    return [Image.open(Path(out)/f"{clip}_{entry['drawings'][slot]:02d}.png").convert('RGBA') for slot in starts[:n]]
 
 
 def beside(images, ground=GROUND):
@@ -111,7 +111,7 @@ def turnaround(out):
 def line_up(out):
     """Every set of the game is drawn at the same size for the same cell, so equal cells stand at the game's own scale."""
     one = lambda clip: framed(shrunk(pictures(out,clip)[0]),560,400,350)
-    row = [(approved('KageCombat'),'Kage'),(one('Idle'),'Akari, phase I'),(approved('Roster/Raikon'),'Raikon'),(one('Idle@crimson'),'Akari, phase II'),(approved('Roster/Sayo'),'Sayo')]
+    row = [(approved('KageCombat'),'Kage'),(one('Idle'),'Akari, phase I'),(approved('Roster/Raikon'),'Raikon'),(one('Look@crimson'),'Akari, phase II'),(approved('Roster/Sayo'),'Sayo')]
     width = sum(im.width for im,_ in row)
     sheet = Image.new('RGBA',(width,900))
     for k,(ground,color) in enumerate(((GROUND,WORDS),(DARK,(214,190,204,255)))):
@@ -126,9 +126,9 @@ def line_up(out):
 
 def cells(out):
     wide, tall = 520, 400
-    still = [(shrunk(pictures(out,clip)[0]),name) for clip,name in (('Idle','Idle, phase I'),('Idle@crimson','Idle@crimson, phase II'),('Look@demon','Idle@demon, phase III'))]
+    still = [(shrunk(pictures(out,clip)[0]),name) for clip,name in (('Idle','Idle, phase I'),('Look@crimson','Idle@crimson, phase II'),('Look@demon','Idle@demon, phase III'))]
     rows = [still]+[[(im if im.width<CELL else shrunk(im),f'{name} {k+1}') for k,im in enumerate(exposures(out,clip))] for clip,name in TESTS]
-    sheet = Image.new('RGBA',(wide*4,(tall+30)*(1+2*len(TESTS))),GROUND)
+    sheet = Image.new('RGBA',(wide*4,(tall+30)*sum(-(-len(row)//4) for row in rows)),GROUND)
     y = 0
     for row in rows:
         for i,(im,name) in enumerate(row):
@@ -141,7 +141,7 @@ def cells(out):
 
 def against_the_painting(out):
     """Both from the eye to the deck at one height."""
-    art = Image.open(root/'output/akari/sprite-study/Akari-Crimson-Blossom.png').convert('RGBA').transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    art = Image.open(root/'docs/reference/akari_ten_rings_weapon.png').convert('RGBA').transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     entry = json.loads((out/'Look.json').read_text())
     mine = pictures(out,'Look')[0]
     eye = (entry['images'][0]['eye'][1]-.15)*CELL       # px over the deck
@@ -182,13 +182,14 @@ if __name__=='__main__':
         beside(found).convert('RGB').save(out/'look.png')
         print(out/'look.png',len(found),'drawings')
     elif task=='render':
-        with ThreadPoolExecutor(2) as pool:
-            list(pool.map(lambda job: render(out,job,*(['--draft'] if job[0].startswith(STEPPED) else [])),JOBS))
+        for job in JOBS:
+            render(out,job,*(['--draft'] if job[0].startswith(STEPPED) else []))
     elif task=='sheets':
         for make in (turnaround,line_up,cells,against_the_painting):
             make(out)
         loop(out,'Idle','idle.gif')
         loop(out,'Idle@crimson','idle_crimson.gif')
+        loop(out,'Idle@demon','idle_demon.gif')
         print('\n'.join(str(p) for p in sorted(out.glob('*.png')) if '_0' not in p.name and '_1' not in p.name))
     else:
         raise SystemExit(__doc__)

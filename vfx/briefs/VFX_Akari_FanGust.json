@@ -1,29 +1,34 @@
 {
   "schema_version": 1,
   "effect_id": "VFX_Akari_FanGust",
-  "role": "Petal and tornado release",
-  "style": "Stylized ink and crimson blossom",
-  "dominant_shape": "Two broken wind strokes peel apart and scatter flecks from the fan.",
+  "role": "The release of both fans: the close of the Petal Waltz and the burst of Rose Spindle",
+  "style": "Flat hard-edged sumi ink and silk: three flat tones, an ink outline, a hair of gold, light only at the contact. No fog, no glow, no neon magenta.",
+  "dominant_shape": "Two thorned crescents of wind, one above and one below, going ahead of two silk pennants",
   "palette": {
     "core": [
       255,
-      225,
-      239
+      217,
+      226
     ],
     "body": [
-      241,
-      52,
-      129
+      200,
+      35,
+      63
     ],
     "dark": [
-      88,
-      21,
-      55
+      46,
+      15,
+      34
     ],
     "matter": [
-      163,
-      75,
-      111
+      238,
+      124,
+      147
+    ],
+    "accent": [
+      212,
+      175,
+      106
     ]
   },
   "delivery": {
@@ -32,59 +37,118 @@
   "anchor": "body",
   "beats": [
     {
-      "frame": 1,
-      "name": "snap",
-      "expect": "A small pink glint catches the fan edge."
+      "frame": 2,
+      "name": "wind",
+      "expect": "A hem of silk winds tight round her"
+    },
+    {
+      "frame": 5,
+      "name": "contact",
+      "expect": "A hard star where the rims meet"
     },
     {
       "frame": 9,
-      "name": "gust",
-      "expect": "Two swept strokes separate around an open centre."
+      "name": "snap",
+      "expect": "Crescents and ribbons are open ahead of her"
     },
     {
-      "frame": 24,
-      "name": "drift",
-      "expect": "Loose plum flakes coast past the edge."
+      "frame": 15,
+      "name": "out",
+      "expect": "The crescents are drawn off and the ribbons run out"
+    },
+    {
+      "frame": 30,
+      "name": "tail",
+      "expect": "Petals coast on and sink"
     }
   ],
   "layer_plan": [
     {
-      "name": "0:Fan pivot",
-      "role": "release",
-      "primitive": "flash",
-      "exit": "Gone by frame 6"
-    },
-    {
-      "name": "1:Leading brush",
+      "name": "0:Body",
       "role": "body",
-      "primitive": "wisps",
-      "exit": "Gone by frame 20"
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f4"
     },
     {
-      "name": "2:Crosswind",
-      "role": "counterstroke",
-      "primitive": "wisps",
-      "exit": "Gone by frame 24"
+      "name": "0:Body/0:Winding hem",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f4"
     },
     {
-      "name": "3:Loose flakes",
+      "name": "1:Blown petals",
       "role": "residue",
-      "primitive": "debris",
-      "exit": "Gone by frame 32"
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f35"
     },
     {
-      "name": "4:Unfurling edge",
-      "role": "silhouette at combat distance",
-      "primitive": "swept painted crescent",
-      "exit": "Gone by frame 18"
+      "name": "2:Dark petals",
+      "role": "residue",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f36"
+    },
+    {
+      "name": "3:Body",
+      "role": "body",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f22"
+    },
+    {
+      "name": "3:Body/0:Lower ribbon",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f21"
+    },
+    {
+      "name": "3:Body/1:Upper ribbon",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f22"
+    },
+    {
+      "name": "4:Lower wind",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f16"
+    },
+    {
+      "name": "5:Upper wind",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f15"
+    },
+    {
+      "name": "6:Lower wind edge",
+      "role": "contact",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f16"
+    },
+    {
+      "name": "7:Upper wind edge",
+      "role": "contact",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f15"
+    },
+    {
+      "name": "8:Rims meet",
+      "role": "contact",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f8"
+    },
+    {
+      "name": "9:Gold threads",
+      "role": "body",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f18"
     }
   ],
   "acceptance": [
-    "A small pink glint catches the fan edge.",
-    "Two swept strokes separate around an open centre.",
-    "Loose plum flakes coast past the edge."
+    "Everything travels forward, nothing behind her",
+    "The thorned rim of a fan reads in the crescents",
+    "The ribbon shows its dark back where it turns over"
   ],
   "avoid": [
-    "Filling the gaps between attacks with persistent light"
+    "Petals in a clump",
+    "Covering her face"
   ]
 }

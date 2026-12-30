@@ -1,0 +1,733 @@
+{
+  "id": "VFX_Akari_LotusCage",
+  "name": "Lotus Prison",
+  "category": "element",
+  "element": "dark",
+  "duration": 0.86,
+  "loop": false,
+  "attach": "ground",
+  "peak": 0.1,
+  "impact": 0,
+  "light": [
+    1,
+    0.85,
+    0.6
+  ],
+  "seed": 1729,
+  "layers": [
+    {
+      "name": "Body",
+      "renderer": "None",
+      "life": 34,
+      "bind": {
+        "scale": [
+          "@In0",
+          "@In0",
+          "@In0"
+        ]
+      },
+      "children": [
+        {
+          "name": "Ink bed",
+          "renderer": "Ring",
+          "color": [
+            46,
+            15,
+            34,
+            255
+          ],
+          "life": 34,
+          "delay": 0,
+          "blend": "Blend",
+          "billboard": "Fixed",
+          "rotation": [
+            -90,
+            0,
+            0
+          ],
+          "ring": {
+            "vertices": 64,
+            "outer": [
+              1.12,
+              0
+            ],
+            "inner": [
+              0.9800000000000001,
+              0
+            ],
+            "outer_color": [
+              46,
+              15,
+              34,
+              255
+            ],
+            "center_color": [
+              46,
+              15,
+              34,
+              255
+            ],
+            "inner_color": [
+              46,
+              15,
+              34,
+              255
+            ],
+            "angle_start": 0,
+            "angle_end": [
+              0,
+              360
+            ],
+            "angle_easing": "EaseOutCubic"
+          },
+          "fade_in": 0,
+          "fade_out": 3,
+          "position": [
+            0,
+            0.03,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Red bed",
+          "renderer": "Ring",
+          "color": [
+            255,
+            45,
+            85,
+            255
+          ],
+          "life": 32,
+          "delay": 1,
+          "blend": "Blend",
+          "billboard": "Fixed",
+          "rotation": [
+            -90,
+            0,
+            0
+          ],
+          "ring": {
+            "vertices": 64,
+            "outer": [
+              1.05,
+              0
+            ],
+            "inner": [
+              1.0,
+              0
+            ],
+            "outer_color": [
+              255,
+              45,
+              85,
+              255
+            ],
+            "center_color": [
+              255,
+              45,
+              85,
+              255
+            ],
+            "inner_color": [
+              255,
+              45,
+              85,
+              255
+            ],
+            "angle_start": 180,
+            "angle_end": [
+              180,
+              540
+            ],
+            "angle_easing": "EaseOutCubic"
+          },
+          "fade_in": 0,
+          "fade_out": 3,
+          "position": [
+            0,
+            0.04,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Open",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_LotusOpen.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": 3,
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 0,
+          "position": [
+            0,
+            0.02,
+            0
+          ],
+          "scale_start": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "scale_end": [
+            1.18,
+            1.18,
+            1.18
+          ],
+          "easing": "EaseOutQuartic",
+          "spin": [
+            0,
+            4,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Half shut",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_LotusHalf.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": 2,
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 0,
+          "delay": 3,
+          "position": [
+            0,
+            0.02,
+            0
+          ],
+          "scale_start": [
+            1.18,
+            1.62,
+            1.18
+          ],
+          "scale_end": [
+            1.05,
+            1.82,
+            1.05
+          ],
+          "rotation": [
+            0,
+            28,
+            0
+          ],
+          "spin": [
+            0,
+            9,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Shut",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_LotusShut.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": 14,
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 0,
+          "delay": 5,
+          "position": [
+            0,
+            0.02,
+            0
+          ],
+          "scale_start": [
+            1.16,
+            1.72,
+            1.16
+          ],
+          "scale_end": [
+            0.86,
+            2.18,
+            0.86
+          ],
+          "easing": "EaseOutQuartic",
+          "rotation": [
+            0,
+            58,
+            0
+          ],
+          "spin": [
+            0,
+            0.8,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Springs open",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_LotusHalf.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": 3,
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 0,
+          "delay": 20,
+          "position": [
+            0,
+            0.02,
+            0
+          ],
+          "scale_start": [
+            0.9,
+            1.9,
+            0.9
+          ],
+          "scale_end": [
+            1.25,
+            1.5,
+            1.25
+          ],
+          "rotation": [
+            0,
+            70,
+            0
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Seam",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Streak01.png",
+      "color": [
+        255,
+        217,
+        226,
+        255
+      ],
+      "life": 8,
+      "delay": 5,
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "position": [
+        0,
+        1.15,
+        0.4
+      ],
+      "scale_start": [
+        1.2,
+        1.0,
+        1
+      ],
+      "scale_end": [
+        3.3,
+        0.12,
+        1
+      ],
+      "easing": "EaseOutQuartic",
+      "fade_in": 0,
+      "fade_out": 3,
+      "emissive": 1.7,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Slam",
+      "renderer": "Model",
+      "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_Star.efkmodel",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 5,
+      "blend": "Blend",
+      "culling": "Front",
+      "fade_in": 0,
+      "fade_out": 0,
+      "delay": 5,
+      "billboard": "RotatedBillboard",
+      "rotation": [
+        0,
+        0,
+        10
+      ],
+      "scale_start": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "scale_curve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          48,
+          0.9
+        ],
+        [
+          100,
+          0.08
+        ]
+      ],
+      "emissive": 1.18,
+      "position": [
+        0,
+        1.15,
+        0.4
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Knocked loose",
+      "renderer": "Model",
+      "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_PetalRed.efkmodel",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": [
+        14,
+        20
+      ],
+      "blend": "Blend",
+      "culling": "Front",
+      "fade_in": 0,
+      "fade_out": 4,
+      "count": 6,
+      "size": [
+        0.16,
+        0.26
+      ],
+      "rotation": [
+        [
+          -180,
+          180
+        ],
+        [
+          -180,
+          180
+        ],
+        [
+          -180,
+          180
+        ]
+      ],
+      "spin": [
+        [
+          -9,
+          9
+        ],
+        [
+          -14,
+          14
+        ],
+        [
+          -6,
+          6
+        ]
+      ],
+      "delay": 5,
+      "spawn": {
+        "shape": "Circle",
+        "radius": [
+          0.4,
+          0.5
+        ],
+        "rotate": false
+      },
+      "position": [
+        0,
+        0.6,
+        0
+      ],
+      "travel": {
+        "end": [
+          [
+            -1.4,
+            1.4
+          ],
+          [
+            0.1,
+            1.2
+          ],
+          [
+            -0.5,
+            0.5
+          ]
+        ],
+        "easing": "EaseOutCubic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.0026,
+            0
+          ]
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Blades let go",
+      "renderer": "None",
+      "life": 28,
+      "delay": 22,
+      "position": [
+        0,
+        1.05,
+        0
+      ],
+      "spin": [
+        0,
+        1.6,
+        0
+      ],
+      "children": [
+        {
+          "name": "Petals",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_PetalRed.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": [
+            22,
+            27
+          ],
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 4,
+          "count": 7,
+          "size": [
+            0.4,
+            0.56
+          ],
+          "rotation": [
+            [
+              -180,
+              180
+            ],
+            [
+              -180,
+              180
+            ],
+            [
+              -180,
+              180
+            ]
+          ],
+          "spin": [
+            [
+              -9,
+              9
+            ],
+            [
+              -14,
+              14
+            ],
+            [
+              -6,
+              6
+            ]
+          ],
+          "spawn": {
+            "shape": "Circle",
+            "radius": [
+              0.336,
+              0.42
+            ],
+            "division": 7,
+            "order": "Order",
+            "angle_noise": [
+              -14,
+              14
+            ]
+          },
+          "travel": {
+            "end": [
+              [
+                1.0,
+                1.5
+              ],
+              [
+                -0.35,
+                0.75
+              ],
+              0
+            ],
+            "easing": "EaseOutQuartic"
+          },
+          "forces": [
+            {
+              "type": "Gravity",
+              "gravity": [
+                0,
+                -0.003,
+                0
+              ]
+            }
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Last petals",
+      "renderer": "None",
+      "life": 28,
+      "delay": 22,
+      "position": [
+        0,
+        1.15,
+        0
+      ],
+      "spin": [
+        0,
+        1.6,
+        0
+      ],
+      "children": [
+        {
+          "name": "Petals",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_PetalRed.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": [
+            20,
+            27
+          ],
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 4,
+          "count": 9,
+          "size": [
+            0.17,
+            0.28
+          ],
+          "rotation": [
+            [
+              -180,
+              180
+            ],
+            [
+              -180,
+              180
+            ],
+            [
+              -180,
+              180
+            ]
+          ],
+          "spin": [
+            [
+              -9,
+              9
+            ],
+            [
+              -14,
+              14
+            ],
+            [
+              -6,
+              6
+            ]
+          ],
+          "spawn": {
+            "shape": "Circle",
+            "radius": [
+              0.288,
+              0.36
+            ],
+            "division": 9,
+            "order": "Order",
+            "angle_noise": [
+              -14,
+              14
+            ]
+          },
+          "travel": {
+            "end": [
+              [
+                0.9,
+                1.85
+              ],
+              [
+                -0.5,
+                1.0
+              ],
+              0
+            ],
+            "easing": "EaseOutQuartic"
+          },
+          "forces": [
+            {
+              "type": "Gravity",
+              "gravity": [
+                0,
+                -0.0028,
+                0
+              ]
+            }
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    }
+  ],
+  "design": "Six red lotus blades stand open round him, fold half, slam shut into a bud on a white seam, and burst into heavy petals.",
+  "delivery": {
+    "kind": "targeted"
+  },
+  "inputs": [
+    1,
+    0,
+    0,
+    0
+  ]
+}

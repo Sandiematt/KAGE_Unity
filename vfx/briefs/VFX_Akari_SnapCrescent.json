@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_SnapCrescent",
+  "role": "Akari phase I: the open fan cuts with one flick of the wrist, left to right and down",
+  "style": "Stylized hard-edged sumi ink and lacquer on flat shapes: ink outline, flat values, a hair of gold. It lies over a bright pink street and over a dark stage",
+  "dominant_shape": "One slim crescent round the hand, dark on its hollow side, its hair of gold on the outer edge",
+  "palette": {
+    "core": [
+      255,
+      233,
+      240
+    ],
+    "body": [
+      244,
+      167,
+      192
+    ],
+    "dark": [
+      58,
+      21,
+      48
+    ],
+    "matter": [
+      192,
+      76,
+      124
+    ],
+    "accent": [
+      212,
+      175,
+      106
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "body",
+  "beats": [
+    {
+      "frame": 2,
+      "name": "runs on",
+      "expect": "The crescent is half drawn, from above the hand"
+    },
+    {
+      "frame": 5,
+      "name": "cut",
+      "expect": "The whole crescent, a hard point of light where it ends"
+    },
+    {
+      "frame": 12,
+      "name": "dries",
+      "expect": "Its beginning is eaten and split into bristles, petals leave the point"
+    },
+    {
+      "frame": 24,
+      "name": "exit",
+      "expect": "A gold thread and falling petals"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Silk 1",
+      "role": "body: the crescent is drawn on, on ones",
+      "primitive": "pages (drawn flipbook T_AkariSnap01)",
+      "exit": "gone by absolute f9"
+    },
+    {
+      "name": "1:Silk 2",
+      "role": "body: it dries from its beginning, on twos",
+      "primitive": "pages (drawn flipbook T_AkariSnap01)",
+      "exit": "gone by absolute f25"
+    },
+    {
+      "name": "2:Contact",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f43"
+    },
+    {
+      "name": "2:Contact/0:Snapped off 1",
+      "role": "secondary: petals fly off the point and fall",
+      "primitive": "petals",
+      "exit": "gone by absolute f37"
+    },
+    {
+      "name": "2:Contact/1:Snapped off 2",
+      "role": "secondary: petals fly off the point and fall",
+      "primitive": "petals",
+      "exit": "gone by absolute f41"
+    },
+    {
+      "name": "2:Contact/2:Snapped off 3",
+      "role": "secondary: petals fly off the point and fall",
+      "primitive": "petals",
+      "exit": "gone by absolute f38"
+    },
+    {
+      "name": "2:Contact/3:Snapped off 4",
+      "role": "secondary: petals fly off the point and fall",
+      "primitive": "petals",
+      "exit": "gone by absolute f42"
+    },
+    {
+      "name": "2:Contact/4:Snapped off 5",
+      "role": "secondary: petals fly off the point and fall",
+      "primitive": "petals",
+      "exit": "gone by absolute f39"
+    },
+    {
+      "name": "2:Contact/5:Point",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f8"
+    },
+    {
+      "name": "2:Contact/5:Point/0:Long arm",
+      "role": "contact",
+      "primitive": "needles",
+      "exit": "gone by absolute f4"
+    },
+    {
+      "name": "2:Contact/5:Point/1:Short arm",
+      "role": "contact",
+      "primitive": "needles",
+      "exit": "gone by absolute f4"
+    }
+  ],
+  "acceptance": [
+    "The way of the cut, over and down to the right, is plain",
+    "The hollow of the crescent stays open: whoever holds the fan is seen in it",
+    "Gone by frame 30, nothing fades to grey"
+  ],
+  "avoid": [
+    "Neon magenta, haze, soft glows or fog",
+    "A light that hides the drawing for longer than 5 frames",
+    "A full ring",
+    "Sparks like steel on steel"
+  ]
+}

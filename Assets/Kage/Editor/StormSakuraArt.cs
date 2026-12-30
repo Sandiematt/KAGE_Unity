@@ -18,8 +18,7 @@ namespace KageEditor
             // the clouds' maps are numbers, not colours, and a compressed step in them would show as a ragged edge
             int done = Set(Storm + "storm_clouds.png", colours: false);
             done += Set(Sakura + "sakura_petal.png", colours: true);
-            done += Set(Sakura + "sakura_tree.png", colours: true, packed: true);         // nearly 10 MB as it is
-            Debug.Log($"Storm clouds and cherry blossoms: {done} of 3 pictures imported.");
+            Debug.Log($"Storm clouds and cherry blossoms: {done} of 2 pictures imported.");
         }
 
         static int Set(string path, bool colours, bool packed = false)

@@ -20,14 +20,14 @@ namespace Kage.Tests
     /// helpers of Act I do, and the test runner knows nothing of it. Unity runs it from the command line, in batch mode with a graphics card:
     /// <code>Unity -batchmode -projectPath . -executeMethod Kage.Tests.ActTwoGalleryRender.CommandLine -quit -who tsugumi -what strips</code>
     /// <list type="bullet">
-    /// <item><c>-who</c> tsugumi, sayo, utsushi, kasane, ward, mimic, shade, flicker, husk, several with commas, or all (all when left out).</item>
+    /// <item><c>-who</c> akari, tsugumi, sayo, utsushi, kasane, ward, mimic, shade, flicker, husk, several with commas, or all (all when left out).</item>
     /// <item><c>-what</c> lineup, sheet, blows, fight, phases, strips, shots, roads, wave, several with commas (needed). <c>index</c> takes none: it writes README.md anew
     /// from the pictures that lie in the folder, such as after they were made smaller. Every other run writes that page as well.</item>
     /// <item><c>-out</c> the folder, else Screenshots/review/act2-sprites.</item>
     /// <item><c>-moves</c> for strips and blows: these moves alone, by id or name. <c>-part</c> 2/3: the second third of them.</item>
     /// <item><c>-shots</c> single moments at 1920 x 1080: a move and its own frame, tsugumi.lunge@25, and with colons how it is staged: tsugumiFan@51:right:close.
     /// <c>ward.shut@9:caught</c> is nine frames after the stance caught a light blow of Kage's, <c>mimic.borrowed@69:miss</c> has Kage so far off that what is thrown
-    /// passes and ends by itself, <c>guard</c> has him guard, and <c>phase2</c> shows a sub-boss in his second phase. <c>parry@3</c> and <c>block@3</c> are Kage's
+    /// passes and ends by itself, <c>guard</c> has him guard, and <c>phase2</c> shows a boss in his second phase, <c>phase3</c> Akari in her third. <c>parry@3</c> and <c>block@3</c> are Kage's
     /// light blow three frames after the foe parried it or took it on his guard (<see cref="ActTwoGalleryPictures.Shots"/>).</item>
     /// <item><c>-rows</c> guard,miss: strips get a row for the move guarded and one for the move missing. A move that throws has the second one anyway.</item>
     /// <item><c>-wave</c> for wave: who is in it, such as ward,ward,ward,ward. Left out, it is the act's last wave of four. Three moments at 1920 x 1080, everybody fighting.</item>
@@ -42,9 +42,10 @@ namespace Kage.Tests
         const string Tag = "[Act2 gallery] ";
         static readonly string[] Kinds = { "lineup", "sheet", "blows", "fight", "phases", "strips", "shots", "roads", "wave", "index" };
 
-        /// <summary>The nine, and the stage of the act each is photographed on: a sub-boss in his arena, a mini-boss on the first road that sends him.</summary>
+        /// <summary>The ten, and the stage of the act each is photographed on: a sub-boss in his arena, a mini-boss on the first road that sends him.</summary>
         static readonly (string id, string stage)[] Cast =
         {
+            (Akari.Id, "act2.boss"),
             (Tsugumi.Id, "act2.sub1"), (Sayo.Id, "act2.sub2"), (Utsushi.Id, "act2.sub3"), (Kasane.Id, "act2.sub4"),
             (HollowWard.Id, "act2.stretch2"), (HollowMimic.Id, "act2.stretch2"),
             (HollowShade.Id, "act2.stretch1"), (HollowFlicker.Id, "act2.stretch1"), (HollowHusk.Id, "act2.stretch3"),
@@ -122,7 +123,7 @@ namespace Kage.Tests
                 roads = List("-roads").Select(r => int.TryParse(r, out int n) && n is >= 1 and <= 4 ? n : throw new ArgumentException($"-roads {r}: it is 1 to 4")).ToArray();
                 if (roads.Length == 0) roads = new[] { 1, 2, 3, 4 };
                 wave = List("-wave").Select(name => new[] { name, "hollow_" + name, "order_" + name }.FirstOrDefault(id => CharacterCatalog.Get(id) != null) ?? throw new ArgumentException($"-wave {name}: no such character")).ToArray();
-                if (wave.Contains(Akari.Id)) throw new ArgumentException("-wave: Akari is no part of this gallery");
+                if (wave.Contains(Akari.Id)) throw new ArgumentException("-wave: Akari fights alone");
                 var share = (One("-part") ?? "1/1").Split('/');
                 if (share.Length != 2 || !int.TryParse(share[0], out int part) || !int.TryParse(share[1], out int parts) || part < 1 || part > parts)
                     throw new ArgumentException("-part is a share such as 2/3");

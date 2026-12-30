@@ -7,9 +7,8 @@ using Object = UnityEngine.Object;
 namespace Kage.Tests
 {
     /// <summary>
-    /// Akari plays her designed kit (2026-12-06, owner: "most of the time the designed VFX skill of akari is not being used"): headless AI fights
-    /// on a manual clock, one per phase, against a Kage who stands still and against a Kage driven by the shared AI. Each run counts what she
-    /// starts: her signatures and style moves (the moves that carry her effects) against her plain fan normals.
+    /// Akari shows what she has (2026-12-06, owner: "most of the time the designed VFX skill of akari is not being used"): headless AI fights on a manual clock, one for each phase, against a Kage
+    /// who stands still, one driven by the shared AI and one who mashes. Each run counts what she starts.
     /// </summary>
     public class AkariKitUsageTests
     {
@@ -71,17 +70,20 @@ namespace Kage.Tests
             return (b.Loop, kage, akari);
         }
 
-        static readonly HashSet<string> Signatures = new(AkariFight.PhaseISignatures.Concat(AkariFight.PhaseIISignatures).Concat(AkariFight.PhaseIIISignatures));
-        /// <summary>Her style moves and her fan arts (2026-12-21): designed moves of her kit with their own tells, cues and hanafubuki passes, not plain fan normals.</summary>
-        static readonly HashSet<string> StyleMoves = new(AkariFight.StyleIds.Concat(AkariFight.FanArtIds));
+        /// <summary>What she shows: everything of a phase but the neat touches between, which come up by the dozen anyway.</summary>
+        static readonly HashSet<string> Signatures = new(AkariFight.AllAbilityIds.Except(new[]
+        {
+            // quick hands, and what only answers something he does
+            AkariFight.IronSnapId, AkariFight.AnkleSweepId, AkariFight.WeaveSnapId, AkariFight.IronBridgeId, AkariFight.SakuraReversalId, AkariFight.RingRepulseId, AkariFight.BackflipVolleyId,
+            AkariFight.SkyStepVaultId,
+        }));
 
         sealed class Usage
         {
-            public int phase, frames, sig, style, normal;
+            public int phase, frames, sig, touch;
             public readonly HashSet<string> sigsSeen = new();
             public readonly Dictionary<string, int> counts = new();
             public float SigPerMinute => sig * 3600f / Mathf.Max(1, frames);
-            public float KitShare => (sig + style) / (float)Mathf.Max(1, sig + style + normal);
         }
 
         /// <summary>One phase of her AI for <paramref name="seconds"/>: what she starts (ids of abilities, by the move the ability starts).</summary>
@@ -92,12 +94,12 @@ namespace Kage.Tests
             IInputSource kageIn = opp switch { Opp.Ai => new AIInputSource { level = 0.6f }, Opp.Masher => masher, _ => new StandStill() };
             var (loop, kage, akari) = Fight(ai, kageIn, seed);
             masher.target = akari;
-            float[] hp = { 0.95f, 0.6f, 0.28f, 0.1f };
+            float[] hp = { 0.95f, 0.7f, 0.3f };
             akari.health = akari.maxHealth * hp[phase];
             akari.Phases.JumpTo(phase);
-            // an ability's move carries the ability's id (its phase variants too)
+            // an ability's move carries the ability's id, and the demon's drawing of it that and a word more
             var byMove = new Dictionary<string, string>();
-            foreach (var id in AkariFight.AllAbilityIds) byMove[id] = id;
+            foreach (var id in AkariFight.AllAbilityIds) byMove[id] = byMove[id + ".demon"] = id;
             var u = new Usage { phase = phase };
             MoveDef last = null;
             int lastFrame = -1;
@@ -114,19 +116,18 @@ namespace Kage.Tests
                 if (!started || !byMove.TryGetValue(akari.move.id, out var aid)) continue;
                 u.counts[aid] = u.counts.TryGetValue(aid, out var n) ? n + 1 : 1;
                 if (Signatures.Contains(aid)) { u.sig++; u.sigsSeen.Add(aid); }
-                else if (StyleMoves.Contains(aid)) u.style++;
-                else u.normal++;
+                else u.touch++;
             }
             Assert.AreEqual(phase, akari.Phases.Index, "the phase held");
             return u;
         }
 
         static string Report(Usage u, string who) =>
-            $"phase {u.phase + 1} vs {who}: signatures {u.sig} ({u.SigPerMinute:0.0}/min, {u.sigsSeen.Count} kinds), style and fan arts {u.style}, fan normals {u.normal}; kit share {u.KitShare:P0}\n   "
+            $"phase {u.phase + 1} vs {who}: signatures {u.sig} ({u.SigPerMinute:0.0}/min, {u.sigsSeen.Count} kinds), touches {u.touch}\n   "
             + string.Join(", ", u.counts.OrderByDescending(kv => kv.Value).Select(kv => kv.Key.Replace("akari.", "") + " " + kv.Value));
 
         [Test]
-        public void She_plays_her_signatures_often_in_every_phase()
+        public void She_is_never_idle_and_shows_what_she_has_in_every_phase()
         {
             var report = new List<string>();
             var fails = new List<string>();
@@ -134,14 +135,15 @@ namespace Kage.Tests
             {
                 foreach (var opp in new[] { Opp.Still, Opp.Ai, Opp.Masher })
                 {
-                    // one fight against a masher says little: its count goes from 10 to 22. So the mean of four, of which 13 a minute is the least
+                    // one fight against a masher says little, so the mean of four
                     var fights = Enumerable.Range(0, opp == Opp.Masher ? 4 : 1).Select(i => Run(phase, opp, 60, 1000 + phase * 7 + (int)opp + 100 * i)).ToList();
                     var u = fights[0];
-                    float often = fights.Average(f => f.SigPerMinute);
+                    float often = fights.Average(f => f.SigPerMinute), blows = fights.Average(f => (f.sig + f.touch) * 3600f / f.frames);
                     string who = opp switch { Opp.Ai => "an AI Kage", Opp.Masher => "a mashing Kage", _ => "a still Kage" };
                     report.Add(Report(u, who));
-                    if (often < (opp == Opp.Masher ? 13f : 15f)) fails.Add($"phase {phase + 1} vs {who}: only {often:0.0} signatures a minute");
-                    if (u.KitShare < 0.6f) fails.Add($"phase {phase + 1} vs {who}: signatures and style moves are only {u.KitShare:P0} of what she plays");
+                    // she never waits but for the breath after a chain. The demon makes the fewest moves, and the longest
+                    if (often < 12f) fails.Add($"phase {phase + 1} vs {who}: only {often:0.0} signatures a minute");
+                    if (blows < 33f) fails.Add($"phase {phase + 1} vs {who}: only {blows:0.0} moves a minute");
                 }
             }
             TestContext.WriteLine(string.Join("\n", report));
@@ -169,7 +171,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Every_cue_a_move_of_hers_authors_plays_while_the_move_runs()
+        public void Every_blow_of_hers_is_told_and_seen_in_the_colour_of_what_it_does()
         {
             AkariFight.Register();
             var missing = new List<string>();
@@ -179,6 +181,7 @@ namespace Kage.Tests
                 var (loop, kage, akari) = Fight(new StandStill(), new StandStill(), 4242);
                 akari.health = akari.maxHealth * 0.28f;
                 akari.Phases.JumpTo(2);
+                loop.StepHeadless();
                 var played = new List<(MoveDef move, string cue)>();
                 var reached = new Dictionary<MoveDef, int>();
                 CueObserver obs = (string id, Vector2 pos, in CueArgs a) =>
@@ -189,7 +192,7 @@ namespace Kage.Tests
                 try
                 {
                     akari.QueueForcedMove(m);
-                    for (int f = 0; f < 600; f++)
+                    for (int f = 0; f < 900; f++)
                     {
                         loop.StepHeadless();
                         kage.health = kage.maxHealth; akari.health = akari.maxHealth * 0.28f;
@@ -201,24 +204,18 @@ namespace Kage.Tests
                 if (!reached.ContainsKey(m)) { missing.Add(m.id + " never ran"); continue; }
                 moves++;
                 foreach (var (ran, upTo) in reached)
-                {
-                    var expect = ran.cues.Where(c => c.frame <= upTo).GroupBy(c => c.cue).ToDictionary(g => g.Key, g => g.Count());
-                    var got = played.Where(p => p.move == ran).GroupBy(p => p.cue).ToDictionary(g => g.Key, g => g.Count());
-                    foreach (var (cue, n) in expect)
-                    {
-                        int g = got.TryGetValue(cue, out var k) ? k : 0;
-                        if (g < n) missing.Add($"{ran.id}: {cue} played {g} of {n} (frames {string.Join(",", ran.cues.Where(c => c.cue == cue).Select(c => c.frame))}; reached f{upTo})");
-                    }
-                }
+                    foreach (var tone in new[] { RingTone.Gold, RingTone.Crimson })
+                        foreach (var cue in new[] { RingCue.Tell, RingCue.Strike })
+                        {
+                            int want = ran.hits.Count(w => w.from <= upTo && w.level == HitLevel.Unblockable == (tone == RingTone.Crimson)), got = played.Count(p => p.move == ran && p.cue == AkariRings.Cue(cue, tone));
+                            if (got < want) missing.Add($"{ran.id}: {cue} {tone} played {got} of {want}; reached f{upTo}");
+                        }
             }
-            Assert.Greater(moves, 40, "her whole kit");
+            Assert.AreEqual(AkariFight.AllMoves.Count, moves, "her whole kit");
             Assert.IsEmpty(missing, "cues that never played:\n" + string.Join("\n", missing));
         }
 
-        /// <summary>
-        /// How the two tests above stand over many seeds, because any change to her fight moves the one seed they play. Written to Logs/akari-kit.txt. On 2026-12-24
-        /// a masher saw the whole kit in 12, 12 and 11 of 12 fights of phases I to III when she didn't read him, and in 12, 11 and 9 when she did.
-        /// </summary>
+        /// <summary>How the two tests above stand over many seeds, because any change to her fight moves the one seed they play. Written to Logs/akari-kit.txt.</summary>
         [Test, Explicit("a measurement: 36 fights of 90 s"), Timeout(600000)]
         public void Coverage_against_a_masher_over_many_seeds()
         {
@@ -229,7 +226,7 @@ namespace Kage.Tests
                 var want = b.phases[phase].abilities.Where(Signatures.Contains).ToArray();
                 var runs = Enumerable.Range(0, 12).Select(i => Run(phase, Opp.Masher, 90, 2001 + i)).ToList();
                 lines.Add($"phase {phase + 1}: all {want.Length} seen in {runs.Count(u => want.All(u.sigsSeen.Contains))} of 12, {runs.Average(u => want.Count(u.sigsSeen.Contains)):0.0} on average; " +
-                          $"{runs.Average(u => u.SigPerMinute):0.0} signatures a minute (least {runs.Min(u => u.SigPerMinute):0.0}), kit share {runs.Average(u => u.KitShare):P0}");
+                          $"{runs.Average(u => u.SigPerMinute):0.0} signatures a minute (least {runs.Min(u => u.SigPerMinute):0.0})");
             }
             System.IO.File.WriteAllLines("Logs/akari-kit.txt", lines);
             Debug.Log(string.Join("\n", lines));
@@ -245,9 +242,7 @@ namespace Kage.Tests
                 var want = b.phases[phase].abilities.Where(Signatures.Contains).ToArray();
                 foreach (var opp in new[] { Opp.Still, Opp.Masher })
                 {
-                    // One seeded fight per case. Against the Masher, phase II shows every signature within 90 s in 13 of 16 seeds
-                    // (1998-2013, measured 2026-12-13 after the health retune; Aerial Dive in 15 of 16), so the base moved from 2000
-                    // to 2001 when seed 2007 became a miss (owner's choice). Any change to her fight can move a case onto a miss.
+                    // one seeded fight for each case; Coverage_against_a_masher_over_many_seeds says how it stands over many
                     var u = Run(phase, opp, 90, 2001 + phase * 5 + (int)opp);
                     var unseen = want.Where(id => !u.sigsSeen.Contains(id)).ToArray();
                     report.Add($"phase {phase + 1} vs {opp}: {want.Length - unseen.Length}/{want.Length}" + (unseen.Length > 0 ? " — never: " + string.Join(", ", unseen) : ""));

@@ -207,7 +207,8 @@ namespace Kage
                 Title = sel.Name,
                 KindLine = ch.Name + " · " + KindName(sel.Kind) + (numbered ? " " + RomanOf(number) : ""),
                 Description = desc,
-                Action = comingSoon ? "Coming soon" : !unlocked ? "Locked" : done ? "Replay" : "Fight",
+                // the spar's button goes straight into the fight, where the others open the loadout, and says so
+                Action = comingSoon ? "Coming soon" : !unlocked ? "Locked" : done ? "Replay" : sel.Kind == StageKind.Spar ? "Spar" : "Fight",
                 CanStart = !comingSoon && unlocked,
                 Locked = comingSoon || !unlocked,
                 Cleared = done,

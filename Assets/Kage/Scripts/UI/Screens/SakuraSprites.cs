@@ -5,9 +5,10 @@ using UnityEngine.UI;
 namespace Kage
 {
     /// <summary>
-    /// The pictures of the Act II map's cherry blossom (the owner, 2026-12-29), modelled in Tripo and inked flat by Tools/tripo_ink
-    /// (docs/raikon-sakura-tripo-ledger.md): the tree (<see cref="SakuraTree"/>) and 24 turns of a falling petal, textures under
-    /// Content/CoreUI/UI/Sakura. Without the petal's the plain petals fall. Nothing here takes a click or the focus.
+    /// The pictures of the menus' cherry blossom (the owner, 2026-12-29), modelled in Tripo and inked flat by Tools/tripo_ink
+    /// (docs/raikon-sakura-tripo-ledger.md): textures under Content/CoreUI/UI/Sakura. The one in use is the 24 turns of a falling petal,
+    /// drifting over Act II's map in its own pink and over the home screen in red. Without it the plain petals fall. Nothing here takes a
+    /// click or the focus.
     /// </summary>
     public static class SakuraSprites
     {
@@ -49,6 +50,10 @@ namespace Kage
         [SerializeField] Vector2 box;
         [SerializeField] PetalField.Direction way;
         [SerializeField] float size;
+        [SerializeField] Color[] reds;      // each petal one of these in turn, rather than the one colour of the drift
+        [SerializeField] int every;         // two drifts at two depths share one wind: petals are dealt out, every so many to the near one
+        [SerializeField] bool near;
+        [SerializeField] Vector3 clear;     // a circle no petal crosses (a face): x and y of its middle, its radius; none while the radius is 0
         SakuraDrift drift;
         bool still;
 
@@ -57,6 +62,14 @@ namespace Kage
         public void Set(int n, Vector2 area, PetalField.Direction direction, float leaf, Color tint)
         {
             (count, box, way, size, color, drift) = (n, area, direction, leaf, tint, null);
+            SetVerticesDirty();
+        }
+
+        /// <summary>Colours the petals in turn from <paramref name="colours"/>. With <paramref name="deal"/> above 1 this is one of two layers of one drift: the near one
+        /// (<paramref name="front"/>) takes every <paramref name="deal"/>th petal, the far one the rest. Petals fade out before the circle <paramref name="keepClear"/>.</summary>
+        public void Dress(Color[] colours, int deal = 0, bool front = false, Vector3 keepClear = default)
+        {
+            (reds, every, near, clear) = (colours, deal, front, keepClear);
             SetVerticesDirty();
         }
 
@@ -76,6 +89,7 @@ namespace Kage
             float t = UiClock.Reduced || UiClock.Skip ? 0f : UiClock.Now;
             for (int i = 0; i < drift.Count; i++)
             {
+                if (every > 1 && (i % every == 0) != near) continue;
                 var p = drift.Sample(i, t);
                 float half = size * p.Size * 0.5f;
                 if (p.X < -half * 1.5f || p.Y < -half * 1.5f || p.X > drift.Width + half * 1.5f || p.Y > drift.Height + half * 1.5f) continue;
@@ -84,7 +98,10 @@ namespace Kage
                 float u = frame % SakuraSprites.PetalColumns * du, v = 1f - (frame / SakuraSprites.PetalColumns + 1) * dv;
                 float a = p.Roll * Mathf.Deg2Rad;
                 Vector2 x = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * half, y = new Vector2(-x.y, x.x), c = new Vector2(p.X, -p.Y);
-                Color32 col = Ui.A(color, color.a * p.Alpha);
+                Color hue = reds != null && reds.Length > 0 ? reds[i / Mathf.Max(1, every) % reds.Length] : color;
+                float alpha = color.a * p.Alpha;
+                if (clear.z > 0f) alpha *= Mathf.Clamp01((Vector2.Distance(new Vector2(p.X, p.Y), new Vector2(clear.x, clear.y)) - half - clear.z) / 45f);
+                Color32 col = Ui.A(hue, alpha);
                 int k = vh.currentVertCount;
                 vh.AddVert(c - x - y, col, new Vector2(u, v));
                 vh.AddVert(c - x + y, col, new Vector2(u, v + dv));

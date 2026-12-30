@@ -152,9 +152,9 @@ namespace Kage
         /// "Dance of the Crimson Blossoms": koto, shamisen, shakuhachi, solo violin, strings and taiko, in E minor at 108.2 BPM (measured), one 2-minute
         /// composition cut the same way: a 36 s intro in which the falling-petal koto turns into the dance, a 12-bar dance loop, an 18-bar petal-storm
         /// loop, a 21 s quiet koto loop, and the storm stilling as the lament.
-        /// The Silent Assassin dances her motif; the Crimson Petal (66 %) quickens it; the Demon of Petals (33 %) turns it fierce; the Thousand Petal
-        /// Requiem (15 %) is the petal storm to the end. Her four fan arts lift any earlier phase to the storm while they run (her phase shifts don't:
-        /// the new phase's own section rebuilds after its dialogue).
+        /// The Iron-Ring Duelist fights to her motif; the Crimson Orbit (80 %) quickens it; Hannya (40 %) turns it fierce. Tenfold Judgment (15 %) is the petal
+        /// storm for as long as it runs, each part of it holding the peak, and so are the demon's cage and the heart of ten (her phase shifts are not: the new
+        /// phase's own section rebuilds after its dialogue).
         /// </summary>
         static BossScore Akari() => new()
         {
@@ -162,8 +162,8 @@ namespace Kage
             folder = "Audio/Music/akari",
             bpm = 108.17f,
             downbeat = new() { [MusicSection.Intro] = 0.565f },
-            phaseSections = new[] { MusicSection.Combat, MusicSection.Intense, MusicSection.Final, MusicSection.Ultimate },
-            surgeMoves = new[] { "skywardBloom", "springGale", "hazyMoon", "peonyWheel" },
+            phaseSections = new[] { MusicSection.Combat, MusicSection.Intense, MusicSection.Final },
+            surgeMoves = new[] { AkariFight.RequiemId, AkariFight.TenfoldJudgmentId, AkariFight.HannyasPrisonId, AkariFight.HeartOfTenId },
             surgeHold = 9f,
             gain = new() { [MusicSection.Dialogue] = 0.8f, [MusicSection.Intro] = 0.9f },
             clipOf = OneComposition,

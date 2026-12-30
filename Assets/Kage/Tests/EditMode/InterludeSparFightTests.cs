@@ -7,9 +7,9 @@ namespace Kage.Tests
 {
     /// <summary>
     /// The Interlude spar as fought (SAN-158): young Kage against Young Rem in a <see cref="FightFormat.Spar"/> session, headless on a manual
-    /// clock (<see cref="FightBuilder"/>, as <see cref="CombatFlowTests"/>). Nobody is knocked out: blows stop at the interrupt threshold,
-    /// and the round is interrupted with no winner when either side reaches it, or when the 45 s clock runs out. The stage is cleared all
-    /// the same. Young Kage ignores the save's loadout; Young Rem runs the shared practice form at his faster rate.
+    /// clock (<see cref="FightBuilder"/>, as <see cref="CombatFlowTests"/>). No clock and no knock-out: the swords go down at about half health,
+    /// and hands and legs go on until one brother has no health left. He goes down, the round is interrupted with no winner and the stage is
+    /// cleared all the same. Young Kage ignores the save's loadout; Young Rem runs the shared practice form at his faster rate.
     /// </summary>
     public class InterludeSparFightTests
     {
@@ -98,76 +98,98 @@ namespace Kage.Tests
             Assert.AreNotEqual(FState.KO, s.rem.state);
         }
 
+        /// <summary>The beaten one goes off his feet and is still on the deck when the spar is over.</summary>
+        static void AssertStaysDown(Spar s, Fighter beaten)
+        {
+            Assert.AreEqual(0f, beaten.health, 1e-4f);
+            Step(s, () => beaten.state == FState.Down, 300);
+            Assert.AreEqual(FState.Down, beaten.state, "he is put off his feet, not left standing");
+            Step(s, () => false, 240);
+            Assert.AreEqual(FState.Down, beaten.state, "and does not get up");
+        }
+
         [Test]
-        public void The_spar_is_one_round_on_a_45_second_clock_interrupted_at_30_percent()
+        public void The_spar_is_one_round_with_no_clock_and_no_knock_out()
         {
             Assert.AreEqual(1, FightFormat.Spar.RoundsToWin);
-            Assert.IsTrue(FightFormat.Spar.HasClock);
-            Assert.AreEqual(45f, FightFormat.Spar.Timer, 1e-4f);
-            Assert.AreEqual(0.3f, FightFormat.Spar.InterruptAt, 1e-6f);
+            Assert.IsFalse(FightFormat.Spar.HasClock);
             Assert.IsTrue(FightFormat.Spar.Interrupts);
             Assert.IsFalse(FightFormat.Boss.Interrupts, "every other fight can still be won by a knock-out");
             Assert.IsFalse(FightFormat.Duel.Interrupts);
         }
 
         [Test]
-        public void A_blow_that_would_knock_Rem_out_stops_him_at_the_threshold_and_interrupts_the_spar()
+        public void Rems_last_health_puts_him_down_and_interrupts_the_spar()
         {
             var s = Begin();
             LayDownTheSwords(s);
-            Assert.AreEqual(s.rem.maxHealth * 0.3f, s.rem.healthFloor, 1e-4f, "Rem's floor is 30% of his health");
+            Assert.AreEqual(0f, s.rem.healthFloor, "the second half is fought to the last");
             s.rem.ReceiveHit(Blow(s.kage, s.rem, 9999));
-            Assert.AreEqual(s.rem.healthFloor, s.rem.health, 1e-4f, "the blow takes him down to the floor and no further");
-            Assert.Greater(s.rem.health, 0f);
             Step(s, () => s.session.State != FightSession.Stage.Fight, 2);
             Assert.AreEqual(FightSession.Stage.RoundOver, s.session.State, "the round ends on the next update");
-            Assert.Greater(s.session.TimeLeft, 10f, "well before the clock");
+            AssertStaysDown(s, s.rem);
             AssertInterruptedAndCleared(s);
         }
 
         [Test]
-        public void A_blow_that_would_knock_young_Kage_out_also_stops_at_the_threshold_and_interrupts_the_spar()
+        public void Young_Kages_last_health_puts_him_down_the_same_way()
         {
             var s = Begin();
             LayDownTheSwords(s);
-            Assert.AreEqual(s.kage.maxHealth * 0.3f, s.kage.healthFloor, 1e-4f);
             s.kage.ReceiveHit(Blow(s.rem, s.kage, 9999));
-            Assert.AreEqual(s.kage.healthFloor, s.kage.health, 1e-4f);
             Step(s, () => s.session.State != FightSession.Stage.Fight, 2);
+            AssertStaysDown(s, s.kage);
             AssertInterruptedAndCleared(s);
         }
 
         [Test]
-        public void Blows_above_the_threshold_leave_the_spar_going()
+        public void Both_brothers_falling_on_one_frame_is_one_call()
         {
             var s = Begin();
-            s.rem.ReceiveHit(Blow(s.kage, s.rem, Mathf.RoundToInt(s.rem.maxHealth * 0.5f)));
-            Assert.Greater(s.rem.health / s.rem.maxHealth, 0.3f + 1e-3f);
-            Step(s, () => false, 30);
-            Assert.AreEqual(FightSession.Stage.Fight, s.session.State, "at half health the brothers fight on");
+            LayDownTheSwords(s);
+            s.rem.ReceiveHit(Blow(s.kage, s.rem, 9999));
+            s.kage.ReceiveHit(Blow(s.rem, s.kage, 9999));
+            Step(s, () => s.session.State != FightSession.Stage.Fight, 2);
+            AssertStaysDown(s, s.rem);
+            Assert.AreEqual(FState.Down, s.kage.state);
+            AssertInterruptedAndCleared(s);
+        }
+
+        [Test]
+        public void With_a_little_health_left_the_brothers_fight_on_and_no_finisher_takes_over()
+        {
+            var s = Begin();
+            LayDownTheSwords(s);
+            s.rem.ReceiveHit(Blow(s.kage, s.rem, Mathf.FloorToInt(s.rem.health) - 2));
+            Assert.Less(s.rem.health / s.rem.maxHealth, 0.05f);
+            Assert.IsFalse(Finishers.NearlyBeaten(s.rem), "a lesson between brothers");
+            Step(s, () => false, 120);
+            Assert.AreEqual(FightSession.Stage.Fight, s.session.State, "no call before a bar is empty");
             Assert.IsFalse(s.session.Interrupted);
         }
 
         [Test]
-        public void The_clock_running_out_interrupts_the_spar_at_full_health()
+        public void With_nobody_hurt_nothing_ends_the_spar_and_the_swords_stay_up()
         {
             var s = Begin();
-            Step(s, () => s.session.Part == SparPart.Hands, 26 * 60);
-            Assert.AreEqual(SparPart.Hands, s.session.Part, "the swords go down at half time, though nobody is hurt");
-            Assert.AreEqual(FightSession.HandsSeconds, s.session.TimeLeft, .1f, "and the second half is as long as it has to be");
-            Step(s, () => s.session.State != FightSession.Stage.Fight, 31 * 60);
-            Assert.AreEqual(FightSession.Stage.RoundOver, s.session.State, "the round ended");
-            Assert.AreEqual(0f, s.session.TimeLeft, 1e-4f, "on the clock");
-            Assert.AreEqual(45f, s.session.Elapsed, 0.05f);
-            Assert.AreEqual(s.kage.maxHealth, s.kage.health, 1e-4f, "with nobody hurt");
-            Assert.AreEqual(s.rem.maxHealth, s.rem.health, 1e-4f);
-            AssertInterruptedAndCleared(s);
+            Step(s, () => s.session.State != FightSession.Stage.Fight, 90 * 60);
+            Assert.AreEqual(FightSession.Stage.Fight, s.session.State, "no clock");
+            Assert.AreEqual(SparPart.Swords, s.session.Part);
+            Assert.AreEqual(0f, s.session.Elapsed);
+        }
+
+        [Test]
+        public void Both_brothers_have_half_again_their_JS_health()
+        {
+            double scale = Tuning.Get<HealthTuning>().healthScale;
+            Assert.AreEqual(260 * 1.5 * scale, YoungKage.Def().MaxHealth(), 1e-3);
+            Assert.AreEqual(300 * 1.5 * scale, CharacterCatalog.Get(YoungRem.Id).MaxHealth(), 1e-3);
         }
 
         /// <summary>Takes Rem to the middle of the spar and lets both bokken go down (the owner's order of 2026-12-29).</summary>
         static void LayDownTheSwords(Spar s)
         {
-            s.rem.ReceiveHit(Blow(s.kage, s.rem, Mathf.CeilToInt(s.rem.maxHealth * .36f)));
+            s.rem.ReceiveHit(Blow(s.kage, s.rem, Mathf.CeilToInt(s.rem.maxHealth * (1f - FightSession.SwordsDownAt + .01f))));
             Step(s, () => s.session.Part == SparPart.Hands, 240);
             Assert.AreEqual(SparPart.Hands, s.session.Part, "the second half began");
         }

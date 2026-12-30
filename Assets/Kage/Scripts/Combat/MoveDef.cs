@@ -7,8 +7,11 @@ namespace Kage
     public enum HitLevel { High, Mid, Low, Overhead, Unblockable }
     /// <summary>True mechanical strike trajectory for two-way contact-matched parry solving (<see cref="ParryContactSolver"/>).</summary>
     public enum StrikeVector { Auto, HighOverhead, Mid, Low, Thrust, Upward }
-    /// <summary><c>BladeN</c> is the second blade of the twin family, held in the near hand (clash-eligible like <c>Blade</c>).</summary>
-    public enum HitPoint { Fist, Hilt, FootN, FootF, ShinN, ShinF, KneeN, Blade, FistF, BladeN, Head }
+    /// <summary>
+    /// <c>BladeN</c> is the second blade of the twin family, held in the near hand (clash-eligible like <c>Blade</c>). <c>Ring</c> is what Akari wears on the forearm of a fist that strikes
+    /// with it, and what she throws out from it (<see cref="HitWindow.line"/>).
+    /// </summary>
+    public enum HitPoint { Fist, Hilt, FootN, FootF, ShinN, ShinF, KneeN, Blade, FistF, BladeN, Head, Ring }
     public enum FxKind { TrailBlade, TrailFist, TrailFootN, TrailFootF, Dust, AfterImage, ChargeDark, Shockwave, Glint, SlashLine, TrailBladeN }
 
     public class PoseKey
@@ -57,6 +60,18 @@ namespace Kage
         public float bladeFrom = 0f, bladeTo = 1f;
         /// <summary>True when this blade hit window uses Yamigama's weighted chain whip (fundo + taut leading chain) rather than the close-range sickle.</summary>
         public bool chainWhip;
+        /// <summary>
+        /// Rings thrown out from the hand as part of this very blow, with <see cref="HitPoint.Ring"/> among its points: where they begin and end at a time of the move, metres ahead of the
+        /// fighter's feet and up. Hand and rings are one window with one hit log, so they strike, are guarded and are parried once, wherever along the line he stands. Null: only the forearm.
+        /// </summary>
+        public System.Func<float, (Vector2 from, Vector2 to)> line;
+        /// <summary>It never throws him off his feet, not even out of the air: he reels a moment and drops (the rings of Tenfold Judgment, which come one after the other).</summary>
+        public bool keepsFeet;
+        /// <summary>
+        /// <see cref="stun"/> is the frames he reels, whatever the rate the move is played at. Off: the frames from the end of his reel to the end of the attacker's move stay what they were
+        /// written as (<see cref="FairnessTuning.adjustStunForSpeed"/>), and a blow early in a long and quick string would leave him none.
+        /// </summary>
+        public bool trueStun;
     }
 
     /// <summary>A key of a move's blade extension curve (<see cref="MoveDef.Extend"/>).</summary>
@@ -101,6 +116,8 @@ namespace Kage
         public int jumpCancelFrom = -1;     // on hit, jump may cancel recovery from this frame (launchers)
         public int invulnFrom = -1, invulnTo = -1;
         public int noPushFrom = -1, noPushTo = -1;
+        /// <summary><see cref="then"/> needs somebody to be played against: with the opponent beaten the chain ends with this move.</summary>
+        public bool thenNeedsFoe;
         public bool swordFront, airborne, endsOnLanding, normalizeAtEnd;
         /// <summary>
         /// A reference kata (Crown Wheel, Poised Fang): the player and a profiled AI play it; a legacy AI (<see cref="AIInputSource.IsProfiled"/>)
@@ -236,6 +253,10 @@ namespace Kage
         public MoveDef Vanish(int from, int to) { vanishFrom = from; vanishTo = to; return this; }
         public bool Vanished(int f) => vanishFrom >= 0 && f >= vanishFrom && f <= vanishTo;
 
+        /// <summary>It is played at one frame a sixtieth of a second, however fast the fighter plays his other moves: a rhythm that has to be learned (Tenfold Judgment).</summary>
+        public bool trueTime;
+        public MoveDef TrueTime() { trueTime = true; return this; }
+
         public MoveDef(string id, string display, int total) { this.id = id; this.display = display; this.total = total; }
 
         public MoveDef Key(int frame, Pose p, Ease e = Ease.OutQuad)
@@ -341,6 +362,9 @@ namespace Kage
         }
 
         public MoveDef Invuln(int from, int to) { invulnFrom = from; invulnTo = to; return this; }
+        /// <summary>A second time out of reach in the same move. -1: never.</summary>
+        public int invulnAgainFrom = -1, invulnAgainTo = -1;
+        public MoveDef InvulnAgain(int from, int to) { invulnAgainFrom = from; invulnAgainTo = to; return this; }
         /// <summary>
         /// A named, time-limited hang (Akari's Petal Rain and Falling Petal): from <paramref name="from"/> to <paramref name="to"/> gravity is off and the
         /// fall is eased to a stop; it lets go the moment the move leaves that range or ends, whatever ended it (Fighter.Locomotion.cs).
@@ -390,6 +414,8 @@ namespace Kage
         public MoveDef Pull(int from, int to, float speed) { pullFrom = from; pullTo = to; pullSpeed = speed; return this; }
         /// <summary>Starts <paramref name="next"/> when this move runs out (see <see cref="then"/>).</summary>
         public MoveDef Then(MoveDef next) { then = next; return this; }
+        /// <summary><see cref="Then"/>, unless the opponent is beaten by then.</summary>
+        public MoveDef ThenAgainst(MoveDef next) { thenNeedsFoe = true; return Then(next); }
 
         internal MoveDef WithFollowUp(MoveDef next)
         {
@@ -552,7 +578,7 @@ namespace Kage
             return (_strikeFeet & (1 << foot)) != 0;
         }
 
-        public bool Invulnerable(int f) => f >= invulnFrom && f <= invulnTo;
+        public bool Invulnerable(int f) => f >= invulnFrom && f <= invulnTo || invulnAgainFrom >= 0 && f >= invulnAgainFrom && f <= invulnAgainTo;
         public bool PassThrough(int f) => f >= noPushFrom && f <= noPushTo;
         public bool Armoured(int f) => f >= armorFrom && f <= armorTo;
     }

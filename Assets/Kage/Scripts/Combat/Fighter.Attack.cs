@@ -210,7 +210,8 @@ namespace Kage
             if (m.airborne && m.endsOnLanding && (f > 4 || _pendingLanding > 0) && Grounded) { _fxDone = true; Landed(); return; }
             if (f >= m.total)
             {
-                var link = Armed(m.then);                               // the next link of a chain (Blink Flurry); a blade link with the sword broken ends it
+                bool alone = m.thenNeedsFoe && opponent != null && (opponent.state == FState.KO || opponent.health <= 0f);
+                var link = alone ? null : Armed(m.then);                // the next link of a chain (Blink Flurry); a blade link with the sword broken ends it
                 if (link != null) { StartMove(link); return; }
                 if (!Grounded) { _airFrame = 0; _jumpDir = 0; _airAttackUsed = true; SetState(FState.Air); }
                 else SetState(FState.Idle);

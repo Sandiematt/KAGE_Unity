@@ -23,8 +23,12 @@ namespace Kage.CombatLab
         public const string Impaled = "Impaled";
         /// <summary>The brothers' practice swords knocked out of their hands (<see cref="SparHands.Drop"/>, the move of this name).</summary>
         public const string DropWeapon = "DropWeapon";
+        /// <summary>A loop: stepping away from the other. A set without it shows Walk.</summary>
+        public const string WalkBack = "WalkBack";
+        /// <summary>Akari turns her back on a downed Kage, walks away on her heels and opens her fan.</summary>
+        public const string Intro = "Intro";
         /// <summary>Clips a fighter may have that are not attacks.</summary>
-        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "BackStep", "Parry", "PowerUp", "IronGuard", KnockOutLoser, Impaled, DropWeapon };
+        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", WalkBack, Intro, "BackStep", "Parry", "PowerUp", "IronGuard", KnockOutLoser, Impaled, DropWeapon };
         /// <summary>
         /// Kage's knockout finishers (<see cref="Kage.Finishers"/>): attacks, so no set needs them. Mini-bosses get the first three, sub-bosses the
         /// others, by the weapon in his hand: the blade cut with a katana, and the punches with empty hands or where his set has no drawing.
@@ -46,6 +50,11 @@ namespace Kage.CombatLab
         public static string Base(string id) => id.IndexOf('@') is >= 0 and var at ? id[..at] : id;
         /// <summary>The stance of a clip, or null.</summary>
         public static string Stance(string id) => id.IndexOf('@') is >= 0 and var at ? id[(at + 1)..] : null;
+        /// <summary>
+        /// The stance another one is drawn over, or null: Akari's last phase stands in "demon", and what has no drawing of its own there is the one of "crimson", not the plain one
+        /// with a fan folded.
+        /// </summary>
+        public static string Under(string stance) => stance == "demon" ? "crimson" : null;
 
         public static bool IsAttack(string id) => !IsState(Base(id));
         static bool IsState(string id) => !(Array.IndexOf(Required, id) < 0 && Array.IndexOf(Later, id) < 0 && id != Kneel &&
@@ -96,7 +105,7 @@ namespace Kage.CombatLab
             foreach (var c in library.clips)
             {
                 string plain = Base(c.id);
-                if (plain is Idle or Walk or Run && !c.loop) found.Add(c.id + " must loop");
+                if (plain is Idle or Walk or Run or WalkBack && !c.loop) found.Add(c.id + " must loop");
                 if (plain is Launched or GetUp or Kneel or KnockOutLoser && c.loop) found.Add(c.id + " must not loop");
                 if (Stance(c.id) != null && (IsAttack(c.id) || !ids.ContainsKey(plain))) found.Add(c.id + " is a stance of no clip");
             }

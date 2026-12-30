@@ -96,7 +96,7 @@ namespace Kage
             var f = go.AddComponent<Fighter>();
             f.ctx = Context;
             // A fighter his sprites draw gets the skeleton without the hidden drawing on it. EquipWeapon below looks for the set, and has the parts built
-            // after all when there is none (Fighter.DrawFrom). Akari has no set and keeps hers from the start.
+            // after all when there is none (Fighter.DrawFrom).
             bool drawnBySprites = Context.SpriteFighters && SpriteRoster.SetId(def.id) != null;
             f.Setup(def, rigDef, team == 0 ? PlayerSortOrder : FoeSortOrder, deferParts: drawnBySprites);
             ArmorAura.AttachIfLegendary(f, def.armor);

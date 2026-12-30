@@ -20,7 +20,8 @@ import layers
 
 ROOT = Path(__file__).resolve().parents[2] / "Assets/Kage/Art/Sprites"
 SLOW = {"Idle", "Walk", "Run", "Block", "Stun", "HitRecoil", "Death", "Kneel",
-        "GetUp", "Launched", "Crouch", "IronGuard", "KnockOutLoser", "Impaled"}
+        "GetUp", "Launched", "Crouch", "IronGuard", "KnockOutLoser", "Impaled",
+        "akari.requiem.judgment"}      # five seconds long: at 34 drawings a second it is larger than a sheet may be
 
 
 def select(c):

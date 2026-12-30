@@ -71,6 +71,7 @@ namespace Kage
 
         public override bool Handle(MenuCommand cmd)
         {
+            if (Unlocking) { unlock.Press(); return true; }
             if (cmd == MenuCommand.Back && CardShown)       // Esc first closes the open card, then leaves the map
             {
                 openCard = null;
@@ -92,8 +93,33 @@ namespace Kage
         {
             var v = CampaignView.Build(C.Save, id, null);
             if (v.Chapter.State == ChapterState.Locked) return;
+            if (id != builtChapter)
+            {
+                KageAudio.PlayUi("ui_map_chapter");
+                if (unlock != null) unlock.End();
+                change = MapChange.Leave(Root, change, IsSakura(builtChapter), IsSakura(id));
+            }
             C.SelectStage(v.Card.StageId);
             Nav.SetFocus("chapter:" + id);
+        }
+
+        // Act II opening before the player's eyes, once in a save, and the change between it and the other chapters after that
+        ActTwoCeremony unlock;
+        MapChange change;
+
+        /// <summary>The unlock has the player's input: whatever he presses skips it.</summary>
+        public bool Unlocking { get { return unlock != null && unlock.HoldsInput; } }
+
+        /// <summary>The map is built: Act II is unlocked over it, or the map that was here before goes.</summary>
+        void Arrive()
+        {
+            bool goes = change != null && change.Waiting;
+            if (C.TakeActTwoUnlock())
+            {
+                unlock = ActTwoCeremony.Play(Root, goes ? (RectTransform)change.transform : null, Backdrop, () => Group.alpha <= 0f || (flow.Wipe != null && flow.Wipe.Holding));
+                change = null;
+            }
+            else if (goes) change.Arrive(Root);
         }
 
         /// <summary>Everything the map shows of the save, but for which stage is selected.</summary>
@@ -184,6 +210,7 @@ namespace Kage
 
             // Act II: a few petals drift over the panels too, faint, and never take a click
             if (sakura) SakuraFront(Root);
+            Arrive();
         }
 
         void Keys(CampaignView view)
@@ -236,8 +263,8 @@ namespace Kage
         public static readonly Color PetalLight = Ui.Hex("#ffd9e3"), PetalDeep = Ui.Hex("#ef8aa9");
 
         /// <summary>
-        /// The Act II backdrop: the same layout as <see cref="Backdrop"/> (sky, moon over the right, the hill line), in cherry-blossom pink,
-        /// with petals falling behind the panels and a soft shade under the top bar so its gold and bone text still reads.
+        /// The Act II backdrop: the dusk-rose sky, moon, hills, torii and village of <see cref="SakuraArt.Backdrop"/>, with cherry petals falling
+        /// behind the panels.
         /// </summary>
         static void SakuraBackdrop(Transform p)
         {
@@ -568,7 +595,12 @@ namespace Kage
         {
             var card = view.Card;
             float x = 1120, y = 124, w = 440;
-            float cardH = withBoss ? 425f : 736f;
+            // an act boss's title card stands under this one: as wide, in its picture's own shape, and this card takes the rest of the column
+            var art = withBoss ? Ui.Tex("reveal_" + card.BossArt) : null;
+            float mat = withBoss && BareTitleArt(card.BossArt) ? 6f : 0f;
+            float artH = withBoss ? Mathf.Round((w - 2 * mat) * art.height / art.width) : 0f;
+            float revealH = artH + 2 * mat;
+            float cardH = withBoss ? CardH - 18 - revealH : CardH;
             var rt = Ui.Node(cardColumn, "StageCard", x, y, w, cardH);
             if (enterCard) UiFx.In(rt, UiAnims.WRise(.45f));
             Ui.Box(rt, 0, 0, w, cardH, Ui.PanelA(0.985f));      // nearly solid: the backdrop's sun showed through behind the text
@@ -622,12 +654,41 @@ namespace Kage
             if (withBoss)
             {
                 float ry = 124 + cardH + 18;
-                var reveal = Ui.Node(cardColumn, "BossReveal", x, ry, 440, 293);
-                Ui.Pic(reveal, "reveal_" + card.BossArt, 0, 0, 440, 293);
-                var sheen = ButtonSheen.Add(reveal, 440, 293);
-                Ui.Frame(reveal, 0, 0, 440, 293, 1.5f, Ui.Gold);
-                if (enterCard) { UiRevealUp.On(reveal, 293); sheen.PlayAfter(1.2f, 1.4f); }
+                var reveal = Ui.Node(cardColumn, "BossReveal", x, ry, w, revealH);
+                if (mat > 0f) Ui.Box(reveal, 0, 0, w, revealH, Ui.Hex("#14060c"));
+                Ui.Pic(reveal, "reveal_" + card.BossArt, mat, mat, w - 2 * mat, artH);
+                if (mat > 0f) TitleFrame(reveal, w, revealH, mat, Ui.Hex("#f0719f"));
+                var sheen = ButtonSheen.Add(reveal, w, revealH);
+                Ui.Frame(reveal, 0, 0, w, revealH, 1.5f, Ui.Gold);
+                if (enterCard) { UiRevealUp.On(reveal, revealH); sheen.PlayAfter(1.2f, 1.4f); }
             }
+        }
+
+        /// <summary>Raikon's title card has its frame painted into it; Akari's picture runs to its own edges, so the screen draws one round it.</summary>
+        static bool BareTitleArt(string boss) { return boss == "akari"; }
+
+        /// <summary>
+        /// The frame of a title card, after the one painted into Raikon's, on a mat so that none of the picture is lost under it: a fine line
+        /// round the picture, a fretted knot in each corner and a small jewel in the middle of the top.
+        /// </summary>
+        static void TitleFrame(Transform p, float w, float h, float mat, Color line)
+        {
+            Ui.Frame(p, mat - 1.5f, mat - 1.5f, w - 2 * mat + 3, h - 2 * mat + 3, 1.5f, line);
+            for (int i = 0; i < 4; i++)
+            {
+                bool right = i % 2 == 1, bottom = i >= 2;
+                // one knot, drawn for the top left and mirrored into the others
+                var k = Ui.Node(p, "Knot", right ? w - mat : mat, bottom ? h - mat : mat, 0, 0);
+                k.localScale = new Vector3(right ? -1f : 1f, bottom ? -1f : 1f, 1f);
+                Ui.Frame(k, -4, -4, 9, 9, 1.5f, line);
+                Ui.Diamond(k, 0.5f, 0.5f, 2.5f, line, line, 0);
+                Ui.Box(k, 5, 3, 7, 1.5f, line); Ui.Box(k, 10.5f, -1, 1.5f, 4, line);
+                Ui.Box(k, 3, 5, 1.5f, 7, line); Ui.Box(k, -1, 10.5f, 4, 1.5f, line);
+            }
+            float cx = w / 2f, cy = mat - 0.75f;
+            Ui.Diamond(p, cx, cy, 7, line, line, 0);
+            Ui.Diamond(p, cx - 11, cy, 3.5f, line, line, 0);
+            Ui.Diamond(p, cx + 11, cy, 3.5f, line, line, 0);
         }
 
         // ---------------- coming soon boss record (SAN-161) ----------------

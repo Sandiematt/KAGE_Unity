@@ -817,7 +817,7 @@ def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angl
         cuff.z -= drop*1000
     update()
     draw = angle is not None
-    costume.aim, costume.clip = angle or 0, spec
+    costume.aim, costume.clip, costume.exposure = angle or 0, spec, exposure
     costume.weapon_yaw = eased(spec,spec.get('weapon_yaw',0),frame) if weapon_yaw is None else weapon_yaw
     for held in costume.held:
         main = held is costume.held[0]
@@ -932,7 +932,7 @@ for key in wanted:
     snaps = {k for s in strikes for k in (s-1,s)} if who.get('snap') else ()
     # Loops run one unseen cycle first so the cloth meets itself at the seam.
     if swings:
-        stride = Vector()
+        stride, ground_by = Vector(), 0
         steps = [(f,Vector()) for f in ([first]*WARMUP+(span+span[-2:0:-1])*3+[first])]
     elif loop:
         ends = []
@@ -941,6 +941,8 @@ for key in wanted:
         stride = Matrix.Rotation(math.radians(turned(spec,first)),3,'Z') @ (ends[1]-ends[0])
         stride.z = 0
         stride *= len(span)/max(1,len(span)-1)
+        # How far the ground goes by in one cycle, whichever way he walks: the game counts his steps by it.
+        ground_by = abs(stride.y)*UNIT if contract.base(key)=='WalkBack' else -stride.y*UNIT
         steps = [(f,Vector()) for f in span]+[(f,stride) for f in span]
     else:
         # A splice holds its first pose before it starts, so the cloth has come to rest in it.
@@ -984,7 +986,7 @@ for key in wanted:
         samples[i:j+1] = [start+(source_at[j]-start)*k/(j-i) for k in range(j-i+1)]
         cloth_time = curve(samples)
     aims, off_aims = (curve(b, b[0] if loop else None) if b else lambda u: 0 for b in (blade,off_blade))
-    pace = paces(key,count,-stride.y*UNIT if loop else 0)
+    pace = paces(key,count,ground_by if loop else 0)
     if key in APPROVED:
         assert APPROVED[key]['frameCount']==count, (key,'has other exposures than the approved clip')
         begins = APPROVED[key].get('starts')
@@ -1029,8 +1031,10 @@ for key in wanted:
             own = (come_in.index(n)+1)/(len(come_in)+.5)
             own = own*own*(3-2*own)
             mark = (*mark,'enter',round(own,3))
-        if mark not in seen:
-            seen[mark] = len(images)
+        # Even a held pose can lose a ring or gain a mask between exposures.
+        drawing = mark, tuple(spec[field][k] for field in who.get('switches',()) if isinstance(spec.get(field),list))
+        if drawing not in seen:
+            seen[drawing] = len(images)
             low_rule, high_rule = ground[k], ground[to]
             aim, off_aim = aims(k+t), off_aims(k+t)
             if 'settle' in mark:
@@ -1085,10 +1089,10 @@ for key in wanted:
                 s.render.filepath = str(out/'portrait.png')
                 bpy.ops.render.render(write_still=True)
                 widen(canvas)
-        drawings.append(seen[mark])
+        drawings.append(seen[drawing])
         # How far the source carried the hips by this drawing. The strip stays centred on them, so the game
         # moves the fighter by it to keep the planted foot still.
-        root = images[seen[mark]]['root']
+        root = images[seen[drawing]]['root']
         if 'settle' in mark or 'enter' in mark:
             # The stance is blended in at its own place. The fighter is carried by the clip's hips alone.
             root = hips_forward(spec,donor,a if 'settle' in mark else f)
@@ -1121,7 +1125,7 @@ for key in wanted:
                  activeStartFrame=strikes[0] if strikes else -1,
                  activeEndFrame=min(count-1,strikes[-1]+1) if strikes else -1,
                  cancelFrame=spec.get('cancel',count),drawings=drawings,images=images,
-                 travel=[round(r-carried[0],4) for r in carried],moves=list(spec.get('moves',())),stride=round(-stride.y*UNIT,4) if loop else 0,
+                 travel=[round(r-carried[0],4) for r in carried],moves=list(spec.get('moves',())),stride=round(ground_by,4) if loop else 0,
                  frames=exposures)
     if pace:
         entry['starts'] = starts

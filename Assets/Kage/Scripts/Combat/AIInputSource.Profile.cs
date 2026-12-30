@@ -711,7 +711,7 @@ namespace Kage
             var from = _chainFrom;
             _chainFrom = null;
             if (from.chain == null || from.chain.Length == 0 || opp.state is FState.Down or FState.KO or FState.Thrown) return false;
-            bool whiff = !LegacyReplay && BossTuning.Current.whiffOpenings && !_chainConnected;
+            bool whiff = !LegacyReplay && BossTuning.Current.whiffOpenings && !_chainConnected && !from.landsLater;
             if (whiff)
             {
                 // Also hold the opening when the roll fails or no follow-up is ready.

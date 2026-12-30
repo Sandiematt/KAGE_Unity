@@ -26,7 +26,7 @@ namespace Kage
         public void Attach(FighterRig rig, string weaponId)
         {
             rig.ClearFamilyParts();                  // idempotent: never add the parts twice
-            // a painted rig draws its own weapons in its painting (Akari's war fans, AkariFans): nothing to add on the bones
+            // a painted rig draws its own weapons in its painting (Akari, AkariFans): nothing to add on the bones
             if (rig.def.createPainting != null) return;
             rig.SetBaseSwordHidden(true);
             var d = rig.def;

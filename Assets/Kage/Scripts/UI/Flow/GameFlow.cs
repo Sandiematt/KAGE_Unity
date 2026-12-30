@@ -827,6 +827,13 @@ namespace Kage
             if (loading && !download.Visible) { lastMouse = Mouse.current != null ? Mouse.current.position.ReadValue() : lastMouse; return; }
             commands.Clear();
             input.Poll(commands, InFight, Controller.Screen == FlowScreen.Stage && Controller.Paused);
+            // Act II is being unlocked on the map: any press belongs to that
+            if (Controller.Screen == FlowScreen.Campaign && ((CampaignScreen)panels[FlowScreen.Campaign]).Unlocking)
+            {
+                if (ActTwoCeremony.AnyPress()) panels[FlowScreen.Campaign].Handle(MenuCommand.Submit);
+                if (Mouse.current != null) lastMouse = Mouse.current.position.ReadValue();
+                return;
+            }
             foreach (var cmd in commands) Send(cmd);
             Pointer();
             stageHud.Tick();

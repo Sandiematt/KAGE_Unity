@@ -112,6 +112,46 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void The_brothers_spar_has_no_loadout_and_begins_at_once_from_the_map_and_from_the_title()
+        {
+            var f = NewFlow();
+            foreach (var st in GameRules.Stages)
+            {
+                GameRules.MarkStageCleared(f.Save, st.Id);
+                if (st.Id == "act1.boss") break;
+            }
+            f.OpenCampaign();
+            f.SelectStage("interlude.spar");
+            Assert.IsTrue(f.BeginLoadout());
+            Assert.AreEqual(FlowScreen.Stage, f.Screen);
+            Assert.AreEqual("interlude.spar", f.StageId);
+            int attempt = f.Attempt;
+
+            f.Pause();
+            f.Retry();
+            Assert.AreEqual(FlowScreen.Stage, f.Screen);
+            Assert.AreEqual(attempt + 1, f.Attempt);
+            f.Pause();
+            f.QuitToMap();
+            Assert.AreEqual(FlowScreen.Campaign, f.Screen);
+            Assert.AreEqual("interlude.spar", f.SelectedStage);
+            Assert.IsNull(f.StageId);
+            Assert.IsFalse(GameRules.IsStageComplete(f.Save, "interlude.spar"));
+
+            f.Back();
+            Assert.IsTrue(f.Continue());
+            Assert.AreEqual(FlowScreen.Stage, f.Screen, "the title's Play goes straight in as well");
+            f.FinishStage(new FightResult { win = true, hpLeft = 0, time = 70 });
+            Assert.AreEqual(FlowScreen.Results, f.Screen);
+            f.RetryFromResults();
+            Assert.AreEqual(FlowScreen.Stage, f.Screen);
+            f.FinishStage(new FightResult { win = true, hpLeft = 0.5, time = 70 });
+            f.ContinueFromResults();
+            Assert.AreEqual(FlowScreen.Campaign, f.Screen);
+            Assert.IsTrue(GameRules.IsStageComplete(f.Save, "interlude.spar"));
+        }
+
+        [Test]
         public void Continue_goes_straight_to_the_loadout_of_the_next_stage()
         {
             var f = NewFlow();

@@ -28,33 +28,12 @@ namespace KageEditor
             lib.hannyaMask = Read(Mask);
             lib.haloCrown = Read(Halo);
             lib.maskInk = Lacquer(Mask + ".mat", AssetDatabase.LoadAssetAtPath<Texture2D>(Mask + ".png"), false);
-            lib.wheel = Read(Wheel);
-            lib.oniFangs = Read(Fx + "OniFangs");
-            lib.bloodSunEye = Read(Fx + "BloodSun");
-            lib.lotusBloom = Read(Fx + "LotusBloom");
-            lib.tornadoFunnel = Read(Tornado);
-            lib.slashArc = Read(Fx + "SlashArc");
-            lib.spikePillar = Read(Fx + "SpikePillar");
-            lib.fanDart = Read(Fx + "FanDart");
-            lib.petalShard = Read(Petal);
             var ink = AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "Weapon/CrimsonBlossom.png");
             lib.nearFan = Lacquer(Fan + ".mat", ink, false);
             lib.farFan = Lacquer(Fan + "_Far.mat", ink, true);
             var tessen = AssetDatabase.LoadAssetAtPath<Texture2D>(Closed + ".png");
             lib.nearClosed = Lacquer(Closed + ".mat", tessen, false);
             lib.farClosed = Lacquer(Closed + "_Far.mat", tessen, true);
-            var wheel = new Material(Resources.Load<Shader>("Kage/KageAkariVfxMesh3D"));
-            wheel.SetTexture("_NoiseTex", AssetDatabase.LoadAssetAtPath<Texture2D>(
-                "Assets/Kage/Art/Akari/AttackFx/resources/T_NoiseTile02.png"));
-            wheel.SetTextureScale("_NoiseTex", new Vector2(2, 2));
-            wheel.SetVector("_ScrollSpeed", new Vector4(.31f, -.17f, 0, 0));
-            lib.wheelInk = Save(wheel, Wheel + ".mat");
-            // Preserve each emitted petal's authored colour. The mesh supplies its light bands.
-            var petal = new Material(lib.wheelInk);
-            petal.SetColor("_PhaseDark", new Color(.55f, .35f, .5f));
-            petal.SetColor("_PhaseBase", new Color(.95f, .9f, .96f));
-            petal.SetColor("_PhaseHigh", Color.white);
-            lib.petalInk = Save(petal, Petal + ".mat");
             EditorUtility.SetDirty(lib);
             AssetDatabase.SaveAssetIfDirty(lib);
         }

@@ -1,0 +1,379 @@
+{
+  "id": "VFX_Akari_JadeDart",
+  "name": "Jade Dart",
+  "category": "hit",
+  "element": "poison",
+  "duration": 0.68,
+  "loop": false,
+  "attach": "impact",
+  "peak": 0.03333333333333333,
+  "impact": 0,
+  "light": [
+    1,
+    0.85,
+    0.6
+  ],
+  "seed": 1729,
+  "layers": [
+    {
+      "name": "Splash 1",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariJade01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 9,
+      "delay": 0,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        -0.26181818181818184,
+        -0.20363636363636364,
+        0
+      ],
+      "flipbook": {
+        "x": 6,
+        "y": 3,
+        "frame_length": 1,
+        "start": 0,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        1.4545454545454546,
+        1.4545454545454546,
+        1
+      ],
+      "scale_end": [
+        1.4545454545454546,
+        1.4545454545454546,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Splash 2",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariJade01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 27,
+      "delay": 9,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        -0.26181818181818184,
+        -0.20363636363636364,
+        0
+      ],
+      "flipbook": {
+        "x": 6,
+        "y": 3,
+        "frame_length": 3,
+        "start": 9,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        1.4545454545454546,
+        1.4545454545454546,
+        1
+      ],
+      "scale_end": [
+        1.4545454545454546,
+        1.4545454545454546,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "The dart 1",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariSakura01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "count": 1,
+      "life": [
+        29,
+        34
+      ],
+      "delay": 2,
+      "blend": "Blend",
+      "billboard": "RotatedBillboard",
+      "rotation": [
+        0,
+        0,
+        [
+          -180,
+          180
+        ]
+      ],
+      "spin": [
+        0,
+        0,
+        [
+          -7,
+          7
+        ]
+      ],
+      "size": [
+        0.15,
+        0.19
+      ],
+      "size_end": [
+        0.07,
+        0.1
+      ],
+      "easing": "EaseInQuintic",
+      "interval": 0.2,
+      "spawn": {
+        "shape": "Sphere",
+        "radius": [
+          0,
+          0.01
+        ],
+        "rotate": false
+      },
+      "travel": {
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          [
+            -0.35,
+            -0.25
+          ],
+          [
+            0.41000000000000003,
+            0.51
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "easing": "EaseOutQuartic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.0022,
+            0
+          ]
+        }
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "position": [
+        -0.15,
+        0.23,
+        0
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "The dart 2",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariSakura01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "count": 1,
+      "life": [
+        32,
+        37
+      ],
+      "delay": 3,
+      "blend": "Blend",
+      "billboard": "RotatedBillboard",
+      "rotation": [
+        0,
+        0,
+        [
+          -180,
+          180
+        ]
+      ],
+      "spin": [
+        0,
+        0,
+        [
+          -7,
+          7
+        ]
+      ],
+      "size": [
+        0.15,
+        0.19
+      ],
+      "size_end": [
+        0.07,
+        0.1
+      ],
+      "easing": "EaseInQuintic",
+      "interval": 0.2,
+      "spawn": {
+        "shape": "Sphere",
+        "radius": [
+          0,
+          0.01
+        ],
+        "rotate": false
+      },
+      "travel": {
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          [
+            0.15000000000000002,
+            0.25
+          ],
+          [
+            0.25,
+            0.35
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "easing": "EaseOutQuartic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.0022,
+            0
+          ]
+        }
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "position": [
+        0.1,
+        0.15,
+        0
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Point",
+      "renderer": "None",
+      "life": 4,
+      "delay": 0,
+      "rotation": [
+        0,
+        0,
+        10
+      ],
+      "children": [
+        {
+          "name": "Long arm",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Spark01.png",
+          "color": [
+            230,
+            255,
+            244,
+            255
+          ],
+          "life": 4,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale_start": [
+            0.24,
+            1.0,
+            1
+          ],
+          "scale_curve": [
+            [
+              0,
+              0.5
+            ],
+            [
+              28,
+              1
+            ],
+            [
+              100,
+              0.1
+            ]
+          ],
+          "fade_in": 0,
+          "fade_out": 1,
+          "emissive": 1.3,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+        },
+        {
+          "name": "Short arm",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Spark01.png",
+          "color": [
+            230,
+            255,
+            244,
+            255
+          ],
+          "life": 4,
+          "rotation": [
+            0,
+            0,
+            90
+          ],
+          "scale_start": [
+            0.20800000000000002,
+            0.6400000000000001,
+            1
+          ],
+          "scale_curve": [
+            [
+              0,
+              0.5
+            ],
+            [
+              28,
+              1
+            ],
+            [
+              100,
+              0.1
+            ]
+          ],
+          "fade_in": 0,
+          "fade_out": 1,
+          "emissive": 1.3,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    }
+  ],
+  "design": "Jade splashes back out along the way the petal came, five drops with long tails, and a small jade flower opens on the wound and folds shut.",
+  "delivery": {
+    "kind": "targeted"
+  }
+}

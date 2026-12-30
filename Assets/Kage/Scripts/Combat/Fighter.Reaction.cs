@@ -141,7 +141,7 @@ namespace Kage
         int MatchRecovery(in HitInfo info, int frames)
         {
             var a = info.attacker;
-            if (!FairT.adjustStunForSpeed || info.origin != HitOrigin.Melee || a == null ||
+            if (info.w is { trueStun: true } || !FairT.adjustStunForSpeed || info.origin != HitOrigin.Melee || a == null ||
                 !a.IsAttacking || a.move.id != info.moveId || a._moveRateNow <= 0f || a._moveRateNow == 1f) return frames;
             int authored = a.move.total - a.moveFrame;
             int remaining = Mathf.CeilToInt((a.move.total - a.MoveTime) / a._moveRateNow);
@@ -232,7 +232,15 @@ namespace Kage
             NoteHitTaken();                         // the run of blows taken (Afterimage Feint, Fighter.Ascendant.cs)
             if (resists) { rig.Squash(0.03f); TryEscapeAbility(info); return HitResult.Hit; }
 
-            if (state == FState.Launched || !Grounded || w.launch || w.knockdown) Launch(info);
+            if (w.keepsFeet && state != FState.Launched && !Grounded)
+            {
+                // out of the air and onto his feet: he drops, and is free again a moment after he has landed
+                SetState(FState.Hitstun);
+                _hurt = _hurtBody;
+                _stun = Mathf.Max(w.stun, 1);
+                rb.linearVelocity = new Vector2(info.kb.x, -DropSpeed);
+            }
+            else if (state == FState.Launched || !Grounded || w.launch || w.knockdown) Launch(info);
             else
             {
                 TurnToBlow(info, true);               // a blow from behind: reel facing the blade, not into it (Fighter.Facing.cs)
@@ -248,6 +256,9 @@ namespace Kage
             }
             return HitResult.Hit;
         }
+
+        /// <summary>Metres a second he comes down with out of a jump that a <see cref="HitWindow.keepsFeet"/> blow has ended.</summary>
+        const float DropSpeed = 9f;
 
         void Launch(HitInfo info)
         {
@@ -332,6 +343,7 @@ namespace Kage
         /// </summary>
         void KnockOutAs(HitInfo info, bool pinned)
         {
+            if (yields) { GoDown(info); return; }
             SetState(FState.KO);
             controlEnabled = false;
             Vector2 impulse = pinned ? Vector2.zero : new Vector2(info.kb.x * 1.2f + Mathf.Sign(info.kb.x) * 1.8f, Mathf.Clamp(info.kb.y, 3.0f, 6f));
@@ -355,6 +367,33 @@ namespace Kage
             if (Has(CharacterFlags.AshDissolve)) AshDissolve.Begin(this);         // a Hollow goes to violet ash (SAN-159): the rig fades, motes lift off it
             ctx?.Events.Publish(CombatEvent.KnockedOut(ctx.Clock.Frame, info.attacker, this, info.moveId, info.contact, impulse));
             onKO?.Invoke(this);
+        }
+
+        /// <summary>
+        /// Beaten, in the brothers' spar (<see cref="yields"/>): he is put off his feet as by a blow that knocks down, and with no health left he
+        /// does not get up again. No knock-out: no K.O., no burst, no event.
+        /// </summary>
+        void GoDown(HitInfo info)
+        {
+            controlEnabled = false;
+            if (state is FState.Launched or FState.Down) return;      // on his way, or there already
+            if (_victim != null) ReleaseVictim(false);
+            float away = info.kb.x != 0f ? Mathf.Sign(info.kb.x) : -facing;
+            info.w.knockdown = true;
+            info.kb = new Vector2(away * 2.4f, 2.6f);
+            _juggle = 0;
+            Launch(info);
+            if (!PresentsCombat) return;
+            GameFeel.SlowMo(0.4f, 0.6f);
+            GameFeel.Shake(0.25f);
+        }
+
+        /// <summary>For tooling (<see cref="StageWorld.ForceKnockOut"/>): this brother is beaten at once, as by a last blow from <paramref name="by"/>.</summary>
+        internal void Yield(Fighter by)
+        {
+            healthFloor = health = 0f;
+            GoDown(new HitInfo { attacker = by, moveId = "force", window = -1, contact = Pos + Vector2.up,
+                kb = new Vector2(by != null && by.Pos.x > Pos.x ? -1f : 1f, 0f) });
         }
 
         /// <summary>Freezes this fighter in a stagger (used by counters and the ultimate).</summary>

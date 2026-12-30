@@ -1,0 +1,812 @@
+fileFormatVersion: 2
+guid: 1d6e6236bfcef214d9c7e6e3d3b07ab8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Jump@demon_00
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 1548
+        width: 294
+        height: 338
+      alignment: 9
+      pivot: {x: 0.670068, y: 0.010207101}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b358664145009104892f5cf314e34ff4
+      internalID: 1976024842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_01
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 2574
+        width: 274
+        height: 328
+      alignment: 9
+      pivot: {x: 0.6514599, y: 0.0044207317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d329a3e242a4ca94a854a65370a99d43
+      internalID: -2102063120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3230
+        width: 258
+        height: 298
+      alignment: 9
+      pivot: {x: 0.622093, y: 0.0048657716}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d27d54a1bf643a489f5c98e87273027
+      internalID: 1710887284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_03
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 3230
+        width: 272
+        height: 280
+      alignment: 9
+      pivot: {x: 0.6231618, y: 0.031964287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6669f2e4f056785438483484721ec06f
+      internalID: -201688847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_04
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 3230
+        width: 274
+        height: 296
+      alignment: 9
+      pivot: {x: 0.620438, y: 0.04712838}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cd8190d4581ba84186cc0308bc18024
+      internalID: -637374426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2906
+        width: 274
+        height: 320
+      alignment: 9
+      pivot: {x: 0.63503647, y: 0.06078125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87680bb55335e51488aa8df6c2395cd5
+      internalID: 692308449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_06
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1894
+        width: 276
+        height: 336
+      alignment: 9
+      pivot: {x: 0.6576087, y: 0.051934525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d1a679f568622b4d9f855f818e192d8
+      internalID: -900981739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_07
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 1178
+        width: 276
+        height: 356
+      alignment: 9
+      pivot: {x: 0.69384056, y: 0.043398876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c377aa392c6a319478d4072027a67fd9
+      internalID: 1048176591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 800
+        width: 266
+        height: 374
+      alignment: 9
+      pivot: {x: 0.7105263, y: 0.019919787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f47a8ce4365d70a438c58b29b593a6cf
+      internalID: -1198726564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_09
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 410
+        width: 266
+        height: 384
+      alignment: 9
+      pivot: {x: 0.7067669, y: -0.00013020834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34dc71160f80a9f4ba49b8b6d392de30
+      internalID: 2058775101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1178
+        width: 274
+        height: 366
+      alignment: 9
+      pivot: {x: 0.70620435, y: -0.023360657}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ed2df8ada3e7264fad6217a005523dd
+      internalID: 781274178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1548
+        width: 278
+        height: 342
+      alignment: 9
+      pivot: {x: 0.69244605, y: -0.12002924}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe889400d9075db4ebfaa4aeadf3a924
+      internalID: 240880482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_12
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 2906
+        width: 284
+        height: 316
+      alignment: 9
+      pivot: {x: 0.6919014, y: -0.18053797}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 499ef47907fa3804483c28a8012f53be
+      internalID: 1426649456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_13
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 2574
+        width: 288
+        height: 324
+      alignment: 9
+      pivot: {x: 0.6875, y: -0.13441359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfae68d277c34e84f9d79c2dcffdff20
+      internalID: -1154157641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_14
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 800
+        width: 282
+        height: 366
+      alignment: 9
+      pivot: {x: 0.67375886, y: -0.04931694}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9cbba95ef85f4148aba3e514b34b98e
+      internalID: 886858692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_15
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 800
+        width: 286
+        height: 372
+      alignment: 9
+      pivot: {x: 0.67657346, y: -0.020295698}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60230503d263e5b45b33b6eaa6a4545b
+      internalID: -1484207904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_16
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 410
+        width: 286
+        height: 382
+      alignment: 9
+      pivot: {x: 0.6748252, y: 0.005104712}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c6885280884ce14a8e2d35de4ddd1df
+      internalID: 1039071606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 284
+        height: 404
+      alignment: 9
+      pivot: {x: 0.6672535, y: 0.030816833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaf0c3e3b3a91624d96c7d4e8dbd65c1
+      internalID: 38573600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_18
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 2
+        width: 294
+        height: 398
+      alignment: 9
+      pivot: {x: 0.6785714, y: 0.03379397}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5acd297229e0344b8ebc02214918e37
+      internalID: 954878462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 410
+        width: 292
+        height: 386
+      alignment: 9
+      pivot: {x: 0.6729452, y: 0.036139898}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36f1922aa0d001c45879800c86b28884
+      internalID: -1131921580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_20
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1178
+        width: 294
+        height: 362
+      alignment: 9
+      pivot: {x: 0.67517006, y: 0.03024862}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23248f78a38854146a6f3db51fc48867
+      internalID: 636422831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_21
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 2236
+        width: 298
+        height: 328
+      alignment: 9
+      pivot: {x: 0.6862416, y: 0.016615855}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efbd043e01bddd248a40440f32fdb88d
+      internalID: -1004501763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_22
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 2906
+        width: 282
+        height: 318
+      alignment: 9
+      pivot: {x: 0.7039007, y: 0.0077044023}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95b09baef724bbc46950998b5954e1f1
+      internalID: 725698241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2574
+        width: 278
+        height: 328
+      alignment: 9
+      pivot: {x: 0.6978417, y: 0.005945122}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab592dfd3860412478f01c4d112798ae
+      internalID: 166407907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2236
+        width: 276
+        height: 334
+      alignment: 9
+      pivot: {x: 0.7083333, y: 0.0088323355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 114297610084a984fa27b752038a27d2
+      internalID: -1286820690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_25
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 2236
+        width: 276
+        height: 334
+      alignment: 9
+      pivot: {x: 0.7192029, y: 0.0058383234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d0e27ec5d84a064d9f25d5a9b6d5c43
+      internalID: 685209030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1894
+        width: 274
+        height: 338
+      alignment: 9
+      pivot: {x: 0.73540145, y: 0.010207101}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 707dd6c8812f39a47b837a16862c3aed
+      internalID: -2133557768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_27
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 1548
+        width: 284
+        height: 338
+      alignment: 9
+      pivot: {x: 0.7112676, y: 0.00872781}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 268329999cb189d4bb5386d8bc97f959
+      internalID: 616046967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@demon_28
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 1894
+        width: 300
+        height: 334
+      alignment: 9
+      pivot: {x: 0.67333335, y: 0.0088323355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f65aab746b6d524ca1b5ac5791685ff
+      internalID: -1894685438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3c767929d3587b344923e72612d8a47b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Jump@demon_00: 1976024842
+      Jump@demon_01: -2102063120
+      Jump@demon_02: 1710887284
+      Jump@demon_03: -201688847
+      Jump@demon_04: -637374426
+      Jump@demon_05: 692308449
+      Jump@demon_06: -900981739
+      Jump@demon_07: 1048176591
+      Jump@demon_08: -1198726564
+      Jump@demon_09: 2058775101
+      Jump@demon_10: 781274178
+      Jump@demon_11: 240880482
+      Jump@demon_12: 1426649456
+      Jump@demon_13: -1154157641
+      Jump@demon_14: 886858692
+      Jump@demon_15: -1484207904
+      Jump@demon_16: 1039071606
+      Jump@demon_17: 38573600
+      Jump@demon_18: 954878462
+      Jump@demon_19: -1131921580
+      Jump@demon_20: 636422831
+      Jump@demon_21: -1004501763
+      Jump@demon_22: 725698241
+      Jump@demon_23: 166407907
+      Jump@demon_24: -1286820690
+      Jump@demon_25: 685209030
+      Jump@demon_26: -2133557768
+      Jump@demon_27: 616046967
+      Jump@demon_28: -1894685438
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

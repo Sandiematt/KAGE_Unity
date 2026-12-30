@@ -478,9 +478,15 @@ The motion pass keeps the combat pose for the next state and restores it on the 
 
 The owner's order of 2026-12-29 for the Interlude: "at midway the weapon should go down and both do martial arts combat with hand and legs only".
 
-1. **Bokken.** As before (`BokkenMoves`). Nobody falls under 56 % health in this half (`FightSession.SwordsFloor`), so the second one is always fought.
-2. **The swords go down** (`SparHands.Drop`, 54 frames, nothing can touch either). When either brother is at 66 % (`SwordsDownAt`) or half the clock has run, and both stand on their feet, they close in, cross blades, and on frame 12 both bokken spring out of their hands. `DroppedBokken` turns them over in the air and leaves them lying in the yard. The clock stands still meanwhile.
-3. **Hands and legs** (`Fighter.HandsOnly`, `SparHands`). At least 30 seconds of it (`HandsSeconds`). Takashi stops it at 30 % health or at the end of the clock, as he always did, and nobody wins.
+1. **Bokken.** As before (`BokkenMoves`). Nobody falls under 45 % health in this half (`FightSession.SwordsFloor`), so the second one is always fought.
+2. **The swords go down** (`SparHands.Drop`, 54 frames, nothing can touch either). When either brother is at 55 % (`SwordsDownAt`) and both stand on their feet, they close in, cross blades, and on frame 12 both bokken spring out of their hands. `DroppedBokken` turns them over in the air and leaves them lying in the yard.
+3. **Hands and legs** (`Fighter.HandsOnly`, `SparHands`). Until one brother's health bar is empty (the owner, 2026-12-30: "prolong that fight more, until both of their health is over"). There is no clock and no early stop (the JS game's 45 s and 30 % are not used, `GameRules.Spar.cs`).
+
+**The end.** The one with nothing left is not knocked out: he is put off his feet as by a blow that knocks down and stays on the ground (`Fighter.yields`), with no K.O., no finisher and nobody booked as the winner. Takashi calls them in, the stage is cleared whichever of the two is down, and it pays nothing. Both at once is the same call.
+
+**Staying power.** So that neither half is over at once, each brother has half again his JS health (`young_kage` and `young_rem` in `Tuning/health.json`): 168 for Kage, 194 for Rem. A brother who never loses his guard or only stands off can make it last as long as he likes; pause has Retry and Quit to map.
+
+**No loadout.** Choosing the spar (on the map, or the title's Play and Continue card) begins the fight under the ink at once: the brothers have the bokken whatever Kage owns (`FlowController`).
 
 | Press | Kage | Rem |
 | --- | --- | --- |

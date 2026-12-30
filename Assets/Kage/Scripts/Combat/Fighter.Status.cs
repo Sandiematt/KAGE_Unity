@@ -17,65 +17,16 @@ namespace Kage
     /// Status effects a fighter can carry (ADR-0013; Akari's fight, docs/akari-fans-combat.md). They are off until a move puts them on, so no
     /// other fight changes.
     /// <list type="bullet">
-    /// <item><b>Poison</b> (<see cref="Poison"/>): a timer that only ever refreshes to the longer of the two (the JS max(current, new)); every
-    /// <see cref="PoisonTickFrames"/> it takes <see cref="PoisonPerTick"/> health and it never takes the last point (it stops at 1).</item>
     /// <item><b>The lotus bind</b> (<see cref="TryBind"/>): a ground-only restraint. The fighter's move is cancelled, it stands in hit-stun with no
     /// sideways motion and no control, and no blow but the binder's own finisher (laid after the release) can touch it. Full Rage breaks it:
     /// Special (X) while bound spends the whole meter, releases the fighter and staggers and pushes the binder. A binder that falls, or a bind
     /// that outlives its time, releases it; <see cref="ReleaseBind"/> tells the binder how it ended.</item>
+    /// <item><b>The cage</b> (<see cref="Cage"/>): two walls of his own, a few steps apart, and nothing else. Everything he can do he can do in it. Whoever shut him in lets him out
+    /// (<see cref="Uncage"/>).</item>
     /// </list>
     /// </summary>
     public partial class Fighter
     {
-        // ---------------------------------------------------------------- poison
-        /// <summary>Poison ticks every 0.25 s (15 frames), as the JS boundary.</summary>
-        public const int PoisonTickFrames = 15;
-
-        /// <summary>Frames of poison left (0 = none).</summary>
-        public int PoisonLeft { get; private set; }
-        /// <summary>Health each tick takes while poisoned.</summary>
-        public float PoisonPerTick { get; private set; }
-        /// <summary>The fighter whose dart, trap or mist poisoned this one (null when none).</summary>
-        public Fighter PoisonedBy { get; private set; }
-        int _poisonClock;
-
-        /// <summary>The cue a poison tick plays at the chest (registered by the fight that poisons: Akari's jade bubble). Null: none.</summary>
-        public static string PoisonTickCue;
-
-        /// <summary>
-        /// Poisons the fighter for at least <paramref name="frames"/> frames (refreshes to the longer of what is left and this), taking
-        /// <paramref name="perTick"/> health every <see cref="PoisonTickFrames"/>. A knocked-out fighter is not poisoned.
-        /// </summary>
-        public void Poison(int frames, float perTick, Fighter by)
-        {
-            if (state == FState.KO || frames <= 0 || perTick <= 0f) return;
-            if (PoisonLeft <= 0) _poisonClock = 0;
-            PoisonLeft = Mathf.Max(PoisonLeft, frames);
-            PoisonPerTick = Mathf.Max(PoisonLeft > frames ? PoisonPerTick : 0f, perTick);
-            PoisonedBy = by;
-        }
-
-        /// <summary>Ends any poison at once (a new round, a cleanup).</summary>
-        public void CurePoison()
-        {
-            PoisonLeft = 0;
-            _poisonClock = 0;
-            PoisonedBy = null;
-        }
-
-        void PoisonTick()
-        {
-            if (PoisonLeft <= 0) return;
-            if (state == FState.KO) { CurePoison(); return; }
-            PoisonLeft--;
-            if (++_poisonClock < PoisonTickFrames) return;
-            _poisonClock = 0;
-            float floor = Mathf.Max(1f, healthFloor);
-            if (health > floor) health = Mathf.Max(floor, health - PoisonPerTick);      // never the last point (JS: stops at 1)
-            if (PoisonTickCue != null && rig != null)
-                EffectCues.Play(PoisonTickCue, rig.World(B.Chest, Vector2.zero), new CueArgs { owner = PoisonedBy, scale = 1f, follow = transform, muteSound = true });
-        }
-
         // ---------------------------------------------------------------- the lotus bind
         /// <summary>The fighter holding this one bound (null when free).</summary>
         public Fighter BoundBy { get; private set; }
@@ -163,11 +114,44 @@ namespace Kage
             }
         }
 
-        // Petal Rain shares an id with Blood Sun. Only the live fan choreography locks attacks.
-        // Derive the lock from the caster so an interruption or reset releases it on the same frame.
-        internal bool CastingPetalRain => IsAttacking && move == AkariFight.Requiem && moveFrame < AkariFight.RainOpening && health > 0f;
+        // ---------------------------------------------------------------- the cage
+        float _cageLeft, _cageRight;
 
-        internal void PushFromPetalRain(Fighter caster)
+        /// <summary>Who has shut this fighter in (null when nobody has).</summary>
+        public Fighter CagedBy { get; private set; }
+
+        /// <summary>
+        /// He can't get out of the cage he stands in: its sides are his walls (Hannya's Prison). It is no bind. He walks, guards, parries, dodges, jumps and strikes in it as anywhere, and
+        /// blows reach him. A rage art of his own takes no notice of it.
+        /// </summary>
+        public bool Caged => CagedBy != null && _art == null && state != FState.KO;
+
+        /// <summary>Shuts him in between two places on the floor, until <see cref="Uncage"/>. Whoever does it has to let him go again: when it is over, and when he who did it falls.</summary>
+        public void Cage(Fighter by, float left, float right)
+        {
+            if (by == null || state == FState.KO || right <= left) return;
+            (CagedBy, _cageLeft, _cageRight) = (by, left, right);
+        }
+
+        public void Uncage() => CagedBy = null;
+
+        /// <summary>
+        /// Whatever holds him reeling lets go after this many more frames, and every way out of it is open then: a counter of a boss's stance that is answered in his face has to leave him
+        /// the time to answer back (Sakura Reversal).
+        /// </summary>
+        internal void ReelNoLongerThan(int frames)
+        {
+            if (state == FState.Hitstun && !GuardBroken) _stun = Mathf.Min(_stun, Mathf.Max(1, frames));
+        }
+
+        /// <summary>
+        /// In Akari's Tenfold Judgment, up to her landing. Read from her move, so whatever ends it, and a new round, lets go on the same frame. While it holds, what Kage presses to strike
+        /// is discarded but for his rage art, and nothing he turns aside ends it.
+        /// </summary>
+        public bool CastingRequiem => health > 0f && AkariFight.InRequiem(this);
+
+        /// <summary>As her rings go up: he is carried back without damage and what he had pressed is forgotten.</summary>
+        internal void PushedByRequiem(Fighter caster)
         {
             _presses.Clear();
             _rageBuf = 99;
@@ -177,12 +161,11 @@ namespace Kage
             rb.linearVelocity = new Vector2(away * 4.7f, 0f);
         }
 
-        void PetalRainTick(ref FrameInput inp)
+        void RequiemTick(ref FrameInput inp)
         {
-            if (opponent == null || !opponent.CastingPetalRain) return;
-            // A press during the rain must never queue a kunai, a rage art, a riposte or a combo for the opening.
-            // Movement, evasion and guard remain available.
-            inp.p = inp.k = inp.s = inp.x = inp.rage = false;
+            if (opponent == null || !opponent.CastingRequiem) return;
+            // A press during it must never queue a kunai, a riposte or a combo for the opening. Movement, evasion, guard and the rage art remain.
+            inp.p = inp.k = inp.s = inp.x = false;
             inp.ability = 0;
         }
 
@@ -190,17 +173,16 @@ namespace Kage
         void StatusTick(ref FrameInput inp)
         {
             BindTick(ref inp);
-            PetalRainTick(ref inp);
-            PoisonTick();
+            RequiemTick(ref inp);
         }
 
-        /// <summary>A new round: no poison, no bind (the binder is not told: its fight is being reset too).</summary>
+        /// <summary>A new round: no cage, no bind (the binder is not told: its fight is being reset too).</summary>
         void ResetStatus()
         {
-            CurePoison();
             BoundLeft = 0;
             BoundBy = null;
             _bindEnded = null;
+            Uncage();
         }
     }
 }

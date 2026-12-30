@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
   "effect_id": "VFX_Akari_BloodSun",
-  "role": "Thousand Petal Requiem storm release, 18 frames of anticipation",
-  "style": "Stylized luminous lacquer and ink",
-  "dominant_shape": "A dark red sun with a gold slit framed by two unfolding fans",
+  "role": "Akari in the Requiem: the eye over the court before the last cut, and the cut through it. It opens at 0 and is cut on 37",
+  "style": "Stylized hard-edged sumi ink and lacquer on flat shapes: ink outline, flat values, a hair of gold. It lies over a bright pink street and over a dark stage",
+  "dominant_shape": "A wide slanted eye with a chrysanthemum sun and an upright slit, cut in two on a diagonal",
   "palette": {
     "core": [
       255,
-      239,
-      205
+      241,
+      214
     ],
     "body": [
-      255,
-      24,
-      97
+      142,
+      21,
+      48
     ],
     "dark": [
-      48,
-      2,
-      31
+      26,
+      13,
+      20
     ],
     "matter": [
-      222,
-      70,
-      126
+      206,
+      18,
+      44
     ],
     "accent": [
-      255,
-      155,
-      55
+      232,
+      199,
+      126
     ]
   },
   "delivery": {
@@ -37,190 +37,113 @@
   "anchor": "caster",
   "beats": [
     {
-      "frame": 1,
-      "name": "gather",
-      "expect": "Gold points collapse toward a thin gold pupil in the sky"
+      "frame": 4,
+      "name": "wakes",
+      "expect": "A slit opens, light in it"
     },
     {
-      "frame": 18,
-      "name": "release",
-      "expect": "A slit of white light opens the instant the storm rises"
+      "frame": 14,
+      "name": "open",
+      "expect": "The whole eye: lids with thorns, sun, slit"
     },
     {
       "frame": 33,
-      "name": "body",
-      "expect": "Three curved blades unfold on each side around one burning eye"
+      "name": "draws tight",
+      "expect": "The slit has narrowed: the cut is coming"
     },
     {
-      "frame": 61,
-      "name": "break",
-      "expect": "The gold arcs pull away as the dark sun closes"
+      "frame": 37,
+      "name": "cut",
+      "expect": "One gold diagonal, the halves start to slide"
     },
     {
-      "frame": 76,
+      "frame": 49,
+      "name": "halves",
+      "expect": "Two halves slid apart and eaten from the cut, petals rain"
+    },
+    {
+      "frame": 64,
       "name": "exit",
-      "expect": "Red flakes and the last glints fall over the storm"
+      "expect": "Only falling petals"
     }
   ],
   "layer_plan": [
     {
-      "name": "0:Gather",
-      "role": "inward sparks",
-      "primitive": "radial_sparks",
-      "exit": "clear by f18"
+      "name": "0:Eye 1",
+      "role": "body: it opens, on twos",
+      "primitive": "pages (drawn flipbook T_AkariBloodEye01)",
+      "exit": "gone by absolute f12"
     },
     {
-      "name": "1:Night sky",
-      "role": "crimson backlight",
-      "primitive": "glow",
-      "exit": "clear by f73"
+      "name": "1:Eye 2",
+      "role": "body: it looks, the slit draws tight",
+      "primitive": "pages (drawn flipbook T_AkariBloodEye01)",
+      "exit": "gone by absolute f37"
     },
     {
-      "name": "2:Left plume 1",
-      "role": "opening fan blade",
-      "primitive": "lacquer",
-      "exit": "clear by f62"
+      "name": "2:Eye 3",
+      "role": "body: the halves slide apart and are eaten, on threes",
+      "primitive": "pages (drawn flipbook T_AkariBloodEye01)",
+      "exit": "gone by absolute f57"
     },
     {
-      "name": "3:Left wire 1",
-      "role": "tracing the outer edge",
-      "primitive": "lacquer",
-      "exit": "clear by f58"
+      "name": "3:Contact",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f9"
     },
     {
-      "name": "4:Left plume 2",
-      "role": "opening fan blade",
-      "primitive": "lacquer",
-      "exit": "clear by f65"
+      "name": "3:Contact/0:Wakes",
+      "role": "anticipation: first light in the slit",
+      "primitive": "flash",
+      "exit": "gone by absolute f9"
     },
     {
-      "name": "5:Left wire 2",
-      "role": "tracing the outer edge",
-      "primitive": "lacquer",
-      "exit": "clear by f61"
+      "name": "4:Contact",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f73"
     },
     {
-      "name": "6:Left plume 3",
-      "role": "opening fan blade",
-      "primitive": "lacquer",
-      "exit": "clear by f68"
-    },
-    {
-      "name": "7:Left wire 3",
-      "role": "tracing the outer edge",
-      "primitive": "lacquer",
-      "exit": "clear by f64"
-    },
-    {
-      "name": "8:Right plume 1",
-      "role": "opening fan blade",
-      "primitive": "lacquer",
-      "exit": "clear by f62"
-    },
-    {
-      "name": "9:Right wire 1",
-      "role": "tracing the outer edge",
-      "primitive": "lacquer",
-      "exit": "clear by f58"
-    },
-    {
-      "name": "10:Right plume 2",
-      "role": "opening fan blade",
-      "primitive": "lacquer",
-      "exit": "clear by f65"
-    },
-    {
-      "name": "11:Right wire 2",
-      "role": "tracing the outer edge",
-      "primitive": "lacquer",
-      "exit": "clear by f61"
-    },
-    {
-      "name": "12:Right plume 3",
-      "role": "opening fan blade",
-      "primitive": "lacquer",
-      "exit": "clear by f68"
-    },
-    {
-      "name": "13:Right wire 3",
-      "role": "tracing the outer edge",
-      "primitive": "lacquer",
-      "exit": "clear by f64"
-    },
-    {
-      "name": "14:Moon",
-      "role": "ink backing",
-      "primitive": "sprite",
-      "exit": "clear by f75"
-    },
-    {
-      "name": "15:Corona",
-      "role": "outer fire",
-      "primitive": "lacquer",
-      "exit": "clear by f71"
-    },
-    {
-      "name": "16:Iris",
-      "role": "inner orbit",
-      "primitive": "lacquer",
-      "exit": "clear by f69"
-    },
-    {
-      "name": "17:Slit",
-      "role": "vertical eye",
-      "primitive": "sprite",
-      "exit": "clear by f66"
-    },
-    {
-      "name": "18:Gaze",
-      "role": "gold pupil pulse",
-      "primitive": "glow",
-      "exit": "clear by f63"
-    },
-    {
-      "name": "19:Horizon",
-      "role": "horizontal snap",
+      "name": "4:Contact/0:Shadow of the cut",
+      "role": "ink behind the cut",
       "primitive": "slice_line",
-      "exit": "clear by f30"
+      "exit": "gone by absolute f44"
     },
     {
-      "name": "20:Daybreak",
+      "name": "4:Contact/1:The cut",
+      "role": "the one diagonal",
+      "primitive": "slice_line",
+      "exit": "gone by absolute f48"
+    },
+    {
+      "name": "4:Contact/2:Struck",
       "role": "contact",
       "primitive": "flash",
-      "exit": "clear by f23"
+      "exit": "gone by absolute f41"
     },
     {
-      "name": "21:Pollen",
-      "role": "shed sparks",
-      "primitive": "radial_sparks",
-      "exit": "clear by f65"
+      "name": "4:Contact/3:Struck gold",
+      "role": "secondary: sparks along the cut",
+      "primitive": "drops",
+      "exit": "gone by absolute f59"
     },
     {
-      "name": "22:Red rain",
-      "role": "falling flakes",
-      "primitive": "debris",
-      "exit": "clear by f83"
-    },
-    {
-      "name": "23:Afterglow",
-      "role": "last lights",
-      "primitive": "sparkle",
-      "exit": "clear by f84"
-    },
-    {
-      "name": "24:First light",
-      "role": "the pupil anchors the inward sparks before the flare",
-      "primitive": "sprite",
-      "exit": "clear by f20"
+      "name": "4:Contact/4:Red rain",
+      "role": "secondary: petals fall out of the halves",
+      "primitive": "petals",
+      "exit": "gone by absolute f73"
     }
   ],
   "acceptance": [
-    "The sun sits above the caster and spans two to three fighters at full spread",
-    "The ivory escape lane stays clear throughout the storm",
-    "All light is gone before Akari lowers her fans"
+    "One eye over the scene, no larger than two fighters across",
+    "The slit narrows before the cut",
+    "The cut is one line and the halves slide along it"
   ],
   "avoid": [
-    "A screen-wide white flash",
-    "Long strands touching the safe strip"
+    "Neon magenta, haze, soft glows or fog",
+    "A light that hides the drawing for longer than 5 frames",
+    "A glowing orb",
+    "Gore"
   ]
 }

@@ -38,6 +38,7 @@ The original baseline and rebuilt desktop columns use BC7 colour and half-resolu
 | kage_tsubame | 275.65 | 55.51 | 34.34 | 0.70 |
 | kage_yamigama | 476.82 | 96.67 | 59.78 | 0.55 |
 | kage_yari | 385.55 | 76.22 | 33.98 | 0.42 |
+| akari (2026-12-30) | 1336 | 262.9 | 116.9 | – |
 | garan | 703.87 | 140.03 | 62.40 | 1.46 |
 | hisame | 321.05 | 63.70 | 28.39 | 1.61 |
 | hollow_flicker | 90.62 | 17.94 | 8.03 | 0.72 |
@@ -60,7 +61,9 @@ The original baseline and rebuilt desktop columns use BC7 colour and half-resolu
 | young_kage | 206.15 | 41.96 | 18.77 | 0.78 |
 | young_rem | 199.97 | 40.42 | 18.06 | 0.71 |
 
-**Heaviest stage: Raikon, Kage and KageBare.** With the sheets KageBare borrows from Kage counted once, it takes 321.98 MiB on desktop (1,602.61 before) and 164.12 MiB in ASTC/R8, which is 64% of the 256 MiB budget for mobile and WebGL and leaves 91.88 MiB.
+**Heaviest stage since 2026-12-30: Akari, Kage and KageBare.** With the borrowed sheets counted once it takes about 383 MiB on desktop and 191 MiB in ASTC/R8: 75% of the 256 MiB budget for mobile and WebGL, with 65 MiB left. Her 80 clips take 117 MiB of it. The colours of the phases cost nothing, the shader repaints them; phase III has drawings of its own because her wrists are bare there and she wears the mask.
+
+**Before her: Raikon, Kage and KageBare.** With the sheets KageBare borrows from Kage counted once, it takes 321.98 MiB on desktop (1,602.61 before) and 164.12 MiB in ASTC/R8, which is 64% of the 256 MiB budget for mobile and WebGL and leaves 91.88 MiB.
 
 **Raikon's standing maps.** `Resources/Kage/RaikonIdle.bytes` (0.59 MB) holds the way from each of his standing drawings to the next. It becomes two small textures, 0.56 MiB together on every platform, once he is on a stage. It goes by the number of a drawing: after his Idle sheets were packed again, run `python Tools/kage_combat/idle_flow.py`.
 

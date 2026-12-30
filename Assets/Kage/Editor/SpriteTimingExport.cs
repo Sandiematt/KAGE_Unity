@@ -34,7 +34,7 @@ namespace KageEditor
             Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id, Raikon.Id,
             OrderIronclad.Id, OrderShieldbearer.Id, HollowHusk.Id, HollowShade.Id, HollowFlicker.Id, OrderFootman.Id, OrderRunner.Id, OrderChainthrower.Id,
         };
-        static readonly string[] ActTwo = { Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, HollowWard.Id, HollowMimic.Id };
+        static readonly string[] ActTwo = { Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, HollowWard.Id, HollowMimic.Id };
 
         /// <summary>Those whose blows pack.py holds to their hit points.</summary>
         static bool HasReach(string id) => id == Raikon.Id || ActTwo.Contains(id);
@@ -232,13 +232,16 @@ namespace KageEditor
                 var starts = him.Character.abilities.Where(him.AbilityEnabled).Select(him.AbilityMove).Where(m => m != null).Select(m => m.variantFor?.Invoke(him) ?? m).ToList();
                 if (starts.Contains(RaikonAscendant.ArcAnchor)) starts.Add(RaikonAscendant.ArcAnchorRecall);
                 foreach (var move in WithWhatFollows(him, him.moves.All.Concat(starts).Append(him.Phases.Current.enterMove).Where(m => m != null).ToList()))
-                    found[move] = found.TryGetValue(move, out float speed) ? Mathf.Min(speed, him.PlaybackRate) : him.PlaybackRate;
+                    {
+                    float rate = move.trueTime ? 1f : him.PlaybackRate;
+                    found[move] = found.TryGetValue(move, out float speed) ? Mathf.Min(speed, rate) : rate;
+                }
             }
             if (actTwo)
             {
                 var played = new HashSet<string>(found.Keys.Select(m => m.id));
                 var rest = Moves(him).Concat(WithWhatFollows(him, Kept(him).ToList())).Distinct().Where(m => !played.Contains(m.id)).ToList();
-                foreach (var move in rest) found[move] = slowest;
+                foreach (var move in rest) found[move] = move.trueTime ? 1f : slowest;
                 if (him.Phases != null && rest.Count > 0)
                     Debug.Log($"SpriteTimingExport: {him.CharacterId}: no phase is seen to play {string.Join(", ", rest.Select(m => m.id).Distinct())}. They are written at his slowest.");
             }
@@ -321,8 +324,8 @@ namespace KageEditor
             var speeds = Speeds(him);
             var named = Named(him, speeds.Keys);
             if (ActTwo.Contains(id)) WarnOfTwins(him, speeds.Keys);
-            // only a move that is never played as slowly as he can play one says so: Raikon has some, and Act II's sub-bosses may
-            var faster = named.Where(m => speeds[m.move] > speed + .0001f).Select(m => $"\"{m.id}\": {F(speeds[m.move])}").ToList();
+            // only a move that isn't played at his slowest says so: Raikon has some that are always quicker, and Akari some that keep true time
+            var faster = named.Where(m => Mathf.Abs(speeds[m.move] - speed) > .0001f).Select(m => $"\"{m.id}\": {F(speeds[m.move])}").ToList();
             string own = faster.Count == 0 ? "" : $"  \"speeds\": {{{string.Join(", ", faster)}}},\n";
             var lines = named.Select(m => $"   \"{m.id}\": [{m.move.total}, [{string.Join(", ", m.move.hits.Select(h => $"[{h.from}, {h.to}]"))}]]");
             string set = SetId(id);

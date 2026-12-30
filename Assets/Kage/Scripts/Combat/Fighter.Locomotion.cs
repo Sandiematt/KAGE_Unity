@@ -11,8 +11,10 @@ namespace Kage
         /// <summary>The dev arena's half width: fighters stay within it unless the fight sets other bounds (<see cref="FightContext.Bounds"/>, a stretch's road).</summary>
         public const float DefaultStageHalf = StageBounds.DefaultHalf;
         /// <summary>The left and right limit of this fight's floor (SAN-89: a road, and an encounter's arena, move them).</summary>
-        float StageMin => ctx != null ? ctx.Bounds.Left : -DefaultStageHalf;
-        float StageMax => ctx != null ? ctx.Bounds.Right : DefaultStageHalf;
+        float StageMin => Caged ? Mathf.Max(RoadMin, _cageLeft) : RoadMin;
+        float StageMax => Caged ? Mathf.Min(RoadMax, _cageRight) : RoadMax;
+        float RoadMin => ctx != null ? ctx.Bounds.Left : -DefaultStageHalf;
+        float RoadMax => ctx != null ? ctx.Bounds.Right : DefaultStageHalf;
 
         /// <summary>
         /// Jump arcs use asymmetric gravity: a lighter rise, a brief hang at the apex and a heavier fall,

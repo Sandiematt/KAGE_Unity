@@ -1,0 +1,697 @@
+fileFormatVersion: 2
+guid: f31988373b63df94e981cfa6792b551d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Run@crimson_00
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 2
+        width: 248
+        height: 350
+      alignment: 9
+      pivot: {x: 0.75403225, y: 0.007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64341af094417d447a51b74236533788
+      internalID: 1147591279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_01
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 366
+        width: 274
+        height: 346
+      alignment: 9
+      pivot: {x: 0.68248177, y: 0.0070809247}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c3bc0f548183b74ab7475747f5b67b6
+      internalID: -1349363988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 366
+        width: 282
+        height: 348
+      alignment: 9
+      pivot: {x: 0.66312057, y: 0.004166667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9643f2c68a6f53479fd1c8d5333bed0
+      internalID: -2146002465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_03
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 366
+        width: 290
+        height: 346
+      alignment: 9
+      pivot: {x: 0.6413793, y: 0.0041907514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6104cfff5dfd7d94fa2636d6c61a5da1
+      internalID: -758108020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_04
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 718
+        width: 306
+        height: 322
+      alignment: 9
+      pivot: {x: 0.61601305, y: -0.066925466}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2596e0796d4c5f48a5f7a75fbf94951
+      internalID: -574214630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_05
+      rect:
+        serializedVersion: 2
+        x: 1676
+        y: 718
+        width: 330
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5772727, y: -0.1758446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47311606f22bccd48a21cc9d4de805c9
+      internalID: 461009263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_06
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 718
+        width: 324
+        height: 310
+      alignment: 9
+      pivot: {x: 0.58487654, y: -0.13403226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d18aa36e0bbb1444a84de7035854f341
+      internalID: -1715647050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 718
+        width: 316
+        height: 324
+      alignment: 9
+      pivot: {x: 0.5901899, y: -0.09274691}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0606e80cd7b7a6548884563fbe449a05
+      internalID: -246571178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_08
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 366
+        width: 284
+        height: 346
+      alignment: 9
+      pivot: {x: 0.64788735, y: -0.031936415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c817b4c6cf1433409b70652451e6a54
+      internalID: 1812732111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_09
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 2
+        width: 264
+        height: 358
+      alignment: 9
+      pivot: {x: 0.6912879, y: 0.0040502795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e8187d4bca0cb44dbdd837ab14ae3e9
+      internalID: 1332073691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_10
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 2
+        width: 258
+        height: 356
+      alignment: 9
+      pivot: {x: 0.7267442, y: 0.0040730336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39c3bf67aa8dfb744bc30c725e26f7f5
+      internalID: -429099188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_11
+      rect:
+        serializedVersion: 2
+        x: 1678
+        y: 2
+        width: 254
+        height: 352
+      alignment: 9
+      pivot: {x: 0.7480315, y: 0.006960227}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 878acf12a7231ef43a148823980cb08c
+      internalID: -2001987444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_12
+      rect:
+        serializedVersion: 2
+        x: 1378
+        y: 2
+        width: 296
+        height: 352
+      alignment: 9
+      pivot: {x: 0.6554054, y: 0.009801136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b476a4684ebfc345a416aa92101a658
+      internalID: 1740806638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 366
+        width: 298
+        height: 348
+      alignment: 9
+      pivot: {x: 0.65436244, y: 0.008477012}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b197768831a4b1943affe29e2216cc98
+      internalID: 444378961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_14
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 366
+        width: 298
+        height: 342
+      alignment: 9
+      pivot: {x: 0.6577181, y: -0.014766082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be0cc8f0963cb8b47b2c6f2654a1d0c5
+      internalID: 545849952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_15
+      rect:
+        serializedVersion: 2
+        x: 2092
+        y: 366
+        width: 300
+        height: 330
+      alignment: 9
+      pivot: {x: 0.6566667, y: -0.031969696}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d08d3726c2a0584f8c0275966e50e33
+      internalID: 235194483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_16
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 718
+        width: 342
+        height: 290
+      alignment: 9
+      pivot: {x: 0.5774854, y: -0.18982759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a658557973e040846b99b26fa2f7c42b
+      internalID: -599068271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_17
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 718
+        width: 356
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5449438, y: -0.16957237}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51c0ccea4efe8db4f9c86e1208e2d7cd
+      internalID: 1830616982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_18
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 718
+        width: 352
+        height: 314
+      alignment: 9
+      pivot: {x: 0.5426136, y: -0.14347133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c398618265e4474e9c20fcdf56b3ac0
+      internalID: 2063235827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_19
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 366
+        width: 336
+        height: 338
+      alignment: 9
+      pivot: {x: 0.54910713, y: -0.07411242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d350655ecf209d645a33ef1250fbce96
+      internalID: 1659620145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_20
+      rect:
+        serializedVersion: 2
+        x: 2188
+        y: 2
+        width: 322
+        height: 348
+      alignment: 9
+      pivot: {x: 0.5636646, y: -0.043247126}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76169187834bc5a4ba695a22d7cae4b5
+      internalID: 1750476385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 294
+        height: 360
+      alignment: 9
+      pivot: {x: 0.6258503, y: 0.0095833335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca95884116e39b44d844bfc54d8b0045
+      internalID: 1678197616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_22
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 2
+        width: 278
+        height: 360
+      alignment: 9
+      pivot: {x: 0.6672662, y: 0.008194445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f64f1e9c324e334c9a1bc980335152b
+      internalID: -586320805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@crimson_23
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 2
+        width: 262
+        height: 354
+      alignment: 9
+      pivot: {x: 0.7099237, y: 0.0055084745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74ef79c4dca106e43bfcda0c93e25664
+      internalID: -730861264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4e9a448bf347276438be7367b7a8077e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Run@crimson_00: 1147591279
+      Run@crimson_01: -1349363988
+      Run@crimson_02: -2146002465
+      Run@crimson_03: -758108020
+      Run@crimson_04: -574214630
+      Run@crimson_05: 461009263
+      Run@crimson_06: -1715647050
+      Run@crimson_07: -246571178
+      Run@crimson_08: 1812732111
+      Run@crimson_09: 1332073691
+      Run@crimson_10: -429099188
+      Run@crimson_11: -2001987444
+      Run@crimson_12: 1740806638
+      Run@crimson_13: 444378961
+      Run@crimson_14: 545849952
+      Run@crimson_15: 235194483
+      Run@crimson_16: -599068271
+      Run@crimson_17: 1830616982
+      Run@crimson_18: 2063235827
+      Run@crimson_19: 1659620145
+      Run@crimson_20: 1750476385
+      Run@crimson_21: 1678197616
+      Run@crimson_22: -586320805
+      Run@crimson_23: -730861264
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

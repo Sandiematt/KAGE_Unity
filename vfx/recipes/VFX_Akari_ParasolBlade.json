@@ -1,0 +1,411 @@
+{
+  "id": "VFX_Akari_ParasolBlade",
+  "name": "Returning Bloom",
+  "category": "projectile",
+  "element": "wind",
+  "duration": 1.1,
+  "loop": false,
+  "attach": "projectile",
+  "peak": 0.02,
+  "impact": 0,
+  "light": [
+    1,
+    0.85,
+    0.6
+  ],
+  "seed": 1729,
+  "layers": [
+    {
+      "name": "Wake ribbon",
+      "renderer": "Model",
+      "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_SilkWave.efkmodel",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 24,
+      "blend": "Blend",
+      "culling": "Front",
+      "fade_in": 0,
+      "fade_out": 0,
+      "alpha_texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Dot01.png",
+      "alpha_wrap": "Clamp",
+      "alpha_scroll": [
+        -0.04958333333333333,
+        0
+      ],
+      "cutoff": 0.9,
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "position": [
+        0.15,
+        0.05,
+        -0.1
+      ],
+      "scale_start": [
+        0.9,
+        1.0,
+        1.0
+      ],
+      "scale_end": [
+        1.7,
+        0.8,
+        0.8
+      ],
+      "easing": "EaseOutCubic",
+      "inherit": {
+        "location": "WhenCreating",
+        "rotation": "WhenCreating",
+        "scale": "WhenCreating"
+      },
+      "infinite": true,
+      "interval": 8,
+      "count": 1,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Tumble",
+      "renderer": "None",
+      "life": 20,
+      "rotation": [
+        -12,
+        28,
+        16
+      ],
+      "spin": [
+        0,
+        18.0,
+        0
+      ],
+      "children": [
+        {
+          "name": "Parasol",
+          "renderer": "Model",
+          "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_Parasol.efkmodel",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "life": 20,
+          "blend": "Blend",
+          "culling": "Front",
+          "fade_in": 0,
+          "fade_out": 0,
+          "size": 0.56,
+          "spin": [
+            0,
+            0,
+            27
+          ],
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "infinite": true,
+      "interval": 20,
+      "count": 1,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Bow wind",
+      "renderer": "Model",
+      "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_FanWind.efkmodel",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 9,
+      "blend": "Blend",
+      "culling": "Front",
+      "fade_in": 0,
+      "fade_out": 0,
+      "alpha_texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Dot01.png",
+      "alpha_wrap": "Clamp",
+      "alpha_scroll": [
+        -0.1235,
+        0
+      ],
+      "cutoff": 0.9,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "position": [
+        -0.13,
+        0,
+        0.1
+      ],
+      "scale_start": [
+        0.7,
+        0.74,
+        0.7
+      ],
+      "scale_end": [
+        0.86,
+        0.92,
+        0.86
+      ],
+      "infinite": true,
+      "interval": 6,
+      "count": 1,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Peeling petals",
+      "renderer": "Model",
+      "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_PetalRose.efkmodel",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": [
+        22,
+        28
+      ],
+      "blend": "Blend",
+      "culling": "Front",
+      "fade_in": 0,
+      "fade_out": 4,
+      "count": 1,
+      "size": [
+        0.17,
+        0.27
+      ],
+      "rotation": [
+        [
+          -180,
+          180
+        ],
+        [
+          -180,
+          180
+        ],
+        [
+          -180,
+          180
+        ]
+      ],
+      "spin": [
+        [
+          -9,
+          9
+        ],
+        [
+          -14,
+          14
+        ],
+        [
+          -6,
+          6
+        ]
+      ],
+      "spawn": {
+        "shape": "Sphere",
+        "radius": [
+          0.1,
+          0.4
+        ],
+        "rotate": false
+      },
+      "travel": {
+        "end": [
+          [
+            -0.5,
+            0.1
+          ],
+          [
+            -0.35,
+            0.5
+          ],
+          [
+            -0.3,
+            0.3
+          ]
+        ],
+        "easing": "EaseOutCubic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.0018,
+            0
+          ]
+        }
+      ],
+      "inherit": {
+        "location": "WhenCreating",
+        "rotation": "WhenCreating",
+        "scale": "WhenCreating"
+      },
+      "infinite": true,
+      "interval": 3,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Dark petals",
+      "renderer": "Model",
+      "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_PetalCrimson.efkmodel",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": [
+        24,
+        30
+      ],
+      "blend": "Blend",
+      "culling": "Front",
+      "fade_in": 0,
+      "fade_out": 4,
+      "count": 1,
+      "size": [
+        0.15,
+        0.24
+      ],
+      "rotation": [
+        [
+          -180,
+          180
+        ],
+        [
+          -180,
+          180
+        ],
+        [
+          -180,
+          180
+        ]
+      ],
+      "spin": [
+        [
+          -9,
+          9
+        ],
+        [
+          -14,
+          14
+        ],
+        [
+          -6,
+          6
+        ]
+      ],
+      "spawn": {
+        "shape": "Sphere",
+        "radius": [
+          0.1,
+          0.4
+        ],
+        "rotate": false
+      },
+      "travel": {
+        "end": [
+          [
+            -0.4,
+            0.2
+          ],
+          [
+            -0.5,
+            0.3
+          ],
+          [
+            -0.3,
+            0.3
+          ]
+        ],
+        "easing": "EaseOutCubic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.001,
+            0
+          ]
+        }
+      ],
+      "inherit": {
+        "location": "WhenCreating",
+        "rotation": "WhenCreating",
+        "scale": "WhenCreating"
+      },
+      "infinite": true,
+      "interval": 7,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Leaving her hand",
+      "renderer": "Model",
+      "model": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\models\\Akari_Star.efkmodel",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 5,
+      "blend": "Blend",
+      "culling": "Front",
+      "fade_in": 0,
+      "fade_out": 0,
+      "delay": 0,
+      "billboard": "RotatedBillboard",
+      "rotation": [
+        0,
+        0,
+        10
+      ],
+      "scale_start": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "scale_curve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          48,
+          0.9
+        ],
+        [
+          100,
+          0.08
+        ]
+      ],
+      "emissive": 1.18,
+      "inherit": {
+        "location": "WhenCreating",
+        "rotation": "WhenCreating",
+        "scale": "WhenCreating"
+      },
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    }
+  ],
+  "design": "A thrown fan opened into a crimson parasol with an ink heart; it turns over as it flies, wind bows in front of it and petals peel off behind.",
+  "delivery": {
+    "kind": "projectile"
+  },
+  "flight": 0.6
+}

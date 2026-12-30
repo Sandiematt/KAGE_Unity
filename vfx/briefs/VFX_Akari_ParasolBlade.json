@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_ParasolBlade",
+  "role": "Her thrown fan in the air, out and home",
+  "style": "Flat hard-edged sumi ink and silk: three flat tones, an ink outline, a hair of gold, light only at the contact. No fog, no glow, no neon magenta.",
+  "dominant_shape": "A thorned parasol that turns over: face, edge, back, edge",
+  "palette": {
+    "core": [
+      255,
+      217,
+      226
+    ],
+    "body": [
+      200,
+      35,
+      63
+    ],
+    "dark": [
+      46,
+      15,
+      34
+    ],
+    "matter": [
+      238,
+      124,
+      147
+    ],
+    "accent": [
+      212,
+      175,
+      106
+    ]
+  },
+  "delivery": {
+    "kind": "projectile"
+  },
+  "anchor": "projectile",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "leaves",
+      "expect": "A small star as it leaves the hand, the parasol already open"
+    },
+    {
+      "frame": 9,
+      "name": "edge",
+      "expect": "It is seen nearly edge on"
+    },
+    {
+      "frame": 18,
+      "name": "back",
+      "expect": "Its dark back with gold ribs"
+    },
+    {
+      "frame": 30,
+      "name": "flight",
+      "expect": "Wind bows in front of it, petals peel off behind"
+    },
+    {
+      "frame": 46,
+      "name": "tail",
+      "expect": "Petals it shed sink where they were"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Wake ribbon",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f60"
+    },
+    {
+      "name": "1:Tumble",
+      "role": "body",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f56"
+    },
+    {
+      "name": "1:Tumble/0:Parasol",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f56"
+    },
+    {
+      "name": "2:Bow wind",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f45"
+    },
+    {
+      "name": "3:Peeling petals",
+      "role": "residue",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f64"
+    },
+    {
+      "name": "4:Dark petals",
+      "role": "residue",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f66"
+    },
+    {
+      "name": "5:Leaving her hand",
+      "role": "contact",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f5"
+    }
+  ],
+  "acceptance": [
+    "Edge and face are both seen in one flight",
+    "It is plain which way it flies",
+    "Petals stay on the path behind it"
+  ],
+  "avoid": [
+    "A round blob",
+    "A tube of trail"
+  ]
+}

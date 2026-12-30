@@ -135,7 +135,9 @@ def first(clip, k):
 
 
 points = '--anchors' in args
-SIZE, GAP, WIDTH = 440 if points else 220, 4, 8192   # proof cell, pixels between drawings (one BC7 block), widest sheet
+SIZE, GAP = 440 if points else 220, 4   # proof cell, pixels between drawings (one BC7 block)
+# Widest sheet. KAGE_SHEET allows a wider one for a set that goes through optimize_sheets.py before it is imported, which holds every sheet to 4096.
+WIDTH = int(os.environ.get('KAGE_SHEET') or 8192)
 order = [[k for k,d in enumerate(c['drawings']) if k==0 or d!=c['drawings'][k-1]] for c in clips]
 if '--exposures' in args:
     order = [[n for n in row if any(first(c,k)==n for k in range(c['frameCount']))] for row,c in zip(order,clips)]

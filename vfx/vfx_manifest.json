@@ -1,0 +1,577 @@
+[
+  {
+    "id": "VFX_Akari_FanGust",
+    "name": "Fan Gust",
+    "category": "slash",
+    "element": "wind",
+    "duration": 0.62,
+    "loop": false,
+    "attach": "body",
+    "peak": 0.07,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "A hem of silk winds tight, then two ribbons and two thorned crescents of wind snap out ahead of it and leave petals coasting.",
+    "delivery": {
+      "kind": "self"
+    },
+    "inputs": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_FanGust.py",
+    "file": "res://effects/VFX_Akari_FanGust.efkefc",
+    "runtime": "exports/VFX_Akari_FanGust.efk",
+    "preview": "previews/VFX_Akari_FanGust.png",
+    "particle_budget": 29,
+    "layers": 13
+  },
+  {
+    "id": "VFX_Akari_RoseSpindle",
+    "name": "Rose Spindle",
+    "category": "slash",
+    "element": "wind",
+    "duration": 0.64,
+    "loop": false,
+    "attach": "body",
+    "peak": 0.07,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "Two ribbons with dark backs wind through each other on one upright spindle, tighten, and fly off it as petals.",
+    "delivery": {
+      "kind": "targeted"
+    },
+    "inputs": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_RoseSpindle.py",
+    "file": "res://effects/VFX_Akari_RoseSpindle.efkefc",
+    "runtime": "exports/VFX_Akari_RoseSpindle.efk",
+    "preview": "previews/VFX_Akari_RoseSpindle.png",
+    "particle_budget": 23,
+    "layers": 10
+  },
+  {
+    "id": "VFX_Akari_OniFangs",
+    "name": "Oni Fangs",
+    "category": "slash",
+    "element": "dark",
+    "duration": 0.6,
+    "loop": false,
+    "attach": "body",
+    "peak": 0.06666666666666667,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "Two long lacquered hooks with gold fangs snap shut from above and below, cross at their tips on a spark of gold, then thin away while their thorns drop as petals.",
+    "delivery": {
+      "kind": "targeted"
+    },
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_OniFangs.py",
+    "file": "res://effects/VFX_Akari_OniFangs.efkefc",
+    "runtime": "exports/VFX_Akari_OniFangs.efk",
+    "preview": "previews/VFX_Akari_OniFangs.png",
+    "particle_budget": 20,
+    "layers": 7
+  },
+  {
+    "id": "VFX_Akari_BloodSun",
+    "name": "Blood Sun",
+    "category": "boss",
+    "element": "dark",
+    "duration": 1.27,
+    "loop": false,
+    "attach": "caster",
+    "peak": 0.6166666666666667,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "An eye as wide as a room opens, a chrysanthemum sun inside it, draws its slit tight, and is cut through on one diagonal: its halves slide apart and rain petals.",
+    "delivery": {
+      "kind": "self"
+    },
+    "inputs": [
+      1
+    ],
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_BloodSun.py",
+    "file": "res://effects/VFX_Akari_BloodSun.efkefc",
+    "runtime": "exports/VFX_Akari_BloodSun.efk",
+    "preview": "previews/VFX_Akari_BloodSun.png",
+    "particle_budget": 37,
+    "layers": 11
+  },
+  {
+    "id": "VFX_Akari_ButterflyPass",
+    "name": "Butterfly Pass",
+    "category": "boss",
+    "element": "dark",
+    "duration": 0.65,
+    "loop": false,
+    "attach": "body",
+    "peak": 0.05,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "A crimson butterfly with gold veins snaps open along her path, beats once and hangs, then its panes drop out and the veins draw in to nothing.",
+    "delivery": {
+      "kind": "melee"
+    },
+    "inputs": [
+      1
+    ],
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_ButterflyPass.py",
+    "file": "res://effects/VFX_Akari_ButterflyPass.efkefc",
+    "runtime": "exports/VFX_Akari_ButterflyPass.efk",
+    "preview": "previews/VFX_Akari_ButterflyPass.png",
+    "particle_budget": 30,
+    "layers": 13
+  },
+  {
+    "id": "VFX_Akari_EclipseLily",
+    "name": "Eclipse Lily",
+    "category": "boss",
+    "element": "dark",
+    "duration": 0.76,
+    "loop": false,
+    "attach": "body",
+    "peak": 0.08333333333333333,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "A bud springs open into a spider lily: seven thin crimson petals curl back round a black sun rimmed with gold, whiskers with gold beads reach past them, and the petals let go one by one.",
+    "delivery": {
+      "kind": "targeted"
+    },
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_EclipseLily.py",
+    "file": "res://effects/VFX_Akari_EclipseLily.efkefc",
+    "runtime": "exports/VFX_Akari_EclipseLily.efk",
+    "preview": "previews/VFX_Akari_EclipseLily.png",
+    "particle_budget": 15,
+    "layers": 5
+  },
+  {
+    "id": "VFX_Akari_FaultBloom",
+    "name": "Fault Bloom",
+    "category": "element",
+    "element": "dark",
+    "duration": 0.75,
+    "loop": false,
+    "attach": "ground",
+    "peak": 0.05,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "A tall rose thorn, ink on one side and crimson on the other with a gold tip, bursts out of a split in the deck, stands, then crumbles from the tip down into falling petals.",
+    "delivery": {
+      "kind": "targeted"
+    },
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_FaultBloom.py",
+    "file": "res://effects/VFX_Akari_FaultBloom.efkefc",
+    "runtime": "exports/VFX_Akari_FaultBloom.efk",
+    "preview": "previews/VFX_Akari_FaultBloom.png",
+    "particle_budget": 22,
+    "layers": 8
+  },
+  {
+    "id": "VFX_Akari_HannyaFlare",
+    "name": "Hannya Flare",
+    "category": "boss",
+    "element": "dark",
+    "duration": 0.72,
+    "loop": false,
+    "attach": "caster",
+    "peak": 0.06666666666666667,
+    "impact": 0.2,
+    "light": [
+      0.8,
+      0.15,
+      0.2
+    ],
+    "seed": 1729,
+    "design": "Two slanted eyes tear open to white gold, one broken brush ring of blood crimson with thorns on its back is thrown wide and dries, and petals are blown out with it.",
+    "delivery": {
+      "kind": "self"
+    },
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_HannyaFlare.py",
+    "file": "res://effects/VFX_Akari_HannyaFlare.efkefc",
+    "runtime": "exports/VFX_Akari_HannyaFlare.efk",
+    "preview": "previews/VFX_Akari_HannyaFlare.png",
+    "particle_budget": 33,
+    "layers": 9
+  },
+  {
+    "id": "VFX_Akari_Hellwheel",
+    "name": "Hellwheel",
+    "category": "slash",
+    "element": "dark",
+    "duration": 0.6,
+    "loop": false,
+    "attach": "body",
+    "peak": 0.06666666666666667,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "Three crimson sickles, a gold tooth on each, run out as their wheel turns over forward round an open middle, then unwind to three hairs of gold.",
+    "delivery": {
+      "kind": "melee"
+    },
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_Hellwheel.py",
+    "file": "res://effects/VFX_Akari_Hellwheel.efkefc",
+    "runtime": "exports/VFX_Akari_Hellwheel.efk",
+    "preview": "previews/VFX_Akari_Hellwheel.png",
+    "particle_budget": 22,
+    "layers": 6
+  },
+  {
+    "id": "VFX_Akari_SlipWake",
+    "name": "Slip Wake",
+    "category": "slash",
+    "element": "dark",
+    "duration": 0.6,
+    "loop": false,
+    "attach": "body",
+    "peak": 0.05,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "Two silk strokes run out like the edges of one long petal and close in a point ahead of her, open in the middle, then dry into bristles from the tail.",
+    "delivery": {
+      "kind": "melee"
+    },
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_SlipWake.py",
+    "file": "res://effects/VFX_Akari_SlipWake.efkefc",
+    "runtime": "exports/VFX_Akari_SlipWake.efk",
+    "preview": "previews/VFX_Akari_SlipWake.png",
+    "particle_budget": 19,
+    "layers": 6
+  },
+  {
+    "id": "VFX_Akari_LotusCage",
+    "name": "Lotus Prison",
+    "category": "element",
+    "element": "dark",
+    "duration": 0.86,
+    "loop": false,
+    "attach": "ground",
+    "peak": 0.1,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "Six red lotus blades stand open round him, fold half, slam shut into a bud on a white seam, and burst into heavy petals.",
+    "delivery": {
+      "kind": "targeted"
+    },
+    "inputs": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_LotusCage.py",
+    "file": "res://effects/VFX_Akari_LotusCage.efkefc",
+    "runtime": "exports/VFX_Akari_LotusCage.efk",
+    "preview": "previews/VFX_Akari_LotusCage.png",
+    "particle_budget": 33,
+    "layers": 14
+  },
+  {
+    "id": "VFX_Akari_ParasolBlade",
+    "name": "Returning Bloom",
+    "category": "projectile",
+    "element": "wind",
+    "duration": 1.1,
+    "loop": false,
+    "attach": "projectile",
+    "peak": 0.02,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "A thrown fan opened into a crimson parasol with an ink heart; it turns over as it flies, wind bows in front of it and petals peel off behind.",
+    "delivery": {
+      "kind": "projectile"
+    },
+    "flight": 0.6,
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_ParasolBlade.py",
+    "file": "res://effects/VFX_Akari_ParasolBlade.efkefc",
+    "runtime": "exports/VFX_Akari_ParasolBlade.efk",
+    "preview": "previews/VFX_Akari_ParasolBlade.png",
+    "particle_budget": 23,
+    "layers": 7
+  },
+  {
+    "id": "VFX_Akari_PetalColumn",
+    "name": "Petal Storm",
+    "category": "element",
+    "element": "wind",
+    "duration": 1.15,
+    "loop": false,
+    "attach": "ground",
+    "peak": 0.05,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "A flower is thrown up from the deck, silk with a dark back climbs round an open middle with petals between it, and at the end the petals are let go.",
+    "delivery": {
+      "kind": "targeted"
+    },
+    "inputs": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_PetalColumn.py",
+    "file": "res://effects/VFX_Akari_PetalColumn.efkefc",
+    "runtime": "exports/VFX_Akari_PetalColumn.efk",
+    "preview": "previews/VFX_Akari_PetalColumn.png",
+    "particle_budget": 38,
+    "layers": 14
+  },
+  {
+    "id": "VFX_Akari_HeelArc",
+    "name": "Heel Arc",
+    "category": "slash",
+    "element": "wind",
+    "duration": 0.55,
+    "loop": false,
+    "attach": "impact",
+    "peak": 0.1,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "A delicate arc a hand wide rises from the deck, bends over and runs out to a needle, and where the heel met him six petals pop out of it.",
+    "delivery": {
+      "kind": "melee"
+    },
+    "inputs": [
+      1.0
+    ],
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_HeelArc.py",
+    "file": "res://effects/VFX_Akari_HeelArc.efkefc",
+    "runtime": "exports/VFX_Akari_HeelArc.efk",
+    "preview": "previews/VFX_Akari_HeelArc.png",
+    "particle_budget": 12,
+    "layers": 7
+  },
+  {
+    "id": "VFX_Akari_JadeDart",
+    "name": "Jade Dart",
+    "category": "hit",
+    "element": "poison",
+    "duration": 0.68,
+    "loop": false,
+    "attach": "impact",
+    "peak": 0.03333333333333333,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "Jade splashes back out along the way the petal came, five drops with long tails, and a small jade flower opens on the wound and folds shut.",
+    "delivery": {
+      "kind": "targeted"
+    },
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_JadeDart.py",
+    "file": "res://effects/VFX_Akari_JadeDart.efkefc",
+    "runtime": "exports/VFX_Akari_JadeDart.efk",
+    "preview": "previews/VFX_Akari_JadeDart.png",
+    "particle_budget": 7,
+    "layers": 7
+  },
+  {
+    "id": "VFX_Akari_PaperSlit",
+    "name": "Paper Slit",
+    "category": "status",
+    "element": "wind",
+    "duration": 0.76,
+    "loop": false,
+    "attach": "body",
+    "peak": 0.06666666666666667,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "The picture is cut open from her head to her heels, light stands in the cut for a breath, it shuts sideways like a page and petals drop out of it.",
+    "delivery": {
+      "kind": "self"
+    },
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_PaperSlit.py",
+    "file": "res://effects/VFX_Akari_PaperSlit.efkefc",
+    "runtime": "exports/VFX_Akari_PaperSlit.efk",
+    "preview": "previews/VFX_Akari_PaperSlit.png",
+    "particle_budget": 9,
+    "layers": 4
+  },
+  {
+    "id": "VFX_Akari_RibbonRise",
+    "name": "Ribbon Rise",
+    "category": "status",
+    "element": "wind",
+    "duration": 1.4,
+    "loop": false,
+    "attach": "ground",
+    "peak": 0.7,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "Lengths of crimson silk climb round her from the deck to her hands with petals between them, she throws them open, and a flat wave carries the petals out over the deck.",
+    "delivery": {
+      "kind": "self"
+    },
+    "inputs": [
+      1.0
+    ],
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_RibbonRise.py",
+    "file": "res://effects/VFX_Akari_RibbonRise.efkefc",
+    "runtime": "exports/VFX_Akari_RibbonRise.efk",
+    "preview": "previews/VFX_Akari_RibbonRise.png",
+    "particle_budget": 36,
+    "layers": 20
+  },
+  {
+    "id": "VFX_Akari_SilkMoon",
+    "name": "Silk Moon",
+    "category": "slash",
+    "element": "wind",
+    "duration": 1.05,
+    "loop": false,
+    "attach": "body",
+    "peak": 0.1,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "A tall crescent of silk is drawn up from his belt to over his head, gold along its back, stands, runs dry from its foot and comes apart in petals.",
+    "delivery": {
+      "kind": "targeted"
+    },
+    "inputs": [
+      1.0
+    ],
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_SilkMoon.py",
+    "file": "res://effects/VFX_Akari_SilkMoon.efkefc",
+    "runtime": "exports/VFX_Akari_SilkMoon.efk",
+    "preview": "previews/VFX_Akari_SilkMoon.png",
+    "particle_budget": 17,
+    "layers": 10
+  },
+  {
+    "id": "VFX_Akari_SnapCrescent",
+    "name": "Snap Crescent",
+    "category": "slash",
+    "element": "wind",
+    "duration": 0.72,
+    "loop": false,
+    "attach": "body",
+    "peak": 0.08333333333333333,
+    "impact": 0,
+    "light": [
+      1,
+      0.85,
+      0.6
+    ],
+    "seed": 1729,
+    "design": "One slim sakura crescent with plum behind it snaps down round the hand, a gold thread follows outside it, and five petals fly off its point.",
+    "delivery": {
+      "kind": "melee"
+    },
+    "inputs": [
+      1.0
+    ],
+    "built_by": "effekseer-vfx",
+    "source": "vfx/src/VFX_Akari_SnapCrescent.py",
+    "file": "res://effects/VFX_Akari_SnapCrescent.efkefc",
+    "runtime": "exports/VFX_Akari_SnapCrescent.efk",
+    "preview": "previews/VFX_Akari_SnapCrescent.png",
+    "particle_budget": 11,
+    "layers": 11
+  }
+]

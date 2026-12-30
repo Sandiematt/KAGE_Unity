@@ -11,10 +11,10 @@ using Object = UnityEngine.Object;
 namespace Kage.Tests
 {
     /// <summary>
-    /// Akari's boss fight in Play mode with the effects live (docs/akari-fans-combat.md): her real AI against a Kage bot and against Kage's own AI,
+    /// Akari's boss fight in Play mode with the effects live (docs/act2-sprite-moves/akari.md): her real AI against a Kage bot and against Kage's own AI,
     /// one fight frame per rendered frame (the capture clock at 60 Hz, so every cue builds and ticks as in the game). The fight must open all three
-    /// phases and the Requiem in order, end in her knock-out, never go quiet, and hold these on every frame: nobody leaves the arena or reaches a
-    /// bad position, she is never hidden or stuck past a move, a bind lets Kage go, her projectiles, hazards and copies stay within their limits,
+    /// phases in order and play Tenfold Judgment once, end in her knock-out, never go quiet, and hold these on every frame: nobody leaves the arena or reaches a
+    /// bad position, she is never hidden or stuck past a move, the cage lets Kage go, her rings and hazards stay within their limits,
     /// and the live effects do not pile up. After the knock-out nothing of hers is left in the fight. An error or exception logged anywhere on
     /// the way fails the test (the test framework's log check).
     /// </summary>
@@ -22,7 +22,7 @@ namespace Kage.Tests
     {
         const int Seed = 2718, Cap = 60 * 600, MaxQuiet = 900, Settle = 60 * 4;
         const float Wall = 7.9f;
-        static readonly int MaxBound = AkariFight.F(4.5);
+        static readonly int MaxCaged = AkariFight.CageFrames + 90;       // its frames are her time, which a perfect dodge of his slows
         static readonly System.Reflection.FieldInfo LiveField = typeof(Vfx).GetField("_live", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
 
         GameObject _vfxGo;
@@ -60,10 +60,19 @@ namespace Kage.Tests
         /// </summary>
         void Relay(string id, Vector2 pos, in CueArgs a)
         {
-            var player = AkariFight.PlayerOf(id);
-            if (player == null || Vfx.I == null) return;
-            _cues++;
-            player(pos, a);
+            if (Draw(id, pos, a)) _cues++;
+        }
+
+        /// <summary>Hands a cue of her rings to what draws it. False for anybody else's.</summary>
+        internal static bool Draw(string id, Vector2 pos, in CueArgs a)
+        {
+            if (Vfx.I == null) return false;
+            foreach (RingCue cue in System.Enum.GetValues(typeof(RingCue)))
+                foreach (RingTone tone in System.Enum.GetValues(typeof(RingTone)))
+                    if (id == AkariRings.Cue(cue, tone)) { Vfx.I.AkariRing(cue, tone, pos, a); return true; }
+            if (System.Array.IndexOf(AkariRings.SetPieces, id) < 0) return false;
+            Vfx.I.AkariSetPiece(id, pos, a);
+            return true;
         }
 
         /// <summary>
@@ -82,7 +91,7 @@ namespace Kage.Tests
         {
             public readonly Dictionary<string, int> Moves = new();
             public string Broken;
-            public int Frames, Binds, BoundRun, LongestBind, PoisonFrames, MaxProjectiles, MaxHazards, MaxShades, MaxLive, StuckRun, LongestStuck;
+            public int Frames, Cages, CagedRun, LongestCage, MaxProjectiles, MaxHazards, MaxLive, StuckRun, LongestStuck;
             string _move;
 
             public void Fail(int frame, string why) { if (Broken == null) Broken = $"frame {frame}: {why}"; }
@@ -109,25 +118,23 @@ namespace Kage.Tests
                 LongestStuck = Mathf.Max(LongestStuck, StuckRun);
                 if (StuckRun > 60 * 8) Fail(at, $"held in {a.state} for {StuckRun} frames");
 
-                if (k.IsBound) { if (BoundRun++ == 0) Binds++; } else BoundRun = 0;
-                LongestBind = Mathf.Max(LongestBind, BoundRun);
-                if (BoundRun > MaxBound) Fail(at, $"Kage bound for {BoundRun} frames");
-                if (k.PoisonLeft > 0) PoisonFrames++;
+                if (k.Caged) { if (CagedRun++ == 0) Cages++; } else CagedRun = 0;
+                LongestCage = Mathf.Max(LongestCage, CagedRun);
+                if (CagedRun > MaxCaged) Fail(at, $"Kage caged for {CagedRun} frames");
+                if (k.IsBound) Fail(at, "Kage bound: she has no such hold");
 
                 int proj = f.Ctx.Projectiles.Count(p => p != null && p.Owner == a), haz = f.Ctx.Hazards.Count(h => h != null && h.Owner == a);
-                int shades = AkariDirector.Of(a)?.Shades.Count(s => s != null && !s.Gone) ?? 0;
-                MaxProjectiles = Mathf.Max(MaxProjectiles, proj); MaxHazards = Mathf.Max(MaxHazards, haz); MaxShades = Mathf.Max(MaxShades, shades);
+                MaxProjectiles = Mathf.Max(MaxProjectiles, proj); MaxHazards = Mathf.Max(MaxHazards, haz);
                 MaxLive = Mathf.Max(MaxLive, live);
-                if (proj > 30) Fail(at, $"{proj} projectiles of hers");
-                if (haz > 24) Fail(at, $"{haz} hazards of hers");
-                if (shades > 4) Fail(at, $"{shades} copies of her");
+                if (proj > 14) Fail(at, $"{proj} projectiles of hers");
+                if (haz > 3) Fail(at, $"{haz} hazards of hers");
                 if (live > 2500) Fail(at, $"{live} live effects");
             }
         }
 
         static bool Combat(CombatEvent e) => e.Type is CombatEventType.Hit or CombatEventType.Blocked or CombatEventType.Parried or CombatEventType.Clashed or CombatEventType.Countered;
 
-        IEnumerator Play(IInputSource kage, string label, int minSignatures, float help = 1f, int cap = Cap)
+        IEnumerator Play(IInputSource kage, string label, int minMoves, float help = 1f, int cap = Cap)
         {
             _fight = new HeadlessFight(Seed, Foe.Ai, -2.0f, 2.0f, foeDef: CharacterCatalog.Get(Akari.Id), kageDef: Kage(help));
             var f = _fight;
@@ -148,7 +155,6 @@ namespace Kage.Tests
             for (int i = 0; i < Settle; i++) { f.Run(1); yield return null; }
             int leftProj = f.Ctx.Projectiles.Count(p => p != null && p.Owner == f.Ronin);
             int leftHaz = f.Ctx.Hazards.Count(h => h != null && h.Owner == f.Ronin);
-            int leftShades = AkariDirector.Of(f.Ronin)?.Shades.Count(s => s != null) ?? 0;
             int liveAfter = Live;
 
             var hers = f.Events(CombatEventType.Hit).Where(e => e.Source == f.Ronin).ToList();
@@ -156,7 +162,7 @@ namespace Kage.Tests
             sb.Append($"Akari play-mode fight ({label}): {(ended ? "Akari knocked out" : f.Kage.state == FState.KO ? "Kage knocked out" : "NOT ended")} after {fightFrames} frames ({fightFrames / 60f:0.0} s); ");
             sb.Append($"Kage {f.Kage.health:0.0}/{f.Kage.maxHealth:0}, Akari {f.Ronin.health:0.0}/{f.Ronin.maxHealth:0}; ");
             sb.Append($"phases {string.Join(",", f.Events(CombatEventType.BossPhaseChanged).Select(e => $"{e.Index}@{e.Frame / 60f:0.0}s"))}; ");
-            sb.Append($"binds {w.Binds} (longest {w.LongestBind} f), poisoned {w.PoisonFrames} f, most projectiles {w.MaxProjectiles}, hazards {w.MaxHazards}, copies {w.MaxShades}, {_cues} cues drawn, live effects up to {w.MaxLive} (after: {liveAfter}); ");
+            sb.Append($"cages {w.Cages} (longest {w.LongestCage} f), most projectiles {w.MaxProjectiles}, hazards {w.MaxHazards}, {_cues} cues drawn, live effects up to {w.MaxLive} (after: {liveAfter}); ");
             sb.Append($"longest reaction hold {w.LongestStuck} f; ");
             sb.Append($"Kage landed {f.Events(CombatEventType.Hit).Count(e => e.Source == f.Kage)} hits for {f.Events(CombatEventType.Hit).Where(e => e.Source == f.Kage).Sum(e => e.Damage):0}, ");
             sb.Append($"blocked {f.Events(CombatEventType.Blocked).Count(e => e.Source == f.Ronin)} of hers, parried {f.Events(CombatEventType.Parried).Count(e => e.Source == f.Ronin)}, guard breaks on her {f.Events(CombatEventType.GuardBroken).Count(e => e.Target == f.Ronin)}; ");
@@ -167,14 +173,14 @@ namespace Kage.Tests
 
             Assert.IsNull(w.Broken, w.Broken);
             Assert.IsTrue(ended, $"no knock-out of hers in {cap} frames (Kage {f.Kage.health:0.0}, Akari {f.Ronin.health:0.0})");
-            CollectionAssert.AreEqual(new[] { 0, 1, 2, 3 }, f.Events(CombatEventType.BossPhaseChanged).Select(e => e.Index).ToArray(), "three phases and the Requiem, in order");
+            CollectionAssert.AreEqual(new[] { 0, 1, 2 }, f.Events(CombatEventType.BossPhaseChanged).Select(e => e.Index).ToArray(), "three phases, in order");
             var allowed = new HashSet<string>(AkariStyle.Moves);
             var stray = w.Moves.Keys.Where(id => !allowed.Contains(id)).ToArray();
             Assert.IsEmpty(stray, "only her own moves and the shared footwork: " + string.Join(", ", stray));
-            Assert.IsTrue(w.Moves.ContainsKey(AkariFight.ShiftIIId) && w.Moves.ContainsKey(AkariFight.ShiftIIIId) && w.Moves.ContainsKey(AkariFight.RequiemId), "the shifts and the Requiem played");
-            var sigs = AkariFight.PhaseISignatures.Concat(AkariFight.PhaseIISignatures).Concat(AkariFight.PhaseIIISignatures).ToList();
-            int sigsPlayed = sigs.Count(id => w.Moves.Keys.Any(m => m == id || m.StartsWith(id + ".")));
-            Assert.GreaterOrEqual(sigsPlayed, minSignatures, "her signatures come up in one fight");
+            Assert.AreEqual(1, w.Moves.GetValueOrDefault(AkariFight.ShiftOrbitId), "the first shift, once");
+            Assert.AreEqual(1, w.Moves.GetValueOrDefault(AkariFight.ShiftHannyaId), "the second, once");
+            Assert.AreEqual(1, w.Moves.GetValueOrDefault(AkariFight.RequiemId), "and Tenfold Judgment, once");
+            Assert.GreaterOrEqual(AkariFight.AllAbilityIds.Count(w.Moves.ContainsKey), minMoves, "what she has comes up in one fight");
             Assert.Greater(hers.Count, 10, "her blows land");
             Assert.Greater(_cues, fightFrames / 30, "her effects were drawn (more than two a second)");
             Assert.Greater(w.MaxLive, 12, "and lived on the rendered frames");
@@ -185,74 +191,36 @@ namespace Kage.Tests
 
             Assert.AreEqual(0, leftProj, "none of her projectiles left after the knock-out");
             Assert.AreEqual(0, leftHaz, "none of her hazards left after the knock-out");
-            Assert.AreEqual(0, leftShades, "none of her copies left after the knock-out");
-            Assert.IsFalse(f.Kage.IsBound, "Kage is free");
+            Assert.IsFalse(f.Kage.Caged, "Kage is free");
             Assert.Less(liveAfter, 120, "the effects ran out with the fight");
         }
 
+        /// <summary>The whole of Tenfold Judgment with its effects: she rises, all ten come, she comes down on the deck, and nothing of it is left.</summary>
         [UnityTest]
-        public IEnumerator Petal_rain_follows_the_painted_fan_and_clears_after_the_opening()
+        public IEnumerator Tenfold_Judgment_runs_with_its_effects_and_leaves_nothing_behind()
         {
             _fight = new HeadlessFight(Seed, Foe.Scripted, -1.68f, .94f, foeDef: CharacterCatalog.Get(Akari.Id));
             _fight.Ctx.SimulateVisuals = true;
             _fight.RoninInput.Add(1300);
             var a = _fight.Ronin;
-            var art = (IAkariFanPainting)a.rig.Painting;
-            AkariAura.Attach(a, 3);
+            a.Phases.JumpTo(2);
             a.health = a.maxHealth * .14f;
-            var low = Vector2.zero;
-            bool raised = false, opened = false, finisher = false;
-            bool previous = GameFeel.reduceFlash;
-            try
+            float high = 0f;
+            for (int i = 0; i < 900 && !(a.move == AkariFight.RequiemSpent && a.moveFrame >= AkariFight.RequiemLands + 4); i++)
             {
-                for (int i = 0; i < AkariFight.RequiemEnd + 60; i++)
-                {
-                    _fight.Run(1);
-                    yield return null;
-                    if (a.move != AkariFight.Requiem) continue;
-                    int frame = a.moveFrame;
-                    if (frame == 18) low = AkariFight.FanTip(a, true);
-                    if (frame == 52)
-                    {
-                        raised = AkariFight.FanTip(a, true).y - low.y > .5f;
-                        Assert.Less(art.FanOpen(false), .2f);
-                        Assert.Greater(art.FanOpen(true), .85f);
-                        var kit = Resources.Load<AkariAttackEffects>("AkariAttackEffects");
-                        Assert.AreSame(kit.farClosed, a.rig.Renderers.Single(r => r.name == "fanF_pivot").sharedMaterial);
-                        Assert.AreSame(kit.nearFan, a.rig.Renderers.Single(r => r.name == "fanN_pivot").sharedMaterial);
-                        var rain = _vfxGo.transform.Find("AkariAura/Petal Rain/Rain Shards");
-                        Assert.AreSame(kit.petalShard, rain.GetComponent<ParticleSystemRenderer>().mesh);
-                        Assert.Positive(rain.GetComponent<ParticleSystem>().particleCount);
-                    }
-                    if (frame is 180 or 306 or 488) Assert.Greater(art.FanOpen(false), .85f, "the second fan opens for the cross and finishing cut");
-                    if (frame == 210) GameFeel.reduceFlash = true;
-                    if (frame is 80 or 312 or 472 or 565)
-                    {
-                        var cuts = _vfxGo.transform.Find("AkariAura/Petal Rain/Rain Cuts").GetComponent<MeshFilter>().sharedMesh;
-                        if (frame == 565) Assert.Zero(cuts.vertexCount, "the opening is clear");
-                        else Assert.Greater(cuts.vertexCount, 120, "overlapping blades, including with Reduced Flash");
-                    }
-                    if (frame == 80)
-                        Assert.IsTrue(_vfxGo.GetComponentsInChildren<Transform>().Any(t => t.name.EndsWith("_Ghost")), "Akari leaves a frozen pose behind her");
-                    if (frame == 490)
-                    {
-                        var mesh = _vfxGo.transform.Find("AkariAura/Petal Rain/Rain Cuts").GetComponent<MeshFilter>().sharedMesh;
-                        finisher = mesh.vertexCount > 0 && mesh.bounds.size.x > 11f && mesh.bounds.size.y > 3f;
-                    }
-                    if (frame == 565)
-                    {
-                        opened = !_fight.Kage.IsBound && _fight.Kage.state == FState.Idle;
-                        _fight.KageInput.Add(12, fwd: 1);
-                    }
-                    if (frame == 572) Assert.AreEqual(FState.Walk, _fight.Kage.state);
-                }
-                Assert.IsTrue(raised && finisher && opened, $"raised {raised}, finisher {finisher}, opening {opened}");
-                Assert.IsFalse(_vfxGo.transform.Find("AkariAura/Petal Rain").gameObject.activeSelf);
-                Assert.AreEqual(29, _fight.Events(CombatEventType.Hit).Count(e => e.Source == a));
-                Assert.Positive(_fight.Kage.health, "a full-health Kage survives a direct hit from every rake");
-                Assert.IsEmpty(_fight.Ctx.Hazards);
+                _fight.Run(1);
+                yield return null;
+                _fight.Kage.health = _fight.Kage.maxHealth;
+                high = Mathf.Max(high, a.Pos.y);
             }
-            finally { GameFeel.reduceFlash = previous; }
+            Assert.AreSame(AkariFight.RequiemSpent, a.move);
+            Assert.Greater(high, 2.4f, "she rose");
+            Assert.AreEqual(10, _fight.Events(CombatEventType.Hit).Count(e => e.Source == a && e.MoveId == AkariFight.TenfoldJudgmentId), "all ten came");
+            Assert.IsTrue(a.Grounded);
+            for (int i = 0; i < 200; i++) { _fight.Run(1); yield return null; }
+            Assert.IsEmpty(_fight.Ctx.Projectiles.Where(p => p != null && p.Owner == a));
+            Assert.IsEmpty(_fight.Ctx.Hazards);
+            Assert.Less(Live, 60, "her lights are out");
         }
 
         // One rendered frame per tick. Allow the editor time to draw all 54,000 ticks on a long run.
@@ -262,13 +230,13 @@ namespace Kage.Tests
             // twice the helped health and half as long again: the bot never blocks or parries, and since her health went up (health.json
             // akari 4.16) it ran out of twenty times the health at about 400 s with her a fifth left; with twice that it knocked her out at
             // 584 s (2026-12-14). This test watches the fight's rules, not its balance.
-            yield return Play(new ProfileAiTestKit.KageBot(), "Kage bot", 10, help: 2f, cap: Cap * 3 / 2);
+            yield return Play(new ProfileAiTestKit.KageBot(), "Kage bot", 22, help: 2f, cap: Cap * 3 / 2);
         }
 
         [UnityTest]
         public IEnumerator Kage_s_own_AI_beats_her_through_every_phase_with_the_effects_live_and_nothing_breaks()
         {
-            yield return Play(new AIInputSource { level = PacingKit.KageAiLevel }, "Kage AI", 6);       // his AI out-plays her: a shorter fight
+            yield return Play(new AIInputSource { level = PacingKit.KageAiLevel }, "Kage AI", 14);       // his AI out-plays her: a shorter fight
         }
     }
 }

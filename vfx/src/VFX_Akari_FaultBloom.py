@@ -1,21 +1,17 @@
-"""Ground fracture beneath Akari's underground spike columns."""
-from vfxkit.primitives import crystal, debris, decal, effect, flash
+"""Demon of Petals. The middle column of her storm: a rose's thorn breaks the deck."""
+from vfxkit.primitives import effect, flash, sprite
+from _akari_ink import CORE, INK, drops, pages, petals, struck
 
 
 def recipe():
-    pink = (248, 54, 136, 255)
-    hot = (255, 219, 233, 245)
-    growth = [[0, .06], [24, 1.1], [42, .96], [72, .93], [100, .08]]
-    thorns = dict(scale_start=[1, 1, 1], scale_curve=growth, fade_out=5)
-    return effect('Akari_FaultBloom', 'Fault Bloom', 'element', 'dark', .55, [
-        decal('Split seam', 'T_Crack01', pink, 2.5, life=32, angle=22,
-              size_curve=[[0, .12], [23, 1], [100, 1.04]], fade_out=18),
-        flash('Needle flash', hot, .8, life=4, delay=2, angle=18),
-        crystal('Inner thorn', (142, 25, 80, 255), 1.35, .15, 20, edge=hot,
-                rotation=[0, 0, -17], delay=3, **thorns),
-        crystal('Broken spur', pink, .82, .14, 16, edge=hot, position=[-.2, 0, .1],
-                rotation=[0, 0, 31], delay=6, **thorns),
-        debris('Ejected chips', 9, [[-.88, .84], [.55, 1.4], [-.2, .2]],
-               color=(200, 94, 138, 255), size=(.06, .14), life=(14, 25), delay=6),
-    ], attach='ground', peak=.12, delivery=dict(kind='targeted'),
-       design='Two asymmetric thorns punch through a rose seam and scatter angular chips.')
+    return effect('Akari_FaultBloom', 'Fault Bloom', 'element', 'dark', .75, [
+        sprite('Split deck', 'T_Crack01', INK, blend='Blend', billboard='Fixed', rotation=[-68, 0, 12], position=[0, .03, 0], life=30, delay=0,
+               size=1.9, size_curve=[[0, .2], [14, 1], [75, 1], [100, .55]], cutoff=dict(start=.12, end=.95, easing='EaseInQuartic'), fade_in=0, fade_out=0),
+        *pages('Thorn', 'T_AkariThorn01', (8, 2), (1.28, 2.56), [(0, 6, 1), (6, 2, 5), (8, 8, 3)], delay=1, at=(0, 1.139, 0)),
+        struck((0, .16), [
+            flash('Break', CORE, .95, life=5, delay=2, angle=90),
+            drops('Struck gold', 7, (.35, .8), delay=3),
+            petals('Deck petals', 9, [[-.8, .8], [.45, 1.15], [0, 0]], delay=3, life=(15, 20), gravity=.0042, start=(.1, .3)),
+        ]),
+    ], attach='ground', peak=3/60, delivery=dict(kind='targeted'),
+       design='A tall rose thorn, ink on one side and crimson on the other with a gold tip, bursts out of a split in the deck, stands, then crumbles from the tip down into falling petals.')

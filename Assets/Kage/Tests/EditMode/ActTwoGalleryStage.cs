@@ -270,6 +270,7 @@ namespace Kage.Tests
             {
                 int effects = Live.Count, particles = 0;
                 foreach (var batch in Batches) effects += ((IList)Read(batch, "items")).Count;
+                if (_vfx.transform.Find("AkariStage") is { } akari) effects += (int)akari.GetComponents<MonoBehaviour>()[0].GetType().GetProperty("Count", Any).GetValue(akari.GetComponents<MonoBehaviour>()[0]);
                 foreach (var ps in _vfx.GetComponentsInChildren<ParticleSystem>()) particles += ps.particleCount;
                 return (effects, particles);
             }
@@ -591,8 +592,22 @@ namespace Kage.Tests
             if (volume != null) volume.gameObject.SetActive(on);
         }
 
-        /// <summary>The fight as the player sees it: the campaign camera's own framing of the two.</summary>
-        public void Game() => Rig.useOverride = false;
+        /// <summary>The fight as the player sees it: the campaign camera's own framing of the two, or that of a move which has the camera (<see cref="CameraRig.Take"/>).</summary>
+        public void Game()
+        {
+            Rig.useOverride = Read(Rig, "_taker") != null;
+            if (Rig.useOverride) (Rig.overrideCenter, Rig.overrideSize) = ((Vector2)Read(Rig, "_takenCenter"), (float)Read(Rig, "_takenSize"));       // a close picture has aimed it since
+        }
+
+        /// <summary>A close picture, after which the camera stands again as the fight has it: an effect of the next frame may take a still of the view, or measure itself by it.</summary>
+        public Texture2D ShootClose(int width, int height)
+        {
+            Close();
+            var shot = Shoot(width, height);
+            Game();
+            Rig.Snap();
+            return shot;
+        }
 
         /// <summary>The camera on a place: its centre and half its height, metres.</summary>
         public void Look(Vector2 centre, float size)

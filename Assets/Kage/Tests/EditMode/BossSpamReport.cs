@@ -227,7 +227,7 @@ namespace Kage.Tests
                             float afterwards = 0f;
                             ctx.Events.Published += e =>
                             {
-                                if (e.Type == CombatEventType.MoveStarted && e.Source == foe && (e.MoveId?.Contains("Shove") == true || e.MoveId == "utsushi.emptyPalm" || e.MoveId == "akari.galeCheck")) shoves++;
+                                if (e.Type == CombatEventType.MoveStarted && e.Source == foe && (e.MoveId?.Contains("Shove") == true || e.MoveId == "utsushi.emptyPalm" || e.MoveId is AkariFight.RingRepulseId)) shoves++;
                                 if (e.Type == CombatEventType.GuardBroken && e.Target == foe) broken++;
                                 if (e.Source == foe && e.Target == kage && e.Type is CombatEventType.Hit or CombatEventType.Blocked) run = 0;
                                 if (e.Source != kage || e.Target != foe) return;

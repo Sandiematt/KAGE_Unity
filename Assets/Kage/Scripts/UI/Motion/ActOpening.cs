@@ -1,0 +1,385 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Kage
+{
+    /// <summary>
+    /// The way Act II opens on the campaign map: a hole with a ragged, lit edge grows in the screen that goes, or closes in it on the way back, and what comes lies under it. One look for the
+    /// unlock (<see cref="ActTwoCeremony"/>) and for every change after it (<see cref="MapChange"/>). The parts that go wear one material (Kage/ActOpening); a step of the opening is five shader
+    /// numbers, so nothing is drawn anew for it. Px of the 1600 x 900 stage, y down.
+    /// </summary>
+    public static class ActOpening
+    {
+        /// <summary>How far the ink of the edge runs ahead and stays behind.</summary>
+        const float Ragged = 150f;
+
+        static readonly int AtId = Shader.PropertyToID("_ActOpenAt"), HowId = Shader.PropertyToID("_ActOpenHow"), LightId = Shader.PropertyToID("_ActOpenLight"),
+            TurnId = Shader.PropertyToID("_ActOpenTurn"), NoiseId = Shader.PropertyToID("_ActOpenNoise");
+
+        static Material material;
+        static Texture2D noise;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset() { (material, noise) = (null, null); }
+
+        static Material Ink
+        {
+            get
+            {
+                if (material != null) return material;
+                var shader = Resources.Load<Shader>("Kage/ActOpening");
+                if (shader == null || !shader.isSupported) return null;
+                noise = Clouds();
+                return material = new Material(shader) { name = "ActOpening", hideFlags = HideFlags.HideAndDontSave };
+            }
+        }
+
+        /// <summary>Gives everything drawn under <paramref name="going"/> the edge. False without the shader: then it can only fade.</summary>
+        public static bool Wear(Transform going)
+        {
+            var ink = Ink;
+            if (ink == null) return false;
+            foreach (var g in going.GetComponentsInChildren<Graphic>(true))
+                if (g.material == g.defaultMaterial) g.material = ink;
+            return true;
+        }
+
+        /// <summary>The radius at which the opening has passed everything on the stage, from a centre.</summary>
+        public static float Reach(Vector2 centre)
+        {
+            float x = Mathf.Max(centre.x, 1600f - centre.x), y = Mathf.Max(centre.y, 900f - centre.y);
+            return Mathf.Sqrt(x * x + y * y) + Ragged * .55f;
+        }
+
+        /// <summary>The radius of an opening that is <paramref name="open"/> wide, 0 to 1: at 0 nothing of it is seen and at 1 it has passed every corner.</summary>
+        public static float Radius(Vector2 centre, float open) { return Mathf.Lerp(-Ragged * .55f, Reach(centre), open); }
+
+        /// <summary>
+        /// Puts the opening at <paramref name="open"/>, 0 to 1. <paramref name="outside"/>: what goes lies around it (Act II opens); else it lies in it (Act II closes). The colours of what goes turn as the opening starts, or before
+        /// that by <paramref name="early"/>, 0 to 1.
+        /// </summary>
+        public static void Set(RectTransform stage, Vector2 centre, float open, bool outside, Color light, Color turn, float early = 0f)
+        {
+            Vector2 corner = stage.rect.min + new Vector2(0f, stage.rect.height);
+            Vector3 at = stage.TransformPoint(new Vector3(corner.x + centre.x, corner.y - centre.y, 0f));
+            Shader.SetGlobalVector(AtId, new Vector4(at.x, at.y, 1f / Mathf.Max(1e-6f, stage.lossyScale.x), Radius(centre, open)));
+            Shader.SetGlobalVector(HowId, new Vector4(outside ? 1f : -1f, Ragged, 720f, outside ? 26f : 13f));
+            Shader.SetGlobalVector(LightId, Shown(light));
+            Shader.SetGlobalVector(TurnId, Shown(Ui.A(turn, turn.a * Mathf.Clamp01((outside ? open : 1f - open) * 9f + early))));
+            Shader.SetGlobalTexture(NoiseId, noise);
+        }
+
+        /// <summary>A colour as the shader counts with it: a global one is handed over as it is.</summary>
+        static Vector4 Shown(Color c) { return QualitySettings.activeColorSpace == ColorSpace.Linear ? c.linear : c; }
+
+        /// <summary>Soft clouds that repeat without a seam: what makes the edge ragged.</summary>
+        static Texture2D Clouds()
+        {
+            const int N = 128;
+            var random = new System.Random(29);
+            var sum = new float[N * N];
+            foreach (var (cells, share) in new[] { (4, .5f), (8, .28f), (16, .15f), (32, .07f) })
+            {
+                var grid = new float[cells * cells];
+                for (int i = 0; i < grid.Length; i++) grid[i] = (float)random.NextDouble();
+                for (int y = 0; y < N; y++)
+                    for (int x = 0; x < N; x++)
+                    {
+                        float u = x * cells / (float)N, v = y * cells / (float)N;
+                        int i = (int)u, j = (int)v, i1 = (i + 1) % cells, j1 = (j + 1) % cells;
+                        float a = Mathf.SmoothStep(0f, 1f, u - i), b = Mathf.SmoothStep(0f, 1f, v - j);
+                        sum[y * N + x] += share * Mathf.Lerp(Mathf.Lerp(grid[j * cells + i], grid[j * cells + i1], a), Mathf.Lerp(grid[j1 * cells + i], grid[j1 * cells + i1], a), b);
+                    }
+            }
+            var px = new Color32[N * N];
+            for (int i = 0; i < px.Length; i++)
+            {
+                byte b = (byte)(255f * Mathf.Clamp01((sum[i] - .5f) * 1.7f + .5f));
+                px[i] = new Color32(b, b, b, 255);
+            }
+            var t = new Texture2D(N, N, TextureFormat.RGBA32, true, true) { name = "ActOpeningClouds", wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear, hideFlags = HideFlags.HideAndDontSave };
+            t.SetPixels32(px);
+            t.Apply(true, true);
+            return t;
+        }
+    }
+
+    /// <summary>What stands on a campaign map, found by the names <see cref="CampaignScreen"/> gives: the parts of the top bar in their order, the chapter rows, the panel with its nodes.</summary>
+    public sealed class MapParts
+    {
+        public readonly List<RectTransform> Bar = new List<RectTransform>(), Rows = new List<RectTransform>(), Nodes = new List<RectTransform>();
+        public RectTransform Keys, Map, Card;
+
+        public MapParts(Transform screen)
+        {
+            bool bar = false;
+            foreach (Transform t in screen)
+            {
+                if (!t.gameObject.activeSelf || !(t is RectTransform rt)) continue;     // what was taken down goes only at the frame's end
+                string name = t.name;
+                if (name == "Back") bar = true;
+                if (name.StartsWith("Chapter_", StringComparison.Ordinal)) { bar = false; Rows.Add(rt); }
+                else if (name == "KeyHints") { bar = false; Keys = rt; }
+                else if (name == "Map") Map = rt;
+                else if (name == "CardColumn") Card = rt;
+                else if (bar) Bar.Add(rt);
+            }
+            if (Map == null) return;
+            foreach (Transform t in Map)
+                if (t.gameObject.activeSelf && t.name.StartsWith("Node_", StringComparison.Ordinal)) Nodes.Add((RectTransform)t);
+        }
+
+        /// <summary>Everything but the backdrop and the front petals, the panel's nodes left out: they lie on the panel.</summary>
+        public IEnumerable<RectTransform> All()
+        {
+            foreach (var b in Bar) yield return b;
+            foreach (var r in Rows) yield return r;
+            if (Keys != null) yield return Keys;
+            if (Map != null) yield return Map;
+            if (Card != null) yield return Card;
+        }
+
+        /// <summary>The middle of an act's row in the rail, stage px.</summary>
+        public Vector2 RowCentre(string chapter)
+        {
+            foreach (var r in Rows)
+                if (r.name == "Chapter_" + chapter) return new Vector2(r.anchoredPosition.x + r.sizeDelta.x * .5f, -r.anchoredPosition.y + r.sizeDelta.y * .5f);
+            return new Vector2(198f, 442f);
+        }
+    }
+
+    /// <summary>
+    /// The change between Act II and the other chapters on the map: Act II opens out of its row in the rail, or closes into it again, a little quicker. The map that goes is not drawn a second
+    /// time: its own parts are taken aside before the screen is built again (<see cref="Leave"/>) and laid over the new ones (<see cref="Arrive"/>), which take input from the first moment.
+    /// The parts both maps have stand in the same places the whole time and move from one act's to the other's, so nothing jumps.
+    /// <para>All of it is a function of how far Act II is open, so a press in the middle turns it round where it is.</para>
+    /// </summary>
+    [AddComponentMenu("")]
+    public sealed class MapChange : MonoBehaviour
+    {
+        public const float OpenSeconds = .85f, CloseSeconds = .7f;
+
+        static readonly CubicBezier Eased = new CubicBezier(.25f, .15f, .5f, 1f);
+        static readonly Color OpenLight = Ui.A(Ui.Hex("#ff9dba"), .95f), OpenTurn = Ui.A(Ui.Hex("#c84f78"), .9f);
+        static readonly Color CloseLight = Ui.A(Ui.Hex("#f0483c"), .85f), CloseTurn = Ui.A(Ui.Hex("#7c1a20"), .9f);
+
+        /// <summary>A part both maps have: where each has it, and how large.</summary>
+        struct Shared
+        {
+            public RectTransform goes, comes;
+            public UiOffsets goesAt, comesAt;
+            public Vector2 goesHome, comesHome, goesSize, comesSize;
+        }
+
+        readonly List<Shared> shared = new List<Shared>();
+        RectTransform stage;
+        CanvasGroup group;
+        RectTransform stroke;
+        Vector2 centre;
+        bool opening, arrived, inked, started;
+        float open, from, startedAt, seconds;
+
+        /// <summary>How far Act II is open, 0 to 1.</summary>
+        public float Open { get { return open; } }
+
+        /// <summary>Taken aside, and its new map not built yet. One that is on the screen goes with it when the screen is built again for some other reason.</summary>
+        public bool Waiting { get { return !arrived; } }
+
+        /// <summary>How long a change takes that starts at <paramref name="from"/>: what is left of it, but never a flicker.</summary>
+        public static float SecondsFrom(float from, bool opening) { return opening ? Mathf.Max(.3f, OpenSeconds * (1f - from)) : Mathf.Max(.25f, CloseSeconds * from); }
+
+        /// <summary>How far Act II is open <paramref name="t"/> seconds after a change that started at <paramref name="from"/>.</summary>
+        public static float OpenAt(float t, float from, bool opening)
+        {
+            return Mathf.Lerp(from, opening ? 1f : 0f, Eased.Evaluate(t / SecondsFrom(from, opening)));
+        }
+
+        /// <summary>
+        /// Call before the screen is built again for another chapter: takes what is on it aside. <paramref name="running"/> is the change under way, if any: it is turned round, or carried on when the
+        /// new chapter has the look that is coming already. Null when there is nothing to change or motion is off.
+        /// </summary>
+        public static MapChange Leave(RectTransform screen, MapChange running, bool fromActTwo, bool toActTwo)
+        {
+            bool under = running != null && running.arrived;
+            if (!UiClock.Animate) { if (under) HomeKit.Kill(running.gameObject); return null; }
+            if (under) running.Rest();
+            if (fromActTwo == toActTwo)
+            {
+                if (!under) return null;
+                running.arrived = false;
+                running.transform.SetParent(screen.parent, false);
+                return running;
+            }
+            float at = under ? running.open : fromActTwo ? 1f : 0f;
+            if (under) HomeKit.Kill(running.gameObject);
+            var node = Ui.Fill(screen.parent, "Leaving");
+            for (int i = 0, n = screen.childCount; i < n; i++)
+            {
+                var child = screen.GetChild(0);
+                child.SetParent(node, false);
+            }
+            var change = node.gameObject.AddComponent<MapChange>();
+            change.opening = toActTwo;
+            change.open = change.from = at;
+            return change;
+        }
+
+        /// <summary>The new map is built: the old one lies over it and goes.</summary>
+        public void Arrive(RectTransform screen)
+        {
+            transform.SetParent(screen, false);
+            transform.SetAsLastSibling();
+            stage = screen;
+            bool first = !started && group == null;
+            if (first)
+            {
+                // its own canvas: what moves on it must not make the new map batch again
+                gameObject.AddComponent<Canvas>();
+                group = gameObject.AddComponent<CanvasGroup>();
+                group.blocksRaycasts = group.interactable = false;
+                inked = ActOpening.Wear(transform);
+                seconds = SecondsFrom(from, opening);
+            }
+            arrived = true;
+            var old = new MapParts(transform);
+            var now = new MapParts(screen);
+            centre = (opening ? now : old).RowCentre(ActTwoUnlock.Chapter);
+            Pair(old, now);
+
+            // the new panel lies whole under the old one: its own fade would show the hills through both
+            if (now.Map != null) Settle(now.Map);
+            float past = started ? UiClock.Now - startedAt : 0f;        // carried on: part of the way is behind it
+            for (int i = 0; i < now.Nodes.Count; i++) UiFx.In(now.Nodes[i], UiAnims.NodePop(Mathf.Max(0f, Reached(now, now.Nodes[i]) - .06f - past)));
+            if (first)
+            {
+                for (int i = 0; i < old.Nodes.Count; i++) UiFx.In(old.Nodes[i], GoAway(Mathf.Max(0f, Reached(old, old.Nodes[i]) - .2f)));
+                if (old.Card != null && old.Card.childCount > 0) UiFx.In(old.Card, new UiAnim("cardOut", .18f).Eased(UiEase.EaseIn).FromTo(UiProp.Alpha, 1f, 0f));
+            }
+            if (first && opening) PetalRush.Loose(screen, centre, PlatformQuality.Constrained ? 26 : 44);
+            Step(open);
+        }
+
+        /// <summary>A node of the map that goes: it shrinks away just before the opening comes to it.</summary>
+        static UiAnim GoAway(float delay)
+        {
+            return new UiAnim("cpGo", .2f, delay).Eased(UiEase.EaseIn).FromTo(UiProp.Alpha, 1f, 0f).FromTo(UiProp.Scale, 1f, .6f);
+        }
+
+        /// <summary>Ends the entrances of a part at once.</summary>
+        internal static void Settle(RectTransform part)
+        {
+            foreach (var a in part.GetComponents<UiAnimator>()) a.Cancel();
+        }
+
+        /// <summary>When the opening's edge comes to a node, seconds from the start.</summary>
+        float Reached(MapParts map, RectTransform node)
+        {
+            Vector2 at = map.Map.anchoredPosition + node.anchoredPosition + new Vector2(node.sizeDelta.x, -node.sizeDelta.y) * .5f;
+            float far = Vector2.Distance(new Vector2(at.x, -at.y), centre);
+            for (float t = 0f; t < seconds; t += .02f)
+            {
+                float r = ActOpening.Radius(centre, OpenAt(t, from, opening));
+                if (opening ? r >= far : r <= far) return t;
+            }
+            return seconds;
+        }
+
+        // ---------------- the parts both have ----------------
+
+        void Pair(MapParts old, MapParts now)
+        {
+            shared.Clear();
+            stroke = null;
+            var taken = new HashSet<RectTransform>();
+            foreach (var b in now.Bar)
+            {
+                var a = Same(b, old.Bar, taken);
+                if (a != null) { taken.Add(a); Add(a, b, a.anchoredPosition, b.anchoredPosition); }
+                else if (b.name == "Brush") stroke = b;
+            }
+            for (int i = 0; i < Mathf.Min(old.Rows.Count, now.Rows.Count); i++) Add(old.Rows[i], now.Rows[i], old.Rows[i].anchoredPosition, now.Rows[i].anchoredPosition);
+            if (old.Map != null && now.Map != null) Add(old.Map, now.Map, old.Map.anchoredPosition, now.Map.anchoredPosition);
+            // the hints stand somewhere else in their holder, which fills the screen
+            if (old.Keys != null && now.Keys != null && old.Keys.childCount > 0 && now.Keys.childCount > 0)
+                Add(old.Keys, now.Keys, ((RectTransform)old.Keys.GetChild(0)).anchoredPosition, ((RectTransform)now.Keys.GetChild(now.Keys.childCount - 1)).anchoredPosition);
+        }
+
+        static RectTransform Same(RectTransform of, List<RectTransform> among, HashSet<RectTransform> taken)
+        {
+            string text = of.TryGetComponent<Text>(out var t) ? t.text : null;
+            foreach (var a in among)
+                if (a.name == of.name && !taken.Contains(a) && (text == null || (a.TryGetComponent<Text>(out var other) && other.text == text))) return a;
+            return null;
+        }
+
+        void Add(RectTransform goes, RectTransform comes, Vector2 goesHome, Vector2 comesHome)
+        {
+            shared.Add(new Shared
+            {
+                goes = goes, comes = comes, goesAt = UiOffsets.Of(goes), comesAt = UiOffsets.Of(comes),
+                goesHome = goesHome, comesHome = comesHome, goesSize = goes.sizeDelta, comesSize = comes.sizeDelta,
+            });
+        }
+
+        void Step(float share)
+        {
+            open = share;
+            if (inked) ActOpening.Set(stage, centre, open, opening, opening ? OpenLight : CloseLight, opening ? OpenTurn : CloseTurn);
+            else group.alpha = opening ? 1f - open : open;
+            float done = opening ? open : 1f - open;
+            for (int i = 0; i < shared.Count; i++)
+            {
+                var s = shared[i];
+                Vector2 at = Vector2.Lerp(s.goesHome, s.comesHome, done);
+                Vector2 size = Vector2.Lerp(s.goesSize, s.comesSize, done);
+                if (s.goes != null) Put(s.goes, s.goesAt, at - s.goesHome, size, s.goesSize);
+                if (s.comes != null) Put(s.comes, s.comesAt, at - s.comesHome, size, s.comesSize);
+            }
+            if (stroke != null) stroke.localScale = new Vector3(Mathf.Clamp01(done * 1.6f), 1f, 1f);
+        }
+
+        static void Put(RectTransform part, UiOffsets offsets, Vector2 off, Vector2 size, Vector2 own)
+        {
+            offsets.SetAnim(off);
+            if ((size - own).sqrMagnitude > 1e-4f) part.localScale = new Vector3(own.x > 0f ? size.x / own.x : 1f, own.y > 0f ? size.y / own.y : 1f, 1f);
+        }
+
+        /// <summary>Everything stands where its own map has it.</summary>
+        void Rest()
+        {
+            for (int i = 0; i < shared.Count; i++)
+            {
+                var s = shared[i];
+                if (s.goes != null) Home(s.goes, s.goesAt, s.goesSize, s.comesSize);
+                if (s.comes != null) Home(s.comes, s.comesAt, s.comesSize, s.goesSize);
+            }
+            if (stroke != null) stroke.localScale = Vector3.one;
+            shared.Clear();
+        }
+
+        static void Home(RectTransform part, UiOffsets offsets, Vector2 own, Vector2 other)
+        {
+            offsets.SetAnim(Vector2.zero);
+            if (own != other) part.localScale = Vector3.one;
+        }
+
+        void Update()
+        {
+            if (!arrived) return;
+            if (!UiClock.Animate) { End(); return; }
+            // the frame that built the new map was a long one: the change starts after it
+            if (!started) { started = true; startedAt = UiClock.Now; }
+            float t = UiClock.Now - startedAt;
+            if (t >= seconds) { End(); return; }
+            Step(OpenAt(t, from, opening));
+        }
+
+        void End()
+        {
+            Rest();
+            HomeKit.Kill(gameObject);
+        }
+    }
+}

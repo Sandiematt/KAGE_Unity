@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_RibbonRise",
+  "role": "Akari turns from the Hostess into the Crimson Waltz: silk winds up round her, and she throws it open",
+  "style": "Stylized hard-edged sumi ink and lacquer on flat shapes: ink outline, flat values, a hair of gold. It lies over a bright pink street and over a dark stage",
+  "dominant_shape": "Crimson silk with a dark back in a rising spiral, open in the middle where she stands",
+  "palette": {
+    "core": [
+      255,
+      217,
+      226
+    ],
+    "body": [
+      200,
+      35,
+      63
+    ],
+    "dark": [
+      46,
+      15,
+      34
+    ],
+    "matter": [
+      240,
+      124,
+      149
+    ],
+    "accent": [
+      212,
+      175,
+      106
+    ]
+  },
+  "delivery": {
+    "kind": "self"
+  },
+  "anchor": "ground",
+  "beats": [
+    {
+      "frame": 10,
+      "name": "winds",
+      "expect": "Silk at the height of her knees, petals leave the deck"
+    },
+    {
+      "frame": 26,
+      "name": "climbs",
+      "expect": "The spiral is at her waist and shoulders"
+    },
+    {
+      "frame": 42,
+      "name": "open",
+      "expect": "She throws it off: the silk is wide, a point of light, a flat ring starts out over the deck"
+    },
+    {
+      "frame": 54,
+      "name": "wave",
+      "expect": "The ring is wide and thin, petals go out low to both sides"
+    },
+    {
+      "frame": 74,
+      "name": "exit",
+      "expect": "Petals come down on the deck"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Ink ring",
+      "role": "ground: where she stands",
+      "primitive": "Ring",
+      "exit": "gone by absolute f38"
+    },
+    {
+      "name": "1:Ring",
+      "role": "ground: its line of colour",
+      "primitive": "Ring",
+      "exit": "gone by absolute f37"
+    },
+    {
+      "name": "2:First silk",
+      "role": "body: the first length climbs from the deck",
+      "primitive": "Model",
+      "exit": "gone by absolute f30"
+    },
+    {
+      "name": "3:Second silk",
+      "role": "body: the second follows it past her waist",
+      "primitive": "Model",
+      "exit": "gone by absolute f40"
+    },
+    {
+      "name": "4:Third silk",
+      "role": "body: the third reaches her hands",
+      "primitive": "Model",
+      "exit": "gone by absolute f43"
+    },
+    {
+      "name": "5:Thrown open",
+      "role": "body: the silk goes outwards",
+      "primitive": "Model",
+      "exit": "gone by absolute f59"
+    },
+    {
+      "name": "6:Thrown wide",
+      "role": "body: the silk goes outwards, low",
+      "primitive": "Model",
+      "exit": "gone by absolute f61"
+    },
+    {
+      "name": "7:Leaving the deck, left",
+      "role": "secondary: petals rise with the silk",
+      "primitive": "petals",
+      "exit": "gone by absolute f57"
+    },
+    {
+      "name": "8:Leaving the deck, right",
+      "role": "secondary: petals rise with the silk",
+      "primitive": "petals",
+      "exit": "gone by absolute f58"
+    },
+    {
+      "name": "9:Open",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f46"
+    },
+    {
+      "name": "9:Open/0:Long arm",
+      "role": "contact",
+      "primitive": "needles",
+      "exit": "gone by absolute f5"
+    },
+    {
+      "name": "9:Open/1:Short arm",
+      "role": "contact",
+      "primitive": "needles",
+      "exit": "gone by absolute f5"
+    },
+    {
+      "name": "10:Wave ink 1",
+      "role": "ground: the wave",
+      "primitive": "Ring",
+      "exit": "gone by absolute f76"
+    },
+    {
+      "name": "11:Wave ink 2",
+      "role": "ground: the wave",
+      "primitive": "Ring",
+      "exit": "gone by absolute f76"
+    },
+    {
+      "name": "12:Wave ink 3",
+      "role": "ground: the wave",
+      "primitive": "Ring",
+      "exit": "gone by absolute f76"
+    },
+    {
+      "name": "13:Wave 1",
+      "role": "ground: its line of colour",
+      "primitive": "Ring",
+      "exit": "gone by absolute f75"
+    },
+    {
+      "name": "14:Wave 2",
+      "role": "ground: its line of colour",
+      "primitive": "Ring",
+      "exit": "gone by absolute f75"
+    },
+    {
+      "name": "15:Wave 3",
+      "role": "ground: its line of colour",
+      "primitive": "Ring",
+      "exit": "gone by absolute f75"
+    },
+    {
+      "name": "16:The wave takes them, left",
+      "role": "secondary: petals are carried out and fall",
+      "primitive": "petals",
+      "exit": "gone by absolute f83"
+    },
+    {
+      "name": "17:The wave takes them, right",
+      "role": "secondary: petals are carried out and fall",
+      "primitive": "petals",
+      "exit": "gone by absolute f83"
+    }
+  ],
+  "acceptance": [
+    "The silk climbs and is seen before and behind an open middle",
+    "The change from winding in to going out is one clear moment",
+    "The wave stays low and flat"
+  ],
+  "avoid": [
+    "Neon magenta, haze, soft glows or fog",
+    "A light that hides the drawing for longer than 5 frames",
+    "A tornado or a column of light",
+    "A shock wave like an explosion"
+  ]
+}

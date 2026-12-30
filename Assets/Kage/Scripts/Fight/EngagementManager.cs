@@ -178,7 +178,7 @@ namespace Kage
             foreach (var shot in owner.ctx.Projectiles)
                 if (shot != null && shot.Owner == owner && shot.Alive) return true;
             foreach (var hazard in owner.ctx.Hazards)
-                if (hazard != null && hazard.Owner == owner && hazard.Alive && !hazard.Armed) return true;
+                if (hazard != null && hazard.Owner == owner && hazard.Alive) return true;
             return false;
         }
 

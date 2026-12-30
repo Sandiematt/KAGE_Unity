@@ -1,0 +1,298 @@
+{
+  "id": "VFX_Akari_EclipseLily",
+  "name": "Eclipse Lily",
+  "category": "boss",
+  "element": "dark",
+  "duration": 0.76,
+  "loop": false,
+  "attach": "body",
+  "peak": 0.08333333333333333,
+  "impact": 0,
+  "light": [
+    1,
+    0.85,
+    0.6
+  ],
+  "seed": 1729,
+  "layers": [
+    {
+      "name": "Lily 1",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariLily01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 5,
+      "delay": 0,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        0.08,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 1,
+        "start": 0,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        2.61,
+        2.61,
+        1
+      ],
+      "scale_end": [
+        2.61,
+        2.61,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Lily 2",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariLily01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 33,
+      "delay": 5,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        0.08,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 3,
+        "start": 5,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        2.61,
+        2.61,
+        1
+      ],
+      "scale_end": [
+        2.61,
+        2.61,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Seed",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Flare01.png",
+      "color": [
+        255,
+        241,
+        214,
+        255
+      ],
+      "life": 5,
+      "delay": 4,
+      "size": 0.8,
+      "size_curve": [
+        [
+          0,
+          0.55
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          100,
+          0.15
+        ]
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "fade_in": 0,
+      "fade_out": 3.0,
+      "emissive": 1.6,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Pollen",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariDrop01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "count": 8,
+      "life": [
+        18,
+        27
+      ],
+      "delay": 4,
+      "blend": "Blend",
+      "billboard": "DirectionalBillboard",
+      "size": [
+        0.085,
+        0.13
+      ],
+      "size_end": [
+        0.02,
+        0.03
+      ],
+      "easing": "EaseInCubic",
+      "spawn": {
+        "shape": "Circle",
+        "axis": "ZAxis",
+        "radius": [
+          0.06,
+          0.1
+        ],
+        "rotate": true,
+        "division": 8,
+        "order": "Order",
+        "angle_noise": 16
+      },
+      "travel": {
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          0,
+          [
+            0.75,
+            1.1
+          ],
+          0
+        ],
+        "easing": "EaseOutQuartic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.0004,
+            0
+          ]
+        }
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Falling petals",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariPetal01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "count": 4,
+      "life": [
+        17,
+        21
+      ],
+      "delay": 20,
+      "blend": "Blend",
+      "billboard": "RotatedBillboard",
+      "rotation": [
+        0,
+        0,
+        [
+          -180,
+          180
+        ]
+      ],
+      "spin": [
+        0,
+        0,
+        [
+          -7,
+          7
+        ]
+      ],
+      "size": [
+        0.15,
+        0.25
+      ],
+      "size_end": [
+        0.03,
+        0.06
+      ],
+      "easing": "EaseInQuartic",
+      "interval": 1,
+      "spawn": {
+        "shape": "Circle",
+        "axis": "ZAxis",
+        "radius": [
+          0.4,
+          0.8
+        ],
+        "rotate": false,
+        "division": 4,
+        "order": "Order",
+        "angle_noise": 16
+      },
+      "travel": {
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          [
+            -0.35,
+            0.35
+          ],
+          [
+            -0.25,
+            0.1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "easing": "EaseOutQuartic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.0032,
+            0
+          ]
+        }
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    }
+  ],
+  "design": "A bud springs open into a spider lily: seven thin crimson petals curl back round a black sun rimmed with gold, whiskers with gold beads reach past them, and the petals let go one by one.",
+  "delivery": {
+    "kind": "targeted"
+  }
+}

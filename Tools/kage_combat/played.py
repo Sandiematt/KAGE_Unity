@@ -54,8 +54,8 @@ def stays(him, key, count, strikes, names, stride):
         found = him.get(key)
         return found if found and len(found)==count and any(found) else None
     plain = contract.base(key)
-    if plain in ('Walk','Run'):
-        step = him[plain.lower()]
+    if plain in ('Walk','WalkBack','Run'):
+        step = him['run' if plain=='Run' else 'walk']
         return [stride/count/step]*count if step>0 else None
     found = [0.]*count
     for name in {key if contract.is_attack(key) else plain, *names}:

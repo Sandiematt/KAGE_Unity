@@ -66,7 +66,7 @@ namespace Kage.Tests
             Assert.AreEqual("The Spar", card.Title);
             Assert.AreEqual("Interlude · Memory spar", card.KindLine);
             StringAssert.StartsWith("Rem, Young Rem.", card.Description);
-            Assert.AreEqual("Fight", card.Action);
+            Assert.AreEqual("Spar", card.Action, "it goes into the fight, with no loadout");
             Assert.IsTrue(card.CanStart);
             Assert.AreEqual(0, card.Coins);
             Assert.AreEqual(0, card.Gems);

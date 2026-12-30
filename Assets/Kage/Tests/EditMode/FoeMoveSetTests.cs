@@ -87,6 +87,7 @@ namespace Kage.Tests
             (KasaneAbilities.Fang, FoeCheck.Travel, DrawnSteps),
             (KasaneAbilities.Closed, FoeCheck.Cast, "his seal opens on the floor while the third cast is still to come, and his heel brings it down long after it: the heel is no blow of the move"),
         });
+        [Test] public void Akari_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Akari.Id);
         [Test] public void HollowWard_FightsWithMovesOfItsOwn() => FoeMoveSetChecks.Check(HollowWard.Id,
             allowed: new[]
             {
@@ -101,7 +102,7 @@ namespace Kage.Tests
         public void EveryFoeWithASetOfHisOwn_HasATestHere()
         {
             var tested = new[] { OrderIronclad.Id, OrderFootman.Id, FootmanBoss.Id, HollowShade.Id, HollowTutorial.Id, OrderRunner.Id, OrderShieldbearer.Id, OrderChainthrower.Id, HollowFlicker.Id, HollowHusk.Id, Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id,
-                Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, HollowWard.Id, HollowMimic.Id };
+                Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, Akari.Id, HollowWard.Id, HollowMimic.Id };
             CollectionAssert.AreEquivalent(tested, CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).moveSet != null));
         }
 

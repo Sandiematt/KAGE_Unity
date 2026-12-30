@@ -1,6 +1,6 @@
 # Akari, the Memory Blade: three-phase redesign (script, fight, VFX)
 
-Status: proposal. It replaces the four-step structure in `docs/akari-fans-combat.md` (I, II, III, Requiem as its own phase) with three
+Status: the three phases, the shifts and the palette were built on 2026-12-30, in the form of [the move and effect sheet](act2-sprite-moves/akari.md), which wins where the two differ. The script below is still a proposal. It replaces the four-step structure in `docs/akari-fans-combat.md` (I, II, III, Requiem as its own phase) with three
 phases. The Requiem stays, as phase III's one-time finale. Every existing ability keeps a home; none is cut. The VFX follows the
 costume-matched language: petals, fans, silk ribbons, sumi ink and gold trim, with no neon magenta.
 
@@ -33,7 +33,7 @@ short enough to voice. New lines need ElevenLabs takes, and any rewording change
 - akari: I made him a promise. I keep my promises, even the ones that hurt.
 - akari: Turn around, Kage. Drink your tea somewhere far from here.
 - kage: Not without my brother.
-- akari: *(fans open)* Then let's see if you're worth what he gave up for you.
+- akari: *(her rings chime one after the other as she takes her stance)* Then let's see if you're worth what he gave up for you.
 
 **act2.boss.phase1**, the shift into II
 
@@ -59,7 +59,7 @@ short enough to voice. New lines need ElevenLabs takes, and any rewording change
 - akari: Every memory Takashi shaved off this city is still in there. Rem wanted to give them back.
 - kage: Then why erase mine?
 - akari: Because the Core feeds on what you love. He couldn't let it find you.
-- akari: *(presses a closed fan into his hand)* He's still inside. I could only keep half my promise... go and keep the other half.
+- akari: *(presses a single ring into his hand)* He's still inside. I could only keep half my promise... go and keep the other half.
 - kage: I will. Rest, Akari.
 
 These story facts are proposals for the owner to confirm: Hannya, the tea house safehouse, Rem's promise, and the Core feeding on memories.

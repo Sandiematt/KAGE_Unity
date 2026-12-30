@@ -26,6 +26,7 @@ namespace Kage
             new StringTable { id = "sayo", chance = new[] { 0.8f, 0.92f }, beat = new[] { 6, 4 } },
             new StringTable { id = "utsushi", chance = new[] { 0.84f, 0.94f }, beat = new[] { 5, 3 } },
             new StringTable { id = "kasane", chance = new[] { 0.88f, 0.96f }, beat = new[] { 4, 2 } },
+            new StringTable { id = "akari", chance = new[] { 0.72f, 0.88f, 0.96f }, beat = new[] { 8, 5, 2 } },
             new StringTable { id = "raikon", chance = new[] { 0.65f, 0.82f, 0.93f, 0.97f }, beat = new[] { 10, 6, 3, 2 } },
         };
 

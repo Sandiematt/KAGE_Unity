@@ -27,7 +27,7 @@ Three STL exports (branch, tower, shelf) count as zero. The two cloud pictures T
 | In the game | From | How much is Tripo's |
 |---|---|---|
 | `Resources/Kage/Storm/storm_clouds.png`, five forms | Tower from three sides and shelf from two, four of them hung upside down so the billows hang | The outline and where the billows are, how large and how near. The tones, the round heads and the ink are drawn over them by `clouds2d.py` |
-| `Content/CoreUI/UI/Sakura/sakura_tree.png`, the tree of the Act II map | The bare tree (the owner's reference, 2026-12-29: single blossoms on fine twigs, a twisted trunk on a rock ledge) | Trunk, boughs, twigs, roots and rock. `cherry2d.py` inks them, lets finer twigs grow on and sets the blossoms of `blossoms.py` along them, which have the proportions of the Tripo petal |
+| `Art/Tripo/Sakura/sakura_tree.png`, the tree the Act II map had, in no screen any more since 2026-12-30 | The bare tree (the owner's reference, 2026-12-29: single blossoms on fine twigs, a twisted trunk on a rock ledge) | Trunk, boughs, twigs, roots and rock. `cherry2d.py` inks them, lets finer twigs grow on and sets the blossoms of `blossoms.py` along them, which have the proportions of the Tripo petal |
 | `Art/Tripo/Sakura/sakura_branch.png`, in no screen any more | The branch | All of the form; `branch2d.py` colours and inks it |
 | `Art/Tripo/Sakura/sakura_blossom.png`, four sides, in no screen any more | One blossom cut out of the branch (`cut.py`, `trim.py`) | All of the form |
 | `sakura_petal.png`, 24 steps of a turn | That blossom's lowest petal | Its proportions and curl. The sheet is built clean by `petal.py`, because the cut one was torn at the foot |
@@ -40,7 +40,7 @@ With `B` for Blender 5.2 (`-b --factory-startup -P`), `T` for `Tools/tripo_ink` 
 
 ```
 B T/tree_passes.py -- <full path>/Sakura_Tree.glb S c 2400 82
-python T/cherry2d.py S/c Assets/Kage/Content/CoreUI/UI/Sakura/sakura_tree.png 1600
+python T/cherry2d.py S/c Assets/Kage/Art/Tripo/Sakura/sakura_tree.png 1600
 
 B T/passes.py -- Raikon_StormTower.stl S tower 1600 999999 0,180,-90:FH 0,180,90:BH 0,176,-52:QH
 B T/passes.py -- Raikon_StormShelf.stl S shelf 2000 999999 0,180,-90:FH 0,4,-125:Q

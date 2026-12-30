@@ -71,12 +71,11 @@ namespace Kage
         }
 
         /// <summary>
-        /// Whose set draws a character: his own as a rule. Null for Akari, who keeps her part set, set or no set. Young Kage and young Rem have theirs since 2026-12-29.
+        /// Whose set draws a character: his own as a rule. Young Kage and young Rem have theirs since 2026-12-29, and Akari since 2026-12-30.
         /// </summary>
         internal static string SetId(string id) => id switch
         {
             HollowTutorial.Id => HollowShade.Id,
-            Akari.Id => null,
             _ => id,
         };
 
@@ -84,7 +83,7 @@ namespace Kage
         /// Act II's own sprite fighters. What reads their drawing and not the hidden rig asks this first, because Act I's fighters and Kage keep what they had:
         /// the picture in the HUD medal, the contact shadow and the ash of a body that dissolves, and the trail of the left hand's weapon.
         /// </summary>
-        internal static bool IsActTwos(string id) => id is Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or HollowWard.Id or HollowMimic.Id;
+        internal static bool IsActTwos(string id) => id is Akari.Id or Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or HollowWard.Id or HollowMimic.Id;
 
         /// <summary>
         /// The set of a character, or null when he is drawn by his part set, for a caller without a <see cref="StageSprites"/>. Where the game can't wait for a file
@@ -137,6 +136,7 @@ namespace Kage
             ["kage_tsubame"] = (39, 24),
             ["kage_yamigama"] = (80, 50),
             ["kage_yari"] = (77, 34),
+            ["akari"] = (263, 117),
             ["garan"] = (141, 63),
             ["hisame"] = (64, 29),
             ["hollow_flicker"] = (18, 9),

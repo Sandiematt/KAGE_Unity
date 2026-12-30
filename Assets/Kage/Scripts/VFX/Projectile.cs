@@ -72,6 +72,13 @@ namespace Kage
         public System.Action<Projectile, IHittable, HitResult> onHit;
         /// <summary>It is not spent by the arena edge (a petal blade circling past a wall on its lap). Its life still ends it.</summary>
         public bool ignoreBounds;
+
+        // ---- Akari's rings (docs/act2-sprite-moves/akari.md). Off by default too. ----
+        /// <summary>
+        /// Kage can parry it, whatever the shared rule for projectiles says (<see cref="ParryTuning.parryProjectiles"/>). It is spent, his guard may go up again after a parry's short
+        /// lockout, and <see cref="onHit"/> is told <see cref="HitResult.Parried"/>. It staggers nobody: what it costs its thrower is the thrower's own business.
+        /// </summary>
+        public bool parryable;
     }
 
     /// <summary>
@@ -271,7 +278,7 @@ namespace Kage
             {
                 // a blade projectile (the Crescent) carries the weapon's damage; a kunai doesn't
                 attacker = Owner, w = w, dmg = DamageCalc.For(Owner, t, w.dmg, false, w.sword, Owner != null ? Owner.ProjectileDamageMul(Def) : 1f), kb = new Vector2(w.kb.x * Dir, w.kb.y), zone = zone, contact = contact,
-                moveId = Def.id, window = -1, origin = HitOrigin.Projectile,
+                moveId = Def.id, window = -1, origin = HitOrigin.Projectile, parryable = Def.parryable,
             };
             var outcome = ExternalHit.Deliver(Owner, t, info, out var result);
             if (outcome == ExternalHit.Outcome.Missed) return false;

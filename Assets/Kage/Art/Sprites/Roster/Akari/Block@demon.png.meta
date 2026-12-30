@@ -1,0 +1,444 @@
+fileFormatVersion: 2
+guid: 9641b646fba34e54ab581f1db4a50ea4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Block@demon_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 306
+        height: 326
+      alignment: 9
+      pivot: {x: 0.6535948, y: 0.0075153373}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d9d61c2cf5375240b848b13dc9fce6d
+      internalID: -1778386456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 332
+        width: 300
+        height: 320
+      alignment: 9
+      pivot: {x: 0.6433333, y: 0.00609375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e71d8bbdb71e97a45808b6c14f60feac
+      internalID: -245292104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 656
+        width: 292
+        height: 316
+      alignment: 9
+      pivot: {x: 0.6335617, y: 0.010917721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 382ddc4e4c6841140aaaff510df280fe
+      internalID: -1370860501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_03
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 976
+        width: 294
+        height: 312
+      alignment: 9
+      pivot: {x: 0.63435376, y: 0.00625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b169ed410514fbc4ba227ee32aa77976
+      internalID: 335572202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1292
+        width: 288
+        height: 308
+      alignment: 9
+      pivot: {x: 0.6302083, y: 0.006331169}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 505ad3c87177a404b8f43691c03a8551
+      internalID: 1289995229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3162
+        width: 284
+        height: 304
+      alignment: 9
+      pivot: {x: 0.625, y: 0.009703947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22c34dae7ecb895448a64f26c18d099e
+      internalID: 1503410949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_06
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3470
+        width: 284
+        height: 302
+      alignment: 9
+      pivot: {x: 0.625, y: 0.009768212}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee43d1ae53b11a54092169c67e691b2c
+      internalID: 357148044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3776
+        width: 278
+        height: 302
+      alignment: 9
+      pivot: {x: 0.61870503, y: 0.0064569535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 231dc997737d86e4b8871182a6d3f8ac
+      internalID: -1413526272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2852
+        width: 280
+        height: 306
+      alignment: 9
+      pivot: {x: 0.6160714, y: 0.009640523}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 940487b5432dc7f4dbf60e1a9c72cd2b
+      internalID: -63528263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2540
+        width: 284
+        height: 308
+      alignment: 9
+      pivot: {x: 0.62323946, y: 0.006331169}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9ed5c11a17996d4aa6c010f7c792932
+      internalID: -293413027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1604
+        width: 288
+        height: 308
+      alignment: 9
+      pivot: {x: 0.6284722, y: 0.006331169}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00233eb2958834a49ae23d29fd76ee54
+      internalID: 1163815779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1916
+        width: 286
+        height: 308
+      alignment: 9
+      pivot: {x: 0.62762237, y: 0.006331169}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 289166a059d1aa24e986b4732ce112ef
+      internalID: 1462409851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@demon_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2228
+        width: 286
+        height: 308
+      alignment: 9
+      pivot: {x: 0.6241259, y: 0.006331169}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e91e389388e673848be956a791645a97
+      internalID: 395660335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e32b50cf3ee0f348af9e15bbad8e073
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Block@demon_00: -1778386456
+      Block@demon_01: -245292104
+      Block@demon_02: -1370860501
+      Block@demon_03: 335572202
+      Block@demon_04: 1289995229
+      Block@demon_05: 1503410949
+      Block@demon_06: 357148044
+      Block@demon_07: -1413526272
+      Block@demon_08: -63528263
+      Block@demon_09: -293413027
+      Block@demon_10: 1163815779
+      Block@demon_11: 1462409851
+      Block@demon_12: 395660335
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

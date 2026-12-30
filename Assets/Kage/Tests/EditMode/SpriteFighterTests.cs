@@ -15,12 +15,6 @@ namespace Kage.Tests
     public class SpriteFighterTests
     {
         /// <summary>
-        /// Drawn by her part set for good: Akari. The young pair were with her until 2026-12-29, when their spar was drawn. Raikon was one of them until SAN-198, and Act II's four sub-bosses, the Hollow Ward
-        /// and the Hollow Mimic until SAN-233.
-        /// </summary>
-        static readonly string[] NeverSprites = { Akari.Id };
-
-        /// <summary>
         /// Blows that land more than <see cref="SpriteBridge.MaxSlide"/> beyond the drawn weapon, by character: a gap for the
         /// move or the art to close. A blow that no longer belongs here fails the test too, so the list stays true. Kage's two longest
         /// katanas cut 3 cm too far for the approved SwordFlurry (0.48 m, SAN-174).
@@ -191,15 +185,22 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void TheYoungPairAndAkari_AreNeverDrawnFromASet()
+        public void Akari_IsDrawnFromHerSet_InTheStanceOfEachPhase()
         {
-            foreach (string id in NeverSprites)
+            var (loop, kage, akari) = Fight(Akari.Id);
+            Assert.IsNotNull(akari.Sprites, "she was the last one drawn by her part set, until 2026-12-30");
+            var all = akari.Sprites.Set.Whole.Clips;
+            SpriteClip Shown(int phase, string id)
             {
-                Assert.IsNotNull(CharacterCatalog.Get(id), id);
-                var (loop, kage, foe) = Fight(id);
-                Assert.IsNull(foe.Sprites, id);
-                Assert.IsTrue(foe.rig.Renderers.All(r => !r.forceRenderingOff), id + "'s parts on show");
+                akari.Phases.JumpTo(phase);
+                return akari.Sprites.Set.Clips[id];
             }
+            Assert.AreSame(all["Idle"], Shown(0, "Idle"));
+            Assert.AreSame(all["Idle@crimson"], Shown(1, "Idle"));
+            Assert.AreSame(all["Idle@demon"], Shown(2, "Idle"));
+            // both fans are open from the second phase on: what the last one has no drawing for is the second's, and never the plain one with a fan folded
+            foreach (string id in new[] { "Walk", "Run", "Block", "HitRecoil" }) Assert.AreSame(all[id + "@crimson"], Shown(2, id), id);
+            Assert.AreSame(all["Parry"], Shown(2, "Parry"), "one drawing for all three");
         }
 
         [Test]
@@ -208,7 +209,6 @@ namespace Kage.Tests
             CollectionAssert.Contains(SpriteCharacters(), OrderIronclad.Id);
             foreach (string id in SpriteCharacters())
             {
-                CollectionAssert.DoesNotContain(NeverSprites, id);
                 var (loop, kage, foe) = Fight(id);
                 var set = foe.Sprites.Set;
                 CollectionAssert.IsEmpty(SpriteClips.Problems(set.Library), id);

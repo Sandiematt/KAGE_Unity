@@ -1,29 +1,34 @@
 {
   "schema_version": 1,
   "effect_id": "VFX_Akari_SilkMoon",
-  "role": "Akari phase 1 strike accent at the centre of a marked lane or at a heavy fan release",
-  "style": "Stylized ink and luminous silk on a violet street",
-  "dominant_shape": "One slender rising sickle with an open inside",
+  "role": "Akari phase I: she stands up through her fan, a tall rising cut that launches, and a marked lane of hers that strikes",
+  "style": "Stylized hard-edged sumi ink and lacquer on flat shapes: ink outline, flat values, a hair of gold. It lies over a bright pink street and over a dark stage",
+  "dominant_shape": "A tall crescent of silk, open to the left, gold along its back and a pale thread outside it",
   "palette": {
     "core": [
       255,
-      238,
-      248
+      233,
+      240
     ],
     "body": [
-      255,
-      106,
-      178
+      244,
+      167,
+      192
     ],
     "dark": [
-      90,
-      10,
-      50
+      58,
+      21,
+      48
     ],
     "matter": [
-      233,
-      128,
-      175
+      192,
+      76,
+      124
+    ],
+    "accent": [
+      212,
+      175,
+      106
     ]
   },
   "delivery": {
@@ -32,77 +37,102 @@
   "anchor": "body",
   "beats": [
     {
-      "frame": 1,
-      "name": "gather",
-      "expect": "A glint folds in at waist height"
+      "frame": 3,
+      "name": "rises",
+      "expect": "The crescent is drawn up from its foot"
     },
     {
-      "frame": 8,
-      "name": "body",
-      "expect": "A pale crescent cuts upward along one side of the lane"
+      "frame": 6,
+      "name": "moon",
+      "expect": "The whole moon, taller than a man, a hard point at its upper horn"
     },
     {
-      "frame": 18,
+      "frame": 16,
+      "name": "dries",
+      "expect": "Its foot runs dry into bristles, the first petals come off"
+    },
+    {
+      "frame": 28,
+      "name": "horn",
+      "expect": "Only the upper horn and the thread are left"
+    },
+    {
+      "frame": 46,
       "name": "exit",
-      "expect": "Pink scales peel up and out to the right"
+      "expect": "Petals still falling along the way it went"
     }
   ],
   "layer_plan": [
     {
-      "name": "0:Pinch",
-      "role": "gather",
-      "primitive": "flash",
-      "exit": "clear by f3"
+      "name": "0:Moon 1",
+      "role": "body: the moon is drawn up, on ones",
+      "primitive": "pages (drawn flipbook T_AkariMoon01)",
+      "exit": "gone by absolute f6"
     },
     {
-      "name": "1:Plum shadow",
-      "role": "contrast",
-      "primitive": "slash_arc",
-      "exit": "clear by f15"
+      "name": "1:Moon 2",
+      "role": "body: it stands, dries and comes apart, on threes",
+      "primitive": "pages (drawn flipbook T_AkariMoon01)",
+      "exit": "gone by absolute f36"
     },
     {
-      "name": "2:Silk",
-      "role": "rising blade",
-      "primitive": "lacquer",
-      "exit": "clear by f15"
+      "name": "2:Contact",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f46"
     },
     {
-      "name": "3:Silver lip",
-      "role": "thin rim",
-      "primitive": "lacquer",
-      "exit": "clear by f12"
+      "name": "2:Contact/0:Off the horn 1",
+      "role": "secondary: petals thrown on by the stroke",
+      "primitive": "petals",
+      "exit": "gone by absolute f41"
     },
     {
-      "name": "4:Snap",
+      "name": "2:Contact/1:Off the horn 2",
+      "role": "secondary: petals thrown on by the stroke",
+      "primitive": "petals",
+      "exit": "gone by absolute f45"
+    },
+    {
+      "name": "2:Contact/2:Off the horn 3",
+      "role": "secondary: petals thrown on by the stroke",
+      "primitive": "petals",
+      "exit": "gone by absolute f42"
+    },
+    {
+      "name": "2:Contact/3:Horn",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f9"
+    },
+    {
+      "name": "2:Contact/3:Horn/0:Long arm",
       "role": "contact",
-      "primitive": "flash",
-      "exit": "clear by f5"
+      "primitive": "needles",
+      "exit": "gone by absolute f4"
     },
     {
-      "name": "5:Silk scales",
-      "role": "shed tips",
-      "primitive": "debris",
-      "exit": "clear by f24"
+      "name": "2:Contact/3:Horn/1:Short arm",
+      "role": "contact",
+      "primitive": "needles",
+      "exit": "gone by absolute f4"
     },
     {
-      "name": "6:Blush",
-      "role": "reflected pink light at the contact",
-      "primitive": "glow",
-      "exit": "clear by f15"
-    },
-    {
-      "name": "7:Thread",
-      "role": "delayed outer rim",
-      "primitive": "lacquer",
-      "exit": "clear by f19"
+      "name": "3:Let go",
+      "role": "secondary: petals come off as it thins",
+      "primitive": "petals",
+      "exit": "gone by absolute f63"
     }
   ],
   "acceptance": [
-    "A pale crescent cuts upward along one side of the lane",
-    "Roughly one fighter tall, clears by f24 and leaves the next lane readable"
+    "It rises: the foot is drawn first and goes first",
+    "The hollow side stays open",
+    "It comes apart in petals instead of fading"
   ],
   "avoid": [
-    "A white disc across either face",
-    "An opaque tail mistaken for a second hit"
+    "Neon magenta, haze, soft glows or fog",
+    "A light that hides the drawing for longer than 5 frames",
+    "A full moon or a disc",
+    "A glow behind it"
   ]
 }

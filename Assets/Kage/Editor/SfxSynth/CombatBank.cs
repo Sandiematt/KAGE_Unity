@@ -1,4 +1,10 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEngine;
+#endif
 
 namespace KageEditor.SfxSynth
 {
@@ -67,6 +73,36 @@ namespace KageEditor.SfxSynth
             if (Defs.Count == 0) Build();
             return Defs;
         }
+
+#if UNITY_EDITOR
+        /// <summary>Bakes only Akari's ring clips into Resources/Audio/SFX/Boss without disturbing the rest of the shipped bank.</summary>
+        [MenuItem("Kage/Audio/Legacy/Bake Akari Ring Sounds")]
+        public static void BakeAkari()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogWarning("Leave Play mode before baking Akari's ring sounds.");
+                return;
+            }
+            string root = Path.GetFullPath("Assets/Kage/Resources/Audio/SFX");
+            int count = 0;
+            foreach (var d in All())
+            {
+                if (!d.key.StartsWith("boss_akari_", StringComparison.Ordinal)) continue;
+                for (int v = 0; v < d.variants; v++)
+                {
+                    string name = d.variants > 1 ? $"{d.key}_{v + 1:00}" : d.key;
+                    ulong h = 1469598103934665603UL;
+                    foreach (char c in name) { h ^= c; h *= 1099511628211UL; }
+                    var clip = CombatBake.Render(d, v, null);
+                    Wav.Write(Path.Combine(root, d.folder, name + ".wav"), clip, (int)(h & 0x7fffffff));
+                    count++;
+                }
+            }
+            Debug.Log($"baked {count} Akari ring clips into {root}/Boss");
+            AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
+        }
+#endif
 
         static Layer A(string name, double pitch = 1.0, double gain = 1.0, double at = 0.0, double speed = 1.0) =>
             new Layer { arena = name, pitch = pitch, gain = gain, at = at, speed = speed };
@@ -368,6 +404,30 @@ namespace KageEditor.SfxSynth
             K("boss_shiden_vanguard_wave", F, 1, A("orb"));
             K("boss_shiden_spear_bind", F, 1, A("block"));
             K("boss_shiden_low_sweep", F, 1, A("swing"));
+
+            // Akari, the Memory Blade: ten iron-and-gold rings, built from arena layers.
+            K("boss_akari_ring_clang_light", F, 3, A("clang", pitch: 1.38, gain: 0.85), A("chain", gain: 0.35, speed: 1.35)).Jitter(0.05);
+            K("boss_akari_ring_clang_mid", F, 3, A("clang", pitch: 1.08, gain: 0.95), A("parry", pitch: 0.92, gain: 0.45), A("punch", gain: 0.45)).Jitter(0.05);
+            K("boss_akari_ring_clang_heavy", F, 2, A("clang", pitch: 0.78, gain: 1.0), A("heavy", pitch: 0.95, gain: 0.75), A("parry", pitch: 0.72, gain: 0.45)).Jitter(0.04);
+            K("boss_akari_tell_gold", F, 2, A("parry", pitch: 1.48, gain: 0.65), A("orb", pitch: 1.65, gain: 0.45)).Jitter(0.02);
+            K("boss_akari_tell_crimson", F, 2, A("clang", pitch: 0.72, gain: 0.8), A("charge", pitch: 1.35, gain: 0.65, speed: 1.5)).Jitter(0.02);
+            K("boss_akari_ring_step", F, 2, A("clang", pitch: 1.52, gain: 0.75), A("djump", gain: 0.55)).Jitter(0.04);
+            K("boss_akari_ring_whip", F, 3, A("whoosh", speed: 1.35, gain: 0.85), A("chain", gain: 0.6, speed: 1.2), A("swing", pitch: 1.3, gain: 0.55)).Jitter(0.05);
+            K("boss_akari_ring_wave", F, 2, A("heavyswing", pitch: 0.85, gain: 0.85), A("quake", gain: 0.5, speed: 1.4), A("clang", pitch: 0.82, gain: 0.45)).Jitter(0.04);
+            K("boss_akari_ring_hold", F, 1, A("parry", pitch: 1.25, gain: 0.55), A("chain", gain: 0.45, speed: 0.9), A("orb", pitch: 1.3, gain: 0.35)).Jitter(0.0);
+            K("boss_akari_blade_catch", F, 2, A("parry", pitch: 1.12, gain: 1.0), A("clang", pitch: 1.45, gain: 0.85, at: 0.03), A("block", pitch: 1.3, gain: 0.65)).Jitter(0.03);
+            K("boss_akari_prison_lock", F, 1, A("clang", pitch: 0.85, gain: 0.9), A("chain", gain: 0.75, at: 0.03), A("slam", gain: 0.55, at: 0.06, speed: 1.3), A("orb", pitch: 0.85, gain: 0.5)).Jitter(0.0);
+            K("boss_akari_prison_shatter", F, 2, A("guardbreak", gain: 1.0), A("parry", pitch: 1.35, gain: 0.85), A("clang", pitch: 0.92, gain: 0.75, at: 0.05), A("chain", gain: 0.55, at: 0.08)).Jitter(0.03);
+            K("boss_akari_ring_return", F, 2, A("throw", speed: 1.25, gain: 0.5), A("clang", pitch: 1.62, gain: 0.7, at: 0.045), A("block", speed: 1.7, gain: 0.45, at: 0.05)).Jitter(0.04);
+            K("boss_akari_purple_plant", F, 2, A("orb", pitch: 1.28, gain: 0.75), A("clang", pitch: 1.55, gain: 0.45, at: 0.04)).Jitter(0.03);
+            K("boss_akari_purple_close", F, 2, A("teleport", speed: 1.35, gain: 0.7), A("parry", pitch: 1.42, gain: 0.75, at: 0.04), A("slash", pitch: 1.25, gain: 0.6, at: 0.05)).Jitter(0.03);
+            K("boss_akari_ring_saw", F, 2, A("chain", gain: 0.85, speed: 1.45), A("heavyswing", pitch: 1.3, gain: 0.75), A("clang", pitch: 1.18, gain: 0.6, at: 0.06), A("chain", gain: 0.65, at: 0.16, speed: 1.25)).Jitter(0.04);
+            K("boss_akari_heart_gather", F, 1, A("charge", gain: 0.85, speed: 0.85), A("rumble", gain: 0.65, speed: 1.1), A("orb", pitch: 0.72, gain: 0.55, at: 0.12), A("chain", gain: 0.4, at: 0.18, speed: 0.75)).Jitter(0.0);
+            K("boss_akari_heart_open", F, 1, A("impact", gain: 1.0), A("thunder", pitch: 0.88, gain: 0.75), A("clang", pitch: 0.68, gain: 0.75), A("quake", gain: 0.65, at: 0.04)).Jitter(0.0);
+            K("boss_akari_ivory_floor", F, 1, A("orb", pitch: 1.5, gain: 0.65), A("parry", pitch: 1.75, gain: 0.4, at: 0.03)).Jitter(0.0);
+            K("boss_akari_ring_burst", F, 2, A("slam", gain: 0.85), A("clang", pitch: 0.74, gain: 0.75), A("impact", gain: 0.6)).Jitter(0.04);
+            K("boss_akari_requiem_bell", F, 1, A("parry", pitch: 0.82, gain: 0.95), A("round", pitch: 1.15, gain: 0.7), A("clang", pitch: 1.0, gain: 0.65)).Jitter(0.0);
+            K("boss_akari_requiem_last", F, 1, A("round", pitch: 0.52, gain: 1.0), A("ko", gain: 0.85, at: 0.02), A("clang", pitch: 0.48, gain: 0.85), A("guardbreak", gain: 0.9, at: 0.09)).Jitter(0.0);
         }
     }
 }

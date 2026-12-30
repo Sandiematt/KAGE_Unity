@@ -1,0 +1,305 @@
+{
+  "id": "VFX_Akari_Hellwheel",
+  "name": "Hellwheel",
+  "category": "slash",
+  "element": "dark",
+  "duration": 0.6,
+  "loop": false,
+  "attach": "body",
+  "peak": 0.06666666666666667,
+  "impact": 0,
+  "light": [
+    1,
+    0.85,
+    0.6
+  ],
+  "seed": 1729,
+  "layers": [
+    {
+      "name": "Sickles 1",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariWheel01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 8,
+      "delay": 1,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 1,
+        "start": 0,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        2.78,
+        2.78,
+        1
+      ],
+      "scale_end": [
+        2.78,
+        2.78,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Sickles 2",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariWheel01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 24,
+      "delay": 9,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 3,
+        "start": 8,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        2.78,
+        2.78,
+        1
+      ],
+      "scale_end": [
+        2.78,
+        2.78,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Contact",
+      "renderer": "None",
+      "position": [
+        0.98,
+        0.42,
+        0
+      ],
+      "life": 28,
+      "children": [
+        {
+          "name": "Cut",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Flare01.png",
+          "color": [
+            255,
+            241,
+            214,
+            255
+          ],
+          "life": 5,
+          "delay": 3,
+          "size": 0.95,
+          "size_curve": [
+            [
+              0,
+              0.55
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              100,
+              0.15
+            ]
+          ],
+          "rotation": [
+            0,
+            0,
+            -24
+          ],
+          "fade_in": 0,
+          "fade_out": 3.0,
+          "emissive": 1.6,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+        },
+        {
+          "name": "Struck gold",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariDrop01.png",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "count": 8,
+          "life": [
+            15,
+            24
+          ],
+          "delay": 4,
+          "blend": "Blend",
+          "billboard": "DirectionalBillboard",
+          "size": [
+            0.085,
+            0.13
+          ],
+          "size_end": [
+            0.02,
+            0.03
+          ],
+          "easing": "EaseInCubic",
+          "spawn": {
+            "shape": "Circle",
+            "axis": "ZAxis",
+            "radius": [
+              0.06,
+              0.1
+            ],
+            "rotate": true,
+            "division": 8,
+            "order": "Order",
+            "angle_noise": 16
+          },
+          "travel": {
+            "start": [
+              0,
+              0,
+              0
+            ],
+            "end": [
+              0,
+              [
+                0.35,
+                0.75
+              ],
+              0
+            ],
+            "easing": "EaseOutQuartic"
+          },
+          "forces": [
+            {
+              "type": "Gravity",
+              "gravity": [
+                0,
+                -0.0012,
+                0
+              ]
+            }
+          ],
+          "fade_in": 0,
+          "fade_out": 0,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Thrown petals",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariPetal01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "count": 10,
+      "life": [
+        20,
+        28
+      ],
+      "delay": 4,
+      "blend": "Blend",
+      "billboard": "RotatedBillboard",
+      "rotation": [
+        0,
+        0,
+        [
+          -180,
+          180
+        ]
+      ],
+      "spin": [
+        0,
+        0,
+        [
+          -7,
+          7
+        ]
+      ],
+      "size": [
+        0.15,
+        0.25
+      ],
+      "size_end": [
+        0.03,
+        0.06
+      ],
+      "easing": "EaseInQuartic",
+      "interval": 0.2,
+      "spawn": {
+        "shape": "Circle",
+        "axis": "ZAxis",
+        "radius": [
+          0.9,
+          1.05
+        ],
+        "rotate": true,
+        "division": 10,
+        "order": "Order",
+        "angle_noise": 16
+      },
+      "travel": {
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          0,
+          [
+            0.35,
+            0.9
+          ],
+          0
+        ],
+        "easing": "EaseOutQuartic"
+      },
+      "forces": [
+        {
+          "type": "Gravity",
+          "gravity": [
+            0,
+            -0.003,
+            0
+          ]
+        }
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    }
+  ],
+  "design": "Three crimson sickles, a gold tooth on each, run out as their wheel turns over forward round an open middle, then unwind to three hairs of gold.",
+  "delivery": {
+    "kind": "melee"
+  }
+}

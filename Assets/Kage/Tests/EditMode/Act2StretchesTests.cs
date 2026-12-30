@@ -294,9 +294,9 @@ namespace Kage.Tests
             Assert.IsFalse(d.IsPlayer, "an AI foe");
             Assert.AreEqual("boss", d.aiProfile, "she defends as the boss she is (2026-12-15); her style makes every attack, so the profile's throws and kunai never run");
             Assert.AreEqual(WeaponFamilies.Twin, d.family, "a war fan in each hand: the twin family's two-handed strikes");
-            Assert.AreEqual(Akari.Id, d.bossId, "her full fight is built: three phases and the Requiem (AkariBossTests)");
-            CollectionAssert.Contains(d.abilities, AkariAbilities.PetalWaltzId, "the Petal Waltz stays hers");
-            CollectionAssert.IsSubsetOf(AkariFight.AllAbilityIds, d.abilities, "with her whole fan kit");
+            Assert.AreEqual(Akari.Id, d.bossId, "her full fight is built: three phases, and Tenfold Judgment in the last (AkariBossTests)");
+            CollectionAssert.Contains(d.abilities, AkariFight.SakuraReversalId, "the reversal is hers");
+            CollectionAssert.IsSubsetOf(AkariFight.AllAbilityIds, d.abilities, "with her whole ring kit");
             Assert.AreEqual(Akari.Id, d.partSet);
             Assert.Greater(d.MaxHealth(), CharacterCatalog.Get(Raikon.Id).MaxHealth(), "Akari outlasts the Act I boss");
             Assert.Greater(d.MaxHealth(), CharacterCatalog.Get(Kasane.Id).MaxHealth(), "she outlasts the sub-boss before her");

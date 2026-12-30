@@ -32,7 +32,6 @@ namespace Kage.Tests
             {
                 if (m != null && all.All(a => a.move != m)) all.Add(new GalleryMove { move = m, phase = phase, enters = enters });
             }
-            foreach (var m in f.moves.All) Add(m, 0);
             int phases = f.Phases?.Count ?? 1;
             foreach (string id in f.AbilityIds)
             {
@@ -41,11 +40,13 @@ namespace Kage.Tests
                     if (f.Phases?.Boss.phases[p].abilities is not { } own || Array.IndexOf(own, id) >= 0) first = p;
                 Add(f.AbilityMove(id), first);
             }
+            foreach (var m in f.moves.All) Add(m, 0);       // after the abilities: a move that is both belongs to the phase that has the ability
             for (int p = 0; p < phases; p++)
             {
                 f.Phases?.JumpTo(p);
                 foreach (var m in all.Where(a => a.phase <= p).ToArray()) Add(m.move.variantFor?.Invoke(f), p);
                 if (p > 0) Add(f.Phases.Boss.phases[p].enterMove, p, true);
+                if (f.Phases != null) Add(f.Phases.Boss.phases[p].lastStand, p);
             }
             f.Phases?.JumpTo(0);
             Add(f.Style?.riposte, 0);

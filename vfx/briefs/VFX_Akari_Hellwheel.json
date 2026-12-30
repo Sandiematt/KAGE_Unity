@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
   "effect_id": "VFX_Akari_Hellwheel",
-  "role": "Heavy closer for the two late phase fan combos",
-  "style": "Stylized luminous lacquer and ink",
-  "dominant_shape": "A three-hook crimson wheel cut by one long diagonal",
+  "role": "Akari phase III: the wheel kick that goes low, then comes over the top",
+  "style": "Stylized hard-edged sumi ink and lacquer on flat shapes: ink outline, flat values, a hair of gold. It lies over a bright pink street and over a dark stage",
+  "dominant_shape": "Three sickles on one wheel, open in the middle, turning over forward (clockwise)",
   "palette": {
     "core": [
       255,
-      239,
-      205
+      241,
+      214
     ],
     "body": [
-      255,
-      24,
-      97
+      142,
+      21,
+      48
     ],
     "dark": [
-      48,
-      2,
-      31
+      26,
+      13,
+      20
     ],
     "matter": [
-      222,
-      70,
-      126
+      206,
+      18,
+      44
     ],
     "accent": [
-      255,
-      155,
-      55
+      232,
+      199,
+      126
     ]
   },
   "delivery": {
@@ -37,106 +37,72 @@
   "anchor": "body",
   "beats": [
     {
-      "frame": 1,
-      "name": "gather",
-      "expect": "The rim pinches toward the striking fan"
+      "frame": 2,
+      "name": "runs out",
+      "expect": "The first sickle is out, the second follows"
     },
     {
-      "frame": 4,
-      "name": "release",
-      "expect": "An angled cut flashes across the waist"
+      "frame": 5,
+      "name": "cut",
+      "expect": "Three sickles with gold teeth, the contact spark on the leading one"
     },
     {
       "frame": 12,
-      "name": "body",
-      "expect": "Three curling hooks turn as their gold afterimages catch them"
+      "name": "turns",
+      "expect": "The wheel has turned on and opens"
     },
     {
-      "frame": 25,
+      "frame": 27,
       "name": "exit",
-      "expect": "The last threads unravel into falling chips"
+      "expect": "Three thin arcs of gold still turning"
     }
   ],
   "layer_plan": [
     {
-      "name": "0:Intake",
-      "role": "contracting arc",
-      "primitive": "tilted_ring",
-      "exit": "clear by f5"
+      "name": "0:Sickles 1",
+      "role": "body: they run out as the wheel turns, on ones",
+      "primitive": "pages (drawn flipbook T_AkariWheel01)",
+      "exit": "gone by absolute f9"
     },
     {
-      "name": "1:Turn",
-      "role": "backlight",
-      "primitive": "glow",
-      "exit": "clear by f16"
+      "name": "1:Sickles 2",
+      "role": "body: they unwind and thin, on twos",
+      "primitive": "pages (drawn flipbook T_AkariWheel01)",
+      "exit": "gone by absolute f33"
     },
     {
-      "name": "2:Cut",
+      "name": "2:Contact",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f28"
+    },
+    {
+      "name": "2:Contact/0:Cut",
       "role": "contact",
       "primitive": "flash",
-      "exit": "clear by f8"
+      "exit": "gone by absolute f8"
     },
     {
-      "name": "3:Razor",
-      "role": "diagonal slice",
-      "primitive": "slice_line",
-      "exit": "clear by f13"
+      "name": "2:Contact/1:Struck gold",
+      "role": "secondary: sparks",
+      "primitive": "drops",
+      "exit": "gone by absolute f28"
     },
     {
-      "name": "4:Hook 1",
-      "role": "turning edge",
-      "primitive": "lacquer",
-      "exit": "clear by f20"
-    },
-    {
-      "name": "5:Echo 1",
-      "role": "trailing thread",
-      "primitive": "lacquer",
-      "exit": "clear by f24"
-    },
-    {
-      "name": "6:Hook 2",
-      "role": "turning edge",
-      "primitive": "lacquer",
-      "exit": "clear by f22"
-    },
-    {
-      "name": "7:Echo 2",
-      "role": "trailing thread",
-      "primitive": "lacquer",
-      "exit": "clear by f26"
-    },
-    {
-      "name": "8:Hook 3",
-      "role": "turning edge",
-      "primitive": "lacquer",
-      "exit": "clear by f24"
-    },
-    {
-      "name": "9:Echo 3",
-      "role": "trailing thread",
-      "primitive": "lacquer",
-      "exit": "clear by f28"
-    },
-    {
-      "name": "10:Cinders",
-      "role": "radial sparks",
-      "primitive": "radial_sparks",
-      "exit": "clear by f26"
-    },
-    {
-      "name": "11:Petal tips",
-      "role": "debris",
-      "primitive": "debris",
-      "exit": "clear by f32"
+      "name": "3:Thrown petals",
+      "role": "secondary: thrown off the rim the way it turns",
+      "primitive": "petals",
+      "exit": "gone by absolute f34"
     }
   ],
   "acceptance": [
-    "The silhouette reads against the street at one fighter height",
-    "The shoulder line stays readable as the hooks coil inward"
+    "The turn forward can be told from two neighbouring pictures",
+    "The middle stays open",
+    "Gone by frame 32"
   ],
   "avoid": [
-    "A white core that hides both characters",
-    "A second apparent hit during recovery"
+    "Neon magenta, haze, soft glows or fog",
+    "A light that hides the drawing for longer than 5 frames",
+    "A solid disc"
   ]
 }

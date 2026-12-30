@@ -17,25 +17,51 @@ namespace Kage
     /// Phase 1 smoulders, phase 2 burns, phase 3 blazes, the Final Overload blazes hotter; a phase shift surges it. <see cref="Flare"/> (the unblockable
     /// tell, <see cref="RaikonAscendant.AuraCue"/>) turns the line white-hot in a hard crimson band for a moment, so the aura itself says "do not block". Nothing is built headless
     /// (no <see cref="Vfx"/>); it fades out on a KO.
+    /// <para>Akari wears the same aura in pink (<see cref="Sakura"/>), low in all her phases and without the arcs. <see cref="AkariAura"/> says when it is there and drives it (<see cref="Burn"/>).</para>
     /// </summary>
     [DefaultExecutionOrder(250)]
     public sealed class RaikonAura : MonoBehaviour
     {
         /// <summary>One level's numbers (0 = phase 1 .. 3 = Final Overload).</summary>
-        struct Look
+        internal struct Look
         {
             public float rimA, glowA, haloA, rimS, glowS, haloS, tongues, tongueH, embers, arcEvery, floorA;
             /// <summary>On his sprites: the width of the line and of the glow round it, metres, how bright the line is and how much each of the glow's copies adds.</summary>
             public float line, glow, lineLit, glowAdd;
         }
 
-        static readonly Look[] Looks =
+        /// <summary>Whose aura it is: how strong it is on each level, and its colours from the dark edge of a flame to its white root.</summary>
+        internal sealed class Style
+        {
+            internal string name;
+            internal Look[] looks;
+            /// <summary>The black edge of the line and the flames, their body, the glow round them, the embers and the light on the floor, the white they turn when hottest.</summary>
+            internal Color dark, flame, glow, light, white;
+            /// <summary>Metres the line is wide at its hottest.</summary>
+            internal float hotLine = 0.034f;
+            /// <summary>How bright the glow outside the line gets at its hottest.</summary>
+            internal float hotGlow = 0.5f;
+        }
+
+        internal static readonly Style Storm = new()
+        {
+            name = "RaikonAura", dark = Vfx.BloodBlack, flame = Vfx.Crimson, glow = Vfx.Crimson, light = Vfx.AuraRed, white = Vfx.HotWhite, looks = new Look[]
         {
             new() { rimA = 0.34f, glowA = 0.15f, haloA = 0f,    rimS = 1.035f, glowS = 1.085f, haloS = 1.16f, tongues = 9f,  tongueH = 0.3f,  embers = 3f,  arcEvery = 0f,    floorA = 0.14f, line = 0.014f, glow = 0.04f,  lineLit = 0.7f,  glowAdd = 0.035f },
             new() { rimA = 0.44f, glowA = 0.21f, haloA = 0.07f, rimS = 1.04f,  glowS = 1.1f,   haloS = 1.19f, tongues = 16f, tongueH = 0.42f, embers = 6f,  arcEvery = 0.5f,  floorA = 0.2f,  line = 0.019f, glow = 0.055f, lineLit = 0.9f,  glowAdd = 0.05f },
             new() { rimA = 0.54f, glowA = 0.27f, haloA = 0.11f, rimS = 1.045f, glowS = 1.115f, haloS = 1.22f, tongues = 26f, tongueH = 0.56f, embers = 10f, arcEvery = 0.22f, floorA = 0.28f, line = 0.023f, glow = 0.07f,  lineLit = 1f,    glowAdd = 0.065f },
             new() { rimA = 0.62f, glowA = 0.33f, haloA = 0.15f, rimS = 1.05f,  glowS = 1.13f,  haloS = 1.25f, tongues = 34f, tongueH = 0.66f, embers = 14f, arcEvery = 0.14f, floorA = 0.34f, line = 0.026f, glow = 0.08f,  lineLit = 1f,    glowAdd = 0.08f },
-        };
+        } };
+
+        /// <summary>Akari's: his of the first phase in pink in her first, and a step up in her second and third (the owner, 2026-12-30). No arcs, those are his.</summary>
+        internal static readonly Style Sakura = new()
+        {
+            name = "AkariAuraFlames", dark = KMath.Hex("#4A0630"), flame = KMath.Hex("#FF4590"), glow = KMath.Hex("#FF86AC"), hotLine = 0.024f, hotGlow = 0.24f, light = KMath.Hex("#FF74AE"), white = KMath.Hex("#FFE6F4"), looks = new Look[]
+        {
+            new() { rimA = 0.34f, glowA = 0.15f, rimS = 1.035f, glowS = 1.085f, haloS = 1.16f, tongues = 9f,  tongueH = 0.3f,  embers = 3f, floorA = 0.14f, line = 0.016f, glow = 0.045f, lineLit = 0.9f, glowAdd = 0.04f },
+            new() { rimA = 0.42f, glowA = 0.2f,  rimS = 1.04f,  glowS = 1.1f,   haloS = 1.18f, tongues = 17f, tongueH = 0.44f, embers = 6f, floorA = 0.22f, line = 0.019f, glow = 0.06f,  lineLit = 1f,   glowAdd = 0.07f },
+            new() { rimA = 0.5f,  glowA = 0.25f, rimS = 1.045f, glowS = 1.115f, haloS = 1.2f,  tongues = 24f, tongueH = 0.54f, embers = 9f, floorA = 0.28f, line = 0.022f, glow = 0.072f, lineLit = 1f,   glowAdd = 0.085f },
+        } };
 
         /// <summary>Sorting offsets from the rig's base order: all behind his parts (base + 2 and up).</summary>
         const int HaloOrder = -26, GlowOrder = -24, TongueRimOrder = -22, TongueOrder = -20, TongueCoreOrder = -19, RimOrder = -14;
@@ -52,6 +78,9 @@ namespace Kage
         static readonly B[] Roots = { B.Head, B.Head, B.Chest, B.Chest, B.Hips, B.Hips, B.ArmNL, B.ArmFL, B.LegNL, B.LegFL };
 
         Fighter _f;
+        Style _style = Storm;
+        /// <summary>Another part of her says when it is drawn and how much of it is there.</summary>
+        bool _driven;
         int _level;
         float _flare, _surge, _t, _alive = 1f, _tongueAcc, _emberAcc, _arcT, _sync;
         Vector2 _lastPos;
@@ -94,10 +123,19 @@ namespace Kage
             var a = f.GetComponent<RaikonAura>();
             if (a == null) a = f.gameObject.AddComponent<RaikonAura>();
             a._f = f;
-            int lv = Mathf.Clamp(phase, 0, 3);
+            int lv = Mathf.Clamp(phase, 0, a._style.looks.Length - 1);
             if (lv > a._level) a._surge = 1f;
             a._level = lv;
             return a;
+        }
+
+        /// <summary>The pink one on Akari, which burns only when <see cref="Burn"/> is called.</summary>
+        internal static RaikonAura AttachSakura(Fighter f, int phase)
+        {
+            if (f == null) return null;
+            if (!f.TryGetComponent(out RaikonAura a)) { a = f.gameObject.AddComponent<RaikonAura>(); a._level = Mathf.Clamp(phase, 0, 2); }
+            (a._style, a._driven) = (Sakura, true);
+            return Attach(f, phase);
         }
 
         /// <summary>The unblockable tell's flare: the aura turns white-hot for a moment.</summary>
@@ -120,13 +158,13 @@ namespace Kage
                 if (_tCore != null && _tCore.mesh != null) MeshKit.DestroySafe(_tCore.mesh);
                 if (_floor != null && _floor.mesh != null) MeshKit.DestroySafe(_floor.mesh);
                 _mpb ??= new MaterialPropertyBlock();
-                _root = new GameObject("RaikonAura");
+                _root = new GameObject(_style.name);
                 _root.transform.SetParent(v.transform, false);
                 _tRim = new Ribbon("AuraTongueRim", _root.transform, MeshKit.Alpha, 0);
                 _tBody = new Ribbon("AuraTongues", _root.transform, MeshKit.Alpha, 0);
                 _tCore = new Ribbon("AuraTongueCore", _root.transform, v.AddHDR(2.4f), 0);
                 _floor = new Ribbon("AuraFloor", _root.transform, v.AddHDR(1.4f), FloorOrder);
-                Color[] cols = { Vfx.AuraRed, new(0.85f, 0.04f, 0.08f, 1f), new(0.6f, 0.02f, 0.06f, 1f) };
+                Color[] cols = _driven ? new[] { _style.light, _style.flame, _style.flame } : new Color[] { Vfx.AuraRed, new(0.85f, 0.04f, 0.08f, 1f), new(0.6f, 0.02f, 0.06f, 1f) };
                 string[] names = { "AuraRim", "AuraGlow", "AuraHalo" };
                 for (int l = 0; l < 3; l++)
                 {
@@ -210,7 +248,16 @@ namespace Kage
         // ------------------------------------------------------------------------------------------------ every frame
         void LateUpdate() => Draw(Time.deltaTime);
 
-        void Draw(float dt)
+        void Draw(float dt) { if (!_driven) Paint(dt, 1f); }
+
+        /// <summary>One frame of an aura that somebody drives: <paramref name="there"/> is how much of it is there, 0 to 1. At 0 it is out, flames and all.</summary>
+        internal void Burn(float dt, float there)
+        {
+            if (there <= 0f) for (int i = 0; i < _tg.Length; i++) _tg[i].live = false;
+            Paint(dt, there);
+        }
+
+        void Paint(float dt, float there)
         {
             var v = Vfx.I;
             if (_f == null || _f.rig == null || v == null) { Hide(); return; }
@@ -218,6 +265,7 @@ namespace Kage
             _t += dt;
             bool ko = _f.state == FState.KO || _f.health <= 0f;
             _alive = ko ? Mathf.Max(0f, _alive - dt / 0.8f) : Mathf.Min(1f, _alive + dt / 0.4f);
+            if (_driven) _alive = Mathf.Clamp01(there);
             if (_alive <= 0f || _f.Vanished || (body != null ? !body.enabled || !body.gameObject.activeInHierarchy || body.forceRenderingOff : !_f.rig.gameObject.activeInHierarchy))
             {
                 Hide();
@@ -236,7 +284,7 @@ namespace Kage
 
             _flare = Mathf.Max(0f, _flare - dt / 0.22f);
             _surge = Mathf.Max(0f, _surge - dt / 1.3f);
-            var look = Looks[_level];
+            var look = _style.looks[_level];
             float boost = (1f + 1.2f * _surge + 1.4f * _flare) * _alive;
             float flick = 1f + 0.12f * (Mathf.PerlinNoise(_t * 6f, 0.3f) - 0.5f) * 2f;
 
@@ -257,7 +305,7 @@ namespace Kage
             alpha[0] = look.rimA * boost * flick; alpha[1] = look.glowA * boost; alpha[2] = look.haloA * boost;
             scale[0] = look.rimS + 0.02f * _flare; scale[1] = (look.glowS + 0.04f * _surge) * breathe; scale[2] = (look.haloS + 0.06f * _surge) * breathe;
             offset[0] = Vector2.zero; offset[1] = new Vector2(sway * 0.02f + lean * 0.04f, 0.025f); offset[2] = new Vector2(sway * 0.035f + lean * 0.08f, 0.06f);
-            Color hot = Color.Lerp(Vfx.AuraRed, Vfx.HotWhite, 0.55f * _flare);
+            Color hot = Color.Lerp(_style.light, _style.white, 0.55f * _flare);
             _mat[0].SetColor("_FlashColor", hot);
             for (int l = 0; l < 3 && body == null; l++)
             {
@@ -306,14 +354,15 @@ namespace Kage
             // flame tongues, embers, arcs, the floor glow
             if (!ko && dt > 0f)
             {
-                _tongueAcc += look.tongues * (1f + 2f * _surge + 2.5f * _flare) * dt;
+                float burns = _driven ? there : 1f;
+                _tongueAcc += burns * look.tongues * (1f + 2f * _surge + 2.5f * _flare) * dt;
                 while (_tongueAcc >= 1f) { _tongueAcc -= 1f; SpawnTongue(c, look); }
-                _emberAcc += look.embers * (1f + 1.5f * _surge) * dt;
+                _emberAcc += burns * look.embers * (1f + 1.5f * _surge) * dt;
                 while (_emberAcc >= 1f)
                 {
                     _emberAcc -= 1f;
                     Vector2 at = OnOutline(c, out _) + Random.insideUnitCircle * 0.06f;
-                    v.Embers(at, StageWind.At(at) * 0.45f + new Vector2(Random.Range(-0.25f, 0.25f), Random.Range(0.6f, 1.4f)), Random.value < 0.2f ? Vfx.HotWhite : Vfx.AuraRed,
+                    v.Embers(at, StageWind.At(at) * 0.45f + new Vector2(Random.Range(-0.25f, 0.25f), Random.Range(0.6f, 1.4f)), Random.value < 0.2f ? _style.white : _style.light,
                         Random.Range(0.03f, 0.05f), Random.Range(0.5f, 0.9f));
                 }
                 if (look.arcEvery > 0f && (_arcT -= dt) <= 0f)
@@ -330,7 +379,7 @@ namespace Kage
             _floor.Begin();
             float lift = Mathf.Clamp01(1f - (pos.y - _groundY) / 2.5f);           // dimmer the higher he leaps
             Vfx.SoftBlob(_floor, new Vector2(RaikonAnchors.Floor(_f).x, _groundY + 0.01f), 0.95f + 0.1f * _level, 0.13f,
-                Vfx.AuraRed.WithA(look.floorA * (0.82f + 0.36f * Wind.Noise(61, _t * 1.9f)) * boost * lift), 0.1f, 20);
+                _style.light.WithA(look.floorA * (0.82f + 0.36f * Wind.Noise(61, _t * 1.9f)) * boost * lift), 0.1f, 20);
             _floor.End();
         }
 
@@ -338,11 +387,12 @@ namespace Kage
         void Edge(SpriteRenderer body, in Look look, float flick, float sway)
         {
             if (_cloth == null) _cloth = GetComponent<RaikonCloth>();
-            float hot = Mathf.Clamp01(_flare * 1.6f), wide = 1f + 0.6f * _surge;
-            Color line = Color.Lerp(Color.Lerp(Vfx.BloodBlack, Vfx.Crimson, look.lineLit * Mathf.Lerp(1f, flick, 0.5f)), Color.white, hot);
-            _line.Draw(body, Mathf.Lerp(look.line * wide, 0.034f, hot), line, _alive, 1f + hot, _groundY - 0.012f, _cloth);
+            // hers lights up with every blow, so it is brighter pink then: the white is kept for what nothing stops
+            float hot = Mathf.Clamp01(_flare * 1.6f), white = _driven ? Mathf.InverseLerp(0.5f, 0.75f, _flare) : hot, wide = 1f + 0.6f * _surge;
+            Color line = Color.Lerp(Color.Lerp(_style.dark, _style.flame, look.lineLit * Mathf.Lerp(1f, flick, 0.5f)), Color.white, white);
+            _line.Draw(body, Mathf.Lerp(look.line * wide, _style.hotLine, hot), line, _alive, 1f + hot, _groundY - 0.012f, _cloth);
             float glow = Mathf.Lerp(look.glow * wide * (1f + 0.25f * sway), 0.078f, hot);
-            _glowRing.Draw(body, glow, Vfx.Crimson, Mathf.Lerp(look.glowAdd * (1f + _surge), 0.5f, hot) * _alive, 1.4f, _groundY - 0.012f, _cloth);
+            _glowRing.Draw(body, glow, _style.glow, Mathf.Lerp(look.glowAdd * (1f + _surge), _style.hotGlow, hot) * _alive, 1.4f, _groundY - 0.012f, _cloth);
         }
 
         /// <summary>
@@ -572,9 +622,9 @@ namespace Kage
                 }
                 float w0 = tg.w * (1f - tail) * Mathf.Min(1f, u / 0.12f), w1 = tg.w * 0.1f;
                 // flat like the flames on his coat: a black edge, a red body, and a white root when he burns hottest
-                Vfx.HardLine(_tRim, _pts, w0 + 0.014f, 0.004f, Vfx.BloodBlack.WithA(_alive));
-                Vfx.HardLine(_tBody, _pts, w0, 0f, Vfx.Crimson.WithA(_alive));
-                if (_level >= 2 || _flare > 0.1f) Vfx.HardLine(_tCore, _pts, w0 * 0.4f * (1f - u), 0f, Vfx.HotWhite.WithA(_alive * (_flare > 0.1f ? 1f : 0.7f)));
+                Vfx.HardLine(_tRim, _pts, w0 + 0.014f, 0.004f, _style.dark.WithA(_alive));
+                Vfx.HardLine(_tBody, _pts, w0, 0f, _style.flame.WithA(_alive));
+                if (_level >= 2 && !_driven || _flare > (_driven ? 0.5f : 0.1f)) Vfx.HardLine(_tCore, _pts, w0 * 0.4f * (1f - u), 0f, _style.white.WithA(_alive * (_flare > 0.1f ? 1f : 0.7f)));
             }
             _tRim.End(); _tBody.End(); _tCore.End();
         }

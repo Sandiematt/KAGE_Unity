@@ -260,7 +260,7 @@ namespace Kage
             else
             {
                 _stats = new FightStatsRecorder(Fight.Events, Player);
-                // the campaign's single fight: one round, no clock; the spar's one round on its clock, with no knock-out (SAN-158)
+                // the campaign's single fight: one round, no clock; the spar's the same, with no knock-out (SAN-158)
                 var format = Kind == StageWorldKind.Spar ? FightFormat.Spar : FightFormat.Boss;
                 Match = new FightSession(Fight, format, Player, new[] { Foe }, stageId);
                 Match.RoundStarting += PlaceFighters;
@@ -598,7 +598,7 @@ namespace Kage
         {
             if (phase != Phase.Tableau && phase != Phase.Scene && !_paused) Match.Update(dt, Time.deltaTime);
             if (phase == Phase.Fight) TrackCombo();
-            // the spar's clock counts on the HUD while it is fought (SAN-158); the boss format has none
+            // neither the boss format nor the spar has a clock, so the HUD shows none
             bool clock = Match.Format.HasClock;
             if (phase != Phase.Tableau) Hud.Tick(Player, Foe, clock ? Match.TimeLeft : 0f, 1, clock);
             if (Kind == StageWorldKind.Spar)
@@ -735,7 +735,7 @@ namespace Kage
 
         /// <summary>
         /// Test and tooling hook: ends the stage at once, as a finishing blow (a boss's knock-out, or Kage's) or the road's end would. In the
-        /// spar the loser drops to the interrupt threshold instead, and the spar is interrupted.
+        /// spar the loser is left with no health and goes down instead, and the spar is interrupted.
         /// </summary>
         public void ForceKnockOut(bool foeLoses)
         {
@@ -750,7 +750,7 @@ namespace Kage
             var loser = foeLoses ? Foe : Player;
             if (Kind == StageWorldKind.Spar)
             {
-                loser.health = loser.healthFloor;   // nobody is knocked out of the spar: the session interrupts it on its next update (SAN-158)
+                loser.Yield(foeLoses ? Player : Foe);   // nobody is knocked out of the spar: the session interrupts it on its next update (SAN-158)
                 return;
             }
             loser.health = 0f;

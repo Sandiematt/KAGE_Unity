@@ -178,7 +178,7 @@ namespace Kage
         {
             if (a.state is FState.KO or FState.Thrown or FState.Ultimate || b.state is FState.KO or FState.Thrown or FState.Ultimate) return;
             if (a.IsDown || b.IsDown) return;
-            if ((a.IsAttacking && a.move.PassThrough(a.moveFrame)) || (b.IsAttacking && b.move.PassThrough(b.moveFrame))) return;
+            if (a.MovePasses || b.MovePasses) return;
             Vector2 pa = a.rb.position, pb = b.rb.position;
             if (Mathf.Abs(pa.y - pb.y) > 1.1f) return;
             float dx = pb.x - pa.x;

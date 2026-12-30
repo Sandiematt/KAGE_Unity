@@ -43,7 +43,15 @@ namespace Kage
 
         // Sample each authored frame once per equipped weapon, in the same root space as the rig.
         // Measuring from the reference pose keeps the cached reach independent of the previous move.
-        float MeasureReach(MoveDef attack, HitWindow window) => StrikeExtent(attack, window) + StrikeRadius(window);
+        // What is thrown out from the hand counts here and not in the extent of the blow, which is what a drawing is held to.
+        float MeasureReach(MoveDef attack, HitWindow window) => Mathf.Max(StrikeExtent(attack, window), LineExtent(window)) + StrikeRadius(window);
+
+        static float LineExtent(HitWindow window)
+        {
+            float far = 0f;
+            if (window.line != null) for (int frame = window.from; frame <= window.to; frame++) far = Mathf.Max(far, window.line(frame).to.x);
+            return far;
+        }
 
         float MeasureExtent(MoveDef attack, HitWindow window)
         {

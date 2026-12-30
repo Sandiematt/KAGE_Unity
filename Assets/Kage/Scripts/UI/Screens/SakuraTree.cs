@@ -8,6 +8,7 @@ namespace Kage
     /// Tools/tripo_ink (docs/raikon-sakura-tripo-ledger.md) after the owner's reference: a twisted trunk on a rock ledge, and single blossoms on fine twigs. It stands on the near hill at the right,
     /// its long bough out over the moon. It lives on the wind: the crown leans from the roots, the long bough dips and lifts, the blossom stirs, and the twig that hangs before the moon swings by
     /// itself. All of it is one grid bent on a canvas of its own, so nothing else is drawn anew for it.
+    /// No screen puts it up now: the map's right side is the moon and the torii (<see cref="SakuraArt"/>).
     /// </summary>
     [AddComponentMenu("")]
     public sealed class SakuraTree : MaskableGraphic

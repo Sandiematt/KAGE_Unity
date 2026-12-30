@@ -56,6 +56,7 @@ namespace Kage.Tests
             for (int phase = 0; phase < _boss.Phases.Count; phase++)
             {
                 _boss.Phases.JumpTo(phase);
+                if (id == Akari.Id && phase == 2) continue;         // the demon wants him close
                 var shoves = Shoves(_boss).ToList();
                 Assert.IsNotEmpty(shoves, $"{id}, phase {phase + 1}");
                 foreach (var shove in shoves)
@@ -65,7 +66,8 @@ namespace Kage.Tests
                     string who = $"{id} {move.id} in phase {phase + 1}";
                     Assert.GreaterOrEqual(last.kb.x, 6f, who + " throws him well back");
                     Assert.IsFalse(last.unguardable, who + " can be guarded or parried");
-                    if (move != RaikonAscendant.StaticPalm) Assert.AreEqual(HitLevel.Mid, last.level, who + " is stopped by either guard");
+                    if (id == Akari.Id) Assert.AreEqual(HitLevel.Unblockable, last.level, who + " is red, and stepped out of");
+                    else if (move != RaikonAscendant.StaticPalm) Assert.AreEqual(HitLevel.Mid, last.level, who + " is stopped by either guard");
                     float speed = _boss.PlaybackRate;
                     Assert.GreaterOrEqual(last.from / speed, 10f, who + ": the windup, in frames of the fight");
                     Assert.GreaterOrEqual((move.total - last.to) / speed, 16f, who + ": how long a miss leaves him open");
@@ -159,9 +161,9 @@ namespace Kage.Tests
             Assert.Greater(stopped, stoppedOff, id + ": he stops, or slips, more of them");
             Assert.Less(stunned, stunnedOff, id + ": he reels for less of the fight");
 
-            // Akari's answer is to be gone, or to shove him off (FoeStyle.StepsAside)
+            // Akari's answer is to be under his blow, over him, or to shove him off
             int Answers(BossSpamReport.Tally t) => t.stopped + t.parried + t.countered + (id != Akari.Id ? 0 : t.used.Where(u =>
-                u.Key is AkariFight.UtsusemiEvadeId or AkariFight.KawarimiId or AkariFight.GaleCheckId or "backflip").Sum(u => u.Value));
+                u.Key is AkariFight.WeaveSnapId or AkariFight.RingRepulseId or AkariFight.BackflipVolleyId or AkariFight.SkyStepVaultId or AkariFight.DemonUpperId or "backflip").Sum(u => u.Value));
         }
 
         /// <summary>

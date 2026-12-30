@@ -1,0 +1,564 @@
+{
+  "id": "VFX_Akari_ButterflyPass",
+  "name": "Butterfly Pass",
+  "category": "boss",
+  "element": "dark",
+  "duration": 0.65,
+  "loop": false,
+  "attach": "body",
+  "peak": 0.05,
+  "impact": 0,
+  "light": [
+    1,
+    0.85,
+    0.6
+  ],
+  "seed": 1729,
+  "layers": [
+    {
+      "name": "Far wing 1",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariWing01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 8,
+      "delay": 1,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        -1.0057575757575759,
+        0.8727272727272727,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 1,
+        "start": 0,
+        "loop": "Once",
+        "lerp": false
+      },
+      "fade_in": 0,
+      "fade_out": 0,
+      "bind": {
+        "scale": [
+          [
+            1.9393939393939394,
+            "@In0"
+          ],
+          [
+            1.9393939393939394,
+            "@In0"
+          ],
+          1
+        ]
+      },
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Far wing 2",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariWing01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 8,
+      "delay": 9,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        -1.0057575757575759,
+        0.8727272727272727,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 2,
+        "start": 8,
+        "loop": "Once",
+        "lerp": false
+      },
+      "fade_in": 0,
+      "fade_out": 0,
+      "bind": {
+        "scale": [
+          [
+            1.9393939393939394,
+            "@In0"
+          ],
+          [
+            1.9393939393939394,
+            "@In0"
+          ],
+          1
+        ]
+      },
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Far wing 3",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariWing01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 12,
+      "delay": 17,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        -1.0057575757575759,
+        0.8727272727272727,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 3,
+        "start": 12,
+        "loop": "Once",
+        "lerp": false
+      },
+      "fade_in": 0,
+      "fade_out": 0,
+      "bind": {
+        "scale": [
+          [
+            1.9393939393939394,
+            "@In0"
+          ],
+          [
+            1.9393939393939394,
+            "@In0"
+          ],
+          1
+        ]
+      },
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Near wing 1",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariWing01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 8,
+      "delay": 2,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        -0.9419515151515152,
+        -0.7505454545454545,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 1,
+        "start": 0,
+        "loop": "Once",
+        "lerp": false
+      },
+      "fade_in": 0,
+      "fade_out": 0,
+      "bind": {
+        "scale": [
+          [
+            1.667878787878788,
+            "@In0"
+          ],
+          [
+            -1.667878787878788,
+            "@In0"
+          ],
+          1
+        ]
+      },
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Near wing 2",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariWing01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 8,
+      "delay": 10,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        -0.9419515151515152,
+        -0.7505454545454545,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 2,
+        "start": 8,
+        "loop": "Once",
+        "lerp": false
+      },
+      "fade_in": 0,
+      "fade_out": 0,
+      "bind": {
+        "scale": [
+          [
+            1.667878787878788,
+            "@In0"
+          ],
+          [
+            -1.667878787878788,
+            "@In0"
+          ],
+          1
+        ]
+      },
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Near wing 3",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariWing01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 12,
+      "delay": 18,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        -0.9419515151515152,
+        -0.7505454545454545,
+        0
+      ],
+      "flipbook": {
+        "x": 4,
+        "y": 4,
+        "frame_length": 3,
+        "start": 12,
+        "loop": "Once",
+        "lerp": false
+      },
+      "fade_in": 0,
+      "fade_out": 0,
+      "bind": {
+        "scale": [
+          [
+            1.667878787878788,
+            "@In0"
+          ],
+          [
+            -1.667878787878788,
+            "@In0"
+          ],
+          1
+        ]
+      },
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Lane ink",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Streak01.png",
+      "color": [
+        26,
+        13,
+        20,
+        255
+      ],
+      "life": 13,
+      "delay": 0,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale_start": [
+        1.8199999999999998,
+        0.9375,
+        1
+      ],
+      "scale_end": [
+        5.9799999999999995,
+        0.140625,
+        1
+      ],
+      "easing": "EaseOutQuartic",
+      "fade_in": 0,
+      "fade_out": 9.1,
+      "emissive": 1,
+      "blend": "Blend",
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Lane",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Streak01.png",
+      "color": [
+        232,
+        199,
+        126,
+        255
+      ],
+      "life": 16,
+      "delay": 0,
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale_start": [
+        1.75,
+        0.4,
+        1
+      ],
+      "scale_end": [
+        5.75,
+        0.06,
+        1
+      ],
+      "easing": "EaseOutQuartic",
+      "fade_in": 0,
+      "fade_out": 11.2,
+      "emissive": 2.4,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Contact",
+      "renderer": "None",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "life": 7,
+      "children": [
+        {
+          "name": "Head",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Flare01.png",
+          "color": [
+            255,
+            241,
+            214,
+            255
+          ],
+          "life": 5,
+          "delay": 2,
+          "size": 0.8,
+          "size_curve": [
+            [
+              0,
+              0.55
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              100,
+              0.15
+            ]
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "fade_in": 0,
+          "fade_out": 3.0,
+          "emissive": 1.6,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    },
+    {
+      "name": "Contact",
+      "renderer": "None",
+      "position": [
+        -0.75,
+        0,
+        0
+      ],
+      "life": 38,
+      "children": [
+        {
+          "name": "Scales of gold",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariDrop01.png",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "count": 9,
+          "life": [
+            16,
+            24
+          ],
+          "delay": 4,
+          "blend": "Blend",
+          "billboard": "DirectionalBillboard",
+          "size": [
+            0.075,
+            0.11
+          ],
+          "size_end": [
+            0.02,
+            0.03
+          ],
+          "easing": "EaseInCubic",
+          "spawn": {
+            "shape": "Circle",
+            "axis": "ZAxis",
+            "radius": [
+              0.3,
+              0.5
+            ],
+            "rotate": true,
+            "division": 9,
+            "order": "Order",
+            "angle_noise": 16
+          },
+          "travel": {
+            "start": [
+              0,
+              0,
+              0
+            ],
+            "end": [
+              0,
+              [
+                0.6,
+                1.0
+              ],
+              0
+            ],
+            "easing": "EaseOutQuartic"
+          },
+          "forces": [
+            {
+              "type": "Gravity",
+              "gravity": [
+                0,
+                -0.0006,
+                0
+              ]
+            }
+          ],
+          "fade_in": 0,
+          "fade_out": 0,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Panes",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariPetal01.png",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "count": 10,
+          "life": [
+            18,
+            23
+          ],
+          "delay": 12,
+          "blend": "Blend",
+          "billboard": "RotatedBillboard",
+          "rotation": [
+            0,
+            0,
+            [
+              -180,
+              180
+            ]
+          ],
+          "spin": [
+            0,
+            0,
+            [
+              -7,
+              7
+            ]
+          ],
+          "size": [
+            0.15,
+            0.25
+          ],
+          "size_end": [
+            0.03,
+            0.06
+          ],
+          "easing": "EaseInQuartic",
+          "interval": 0.3,
+          "spawn": {
+            "shape": "Circle",
+            "axis": "ZAxis",
+            "radius": [
+              0.35,
+              0.9
+            ],
+            "rotate": true,
+            "division": 10,
+            "order": "Order",
+            "angle_noise": 16
+          },
+          "travel": {
+            "start": [
+              0,
+              0,
+              0
+            ],
+            "end": [
+              0,
+              [
+                0.45,
+                0.85
+              ],
+              0
+            ],
+            "easing": "EaseOutQuartic"
+          },
+          "forces": [
+            {
+              "type": "Gravity",
+              "gravity": [
+                0,
+                -0.0058,
+                0
+              ]
+            }
+          ],
+          "fade_in": 0,
+          "fade_out": 0,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    }
+  ],
+  "design": "A crimson butterfly with gold veins snaps open along her path, beats once and hangs, then its panes drop out and the veins draw in to nothing.",
+  "delivery": {
+    "kind": "melee"
+  },
+  "inputs": [
+    1
+  ]
+}

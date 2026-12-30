@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_HeelArc",
+  "role": "Akari phases I and II: a high kick, the heel goes up from the deck and over",
+  "style": "Stylized hard-edged sumi ink and lacquer on flat shapes: ink outline, flat values, a hair of gold. It lies over a bright pink street and over a dark stage",
+  "dominant_shape": "A delicate arc a hand wide that rises, bends and runs out to a needle on the left",
+  "palette": {
+    "core": [
+      255,
+      233,
+      240
+    ],
+    "body": [
+      244,
+      167,
+      192
+    ],
+    "dark": [
+      58,
+      21,
+      48
+    ],
+    "matter": [
+      192,
+      76,
+      124
+    ],
+    "accent": [
+      212,
+      175,
+      106
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "impact",
+  "beats": [
+    {
+      "frame": 2,
+      "name": "rises",
+      "expect": "The arc leaves the deck"
+    },
+    {
+      "frame": 6,
+      "name": "kick",
+      "expect": "The whole arc, a hard point where the heel met him and petals popping out of it"
+    },
+    {
+      "frame": 14,
+      "name": "eaten",
+      "expect": "The arc is eaten from below"
+    },
+    {
+      "frame": 26,
+      "name": "exit",
+      "expect": "A short needle at its end and turning petals"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Arc 1",
+      "role": "body: the arc is drawn on from below, on ones",
+      "primitive": "pages (drawn flipbook T_AkariHeel01)",
+      "exit": "gone by absolute f9"
+    },
+    {
+      "name": "1:Arc 2",
+      "role": "body: it is eaten from below, on twos",
+      "primitive": "pages (drawn flipbook T_AkariHeel01)",
+      "exit": "gone by absolute f25"
+    },
+    {
+      "name": "2:Contact",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f33"
+    },
+    {
+      "name": "2:Contact/0:Pop",
+      "role": "secondary: petals pop out all round, turn and fall",
+      "primitive": "petals",
+      "exit": "gone by absolute f33"
+    },
+    {
+      "name": "2:Contact/1:Point",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f9"
+    },
+    {
+      "name": "2:Contact/1:Point/0:Long arm",
+      "role": "contact",
+      "primitive": "needles",
+      "exit": "gone by absolute f4"
+    },
+    {
+      "name": "2:Contact/1:Point/1:Short arm",
+      "role": "contact",
+      "primitive": "needles",
+      "exit": "gone by absolute f4"
+    }
+  ],
+  "acceptance": [
+    "It rises: the lower end is drawn first and goes first",
+    "Slender: a hand wide, never a slab",
+    "The pop reads as petals, not as a blast"
+  ],
+  "avoid": [
+    "Neon magenta, haze, soft glows or fog",
+    "A light that hides the drawing for longer than 5 frames",
+    "A full ring",
+    "A heavy or brutal look"
+  ]
+}

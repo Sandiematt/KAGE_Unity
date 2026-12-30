@@ -6,9 +6,9 @@ namespace Kage.Tests
 {
     /// <summary>
     /// The Interlude (SAN-158) through the campaign rules: one spar stage after Raikon, opened by his clear (and by an old save that finished
-    /// Act I), and the spar's outcome rules: interrupted at 30% health for either brother or at the 45 s clock, no winner, the stage cleared
-    /// with no win recorded and nothing paid. Expected values are the JS game's (10-data.js SPAR and the interlude chapter, 15-logic.js
-    /// completeStage, fightFormat, sparOutcome).
+    /// Act I), and the spar's outcome rules: called when either brother has no health left (no clock and no early stop, unlike the JS game's
+    /// 45 s and 30 %), no winner, the stage cleared with no win recorded and nothing paid. The other expected values are the JS game's
+    /// (10-data.js the interlude chapter, 15-logic.js completeStage).
     /// </summary>
     public class InterludeSparRulesTests
     {
@@ -106,22 +106,15 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------- the outcome
 
-        [TestCase(0.31, 0.31, 10.0, false)]
-        [TestCase(0.30, 0.80, 10.0, true)]       // Kage at the threshold
-        [TestCase(0.80, 0.30, 10.0, true)]       // Rem at the threshold
-        [TestCase(0.10, 0.90, 10.0, true)]
-        [TestCase(0.90, 0.90, 44.9, false)]
-        [TestCase(0.90, 0.90, 45.0, true)]       // the clock
-        public void Takashi_interrupts_at_thirty_percent_for_either_brother_or_at_the_clock(double kageHp, double remHp, double time, bool interrupted)
+        [TestCase(0.80, 0.80, false)]
+        [TestCase(0.30, 0.80, false)]       // the JS game's threshold is no longer the end
+        [TestCase(0.01, 0.01, false)]
+        [TestCase(0.00, 0.80, true)]        // Kage has nothing left
+        [TestCase(0.80, 0.00, true)]        // Rem has nothing left
+        [TestCase(0.00, 0.00, true)]        // both at once
+        public void Takashi_calls_it_only_when_a_brother_has_no_health_left(double kageHp, double remHp, bool interrupted)
         {
-            Assert.AreEqual(interrupted, GameRules.SparInterrupted(kageHp, remHp, time));
-        }
-
-        [Test]
-        public void The_spar_format_is_one_round_on_the_JS_clock_with_the_JS_threshold()
-        {
-            Assert.AreEqual(45.0, GameRules.SparTimer, 1e-9);
-            Assert.AreEqual(0.3, GameRules.SparInterruptAt, 1e-9);
+            Assert.AreEqual(interrupted, GameRules.SparInterrupted(kageHp, remHp));
         }
 
         [TestCase(true)]

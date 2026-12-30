@@ -100,6 +100,8 @@ namespace Kage
         // What the bridge reads and nothing else needs.
         internal int StateEntries => _stateEntries;
         internal int StunLeft => _stun;
+        /// <summary>The way he steps, against the way he faces: -1 back. His own step, whatever pushes him, and it holds through a hit-stop.</summary>
+        internal float GaitDir => _gaitDir;
         internal int LandingFrames => Mathf.Max(1, _landFrames);
         internal bool InGuardStance => _guardPose;
 

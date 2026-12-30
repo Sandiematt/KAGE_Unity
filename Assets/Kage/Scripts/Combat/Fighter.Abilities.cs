@@ -79,6 +79,7 @@ namespace Kage
             if (!AbilityEnabled(id) || AbilityCooldownLeft(id) > 0) return false;
             var m = AbilityMove(id);
             var follow = AbilityCatalog.Get(id)?.followUp;
+            if (AbilityCatalog.Get(id)?.mayStart is { } may && !may(this)) return false;
             return m != null && meter >= m.meterCost && (follow == null || follow(this) != null);
         }
 

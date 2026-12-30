@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_HannyaFlare",
+  "role": "Akari turns into the demon: the eyes of her mask open and a wave goes out that pushes everybody away",
+  "style": "Stylized hard-edged sumi ink and lacquer on flat shapes: ink outline, flat values, a hair of gold. It lies over a bright pink street and over a dark stage",
+  "dominant_shape": "Two slanted eyes of white gold inside one broken brush ring with thorns",
+  "palette": {
+    "core": [
+      255,
+      241,
+      214
+    ],
+    "body": [
+      142,
+      21,
+      48
+    ],
+    "dark": [
+      26,
+      13,
+      20
+    ],
+    "matter": [
+      206,
+      18,
+      44
+    ],
+    "accent": [
+      232,
+      199,
+      126
+    ]
+  },
+  "delivery": {
+    "kind": "self"
+  },
+  "anchor": "caster",
+  "beats": [
+    {
+      "frame": 4,
+      "name": "open",
+      "expect": "The eyes tear open, the ring starts close round them"
+    },
+    {
+      "frame": 10,
+      "name": "wave",
+      "expect": "The ring is wide and already thinner, petals fly out with it"
+    },
+    {
+      "frame": 18,
+      "name": "dries",
+      "expect": "The ring is a hair wide, the eyes narrow"
+    },
+    {
+      "frame": 28,
+      "name": "coals",
+      "expect": "The eyes are red slits, petals fall"
+    },
+    {
+      "frame": 40,
+      "name": "exit",
+      "expect": "A few petals"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Wave",
+      "role": "body: the ring leaves the eyes, dries and slows",
+      "primitive": "pages (drawn flipbook T_AkariWave01)",
+      "exit": "gone by absolute f23"
+    },
+    {
+      "name": "1:Eyes 1",
+      "role": "body: the eyes tear open",
+      "primitive": "pages (drawn flipbook T_AkariGaze01)",
+      "exit": "gone by absolute f5"
+    },
+    {
+      "name": "2:Eyes 2",
+      "role": "body: they burn",
+      "primitive": "pages (drawn flipbook T_AkariGaze01)",
+      "exit": "gone by absolute f23"
+    },
+    {
+      "name": "3:Eyes 3",
+      "role": "body: they narrow to coals",
+      "primitive": "pages (drawn flipbook T_AkariGaze01)",
+      "exit": "gone by absolute f35"
+    },
+    {
+      "name": "4:Contact",
+      "role": "pivot at the place of the contact: draws nothing",
+      "primitive": "pivot",
+      "exit": "gone by absolute f42"
+    },
+    {
+      "name": "4:Contact/0:Left eye",
+      "role": "contact",
+      "primitive": "flash",
+      "exit": "gone by absolute f8"
+    },
+    {
+      "name": "4:Contact/1:Right eye",
+      "role": "contact",
+      "primitive": "flash",
+      "exit": "gone by absolute f8"
+    },
+    {
+      "name": "4:Contact/2:Struck gold",
+      "role": "secondary: gold thrown out",
+      "primitive": "drops",
+      "exit": "gone by absolute f28"
+    },
+    {
+      "name": "4:Contact/3:Blown petals",
+      "role": "secondary: petals blown out, then falling",
+      "primitive": "petals",
+      "exit": "gone by absolute f41"
+    }
+  ],
+  "acceptance": [
+    "The eyes read first",
+    "One wave only, thrown fast and slowing, thinner the wider it is",
+    "The middle of the ring is clear but for the eyes"
+  ],
+  "avoid": [
+    "Neon magenta, haze, soft glows or fog",
+    "A light that hides the drawing for longer than 5 frames",
+    "Several rings",
+    "A filled shock disc"
+  ]
+}

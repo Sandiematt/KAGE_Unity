@@ -1,0 +1,697 @@
+fileFormatVersion: 2
+guid: d9a3598c691b2024eb1fa8cd2441e05e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Run@demon_00
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 2
+        width: 256
+        height: 350
+      alignment: 9
+      pivot: {x: 0.73046875, y: 0.007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aad4c9ff9dee8e408e099bb56cff346
+      internalID: 891922401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_01
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 366
+        width: 274
+        height: 346
+      alignment: 9
+      pivot: {x: 0.68248177, y: 0.0070809247}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7fe277a9045b1148ba1d60cd693a091
+      internalID: -1757216923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_02
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 366
+        width: 282
+        height: 348
+      alignment: 9
+      pivot: {x: 0.66312057, y: 0.004166667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 488b873df18aca14c91c863707f0ed19
+      internalID: -1282890009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_03
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 366
+        width: 290
+        height: 346
+      alignment: 9
+      pivot: {x: 0.6413793, y: 0.0041907514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3f9191db82fd4244a70efe74c9cd593
+      internalID: -1981292796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_04
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 718
+        width: 306
+        height: 322
+      alignment: 9
+      pivot: {x: 0.61601305, y: -0.066925466}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 855be5e2d02636841b9bb637b8b4801e
+      internalID: 494696779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_05
+      rect:
+        serializedVersion: 2
+        x: 1676
+        y: 718
+        width: 330
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5772727, y: -0.1758446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27f7d66f5684dcc4ea9934d23150c907
+      internalID: -254902790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_06
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 718
+        width: 324
+        height: 310
+      alignment: 9
+      pivot: {x: 0.58487654, y: -0.13403226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 026a43b265ced8a41b67145ddd045304
+      internalID: -1784988706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 718
+        width: 316
+        height: 324
+      alignment: 9
+      pivot: {x: 0.5901899, y: -0.09274691}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 885a2354574484848b6e843ee50f2680
+      internalID: -186543341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_08
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 366
+        width: 284
+        height: 346
+      alignment: 9
+      pivot: {x: 0.64788735, y: -0.031936415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f284044e39b172949af6d71164ed2366
+      internalID: 1267245955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_09
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 2
+        width: 264
+        height: 358
+      alignment: 9
+      pivot: {x: 0.6912879, y: 0.0040502795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de504e420c66af949870170fbb3c00a6
+      internalID: -751531977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_10
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 2
+        width: 258
+        height: 356
+      alignment: 9
+      pivot: {x: 0.7267442, y: 0.0040730336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d3523a92e1be954e9eece8863d4b6b7
+      internalID: -658998337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_11
+      rect:
+        serializedVersion: 2
+        x: 1678
+        y: 2
+        width: 256
+        height: 352
+      alignment: 9
+      pivot: {x: 0.7421875, y: 0.006960227}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6150cae6f3fab3b40974aa5a65f60264
+      internalID: -1981504945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_12
+      rect:
+        serializedVersion: 2
+        x: 1378
+        y: 2
+        width: 296
+        height: 352
+      alignment: 9
+      pivot: {x: 0.6554054, y: 0.009801136}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09af708266cd7a841bf398e0e187f806
+      internalID: 1997948509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 366
+        width: 298
+        height: 348
+      alignment: 9
+      pivot: {x: 0.65436244, y: 0.008477012}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e31fd23dbbac2da4caa134f2ffd0d962
+      internalID: 1114878894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_14
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 366
+        width: 298
+        height: 342
+      alignment: 9
+      pivot: {x: 0.6577181, y: -0.014766082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9ab36b849942ec4392c67a39c61b8e9
+      internalID: -1990581524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_15
+      rect:
+        serializedVersion: 2
+        x: 2092
+        y: 366
+        width: 300
+        height: 330
+      alignment: 9
+      pivot: {x: 0.6566667, y: -0.031969696}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 514afc4d2174e3f4b998f1b7b7b98bde
+      internalID: -1005024777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_16
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 718
+        width: 342
+        height: 290
+      alignment: 9
+      pivot: {x: 0.5774854, y: -0.18982759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8343a6f2a903a684aa50cabd91119a63
+      internalID: -365974487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_17
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 718
+        width: 356
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5449438, y: -0.16957237}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac56a97a0da6f9e468082bc000afc65e
+      internalID: 523988476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_18
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 718
+        width: 352
+        height: 314
+      alignment: 9
+      pivot: {x: 0.5426136, y: -0.14347133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53c8f15370bdf3940a8162ab0e993dcb
+      internalID: 637141862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_19
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 366
+        width: 336
+        height: 338
+      alignment: 9
+      pivot: {x: 0.54910713, y: -0.07411242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c679c20a0b006f542ae9c5d6a7ac1162
+      internalID: 715942812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_20
+      rect:
+        serializedVersion: 2
+        x: 2198
+        y: 2
+        width: 322
+        height: 348
+      alignment: 9
+      pivot: {x: 0.5636646, y: -0.043247126}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 594e9277aeda9164eb58422fafdd4143
+      internalID: -258692105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 294
+        height: 360
+      alignment: 9
+      pivot: {x: 0.6258503, y: 0.0095833335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccbb07b5dc5db104987c4ebe8888876f
+      internalID: 660469708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_22
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 2
+        width: 278
+        height: 360
+      alignment: 9
+      pivot: {x: 0.6672662, y: 0.008194445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 195b33969aca52443b931f867cc571b5
+      internalID: 2018880300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run@demon_23
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 2
+        width: 262
+        height: 354
+      alignment: 9
+      pivot: {x: 0.7099237, y: 0.0055084745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80722ceee6873c542a3ad80a1e60dfb8
+      internalID: 1745176093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8cd5596fc1b36954a82082f7716f6232
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Run@demon_00: 891922401
+      Run@demon_01: -1757216923
+      Run@demon_02: -1282890009
+      Run@demon_03: -1981292796
+      Run@demon_04: 494696779
+      Run@demon_05: -254902790
+      Run@demon_06: -1784988706
+      Run@demon_07: -186543341
+      Run@demon_08: 1267245955
+      Run@demon_09: -751531977
+      Run@demon_10: -658998337
+      Run@demon_11: -1981504945
+      Run@demon_12: 1997948509
+      Run@demon_13: 1114878894
+      Run@demon_14: -1990581524
+      Run@demon_15: -1005024777
+      Run@demon_16: -365974487
+      Run@demon_17: 523988476
+      Run@demon_18: 637141862
+      Run@demon_19: 715942812
+      Run@demon_20: -258692105
+      Run@demon_21: 660469708
+      Run@demon_22: 2018880300
+      Run@demon_23: 1745176093
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

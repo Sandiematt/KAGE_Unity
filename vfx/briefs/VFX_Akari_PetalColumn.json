@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_PetalColumn",
+  "role": "The eruption of the storm column out of its mark; the game draws the column that then stands",
+  "style": "Flat hard-edged sumi ink and silk: three flat tones, an ink outline, a hair of gold, light only at the contact. No fog, no glow, no neon magenta.",
+  "dominant_shape": "An upright spiral of silk with an open middle and petals climbing in it",
+  "palette": {
+    "core": [
+      255,
+      217,
+      226
+    ],
+    "body": [
+      200,
+      35,
+      63
+    ],
+    "dark": [
+      46,
+      15,
+      34
+    ],
+    "matter": [
+      238,
+      124,
+      147
+    ],
+    "accent": [
+      212,
+      175,
+      106
+    ]
+  },
+  "delivery": {
+    "kind": "targeted"
+  },
+  "anchor": "ground",
+  "beats": [
+    {
+      "frame": 4,
+      "name": "burst",
+      "expect": "A flower is thrown open on the deck under a hard star"
+    },
+    {
+      "frame": 14,
+      "name": "climbs",
+      "expect": "Two ribbons wind up round an open middle"
+    },
+    {
+      "frame": 28,
+      "name": "whirls",
+      "expect": "A third coil follows them and petals climb between"
+    },
+    {
+      "frame": 42,
+      "name": "lets go",
+      "expect": "The last coil runs out at the top"
+    },
+    {
+      "frame": 58,
+      "name": "tail",
+      "expect": "Petals drift out and down"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Body",
+      "role": "body",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f46"
+    },
+    {
+      "name": "0:Body/0:Ink bed",
+      "role": "ground",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f46"
+    },
+    {
+      "name": "0:Body/1:Bed",
+      "role": "ground",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f45"
+    },
+    {
+      "name": "1:Thrown crown",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f12"
+    },
+    {
+      "name": "2:Body",
+      "role": "body",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f45"
+    },
+    {
+      "name": "2:Body/0:First coil",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f25"
+    },
+    {
+      "name": "2:Body/1:Second coil",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f30"
+    },
+    {
+      "name": "2:Body/2:Third coil",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f45"
+    },
+    {
+      "name": "3:Whirl",
+      "role": "body",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f55"
+    },
+    {
+      "name": "3:Whirl/0:Climbing petals",
+      "role": "residue",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f59"
+    },
+    {
+      "name": "3:Whirl/1:Dark petals",
+      "role": "residue",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f55"
+    },
+    {
+      "name": "4:Riser",
+      "role": "contact",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f10"
+    },
+    {
+      "name": "5:Burst",
+      "role": "contact",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f7"
+    },
+    {
+      "name": "6:Let go",
+      "role": "residue",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f69"
+    }
+  ],
+  "acceptance": [
+    "It never leaves the width of the ring on the deck while it stands",
+    "A figure inside can be seen between the coils",
+    "It turns one way all the time"
+  ],
+  "avoid": [
+    "A solid pillar",
+    "Fog at its foot"
+  ]
+}

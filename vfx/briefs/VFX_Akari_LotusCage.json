@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_LotusCage",
+  "role": "Lotus Prison closing on the one it holds",
+  "style": "Flat hard-edged sumi ink and silk: three flat tones, an ink outline, a hair of gold, light only at the contact. No fog, no glow, no neon magenta.",
+  "dominant_shape": "Six red lotus blades in the round: open, half shut, shut",
+  "palette": {
+    "core": [
+      255,
+      217,
+      226
+    ],
+    "body": [
+      255,
+      45,
+      85
+    ],
+    "dark": [
+      46,
+      15,
+      34
+    ],
+    "matter": [
+      163,
+      18,
+      58
+    ],
+    "accent": [
+      212,
+      175,
+      106
+    ]
+  },
+  "delivery": {
+    "kind": "targeted"
+  },
+  "anchor": "ground",
+  "beats": [
+    {
+      "frame": 2,
+      "name": "open",
+      "expect": "An open lotus lies round his feet"
+    },
+    {
+      "frame": 4,
+      "name": "half",
+      "expect": "The blades stand up round him"
+    },
+    {
+      "frame": 6,
+      "name": "slam",
+      "expect": "They shut on a white seam"
+    },
+    {
+      "frame": 14,
+      "name": "holds",
+      "expect": "A tight bud"
+    },
+    {
+      "frame": 24,
+      "name": "bursts",
+      "expect": "It springs open and its blades fall away"
+    },
+    {
+      "frame": 42,
+      "name": "tail",
+      "expect": "Heavy petals settle on the deck"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Body",
+      "role": "body",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f34"
+    },
+    {
+      "name": "0:Body/0:Ink bed",
+      "role": "ground",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f34"
+    },
+    {
+      "name": "0:Body/1:Red bed",
+      "role": "ground",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f33"
+    },
+    {
+      "name": "0:Body/2:Open",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f3"
+    },
+    {
+      "name": "0:Body/3:Half shut",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f5"
+    },
+    {
+      "name": "0:Body/4:Shut",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f19"
+    },
+    {
+      "name": "0:Body/5:Springs open",
+      "role": "body",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f23"
+    },
+    {
+      "name": "1:Seam",
+      "role": "contact",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f13"
+    },
+    {
+      "name": "2:Slam",
+      "role": "contact",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f10"
+    },
+    {
+      "name": "3:Knocked loose",
+      "role": "body",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f25"
+    },
+    {
+      "name": "4:Blades let go",
+      "role": "residue",
+      "primitive": "sprite or ring",
+      "exit": "gone by absolute f50"
+    },
+    {
+      "name": "4:Blades let go/0:Petals",
+      "role": "residue",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f49"
+    },
+    {
+      "name": "5:Last petals",
+      "role": "residue",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f50"
+    },
+    {
+      "name": "5:Last petals/0:Petals",
+      "role": "residue",
+      "primitive": "mesh of vfx/models/akari_silk.py",
+      "exit": "gone by absolute f49"
+    }
+  ],
+  "acceptance": [
+    "It closes in the round: blades before him and behind him",
+    "The slam is the brightest moment",
+    "Red-pink, the colour of what no guard stops"
+  ],
+  "avoid": [
+    "A cage of light",
+    "A soft glow round him"
+  ]
+}

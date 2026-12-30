@@ -1,0 +1,402 @@
+{
+  "id": "VFX_Akari_FaultBloom",
+  "name": "Fault Bloom",
+  "category": "element",
+  "element": "dark",
+  "duration": 0.75,
+  "loop": false,
+  "attach": "ground",
+  "peak": 0.05,
+  "impact": 0,
+  "light": [
+    1,
+    0.85,
+    0.6
+  ],
+  "seed": 1729,
+  "layers": [
+    {
+      "name": "Split deck",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Crack01.png",
+      "color": [
+        26,
+        13,
+        20,
+        255
+      ],
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "rotation": [
+        -68,
+        0,
+        12
+      ],
+      "position": [
+        0,
+        0.03,
+        0
+      ],
+      "life": 30,
+      "delay": 0,
+      "size": 1.9,
+      "size_curve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          75,
+          1
+        ],
+        [
+          100,
+          0.55
+        ]
+      ],
+      "cutoff": {
+        "start": 0.12,
+        "end": 0.95,
+        "easing": "EaseInQuartic"
+      },
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Thorn 1",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariThorn01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 6,
+      "delay": 1,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        1.139,
+        0
+      ],
+      "flipbook": {
+        "x": 8,
+        "y": 2,
+        "frame_length": 1,
+        "start": 0,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        1.28,
+        2.56,
+        1
+      ],
+      "scale_end": [
+        1.28,
+        2.56,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Thorn 2",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariThorn01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 10,
+      "delay": 7,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        1.139,
+        0
+      ],
+      "flipbook": {
+        "x": 8,
+        "y": 2,
+        "frame_length": 5,
+        "start": 6,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        1.28,
+        2.56,
+        1
+      ],
+      "scale_end": [
+        1.28,
+        2.56,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Thorn 3",
+      "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariThorn01.png",
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "life": 24,
+      "delay": 17,
+      "blend": "Blend",
+      "billboard": "Fixed",
+      "position": [
+        0,
+        1.139,
+        0
+      ],
+      "flipbook": {
+        "x": 8,
+        "y": 2,
+        "frame_length": 3,
+        "start": 8,
+        "loop": "Once",
+        "lerp": false
+      },
+      "scale_start": [
+        1.28,
+        2.56,
+        1
+      ],
+      "scale_end": [
+        1.28,
+        2.56,
+        1
+      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+    },
+    {
+      "name": "Contact",
+      "renderer": "None",
+      "position": [
+        0,
+        0.16,
+        0
+      ],
+      "life": 27,
+      "children": [
+        {
+          "name": "Break",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_Flare01.png",
+          "color": [
+            255,
+            241,
+            214,
+            255
+          ],
+          "life": 5,
+          "delay": 2,
+          "size": 0.95,
+          "size_curve": [
+            [
+              0,
+              0.55
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              100,
+              0.15
+            ]
+          ],
+          "rotation": [
+            0,
+            0,
+            90
+          ],
+          "fade_in": 0,
+          "fade_out": 3.0,
+          "emissive": 1.6,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+        },
+        {
+          "name": "Struck gold",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariDrop01.png",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "count": 7,
+          "life": [
+            15,
+            24
+          ],
+          "delay": 3,
+          "blend": "Blend",
+          "billboard": "DirectionalBillboard",
+          "size": [
+            0.085,
+            0.13
+          ],
+          "size_end": [
+            0.02,
+            0.03
+          ],
+          "easing": "EaseInCubic",
+          "spawn": {
+            "shape": "Circle",
+            "axis": "ZAxis",
+            "radius": [
+              0.06,
+              0.1
+            ],
+            "rotate": true,
+            "division": 7,
+            "order": "Order",
+            "angle_noise": 16
+          },
+          "travel": {
+            "start": [
+              0,
+              0,
+              0
+            ],
+            "end": [
+              0,
+              [
+                0.35,
+                0.8
+              ],
+              0
+            ],
+            "easing": "EaseOutQuartic"
+          },
+          "forces": [
+            {
+              "type": "Gravity",
+              "gravity": [
+                0,
+                -0.0012,
+                0
+              ]
+            }
+          ],
+          "fade_in": 0,
+          "fade_out": 0,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        },
+        {
+          "name": "Deck petals",
+          "texture": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\textures\\processed\\T_AkariPetal01.png",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "count": 9,
+          "life": [
+            15,
+            20
+          ],
+          "delay": 3,
+          "blend": "Blend",
+          "billboard": "RotatedBillboard",
+          "rotation": [
+            0,
+            0,
+            [
+              -180,
+              180
+            ]
+          ],
+          "spin": [
+            0,
+            0,
+            [
+              -7,
+              7
+            ]
+          ],
+          "size": [
+            0.15,
+            0.25
+          ],
+          "size_end": [
+            0.03,
+            0.06
+          ],
+          "easing": "EaseInQuartic",
+          "interval": 0.2,
+          "spawn": {
+            "shape": "Circle",
+            "axis": "ZAxis",
+            "radius": [
+              0.1,
+              0.3
+            ],
+            "rotate": false,
+            "division": 9,
+            "order": "Order",
+            "angle_noise": 16
+          },
+          "travel": {
+            "start": [
+              0,
+              0,
+              0
+            ],
+            "end": [
+              [
+                -0.8,
+                0.8
+              ],
+              [
+                0.45,
+                1.15
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "easing": "EaseOutQuartic"
+          },
+          "forces": [
+            {
+              "type": "Gravity",
+              "gravity": [
+                0,
+                -0.0042,
+                0
+              ]
+            }
+          ],
+          "fade_in": 0,
+          "fade_out": 0,
+          "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Alpha.vfxmat.json"
+        }
+      ],
+      "material_profile": "D:\\GAME DEV\\KAGE\\kage_unity\\vfx\\materials\\M_Additive.vfxmat.json"
+    }
+  ],
+  "design": "A tall rose thorn, ink on one side and crimson on the other with a gold tip, bursts out of a split in the deck, stands, then crumbles from the tip down into falling petals.",
+  "delivery": {
+    "kind": "targeted"
+  }
+}

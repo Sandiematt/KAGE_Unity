@@ -1,6 +1,6 @@
 # ADR-0015: Sprite fighters drawn over the gameplay skeleton
 
-- Status: Accepted (2026-12-22, SAN-168, SAN-169). Amended 2026-12-24 (SAN-198): Raikon is a sprite fighter too. Amended 2026-12-25 (SAN-214): so are Act II's four sub-bosses, the Hollow Ward and the Hollow Mimic ([below](#amendment-2026-12-25-act-iis-own-fighters)). Amended 2026-12-25 (SAN-261): Kage's armour, hair and helmets show on his sprites ([ADR-0016](0016-gear-on-the-sprite-kage.md)).
+- Status: Accepted (2026-12-22, SAN-168, SAN-169). Amended 2026-12-24 (SAN-198): Raikon is a sprite fighter too. Amended 2026-12-25 (SAN-214): so are Act II's four sub-bosses, the Hollow Ward and the Hollow Mimic ([below](#amendment-2026-12-25-act-iis-own-fighters)). Amended 2026-12-25 (SAN-261): Kage's armour, hair and helmets show on his sprites ([ADR-0016](0016-gear-on-the-sprite-kage.md)). Amended 2026-12-30: Akari is a sprite fighter too ([below](#amendment-2026-12-30-akari)).
 - Related: ADR-0004, ADR-0005, ADR-0006, ADR-0007, ADR-0008, ADR-0012, ADR-0016
 
 ## Context
@@ -83,6 +83,16 @@ Rejected:
 
 - **Drawing the old moves.** It would have cost the same work and left four sub-bosses who fight like Kage's spare weapons.
 - **One set of clips for both phases, played faster in the second.** That is what the phases were before: the same fight with other numbers.
+
+## Amendment, 2026-12-30: Akari
+
+The owner approved her design as a sprite and ordered a new fight for it. She was the last boss drawn as a cut-out. [Her move and effect sheet](../act2-sprite-moves/akari.md) is the contract.
+
+- **A new kit, not her old one drawn.** She fights with ten iron rings and her hands and feet, in three phases, and Tenfold Judgment is a one-time move inside the third. (A first kit with her war fans was drawn that night and dropped the next morning.)
+- **Her sheets are drawn in the paints of phase I**, and II and III are repainted by the game: the shader looks each colour up in a small table (`AkariPaint`, `Kage/Repaint`), fitted to the approved drawing of each phase. A repainted drawing is 1.8 of 255 off the rendered one in II and 4.5 in III, and a shift can turn her colour while it plays. III has drawings of its own all the same, because her wrists are bare there and she wears the mask.
+- **A stance may be drawn over another** (`SpriteClips.Under`): what has no drawing in `demon` is taken from `crimson`. An attack has no stance: a move of II that III fights with too is a move of its own, with `.demon` after its name, on the same frames.
+- **`WalkBack`** is a loop any set may have: what a fighter shows when it steps away from the other. A set without it plays `Walk` backward, as before.
+- What is said above of Akari and part sets no longer holds. Her part set stays for its skeleton and stands in for a missing set, as with the other six.
 
 ## Amendment, 2026-12-25: Kage's gear
 
