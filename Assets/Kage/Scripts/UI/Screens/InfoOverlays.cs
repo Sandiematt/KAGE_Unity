@@ -97,6 +97,7 @@ namespace Kage
         static readonly System.Collections.Generic.Dictionary<string, string> Glyph = new System.Collections.Generic.Dictionary<string, string>
         {
             { "Kuroe", "読" }, { "Garan", "嵐" }, { "Hisame", "水" }, { "Shiden", "盾" }, { "Raikon", "雷" }, { "Akari", "霧" },
+            { "Gonryu", "門" }, { "Shizune", "師" }, { "Moro", "導" }, { "Nagi", "凪" }, { "Soma", "黙" },       // as on their ink banners (InkBanner)
         };
 
         /// <summary>The kanji a foe's trophy shows (影, Kage's own, for a foe without one).</summary>

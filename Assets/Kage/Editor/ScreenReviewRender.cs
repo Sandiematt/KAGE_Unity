@@ -16,7 +16,7 @@ namespace KageEditor
     /// <summary>
     /// Photographs the menu screens in edit mode, at any moment of their animations: the home screen, the campaign map of any chapter with or without a stage's card, the loadout.
     /// <code>py Tools/kage_unity.py screens -executeMethod KageEditor.ScreenReviewRender.CommandLine -screenOut DIR -shots title,map:act1,map:act2,map:act2:act2.boss,loadout:act1.boss -at 0.3,1,6</code>
-    /// A shot is <c>title</c>, <c>map:CHAPTER</c>, <c>map:CHAPTER:STAGE</c> (that stage's card open) or <c>loadout:STAGE</c>. <c>-at</c> lists seconds after the screen opened (6 when left out); a shot can have its own: <c>unlock@0.5/1.4/3</c>.
+    /// A shot is <c>title</c>, <c>controls</c>, <c>trophies</c>, <c>map:CHAPTER</c>, <c>map:CHAPTER:STAGE</c> (that stage's card open) or <c>loadout:STAGE</c>. <c>-at</c> lists seconds after the screen opened (6 when left out); a shot can have its own: <c>unlock@0.5/1.4/3</c>.
     /// <c>change:CHAPTER:CHAPTER</c> goes from one chapter to another on the map, and <c>-at</c> counts from the press; more chapters are more presses, the last after half of the change.
     /// <c>unlock</c> is Act II unlocked as he comes from the results, <c>unlock:act3</c> is Act III's, <c>unlock:CHAPTER</c> (for an earlier chapter) as he picks Act II on the map from that chapter, and <c>unlock:FROM:TO</c> as he picks TO from FROM; <c>+skip</c> after a shot presses a key 1.6 s into it, <c>+hitch</c> has one frame of 0.8 s after 0.7 s.
     /// Everything is unlocked, unless <c>-cleared STAGE</c> says how far the save has come: all stages up to and with that one. A card's fighter is not drawn: his studio only runs in play.
@@ -129,6 +129,7 @@ namespace KageEditor
                 FlowPanel panel;
                 if (part[0] == "title") panel = new TitleScreen(flow, stage);
                 else if (part[0] == "controls") panel = new ControlsOverlay(flow, stage);
+                else if (part[0] == "trophies") panel = new TrophiesOverlay(flow, stage);
                 else if (part[0] == "loadout")
                 {
                     control.OpenCampaign(); control.SelectStage(part[1]);
