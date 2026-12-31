@@ -375,7 +375,7 @@ def render_weapon_key(key, out_dir):
             )
             rear_pal = {k: tuple(max(0, int(c * bdim)) for c in v) for k, v in palette.items()}
             ob_back = build_solid_object(
-                f"{wid}_Back", builder(), rear_pal, unlit, ink,
+                f"{wid}_Back", (getattr(mod, spec.fn_back) if spec.fn_back else builder)(), rear_pal, unlit, ink,
                 root, loc=bloc, rot=_deg_to_rad(brot),
             )
             objs = [ob_front, ob_back]

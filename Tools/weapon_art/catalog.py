@@ -30,6 +30,7 @@ class WeaponSpec:
     pair: Optional[PairLayout] = None
     pair_ui: bool = False
     pair_pivot: Optional[Tuple[float, float]] = None
+    fn_back: Optional[str] = None              # the back one's own model, where the two are not alike (nisshoku: sun in front, moon behind)
     extra: Optional[str] = None
     # Output framing (compose_art.py)
     ui_size: Tuple[int, int] = (392, 230)
@@ -100,6 +101,8 @@ CATALOG = {
     "tetsugan": WeaponSpec("kage_tetsugan_parts", "tetsugan", "Tetsugan", ink=0.38, pivot=(19.4, 0.0), rot_deg=(0.0, 0.0, -37.0), ui_size=(544, 350), angle=30.0, big_mode="center", big_span=(1180, 420), big_pos=(900, 450), sprite_folder="KageTetsugan", ref="03-tetsugan.png"),
     "yamaneko": WeaponSpec("kage_yamaneko_parts", "yamaneko", "Yamaneko", ink=0.22, pivot=(0.0, 5.2), pair=((0.0, -3.5, 0.0), (0.0, 0.0, 0.0), (1.4, 3.5, 10.6), (0.0, 0.0, 0.0), 0.94), pair_ui=True, ui_size=(302, 219), angle=16.0, big_span=(590, 320), sprite_folder="KageYamaneko", ref="04-yamaneko.png"),
     "shiranui": WeaponSpec("kage_shiranui_parts", "staff", "Shiranui", ink=0.44, pivot=(8.0, 0.0), ui_size=(994, 444), angle=25.0, big_mode="center", big_span=(1620, 360), big_pos=(900, 450), sprite_folder="KageShiranui", ref="05-shiranui.png"),
+    "kurokiba": WeaponSpec("kage_kurokiba_parts", "kurokiba", "Kurokiba", ink=0.42, pivot=(17.0, 0.0), ui_size=(544, 350), angle=44.0, big_mode="center", big_span=(1240, 520), big_pos=(900, 450), sprite_folder="KageKurokiba", ref="06-kurokiba.png"),
+    "nisshoku": WeaponSpec("kage_nisshoku_parts", "sun", "Nisshoku", ink=0.30, pivot=(0.0, 0.0), pair=((0.0, -4.0, 0.0), (0.0, 0.0, 180.0), (22.0, 4.0, -9.0), (0.0, 0.0, 180.0), 1.0), pair_ui=True, fn_back="moon", ui_size=(392, 288), angle=0.0, big_mode="center", big_span=(1100, 560), big_pos=(900, 450), sprite_folder="KageNisshoku", ref="07-nisshoku.png"),
 }
 
 PHASE1_WEAPONS = [

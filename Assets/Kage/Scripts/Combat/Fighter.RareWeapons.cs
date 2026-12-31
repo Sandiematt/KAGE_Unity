@@ -14,6 +14,7 @@ namespace Kage
         {
             "kannuki" => w.points[0] is HitPoint.Fist or HitPoint.FistF,
             "hibari" => w.points[0] == HitPoint.Hilt,
+            "kurokiba" => w.points[0] == HitPoint.FistF,        // the haft between his hands
             _ => false,
         };
 
@@ -24,6 +25,7 @@ namespace Kage
             "tetsugan" => "def_block_tetsugan",
             "yamaneko" => "def_block_yamaneko",
             "shiranui" => "def_block_shiranui",
+            "kurokiba" => "def_block_kurokiba",
             _ => null,
         };
 
@@ -34,6 +36,7 @@ namespace Kage
             "tetsugan" => "def_parry_tetsugan",
             "yamaneko" => "def_parry_yamaneko",
             "shiranui" => "def_parry_shiranui",
+            "kurokiba" => "def_parry_kurokiba",
             _ => perfect ? "def_parry_perfect" : "def_parry_kage",
         };
 
@@ -44,6 +47,8 @@ namespace Kage
                 CombatAudio?.PlayAt(at, "wpn_kannuki_open", SfxKind.Counter);
             if (trait == "brace" && WeaponId == "tetsugan")
                 CombatAudio?.PlayAt(at, "wpn_tetsugan_brace", SfxKind.Thud);
+            if (trait == "pull" && WeaponId == "kurokiba")
+                CombatAudio?.PlayAt(at, "wpn_kurokiba_catch", SfxKind.Counter);
         }
 
         void PlayEpicHitCue(in HitInfo info, bool plated)

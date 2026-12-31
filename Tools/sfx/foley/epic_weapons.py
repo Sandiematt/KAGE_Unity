@@ -1,4 +1,4 @@
-"""Act III's epic weapons (Yamaneko and Shiranui; Kurokiba follows). Keep air crests ahead of the live window."""
+"""Act III's epic weapons (Yamaneko, Shiranui, Kurokiba). Keep air crests ahead of the live window."""
 
 
 def register(cue, layer):
@@ -35,6 +35,16 @@ def register(cue, layer):
             layer("spark", -4, 1.12 * rate, 3, 760, 11200, 218 if weight == "light" else 274),
             layer("ring", -8, .86 * rate, 6, 520, 4800, 195 if weight == "light" else 255))
 
+        # Kurokiba: a broad head pushes its air ahead of it, and horn rasps along the edge behind.
+        add("swing_kurokiba_" + weight, 2, db,
+            layer("air", -1, .79 * rate, 0, 78, 2900, 236, at),
+            layer("edge", -6, .74 * rate, 0, 430, 6800, 178, at + 6),
+            layer("scrape", -13, .71 * rate, 0, 380, 3600, 148, at + 14))
+        # Kurokiba hit: the bite of a wedge in wood, the body under it, one splinter after.
+        add("wpn_kurokiba_hit_" + weight, 2, hit,
+            layer("wood", 0, .74 * rate, 0, 160, 4200, 138), layer("snap", -2, .88 * rate, 0, 520, 7400, 116),
+            layer("thump", -1, .82 * rate, 1, 48, 880, 214), layer("shards", -11, .92 * rate, 26, 700, 6400, 168))
+
     # Yamaneko special swings, defence, and chase-ready cue.
     add("swing_yamaneko_pounce", 1, -5,
         layer("boot", -3, 1.18, 0, 80, 5600, 135),
@@ -58,6 +68,35 @@ def register(cue, layer):
         layer("lock", -2, 1.48, 0, 1400, 11000, 78),
         layer("saya", -4, 1.42, 6, 1600, 12000, 118),
         layer("sing", -5, 1.66, 18, 2100, 12800, 184))
+
+    # Kurokiba. The hook out is a pass that rises and stops short; home, the same air runs backwards under a dragging rasp.
+    add("swing_kurokiba_reach", 1, -5.5,
+        layer("air", -1, .96, 0, 96, 3900, 218, 40),
+        layer("edge", -5, 1.04, 0, 620, 9800, 152, 44))
+    add("swing_kurokiba_haul", 1, -4.5,
+        layer("air", -2, -.72, 0, 70, 2600, 268, 176),
+        layer("scrape", 0, .66, 18, 260, 4200, 262, 150),
+        layer("wood", -9, .58, 0, 140, 2200, 170))
+    # The beard shuts behind him: two teeth of a trap, and the haft takes the weight.
+    add("wpn_kurokiba_catch", 1, -2.5,
+        layer("lock", 0, .81, 0, 420, 7600, 118), layer("lock", -2, .63, 43, 300, 5200, 132),
+        layer("thump", -3, .74, 43, 46, 620, 226), layer("scrape", -7, -.82, 62, 340, 4400, 196))
+    add("wpn_kurokiba_step", 1, -4,
+        layer("grind", -6, .72, 0, 210, 2400, 188), layer("boot", 0, .74, 78, 52, 3400, 236),
+        layer("thump", -3, .7, 78, 44, 520, 218))
+    # A miss: nothing is on it. Dead wood, then the head sinks.
+    add("wpn_kurokiba_slack", 1, -8.5,
+        layer("wood", 0, .52, 0, 110, 1500, 176), layer("air", -4, .5, 0, 60, 1100, 330, 96),
+        layer("grit", -5, .58, 118, 240, 2600, 196), layer("wood", -8, .44, 164, 100, 1100, 168))
+    add("wpn_kurokiba_knock", 2, -2.6,
+        layer("stone", -2, 1.06, 0, 90, 2400, 176), layer("wood", 0, .66, 0, 150, 3300, 152),
+        layer("ring", -9, .58, 2, 300, 2600, 148), layer("thump", -2, .9, 1, 52, 760, 196))
+    add("def_block_kurokiba", 2, -3,
+        layer("wood", 0, .69, 0, 140, 3800, 158), layer("snap", -6, .8, 0, 480, 5200, 92),
+        layer("ring", -7, .72, 0, 380, 4600, 126))
+    add("def_parry_kurokiba", 1, -1,
+        layer("ring", 0, .83, 0, 420, 8600, 288), layer("wood", -1, .62, 0, 150, 3600, 168),
+        layer("lock", -3, .74, 34, 380, 6200, 128))
 
     # Shiranui special answer swing, defence, and fast-answer-open cue.
     add("swing_shiranui_quick", 1, -4,

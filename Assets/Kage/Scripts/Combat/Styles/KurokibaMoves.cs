@@ -35,6 +35,9 @@ namespace Kage
         /// <summary>Until this frame the Step In is held to arm's length from the foe.</summary>
         public const int HaulSteps = 20;
 
+        /// <summary>The blows that no edge lands: the poll's and the haft's.</summary>
+        internal static bool Blunt(string moveId) => moveId is "kurokiba.poll" or "cleaver.hack2" or "kurokiba.check" or "kurokiba.haul";
+
         public readonly MoveDef chop, poll, hew, hook, check, reap, rise, wedge;
 
         // Before Haul: static fields are set in the order they are written, and it is built with them
@@ -96,6 +99,7 @@ namespace Kage
                 .Gust(17, new Vector2(10f, -4f), 0.16f).Gust(HookBack + 1, new Vector2(-9f, 1f), 0.16f)
                 .Fx(15, 29, FxKind.TrailBlade).Fx(17, 17, FxKind.Dust).Fx(24, 24, FxKind.Dust).Sword();
             for (int f = HookBack + 1; f <= HookBackEnd + PullFrames; f++) hook.Step(f, self => self.FollowHook(hook.hits[HookWindow], Haul));
+            hook.Step(HookBackEnd + 1, self => self.HookCameHome());
 
             check = new MoveDef("kurokiba.check", "Haft Check", 33)
                 .Armour(4, 12)

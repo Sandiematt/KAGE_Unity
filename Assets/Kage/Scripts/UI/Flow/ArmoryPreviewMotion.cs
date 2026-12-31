@@ -75,6 +75,8 @@ namespace Kage
                 case "tetsugan":  return new WeaponFrame(0.500f, 0.501f, 0.84f, 464f, 344f);
                 case "yamaneko":  return new WeaponFrame(0.305f, 0.500f, 1.42f, 488f, 330f);
                 case "shiranui":  return new WeaponFrame(0.500f, 0.501f, 0.62f, 464f, 344f);
+                case "kurokiba":  return new WeaponFrame(0.500f, 0.500f, 0.80f, 468f, 362f);
+                case "nisshoku":  return new WeaponFrame(0.500f, 0.500f, 1.10f, 474f, 318f);
                 default:          return DefaultFrame;
             }
         }

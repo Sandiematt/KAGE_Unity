@@ -273,6 +273,8 @@ ROW_NEIGHBORS = {
     "tetsugan": ("onikiri", "iwakudaki"),
     "yamaneko": ("tsubame", "yamigama"),
     "shiranui": ("mizuchi", "nichirin"),
+    "kurokiba": ("onikiri", "iwakudaki"),
+    "nisshoku": ("tsubame", "yamigama"),
 }
 
 

@@ -499,7 +499,7 @@ namespace Kage
                 audio.Play(SfxKind.Clang);
                 audio.Play(perfect ? SfxKind.PerfectChime : SfxKind.Counter);
             }
-            else if (perfect && audio != null && a.owner.SoundWeapon is "kannuki" or "hibari" or "tetsugan" or "yamaneko" or "shiranui")
+            else if (perfect && audio != null && a.owner.SoundWeapon is "kannuki" or "hibari" or "tetsugan" or "yamaneko" or "shiranui" or "kurokiba")
                 audio.Play(SfxKind.PerfectChime, .74f);
         }
 

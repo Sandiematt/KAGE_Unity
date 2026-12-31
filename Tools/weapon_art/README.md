@@ -12,7 +12,7 @@ Once `Tools/kage_combat/characters/kage_<id>_parts.py` exists, add **one line** 
 "<id>": WeaponSpec("kage_<id>_parts", "<model_fn>", "<CostumeClass>", ink=0.45, pivot=(0.0, 0.0), ui_size=(392, 230), angle=30.0, big_span=(740, 260), sprite_folder="Kage<Id>", ref="NN-<id>.png"),
 ```
 
-(For paired weapons, pass `pair=(front_loc, front_rot_deg, back_loc, back_rot_deg, back_dim), pair_ui=True` as `kannuki` does.)
+(For paired weapons, pass `pair=(front_loc, front_rot_deg, back_loc, back_rot_deg, back_dim), pair_ui=True` as `kannuki` does.) Where the two are not alike, `fn_back` names the model of the back one, as with `nisshoku`: the sun in front, the moon behind.
 
 Then run Blender + compose into a temporary master folder outside the repo:
 

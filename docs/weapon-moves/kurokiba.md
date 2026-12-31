@@ -1,6 +1,6 @@
 # Kurokiba, the bearded masakari: the move sheet
 
-The contract between Kurokiba's fight, its drawings and its effects (SAN-323). The fight is `Combat/Styles/KurokibaMoves.cs`, `KurokibaMoves.Fighter.cs`, `KurokibaMoves.Poses.cs` and `KurokibaStyle.cs`; the drawings are `Tools/kage_combat/characters/kage_kurokiba.py`, the model `kage_kurokiba_parts.py`, the sheets `Assets/Kage/Art/Sprites/KageKurokiba`. The effects (`VFX/Weapons/KurokibaFx.cs`) are another ticket: what they need is under [Cues](#cues-for-the-effects). Where this page and the code differ, the code is right.
+The contract between Kurokiba's fight, its drawings and its effects (SAN-323). The fight is `Combat/Styles/KurokibaMoves.cs`, `KurokibaMoves.Fighter.cs`, `KurokibaMoves.Poses.cs` and `KurokibaStyle.cs`; the drawings are `Tools/kage_combat/characters/kage_kurokiba.py`, the model `kage_kurokiba_parts.py`, the sheets `Assets/Kage/Art/Sprites/KageKurokiba`. The effects are `VFX/Weapons/KurokibaFx.cs` and `KurokibaFx.Drawing.cs`: the frames they go by are under [Cues](#cues-for-the-effects). Where this page and the code differ, the code is right.
 
 **How it wins:** he breaks a retreat. The axe goes out over the foe as far as he can lean and comes home with the hook of its beard behind him. Who backs away is brought into reach of his fists; who stands or guards is not, and a hook that catches nobody leaves him open for more than half a second.
 
@@ -99,7 +99,7 @@ In code: the `HookPull` and the three `StyleCancel`s are in `KurokibaStyle`; `Pu
 
 ## Cues for the effects
 
-Nothing of its own is drawn yet: the shared trail, dust and gust are on these frames. For `KurokibaFx`:
+`KurokibaFx` draws them, as described in [its brief](../weapon-vfx/kurokiba.md). These are the frames it goes by:
 
 | Move | Frame | What happens |
 | --- | --- | --- |

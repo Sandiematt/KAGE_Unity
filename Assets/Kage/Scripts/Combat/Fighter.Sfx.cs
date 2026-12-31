@@ -41,7 +41,7 @@ namespace Kage
                 if (SwordBroken) return "fists";
                 if (CharacterId == OrderHalberdier.Id && move?.id is "halberd.sweep" or "halberd.chop" or "halberd.rise")
                     return "onikiri"; // the bearded edge sounds heavier than the point
-                if (WeaponId is "kannuki" or "hibari" or "tetsugan" or "yamaneko" or "shiranui") return WeaponId;
+                if (WeaponId is "kannuki" or "hibari" or "tetsugan" or "yamaneko" or "shiranui" or "kurokiba") return WeaponId;
                 string like = Style?.soundsLike ?? WeaponId;
                 switch (like)
                 {
@@ -89,6 +89,7 @@ namespace Kage
             if (move?.id == "yamaneko.pounce" && weapon == "yamaneko") return "swing_yamaneko_pounce";
             if (move?.id == YamanekoMoves.ChaseId && weapon == "yamaneko") return "swing_yamaneko_chase";
             if (move?.id == "shiranui.quick" && weapon == "shiranui") return "swing_shiranui_quick";
+            if (move?.id == KurokibaMoves.HookId && weapon == "kurokiba") return w == move.hits[KurokibaMoves.HookWindow] ? "swing_kurokiba_haul" : "swing_kurokiba_reach";
             if (CharacterId == Raikon.Id && weapon == "tachi")
             {
                 if (RaikonAscendant.OwnsSwing(move, w)) return null;
@@ -102,6 +103,7 @@ namespace Kage
                 "tetsugan" => heavy ? "swing_tetsugan_heavy" : "swing_tetsugan_light",
                 "yamaneko" => heavy ? "swing_yamaneko_heavy" : "swing_yamaneko_light",
                 "shiranui" => heavy ? "swing_shiranui_heavy" : "swing_shiranui_light",
+                "kurokiba" => heavy ? "swing_kurokiba_heavy" : "swing_kurokiba_light",
                 "bokken" => heavy ? "swing_wood_heavy" : "swing_wood_light",
                 "yamigama" => heavy ? "swing_chain_heavy" : "swing_chain_light",
                 "iwakudaki" => heavy ? "swing_maul_heavy" : "swing_maul_light",
@@ -167,6 +169,9 @@ namespace Kage
                 case "tetsugan": return strong ? "wpn_tetsugan_hit_heavy" : "wpn_tetsugan_hit_light";
                 case "yamaneko": return strong ? "wpn_yamaneko_hit_heavy" : "wpn_yamaneko_hit_light";
                 case "shiranui": return strong ? "wpn_shiranui_hit_heavy" : "wpn_shiranui_hit_light";
+                case "kurokiba":
+                    if (KurokibaMoves.Blunt(move?.id)) return "wpn_kurokiba_knock";      // the poll and the haft: iron and wood, no edge
+                    return strong ? "wpn_kurokiba_hit_heavy" : "wpn_kurokiba_hit_light";
                 case "shizuka": return strong ? "wpn_shizuka_hit_heavy" : "wpn_shizuka_hit_light";
                 case "tsubame": return strong ? "wpn_tsubame_hit_heavy" : "wpn_tsubame_hit_light";
                 case "nichirin": return strong ? "wpn_nichirin_hit_heavy" : "wpn_nichirin_hit_light";

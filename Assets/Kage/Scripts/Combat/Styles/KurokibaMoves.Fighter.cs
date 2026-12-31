@@ -10,6 +10,10 @@ namespace Kage
     {
         Fighter _hauledTo;
 
+        /// <summary>The foe the hook is drawing in now, and the one the Step In takes him to. For the picture (KurokibaFx).</summary>
+        internal Fighter HookedFoe => _pullLeft > 0 ? _pulled : null;
+        internal Fighter HauledTo => move?.id == "kurokiba.haul" ? _hauledTo : null;
+
         /// <summary>
         /// Each frame after the beard has come round, before the frame's pull: a foe beyond a wall or on another floor is let go, and one too heavy to come, or whose armour
         /// took the blow, brings Kage to him.
@@ -32,7 +36,14 @@ namespace Kage
             if (RoomTo(rooted) < 0.1f) return;                          // he stands at arm's length already
             SetFacing(rooted.Pos.x - Pos.x, true);
             StartMove(stepIn);
+            if (PresentsCombat) CombatAudio?.PlayAt(Pos, "wpn_kurokiba_step", SfxKind.Thud);
             _hauledTo = rooted;
+        }
+
+        /// <summary>The beard is home. With nobody on it the weight drops: the sound of the opening he leaves (the picture is KurokibaFx's).</summary>
+        internal void HookCameHome()
+        {
+            if (!moveHit && PresentsCombat) CombatAudio?.PlayAt(Pos, "wpn_kurokiba_slack", SfxKind.Thud);
         }
 
         /// <summary>One frame of the step in, after the move's own travel: no further than to arm's length from the foe he holds on to, however fast the move is played.</summary>
