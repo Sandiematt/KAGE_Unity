@@ -201,6 +201,7 @@ namespace Kage
 
             if (!Harmless)
             {
+                if (OrderMirror.Intercept(this, from, to)) return;
                 Hurtbox.SyncAll();
                 CastSamples(from, to);
                 if (_done) return;

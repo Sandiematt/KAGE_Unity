@@ -57,7 +57,7 @@ namespace Kage
         void ThrowKunai()
         {
             if (ctx == null) return;
-            var p = new Vector2(Pos.x + facing * 0.26f, 1.15f);     // JS: 30 px ahead, 132 px up
+            var p = new Vector2(Pos.x + facing * 0.26f, Floor + 1.15f);     // JS: 30 px ahead, 132 px up, off the floor he stands on
             Projectile.Spawn(ctx, this, KunaiProjectile, p, facing);
             CombatAudio?.Play("proj_kunai_throw", SfxKind.Slash);
         }

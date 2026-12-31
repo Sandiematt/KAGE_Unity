@@ -25,7 +25,7 @@ namespace Kage.Rules
             OrderFoe("order_stalker", "Eaves Stalker", "Rafter Scout", "agile", 140, 0.02, 0.80, 1.18),
             OrderFoe("order_powder", "Powder Bearer", "Conduit Sapper", "ranged", 150, 0.04, 0.85),
             OrderFoe("order_mute", "Mute Twin", "Vowed Pair", "regular", 160, 0.03, 0.85),
-            OrderFoe("order_mirror", "Mirror Guard", "Bronze Shield", "defensive", 220, 0.12, 1),
+            OrderFoe("order_mirror", "Mirror Guard", "Bronze Shield", "defensive", 175, 0.04, 0.85),
             OrderFoe("order_lamp", "Lamp Caster", "Gallery Torch", "ranged", 150, 0.04, 0.85),
             OrderFoe("order_dancer", "Vow Dancer", "Silent Step", "agile", 140, 0.02, 0.80, 1.18),
             OrderFoe("order_breaker", "Hall Breaker", "Plank Splitter", "heavy", 280, 0.14, 1.15, 0.90),

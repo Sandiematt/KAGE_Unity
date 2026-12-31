@@ -1,0 +1,950 @@
+fileFormatVersion: 2
+guid: 3f79b62fed044d043a1ea7a08d08c5b8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mirror.bash_00
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 2
+        width: 166
+        height: 210
+      alignment: 9
+      pivot: {x: 0.38253012, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3258ba6eadf5aa4f93b0340930842eb
+      internalID: -1759692291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 160
+        height: 212
+      alignment: 9
+      pivot: {x: 0.396875, y: 0.014622642}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54a8194fe6fc5f5448b017c9de818042
+      internalID: 453022486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_02
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 432
+        width: 154
+        height: 210
+      alignment: 9
+      pivot: {x: 0.41233766, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1454c01c53230bd40a142a4c7a0c408b
+      internalID: 452638847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_03
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 432
+        width: 150
+        height: 210
+      alignment: 9
+      pivot: {x: 0.42333335, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b77a1c257a7bdc4685b310dd3aa9537
+      internalID: -795559709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_04
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 432
+        width: 144
+        height: 210
+      alignment: 9
+      pivot: {x: 0.4409722, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e98640603610f97469d4a42f3781b088
+      internalID: 709914168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_05
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 432
+        width: 140
+        height: 210
+      alignment: 9
+      pivot: {x: 0.45357144, y: 0.014761905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e420d595fdbae3f41b05cc7e67cb58e8
+      internalID: -56285278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_06
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 646
+        width: 136
+        height: 208
+      alignment: 9
+      pivot: {x: 0.46691176, y: 0.010096154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 757494f4ed0619540bff213048aa804f
+      internalID: -543686007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_07
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 646
+        width: 136
+        height: 206
+      alignment: 9
+      pivot: {x: 0.46691176, y: 0.0077669905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65ec7e6f8ca6b2641b4f62f6600ff3f9
+      internalID: 905688549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 858
+        width: 136
+        height: 206
+      alignment: 9
+      pivot: {x: 0.46691176, y: 0.015048544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 065ed44ccade20e4f880c8d96d0804bd
+      internalID: 493691233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_09
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 858
+        width: 136
+        height: 204
+      alignment: 9
+      pivot: {x: 0.46691176, y: 0.010294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dc8a4866fba770459b5f5bc774368bb
+      internalID: -1927908338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_10
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 858
+        width: 152
+        height: 204
+      alignment: 9
+      pivot: {x: 0.41776314, y: 0.012745098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfa3b69788780aa4a85da0f589d2790f
+      internalID: 263800661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_11
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 858
+        width: 172
+        height: 204
+      alignment: 9
+      pivot: {x: 0.36918604, y: 0.010294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ded55962335d444387455778810dc06
+      internalID: -825624250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_12
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 858
+        width: 182
+        height: 204
+      alignment: 9
+      pivot: {x: 0.3489011, y: 0.007843138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d965cfb2eecec741aa28ec8445b1694
+      internalID: -875278464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_13
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 858
+        width: 182
+        height: 204
+      alignment: 9
+      pivot: {x: 0.3489011, y: 0.007843138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4c05a2c96ec5504ea634f000853b321
+      internalID: -1474896749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_14
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 858
+        width: 182
+        height: 204
+      alignment: 9
+      pivot: {x: 0.3489011, y: 0.007843138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a087e8b4df157e64e9fa530cfcf79a4f
+      internalID: -465711674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_15
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 646
+        width: 182
+        height: 206
+      alignment: 9
+      pivot: {x: 0.3489011, y: 0.015048544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 842c4bdefb4aff44992e3d0027923003
+      internalID: 1762945784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_16
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 646
+        width: 182
+        height: 206
+      alignment: 9
+      pivot: {x: 0.3489011, y: 0.015048544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 660b7e7c861e20f4f95bd242696aef25
+      internalID: -1092375861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_17
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 646
+        width: 182
+        height: 206
+      alignment: 9
+      pivot: {x: 0.3489011, y: 0.012621359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a38ea1f6fad86c040b0afe52db70df21
+      internalID: 607901640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_18
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 646
+        width: 184
+        height: 206
+      alignment: 9
+      pivot: {x: 0.3451087, y: 0.010194175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c978387f89e517a4199c819107e70b95
+      internalID: -1067546879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_19
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 432
+        width: 182
+        height: 208
+      alignment: 9
+      pivot: {x: 0.3489011, y: 0.014903846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 530a72298713b964a9324aa86af058ca
+      internalID: 365347269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_20
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 432
+        width: 180
+        height: 208
+      alignment: 9
+      pivot: {x: 0.35277778, y: 0.010096154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41ef4745703b8044f89a782deb88c7d7
+      internalID: -653056586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 646
+        width: 176
+        height: 208
+      alignment: 9
+      pivot: {x: 0.36079547, y: 0.0076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f11fe7856a1a4441bd64fa9ae3889b1
+      internalID: -46515226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_22
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 2
+        width: 174
+        height: 210
+      alignment: 9
+      pivot: {x: 0.36494252, y: 0.014761905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdcd886564c16774eb6a48a16f296adb
+      internalID: -654457126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_23
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 2
+        width: 170
+        height: 210
+      alignment: 9
+      pivot: {x: 0.3735294, y: 0.012380952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56888517122be7f4193b0ae98d885f2a
+      internalID: -1673269883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_24
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 2
+        width: 166
+        height: 210
+      alignment: 9
+      pivot: {x: 0.38253012, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4e70537bc955e749a04ae5a220a766e
+      internalID: 1710685240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_25
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 432
+        width: 160
+        height: 210
+      alignment: 9
+      pivot: {x: 0.396875, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 626fed93fff34e243ab1a74d8c69c568
+      internalID: -1959360210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_26
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 218
+        width: 162
+        height: 210
+      alignment: 9
+      pivot: {x: 0.3919753, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f907873a113c82b4d82670d1f80c476a
+      internalID: 1262766884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_27
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 218
+        width: 164
+        height: 210
+      alignment: 9
+      pivot: {x: 0.3871951, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f30f2f2a64388d64d9be5bcc7e08ccf2
+      internalID: 789470619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_28
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 218
+        width: 164
+        height: 210
+      alignment: 9
+      pivot: {x: 0.3871951, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eb2b567b4969544c8f2e68e8e117976
+      internalID: 1981959893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_29
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 218
+        width: 164
+        height: 210
+      alignment: 9
+      pivot: {x: 0.3871951, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33a4b50e68b4dc448999a5708edc88c4
+      internalID: 2116360169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_30
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 2
+        width: 166
+        height: 210
+      alignment: 9
+      pivot: {x: 0.38253012, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4009406c260cdd64f8a26b11dca0ac84
+      internalID: 1605252048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_31
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 2
+        width: 166
+        height: 210
+      alignment: 9
+      pivot: {x: 0.38253012, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85b6b98fecab95f4d876128577381240
+      internalID: -1090540832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_32
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 218
+        width: 166
+        height: 210
+      alignment: 9
+      pivot: {x: 0.38253012, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa4c824252778524aacaee859b65a909
+      internalID: 2043352068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_33
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 218
+        width: 166
+        height: 210
+      alignment: 9
+      pivot: {x: 0.38253012, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec15afaa3dedc434aa8cb8be6f14489b
+      internalID: -278409031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror.bash_34
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 218
+        width: 166
+        height: 210
+      alignment: 9
+      pivot: {x: 0.38253012, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ff9d3b325e20bb4a8be397e826b884d
+      internalID: 974061803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 89b7dd8f33f90e849bef99f1472ce326
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mirror.bash_00: -1759692291
+      mirror.bash_01: 453022486
+      mirror.bash_02: 452638847
+      mirror.bash_03: -795559709
+      mirror.bash_04: 709914168
+      mirror.bash_05: -56285278
+      mirror.bash_06: -543686007
+      mirror.bash_07: 905688549
+      mirror.bash_08: 493691233
+      mirror.bash_09: -1927908338
+      mirror.bash_10: 263800661
+      mirror.bash_11: -825624250
+      mirror.bash_12: -875278464
+      mirror.bash_13: -1474896749
+      mirror.bash_14: -465711674
+      mirror.bash_15: 1762945784
+      mirror.bash_16: -1092375861
+      mirror.bash_17: 607901640
+      mirror.bash_18: -1067546879
+      mirror.bash_19: 365347269
+      mirror.bash_20: -653056586
+      mirror.bash_21: -46515226
+      mirror.bash_22: -654457126
+      mirror.bash_23: -1673269883
+      mirror.bash_24: 1710685240
+      mirror.bash_25: -1959360210
+      mirror.bash_26: 1262766884
+      mirror.bash_27: 789470619
+      mirror.bash_28: 1981959893
+      mirror.bash_29: 2116360169
+      mirror.bash_30: 1605252048
+      mirror.bash_31: -1090540832
+      mirror.bash_32: 2043352068
+      mirror.bash_33: -278409031
+      mirror.bash_34: 974061803
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

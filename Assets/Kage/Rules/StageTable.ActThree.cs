@@ -28,7 +28,7 @@ namespace Kage.Rules
             Stages = new[]
             {
                 Road("act3.stretch1", "The Outer Gate",
-                    W("order_halberdier", "order_guard"), W("order_mirror", "order_guard"), W("order_halberdier", "order_mirror")),
+                    W("order_mirror"), W("order_halberdier", "order_guard"), W("order_halberdier", "order_mirror")),
                 Road("act3.stretch2", "The Barbican Stairs",
                     W("order_stalker", "order_guard"), W("order_halberdier", "order_guard"), W("order_stalker", "order_halberdier")),
                 Duel("act3.sub1", "gonryu"),

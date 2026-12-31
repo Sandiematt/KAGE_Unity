@@ -81,6 +81,7 @@ namespace Kage
                 [HollowMimic.Id] = new HollowMimicLook(), // Act II's roads: a cracked mirror, flat violet slats that close as a warning and part after the blow
                 [OrderHalberdier.Id] = new OrderHalberdierLook(),
                 [OrderMute.Id] = new OrderMuteLook(),
+                [OrderMirror.Id] = new OrderMirrorLook(),
                 [OrderBreaker.Id] = new OrderBreakerLook(),
                 [Akari.Id] = new AkariLook(),           // the Act II boss: magenta crescents along her painted war fans, blossom cuts and petals
             };

@@ -42,6 +42,8 @@ namespace Kage.Tests
 
         static readonly StringBuilder Report = new();
         static int _bad;
+        /// <summary>Who stands before him.</summary>
+        static string _foe = OrderGuard.Id;
         /// <summary><c>-trace</c>: every frame of his moves in the report.</summary>
         static bool Trace => Environment.GetCommandLineArgs().Contains("-trace");
 
@@ -51,7 +53,7 @@ namespace Kage.Tests
             bool ok = false;
             try
             {
-                using var stage = new KageGalleryStage(weapon, null, "spike", "act3.stretch1", OrderGuard.Id, "stage");
+                using var stage = new KageGalleryStage(weapon, null, "spike", "act3.stretch1", _foe, "stage");
                 stage.Effects = false;
                 stage.Place(apart, holds: "", foeHolds: foeHolds);
                 var b = new Bout { stage = stage, delay = delay, start = stage.Kage.Pos.x };
@@ -83,10 +85,10 @@ namespace Kage.Tests
         {
             int before = _bad;
             Play(weapon, what, apart, buttons, foe, frames, happened, foeHolds: foeHolds);
-            bool did = _bad == before;
-            _bad = before + (did ? 1 : 0);
             string all = Report.ToString();
             int last = all.LastIndexOf('\n', all.Length - 2) + 1;          // its line is the last one
+            bool did = _bad == before || all.IndexOf("broke: ", last, StringComparison.Ordinal) >= 0;      // a run that broke proves nothing
+            _bad = before + (did ? 1 : 0);
             Report.Remove(last, 4).Insert(last, did ? "BAD " : "ok  ");
         }
 
@@ -184,6 +186,19 @@ namespace Kage.Tests
                         : new FrameInput { s = b.frame == 6 || (b.Move is "tenkai.check" or "tenkai.split" && b.At >= 18 && b.Tap) };
                     Play("tenkai", "the breach leaves a rift, and Forward + Weapon steps into it", 1.5f, b => Breach(b, 1), null, 260, b => b.moves.Any(m => m.Contains("riftStep") || m.Contains("step")));
                     Play("tenkai", "or Back + Weapon cuts it again", 1.5f, b => Breach(b, -1), null, 260, b => b.moves.Any(m => m.Contains("clos")));
+                }
+                if (On("mirror"))
+                {
+                    // the Mirror Guard sends Kage's knives back (SAN-360): Special + Down
+                    _foe = OrderMirror.Id;
+                    FrameInput Knife(Bout b) => b.frame == 14 ? new FrameInput { dy = -1, x = true } : none;
+                    bool Struck(Bout b) => b.Foe.state is FState.Hitstun or FState.Launched or FState.Down;
+                    bool Back(Bout b) => b.Kage.state is FState.Hitstun or FState.Launched or FState.Down;
+                    Play("kannuki", "against the Mirror Guard: a knife from the front comes back and strikes Kage", 3.2f, Knife, null, 120, Back);
+                    Never("kannuki", "against the Mirror Guard: and never touches him", 3.2f, Knife, null, 120, Struck);
+                    Play("kannuki", "against the Mirror Guard: a knife while he cuts goes home", 3.2f, Knife, b => { if (b.frame == 16) b.Foe.StartMove(b.FoeMove("mirror.pair")); }, 120, Struck);
+                    Play("kannuki", "against the Mirror Guard: a returned knife can be guarded", 3.2f, b => b.frame > 34 ? new FrameInput { guard = true, guardPressed = b.frame == 35 } : Knife(b), null, 120, b => b.Kage.state == FState.Blockstun);
+                    _foe = OrderGuard.Id;
                 }
             }
             catch (Exception e) { _bad++; Report.AppendLine("BAD  it stopped: " + e); }

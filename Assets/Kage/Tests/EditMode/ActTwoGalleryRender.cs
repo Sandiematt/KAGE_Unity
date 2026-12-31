@@ -53,7 +53,7 @@ namespace Kage.Tests
             (HollowWard.Id, "act2.stretch2"), (HollowMimic.Id, "act2.stretch2"),
             (HollowShade.Id, "act2.stretch1"), (HollowFlicker.Id, "act2.stretch1"), (HollowHusk.Id, "act2.stretch3"),
             (Kuroe.Id, "act1.sub1"), (Garan.Id, "act1.sub2"), (Hisame.Id, "act1.sub3"), (Shiden.Id, "act1.sub4"), (Raikon.Id, "act1.boss"),
-            (OrderGuard.Id, "act3.stretch1"), (OrderHalberdier.Id, "act3.stretch3"), (OrderMute.Id, "act3.stretch8"), (OrderBreaker.Id, "act3.stretch4"),
+            (OrderGuard.Id, "act3.stretch1"), (OrderHalberdier.Id, "act3.stretch3"), (OrderMute.Id, "act3.stretch8"), (OrderMirror.Id, "act3.stretch1"), (OrderBreaker.Id, "act3.stretch4"),
         };
 
         static bool IsActOne(string stage) => stage.StartsWith("act1.", StringComparison.Ordinal);

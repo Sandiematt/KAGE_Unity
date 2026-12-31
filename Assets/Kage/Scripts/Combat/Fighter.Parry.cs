@@ -245,7 +245,7 @@ namespace Kage
             string type = Rules.JsTables.Enemy(c.id)?.Type;
             if (type == "boss") return CombatTier.Boss;
             if (type == "sub") return CombatTier.Sub;
-            if (c.id is OrderHalberdier.Id or OrderBreaker.Id or OrderMute.Id) return CombatTier.Elite;
+            if (c.id is OrderHalberdier.Id or OrderBreaker.Id or OrderMute.Id or OrderMirror.Id) return CombatTier.Elite;
             return (c.flags & (CharacterFlags.Armour | CharacterFlags.FrontalArmour)) != 0 ? CombatTier.Elite : CombatTier.Regular;
         }
 
@@ -405,7 +405,7 @@ namespace Kage
         /// </summary>
         void BlowTells(MoveDef m, float rate)
         {
-            if (CharacterId == OrderMute.Id) return; // the sleeve tightens ahead of every window
+            if (CharacterId is OrderMute.Id or OrderMirror.Id) return; // authored sleeve or mirror tells
             if (isPlayer || !PresentsCombat || moves is BokkenMoves) return;
             foreach (var w in m.hits)
             {

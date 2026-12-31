@@ -76,8 +76,7 @@ namespace Kage
         {
             if (ctx == null) return;
             Vector2 p = rig.World(B.Sword, def.bladeTipLocal * 0.55f);
-            p.y = Mathf.Max(p.y, 1.0f);
-            Projectile.Spawn(ctx, this, CrescentProjectile, new Vector2(p.x, 1.05f), facing);
+            Projectile.Spawn(ctx, this, CrescentProjectile, new Vector2(p.x, Floor + 1.05f), facing);
             GameFeel.Shake(0.1f);
             CombatAudio?.Play("wpn_katana_crescent_cast", SfxKind.Crescent);
         }

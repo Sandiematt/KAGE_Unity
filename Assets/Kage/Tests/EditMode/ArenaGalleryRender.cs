@@ -49,7 +49,8 @@ namespace Kage.Tests
             if (One("-climb") is { } climb) Try("climb " + climb, () => Climb(climb, folder));
             if (One("-hunt") is { } hunts) foreach (string id in hunts.Split(',')) Try("hunt " + id, () => Hunt(id, (One("-who") ?? OrderGuard.Id + "," + OrderGuard.Id).Split(','), folder));
             if (One("-melee") is { } melee) Try("melee " + melee, () => Melee(melee, One("-on") ?? "act3.stretch8", folder));
-            if (One("-throw") is { } throws) Try("throw " + throws, () => Throw(throws, folder));
+            if (One("-throw") is { } throws) Try("throw " + throws, () => Throw(throws, (One("-who") ?? OrderGuard.Id).Split(',')[0], folder));
+            if (One("-knife") is { } knives) Try("knife " + knives, () => Knife(knives));
             if (One("-prelude") != null) Try("the prelude", () => Prelude(folder));
             EditorApplication.Exit(code);
         }
@@ -273,7 +274,7 @@ namespace Kage.Tests
         /// Kage walks up to the first crate on the floor, picks it up, carries it and throws it at a guard, by his buttons alone and with the prompts of a new save on the
         /// screen; then up the first climb. <c>kage_climb</c> is laid beside his set by hand, as a road's loading does it in play.
         /// </summary>
-        static void Throw(string id, string folder)
+        static void Throw(string id, string who, string folder)
         {
             var (stage, floors) = Open(id);
             using (stage)
@@ -288,7 +289,7 @@ namespace Kage.Tests
                 Debug.Log($"{Tag}throw: things {string.Join(", ", things.All.Select(t => $"{t.Kind} {t.Feet.x:0.0},{t.Feet.y:0.0}"))}; clips {(clips ? string.Join(" ", clips.Clips.Keys) : "NOT BUILT")}");
                 var crate = things.All.Where(t => t.Feet.y < .1f).OrderBy(t => t.Kind == "crate" ? 0 : 1).First();
                 float side = crate.Feet.x > stage.X ? -1f : 1f;                 // toward the middle of the arena, where the guard stands
-                stage.Enter(OrderGuard.Id);
+                stage.Enter(who);
                 On(stage, stage.Foe, crate.Feet.x + side * 4.6f, 0f, -side, stage.Still(stage.Foe));
                 int frame = 0, held = -1, thrown = -1, climbs = -1;
                 var climb = floors.Climbs.OrderBy(c => c.Foot).First();
@@ -329,7 +330,7 @@ namespace Kage.Tests
                     if (held < 0 && kage.Thing != null) { held = frame; Debug.Log($"{Tag}throw: he holds the {kage.Thing.Kind} at frame {frame}"); }
                     if (held >= 0 && thrown < 0 && kage.Thing == null) { thrown = frame; Debug.Log($"{Tag}throw: it left his hands at frame {frame}"); }
                     string now = $"{kage.state} {kage.move?.id}";
-                    if (now != was) Debug.Log($"{Tag}throw, frame {frame}: {now} at {kage.Pos.x:0.00}, {kage.Pos.y:0.00}, guard {stage.Foe.state} {stage.Foe.health:0}");
+                    if (now != was) Debug.Log($"{Tag}throw, frame {frame}: {now} at {kage.Pos.x:0.00}, {kage.Pos.y:0.00}, guard {stage.Foe.state} {stage.Foe.health:0}, Kage {kage.health:0}");
                     was = now;
                     int since = thrown >= 0 ? frame - thrown : -1;
                     bool shoot = frame is 20 or 40 || (held < 0 && kage.IsAttacking && kage.moveFrame is 6 or 16) || (held >= 0 && thrown < 0 && (frame - held) is 2 or 20 or 50) ||
@@ -343,8 +344,32 @@ namespace Kage.Tests
                     Object.DestroyImmediate(shot);
                     shots++;
                 }
-                Save(sheet, Path.Combine(folder, "throw-" + id + ".png"));
+                Save(sheet, Path.Combine(folder, "throw-" + id + (who == OrderGuard.Id ? "" : "-" + who) + ".png"));
                 UiClock.Reset();
+            }
+        }
+
+        /// <summary>A knife from a ledge flies at the height of his hand over that ledge. In the log only: how high it flies, and whom it strikes.</summary>
+        static void Knife(string id)
+        {
+            var (stage, floors) = Open(id);
+            using (stage)
+            {
+                var ledge = floors.Ledges.OrderBy(l => l.Top).First();
+                stage.Enter(OrderGuard.Id);
+                float middle = ledge.Middle;
+                int frame = 0;
+                On(stage, stage.Foe, middle + 1.1f, ledge.Top, -1f, stage.Still(stage.Foe));
+                On(stage, stage.Hero, middle - 1.1f, ledge.Top, 1f, new Keys { at = _ => frame == 14 ? new FrameInput { dy = -1, x = true } : default });
+                float high = -1f;
+                int struck = -1;
+                for (; frame < 90; frame++)
+                {
+                    stage.Step();
+                    if (struck < 0 && stage.Foe.state == FState.Hitstun) struck = frame;
+                    foreach (var p in Object.FindObjectsByType<Projectile>()) if (high < 0f) high = p.Position.y;
+                }
+                Debug.Log($"{Tag}knife {id}: the ledge is at {ledge.Top:0.00}, the knife flew at {high:0.00}, and struck the guard on it at frame {struck}");
             }
         }
 
