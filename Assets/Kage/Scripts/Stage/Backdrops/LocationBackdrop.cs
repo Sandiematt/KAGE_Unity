@@ -235,6 +235,7 @@ namespace Kage
             Location.GateBridge => GateBridgeBackdrop.Instance,
             Location.CityOfEchoes => CityOfEchoesBackdrop.Instance,
             Location.TrainingYard => TrainingYardBackdrop.Instance,
+            Location.Fortress => FortressBackdrop.Instance,
             _ => Fallback,
         };
 

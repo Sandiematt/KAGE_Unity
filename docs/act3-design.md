@@ -129,7 +129,8 @@ Light yellow where Act II is pink: the map's sky, moon, ground and drifting peta
 
 | Use | Colour |
 | --- | --- |
-| Sky, top to bottom | `#A8883A`, `#D9BE72`, `#F4E6B0` |
+| Sky of the map, top to bottom | `#A8883A`, `#D9BE72`, `#F4E6B0` |
+| Sky behind the fights, top to bottom | `#D2AE4F`, `#EBD488`, `#F6EAB8`, with a sun `#FFFBEA` and low ridges `#DCC27A`, `#C4A55A` |
 | Moon | `#FFF6D8` |
 | Ground | `#4A3A14` |
 | Petals, light and deep | `#FFF1C2`, `#E8C766` |

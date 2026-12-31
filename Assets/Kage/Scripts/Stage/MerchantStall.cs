@@ -5,9 +5,9 @@ namespace Kage
 {
     /// <summary>
     /// The weapon merchant's roadside stall for the Act III prelude (SAN-316): a low display table, a light-yellow awning
-    /// (#E8C766 / #FFF1C2), and a timber weapon rack with room for six weapons. Cosmetic only: no collider, no gameplay.
-    /// Scenes inspect <see cref="RackPlaces"/> (six child transforms, left to right in local stall space) or
-    /// <see cref="RackWorldPosition"/> to hang or place the six Act III weapons on the rack.
+    /// (#E8C766 / #FFF1C2), and a two-row timber weapon rack with room for nine weapons. Cosmetic only: no collider, no gameplay.
+    /// Scenes inspect <see cref="RackPlaces"/> (nine child transforms, upper row of five then lower row of four, left to right in
+    /// local stall space) or <see cref="RackWorldPosition"/> to hang or place the nine Act III weapons on the rack.
     /// </summary>
     public sealed class MerchantStall : StageProp
     {
@@ -17,16 +17,18 @@ namespace Kage
         /// <summary>Draw order: behind the actors (<see cref="StoryActor.SortOrder"/>) and fighters, in front of the backdrop.</summary>
         public const int SortOrder = 700;
 
-        /// <summary>Number of weapon cradles on the stall's rack (the six Act III rare and epic weapons).</summary>
-        public const int RackCapacity = 6;
+        /// <summary>Number of weapon cradles on the stall's rack (all nine Act III weapons).</summary>
+        public const int RackCapacity = 9;
 
-        /// <summary>Local-space height of the centre of each weapon place on the rack (metres above ground).</summary>
+        /// <summary>Local-space midpoint height of the two-row weapon rack (metres above ground).</summary>
         public const float RackCenterY = 1.25f;
 
         /// <summary>Horizontal span from the stall centre to where the merchant stands beside it (metres).</summary>
         public const float MerchantStandOffset = 1.75f;
 
-        static readonly float[] SlotXs = { -0.95f, -0.57f, -0.19f, 0.19f, 0.57f, 0.95f };
+        const float UpperRowY = 1.54f, LowerRowY = 0.96f;
+        static readonly float[] UpperRowXs = { -0.92f, -0.46f, 0f, 0.46f, 0.92f };
+        static readonly float[] LowerRowXs = { -0.69f, -0.23f, 0.23f, 0.69f };
 
         static readonly Color Awning = KMath.Hex("#E8C766");
         static readonly Color AwningLight = KMath.Hex("#FFF1C2");
@@ -52,15 +54,15 @@ namespace Kage
         public float Facing { get; private set; } = 1f;
 
         /// <summary>
-        /// The six places on the weapon rack (0..5), each a child <see cref="Transform"/> positioned at its cradle centre.
-        /// Parent weapon visuals directly to these transforms or read their world <c>position</c>.
+        /// The nine places on the weapon rack (0..8: upper row 0..4, lower row 5..8, left to right), each a child <see cref="Transform"/>
+        /// positioned at its cradle centre. Parent weapon visuals directly to these transforms or read their world <c>position</c>.
         /// </summary>
         public IReadOnlyList<Transform> RackPlaces => _rackPlaces;
 
-        /// <summary>The six rack cradle centres in stall-local coordinates (metres from the stall's ground centre).</summary>
+        /// <summary>The nine rack cradle centres in stall-local coordinates (metres from the stall's ground centre).</summary>
         public IReadOnlyList<Vector2> RackLocalPositions => _rackLocalPositions;
 
-        /// <summary>World-space position of rack place <paramref name="index"/> (0..5), accounting for stall position and <see cref="Facing"/>.</summary>
+        /// <summary>World-space position of rack place <paramref name="index"/> (0..8), accounting for stall position and <see cref="Facing"/>.</summary>
         public Vector2 RackWorldPosition(int index) => (Vector2)_rackPlaces[index].position;
 
         /// <summary>Where the merchant stands beside the stall (world-space ground position, behind the facing side).</summary>
@@ -107,7 +109,7 @@ namespace Kage
             }, BackCloth, -3);
             Poly("BackClothShade", new[]
             {
-                new Vector2(-1.30f, 1.78f), new Vector2(1.30f, 1.78f),
+                new Vector2(-1.30f, 1.84f), new Vector2(1.30f, 1.84f),
                 new Vector2(1.30f, 2.08f), new Vector2(-1.30f, 2.08f),
             }, BackClothShade, -2);
 
@@ -137,68 +139,82 @@ namespace Kage
             Bar("BraceL", new Vector2(-1.32f, 1.76f), new Vector2(-0.98f, 2.12f), 0.045f, WoodDeep, 0);
             Bar("BraceR", new Vector2(1.32f, 1.76f), new Vector2(0.98f, 2.12f), 0.045f, WoodDeep, 0);
 
-            // Weapon rack: side stiles, lower rest rail (y = 0.88) and upper cradle rail (y = 1.62).
+            // Two-row weapon rack: side stiles, upper row of five (y = 1.54) and lower row of four (y = 0.96).
             foreach (float rx in new[] { -1.18f, 1.18f })
                 Poly("RackUpright" + (rx < 0f ? "L" : "R"), new[]
                 {
                     new Vector2(rx - 0.04f, 0.62f), new Vector2(rx + 0.04f, 0.62f),
-                    new Vector2(rx + 0.038f, 1.82f), new Vector2(rx - 0.038f, 1.82f),
+                    new Vector2(rx + 0.038f, 1.86f), new Vector2(rx - 0.038f, 1.86f),
                 }, WoodDeep, 1);
 
-            Poly("RackLowerRail", new[]
-            {
-                new Vector2(-1.20f, 0.84f), new Vector2(1.20f, 0.84f),
-                new Vector2(1.20f, 0.92f), new Vector2(-1.20f, 0.92f),
-            }, WoodLit, 2);
-            Poly("RackUpperRail", new[]
-            {
-                new Vector2(-1.20f, 1.58f), new Vector2(1.20f, 1.58f),
-                new Vector2(1.20f, 1.66f), new Vector2(-1.20f, 1.66f),
-            }, WoodLit, 2);
-            // Subtle brass trim rule along the top rail.
-            Poly("RackTrim", new[]
-            {
-                new Vector2(-1.16f, 1.65f), new Vector2(1.16f, 1.65f),
-                new Vector2(1.16f, 1.675f), new Vector2(-1.16f, 1.675f),
-            }, Brass.WithA(0.85f), 3);
-
-            // Six evenly spaced weapon places on the rack, each with lower peg, upper notch, divider slat and anchor Transform.
             _rackPlaces.Clear();
             _rackLocalPositions.Clear();
-            for (int i = 0; i < RackCapacity; i++)
+            int index = 0;
+            DrawRackRow("Upper", UpperRowY, UpperRowXs, ref index, topTrim: true);
+            DrawRackRow("Lower", LowerRowY, LowerRowXs, ref index, topTrim: false);
+        }
+
+        void DrawRackRow(string rowName, float centerY, float[] slotXs, ref int index, bool topTrim)
+        {
+            float lowerRailBot = centerY - 0.20f, lowerRailTop = centerY - 0.14f;
+            float upperRailBot = centerY + 0.14f, upperRailTop = centerY + 0.20f;
+            float lowerRailMid = (lowerRailBot + lowerRailTop) * 0.5f;
+
+            Poly("Rack" + rowName + "LowerRail", new[]
             {
-                float sx = SlotXs[i];
-                var local = new Vector2(sx, RackCenterY);
+                new Vector2(-1.20f, lowerRailBot), new Vector2(1.20f, lowerRailBot),
+                new Vector2(1.20f, lowerRailTop), new Vector2(-1.20f, lowerRailTop),
+            }, WoodLit, 2);
+            Poly("Rack" + rowName + "UpperRail", new[]
+            {
+                new Vector2(-1.20f, upperRailBot), new Vector2(1.20f, upperRailBot),
+                new Vector2(1.20f, upperRailTop), new Vector2(-1.20f, upperRailTop),
+            }, WoodLit, 2);
+            if (topTrim)
+            {
+                // Subtle brass trim rule along the top rail.
+                Poly("RackTrim", new[]
+                {
+                    new Vector2(-1.16f, upperRailTop - 0.01f), new Vector2(1.16f, upperRailTop - 0.01f),
+                    new Vector2(1.16f, upperRailTop + 0.015f), new Vector2(-1.16f, upperRailTop + 0.015f),
+                }, Brass.WithA(0.85f), 3);
+            }
+
+            // Evenly spaced weapon places across this row, each with lower peg, upper fork, backing slat and anchor Transform.
+            for (int i = 0; i < slotXs.Length; i++, index++)
+            {
+                float sx = slotXs[i];
+                var local = new Vector2(sx, centerY);
                 _rackLocalPositions.Add(local);
 
-                var slot = Node("RackPlace_" + i);
+                var slot = Node("RackPlace_" + index);
                 slot.localPosition = new Vector3(local.x, local.y, 0f);
                 _rackPlaces.Add(slot);
 
                 // Backing vertical slat behind each weapon place.
-                Poly("RackSlat" + i, new[]
+                Poly("RackSlat" + index, new[]
                 {
-                    new Vector2(sx - 0.13f, 0.92f), new Vector2(sx + 0.13f, 0.92f),
-                    new Vector2(sx + 0.13f, 1.58f), new Vector2(sx - 0.13f, 1.58f),
+                    new Vector2(sx - 0.13f, lowerRailTop), new Vector2(sx + 0.13f, lowerRailTop),
+                    new Vector2(sx + 0.13f, upperRailBot), new Vector2(sx - 0.13f, upperRailBot),
                 }, BackClothShade, 0);
 
-                // Upper iron fork / cradle and brass mounting pin.
-                Poly("UpperCradle" + i, new[]
+                // Upper iron fork / cradle.
+                Poly("UpperCradle" + index, new[]
                 {
-                    new Vector2(sx - 0.055f, 1.56f), new Vector2(sx + 0.055f, 1.56f),
-                    new Vector2(sx + 0.045f, 1.69f), new Vector2(sx + 0.02f, 1.69f),
-                    new Vector2(sx + 0.015f, 1.61f), new Vector2(sx - 0.015f, 1.61f),
-                    new Vector2(sx - 0.02f, 1.69f), new Vector2(sx - 0.045f, 1.69f),
+                    new Vector2(sx - 0.055f, upperRailBot - 0.01f), new Vector2(sx + 0.055f, upperRailBot - 0.01f),
+                    new Vector2(sx + 0.045f, upperRailTop + 0.03f), new Vector2(sx + 0.02f, upperRailTop + 0.03f),
+                    new Vector2(sx + 0.015f, upperRailBot + 0.02f), new Vector2(sx - 0.015f, upperRailBot + 0.02f),
+                    new Vector2(sx - 0.02f, upperRailTop + 0.03f), new Vector2(sx - 0.045f, upperRailTop + 0.03f),
                 }, Iron, 3);
 
                 // Lower support rest peg and brass rivet.
-                Poly("LowerPeg" + i, new[]
+                Poly("LowerPeg" + index, new[]
                 {
-                    new Vector2(sx - 0.06f, 0.85f), new Vector2(sx + 0.06f, 0.85f),
-                    new Vector2(sx + 0.05f, 0.94f), new Vector2(sx - 0.05f, 0.94f),
+                    new Vector2(sx - 0.06f, lowerRailBot + 0.005f), new Vector2(sx + 0.06f, lowerRailBot + 0.005f),
+                    new Vector2(sx + 0.05f, lowerRailTop + 0.015f), new Vector2(sx - 0.05f, lowerRailTop + 0.015f),
                 }, Iron, 3);
-                MeshKit.MakeRenderer("Pin" + i, transform,
-                    MeshKit.Disc(new Vector2(sx, 0.895f), 0.018f, AwningLight, Brass, 10),
+                MeshKit.MakeRenderer("Pin" + index, transform,
+                    MeshKit.Disc(new Vector2(sx, lowerRailMid), 0.018f, AwningLight, Brass, 10),
                     MeshKit.Alpha, SortOrder + 4);
             }
         }
