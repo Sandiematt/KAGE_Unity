@@ -1,0 +1,1479 @@
+fileFormatVersion: 2
+guid: fb0d816ac3e1a864bbdc5bcc3f2f327d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Death_00
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 2
+        width: 226
+        height: 208
+      alignment: 9
+      pivot: {x: 0.6438053, y: 0.013701923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3603b0beb23e2f4bb9d39e111129fc4
+      internalID: 1628178299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_01
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 2
+        width: 238
+        height: 208
+      alignment: 9
+      pivot: {x: 0.65756303, y: 0.013701923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de398dab40a3d8c42b7df73406042443
+      internalID: -1113618753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_02
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 2
+        width: 248
+        height: 206
+      alignment: 9
+      pivot: {x: 0.6572581, y: 0.0089805825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c6056c121cc1d54f83ef72e1e08d5e7
+      internalID: -1322734310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_03
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 218
+        width: 252
+        height: 204
+      alignment: 9
+      pivot: {x: 0.6527778, y: 0.006617647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc1ae60b86dd07c4faec6600370d7d89
+      internalID: -558760653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_04
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 2
+        width: 248
+        height: 208
+      alignment: 9
+      pivot: {x: 0.6552419, y: 0.011298077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 592e371870d7f9646b8e055a81d82f43
+      internalID: 1394458512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 242
+        height: 212
+      alignment: 9
+      pivot: {x: 0.6652893, y: 0.011084906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8fc297dd6a79f543bbdca01711ec766
+      internalID: 94067371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_06
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 2
+        width: 238
+        height: 212
+      alignment: 9
+      pivot: {x: 0.6785714, y: 0.008726415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8828bcd2f87df74fb30eb898bbd96d0
+      internalID: -1883736073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_07
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 2
+        width: 238
+        height: 208
+      alignment: 9
+      pivot: {x: 0.68697476, y: 0.011298077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52e0ba5119dd2054a9a8cf0f345fae02
+      internalID: 364781281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_08
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 218
+        width: 238
+        height: 198
+      alignment: 9
+      pivot: {x: 0.68907565, y: 0.006818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25f3f0da742c3bc4f8add4123f855ec4
+      internalID: -214094275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_09
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 218
+        width: 236
+        height: 196
+      alignment: 9
+      pivot: {x: 0.69491524, y: 0.014540817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c035f53af5a9c3c4e9eb86d53018f152
+      internalID: -143319002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_10
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 426
+        width: 236
+        height: 194
+      alignment: 9
+      pivot: {x: 0.69067794, y: 0.006958763}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 066b7292260bf3e46ba24c5e63ebd13f
+      internalID: 458368778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_11
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 426
+        width: 238
+        height: 194
+      alignment: 9
+      pivot: {x: 0.68697476, y: 0.012113402}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb4dd91831afc1249af5dd5989be9bc8
+      internalID: 642104649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_12
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 426
+        width: 240
+        height: 192
+      alignment: 9
+      pivot: {x: 0.68333334, y: 0.00703125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fc0bfa018b5f0f4da3ed51c92e36c02
+      internalID: -702529974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_13
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 426
+        width: 242
+        height: 192
+      alignment: 9
+      pivot: {x: 0.67561984, y: 0.009635417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0edc1749426270748ab33935e0f745a6
+      internalID: 1529459234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_14
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 426
+        width: 246
+        height: 194
+      alignment: 9
+      pivot: {x: 0.66260165, y: 0.014690721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd190645136975240806fa320b58f53f
+      internalID: -414282750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_15
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 426
+        width: 248
+        height: 194
+      alignment: 9
+      pivot: {x: 0.6552419, y: 0.009536083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bafc861789e98f48a9fb1753507f552
+      internalID: -1814482823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_16
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 218
+        width: 248
+        height: 196
+      alignment: 9
+      pivot: {x: 0.6491935, y: 0.014540817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bc618231978ca740a10e0e561e52194
+      internalID: -2003940021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_17
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 218
+        width: 250
+        height: 196
+      alignment: 9
+      pivot: {x: 0.636, y: 0.014540817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a7cbf0ad4a99b848927626235a552b3
+      internalID: 1595446835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_18
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 218
+        width: 250
+        height: 196
+      alignment: 9
+      pivot: {x: 0.628, y: 0.014540817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb64ee3ab33123e419b83853b5d75e2a
+      internalID: -1023947394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_19
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 218
+        width: 252
+        height: 194
+      alignment: 9
+      pivot: {x: 0.61706346, y: 0.012113402}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52ceb4966ae037c4f818f531abe0b1ca
+      internalID: 1290643390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_20
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 426
+        width: 254
+        height: 190
+      alignment: 9
+      pivot: {x: 0.6043307, y: 0.012368421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a828d28f63846548bdb6472b77d1478
+      internalID: 179580746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 624
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.5957031, y: 0.012634409}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20d1ebf530479734a9c6c027448529cb
+      internalID: -253962985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_22
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 624
+        width: 258
+        height: 182
+      alignment: 9
+      pivot: {x: 0.58914727, y: 0.012912088}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1a184ff753b27c49adfc761234bce3e
+      internalID: 430532545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_23
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 624
+        width: 262
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5744275, y: 0.0076704547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a3b211ffb318fe44bc7b8862c94a6ac
+      internalID: -1738813058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_24
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 624
+        width: 266
+        height: 172
+      alignment: 9
+      pivot: {x: 0.56578946, y: 0.016569767}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24b23150fa355984b82564f946bda786
+      internalID: 1413613398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_25
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 624
+        width: 270
+        height: 166
+      alignment: 9
+      pivot: {x: 0.5611111, y: 0.017168675}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b99c944a460b9984fa71f743d837c779
+      internalID: -1380322787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_26
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 624
+        width: 272
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5606618, y: 0.0178125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da8fcf85e52bf484e9840beaca91c992
+      internalID: -1279893859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 814
+        width: 276
+        height: 152
+      alignment: 9
+      pivot: {x: 0.557971, y: 0.015460527}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f268eeb88184bc48bf32d5ad70d06f1
+      internalID: 535786222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_28
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 814
+        width: 280
+        height: 144
+      alignment: 9
+      pivot: {x: 0.55535716, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97367fe2e93303d4b90cc82af6b5d54f
+      internalID: -80182533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_29
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 814
+        width: 284
+        height: 136
+      alignment: 9
+      pivot: {x: 0.556338, y: 0.013602941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2df2bf6ad21581458fd0c7931df942f
+      internalID: 2031682646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_30
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 814
+        width: 286
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5629371, y: 0.018359374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f48fdb1523d391e459fe01898a6a96ea
+      internalID: 1063264096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_31
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 814
+        width: 294
+        height: 122
+      alignment: 9
+      pivot: {x: 0.5578231, y: 0.015163935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29d9af960d9add844aebae0ac9280e87
+      internalID: 165907778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_32
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 814
+        width: 298
+        height: 112
+      alignment: 9
+      pivot: {x: 0.557047, y: 0.016517857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ca39ee667bde0e439758200780f9a3e
+      internalID: 47045439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_33
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 970
+        width: 302
+        height: 104
+      alignment: 9
+      pivot: {x: 0.55463576, y: 0.022596154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13a7e3de0708dcd4c8abb4def9ea8e18
+      internalID: -1565523714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_34
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 1078
+        width: 310
+        height: 90
+      alignment: 9
+      pivot: {x: 0.5629032, y: 0.020555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ebb994b0a25f984facfe9f40354548d
+      internalID: 622701066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_35
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 1174
+        width: 312
+        height: 76
+      alignment: 9
+      pivot: {x: 0.57852566, y: 0.011184211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baa5d28def1c1214eb11e85b457c3c91
+      internalID: 1826115731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_36
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 1078
+        width: 312
+        height: 90
+      alignment: 9
+      pivot: {x: 0.6057692, y: 0.015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb96e7c85370b3449bdcbaee5a691727
+      internalID: 425192366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_37
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 970
+        width: 316
+        height: 92
+      alignment: 9
+      pivot: {x: 0.61234176, y: 0.014673913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d6507c4c0411844dace56651542dfdb
+      internalID: 1627614287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_38
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 970
+        width: 320
+        height: 94
+      alignment: 9
+      pivot: {x: 0.6171875, y: 0.014361702}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f5bd92457b28b247b336ec21448e499
+      internalID: 422215807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_39
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 970
+        width: 320
+        height: 96
+      alignment: 9
+      pivot: {x: 0.61875, y: 0.008854167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99aa334cc5fb2ec46806ecbb808138dc
+      internalID: 872807919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_40
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 970
+        width: 318
+        height: 96
+      alignment: 9
+      pivot: {x: 0.6147799, y: 0.024479168}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b91772cbc2ec7664986c9ce939213cb6
+      internalID: -1150002731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_41
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1078
+        width: 314
+        height: 90
+      alignment: 9
+      pivot: {x: 0.60509557, y: 0.015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8ca5271cdd63dc4aa8c3cd15914dab7
+      internalID: -1987540112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_42
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1078
+        width: 314
+        height: 92
+      alignment: 9
+      pivot: {x: 0.59713376, y: 0.014673913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b68bb6aeef4ff634d8e33291fbe59181
+      internalID: -325951185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_43
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1078
+        width: 316
+        height: 90
+      alignment: 9
+      pivot: {x: 0.59177214, y: 0.020555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42a9861580a2d34489e7c0e958bc9997
+      internalID: 1401510561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_44
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1174
+        width: 322
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5791925, y: 0.030921053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cf12cc045f854041a9216258aae2aea
+      internalID: 981782207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_45
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 1174
+        width: 322
+        height: 72
+      alignment: 9
+      pivot: {x: 0.57608694, y: 0.01875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb00a188fdc0ac549b07f20900735eff
+      internalID: 739008257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_46
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 1254
+        width: 324
+        height: 68
+      alignment: 9
+      pivot: {x: 0.57253087, y: 0.034558825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 637d869876bff7b4a8c8fb484a4cbe7b
+      internalID: -638053145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_47
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 1174
+        width: 326
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5690184, y: 0.041911766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd02819be14097b42b06d8adfb602dbf
+      internalID: 1767292519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_48
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 1174
+        width: 326
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5690184, y: 0.041911766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba48eee7225054547831338243ce26b3
+      internalID: -1451430686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_49
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1254
+        width: 326
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5690184, y: 0.041911766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3718cdab90148e4d9fefc837f24c4d5
+      internalID: -1089083809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_50
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 1254
+        width: 324
+        height: 68
+      alignment: 9
+      pivot: {x: 0.57098764, y: 0.041911766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b39504a1a97cc4248baf67eaf83b4e79
+      internalID: -407375158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_51
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 1254
+        width: 322
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5745342, y: 0.034558825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c285ba8154c0cb44dbf962336702db42
+      internalID: 1294199118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_52
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 1254
+        width: 320
+        height: 68
+      alignment: 9
+      pivot: {x: 0.575, y: 0.041911766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07f2efd2d58d6744baa281a3345d4614
+      internalID: -1399842567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_53
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1326
+        width: 318
+        height: 68
+      alignment: 9
+      pivot: {x: 0.572327, y: 0.041911766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d56b86ac0412654eb11ed6099e58636
+      internalID: -516348515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_54
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 1326
+        width: 318
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5738994, y: 0.041911766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cecfef0766824ad45a76086a50a9a756
+      internalID: 1451716238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_55
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 1326
+        width: 318
+        height: 68
+      alignment: 9
+      pivot: {x: 0.577044, y: 0.041911766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fed787890e8d7043a9ed1eaa5177a0d
+      internalID: 419345748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_56
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 1326
+        width: 318
+        height: 68
+      alignment: 9
+      pivot: {x: 0.577044, y: 0.041911766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f11979bc7df639548990ddb9ac235e89
+      internalID: -1442155082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_57
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 1326
+        width: 318
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5738994, y: 0.041911766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a7e0ec8e719c20429861e06a8fa6c74
+      internalID: 360214205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f9ba720ed09705142911bc4a144310ba
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Death_00: 1628178299
+      Death_01: -1113618753
+      Death_02: -1322734310
+      Death_03: -558760653
+      Death_04: 1394458512
+      Death_05: 94067371
+      Death_06: -1883736073
+      Death_07: 364781281
+      Death_08: -214094275
+      Death_09: -143319002
+      Death_10: 458368778
+      Death_11: 642104649
+      Death_12: -702529974
+      Death_13: 1529459234
+      Death_14: -414282750
+      Death_15: -1814482823
+      Death_16: -2003940021
+      Death_17: 1595446835
+      Death_18: -1023947394
+      Death_19: 1290643390
+      Death_20: 179580746
+      Death_21: -253962985
+      Death_22: 430532545
+      Death_23: -1738813058
+      Death_24: 1413613398
+      Death_25: -1380322787
+      Death_26: -1279893859
+      Death_27: 535786222
+      Death_28: -80182533
+      Death_29: 2031682646
+      Death_30: 1063264096
+      Death_31: 165907778
+      Death_32: 47045439
+      Death_33: -1565523714
+      Death_34: 622701066
+      Death_35: 1826115731
+      Death_36: 425192366
+      Death_37: 1627614287
+      Death_38: 422215807
+      Death_39: 872807919
+      Death_40: -1150002731
+      Death_41: -1987540112
+      Death_42: -325951185
+      Death_43: 1401510561
+      Death_44: 981782207
+      Death_45: 739008257
+      Death_46: -638053145
+      Death_47: 1767292519
+      Death_48: -1451430686
+      Death_49: -1089083809
+      Death_50: -407375158
+      Death_51: 1294199118
+      Death_52: -1399842567
+      Death_53: -516348515
+      Death_54: 1451716238
+      Death_55: 419345748
+      Death_56: -1442155082
+      Death_57: 360214205
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

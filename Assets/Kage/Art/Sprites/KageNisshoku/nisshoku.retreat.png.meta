@@ -1,0 +1,904 @@
+fileFormatVersion: 2
+guid: ae154b5e2ba4d6f4d944521b7db34e37
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nisshoku.retreat_00
+      rect:
+        serializedVersion: 2
+        x: 1992
+        y: 2
+        width: 230
+        height: 204
+      alignment: 9
+      pivot: {x: 0.53369564, y: 0.010906863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84bc1b820635ff34fb6380780bc16afe
+      internalID: 1162986395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_01
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 224
+        width: 200
+        height: 204
+      alignment: 9
+      pivot: {x: 0.57875, y: 0.008455883}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e46a0da7b502074588300f7c525c122
+      internalID: 886274435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_02
+      rect:
+        serializedVersion: 2
+        x: 1750
+        y: 224
+        width: 196
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5778061, y: 0.008539604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8cb88bcce4adec4ebab0afd99d224bc
+      internalID: -718982496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_03
+      rect:
+        serializedVersion: 2
+        x: 1950
+        y: 224
+        width: 194
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5760309, y: 0.011014852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72d3138ee80f45a499cb680f2d94d73f
+      internalID: -1112946534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_04
+      rect:
+        serializedVersion: 2
+        x: 2148
+        y: 224
+        width: 194
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5760309, y: 0.013490099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02f7e959c44b85b488be2072633a3911
+      internalID: -1119571246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 432
+        width: 194
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5760309, y: 0.011014852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7c768bfa53449b448cb3c7e62930438
+      internalID: 358739169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_06
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 224
+        width: 198
+        height: 204
+      alignment: 9
+      pivot: {x: 0.56439394, y: 0.015808824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5228f032781d6da4e865504f2b7a79f3
+      internalID: -148726254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_07
+      rect:
+        serializedVersion: 2
+        x: 2226
+        y: 2
+        width: 228
+        height: 204
+      alignment: 9
+      pivot: {x: 0.49451753, y: 0.013357843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: accb5ab7a90d87d459640087ef3961a9
+      internalID: -192315913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 224
+        width: 222
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5123874, y: 0.013357843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 857451ae54abafa4d9dbce09aad9094f
+      internalID: 1320784286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_09
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 224
+        width: 212
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5436321, y: 0.013357843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdc150072a89d3e4084971a4d8b9b034
+      internalID: 1393027732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_10
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 224
+        width: 214
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5455608, y: 0.013357843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf5d56cdaae92f2479cfebdaf4c378c4
+      internalID: 215751297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_11
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 224
+        width: 216
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5451389, y: 0.011014852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1eca24689d0378a42b5e62207d326701
+      internalID: 792205513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_12
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 432
+        width: 214
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5432243, y: 0.013625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b6ea8d6786a0c347b211a068febaa3f
+      internalID: 231829561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_13
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 432
+        width: 212
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5341981, y: 0.011352041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69199fe0f8556844e85ff8886a2dd3c9
+      internalID: -675673967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_14
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 432
+        width: 210
+        height: 196
+      alignment: 9
+      pivot: {x: 0.52261907, y: 0.013903061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5faf97628ce3d1d44a2daf98b5b84c41
+      internalID: -262361322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_15
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 432
+        width: 212
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5035377, y: 0.013625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fbfbf005da40ea4d9059c18dbebdc18
+      internalID: 1267854553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_16
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 2
+        width: 206
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5157767, y: 0.01565534}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c90a57ca1893e04faa13c5dddb0556f
+      internalID: -1375643991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_17
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 2
+        width: 210
+        height: 214
+      alignment: 9
+      pivot: {x: 0.52738094, y: 0.012733645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9860525e47139284c9ce36936cd2e5b0
+      internalID: -4738149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_18
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 214
+        height: 218
+      alignment: 9
+      pivot: {x: 0.52453274, y: 0.007912844}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4db202323fa8734429f7b4cff50078ee
+      internalID: -1109332518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_19
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 2
+        width: 218
+        height: 216
+      alignment: 9
+      pivot: {x: 0.51261467, y: 0.007986112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30099698cceeaa3409d7ede4709b8b9c
+      internalID: 1978834932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_20
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 2
+        width: 218
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5103211, y: 0.015070094}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eb7f5e5c6f8db7468a17e86c725e641
+      internalID: -1165697234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_21
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 2
+        width: 220
+        height: 216
+      alignment: 9
+      pivot: {x: 0.50795454, y: 0.010300926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fdc1f39d822e2643b1e30e98afe01a6
+      internalID: 1636208288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_22
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 2
+        width: 222
+        height: 216
+      alignment: 9
+      pivot: {x: 0.5101351, y: 0.010300926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cfde0950d1de2b41b050d655f57b769
+      internalID: -1225148588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_23
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 2
+        width: 224
+        height: 214
+      alignment: 9
+      pivot: {x: 0.50558037, y: 0.015070094}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8db6be534809fd442984fd97cdb382cb
+      internalID: -126411110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_24
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 2
+        width: 222
+        height: 208
+      alignment: 9
+      pivot: {x: 0.48536035, y: 0.015504807}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e892375512473bb4e8447f3ba5faa94c
+      internalID: -2052131269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_25
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 432
+        width: 216
+        height: 198
+      alignment: 9
+      pivot: {x: 0.4664352, y: 0.013762626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b172373fe27ac343a325932add4fa77
+      internalID: -1611555542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_26
+      rect:
+        serializedVersion: 2
+        x: 2166
+        y: 432
+        width: 216
+        height: 192
+      alignment: 9
+      pivot: {x: 0.4664352, y: 0.014192709}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bce74d297352d004190e23683e20d6ab
+      internalID: 1853896726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_27
+      rect:
+        serializedVersion: 2
+        x: 1942
+        y: 432
+        width: 220
+        height: 192
+      alignment: 9
+      pivot: {x: 0.4806818, y: 0.014192709}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcf1403ce30c6e249805f92c3bb6a8c3
+      internalID: -914543415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_28
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 432
+        width: 216
+        height: 194
+      alignment: 9
+      pivot: {x: 0.4710648, y: 0.011469072}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50386e2f1ea9af9449e30b329c201697
+      internalID: -1732428435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_29
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 432
+        width: 214
+        height: 198
+      alignment: 9
+      pivot: {x: 0.47313085, y: 0.016287878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96ec01639cb21524689bc073389efbaf
+      internalID: -521584543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_30
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 432
+        width: 216
+        height: 200
+      alignment: 9
+      pivot: {x: 0.48958334, y: 0.011125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6236aca8c9de6c548b01e0cd4b3683de
+      internalID: 1051074430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_31
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 224
+        width: 224
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5078125, y: 0.011014852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e00e5602475ab98458e92d0292cf8df7
+      internalID: 1051308410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.retreat_32
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 224
+        width: 230
+        height: 202
+      alignment: 9
+      pivot: {x: 0.53152174, y: 0.015965346}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00bb2b10ade7b9e4d8282c77587454c8
+      internalID: 2119428118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7acb7e1ccc7bfa0479f7c2e217307425
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nisshoku.retreat_00: 1162986395
+      nisshoku.retreat_01: 886274435
+      nisshoku.retreat_02: -718982496
+      nisshoku.retreat_03: -1112946534
+      nisshoku.retreat_04: -1119571246
+      nisshoku.retreat_05: 358739169
+      nisshoku.retreat_06: -148726254
+      nisshoku.retreat_07: -192315913
+      nisshoku.retreat_08: 1320784286
+      nisshoku.retreat_09: 1393027732
+      nisshoku.retreat_10: 215751297
+      nisshoku.retreat_11: 792205513
+      nisshoku.retreat_12: 231829561
+      nisshoku.retreat_13: -675673967
+      nisshoku.retreat_14: -262361322
+      nisshoku.retreat_15: 1267854553
+      nisshoku.retreat_16: -1375643991
+      nisshoku.retreat_17: -4738149
+      nisshoku.retreat_18: -1109332518
+      nisshoku.retreat_19: 1978834932
+      nisshoku.retreat_20: -1165697234
+      nisshoku.retreat_21: 1636208288
+      nisshoku.retreat_22: -1225148588
+      nisshoku.retreat_23: -126411110
+      nisshoku.retreat_24: -2052131269
+      nisshoku.retreat_25: -1611555542
+      nisshoku.retreat_26: 1853896726
+      nisshoku.retreat_27: -914543415
+      nisshoku.retreat_28: -1732428435
+      nisshoku.retreat_29: -521584543
+      nisshoku.retreat_30: 1051074430
+      nisshoku.retreat_31: 1051308410
+      nisshoku.retreat_32: 2119428118
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

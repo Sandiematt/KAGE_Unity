@@ -36,6 +36,7 @@ namespace Kage
             Add(TestHeavy.Def());          // dev only: the mass-3 dummy (SAN-68)
             Add(OrderFootman.Def());
             Add(OrderGuard.Def());
+            Add(OrderHalberdier.Def());
             Add(OrderRunner.Def());
             Add(OrderShieldbearer.Def());
             Add(OrderIronclad.Def());
@@ -67,6 +68,7 @@ namespace Kage
             Add(new RoninPartSet());
             Add(new OrderFootmanPartSet());
             Add(new OrderGuardPartSet());
+            Add(new OrderHalberdierPartSet());
             Add(new OrderRunnerPartSet());
             Add(new OrderShieldbearerPartSet());
             Add(new OrderIroncladPartSet());

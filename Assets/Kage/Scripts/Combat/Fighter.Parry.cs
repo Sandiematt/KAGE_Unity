@@ -227,7 +227,7 @@ namespace Kage
 
         /// <summary>
         /// This fighter's place in the parry exchange (and the AI's skill at it, <see cref="AIInputSource"/>): Kage; a sub-boss or a boss by the JS enemy
-        /// type; an elite foe (a regular foe the character data puts in armour or behind a shield: the Ironclad, the Husk, the Shieldbearer);
+        /// type; an elite foe (the Halberdier or a regular foe with armour or a shield);
         /// every other foe, and one with no JS entry, regular.
         /// </summary>
         public CombatTier Tier => isPlayer ? CombatTier.Player : TierOf(Character);
@@ -235,7 +235,7 @@ namespace Kage
         /// <summary>
         /// The tier of a character (<see cref="Tier"/>): Kage's is Player; a JS entry's type decides a sub-boss or a boss; Akari, the Act II
         /// boss authored in Unity with no JS entry, is a Boss (the test Footman Captain, which also has boss data and no JS entry, stays
-        /// Regular); null, or any other character with no armour, is Regular.
+        /// Regular). The Halberdier is an elite even though a light blow can interrupt him.
         /// </summary>
         public static CombatTier TierOf(CharacterDef c)
         {
@@ -245,6 +245,7 @@ namespace Kage
             string type = Rules.JsTables.Enemy(c.id)?.Type;
             if (type == "boss") return CombatTier.Boss;
             if (type == "sub") return CombatTier.Sub;
+            if (c.id == OrderHalberdier.Id) return CombatTier.Elite;
             return (c.flags & (CharacterFlags.Armour | CharacterFlags.FrontalArmour)) != 0 ? CombatTier.Elite : CombatTier.Regular;
         }
 

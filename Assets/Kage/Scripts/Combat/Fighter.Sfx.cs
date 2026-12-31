@@ -39,6 +39,8 @@ namespace Kage
             get
             {
                 if (SwordBroken) return "fists";
+                if (CharacterId == OrderHalberdier.Id && move?.id is "halberd.sweep" or "halberd.chop" or "halberd.rise")
+                    return "onikiri"; // the bearded edge sounds heavier than the point
                 if (WeaponId is "kannuki" or "hibari" or "tetsugan") return WeaponId;
                 string like = Style?.soundsLike ?? WeaponId;
                 switch (like)

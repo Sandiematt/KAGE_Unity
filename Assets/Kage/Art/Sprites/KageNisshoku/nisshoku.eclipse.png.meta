@@ -1,0 +1,881 @@
+fileFormatVersion: 2
+guid: 97c8cb9099b93d242b148f44763b1c02
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nisshoku.eclipse_00
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 456
+        width: 234
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5395299, y: 0.008787129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03ecea0d854b304488580b23343b0f77
+      internalID: 403534531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_01
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 456
+        width: 236
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5370763, y: 0.008787129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a45c32a447b353f4da5d02d582ab83ad
+      internalID: -330058529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_02
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 456
+        width: 230
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5771739, y: 0.008787129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b9063157ffcec847975480aeb9ccbad
+      internalID: 935544264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_03
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 456
+        width: 220
+        height: 202
+      alignment: 9
+      pivot: {x: 0.6215909, y: 0.008787129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0cd173f0f913984aaf693a95310277d
+      internalID: 1546998997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_04
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 456
+        width: 202
+        height: 202
+      alignment: 9
+      pivot: {x: 0.6497525, y: 0.013737624}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4273ebfcd19623446bd4534e1418073a
+      internalID: 812118758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_05
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 456
+        width: 192
+        height: 204
+      alignment: 9
+      pivot: {x: 0.64973956, y: 0.011151961}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb6f050fca08def49971487bb38ddf4e
+      internalID: 1267815908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_06
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 238
+        width: 218
+        height: 206
+      alignment: 9
+      pivot: {x: 0.58142203, y: 0.015898058}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8871df6e7b8b0d642bfd3faf909038d8
+      internalID: 1655120612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_07
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 2
+        width: 214
+        height: 222
+      alignment: 9
+      pivot: {x: 0.6296729, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02ddcb36bd824cb4597d798a93abd0b9
+      internalID: -426017253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 220
+        height: 232
+      alignment: 9
+      pivot: {x: 0.6125, y: 0.014116379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb389ab5078e22041a207d50a8a0a73c
+      internalID: -435290000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_09
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 664
+        width: 248
+        height: 194
+      alignment: 9
+      pivot: {x: 0.5534274, y: 0.014304124}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1e51a9bc6213b04585cbc987d4c786e
+      internalID: 1043589929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_10
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 664
+        width: 244
+        height: 190
+      alignment: 9
+      pivot: {x: 0.55020493, y: 0.011973685}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 705ec347a14b38d4aba6d68677005ecb
+      internalID: -944422020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_11
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 664
+        width: 234
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5438034, y: 0.009441489}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7b726fc6ec98c243a0f4a4e3e1dfbd9
+      internalID: 1432118633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_12
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 664
+        width: 234
+        height: 186
+      alignment: 9
+      pivot: {x: 0.50747865, y: 0.009543011}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e5ed7bcfda631840b4589e655c20837
+      internalID: 1389066251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_13
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 664
+        width: 228
+        height: 184
+      alignment: 9
+      pivot: {x: 0.45942983, y: 0.017798914}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e6582a7f9b82484e8527cc52e7f10eb
+      internalID: 2054510147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_14
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 664
+        width: 234
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46047008, y: 0.009543011}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a91054f0b27f2514c824b94448ae62e1
+      internalID: 242538641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_15
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 664
+        width: 238
+        height: 194
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.016881444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16b619de8759ca647ade82ff1a2ae874
+      internalID: 1105915423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 664
+        width: 242
+        height: 198
+      alignment: 9
+      pivot: {x: 0.49070248, y: 0.016540404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51e19ed8222ce13479c6c49574c511aa
+      internalID: 409034055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 456
+        width: 246
+        height: 204
+      alignment: 9
+      pivot: {x: 0.51321137, y: 0.011151961}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a847aee85ab571f44b77cf74ae8bad6f
+      internalID: 1464896105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_18
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 238
+        width: 248
+        height: 208
+      alignment: 9
+      pivot: {x: 0.51915324, y: 0.008533654}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 532687e2fdc1aa0478f2b0d1e98641a0
+      internalID: -1743331773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_19
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 238
+        width: 248
+        height: 212
+      alignment: 9
+      pivot: {x: 0.52721775, y: 0.008372641}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26d8ee23f361cb348800cd67e87e55bf
+      internalID: -811518085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_20
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 2
+        width: 246
+        height: 216
+      alignment: 9
+      pivot: {x: 0.5315041, y: 0.015162037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d56581346fd34f5418367b739f053011
+      internalID: -1737492381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_21
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 2
+        width: 242
+        height: 216
+      alignment: 9
+      pivot: {x: 0.536157, y: 0.010532407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94e3a11c2fcc1ef439cfeb59cc5cbf7b
+      internalID: -2085246300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_22
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 2
+        width: 240
+        height: 216
+      alignment: 9
+      pivot: {x: 0.5385417, y: 0.008217593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0cbf0bb5dcf0dd41b9c9969a72162c1
+      internalID: 1901663438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_23
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 2
+        width: 238
+        height: 218
+      alignment: 9
+      pivot: {x: 0.5409664, y: 0.015022935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65c775d317d2e3a4aa5e18905c21e2d7
+      internalID: 1913994480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_24
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 2
+        width: 236
+        height: 218
+      alignment: 9
+      pivot: {x: 0.53919494, y: 0.015022935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc0bee56fe701994cb56e7cff5e37d45
+      internalID: -1149185552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_25
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 2
+        width: 234
+        height: 216
+      alignment: 9
+      pivot: {x: 0.53739315, y: 0.008217593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44583e32deb551546b39b5e6d24d94fa
+      internalID: -685045254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 238
+        width: 232
+        height: 214
+      alignment: 9
+      pivot: {x: 0.53125, y: 0.012967289}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd2568b211d4f254c8519953c4d466f1
+      internalID: -999500936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_27
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 238
+        width: 232
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5377155, y: 0.008452381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3da2e44cb0f0c6a4f9cc08de0209f151
+      internalID: 2104979159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_28
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 238
+        width: 234
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5438034, y: 0.0109375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec4f23fdb6c318942a1b18f1897b2836
+      internalID: 1783100551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_29
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 238
+        width: 234
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5438034, y: 0.013341346}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6151ea1c60b5c534193685776bb4dfe3
+      internalID: 1569159075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_30
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 238
+        width: 234
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.008616505}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73a010f497a7e794aa43d6d63852b437
+      internalID: -1121890781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nisshoku.eclipse_31
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 456
+        width: 234
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5395299, y: 0.008787129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97b920391c94fd8469704b008c5818e7
+      internalID: -1463804078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f0493deb11462de4283ad2e47954174b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nisshoku.eclipse_00: 403534531
+      nisshoku.eclipse_01: -330058529
+      nisshoku.eclipse_02: 935544264
+      nisshoku.eclipse_03: 1546998997
+      nisshoku.eclipse_04: 812118758
+      nisshoku.eclipse_05: 1267815908
+      nisshoku.eclipse_06: 1655120612
+      nisshoku.eclipse_07: -426017253
+      nisshoku.eclipse_08: -435290000
+      nisshoku.eclipse_09: 1043589929
+      nisshoku.eclipse_10: -944422020
+      nisshoku.eclipse_11: 1432118633
+      nisshoku.eclipse_12: 1389066251
+      nisshoku.eclipse_13: 2054510147
+      nisshoku.eclipse_14: 242538641
+      nisshoku.eclipse_15: 1105915423
+      nisshoku.eclipse_16: 409034055
+      nisshoku.eclipse_17: 1464896105
+      nisshoku.eclipse_18: -1743331773
+      nisshoku.eclipse_19: -811518085
+      nisshoku.eclipse_20: -1737492381
+      nisshoku.eclipse_21: -2085246300
+      nisshoku.eclipse_22: 1901663438
+      nisshoku.eclipse_23: 1913994480
+      nisshoku.eclipse_24: -1149185552
+      nisshoku.eclipse_25: -685045254
+      nisshoku.eclipse_26: -999500936
+      nisshoku.eclipse_27: 2104979159
+      nisshoku.eclipse_28: 1783100551
+      nisshoku.eclipse_29: 1569159075
+      nisshoku.eclipse_30: -1121890781
+      nisshoku.eclipse_31: -1463804078
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

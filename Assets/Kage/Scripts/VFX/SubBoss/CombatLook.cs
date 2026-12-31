@@ -79,6 +79,7 @@ namespace Kage
                 [Kasane.Id] = new KasaneLook(),         // sub-boss IV, ledger and seal: the rose-gold weight, a seal-red stamp on a catch, the pink sickle
                 [HollowWard.Id] = new HollowWardLook(), // Act II's roads: the wards of a lock, flat violet boards and bars on the drawn staff
                 [HollowMimic.Id] = new HollowMimicLook(), // Act II's roads: a cracked mirror, flat violet slats that close as a warning and part after the blow
+                [OrderHalberdier.Id] = new OrderHalberdierLook(),
                 [Akari.Id] = new AkariLook(),           // the Act II boss: magenta crescents along her painted war fans, blossom cuts and petals
             };
         }

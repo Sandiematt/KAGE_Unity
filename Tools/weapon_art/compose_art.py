@@ -272,6 +272,7 @@ ROW_NEIGHBORS = {
     "hibari":   ("kagetsu", "mumei"),
     "tetsugan": ("onikiri", "iwakudaki"),
     "yamaneko": ("tsubame", "yamigama"),
+    "shiranui": ("mizuchi", "nichirin"),
 }
 
 

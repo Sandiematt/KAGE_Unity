@@ -99,6 +99,7 @@ CATALOG = {
     "hibari": WeaponSpec("kage_hibari_parts", "jitte", "Hibari", ink=0.31, pivot=(3.5, 0.0), rot_deg=(12.0, 0.0, 0.0), extra="hibari_tassel", ui_size=(392, 230), angle=31.0, big_span=(740, 260), sprite_folder="KageHibari", ref="02-hibari.png"),
     "tetsugan": WeaponSpec("kage_tetsugan_parts", "tetsugan", "Tetsugan", ink=0.38, pivot=(19.4, 0.0), rot_deg=(0.0, 0.0, -37.0), ui_size=(544, 350), angle=30.0, big_mode="center", big_span=(1180, 420), big_pos=(900, 450), sprite_folder="KageTetsugan", ref="03-tetsugan.png"),
     "yamaneko": WeaponSpec("kage_yamaneko_parts", "yamaneko", "Yamaneko", ink=0.22, pivot=(0.0, 5.2), pair=((0.0, -3.5, 0.0), (0.0, 0.0, 0.0), (1.4, 3.5, 10.6), (0.0, 0.0, 0.0), 0.94), pair_ui=True, ui_size=(302, 219), angle=16.0, big_span=(590, 320), sprite_folder="KageYamaneko", ref="04-yamaneko.png"),
+    "shiranui": WeaponSpec("kage_shiranui_parts", "staff", "Shiranui", ink=0.44, pivot=(8.0, 0.0), ui_size=(994, 444), angle=25.0, big_mode="center", big_span=(1620, 360), big_pos=(900, 450), sprite_folder="KageShiranui", ref="05-shiranui.png"),
 }
 
 PHASE1_WEAPONS = [

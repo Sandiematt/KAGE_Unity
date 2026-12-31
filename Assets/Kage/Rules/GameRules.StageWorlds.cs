@@ -51,7 +51,6 @@ namespace Kage.Rules
             "moro" => "kasane",
             "nagi" => "tsugumi",
             "soma" => "sayo",
-            "order_halberdier" => "hollow_ward",
             "order_stalker" => "hollow_flicker",
             "order_powder" => "order_chainthrower",
             "order_mute" => "hollow_shade",
