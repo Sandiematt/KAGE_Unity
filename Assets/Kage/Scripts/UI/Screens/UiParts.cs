@@ -33,17 +33,18 @@ namespace Kage
         // ---------------- top bar ----------------
 
         /// <summary>JS .w-back: a 58 px box holding a 40 px diamond and a chevron.</summary>
-        public static NavItem Back(Transform p, NavGroup nav, Action onSubmit, float x = 40f, float y = 15f)
+        public static NavItem Back(Transform p, NavGroup nav, Action onSubmit, float x = 40f, float y = 15f, Color? accent = null, Color? focusEdge = null)
         {
             var rt = Ui.Node(p, "Back", x, y, 58, 58);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = new Vector2(x + 29f, -(y + 29f));
-            var dia = Ui.Diamond(rt, 29, 29, 40, Ui.PanelA(0.88f), Ui.GoldDim, 1.5f, true);
+            Color acc = accent ?? Ui.Acc, onEdge = focusEdge ?? Ui.Gold, offEdge = accent.HasValue ? Ui.A(acc, 0.8f) : Ui.GoldDim;
+            var dia = Ui.Diamond(rt, 29, 29, 40, Ui.PanelA(0.88f), offEdge, 1.5f, true);
             var chevron = Ui.Line(rt, new[] { new Vector2(32.2f, 36.5f), new Vector2(25.8f, 29f), new Vector2(32.2f, 21.5f) }, 2f, Ui.Bone);
             chevron.rectTransform.sizeDelta = new Vector2(58, 58);
             return Make(rt, nav, "back", onSubmit, f =>
             {
-                dia.SetColors(f ? Ui.Mix(Ui.Acc, Ui.Panel, 0.34f) : Ui.PanelA(0.88f), f ? Ui.Gold : Ui.GoldDim);
+                dia.SetColors(f ? Ui.Mix(acc, Ui.Panel, 0.34f) : Ui.PanelA(0.88f), f ? onEdge : offEdge);
                 rt.localScale = Vector3.one * (f ? 1.07f : 1f);
             });
         }
@@ -83,65 +84,97 @@ namespace Kage
         /// <summary>JS wKeys: key cap and label pairs.</summary>
         public static void Keys(Transform p, float x, float y, params string[][] keys)
         {
+            Keys(p, x, y, Ui.Gold, Ui.Muted, Ui.GoldDim, keys);
+        }
+
+        /// <summary>JS wKeys with custom cap, label and border colours (e.g. light text over Act III's ground).</summary>
+        public static void Keys(Transform p, float x, float y, Color capColor, Color labelColor, Color borderColor, params string[][] keys)
+        {
             var rt = Ui.Node(p, "Keys", x, y, 740, 48);
             float cx = 0f;
             foreach (var k in keys)
             {
-                var cap = Ui.Label(rt, k[0], UiFont.Cond, 13, Ui.Gold, 0, 0, 200, 26, TextAnchor.MiddleLeft, 1.56f);
+                var cap = Ui.Label(rt, k[0], UiFont.Cond, 13, capColor, 0, 0, 200, 26, TextAnchor.MiddleLeft, 1.56f);
                 float kw = Width(cap, 1.56f) + 18f;
                 cap.rectTransform.anchoredPosition = new Vector2(cx + 9f, -11f);
                 Ui.Box(rt, cx, 11, kw, 26, Ui.PanelA(0.88f)).transform.SetAsFirstSibling();
-                Ui.Box(rt, cx, 35, kw, 2, Ui.A(Ui.GoldDim, 0.65f));
-                Ui.Frame(rt, cx, 11, kw, 26, 1, Ui.A(Ui.GoldDim, 0.85f));
-                var lb = Ui.Label(rt, k[1], UiFont.Title, 14, Ui.Muted, cx + kw + 9f, 11, 200, 26, TextAnchor.MiddleLeft);
+                Ui.Box(rt, cx, 35, kw, 2, Ui.A(borderColor, 0.65f));
+                Ui.Frame(rt, cx, 11, kw, 26, 1, Ui.A(borderColor, 0.85f));
+                var lb = Ui.Label(rt, k[1], UiFont.Title, 14, labelColor, cx + kw + 9f, 11, 200, 26, TextAnchor.MiddleLeft);
                 cx += kw + 9f + Width(lb) + 18f;
             }
         }
 
-        // ---------------- primary battle button (clean chamfered crimson plate) ----------------
+        // ---------------- primary battle button (clean chamfered plate) ----------------
+
+        public enum BrushTheme { Crimson, Gold, Waiting }
 
         /// <summary>
-        /// The crimson battle button (Fight): kanji and a tracked label on a crisp chamfered lacquer plate. Locked shows it muted.
+        /// The battle button (Fight): kanji and a tracked label on a crisp chamfered plate. Locked shows it muted;
+        /// <see cref="BrushTheme.Gold"/> wears Act III's burnished yellow and <see cref="BrushTheme.Waiting"/> is a dignified non-interactive Coming soon plate.
         /// <paramref name="kanji"/> may be empty.
         /// </summary>
         public static NavItem Brush(Transform p, NavGroup nav, string key, float x, float y, float w, float h, string kanji, string label,
-            int labelSize, int kanjiSize, float tracking, bool locked, Action onSubmit)
+            int labelSize, int kanjiSize, float tracking, bool locked, Action onSubmit, BrushTheme theme = BrushTheme.Crimson)
         {
             var rt = Ui.Node(p, "Brush_" + key, x, y, w, h);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = new Vector2(x + w * 0.5f, -(y + h * 0.5f));
             float bevel = Mathf.Min(11f, h * 0.18f);
             var plate = Ui.Chamfer(0, 0, w, h, bevel);
+            bool gold = theme == BrushTheme.Gold, waiting = theme == BrushTheme.Waiting;
+            Color d0 = gold ? Ui.Hex("#c8a344") : Ui.Hex("#8e2224");
+            Color d1 = gold ? Ui.Hex("#e8c766") : Ui.Acc;
+            Color d2 = gold ? Ui.Hex("#ba9438") : Ui.Hex("#7d1c1f");
+            Color h0 = gold ? Ui.Hex("#e0bc58") : Ui.Acc;
+            Color h1 = gold ? Ui.Hex("#fff1c2") : Ui.Hot;
+            Color h2 = gold ? Ui.Hex("#d2ae4f") : Ui.Acc;
+            Color l0 = waiting ? Ui.Hex("#4a3a14") : gold ? Ui.Hex("#362b12") : Ui.Hex("#26211e");
+            Color l1 = waiting ? Ui.Hex("#5c481b") : gold ? Ui.Hex("#3e3114") : Ui.Hex("#322c27");
+            Color l2 = waiting ? Ui.Hex("#4a3a14") : gold ? Ui.Hex("#2e240e") : Ui.Hex("#221d1a");
             var shape = Ui.Shape(rt, 0, 0, w, h, plate,
-                locked ? Ui.Hex("#26211e") : Ui.Hex("#8e2224"),
-                locked ? Ui.Hex("#322c27") : Ui.Acc,
-                locked ? Ui.Hex("#221d1a") : Ui.Hex("#7d1c1f"), true, "Stroke");
+                locked ? l0 : d0, locked ? l1 : d1, locked ? l2 : d2, true, "Stroke");
             // Crisp beveled metallic rim and subtle top inner specular hairline (zero blurry glow or torn notches)
-            var rim = Ui.Stroke(rt, 0, 0, w, h, plate, 1.5f, locked ? Ui.Hair : Ui.A(Ui.Gold, 0.72f), -1.5f, "Rim");
-            if (!locked)
+            Color rimRest = waiting ? Ui.A(Ui.Hex("#e8c766"), 0.78f)
+                : locked ? (gold ? Ui.A(Ui.Hex("#e8c766"), 0.35f) : Ui.Hair)
+                : gold ? Ui.A(Ui.Hex("#fffbea"), 0.85f) : Ui.A(Ui.Gold, 0.72f);
+            Color rimHot = gold ? Ui.Hex("#fffbea") : Ui.Hex("#f5d996");
+            Color ringCol = gold ? Ui.Hex("#fff1c2") : Ui.Gold;
+            var rim = Ui.Stroke(rt, 0, 0, w, h, plate, 1.5f, rimRest, -1.5f, "Rim");
+            if (!locked || waiting)
             {
-                Ui.Box(rt, bevel + 4f, 2f, w - (bevel + 4f) * 2f, 1f, Ui.A(Ui.Bone, 0.24f), "TopEdge");
+                Color topEdge = waiting ? Ui.A(Ui.Hex("#fff1c2"), 0.18f) : gold ? Ui.A(Ui.Hex("#fffbea"), 0.36f) : Ui.A(Ui.Bone, 0.24f);
+                Ui.Box(rt, bevel + 4f, 2f, w - (bevel + 4f) * 2f, 1f, topEdge, "TopEdge");
                 if (w >= 260f)
                 {
-                    Ui.Diamond(rt, 22f, h * 0.5f, 6f, Ui.A(Ui.Gold, 0.7f), Ui.A(Ui.Gold, 0.7f), 0f);
-                    Ui.Diamond(rt, w - 22f, h * 0.5f, 6f, Ui.A(Ui.Gold, 0.7f), Ui.A(Ui.Gold, 0.7f), 0f);
+                    Color gem = waiting ? Ui.A(Ui.Hex("#e8c766"), 0.72f) : gold ? Ui.A(ActLook.SkyInk, 0.55f) : Ui.A(Ui.Gold, 0.7f);
+                    Ui.Diamond(rt, 22f, h * 0.5f, 6f, gem, gem, 0f);
+                    Ui.Diamond(rt, w - 22f, h * 0.5f, 6f, gem, gem, 0f);
                 }
             }
             var focusRing = Ui.Ring(rt, w, h, plate, 2.5f, 2f);
-            Color text = locked ? Ui.Muted : Ui.Bone;
+            Color text = waiting ? Ui.Hex("#fff1c2")
+                : locked ? (gold ? Ui.A(Ui.Hex("#fff1c2"), 0.72f) : Ui.Muted)
+                : gold ? ActLook.SkyInk : Ui.Bone;
             var lb = Ui.Label(rt, label, UiFont.Title, labelSize, text, 0, 0, w, h, TextAnchor.MiddleCenter, tracking);
-            var lbSh = lb.gameObject.AddComponent<Shadow>();
-            lbSh.effectColor = new Color(0f, 0f, 0f, 0.65f);
-            lbSh.effectDistance = new Vector2(0f, -1.5f);
+            if (!(gold && !locked))
+            {
+                var lbSh = lb.gameObject.AddComponent<Shadow>();
+                lbSh.effectColor = new Color(0f, 0f, 0f, 0.65f);
+                lbSh.effectDistance = new Vector2(0f, -1.5f);
+            }
             float lw = Width(lb, tracking);
             float kw = 0f;
             Text kj = null;
             if (!string.IsNullOrEmpty(kanji))
             {
                 kj = Ui.Label(rt, kanji, UiFont.Brush, kanjiSize, text, 0, 0, kanjiSize + 8, h, TextAnchor.MiddleCenter);
-                var kjSh = kj.gameObject.AddComponent<Shadow>();
-                kjSh.effectColor = new Color(0f, 0f, 0f, 0.65f);
-                kjSh.effectDistance = new Vector2(0f, -1.5f);
+                if (!(gold && !locked))
+                {
+                    var kjSh = kj.gameObject.AddComponent<Shadow>();
+                    kjSh.effectColor = new Color(0f, 0f, 0f, 0.65f);
+                    kjSh.effectDistance = new Vector2(0f, -1.5f);
+                }
                 kw = kanjiSize + 8;
             }
             float gap = 14f;
@@ -152,17 +185,15 @@ namespace Kage
             lb.rectTransform.sizeDelta = new Vector2(lw + 40, h);
             lb.alignment = TextAnchor.MiddleLeft;
             var sheen = ButtonSheen.Add(rt, w, h);
-            Color d0 = Ui.Hex("#8e2224"), d1 = Ui.Acc, d2 = Ui.Hex("#7d1c1f");
-            Color h0 = Ui.Acc, h1 = Ui.Hot, h2 = Ui.Acc;
             var tween = UiFocusTween.On(rt, 0.14f, v =>
             {
                 if (locked) return;
                 rt.localScale = Vector3.one * (1f + 0.025f * v);
                 shape.SetColors(Color.Lerp(d0, h0, v), Color.Lerp(d1, h1, v), Color.Lerp(d2, h2, v));
-                rim.color = Color.Lerp(Ui.A(Ui.Gold, 0.72f), Ui.Hex("#f5d996"), v);
-                focusRing.color = Ui.A(Ui.Gold, 0.92f * v);
+                rim.color = Color.Lerp(rimRest, rimHot, v);
+                focusRing.color = Ui.A(ringCol, 0.92f * v);
             });
-            var brushItem = Make(rt, nav, key, () => { sheen.Play(0.32f); onSubmit(); }, f =>
+            var brushItem = Make(rt, nav, key, () => { sheen.Play(0.32f); onSubmit?.Invoke(); }, f =>
             {
                 tween.Set(f && !locked);
                 if (f && !locked) sheen.Play(0.45f);
@@ -303,10 +334,11 @@ namespace Kage
             return w;
         }
 
-        /// <summary>JS .w-pips: three thin bars, <paramref name="lit"/> of them red.</summary>
-        public static void Pips(Transform p, float x, float y, int lit, float gap = 5f)
+        /// <summary>JS .w-pips: three thin bars, <paramref name="lit"/> of them accented (red by default).</summary>
+        public static void Pips(Transform p, float x, float y, int lit, float gap = 5f, Color? litColor = null)
         {
-            for (int i = 0; i < 3; i++) Ui.Box(p, x + i * (22 + gap), y, 22, 4, i < lit ? Ui.Acc : Ui.Hair, "Pip");
+            Color on = litColor ?? Ui.Acc;
+            for (int i = 0; i < 3; i++) Ui.Box(p, x + i * (22 + gap), y, 22, 4, i < lit ? on : Ui.Hair, "Pip");
         }
 
         /// <summary>JS .w-sec: a section title with a red diamond.</summary>

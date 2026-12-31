@@ -39,6 +39,15 @@ namespace Kage
         // Act II follows the owner's reference sheet (2026-12-06): a slimmer rail and map, the keys a little lower
         ActLook look;
         bool actTwo => look == ActLook.Sakura;
+        bool fortress => look == ActLook.Fortress;
+        Color CardAccent => fortress ? look.Accent : Ui.Acc;
+        Color CardHot => fortress ? look.Accent : Ui.Hot;
+        Color CardGold => fortress ? look.Banner : Ui.Gold;
+        Color CardEdge => fortress ? look.Accent : Ui.Gold;
+        Color CardDim => fortress ? Ui.A(look.Accent, 0.72f) : Ui.GoldDim;
+        Color CardInk => fortress ? look.Moon : Ui.Bone;
+        Color CardSub => fortress ? Ui.Hex("#d6c79c") : Ui.Muted;
+        UiParts.BrushTheme CardButtonTheme => fortress ? UiParts.BrushTheme.Gold : UiParts.BrushTheme.Crimson;
         float RailX { get { return actTwo ? 32f : 40f; } }
         float RailY { get { return actTwo ? 125f : 124f; } }
         float RailW { get { return actTwo ? 332f : 340f; } }
@@ -222,19 +231,29 @@ namespace Kage
             if (actTwo) ActTwoTopBar(view, save, cleared);
             else
             {
-                UiParts.Back(Root, Nav, () => C.Back(), 40, 19);
-                Ui.Label(Root, "CAMPAIGN", UiFont.Title, 14, look.Banner, 118, 18, 400, 20, TextAnchor.MiddleLeft, 4.76f);
-                Ui.Label(Root, "The Last Betrayal", UiFont.Title, 34, Ui.Bone, 118, 38, 600, 42, TextAnchor.MiddleLeft);
+                UiParts.Back(Root, Nav, () => C.Back(), 40, 19, fortress ? look.Accent : (Color?)null, fortress ? look.Banner : (Color?)null);
+                Color topInk = fortress ? ActLook.SkyInk : Ui.Bone;
+                Color topBanner = fortress ? ActLook.SkyInk : look.Banner;
+                Ui.Label(Root, "CAMPAIGN", UiFont.Title, 14, topBanner, 118, 18, 400, 20, TextAnchor.MiddleLeft, 4.76f);
+                Ui.Label(Root, "The Last Betrayal", UiFont.Title, 34, topInk, 118, 38, 600, 42, TextAnchor.MiddleLeft);
                 float pipsW = view.Chapters.Length * 14 + (view.Chapters.Length - 1) * 8 + 14 + 70;
                 float px = 800 - pipsW / 2;
                 for (int i = 0; i < view.Chapters.Length; i++)
                 {
                     var c = view.Chapters[i];
                     float cx = px + 7 + i * 22;
-                    if (c.State == ChapterState.Cleared) Ui.Diamond(Root, cx, 48, 14, look.Accent, look.Accent, 0);
-                    else Ui.Diamond(Root, cx, 48, 14, Color.clear, c.Selected ? look.Banner : Ui.GoldDim, 1.5f);
+                    if (c.State == ChapterState.Cleared)
+                    {
+                        Color pip = fortress ? ActLook.SkyInk : look.Accent;
+                        Ui.Diamond(Root, cx, 48, 14, pip, pip, 0);
+                    }
+                    else
+                    {
+                        Color edge = fortress ? (c.Selected ? ActLook.SkyInk : Ui.A(ActLook.SkyInk, 0.52f)) : (c.Selected ? look.Banner : Ui.GoldDim);
+                        Ui.Diamond(Root, cx, 48, 14, Color.clear, edge, fortress && c.Selected ? 2f : 1.5f);
+                    }
                 }
-                Ui.Label(Root, cleared + " / " + view.Chapters.Length, UiFont.Title, 18, Ui.Bone, px + view.Chapters.Length * 22 + 14, 32, 100, 32, TextAnchor.MiddleLeft);
+                Ui.Label(Root, cleared + " / " + view.Chapters.Length, UiFont.Title, 18, topInk, px + view.Chapters.Length * 22 + 14, 32, 100, 32, TextAnchor.MiddleLeft);
                 UiParts.Pills(Root, save, 1560f);
             }
 
@@ -255,7 +274,11 @@ namespace Kage
 
         void Keys(CampaignView view)
         {
-            UiParts.Keys(keysHolder, actTwo ? 28 : 40, actTwo ? 835 : 812, new[] { "ENTER", CardShown && view.Card.CanStart ? view.Card.Action : "Select" }, new[] { "ESC", "Back" }, new[] { "Q / E", "Chapter" });
+            var primary = new[] { "ENTER", CardShown && view.Card.CanStart ? view.Card.Action : "Select" };
+            var back = new[] { "ESC", "Back" };
+            var chapter = new[] { "Q / E", "Chapter" };
+            if (fortress) UiParts.Keys(keysHolder, 40, 812, look.Banner, look.Moon, look.Accent, primary, back, chapter);
+            else UiParts.Keys(keysHolder, actTwo ? 28 : 40, actTwo ? 835 : 812, primary, back, chapter);
         }
 
         /// <summary>The card of the selected stage, once its tile was clicked. It rises in when it is another stage's than the last one shown.</summary>
@@ -290,10 +313,9 @@ namespace Kage
                 bool day = palette == ActLook.Fortress;
                 float y = day ? 360 : 180;
                 Ui.Grad(p, 0, 0, 1600, 900, palette.SkyTop, palette.SkyLow, false, palette.SkyMid);
-                Ui.Glow(p, 1320, y, 420, Ui.A(palette.Accent, 0.35f), 1.2f);
+                Ui.Glow(p, 1320, y, 420, Ui.A(day ? palette.Moon : palette.Accent, day ? 0.45f : 0.35f), 1.2f);
                 Ui.Disc(p, 1320, y, 130, palette.Moon);
-                Ui.Ground2(p, BackdropGround, 900, palette.Ground);
-                if (day) Ui.Grad(p, 0, 0, 1600, 135, Ui.PanelA(.84f), Ui.PanelA(0f), false, Ui.PanelA(.65f));
+                Ui.Ground2(p, BackdropGround, 900, day ? palette.GroundLight : palette.Ground, palette.Ground);
             }
             if (palette.PetalLight.a > 0f) Petals(p, "Petals", 30, 14f, 10f, palette);
         }
@@ -366,6 +388,23 @@ namespace Kage
                     Ui.Frame(rt, 0, 0, w, h, 1, Ui.A(Ui.Hex("#e8c8cc"), 0.42f));
                 }
             }
+            else if (fortress)
+            {
+                // warm dark-ochre plates on the light yellow sky; the open chapter glows pale gold
+                if (c.Selected)
+                {
+                    Ui.Frame(rt, -5, -5, w + 10, h + 10, 3, Ui.A(look.Accent, 0.16f));
+                    Ui.Frame(rt, -2.5f, -2.5f, w + 5, h + 5, 2.5f, Ui.A(look.Banner, 0.28f));
+                    Ui.Grad(rt, 0, 0, w, h, Ui.Hex("#5e4a1c"), Ui.Hex("#3d2f10"), true);
+                    Ui.Box(rt, 0, 0, 3.5f, h, look.Banner);
+                    Ui.Frame(rt, 0, 0, w, h, 1.5f, look.Banner);
+                }
+                else
+                {
+                    Ui.Box(rt, 0, 0, w, h, Ui.A(Ui.Hex("#3b2e10"), 0.92f));
+                    Ui.Frame(rt, 0, 0, w, h, 1, Ui.A(look.Accent, 0.50f));
+                }
+            }
             else
             {
                 Ui.Box(rt, 0, 0, w, h, Ui.PanelA(0.82f));
@@ -377,13 +416,13 @@ namespace Kage
                 }
                 else Ui.Frame(rt, 0, 0, w, h, 1, Ui.A(Ui.GoldDim, 0.45f));
             }
-            float a = locked ? 0.5f : 1f;
+            float a = locked ? (fortress ? 0.65f : 0.5f) : 1f;
             float ty = actTwo ? 2f : 0f;
             Ui.Label(rt, c.Name.ToUpperInvariant(), UiFont.Title, 12, Ui.A(look.Banner, a), 20, 16 + ty, 240, 16, TextAnchor.MiddleLeft, 3.6f);
-            Ui.Label(rt, c.Title, UiFont.Mincho, 20, Ui.A(Ui.Bone, a), 20, 36 + ty, 250, 30, TextAnchor.MiddleLeft);
-            if (locked) LockIcon(rt, w - 24, h / 2, Ui.Muted);
-            else if (c.State == ChapterState.Cleared) Ui.Label(rt, "CLEARED", UiFont.Title, 12, look == ActLook.Fortress ? look.Accent : Ui.Hot, w - 140, 16 + ty, 120, 16, TextAnchor.MiddleRight, 2.4f);      // level with the act's name: the title may be as long as the row
-            else Ui.Label(rt, c.Done + " / " + c.Total, UiFont.Title, 16, c.Selected || actTwo ? Ui.Bone : Ui.Muted, w - 140, 0, 120, h, TextAnchor.MiddleRight);
+            Ui.Label(rt, c.Title, UiFont.Mincho, 20, Ui.A(fortress ? look.Moon : Ui.Bone, a), 20, 36 + ty, 250, 30, TextAnchor.MiddleLeft);
+            if (locked) LockIcon(rt, w - 24, h / 2, fortress ? Ui.A(look.Edge, 0.72f) : Ui.Muted);
+            else if (c.State == ChapterState.Cleared) Ui.Label(rt, "CLEARED", UiFont.Title, 12, fortress ? look.Accent : Ui.Hot, w - 140, 16 + ty, 120, 16, TextAnchor.MiddleRight, 2.4f);      // level with the act's name: the title may be as long as the row
+            else Ui.Label(rt, c.Done + " / " + c.Total, UiFont.Title, 16, fortress ? (c.Selected ? look.Moon : Ui.A(look.Edge, 0.82f)) : (c.Selected || actTwo ? Ui.Bone : Ui.Muted), w - 140, 0, 120, h, TextAnchor.MiddleRight);
             var ring = Ui.Box(rt, 0, 0, w, h, Color.clear);
             string id = c.Id;
             var slide = UiFocusTween.On(rt, .18f, v =>
@@ -414,8 +453,8 @@ namespace Kage
             var map = Ui.Node(Root, "Map", MapX, MapY, mw, mh);
             if (enterMap) UiFx.In(map, UiAnims.WFade(.5f));
             if (actTwo) SakuraArt.MapBack(map, mw, mh);
-            else if (look == ActLook.Fortress)
-                Ui.Grad(map, 0, 0, mw, mh, Ui.Mix(look.Ground, Ui.Panel, .82f), Ui.Panel, false, Ui.Mix(look.Ground, Ui.Panel, .54f));
+            else if (fortress)
+                Ui.Grad(map, 0, 0, mw, mh, Ui.Hex("#58451a"), Ui.Hex("#403211"), false, look.Ground);
             else
             {
                 Color dusk = look.Accent, moon = look.Edge;
@@ -442,7 +481,7 @@ namespace Kage
 
             // title block
             Ui.Label(map, (view.Chapter.Name + " · " + view.Chapter.Place).ToUpperInvariant(), UiFont.Title, 14, look.Banner, actTwo ? 35 : 36, 30, 620, 20, TextAnchor.MiddleLeft, 4.2f);
-            Ui.Label(map, view.Chapter.Title, UiFont.Mincho, 46, Ui.Bone, actTwo ? 35 : 36, 52, 620, 56, TextAnchor.MiddleLeft);
+            Ui.Label(map, view.Chapter.Title, UiFont.Mincho, 46, fortress ? look.Moon : Ui.Bone, actTwo ? 35 : 36, 52, 620, 56, TextAnchor.MiddleLeft);
             float frac = view.Chapter.Total == 0 ? 0 : view.Chapter.Done / (float)view.Chapter.Total;
             if (actTwo)
             {
@@ -455,12 +494,12 @@ namespace Kage
             }
             else
             {
-                Ui.Box(map, 36, 124, 420, 4, new Color(0.925f, 0.898f, 0.827f, 0.16f));
-                if (frac > 0f) Ui.Grad(map, 36, 124, 420 * frac, 4, look == ActLook.Fortress ? look.Accent : Ui.Hex("#e2b56a"), look.Banner, true);
-                Ui.Label(map, view.Chapter.Done + " / " + view.Chapter.Total, UiFont.Title, 16, Ui.Bone, 470, 114, 80, 24, TextAnchor.MiddleLeft);
+                Ui.Box(map, 36, 124, 420, 4, fortress ? Ui.A(look.Edge, 0.22f) : new Color(0.925f, 0.898f, 0.827f, 0.16f));
+                if (frac > 0f) Ui.Grad(map, 36, 124, 420 * frac, 4, fortress ? look.Accent : Ui.Hex("#e2b56a"), look.Banner, true);
+                Ui.Label(map, view.Chapter.Done + " / " + view.Chapter.Total, UiFont.Title, 16, fortress ? look.Moon : Ui.Bone, 470, 114, 80, 24, TextAnchor.MiddleLeft);
                 Ui.Box(map, 0, 0, mw, 2, look.Banner);
-                Ui.Frame(map, 0, 0, mw, mh, 1.5f, Ui.A(Ui.GoldDim, 0.85f));
-                Ui.Frame(map, 4, 4, mw - 8, mh - 8, 1f, Ui.A(Ui.Bone, 0.05f));
+                Ui.Frame(map, 0, 0, mw, mh, 1.5f, fortress ? Ui.A(look.Accent, 0.90f) : Ui.A(Ui.GoldDim, 0.85f));
+                Ui.Frame(map, 4, 4, mw - 8, mh - 8, 1f, fortress ? Ui.A(look.Edge, 0.14f) : Ui.A(Ui.Bone, 0.05f));
             }
 
             // layout of the nodes
@@ -488,8 +527,9 @@ namespace Kage
                 if (pos == FortressSlots)
                 {
                     bool pair = view.Stages[i].Big && view.Stages[i + 1].Big;
-                    road = ok ? look.Accent : Ui.A(look.Edge, pair ? .8f : .48f);
-                    if (pair) { width += 1f; dash = 5f; }
+                    bool intoFortressBoss = view.Stages[i + 1].Kind == StageKind.Boss;
+                    road = ok ? look.Accent : Ui.A(look.Edge, pair || intoFortressBoss ? .82f : .52f);
+                    if (pair || intoFortressBoss) { width += 1f; dash = 5f; }
                 }
                 var line = Ui.Line(map, path.ToArray(), width, road, ok ? 0f : dash, dash);
                 line.rectTransform.sizeDelta = new Vector2(mw, mh);
@@ -513,6 +553,7 @@ namespace Kage
         }
 
         // Fixed name and type boxes keep every turn clear even when the frontier moves or a card opens.
+        // Takashi (boss, index 13) sits in (478, 580, 156, 148), centre (556, 630), as a large waiting boss diamond.
         void FortressNode(Transform map, StageView st, Vector2 p, int index)
         {
             bool boss = st.Kind == StageKind.Boss, checkpoint = st.Kind == StageKind.Stretch;
@@ -523,13 +564,18 @@ namespace Kage
             var rt = Ui.Node(map, "Node_" + st.Id, p.x - cx, p.y - cy, w, half + offset + block);
 
             bool done = st.State == StageState.Cleared, locked = st.State == StageState.Locked;
-            Color fill = done ? look.Accent : checkpoint ? Ui.InkOnGold : look.Ground;
-            Color edge = st.IsNext || !checkpoint ? look.Accent : Ui.A(look.Edge, locked ? .62f : 1f);
-            float ds = boss ? 52 : st.IsNext ? 46 : checkpoint ? 44 : 34;
+            Color fill = boss ? Ui.Hex("#5c481b") : done ? look.Accent : checkpoint ? ActLook.SkyInk : look.Ground;
+            Color edge = boss ? look.Edge : st.IsNext ? look.Banner : !checkpoint ? look.Accent : Ui.A(look.Edge, locked ? .62f : 1f);
+            float ds = boss ? 56 : st.IsNext ? 46 : checkpoint ? 44 : 34;
+            if (boss)
+            {
+                Ui.Glow(rt, cx, cy, 46, Ui.A(look.Accent, 0.30f), 1.6f);
+                Ui.Diamond(rt, cx, cy, ds * 1.16f, Color.clear, Ui.A(look.Edge, 0.65f), 1.5f, true);
+            }
             if (st.IsNext) UiFx.Loop(Ui.Diamond(rt, cx, cy, 42, Color.clear, Ui.A(look.Accent, .42f), 1, true).transform, UiAnims.CpHalo());
-            var diamond = Ui.Diamond(rt, cx, cy, ds, fill, edge, st.IsNext ? 2 : 1.5f, true);
-            var chosen = Ui.Diamond(rt, cx, cy, ds * 1.32f, Color.clear, look.Edge, 1.5f, true);
-            Ui.Label(rt, st.Glyph, checkpoint ? UiFont.Title : UiFont.Mincho, boss ? 28 : 20, done ? Ui.InkOnGold : look.Edge,
+            var diamond = Ui.Diamond(rt, cx, cy, ds, fill, edge, boss || st.IsNext ? 2 : 1.5f, true);
+            var chosen = Ui.Diamond(rt, cx, cy, ds * (boss ? 1.28f : 1.32f), Color.clear, look.Banner, 1.5f, true);
+            Ui.Label(rt, st.Glyph, checkpoint ? UiFont.Title : UiFont.Mincho, boss ? 30 : 20, done ? ActLook.SkyInk : look.Moon,
                 cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
 
             float y = above ? 0 : cy + offset;
@@ -538,7 +584,7 @@ namespace Kage
             int split = checkpoint && builtChapter == "act3" ? st.Label.LastIndexOf(' ') : -1;
             string title = split > 0 ? st.Label.Remove(split, 1).Insert(split, "\n") : st.Label;
             var label = Ui.Label(rt, title, UiFont.Title, checkpoint ? 15 : 17, name, 0, y, w, nh, TextAnchor.MiddleCenter, 0, false, .9f);
-            Ui.Label(rt, st.TypeLine.ToUpperInvariant(), UiFont.Cond, 13, st.IsNext || boss ? look.Accent : Ui.A(look.Edge, .72f),
+            Ui.Label(rt, st.TypeLine.ToUpperInvariant(), UiFont.Cond, 13, st.IsNext || boss ? look.Accent : Ui.A(look.Edge, .78f),
                 0, y + nh, w, 18, TextAnchor.MiddleCenter, 1.6f);
             BindNode(rt, st, index, diamond.rectTransform, on =>
             {
@@ -710,9 +756,9 @@ namespace Kage
             Ui.Box(rt, 0, 0, w, cardH, Ui.PanelA(0.985f));      // nearly solid: the backdrop's sun showed through behind the text
 
             // texts first, to know the height of the body
-            var eye = Ui.Label(rt, card.KindLine.ToUpperInvariant(), UiFont.Title, 14, Ui.Gold, 28, 0, 390, 20, TextAnchor.MiddleLeft, 4.2f);
-            var ttl = Ui.Label(rt, card.Title, UiFont.Mincho, 34, Ui.Bone, 28, 0, 390, 40, TextAnchor.UpperLeft, 0, true, 0.95f);
-            var desc = Ui.Label(rt, card.Description, UiFont.Body, 15, Ui.Muted, 28, 0, 384, 80, TextAnchor.UpperLeft, 0, true, 1.5f);
+            var eye = Ui.Label(rt, card.KindLine.ToUpperInvariant(), UiFont.Title, 14, CardGold, 28, 0, 390, 20, TextAnchor.MiddleLeft, 4.2f);
+            var ttl = Ui.Label(rt, card.Title, UiFont.Mincho, 34, CardInk, 28, 0, 390, 40, TextAnchor.UpperLeft, 0, true, 0.95f);
+            var desc = Ui.Label(rt, card.Description, UiFont.Body, 15, CardSub, 28, 0, 384, 80, TextAnchor.UpperLeft, 0, true, 1.5f);
             float ttlH = Mathf.Max(40f, ttl.preferredHeight);
             float descH = desc.preferredHeight;
             float bodyH = 8 + 20 + 14 + ttlH + 14 + descH + 14 + 28 + 4 + (card.Cleared ? 32 : 0) + 8 + 66 + 28;
@@ -723,24 +769,13 @@ namespace Kage
             desc.rectTransform.anchoredPosition = new Vector2(28, -cy); desc.rectTransform.sizeDelta = new Vector2(384, descH); cy += descH + 14;
 
             // threat and reward
-            UiParts.Pips(rt, 28, cy + 12, card.Threat, 10f);
-            Ui.Label(rt, card.ThreatLabel.ToUpperInvariant(), UiFont.Title, 14, Ui.Bone, 28 + 3 * 22 + 2 * 10 + 14, cy, 140, 28, TextAnchor.MiddleLeft, 2.8f);
-            float rx = 412;
-            if (card.Gems > 0)
-            {
-                var g = Ui.Label(rt, "+" + card.Gems, UiFont.Title, 18, Ui.Gold, rx - 80, cy, 80, 28, TextAnchor.MiddleRight);
-                float gw = UiParts.Width(g);
-                Ui.Diamond(rt, rx - gw - 13, cy + 14, 11, Ui.Ruby, Ui.Ruby, 0);
-                rx = rx - gw - 13 - 22;
-            }
-            var coins = Ui.Label(rt, "+" + card.Coins, UiFont.Title, 18, Ui.Gold, rx - 100, cy, 100, 28, TextAnchor.MiddleRight);
-            float cw = UiParts.Width(coins);
-            Ui.Disc(rt, rx - cw - 15, cy + 14, 9, Ui.Gold);
-            Ui.Disc(rt, rx - cw - 15, cy + 14, 5, Ui.Mix(Ui.Gold, Ui.Panel, 0.45f));
+            UiParts.Pips(rt, 28, cy + 12, card.Threat, 10f, fortress ? look.Accent : (Color?)null);
+            Ui.Label(rt, card.ThreatLabel.ToUpperInvariant(), UiFont.Title, 14, CardInk, 28 + 3 * 22 + 2 * 10 + 14, cy, 140, 28, TextAnchor.MiddleLeft, 2.8f);
+            Pay(rt, card, 412, cy);
             cy += 28 + 4;
             if (card.Cleared)
             {
-                Ui.Label(rt, "CLEARED · REPLAY ANY TIME", UiFont.Cond, 13, Ui.Hot, 28, cy, 380, 24, TextAnchor.MiddleLeft, 2.4f);
+                Ui.Label(rt, "CLEARED · REPLAY ANY TIME", UiFont.Cond, 13, CardHot, 28, cy, 380, 24, TextAnchor.MiddleLeft, 2.4f);
                 cy += 32;
             }
             cy += 8;
@@ -748,11 +783,11 @@ namespace Kage
             // the strip above the body: the stage's own location, as the stage draws it (a sunset over the bridge for a stage with none)
             if (Screenplay.TryLocationOf(card.StageId, out var location)) PlaceStrip(rt, card.StageId, location, w, top);
             else Strip(rt, w, top);
-            Ui.Box(rt, 0, 0, w, 2, Ui.Gold);
-            Ui.Frame(rt, 0, 0, w, cardH, 1.5f, Ui.Gold);
+            Ui.Box(rt, 0, 0, w, 2, CardGold);
+            Ui.Frame(rt, 0, 0, w, cardH, 1.5f, CardEdge);
 
             // the Fight button
-            var brush = UiParts.Brush(rt, Nav, "fight", 28, cy, 384, 66, card.CanStart ? "戦" : "", card.Action.ToUpperInvariant(), 26, 28, 8.84f, !card.CanStart, () => C.BeginLoadout());
+            var brush = UiParts.Brush(rt, Nav, "fight", 28, cy, 384, 66, card.CanStart ? "戦" : "", card.Action.ToUpperInvariant(), 26, 28, 8.84f, !card.CanStart, () => C.BeginLoadout(), CardButtonTheme);
             // a stage card is a button too (keyboard users reach the Fight button by moving right from the map)
 
             if (withBoss)
@@ -798,8 +833,8 @@ namespace Kage
         // ---------------- coming soon boss record (SAN-161) ----------------
 
         /// <summary>
-        /// An Act boss preview slot ("Coming soon", e.g. Akari in Act II): her painted art framed like a scroll record with her kanji,
-        /// name and title, followed by a disabled "Coming soon" plate where the Fight button would be.
+        /// An Act boss preview slot ("Coming soon", e.g. Takashi in Act III): either a painted art record when the chapter supplies one,
+        /// or a calm ceremonial boss emblem with his kanji, name and title, followed by a non-interactive "Coming soon" plate where the Fight button would be.
         /// </summary>
         void ComingSoonBossCardPanel(CampaignView view)
         {
@@ -807,35 +842,47 @@ namespace Kage
             var rt = Ui.Node(cardColumn, "StageCard", CardX, CardY, CardW, CardH);
             if (enterCard) UiFx.In(rt, UiAnims.WRise(.45f));
             Ui.Box(rt, 0, 0, CardW, CardH, Ui.PanelA(0.985f));
-            Ui.Grad(rt, 0, 0, CardW, CardH, Ui.A(Ui.Acc, 0.10f), Ui.A(Ui.Acc, 0f));
+            Ui.Grad(rt, 0, 0, CardW, CardH, Ui.A(CardAccent, fortress ? 0.14f : 0.10f), Ui.A(CardAccent, 0f));
 
             const float tx = 28, tw = CardW - 56;
-            var eye = Ui.Label(rt, card.KindLine.ToUpperInvariant(), UiFont.Title, 13, Ui.Gold, tx, 0, tw, 18, TextAnchor.MiddleLeft, 4.2f);
-            var desc = Ui.Label(rt, card.Description, UiFont.Mincho, 18, Ui.A(Ui.Bone, 0.86f), tx, 0, tw, 48, TextAnchor.UpperLeft, 0, true, 1.25f);
+            var eye = Ui.Label(rt, card.KindLine.ToUpperInvariant(), UiFont.Title, 13, CardGold, tx, 0, tw, 18, TextAnchor.MiddleLeft, 4.2f);
+            var desc = Ui.Label(rt, card.Description, UiFont.Mincho, 18, Ui.A(CardInk, fortress ? 0.90f : 0.86f), tx, 0, tw, 48, TextAnchor.UpperLeft, 0, true, 1.25f);
             float descH = desc.preferredHeight;
             float bodyH = 20 + 18 + 10 + descH + 18 + 28 + 20 + 66 + 26;
             float ph = Mathf.Max(320f, CardH - PortPad - bodyH);
             float pw = CardW - PortPad * 2;
 
             var port = Ui.Node(rt, "BossPortrait", PortPad, PortPad, pw, ph);
-            Ui.Box(port, 0, 0, pw, ph, Ui.Sky3);
-            if (!string.IsNullOrEmpty(card.BossCardArt) && Ui.Tex(card.BossCardArt) != null)
+            bool painted = !string.IsNullOrEmpty(card.BossCardArt) && Ui.Tex(card.BossCardArt) != null;
+            if (painted)
             {
+                Ui.Box(port, 0, 0, pw, ph, Ui.Sky3);
                 var pic = Ui.Pic(port, card.BossCardArt, 0, 0, pw, ph);
                 Ui.CoverUv(pic, pw, ph, 0.5f, 1f);
+                if (!string.IsNullOrEmpty(card.Kanji))
+                    Ui.Label(port, card.Kanji, UiFont.Kanji, 64, Ui.A(Ui.Bone, 0.24f), 16, 42, 96, 96, TextAnchor.UpperLeft);
             }
-            if (!string.IsNullOrEmpty(card.Kanji))
-                Ui.Label(port, card.Kanji, UiFont.Kanji, 64, Ui.A(Ui.Bone, 0.24f), 16, 42, 96, 96, TextAnchor.UpperLeft);
+            else
+            {
+                // No painted art (SAN-337): a waiting boss emblem in the chapter's own palette, never a missing-picture box or lock.
+                Ui.Grad(port, 0, 0, pw, ph, fortress ? Ui.Hex("#58451a") : Ui.Sky2, fortress ? Ui.Hex("#241b0a") : Ui.Sky3, false, fortress ? look.Ground : Ui.Sky3);
+                float dcx = pw * 0.5f, dcy = (ph - 96f) * 0.5f;
+                Ui.Glow(port, dcx, dcy, 148f, Ui.A(fortress ? look.Moon : Ui.Gold, 0.22f), 1.5f);
+                Ui.Diamond(port, dcx, dcy, 118f, Color.clear, Ui.A(CardGold, 0.45f), 1.2f);
+                Ui.Diamond(port, dcx, dcy, 96f, Ui.A(fortress ? Ui.Hex("#5c481b") : Ui.Panel, 0.92f), CardEdge, 2f);
+                if (!string.IsNullOrEmpty(card.Kanji))
+                    Ui.Label(port, card.Kanji, UiFont.Mincho, 54, CardInk, dcx - 48f, dcy - 48f, 96f, 96f, TextAnchor.MiddleCenter);
+            }
 
             Ui.Grad(port, 0, ph - 128, pw, 128, Ui.PanelA(0f), Ui.PanelA(0.94f));
-            Ui.Box(port, 20, ph - 82, 3, 58, Ui.Acc);
-            Ui.Label(port, card.FoeName != "" ? card.FoeName : card.Title, UiFont.Mincho, 40, Ui.Bone, 34, ph - 88, pw - 60, 48, TextAnchor.MiddleLeft);
+            Ui.Box(port, 20, ph - 82, 3, 58, CardAccent);
+            Ui.Label(port, card.FoeName != "" ? card.FoeName : card.Title, UiFont.Mincho, 40, CardInk, 34, ph - 88, pw - 60, 48, TextAnchor.MiddleLeft);
             if (card.FoeTitle != "")
-                Ui.Label(port, card.FoeTitle.ToUpperInvariant(), UiFont.Title, 12, Ui.Gold, 35, ph - 40, pw - 60, 16, TextAnchor.MiddleLeft, 3.6f);
+                Ui.Label(port, card.FoeTitle.ToUpperInvariant(), UiFont.Title, 12, CardEdge, 35, ph - 40, pw - 60, 16, TextAnchor.MiddleLeft, 3.6f);
 
             if (Screenplay.TryLocationOf(card.StageId, out var location)) PlaceTag(port, location, 20, 18, pw - 40);
-            Corners(port, pw, ph, 18f, Ui.Gold);
-            Ui.Frame(port, 0, 0, pw, ph, 1f, Ui.A(Ui.GoldDim, 0.8f));
+            Corners(port, pw, ph, 18f, CardEdge);
+            Ui.Frame(port, 0, 0, pw, ph, 1f, CardDim);
             if (enterCard)
             {
                 var sheen = ButtonSheen.Add(port, pw, ph);
@@ -847,14 +894,15 @@ namespace Kage
             float cy = PortPad + ph + 20;
             eye.rectTransform.anchoredPosition = new Vector2(tx, -cy); cy += 18 + 10;
             desc.rectTransform.anchoredPosition = new Vector2(tx, -cy); desc.rectTransform.sizeDelta = new Vector2(tw, descH); cy += descH + 18;
-            Ui.Box(rt, tx, cy - 9, tw, 1, Ui.Hair);
-            UiParts.Pips(rt, tx, cy + 12, card.Threat, 10f);
-            Ui.Label(rt, card.ThreatLabel.ToUpperInvariant(), UiFont.Title, 14, Ui.Bone, tx + 3 * 22 + 2 * 10 + 14, cy, 140, 28, TextAnchor.MiddleLeft, 2.8f);
+            Ui.Box(rt, tx, cy - 9, tw, 1, fortress ? Ui.A(look.Accent, 0.28f) : Ui.Hair);
+            UiParts.Pips(rt, tx, cy + 12, card.Threat, 10f, fortress ? look.Accent : (Color?)null);
+            Ui.Label(rt, card.ThreatLabel.ToUpperInvariant(), UiFont.Title, 14, CardInk, tx + 3 * 22 + 2 * 10 + 14, cy, 140, 28, TextAnchor.MiddleLeft, 2.8f);
             cy += 28 + 20;
 
-            Ui.Box(rt, 0, 0, CardW, 2, Ui.Gold);
-            Ui.Frame(rt, 0, 0, CardW, CardH, 1.5f, Ui.Gold);
-            UiParts.Brush(rt, Nav, "fight", tx, cy, tw, 66, "", card.Action.ToUpperInvariant(), 20, 20, 5.2f, true, null);
+            Ui.Box(rt, 0, 0, CardW, 2, CardGold);
+            Ui.Frame(rt, 0, 0, CardW, CardH, 1.5f, CardEdge);
+            UiParts.Brush(rt, Nav, "fight", tx, cy, tw, 66, "", card.Action.ToUpperInvariant(), 20, 20, 5.2f, true, null,
+                fortress ? UiParts.BrushTheme.Waiting : UiParts.BrushTheme.Crimson);
         }
 
         // ---------------- sub-boss card ----------------
@@ -872,13 +920,13 @@ namespace Kage
             var rt = Ui.Node(cardColumn, "StageCard", CardX, CardY, CardW, CardH);
             if (enterCard) UiFx.In(rt, UiAnims.WRise(.45f));
             Ui.Box(rt, 0, 0, CardW, CardH, Ui.PanelA(0.985f));
-            Ui.Grad(rt, 0, 0, CardW, CardH, Ui.A(Ui.Acc, 0.10f), Ui.A(Ui.Acc, 0f));
+            Ui.Grad(rt, 0, 0, CardW, CardH, Ui.A(CardAccent, fortress ? 0.14f : 0.10f), Ui.A(CardAccent, 0f));
 
             // the body's texts first: the screen takes the room they leave
             const float tx = 28, tw = CardW - 56;
-            var eye = Ui.Label(rt, card.KindLine.ToUpperInvariant(), UiFont.Title, 13, Ui.Gold, tx, 0, tw, 18, TextAnchor.MiddleLeft, 4.2f);
+            var eye = Ui.Label(rt, card.KindLine.ToUpperInvariant(), UiFont.Title, 13, CardGold, tx, 0, tw, 18, TextAnchor.MiddleLeft, 4.2f);
             string quote = card.Taunt != "" ? "“" + card.Taunt + "”" : card.Description;
-            var q = Ui.Label(rt, quote, UiFont.Mincho, 18, Ui.A(Ui.Bone, 0.86f), tx + 14, 0, tw - 14, 60, TextAnchor.UpperLeft, 0, true, 1.25f);
+            var q = Ui.Label(rt, quote, UiFont.Mincho, 18, Ui.A(CardInk, 0.86f), tx + 14, 0, tw - 14, 60, TextAnchor.UpperLeft, 0, true, 1.25f);
             float qH = q.preferredHeight;
             float spoilsH = card.Spoils.Length > 0 ? 20 + card.Spoils.Length * (SpoilH + 8) : 0;
             float bodyH = 20 + 18 + 12 + qH + 18 + 28 + 18 + spoilsH + (card.Cleared ? 26 : 0) + 6 + 66 + 26;
@@ -889,40 +937,41 @@ namespace Kage
 
             float cy = PortPad + ph + 20;
             eye.rectTransform.anchoredPosition = new Vector2(tx, -cy); cy += 18 + 12;
-            // the taunt, with a red rule down its left like a scroll's margin
-            Ui.Box(rt, tx, cy + 2, 2, qH - 4, Ui.A(Ui.Acc, 0.8f));
+            // the taunt, with an accent rule down its left like a scroll's margin
+            Ui.Box(rt, tx, cy + 2, 2, qH - 4, Ui.A(CardAccent, 0.8f));
             q.rectTransform.anchoredPosition = new Vector2(tx + 14, -cy); q.rectTransform.sizeDelta = new Vector2(tw - 14, qH); cy += qH + 18;
 
             // threat and pay
-            Ui.Box(rt, tx, cy - 9, tw, 1, Ui.Hair);
-            UiParts.Pips(rt, tx, cy + 12, card.Threat, 10f);
-            Ui.Label(rt, card.ThreatLabel.ToUpperInvariant(), UiFont.Title, 14, Ui.Bone, tx + 3 * 22 + 2 * 10 + 14, cy, 140, 28, TextAnchor.MiddleLeft, 2.8f);
+            Ui.Box(rt, tx, cy - 9, tw, 1, fortress ? Ui.A(look.Accent, 0.28f) : Ui.Hair);
+            UiParts.Pips(rt, tx, cy + 12, card.Threat, 10f, fortress ? look.Accent : (Color?)null);
+            Ui.Label(rt, card.ThreatLabel.ToUpperInvariant(), UiFont.Title, 14, CardInk, tx + 3 * 22 + 2 * 10 + 14, cy, 140, 28, TextAnchor.MiddleLeft, 2.8f);
             Pay(rt, card, tx + tw, cy);
             cy += 28 + 18;
 
             // the gear he gives up
             if (card.Spoils.Length > 0)
             {
-                Ui.Label(rt, "SPOILS", UiFont.Cond, 12, Ui.Muted, tx, cy, 200, 14, TextAnchor.MiddleLeft, 3.2f);
+                Ui.Label(rt, "SPOILS", UiFont.Cond, 12, CardSub, tx, cy, 200, 14, TextAnchor.MiddleLeft, 3.2f);
                 cy += 20;
                 foreach (var s in card.Spoils) { SpoilRow(rt, s, tx, cy, tw); cy += SpoilH + 8; }
             }
             if (card.Cleared)
             {
-                Ui.Label(rt, "DEFEATED · REPLAY ANY TIME", UiFont.Cond, 13, Ui.Hot, tx, cy, tw, 20, TextAnchor.MiddleLeft, 2.4f);
+                Ui.Label(rt, "DEFEATED · REPLAY ANY TIME", UiFont.Cond, 13, CardHot, tx, cy, tw, 20, TextAnchor.MiddleLeft, 2.4f);
                 cy += 26;
             }
             cy += 6;
 
-            Ui.Frame(rt, 0, 0, CardW, CardH, 1.5f, Ui.Gold);
-            UiParts.Brush(rt, Nav, "fight", tx, cy, tw, 66, card.CanStart ? "戦" : "", card.Action.ToUpperInvariant(), 26, 28, 8.84f, !card.CanStart, () => C.BeginLoadout());
+            if (fortress) Ui.Box(rt, 0, 0, CardW, 2, CardGold);
+            Ui.Frame(rt, 0, 0, CardW, CardH, 1.5f, CardEdge);
+            UiParts.Brush(rt, Nav, "fight", tx, cy, tw, 66, card.CanStart ? "戦" : "", card.Action.ToUpperInvariant(), 26, 28, 8.84f, !card.CanStart, () => C.BeginLoadout(), CardButtonTheme);
         }
 
         /// <summary>The screen: the foe where he is fought, framed like a scroll painting, his name on a plate at the foot.</summary>
         void Portrait(RectTransform card, StageCard c, float x, float y, float w, float h)
         {
             var port = Ui.Node(card, "Portrait", x, y, w, h);
-            Ui.Box(port, 0, 0, w, h, Ui.Sky3);
+            Ui.Box(port, 0, 0, w, h, fortress ? look.Ground : Ui.Sky3);
             // he stands in his stage's location, as he is fought there
             bool placed = Screenplay.TryLocationOf(c.StageId, out var location);
             var k = ProfileKage.EnsureFoe(ref foe, flow.transform, Root, c.PortraitFoe, w, h, placed ? location : (Location?)null, c.StageId);
@@ -933,21 +982,21 @@ namespace Kage
             if (k != null) ProfilePicture.Show(pic, k, w, h);
 
             // the kanji of the sub-boss, faint behind the plate
-            Ui.Label(port, "鬼", UiFont.Mincho, 64, Ui.A(Ui.Bone, c.Locked ? 0.08f : 0.14f), 16, 38, 90, 90, TextAnchor.UpperLeft);      // under the place's tag, not behind it
+            Ui.Label(port, "鬼", UiFont.Mincho, 64, Ui.A(CardInk, c.Locked ? 0.08f : 0.14f), 16, 38, 90, 90, TextAnchor.UpperLeft);      // under the place's tag, not behind it
 
-            // the nameplate: a dark fade, a red tick, his name and title
+            // the nameplate: a dark fade, an accent tick, his name and title
             Ui.Grad(port, 0, h - 128, w, 128, Ui.PanelA(0f), Ui.PanelA(0.94f));
-            Ui.Box(port, 20, h - 82, 3, 58, c.Locked ? Ui.Muted : Ui.Acc);
-            Ui.Label(port, c.FoeName, UiFont.Mincho, 40, c.Locked ? Ui.Muted : Ui.Bone, 34, h - 88, w - 60, 48, TextAnchor.MiddleLeft);
+            Ui.Box(port, 20, h - 82, 3, 58, c.Locked ? CardSub : CardAccent);
+            Ui.Label(port, c.FoeName, UiFont.Mincho, 40, c.Locked ? CardSub : CardInk, 34, h - 88, w - 60, 48, TextAnchor.MiddleLeft);
             if (c.FoeTitle != "")
-                Ui.Label(port, c.FoeTitle.ToUpperInvariant(), UiFont.Title, 12, c.Locked ? Ui.A(Ui.Muted, 0.8f) : Ui.Gold, 35, h - 40, w - 60, 16, TextAnchor.MiddleLeft, 3.6f);
+                Ui.Label(port, c.FoeTitle.ToUpperInvariant(), UiFont.Title, 12, c.Locked ? Ui.A(CardSub, 0.8f) : CardEdge, 35, h - 40, w - 60, 16, TextAnchor.MiddleLeft, 3.6f);
 
             if (placed) PlaceTag(port, location, 20, 18, w - 120);
             if (c.Locked) Seal(port, w, h);
             else if (c.Cleared) Stamp(port, w - 82, 18);
 
-            Corners(port, w, h, 18f, c.Locked ? Ui.GoldDim : Ui.Gold);
-            Ui.Frame(port, 0, 0, w, h, 1f, Ui.A(Ui.GoldDim, 0.8f));
+            Corners(port, w, h, 18f, c.Locked ? CardDim : CardEdge);
+            Ui.Frame(port, 0, 0, w, h, 1f, Ui.A(CardDim, 0.8f));
             // the screen uncovers itself upward and a sheen crosses it, like the act boss's art card
             if (enterCard)
             {
@@ -969,55 +1018,55 @@ namespace Kage
         }
 
         /// <summary>A locked stage: a seal over the foe's shadow.</summary>
-        static void Seal(Transform p, float w, float h)
+        void Seal(Transform p, float w, float h)
         {
             float cx = w / 2f, cy = h * 0.42f;
             Ui.Glow(p, cx, cy, 90, Ui.A(Ui.Panel, 0.8f), 1.2f);
-            Ui.Diamond(p, cx, cy, 58, Ui.PanelA(0.92f), Ui.GoldDim, 1.5f, true);
-            LockIcon(p, cx, cy + 2, Ui.Bone);
-            Ui.Label(p, "SEALED", UiFont.Title, 13, Ui.Muted, cx - 100, cy + 40, 200, 18, TextAnchor.MiddleCenter, 4.2f);
+            Ui.Diamond(p, cx, cy, 58, Ui.PanelA(0.92f), CardDim, 1.5f, true);
+            LockIcon(p, cx, cy + 2, CardInk);
+            Ui.Label(p, "SEALED", UiFont.Title, 13, CardSub, cx - 100, cy + 40, 200, 18, TextAnchor.MiddleCenter, 4.2f);
         }
 
-        /// <summary>A beaten foe: a red seal stamped at a slant, 討 (struck down).</summary>
-        static void Stamp(Transform p, float x, float y)
+        /// <summary>A beaten foe: a seal stamped at a slant, 討 (struck down).</summary>
+        void Stamp(Transform p, float x, float y)
         {
             const float s = 62f;
             var st = Ui.Node(p, "Defeated", x, y, s, s);
             st.pivot = new Vector2(0.5f, 0.5f);
             st.anchoredPosition = new Vector2(x + s / 2f, -y - s / 2f);
             st.localRotation = Quaternion.Euler(0f, 0f, -9f);
-            Ui.Box(st, 0, 0, s, s, Ui.A(Ui.Acc, 0.16f));
-            Ui.Frame(st, 0, 0, s, s, 2.5f, Ui.A(Ui.Hot, 0.9f));
-            Ui.Frame(st, 5, 5, s - 10, s - 10, 1f, Ui.A(Ui.Hot, 0.6f));
-            Ui.Label(st, "討", UiFont.Mincho, 34, Ui.Hot, 0, 0, s, s, TextAnchor.MiddleCenter);
+            Ui.Box(st, 0, 0, s, s, Ui.A(CardAccent, 0.16f));
+            Ui.Frame(st, 0, 0, s, s, 2.5f, Ui.A(CardHot, 0.9f));
+            Ui.Frame(st, 5, 5, s - 10, s - 10, 1f, Ui.A(CardHot, 0.6f));
+            Ui.Label(st, "討", UiFont.Mincho, 34, CardHot, 0, 0, s, s, TextAnchor.MiddleCenter);
         }
 
         /// <summary>The coins and gems the stage pays, right-aligned to <paramref name="right"/>.</summary>
-        static void Pay(Transform rt, StageCard card, float right, float cy)
+        void Pay(Transform rt, StageCard card, float right, float cy)
         {
             float rx = right;
             if (card.Gems > 0)
             {
-                var g = Ui.Label(rt, "+" + card.Gems, UiFont.Title, 18, Ui.Gold, rx - 80, cy, 80, 28, TextAnchor.MiddleRight);
+                var g = Ui.Label(rt, "+" + card.Gems, UiFont.Title, 18, CardEdge, rx - 80, cy, 80, 28, TextAnchor.MiddleRight);
                 float gw = UiParts.Width(g);
                 Ui.Diamond(rt, rx - gw - 13, cy + 14, 11, Ui.Ruby, Ui.Ruby, 0);
                 rx = rx - gw - 13 - 22;
             }
-            var coins = Ui.Label(rt, "+" + card.Coins, UiFont.Title, 18, Ui.Gold, rx - 100, cy, 100, 28, TextAnchor.MiddleRight);
+            var coins = Ui.Label(rt, "+" + card.Coins, UiFont.Title, 18, CardEdge, rx - 100, cy, 100, 28, TextAnchor.MiddleRight);
             float cw = UiParts.Width(coins);
-            Ui.Disc(rt, rx - cw - 15, cy + 14, 9, Ui.Gold);
-            Ui.Disc(rt, rx - cw - 15, cy + 14, 5, Ui.Mix(Ui.Gold, Ui.Panel, 0.45f));
+            Ui.Disc(rt, rx - cw - 15, cy + 14, 9, CardEdge);
+            Ui.Disc(rt, rx - cw - 15, cy + 14, 5, Ui.Mix(CardEdge, Ui.Panel, 0.45f));
         }
 
         /// <summary>One item the stage gives: its picture in a well, its name, its kind and whether Kage has it already.</summary>
-        static void SpoilRow(Transform card, StageSpoil s, float x, float y, float w)
+        void SpoilRow(Transform card, StageSpoil s, float x, float y, float w)
         {
             var row = Ui.Node(card, "Spoil_" + s.Id, x, y, w, SpoilH);
             Ui.Box(row, 0, 0, w, SpoilH, new Color(10f / 255f, 6f / 255f, 6f / 255f, 0.6f));
-            Ui.Frame(row, 0, 0, w, SpoilH, 1, s.Owned ? Ui.Hair : Ui.GoldHair);
+            Ui.Frame(row, 0, 0, w, SpoilH, 1, s.Owned ? Ui.Hair : (fortress ? Ui.A(look.Accent, 0.50f) : Ui.GoldHair));
             var well = Ui.Node(row, "Well", 0, 0, SpoilH, SpoilH);
             well.gameObject.AddComponent<RectMask2D>();
-            Ui.Grad(well, 0, 0, SpoilH, SpoilH, Ui.A(Ui.Acc, 0.28f), Ui.A(Ui.Panel, 0.9f));
+            Ui.Grad(well, 0, 0, SpoilH, SpoilH, Ui.A(CardAccent, 0.28f), Ui.A(Ui.Panel, 0.9f));
             var art = GearArt.For(s.Kind, s.Id);
             if (art.Texture != null)
             {
@@ -1031,9 +1080,9 @@ namespace Kage
             Ui.Box(row, SpoilH, 0, 1, SpoilH, Ui.Hair);
             float lx = SpoilH + 14;
             string kind = s.Kind == GearKind.Weapons ? "Weapon" : "Armour";
-            Ui.Label(row, s.Name, UiFont.Cond, 20, s.Owned ? Ui.Muted : Ui.Bone, lx, 6, w - lx - 110, 24, TextAnchor.MiddleLeft);
-            Ui.Label(row, kind.ToUpperInvariant(), UiFont.Cond, 12, Ui.Muted, lx, 30, 160, 16, TextAnchor.MiddleLeft, 2.8f);
-            Ui.Label(row, s.Owned ? "CLAIMED" : "FIRST CLEAR", UiFont.Cond, 12, s.Owned ? Ui.Muted : Ui.Gold, w - 120, 0, 106, SpoilH, TextAnchor.MiddleRight, 2.4f);
+            Ui.Label(row, s.Name, UiFont.Cond, 20, s.Owned ? CardSub : CardInk, lx, 6, w - lx - 110, 24, TextAnchor.MiddleLeft);
+            Ui.Label(row, kind.ToUpperInvariant(), UiFont.Cond, 12, CardSub, lx, 30, 160, 16, TextAnchor.MiddleLeft, 2.8f);
+            Ui.Label(row, s.Owned ? "CLAIMED" : "FIRST CLEAR", UiFont.Cond, 12, s.Owned ? CardSub : CardEdge, w - 120, 0, 106, SpoilH, TextAnchor.MiddleRight, 2.4f);
         }
 
         /// <summary>
@@ -1045,7 +1094,7 @@ namespace Kage
             if (h < 20f) return;
             var rt = Ui.Node(card, "Place", 0, 0, w, h);
             rt.gameObject.AddComponent<RectMask2D>();
-            Ui.Box(rt, 0, 0, w, h, Ui.Sky3);
+            Ui.Box(rt, 0, 0, w, h, fortress ? look.Ground : Ui.Sky3);
             var k = ProfileKage.EnsurePlace(ref place, flow.transform, Root, location, stageId, w, h);
             var pic = Ui.Node(rt, "Scene", 0, 0, w, h).gameObject.AddComponent<RawImage>();
             pic.raycastTarget = false;
@@ -1055,12 +1104,12 @@ namespace Kage
             Ui.Grad(rt, 0, h - 60, w, 60, Ui.PanelA(0f), Ui.PanelA(0.95f));
         }
 
-        /// <summary>Where the stage is fought: a gold diamond and the location's name, small caps, over the picture.</summary>
-        static void PlaceTag(Transform p, Location location, float x, float y, float w)
+        /// <summary>Where the stage is fought: an accented diamond and the location's name, small caps, over the picture.</summary>
+        void PlaceTag(Transform p, Location location, float x, float y, float w)
         {
             Ui.Grad(p, 0, y - 5, x + w, 28, Ui.PanelA(0.72f), Ui.PanelA(0f), true, Ui.PanelA(0.68f));       // Act II's blossoms and moons are as bright as the letters
-            Ui.Diamond(p, x + 5, y + 9, 9, Ui.Gold, Ui.Gold, 0);
-            var t = Ui.Label(p, Screenplay.NameOf(location).ToUpperInvariant(), UiFont.Title, 12, Ui.Bone, x + 18, y, w - 18, 18, TextAnchor.MiddleLeft, 3.6f);
+            Ui.Diamond(p, x + 5, y + 9, 9, CardEdge, CardEdge, 0);
+            var t = Ui.Label(p, Screenplay.NameOf(location).ToUpperInvariant(), UiFont.Title, 12, CardInk, x + 18, y, w - 18, 18, TextAnchor.MiddleLeft, 3.6f);
             var sh = t.gameObject.AddComponent<Shadow>();
             sh.effectColor = new Color(0f, 0f, 0f, 0.92f);
             sh.effectDistance = new Vector2(0f, -1.5f);

@@ -166,7 +166,8 @@ namespace Kage
                     Kanji = st.Kanji ?? "",
                     FoeName = st.Foe ?? "",
                     FoeTitle = st.FoeTitle ?? "",
-                    Glyph = st.Kind == StageKind.Boss ? "戦" : st.Kind == StageKind.SubBoss ? "鬼" : st.Kind == StageKind.Spar ? "弟" : RomanOf(n),
+                    Glyph = st.Kind == StageKind.Boss ? (st.ComingSoon && !string.IsNullOrEmpty(st.Kanji) ? st.Kanji : "戦")
+                        : st.Kind == StageKind.SubBoss ? "鬼" : st.Kind == StageKind.Spar ? "弟" : RomanOf(n),
                 };
             }
 
