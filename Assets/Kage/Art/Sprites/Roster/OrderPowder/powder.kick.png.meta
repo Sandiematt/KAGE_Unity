@@ -1,0 +1,996 @@
+fileFormatVersion: 2
+guid: a4bcd9b793dfb7b4aaa94c58444d38ea
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: powder.kick_00
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 2
+        width: 178
+        height: 248
+      alignment: 9
+      pivot: {x: 0.5477528, y: 0.006048387}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fa05083b8a694747b4ff4d20e5d70c3
+      internalID: 325243680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_01
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 2
+        width: 178
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5449438, y: 0.012}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15247288b2716c941b204ba44ab9d722
+      internalID: -1781445017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 176
+        height: 252
+      alignment: 9
+      pivot: {x: 0.53125, y: 0.013888889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bd1be5b5c3532a489ff7f7bef9c6595
+      internalID: 1065141170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_03
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 2
+        width: 176
+        height: 252
+      alignment: 9
+      pivot: {x: 0.4971591, y: 0.009920635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96ecf367c59f9634bb575caaed775e34
+      internalID: -1491135320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_04
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 2
+        width: 176
+        height: 252
+      alignment: 9
+      pivot: {x: 0.4659091, y: 0.007936508}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6365ab36fd84dba4abb6acd1151c49df
+      internalID: -1058202566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_05
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 2
+        width: 172
+        height: 252
+      alignment: 9
+      pivot: {x: 0.44767442, y: 0.007936508}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 314f6d73621b97644873675f76b8ea04
+      internalID: 1584509858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_06
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 258
+        width: 158
+        height: 246
+      alignment: 9
+      pivot: {x: 0.43987343, y: 0.010162601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 490408422f50bf84ebb4ffd5c08aca9c
+      internalID: -1305217972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 758
+        width: 160
+        height: 238
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.006302521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b42d5b5ca78b9148990c4cdc44088b1
+      internalID: -1786478843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_08
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 758
+        width: 168
+        height: 232
+      alignment: 9
+      pivot: {x: 0.45238096, y: 0.004310345}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5325fa1b3e0a2848960573dd9fd3ba6
+      internalID: 358654260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_09
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 758
+        width: 174
+        height: 228
+      alignment: 9
+      pivot: {x: 0.4683908, y: 0.004385965}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85a09702dbe8ddd45bf7aa37c636adfe
+      internalID: 804798920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_10
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 758
+        width: 192
+        height: 226
+      alignment: 9
+      pivot: {x: 0.44270834, y: 0.0044247787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af5d158760bb78b4d82868d88bc3e5cd
+      internalID: -1843240275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1000
+        width: 222
+        height: 224
+      alignment: 9
+      pivot: {x: 0.39864865, y: 0.008928572}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91d0b7f516a8c1149a500537cf467992
+      internalID: -473375067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_12
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 1000
+        width: 242
+        height: 218
+      alignment: 9
+      pivot: {x: 0.38429752, y: 0.0045871558}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b057878e0157fc4590335176d272637
+      internalID: -1628678887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_13
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 1000
+        width: 240
+        height: 220
+      alignment: 9
+      pivot: {x: 0.37708333, y: 0.0045454544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 334683027aa1f6f4292ce63be2e1eef3
+      internalID: -2018951980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_14
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 1000
+        width: 240
+        height: 218
+      alignment: 9
+      pivot: {x: 0.37916666, y: 0.006880734}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c045b404d0d1b7448c41e4ab2236649
+      internalID: -666732186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_15
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 1000
+        width: 238
+        height: 216
+      alignment: 9
+      pivot: {x: 0.38235295, y: 0.0069444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6861576c01d39b9458dc500b602e552e
+      internalID: 458190177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_16
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1000
+        width: 230
+        height: 222
+      alignment: 9
+      pivot: {x: 0.37608695, y: 0.011261261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e27877cceacd324885d71a0461c7f36
+      internalID: -1188042145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_17
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 758
+        width: 218
+        height: 226
+      alignment: 9
+      pivot: {x: 0.37155962, y: 0.0044247787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a43255b6062a6324285dc01c21d3bb66
+      internalID: 1283218762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_18
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 758
+        width: 200
+        height: 228
+      alignment: 9
+      pivot: {x: 0.3825, y: 0.004385965}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6d1290e05972594e93285a9b9a542f8
+      internalID: 1064310482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_19
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 758
+        width: 186
+        height: 232
+      alignment: 9
+      pivot: {x: 0.38978493, y: 0.004310345}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6079bd786d46b94daad902068149f15
+      internalID: 1370668901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_20
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 510
+        width: 172
+        height: 238
+      alignment: 9
+      pivot: {x: 0.4127907, y: 0.008403362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e14bf558a42e3af4dafce347d4ee52e7
+      internalID: -1750887696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_21
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 510
+        width: 168
+        height: 242
+      alignment: 9
+      pivot: {x: 0.4315476, y: 0.010330578}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41f2aa9fddc82ee4d9708a15f100ab4c
+      internalID: 104870439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_22
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 510
+        width: 166
+        height: 244
+      alignment: 9
+      pivot: {x: 0.44277108, y: 0.0102459015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48239bec590bc58438e41b36f4f7cb11
+      internalID: 74583961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_23
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 510
+        width: 162
+        height: 244
+      alignment: 9
+      pivot: {x: 0.46296296, y: 0.006147541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4dd3c29139b52c46a19e59de9873118
+      internalID: 168591011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_24
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 510
+        width: 164
+        height: 244
+      alignment: 9
+      pivot: {x: 0.46646342, y: 0.006147541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e551e352f27de1b4f9ee23aa682b6238
+      internalID: 237957060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_25
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 510
+        width: 166
+        height: 244
+      alignment: 9
+      pivot: {x: 0.47289157, y: 0.006147541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 366c339b4678fc34591274e6ed347b96
+      internalID: -520336204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_26
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 510
+        width: 166
+        height: 244
+      alignment: 9
+      pivot: {x: 0.48192772, y: 0.006147541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd9fad156a1fec64e984d0dab90c023a
+      internalID: 22749752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_27
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 258
+        width: 168
+        height: 244
+      alignment: 9
+      pivot: {x: 0.49107143, y: 0.0040983604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba1ef03080f41a248a0d989722a8f5fb
+      internalID: 1267174933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 510
+        width: 168
+        height: 244
+      alignment: 9
+      pivot: {x: 0.50595236, y: 0.0040983604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fbc7ceda306f214787eaabc5bd41d85
+      internalID: -638072460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_29
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 258
+        width: 170
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5235294, y: 0.0040983604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dca96d06c5eb2be42b84eff5deeb4bc4
+      internalID: -1011416246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_30
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 258
+        width: 174
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5316092, y: 0.008130081}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d6d767649ba6424b8b8a5384113a114
+      internalID: 1863406322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_31
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 258
+        width: 176
+        height: 246
+      alignment: 9
+      pivot: {x: 0.53977275, y: 0.0060975607}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00202d4587975c543b316c78533d579b
+      internalID: -752754662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_32
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 258
+        width: 176
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5426136, y: 0.0060975607}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfb47dfe3efc9c04ebb1fd0ed663b4d1
+      internalID: -2037798060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_33
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 258
+        width: 176
+        height: 246
+      alignment: 9
+      pivot: {x: 0.53977275, y: 0.0040650405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3640875d74ca7a41833005901dbec94
+      internalID: 498838602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_34
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 2
+        width: 176
+        height: 248
+      alignment: 9
+      pivot: {x: 0.53409094, y: 0.010080645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e23da468e2d5b104394592e810030e46
+      internalID: 825486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_35
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 2
+        width: 176
+        height: 248
+      alignment: 9
+      pivot: {x: 0.53125, y: 0.010080645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31d79c1d510fab74caca84bd73303ca3
+      internalID: -1510360727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: powder.kick_36
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 258
+        width: 174
+        height: 248
+      alignment: 9
+      pivot: {x: 0.5316092, y: 0.008064516}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aeb2578f3d4c6b4da3ab825aa1006e9
+      internalID: -848589180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8a9d1e896153f1f40a1e18cbc08c7d90
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      powder.kick_00: 325243680
+      powder.kick_01: -1781445017
+      powder.kick_02: 1065141170
+      powder.kick_03: -1491135320
+      powder.kick_04: -1058202566
+      powder.kick_05: 1584509858
+      powder.kick_06: -1305217972
+      powder.kick_07: -1786478843
+      powder.kick_08: 358654260
+      powder.kick_09: 804798920
+      powder.kick_10: -1843240275
+      powder.kick_11: -473375067
+      powder.kick_12: -1628678887
+      powder.kick_13: -2018951980
+      powder.kick_14: -666732186
+      powder.kick_15: 458190177
+      powder.kick_16: -1188042145
+      powder.kick_17: 1283218762
+      powder.kick_18: 1064310482
+      powder.kick_19: 1370668901
+      powder.kick_20: -1750887696
+      powder.kick_21: 104870439
+      powder.kick_22: 74583961
+      powder.kick_23: 168591011
+      powder.kick_24: 237957060
+      powder.kick_25: -520336204
+      powder.kick_26: 22749752
+      powder.kick_27: 1267174933
+      powder.kick_28: -638072460
+      powder.kick_29: -1011416246
+      powder.kick_30: 1863406322
+      powder.kick_31: -752754662
+      powder.kick_32: -2037798060
+      powder.kick_33: 498838602
+      powder.kick_34: 825486
+      powder.kick_35: -1510360727
+      powder.kick_36: -848589180
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -115,9 +115,11 @@ namespace Kage
             _hitPosture = 0f;
             _hitCounter = false;
             _hitPunish = false;
+            bool onRack = CharacterId == OrderPowder.Id && MeetsRack(info);      // asked while he still stands as he was struck
             var res = ReceiveHitCore(ref info);
             LastDamageTaken = before - health;      // clears the posture and crit of the last hit, then:
             LastPostureTaken = _hitPosture;
+            if (onRack && res == HitResult.Hit) ctx?.Things?.RackTakes(this, LastDamageTaken, info.attacker);
             LastHitCrit = res == HitResult.Hit && info.crit;
             LastHitDamage = info.dmg;
             LastHitCounter = res == HitResult.Hit && _hitCounter;
@@ -130,6 +132,14 @@ namespace Kage
                 else if (res == HitResult.Parried) info.attacker.ApplyHelmetDecayFrom(this);
             }
             return res;
+        }
+
+        /// <summary>A Powder Bearer is struck on what he carries: from behind, by any burst, while he is bent double under it, or as he lies on it.</summary>
+        bool MeetsRack(in HitInfo info)
+        {
+            if (state == FState.Down || OrderPowderMoves.LoadAhead(this) || info.moveId is "thing.keg.burst" or "powder.rack.burst") return true;
+            float from = info.origin == HitOrigin.Melee && info.attacker != null ? info.attacker.Pos.x : info.contact.x;
+            return (from - Pos.x) * facing < -.05f;
         }
 
         // Track the victim's continuous reel, flight and knockdown. The attacker's

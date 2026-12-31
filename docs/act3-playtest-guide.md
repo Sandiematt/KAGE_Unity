@@ -99,7 +99,9 @@ Try each weapon's main trick by hand:
 
 ## Step 3: Climbing ledges and throwing things
 
-Because the final Act III roads are still being made, test ledges, climbs and throwables in the test arena:
+Every Act III road now has climbing arenas: one on each of Roads 1 to 4, two on each of Roads 5 to 8, all twelve different. Road 1's second fight teaches it: the low ledge with a jar, the chain and the crate all lie before the place where the fight starts, so you can try them in peace first.
+
+To practise without a road, use the test arena:
 
 1. Open `Assets/Scenes/KageArena.unity` and press Play.
 2. Press **Ctrl + F10**. This opens *Sample Arena* (one of each throwable, two ledges and a chain). Press **Ctrl + F10** again to cycle through all four layouts: *Sample Arena*, *Stone Steps*, *The Hoist* and *High Crossing*. Press **R** to restart the current one.
@@ -119,18 +121,34 @@ Try these in order:
 
 ---
 
-## Step 4: Act III's roads and the five ready foes
+## Step 4: Act III's roads and their mini-bosses
 
-Act III has eight roads. Right now they have short, flat test waves so you can meet the new foes right away. Five new road foes are in the game:
+Each of the eight roads is about one mini-boss. He comes alone in the first wave, then in company, and later roads bring the earlier ones back. Every wave has at least one; the rest are **Fortress Guards**, the regular soldiers with a short sabre and yellow clasp (every second one waits behind his guard instead of rushing in).
 
-- **Fortress Guard** (Roads 1 to 4): Act III's regular soldier, with a short sabre and yellow clasp. Every second guard waits behind his guard instead of rushing in.
-- **Mirror Guard** (Road 1 *The Outer Gate*, Road 7 *The Lord's Barracks*): carries a round bronze mirror shield. While his mirror is up in front, he throws your kunai and thrown objects right back at you. Throw while he swings, or beat him with melee blows, heavy hits, grabs or hits from behind.
-  - **Known weak spot to try:** fight Road 1's first Mirror Guard with **bare hands** (do not buy a weapon at the merchant). Tell us if he feels fair or too hard without a weapon.
-- **Order Halberdier** (Roads 1, 2, 7, 8): very long reach, no armour against light hits. Slip inside his point and stay close. On climbing arenas his rising cut hooks up through ledges from below.
-- **Mute Twin** (Roads 3 *The Hall of Records*, Road 6 *The Silent Belfry*): always a pair, no voice. Watch the yellow tie on each sleeve: it pulls straight before they cut. They vault over Kage to surround him and strike from both sides at once (**Scissors**). When one falls, the other fights faster.
-- **Hall Breaker** (Roads 4, 5, 8): huge axe, bare chest, no constant armour except during his heavy chop, leap and battle cry. Every miss leaves him wide open. In climbing arenas, he chops ledges out from under Kage for five seconds.
+| Road | New here | Also there | Climbing arenas |
+| --- | --- | --- | --- |
+| 1 *The Outer Gate* | **Mirror Guard** | | Fight 2: low ledge and one chain |
+| 2 *The Barbican Stairs* | **Eaves Stalker** | Mirror Guard | Fight 3: stone steps and a high perch |
+| 3 *The Hall of Records* | **Order Halberdier** | Mirror Guard, Stalker | Fight 2: one long gallery with a gap |
+| 4 *The Conduit Galleries* | **Lamp Caster** | Halberdier, Mirror Guard, Stalker | Fight 2: two long pipes, one over the other |
+| 5 *The Pump House* | **Powder Bearer** | Mirror Guard, Stalker, Halberdier, Lamp Caster | Fight 2: two towers and a cradle. Fight 4: a high walk with kegs |
+| 6 *The Silent Belfry* | **Vow Dancer** | Stalker, Lamp Caster, Mirror Guard, Powder Bearer | Fight 2: three beams. Fight 4: three landings |
+| 7 *The Lord's Barracks* | **Hall Breaker** | Mirror Guard, Halberdier, Dancer, Powder Bearer | Fight 2: bunks. Fight 3: three planks and a loft |
+| 8 *The Last Stair* | **Mute Twins** | all of them | Fight 2: two high landings. Fight 4: the folding stair |
 
-Remember: **Eaves Stalker**, **Powder Bearer**, **Lamp Caster** and **Vow Dancer** are still coming, so earlier foes stand in for them right now.
+- **Mirror Guard:** carries a round bronze mirror shield. While his mirror is up in front, he throws your kunai and thrown objects right back at you. Throw while he swings, or beat him with melee blows, heavy hits, grabs or hits from behind.
+  - **Known weak spot to try:** fight Road 1 with **bare hands** (do not buy a weapon at the merchant). The first wave is one Mirror Guard, the second one Mirror Guard and one guard. Tell us if that is fair, and if the rest of the road is too long without a weapon.
+- **Eaves Stalker:** claws, and always looking for height. A dark shadow runs along the floor under you before it drops. Knock it off the chain while it climbs.
+- **Order Halberdier:** very long reach, no armour against light hits. Slip inside his point and stay close. In arenas his rising cut hooks up through ledges from below.
+- **Lamp Caster:** throws fire from far off, onto ledges too. The lamp flares first. Change level, and go for the Caster before the guards.
+- **Powder Bearer:** lobs and rolls lit kegs. Strike one back, pick it up, or hit the load on his back until it catches fire, then get away from him.
+- **Vow Dancer:** barefoot, kicks only, always swaying. Watch the hand that goes to the floor: it tells which kick is coming. The slow heel over the back leaves the Dancer wide open.
+- **Hall Breaker:** huge axe, bare chest, no constant armour except during his heavy chop, leap and battle cry. Every miss leaves him wide open. In arenas he chops ledges out from under Kage for five seconds.
+- **Mute Twins:** always a pair, no voice. Watch the yellow tie on each sleeve: it pulls straight before they cut. They vault over Kage to surround him and strike from both sides at once (**Scissors**). When one falls, the other fights faster.
+
+If a foe looks like somebody from Act I, his own figure is not in the build yet and a stand-in is playing him.
+
+**Look at:** is a wave too long or too short (it should take about a minute)? Without a helmet or hairstyle that heals, Kage gets no health back along a road: do 22 to 30 foes wear him down too far? In the arenas, can you always get up and down, and does anybody ever stand where nobody can reach him?
 
 ---
 

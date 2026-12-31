@@ -461,6 +461,44 @@ def bosses():
         ("stamp", 2, -4, layer("wood",-2,.52), sub(-2,.73,515), layer("thump",-3,.64), steel(.36,-7,601,22), sheen("links",-7,.74,47)),
     ])
 
+    # Moro. Relay, insulated cable and small dry arcs. A coil cuts off when
+    # he grounds himself, leaving just the click of the switch.
+    boss("moro", [
+        ("relay", 2, -15, layer("lock",0,1.42,length=98), layer("coil",-6,1.27,14,320,5800,167)),
+        ("whip", 3, -11, slice_(1.32,-2,37), layer("short",-5,1.27,18,350,8600,151), swoosh(1.16,-6,33)),
+        ("snap", 3, -12, layer("spark",0,1.25,length=141), bite("snap",-4,1.28), body(-8,1.23)),
+        ("spent", 2, -18, layer("short",-3,-1.34,0,240,5200,103), bite("lock",-5,1.26,57)),
+        ("piston", 2, -11, layer("grind",-3,.91,length=162), swoosh(.77,-3,35), layer("short",-6,.68,27,length=142)),
+        ("clog", 2, -10, layer("wood",-1,1.39), steel(1.86,-6,160), bite("shards",-5,1.23,12)),
+        ("charge", 2, -12, layer("coil",-1,-1.07,0,138,5200,542), layer("coil",-4,1.24,197,220,7400,437), bite("lock",-7)),
+        ("live", 2, -8, layer("short",0,1.03,length=256), layer("spark",-4,1.34,68), layer("coil",-6,1.17,21,200,7700,436)),
+        ("discharge", 2, -6, layer("spark",-1,.72), layer("short",-4,1.11,24), body(-4,.79), layer("coil",-6,.83,30,140,6100,408)),
+        ("ground", 1, -5, layer("short",0,.63,length=410), layer("spark",-3,.94,32), sub(-5,.8), layer("coil",-4,-.64,58,97,4600,458), bite("lock",-3,.67,381)),
+        ("trip", 2, -11, layer("lock",-2,.81,length=108), layer("short",-5,1.53,length=88)),
+        ("light", 2, -11, steel(1.64,-5,175), layer("spark",-3,1.57,16,length=167), layer("coil",-6,1.46,32,length=228)),
+        ("drag", 2, -11, layer("grit",0,.68), layer("scrape",-5,.91,3,640,6300,264), layer("short",-7,.93,65,length=146)),
+        ("tension", 2, -10, layer("sing",-3,-1.42,0,570,9000,316), layer("coil",-3,1.31,23,150,6400,323)),
+        ("reel", 2, -10, layer("scrape",-2,1.28,length=268), layer("grind",-4,1.24,32,length=314), swoosh(1.13,-7,106)),
+        ("vent", 2, -8, layer("air",-1,.79,length=362), layer("short",-4,.86), layer("grind",-5,1.42,13,530,7400,155)),
+        ("copper", 2, -9, layer("lock",-2,1.16), steel(1.45,-3,224), layer("spark",-5,.91,5,length=188)),
+    ])
+
+    # Gonryu. The wood speaks first, the weight of the straps answers it.
+    boss("gonryu", [
+        ("grip", 2, -15, layer("wood",0,.66,length=146), layer("grind",-7,.61,13,length=158)),
+        ("swing", 3, -11, swoosh(.55,-2,38), layer("edge",-7,.54,6,100,2400,178,39)),
+        ("check", 3, -13, layer("wood",-2,.49,length=153), steel(.42,-7,175,9)),
+        ("settle", 2, -18, layer("grit",-3,.69), layer("links",-8,.52,17,600,4200,132)),
+        ("boot", 3, -10, layer("boot",0,.61,length=253), body(-4,.73), layer("wood",-5,.54,20)),
+        ("strain", 2, -10, layer("grind",0,.42,0,110,3300,572), layer("wood",-3,.41,116), steel(.29,-9,515,59)),
+        ("bolt", 2, -7, layer("lock",0,.49), layer("wood",-2,.52,27), steel(.34,-5,435,33), sub(-6,.75)),
+        ("drag", 2, -11, layer("scrape",-1,.62,0,165,4700,305), layer("grit",-4,.58,43)),
+        ("knock", 2, -8, layer("wood",-2,.47), steel(.39,-3,490,7), layer("lock",-8,.48,84)),
+        ("stud", 2, -10, layer("lock",-3,1.22), steel(1.36,-3,337), layer("wood",-6,.8,3)),
+        ("break", 1, -5, layer("snap",0,.61), layer("links",-4,1.19,41), steel(.45,-6,639,13), layer("lock",-5,1.35,156), sub()),
+        ("deck", 2, -6, layer("stone",0,.62,length=720), layer("wood",-3,.46), layer("snap",-4,.57,29), layer("grit",-6,.63,72)),
+    ])
+
 
 def core():
     cue("Core", "kind_clashring", 2, -2, steel(.74, -1, 540), steel(1.08, -6, 415, 18),

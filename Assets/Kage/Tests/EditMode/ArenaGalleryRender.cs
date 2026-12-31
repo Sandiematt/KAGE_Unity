@@ -45,12 +45,13 @@ namespace Kage.Tests
                 try { draw(); }
                 catch (Exception e) { code = 1; Debug.LogError($"{Tag}{what} FAILED: {e}"); }
             }
-            foreach (string id in (One("-arenas") ?? "dev.arena,dev.steps,dev.hoist,dev.crossing").Split(',')) Try(id, () => Arena(id, folder));
+            foreach (string id in (One("-arenas") ?? "dev.arena,dev.steps,dev.hoist,dev.crossing").Split(',').SelectMany(EachArena)) Try(id, () => Arena(id, folder));
             if (One("-climb") is { } climb) Try("climb " + climb, () => Climb(climb, folder));
             if (One("-hunt") is { } hunts) foreach (string id in hunts.Split(',')) Try("hunt " + id, () => Hunt(id, (One("-who") ?? OrderGuard.Id + "," + OrderGuard.Id).Split(','), folder));
             if (One("-melee") is { } melee) Try("melee " + melee, () => Melee(melee, One("-on") ?? "act3.stretch8", folder));
             if (One("-throw") is { } throws) Try("throw " + throws, () => Throw(throws, (One("-who") ?? OrderGuard.Id).Split(',')[0], folder));
             if (One("-below") is { } lows) foreach (string id in lows.Split(',')) Try("below " + id, () => Below(id, (One("-who") ?? OrderGuard.Id).Split(',')[0], folder));
+            if (One("-kegs") is { } kegs) foreach (string id in kegs.Split(',')) Try("kegs " + id, () => Kegs(id, folder));
             if (One("-knife") is { } knives) Try("knife " + knives, () => Knife(knives));
             if (One("-prelude") != null) Try("the prelude", () => Prelude(folder));
             EditorApplication.Exit(code);
@@ -63,18 +64,34 @@ namespace Kage.Tests
             return at >= 0 && at + 1 < all.Length ? all[at + 1].Trim() : null;
         }
 
+        /// <summary>The encounter of the road that is open, from 0. A name may say which: act3.stretch5@2 is its second, and act3.stretch5@all is every one of them that has ledges.</summary>
+        static int _at;
+
+        static System.Collections.Generic.IEnumerable<string> EachArena(string name)
+        {
+            if (!name.EndsWith("@all", StringComparison.Ordinal)) return new[] { name };
+            string road = name.Substring(0, name.Length - 4);
+            return Rules.StretchData.FromId(road).Encounters.Select((e, n) => (e, n)).Where(p => p.e.Arena != null).Select(p => road + "@" + (p.n + 1));
+        }
+
+        static System.Collections.Generic.List<ArenaFloors.Ledge> Here(ArenaFloors floors) => floors == null ? new() : floors.Ledges.Where(l => l.Encounter == _at).ToList();
+        static System.Collections.Generic.List<ArenaFloors.Climb> ClimbsHere(ArenaFloors floors) => floors == null ? new() : floors.Climbs.Where(c => c.Encounter == _at).ToList();
+
         /// <summary>The road with its first arena shut, its ledges under everybody's feet, and the camera as CameraRig.FrameArena has it.</summary>
         static (ActTwoGalleryStage stage, ArenaFloors floors) Open(string id)
         {
-            var stage = new ActTwoGalleryStage(id);
+            int which = id.IndexOf('@');
+            _at = which < 0 ? 0 : int.Parse(id.Substring(which + 1)) - 1;
+            var stage = new ActTwoGalleryStage(which < 0 ? id : id.Substring(0, which));
             var road = stage.Road;
-            float left = (float)road.ArenaLeft(0), right = (float)road.Encounters[0].Gate;
+            float left = (float)road.ArenaLeft(_at), right = (float)road.Encounters[_at].Gate;
             stage.Ground(left, right);
-            stage.Scenery.SetGate(0, true);
+            stage.Scenery.SetGate(_at, true);
             var floors = ArenaFloors.Build(stage.Hero.transform.parent, road);
+            if (floors != null && Here(floors).Count == 0) floors = null;           // this stretch of it is flat
             stage.Fight.Floors = floors;
             if (floors != null) stage.Fight.LateTicks.Add(new Ledges { ctx = stage.Fight });
-            float high = floors == null ? 0f : floors.Ledges.Max(l => l.Top) + 2.85f, width = right - left + 2f * StretchSession.CameraMargin;
+            float high = floors == null ? 0f : Here(floors).Max(l => l.Top) + 2.85f, width = right - left + 2f * StretchSession.CameraMargin;
             float size = .5f * Mathf.Max(floors == null ? 6.2f : width * H / W, high / .73f);
             stage.Look(new Vector2((left + right) / 2f, size * (floors == null ? .64f : .8f)), size);
             return (stage, floors);
@@ -92,11 +109,11 @@ namespace Kage.Tests
             var (stage, floors) = Open(id);
             using (stage)
             {
-                var foes = stage.Road.Encounters[0].Waves.OrderBy(w => w.Length).Last();
+                var foes = stage.Road.Encounters[_at].Waves.OrderBy(w => w.Length).Last();
                 foreach (string foe in foes) stage.Enter(Rules.GameRules.StageCharacterId(stage.Road.Chapter, foe));
                 float middle = stage.X;
                 var spots = new System.Collections.Generic.List<Vector2>();
-                if (floors != null) foreach (var l in floors.Ledges.OrderByDescending(l => l.Top)) { spots.Add(new Vector2(l.Middle - .7f, l.Top)); spots.Add(new Vector2(l.Middle + .9f, l.Top)); }
+                if (floors != null) foreach (var l in Here(floors).OrderByDescending(l => l.Top)) { spots.Add(new Vector2(l.Middle - .7f, l.Top)); spots.Add(new Vector2(l.Middle + .9f, l.Top)); }
                 spots.AddRange(new[] { new Vector2(middle - 1.2f, 0f), new Vector2(middle + 1.6f, 0f), new Vector2(middle - 4f, 0f), new Vector2(middle + 4.4f, 0f), new Vector2(middle + 5.6f, 0f) });
                 if (floors == null) spots.Insert(0, new Vector2(middle, 0f));
                 On(stage, stage.Hero, spots[0].x, spots[0].y, 1f, new ScriptedInput());
@@ -106,16 +123,22 @@ namespace Kage.Tests
                     On(stage, stage.Foes[i], at.x, at.y, Mathf.Sign(stage.Hero.Pos.x - at.x), stage.Still(stage.Foes[i]));
                 }
                 var things = new[] { ("crate", ArenaPropState.Whole), ("lantern", ArenaPropState.Whole), ("jar", ArenaPropState.Whole), ("keg", ArenaPropState.Burning), ("crate", ArenaPropState.Broken), ("jar", ArenaPropState.Broken) };
-                for (int i = 0; floors != null && i < things.Length; i++)
+                ArenaThings real = null;
+                if (id.Contains('@'))                   // a road of the game: what lies there lies where the road has it
+                {
+                    typeof(Fighter).GetField("ShownByHand", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic).SetValue(null, true);
+                    real = stage.Fight.Things = ArenaThings.Build(stage.Fight, stage.Hero.transform.parent, stage.Road);
+                }
+                for (int i = 0; real == null && floors != null && i < things.Length; i++)
                 {
                     var (root, size) = ArenaPropArt.Build(things[i].Item1, things[i].Item2, stage.Hero.transform.parent);
                     root.position = new Vector3(middle - 5.4f + i * 2.1f, size.y / 2f, 0f);
                 }
-                for (int i = 0; i < 16; i++) stage.Step();
+                for (int i = 0; i < 16; i++) { stage.Step(); real?.Tick(_at); }
                 foreach (var f in stage.Foes.Append(stage.Hero)) Debug.Log($"{Tag}{id}: {f.CharacterId} at {f.Pos.x:0.00}, {f.Pos.y:0.00} floor {f.Floor:0.00} grounded {f.Grounded} {f.state}");
                 if (stage.Foes.Count > 0 && stage.Foes[0].moves.All.FirstOrDefault(m => m.hits.Count > 0 && !m.airborne && !m.isThrow && m.hits[0].from > 10) is { } blow) stage.Foes[0].StartMove(blow);
                 for (int i = 0; i < 9; i++) stage.Step();
-                Save(stage.Shoot(W, H), Path.Combine(folder, id + ".png"));
+                Save(stage.Shoot(W, H), Path.Combine(folder, id.Replace('@', '-') + ".png"));
             }
         }
 
@@ -125,7 +148,7 @@ namespace Kage.Tests
             var (stage, floors) = Open(id);
             using (stage)
             {
-                var climb = floors.Climbs[0];
+                var climb = ClimbsHere(floors)[0];
                 int top = -1, frame = 0;
                 var kage = stage.Hero;
                 On(stage, kage, climb.X, climb.Foot, 1f, new Keys
@@ -162,7 +185,7 @@ namespace Kage.Tests
                     shots++;
                 }
                 Debug.Log($"{Tag}climb: top at frame {top}, down again at {landed}, on floor {kage.Floor:0.00} at {kage.Pos.y:0.00}");
-                Save(sheet, Path.Combine(folder, "climb-" + id + ".png"));
+                Save(sheet, Path.Combine(folder, "climb-" + id.Replace('@', '-') + ".png"));
             }
         }
 
@@ -175,7 +198,7 @@ namespace Kage.Tests
             var (stage, floors) = Open(id);
             using (stage)
             {
-                var high = floors.Ledges.OrderByDescending(l => l.Top).First();
+                var high = Here(floors).OrderByDescending(l => l.Top).First();
                 On(stage, stage.Hero, high.Middle, high.Top, 1f, new ScriptedInput());
                 var up = new System.Collections.Generic.Dictionary<Fighter, int>();
                 var hits = new System.Collections.Generic.Dictionary<Fighter, int>();
@@ -212,7 +235,7 @@ namespace Kage.Tests
                     shots++;
                 }
                 Debug.Log($"{Tag}hunt {id}: struck him first at {string.Join(", ", stage.Foes.Select(f => hits.TryGetValue(f, out int at) ? at.ToString() : "never"))}; idle below for {still} of {frames * 2} frames");
-                Save(sheet, Path.Combine(folder, "hunt-" + id + (who[0] == OrderGuard.Id ? "" : "-" + who[0]) + ".png"));
+                Save(sheet, Path.Combine(folder, "hunt-" + id.Replace('@', '-') + (who[0] == OrderGuard.Id ? "" : "-" + who[0]) + ".png"));
             }
         }
 
@@ -317,7 +340,76 @@ namespace Kage.Tests
                 }
                 Debug.Log($"{Tag}below {id}, {who}: up there {visits} times in {frames / 60} s, the longest {longest / 60f:0.0} s out of reach; {string.Join(", ", blows.OrderByDescending(b => b.Value).Select(b => b.Key + " x" + b.Value))}");
                 Debug.Log($"{Tag}below {id}, from above: {log}");
-                Save(sheet, Path.Combine(folder, "below-" + id + "-" + who + ".png"));
+                Save(sheet, Path.Combine(folder, "below-" + id.Replace('@', '-') + "-" + who + ".png"));
+            }
+        }
+
+        /// <summary>
+        /// Two Powder Bearers and two Fortress Guards against a Kage who stands on the floor, for forty seconds; after thirty of them the rack of the first is struck until it burns. The log
+        /// says how many kegs were alight at once, how many went off, whom they struck, and when the rack went up.
+        /// </summary>
+        static void Kegs(string id, string folder)
+        {
+            const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            var (stage, floors) = Open(id);
+            using (stage)
+            {
+                var kage = stage.Hero;
+                typeof(Fighter).GetField("ShownByHand", any).SetValue(null, true);
+                var things = stage.Fight.Things = ArenaThings.Build(stage.Fight, kage.transform.parent, stage.Road);
+                typeof(ArenaThings).GetField("_powder", any).SetValue(things, true);
+                On(stage, kage, stage.X, 0f, 1f, new ScriptedInput());
+                string[] who = { OrderPowder.Id, OrderPowder.Id, OrderGuard.Id, OrderGuard.Id };
+                for (int i = 0; i < who.Length; i++)
+                {
+                    var f = stage.Enter(who[i]);
+                    var mind = new AIInputSource { level = .64f, chapter = "act3" };
+                    mind.Configure(f.Character);
+                    float x = (i % 2 == 0 ? 1f : -1f) * (3.4f + i * .5f);
+                    On(stage, f, stage.X + x, 0f, -Mathf.Sign(x), mind);
+                }
+                const int w = 640, h = 360, columns = 4, rows = 5, frames = 2400;
+                var sheet = new Texture2D(w * columns, h * rows, TextureFormat.RGB24, false);
+                int most = 0, thrown = 0, shots = 0, last = -99, kageHit = 0, foeHit = 0;
+                var log = new System.Text.StringBuilder();
+                var was = new string[who.Length];
+                stage.Met += (by, whom, result) => { if (whom == kage) kageHit++; };
+                stage.Fight.Events.Published += e => { if (e.Type == CombatEventType.Hit && (e.MoveId ?? "").Contains("burst")) { if (e.Target == kage) log.Append("KAGE "); else { foeHit++; log.Append("foe "); } } };
+                for (int frame = 0; frame < frames; frame++)
+                {
+                    stage.Step();
+                    things.Tick(_at);
+                    if (frame == 1800) for (int n = 0; n < 40; n++) typeof(ArenaThings).GetMethod("RackTakes", any).Invoke(things, new object[] { stage.Foes[0], 4f, kage });
+                    int alight = things.All.Count(g => g.Burns && !g.Gone);
+                    if (frame % 40 == 0 && frame < 1000)
+                        for (int i = 0; i < 2; i++)
+                        {
+                            var f = stage.Foes[i];
+                            Debug.Log($"{Tag}kegs, frame {frame}, bearer {i}: {Mathf.Abs(f.Pos.x - kage.Pos.x):0.0} m, {f.state} {f.move?.id}, thing {f.Thing?.Kind ?? "none"}, may light {typeof(ArenaThings).GetMethod("MayLight", any).Invoke(things, new object[] { f })}, ctx {ReferenceEquals(f.ctx, stage.Fight)}, ready " +
+                                string.Join(" ", f.AbilityIds.Select((id2, n) => id2 + ":" + f.AbilityReady(n + 1) + "/" + f.AbilityCooldownLeft(id2))) + $", why {typeof(AIInputSource).GetField("_why", any)?.GetValue(f.input)}");
+                        }
+                    if (alight > most) { most = alight; log.Append($"[{frame}: {alight} alight] "); }
+                    bool event_ = false;
+                    for (int i = 0; i < stage.Foes.Count; i++)
+                    {
+                        var f = stage.Foes[i];
+                        string now = f.IsAttacking ? f.move.id : null;
+                        if (now != null && now != was[i] && now.StartsWith("powder")) { thrown++; log.Append($"{frame}:{i}{now.Substring(6)} "); }
+                        was[i] = now;
+                        if (f.CharacterId == OrderPowder.Id && f.IsAttacking && f.moveFrame is 24 or 38 or 50) event_ = true;
+                    }
+                    if (frame > 1800 && (frame - 1800) % 24 == 0 && frame < 1960) event_ = true;
+                    if (!event_ || frame - last < 12 || shots >= columns * rows || (shots >= 13 && frame < 1800)) continue;
+                    last = frame;
+                    var shot = stage.Shoot(W, H);
+                    int column = shots % columns, row = rows - 1 - shots / columns;
+                    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) sheet.SetPixel(column * w + x, row * h + y, shot.GetPixelBilinear((x + .5f) / w, (y + .5f) / h));
+                    Object.DestroyImmediate(shot);
+                    shots++;
+                }
+                Debug.Log($"{Tag}kegs {id}: at most {most} alight at once; bearers' moves {thrown}; Kage struck {kageHit} times, foes by a burst {foeHit}");
+                Debug.Log($"{Tag}kegs {id}, in order: {log}");
+                Save(sheet, Path.Combine(folder, "kegs-" + id.Replace('@', '-') + ".png"));
             }
         }
 
@@ -343,7 +435,7 @@ namespace Kage.Tests
                 stage.Enter(who);
                 On(stage, stage.Foe, crate.Feet.x + side * 4.6f, 0f, -side, stage.Still(stage.Foe));
                 int frame = 0, held = -1, thrown = -1, climbs = -1;
-                var climb = floors.Climbs.OrderBy(c => c.Foot).First();
+                var climb = ClimbsHere(floors).OrderBy(c => c.Foot).First();
                 int go = (int)side;
                 On(stage, kage, crate.Feet.x - side * 2.4f, 0f, side, new Keys
                 {
@@ -373,7 +465,7 @@ namespace Kage.Tests
                 {
                     beside.SetValue(bridge, clips);
                     stage.Step();
-                    things.Tick(0);
+                    things.Tick(_at);
                     UiClock.Advance(1f / 60f);
                     hud.Tick();
                     hud.Hud.SetPlacePrompt(prompts.NowView(), prompts.CurrentAnchor, prompts.DoneView(), prompts.DoneAnchor);
@@ -395,7 +487,7 @@ namespace Kage.Tests
                     Object.DestroyImmediate(shot);
                     shots++;
                 }
-                Save(sheet, Path.Combine(folder, "throw-" + id + (who == OrderGuard.Id ? "" : "-" + who) + ".png"));
+                Save(sheet, Path.Combine(folder, "throw-" + id.Replace('@', '-') + (who == OrderGuard.Id ? "" : "-" + who) + ".png"));
                 UiClock.Reset();
             }
         }
@@ -406,7 +498,7 @@ namespace Kage.Tests
             var (stage, floors) = Open(id);
             using (stage)
             {
-                var ledge = floors.Ledges.OrderBy(l => l.Top).First();
+                var ledge = Here(floors).OrderBy(l => l.Top).First();
                 stage.Enter(OrderGuard.Id);
                 float middle = ledge.Middle;
                 int frame = 0;

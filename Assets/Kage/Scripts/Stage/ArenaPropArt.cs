@@ -6,7 +6,8 @@ using Faces = System.Collections.Generic.List<(UnityEngine.Vector2[], UnityEngin
 
 namespace Kage
 {
-    public enum ArenaPropState { Whole, Broken, Burning }
+    /// <summary>Rolling: the keg on its side with its fuse alight, seen from its end.</summary>
+    public enum ArenaPropState { Whole, Broken, Burning, Rolling }
 
     /// <summary>Pictures only. The pickup, carrier or projectile owns the returned transform and decides when to change it.</summary>
     public static class ArenaPropArt
@@ -23,7 +24,7 @@ namespace Kage
         /// </summary>
         public static (Transform root, Vector2 size) Build(string kind, ArenaPropState state, Transform parent = null)
         {
-            if (state == ArenaPropState.Burning && kind != "keg")
+            if (state is ArenaPropState.Burning or ArenaPropState.Rolling && kind != "keg")
                 throw new ArgumentException("Only the powder keg has a fuse.", nameof(state));
             if (!Pictures.TryGetValue((kind, state), out var mesh) || mesh == null)
             {
@@ -34,6 +35,7 @@ namespace Kage
                     case "crate": Crate(p, broken); break;
                     case "lantern": Lantern(p, broken); break;
                     case "jar": Jar(p, broken); break;
+                    case "keg" when state == ArenaPropState.Rolling: KegEnd(p); break;
                     case "keg": Keg(p, broken, state == ArenaPropState.Burning); break;
                     default: throw new ArgumentException("Unknown arena prop: " + kind, nameof(kind));
                 }
@@ -152,6 +154,20 @@ namespace Kage
             p.Add((Ellipse(new(.14f, .66f), .037f, .035f, 8), Paper));
             p.Add((Line(new(.19f, .685f), new(.25f, .715f), .02f), Vermilion));
             p.Add((Line(new(.19f, .635f), new(.24f, .615f), .022f), Gold));
+        }
+
+        /// <summary>Its lid, and the wick burning beside the middle of it, so that it is seen to turn. The same all round: it stands on its rim however it lies.</summary>
+        static void KegEnd(Faces p)
+        {
+            p.Add((Ellipse(Vector2.zero, .252f, .252f, 20), Ink));
+            p.Add((Ellipse(Vector2.zero, .236f, .236f, 20), Gold));
+            p.Add((Ellipse(Vector2.zero, .208f, .208f, 20), Lacquer));
+            p.Add((Rect(-.185f, -.06f, .185f, .05f), Vermilion));
+            p.Add((Rect(-.198f, -.066f, .198f, -.052f), Ink));
+            p.Add((Rect(-.198f, .046f, .198f, .06f), Ink));
+            p.Add((Line(new(.01f, .02f), new(.075f, .09f), .034f), Ink));
+            p.Add((Ellipse(new(.09f, .105f), .056f, .055f, 8), Vermilion));
+            p.Add((Ellipse(new(.09f, .105f), .032f, .031f, 8), Paper));
         }
     }
 }

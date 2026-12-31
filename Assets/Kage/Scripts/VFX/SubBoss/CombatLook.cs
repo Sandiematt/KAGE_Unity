@@ -84,6 +84,8 @@ namespace Kage
                 [OrderMirror.Id] = new OrderMirrorLook(),
                 [OrderBreaker.Id] = new OrderBreakerLook(),
                 [OrderStalker.Id] = new OrderStalkerLook(),
+                [OrderPowder.Id] = new OrderPowderLook(),
+                [OrderDancer.Id] = new OrderDancerLook(),
                 [Akari.Id] = new AkariLook(),           // the Act II boss: magenta crescents along her painted war fans, blossom cuts and petals
             };
         }

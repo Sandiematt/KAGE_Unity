@@ -12,6 +12,8 @@ namespace Kage
     {
         /// <summary>What he has with him to throw (<see cref="CharacterDef.ownThing"/>).</summary>
         public string ownThing;
+        /// <summary>The ability he throws it with (<see cref="CharacterDef.ownThrow"/>), or null.</summary>
+        public string ownThrow;
 
         int _throwAt, _fetching, _coversThing;
         Projectile _seenThing;
@@ -27,6 +29,7 @@ namespace Kage
         bool ThrowsUp(Fighter self, Fighter opp, bool waiting, ref FrameInput o)
         {
             if (self.ctx.Things is not { } things) return false;
+            if (ownThrow != null) return LobsUp(self, opp, waiting, ref o);
             if (self.Thing == null)
             {
                 if (_now < _throwAt) return false;
@@ -60,6 +63,36 @@ namespace Kage
             o.dy = 1;
             _throwAt = _now + L.throwRest + _ledgeRng.Range(0, L.throwRestMore + 1);
             return true;
+        }
+
+        /// <summary>The same for one with a throw of his own: the arc is the move's (<see cref="ArenaThings"/>), and it waits until it may be thrown.</summary>
+        bool LobsUp(Fighter self, Fighter opp, bool waiting, ref FrameInput o)
+        {
+            if (waiting || _now < _throwAt || self.Busy || !opp.Grounded || opp.IsDown || Mathf.Abs(opp.Pos.x - self.Pos.x) > 7.5f) return false;
+            int slot = 0;
+            for (int i = 0; i < self.AbilityIds.Count; i++) if (self.AbilityIds[i] == ownThrow) slot = i + 1;
+            if (!self.AbilityReady(slot)) return false;
+            _why = "throws up";
+            o.ability = slot;
+            _throwAt = _now + L.throwRest + _ledgeRng.Range(0, L.throwRestMore + 1);
+            return true;
+        }
+
+        /// <summary>A bearer knows his powder: with nothing else on his hands he walks out of the reach of a keg that lies there burning.</summary>
+        void LeavesTheFire(Fighter self, ref FrameInput o)
+        {
+            if (passive || self.Busy || !self.Grounded || o.ability > 0 || o.guard || o.p || o.k || o.s || o.x || o.jump) return;
+            float reach = Tuning.Get<ThingTuning>().burstRadius + .5f;
+            foreach (var g in self.ctx.Things.All)
+            {
+                if (!g.Lies || !g.Burns || Mathf.Abs(g.Feet.y - self.Pos.y) > 1.6f) continue;
+                float to = self.Pos.x - g.Feet.x;
+                if (Mathf.Abs(to) > reach) continue;
+                int away = to >= 0f ? 1 : -1;
+                if (away > 0 ? self.Pos.x > self.ctx.Bounds.Right - .3f : self.Pos.x < self.ctx.Bounds.Left + .3f) continue;       // the wall is behind him
+                o = new FrameInput { dx = away };
+                return;
+            }
         }
 
         /// <summary>His blow that reaches the under side of the ledge Kage stands on, from his feet or out of a jump, and how far ahead of him it does.</summary>

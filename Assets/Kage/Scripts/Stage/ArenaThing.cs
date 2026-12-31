@@ -24,12 +24,12 @@ namespace Kage
         internal Projectile Flight;         // the shot it is while it flies
         internal Fighter thrower;           // who threw it last
         internal int fuse = -1, left;       // frames to the burst; frames its pieces still lie
-        internal bool still, struck;
+        internal bool still, struck, rolls;          // rolls: it lies on its side (ArenaThings.Powder.cs)
         internal float fall, spin;
         internal ThingPicture picture;
 
         /// <summary>Its picture's height, metres.</summary>
-        internal float Height => Kind switch { RoadThing.Crate => .6f, RoadThing.Lantern => .66f, RoadThing.Jar => .59f, _ => .74f };
+        internal float Height => Kind switch { RoadThing.Crate => .6f, RoadThing.Lantern => .66f, RoadThing.Jar => .59f, _ => rolls ? .54f : .74f };
         internal Vector2 Centre => Feet + Vector2.up * (Height / 2f);
         internal ThingTuning.Kind Numbers
         {

@@ -83,6 +83,28 @@ Every wave has a mini-boss, and half of a road's foes or more are mini-bosses. *
 
 The rank and file is new too: `order_guard`, the **Fortress Guard**, takes the place of footman and runner.
 
+### As built (SAN-356)
+
+The waves are in `Rules/StageTable.ActThree.cs`, the arenas in `StageTable.ActThree.Arenas.cs`. `py Tools/kage_roads.py` checks both without Unity (`--waves` lists every wave).
+
+| Road | About | Idea | Encounters, waves, foes | Mini-bosses | A wave takes | Arenas |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 The Outer Gate | Mirror Guard | Numbers. Alone, then with one guard, fair for bare hands; then more and more of them | 3, 8, 22 | 50 % | 63 s | Toll yard: a low ledge, one chain, crate and jar before the fight begins, open floor after |
+| 2 The Barbican Stairs | Eaves Stalker | Climbing. From the road first, from over the stairs at the end | 3, 9, 22 | 59 % | 50 s | Two flights of stone and a perch on a chain |
+| 3 The Hall of Records | Order Halberdier | Reach. He holds the aisle and hooks up through the shelves | 3, 9, 24 | 67 % | 64 s | One long gallery with a gap, at the height of his hook |
+| 4 The Conduit Galleries | Lamp Caster | Numbers. Fire on the floor while a crowd presses | 3, 9, 28 | 57 % | 64 s | Two long pipes, one over the other |
+| 5 The Pump House | Powder Bearer | Climbing. Kegs against high ground, both ways | 4, 10, 29 | 62 % | 52 s | Two towers and a cradle between; a high walk over the sump, with kegs to drop |
+| 6 The Silent Belfry | Vow Dancer | Rhythm. Kicks out of the sway, on beams | 4, 10, 30 | 63 % | 47 s | Three beams, each shorter than the one below; three landings round the bell's shaft |
+| 7 The Lord's Barracks | Hall Breaker | Numbers. The barracks turns out, and he takes the planks from under Kage | 4, 10, 30 | 60 % | 59 s | Bunks with a long one across; a row of three planks and a loft |
+| 8 The Last Stair | Mute Twins, and all the others | Climbing. Everybody met on the way up | 4, 10, 29 | 83 % | 45 s | Two high landings over a low one; the stair that folds back on itself |
+
+- **Laid out** by one rule: an encounter's 1500 px, then 500 px of empty road. The fight begins 700 px into a flat one and 320 px into an arena, 800 px in the first, where ledge, chain, crate and jar are learned in peace.
+- **Who comes when.** The first wave of a road is its mini-boss alone (the Twins are two). Nobody comes before his own road. Three different ones in a wave only on roads 7 and 8. Never two Lamp Casters, never two Powder Bearers with a Stalker.
+- **The two roads before one sub-boss.** The one of numbers (1, 4, 7) has more foes to a wave and ends on open road. The one of climbing (2, 5, 8) has more of its waves in arenas and ends in one.
+- **An arena** lets Kage up to every ledge by a jump of 215 px at most, a leap or a climb. Ledges are no higher than 383 px where Halberdiers fight and 480 px where a Hall Breaker does, and the Twins never need a climb.
+- **How long a wave takes** is reckoned, not measured. Act I's four roads took 55.7 to 59.7 s a wave ([ADR-0010](adr/0010-js-content-tables-units-and-health-scale.md), 2026-12-30). Divided into their foes' health (over what defence lets through) that is 4.5 to 4.9 damage a second at x1, 4.76 on average. The same rate goes at the act's foes, with the damage of a player who puts every coin into the weapon he holds: he comes to roads 1 and 2 with bare hands and buys Hibari before road 3. With bare hands all the way it is 50 to 77 s. It takes every weapon for as good as Mumei, bare hands too, and knows nothing of ledges, mirrors or dodges.
+- **Memory.** The fullest is road 8 with all nine sets: about 293 MiB and 173 for Kage on a desktop, 135 and 108 on a phone, whose budget is 256.
+
 ## The arenas
 
 Every road has one encounter in a **climbing arena**, and from `stretch5` on two. Inside its gates it has:

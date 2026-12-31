@@ -1,0 +1,1433 @@
+fileFormatVersion: 2
+guid: d27fa257f46e2584089ca4c06daf7613
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PowerUp_00
+      rect:
+        serializedVersion: 2
+        x: 2110
+        y: 2
+        width: 178
+        height: 248
+      alignment: 9
+      pivot: {x: 0.5449438, y: 0.006048387}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0fcc127357aef745944305a334df3fe
+      internalID: -2005558309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_01
+      rect:
+        serializedVersion: 2
+        x: 1926
+        y: 2
+        width: 180
+        height: 248
+      alignment: 9
+      pivot: {x: 0.5388889, y: 0.010080645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d978fadd79cc404a83746db4986230e
+      internalID: -289675460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_02
+      rect:
+        serializedVersion: 2
+        x: 2904
+        y: 2
+        width: 178
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5280899, y: 0.006147541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 421bc015611bbc349b4604db74a4d09e
+      internalID: 153568448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_03
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 260
+        width: 170
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5382353, y: 0.004201681}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a4b868e4dd94114c84a25a5982e93d0
+      internalID: -1466714172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_04
+      rect:
+        serializedVersion: 2
+        x: 2626
+        y: 260
+        width: 178
+        height: 232
+      alignment: 9
+      pivot: {x: 0.57865167, y: 0.0064655175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7489a1901b76f04498e92d06b685e641
+      internalID: -1559405372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_05
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 260
+        width: 184
+        height: 228
+      alignment: 9
+      pivot: {x: 0.58967394, y: 0.004385965}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baa2bd1132c962a48bd087bf83ad6e5b
+      internalID: 425598444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_06
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 506
+        width: 188
+        height: 226
+      alignment: 9
+      pivot: {x: 0.5984042, y: 0.0088495575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca6cffe2d36f7d94d865a06db2dea271
+      internalID: -1129823317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_07
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 506
+        width: 190
+        height: 224
+      alignment: 9
+      pivot: {x: 0.6052632, y: 0.0066964286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 860a536cd9f4ff2449a8a0ede31e465c
+      internalID: -1092005185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_08
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 506
+        width: 192
+        height: 224
+      alignment: 9
+      pivot: {x: 0.6041667, y: 0.011160715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49665b3fab1495f46bed2c13f96d6cb0
+      internalID: -1056442929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_09
+      rect:
+        serializedVersion: 2
+        x: 2242
+        y: 506
+        width: 196
+        height: 222
+      alignment: 9
+      pivot: {x: 0.59438777, y: 0.0045045046}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81eef0458d7637147bf8c36edce5cfa8
+      internalID: -964465754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 506
+        width: 196
+        height: 226
+      alignment: 9
+      pivot: {x: 0.5739796, y: 0.0088495575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e89188bedb26e45499178a73e6f83799
+      internalID: -1798493584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_11
+      rect:
+        serializedVersion: 2
+        x: 2968
+        y: 260
+        width: 196
+        height: 228
+      alignment: 9
+      pivot: {x: 0.54846936, y: 0.00877193}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cf35435d08adff47bb2d3883abef75e
+      internalID: 1725628285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_12
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 506
+        width: 194
+        height: 226
+      alignment: 9
+      pivot: {x: 0.53092784, y: 0.0044247787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be4d03ac2bf1ad749bbeed06c19badd6
+      internalID: 728961820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_13
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 506
+        width: 192
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5234375, y: 0.011160715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b5b84607eb5e2d408e4369f9f22fa4d
+      internalID: -961892215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_14
+      rect:
+        serializedVersion: 2
+        x: 2442
+        y: 506
+        width: 190
+        height: 222
+      alignment: 9
+      pivot: {x: 0.51842105, y: 0.009009009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 904315aa80ba15b4e88b96048674c6fb
+      internalID: 1873346563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_15
+      rect:
+        serializedVersion: 2
+        x: 2636
+        y: 506
+        width: 188
+        height: 220
+      alignment: 9
+      pivot: {x: 0.51329786, y: 0.0045454544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd462f9097280b847b5945435af5ead4
+      internalID: 857254240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_16
+      rect:
+        serializedVersion: 2
+        x: 2828
+        y: 506
+        width: 186
+        height: 220
+      alignment: 9
+      pivot: {x: 0.5, y: 0.006818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4fa14f67752da54b8ef897dea150dcc
+      internalID: 1147714554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_17
+      rect:
+        serializedVersion: 2
+        x: 1698
+        y: 506
+        width: 184
+        height: 224
+      alignment: 9
+      pivot: {x: 0.4972826, y: 0.011160715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 416b7daa52925d74b82bed7317605a79
+      internalID: 1324868639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_18
+      rect:
+        serializedVersion: 2
+        x: 2242
+        y: 260
+        width: 194
+        height: 232
+      alignment: 9
+      pivot: {x: 0.52061856, y: 0.010775862}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3461b24b83f4a3241b873c4bd4ddac85
+      internalID: -838319177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_19
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 260
+        width: 200
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5375, y: 0.010504202}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3addc9ab020e1bc41be1a4f6fd2ab22c
+      internalID: -1750414883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_20
+      rect:
+        serializedVersion: 2
+        x: 2504
+        y: 2
+        width: 206
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5485437, y: 0.0102459015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d6d5b501202ab24db1f2986a79a0ad8
+      internalID: 357648647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_21
+      rect:
+        serializedVersion: 2
+        x: 2292
+        y: 2
+        width: 208
+        height: 246
+      alignment: 9
+      pivot: {x: 0.56009614, y: 0.008130081}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2373e9905a78f3c4d95e1a45437144e8
+      internalID: 319585874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_22
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 2
+        width: 212
+        height: 248
+      alignment: 9
+      pivot: {x: 0.5613208, y: 0.008064516}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fd5cbb268f88f64bbae80ccc4621d8d
+      internalID: -1065055531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_23
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 2
+        width: 210
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5619048, y: 0.008}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c856668c2d084cb4cab31061001c1144
+      internalID: -614902510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_24
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 2
+        width: 208
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5576923, y: 0.006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 704ce3eb043db7f439d69659374643d4
+      internalID: -502307793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_25
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 2
+        width: 204
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5441176, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ef54e2f6a30b5b469ea950bb58456c8
+      internalID: 1980500472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_26
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2
+        width: 190
+        height: 248
+      alignment: 9
+      pivot: {x: 0.5131579, y: 0.006048387}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e641f061befdac740a436e7574eabe9f
+      internalID: 79516642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_27
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 2
+        width: 176
+        height: 250
+      alignment: 9
+      pivot: {x: 0.51420456, y: 0.008}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edfdecc3e4c883046b6e1a4b145c746e
+      internalID: 1808039943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_28
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 2
+        width: 174
+        height: 252
+      alignment: 9
+      pivot: {x: 0.50287354, y: 0.003968254}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fca525d2f0f4ab242997c98bd8a06773
+      internalID: -749176261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_29
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 174
+        height: 254
+      alignment: 9
+      pivot: {x: 0.48850575, y: 0.005905512}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab9389943b4ec154297f71954d9f9627
+      internalID: -110000889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_30
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 2
+        width: 170
+        height: 250
+      alignment: 9
+      pivot: {x: 0.4617647, y: -0.004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8ca3d994359f34459876713f905873a
+      internalID: -1985424922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_31
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 2
+        width: 166
+        height: 250
+      alignment: 9
+      pivot: {x: 0.45180723, y: 0.004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86328f7ea98337a47b861b56a0c50dd3
+      internalID: 58595827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_32
+      rect:
+        serializedVersion: 2
+        x: 3086
+        y: 2
+        width: 164
+        height: 244
+      alignment: 9
+      pivot: {x: 0.49085367, y: 0.008196721}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b483ada4a23f14843a46e3eeee28d6f8
+      internalID: 1490202868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_33
+      rect:
+        serializedVersion: 2
+        x: 1702
+        y: 260
+        width: 156
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5192308, y: 0.008403362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d799a57ddf61ce6439a14fcdd17dbae6
+      internalID: 1076998150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_34
+      rect:
+        serializedVersion: 2
+        x: 2808
+        y: 260
+        width: 156
+        height: 230
+      alignment: 9
+      pivot: {x: 0.51602566, y: 0.004347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 514c165259f37a549be6adc71b9c46f4
+      internalID: -99700712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_35
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 506
+        width: 160
+        height: 226
+      alignment: 9
+      pivot: {x: 0.515625, y: 0.0044247787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c05b04be925c1434daf965eb0fae4575
+      internalID: 1100200604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_36
+      rect:
+        serializedVersion: 2
+        x: 2074
+        y: 506
+        width: 164
+        height: 224
+      alignment: 9
+      pivot: {x: 0.51829267, y: 0.004464286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0acd6a0d28efe6e45ab0e00283a00878
+      internalID: 248073899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_37
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 506
+        width: 172
+        height: 226
+      alignment: 9
+      pivot: {x: 0.5406977, y: 0.011061947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db12a323899c1ef4bba23f2a7b502e70
+      internalID: -722844023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_38
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 506
+        width: 176
+        height: 226
+      alignment: 9
+      pivot: {x: 0.55397725, y: 0.0044247787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0a4eec6675797049907fa8b7d09ecde
+      internalID: 310765928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_39
+      rect:
+        serializedVersion: 2
+        x: 2440
+        y: 260
+        width: 182
+        height: 232
+      alignment: 9
+      pivot: {x: 0.5604396, y: 0.010775862}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4f6d0683704cd843824895c0c7b9c22
+      internalID: 204967767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_40
+      rect:
+        serializedVersion: 2
+        x: 1862
+        y: 260
+        width: 186
+        height: 236
+      alignment: 9
+      pivot: {x: 0.57258064, y: 0.004237288}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5b7c15d228affd49ba1be92407da388
+      internalID: -1505946063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_41
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 260
+        width: 186
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5752688, y: 0.006302521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b81ea0796cd9ca3438de6bd933bc4a67
+      internalID: 75018765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_42
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 260
+        width: 186
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5752688, y: 0.010416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80eeff79b545c3e40a3b9d9e4c787259
+      internalID: -1532066289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_43
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 260
+        width: 184
+        height: 240
+      alignment: 9
+      pivot: {x: 0.58152175, y: 0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c893ff90fb632e34f88ad6a7236e8cca
+      internalID: 1983524250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_44
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 260
+        width: 182
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5906593, y: 0.010330578}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fba7a3a399a4ab41b9369f976fa1fbf
+      internalID: -906186522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_45
+      rect:
+        serializedVersion: 2
+        x: 3254
+        y: 2
+        width: 184
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5869565, y: 0.008264462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c03e8336e84ecf34dbd3867afb2d6222
+      internalID: -1286379180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_46
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 260
+        width: 184
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5923913, y: 0.004132231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf10a42fab06b8443969315a19f61308
+      internalID: -1156869061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_47
+      rect:
+        serializedVersion: 2
+        x: 2714
+        y: 2
+        width: 186
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5967742, y: 0.0102459015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb42273e85926db4d9b56e070b24f187
+      internalID: 1892441871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_48
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 260
+        width: 186
+        height: 240
+      alignment: 9
+      pivot: {x: 0.59408605, y: 0.004166667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2117704d02765094cb2a445c6ccad5d9
+      internalID: -155528416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_49
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 260
+        width: 186
+        height: 238
+      alignment: 9
+      pivot: {x: 0.59408605, y: 0.008403362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 610d78f726114e74c9189e6e2def4652
+      internalID: 1094544962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_50
+      rect:
+        serializedVersion: 2
+        x: 2052
+        y: 260
+        width: 186
+        height: 234
+      alignment: 9
+      pivot: {x: 0.5913978, y: 0.0064102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97e5eb6bca7932e4abb6cd8e9b98a387
+      internalID: 740700986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_51
+      rect:
+        serializedVersion: 2
+        x: 3356
+        y: 260
+        width: 184
+        height: 228
+      alignment: 9
+      pivot: {x: 0.58967394, y: 0.010964912}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a531b8c1eaacb224fbe24cafd541f88b
+      internalID: -968535862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_52
+      rect:
+        serializedVersion: 2
+        x: 1886
+        y: 506
+        width: 184
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5869565, y: 0.008928572}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8111a82069fd7c46a5bbcc0c8fe4703
+      internalID: -1568345523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_53
+      rect:
+        serializedVersion: 2
+        x: 3018
+        y: 506
+        width: 182
+        height: 220
+      alignment: 9
+      pivot: {x: 0.58516484, y: 0.011363637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29886dcd7b7c8004f885c3359919829f
+      internalID: -312320217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_54
+      rect:
+        serializedVersion: 2
+        x: 3204
+        y: 506
+        width: 184
+        height: 218
+      alignment: 9
+      pivot: {x: 0.5570652, y: 0.03211009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92629df82cbefb24a8ce4e3652d36e9e
+      internalID: -999124152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUp_55
+      rect:
+        serializedVersion: 2
+        x: 3392
+        y: 506
+        width: 184
+        height: 216
+      alignment: 9
+      pivot: {x: 0.54891306, y: 0.027777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 832bb8527da9c6e43885f5c5ecdf526b
+      internalID: -1740440818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 52f6a24fccd0a994ba3dedf4b64f1049
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PowerUp_00: -2005558309
+      PowerUp_01: -289675460
+      PowerUp_02: 153568448
+      PowerUp_03: -1466714172
+      PowerUp_04: -1559405372
+      PowerUp_05: 425598444
+      PowerUp_06: -1129823317
+      PowerUp_07: -1092005185
+      PowerUp_08: -1056442929
+      PowerUp_09: -964465754
+      PowerUp_10: -1798493584
+      PowerUp_11: 1725628285
+      PowerUp_12: 728961820
+      PowerUp_13: -961892215
+      PowerUp_14: 1873346563
+      PowerUp_15: 857254240
+      PowerUp_16: 1147714554
+      PowerUp_17: 1324868639
+      PowerUp_18: -838319177
+      PowerUp_19: -1750414883
+      PowerUp_20: 357648647
+      PowerUp_21: 319585874
+      PowerUp_22: -1065055531
+      PowerUp_23: -614902510
+      PowerUp_24: -502307793
+      PowerUp_25: 1980500472
+      PowerUp_26: 79516642
+      PowerUp_27: 1808039943
+      PowerUp_28: -749176261
+      PowerUp_29: -110000889
+      PowerUp_30: -1985424922
+      PowerUp_31: 58595827
+      PowerUp_32: 1490202868
+      PowerUp_33: 1076998150
+      PowerUp_34: -99700712
+      PowerUp_35: 1100200604
+      PowerUp_36: 248073899
+      PowerUp_37: -722844023
+      PowerUp_38: 310765928
+      PowerUp_39: 204967767
+      PowerUp_40: -1505946063
+      PowerUp_41: 75018765
+      PowerUp_42: -1532066289
+      PowerUp_43: 1983524250
+      PowerUp_44: -906186522
+      PowerUp_45: -1286379180
+      PowerUp_46: -1156869061
+      PowerUp_47: 1892441871
+      PowerUp_48: -155528416
+      PowerUp_49: 1094544962
+      PowerUp_50: 740700986
+      PowerUp_51: -968535862
+      PowerUp_52: -1568345523
+      PowerUp_53: -312320217
+      PowerUp_54: -999124152
+      PowerUp_55: -1740440818
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

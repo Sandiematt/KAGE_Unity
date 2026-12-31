@@ -242,6 +242,7 @@ namespace Kage
             new KeyTrim { key = "boss_raikon_arc_wheel", trim = 0.80f },
             new KeyTrim { key = "boss_kuroe_*", trim = 0.90f },
             new KeyTrim { key = "boss_garan_*", trim = 0.90f },
+            new KeyTrim { key = "boss_gonryu_*", trim = 0.88f },
             new KeyTrim { key = "boss_hisame_*", trim = 0.89f },
             new KeyTrim { key = "boss_shiden_*", trim = 0.90f },
             new KeyTrim { key = "def_answer_tell", trim = 0.75f },

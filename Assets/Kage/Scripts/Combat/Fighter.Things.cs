@@ -27,7 +27,7 @@ namespace Kage
 
         /// <summary>He is in a state that a thing stays in his hands in.</summary>
         internal bool MayHold => isActiveAndEnabled && !HeldForChain && (state is FState.Idle or FState.Walk or FState.Run or FState.Crouch or FState.Skid or FState.Air or FState.Land ||
-            (state == FState.Attack && Things.Is(move)));
+            (state == FState.Attack && (Things.Is(move) || OrderPowderMoves.Throws(move))));
 
         /// <summary>Somebody to strike stands right before him.</summary>
         bool FoeBefore()
@@ -104,6 +104,7 @@ namespace Kage
         /// <summary>The frame a throw lets go on. True when <paramref name="m"/> is such a throw, so no shot of any other kind comes of it.</summary>
         bool ReleasesThing(MoveDef m)
         {
+            if (OrderPowderMoves.Throws(m)) { ctx.Things?.LetsGo(this, m.id); return true; }        // his own keg (ArenaThings.Powder.cs)
             if (!Things.Is(m)) return false;
             if (Thing != null) ctx.Things?.Throw(this, m.id, throwAim);
             throwAim = null;

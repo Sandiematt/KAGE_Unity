@@ -11,7 +11,7 @@ namespace Kage
     /// or a blow of Kage's sends it back, and it breaks, lies there or burns on where it ends. <see cref="StretchSession"/> ticks it last thing in a frame.</para>
     /// <para>The one roll, which kind a place brings next, is on the stream "things".</para>
     /// </summary>
-    public sealed class ArenaThings
+    public sealed partial class ArenaThings
     {
         /// <summary>A place that things come to.</summary>
         sealed class Spot
@@ -35,8 +35,12 @@ namespace Kage
         /// <summary>Everything that is whole or still lies there in pieces.</summary>
         public IReadOnlyList<ArenaThing> All => _all;
 
-        /// <summary>The things of <paramref name="road"/>, each at its place, or null for a road without any.</summary>
-        public static ArenaThings Build(FightContext ctx, Transform parent, StretchData road) => road.HasThings ? new ArenaThings(ctx, parent, road) : null;
+        /// <summary>The things of <paramref name="road"/>, each at its place, or null for a road without any and without a foe who brings his own (ArenaThings.Powder.cs).</summary>
+        public static ArenaThings Build(FightContext ctx, Transform parent, StretchData road)
+        {
+            bool powder = HasBearers(road);
+            return road.HasThings || powder ? new ArenaThings(ctx, parent, road) { _powder = powder } : null;
+        }
 
         ArenaThings(FightContext ctx, Transform parent, StretchData road)
         {
@@ -123,6 +127,7 @@ namespace Kage
         internal void Take(Fighter f, ArenaThing g)
         {
             Unlink(g);
+            Upright(g);
             (g.Holder, f.Thing) = (f, g);
             g.still = false;
             g.thrower = f;
@@ -189,6 +194,7 @@ namespace Kage
         void Fly(ArenaThing g, Fighter by, Vector2 centre, Vector2 velocity, ArenaFloors.Ledge through)
         {
             var k = g.Numbers;
+            Upright(g);
             (g.thrower, g.still, g.struck) = (by, false, false);
             g.Feet = centre - Vector2.up * (g.Height / 2f);
             var def = new ProjectileDef
@@ -319,32 +325,44 @@ namespace Kage
             GameFeel.Shake(.45f);
             GameFeel.Hitstop(6);
             Sound(at, "boss_akari_ring_burst", SfxKind.Thud, 1f);
+            Blast(at, t.burstRadius, t.burstDamage, g.thrower, "thing.keg.burst", null);
+            Catches(at, t.burstRadius, g);
+        }
 
+        /// <summary>The blow of a burst, a keg's or a whole rack's, on everybody near it but <paramref name="except"/>.</summary>
+        void Blast(Vector2 at, float radius, int damage, Fighter thrower, string moveId, Fighter except)
+        {
+            var t = T;
             foreach (var f in _ctx.Fighters.ToArray())
             {
-                if (f == null || !f.isActiveAndEnabled || f.state == FState.KO) continue;
+                if (f == null || f == except || !f.isActiveAndEnabled || f.state == FState.KO) continue;
                 var body = new Vector2(f.Pos.x, Mathf.Clamp(at.y, f.Pos.y + .1f, f.Pos.y + 1.6f));
-                if ((body - at).magnitude > t.burstRadius + .2f) continue;
+                if ((body - at).magnitude > radius + .2f) continue;
                 float away = Mathf.Abs(f.Pos.x - at.x) > .05f ? Mathf.Sign(f.Pos.x - at.x) : -f.facing;
-                var by = g.thrower != null && g.thrower.team != f.team ? g.thrower : f;
+                var by = thrower != null && thrower.team != f.team ? thrower : f;
                 var w = new HitWindow
                 {
-                    level = by == f ? HitLevel.Unblockable : HitLevel.Mid, dmg = t.burstDamage, stun = t.burstStun, postureMul = t.burstPosture,
+                    level = by == f ? HitLevel.Unblockable : HitLevel.Mid, dmg = damage, stun = t.burstStun, postureMul = t.burstPosture,
                     kb = new Vector2(t.burstPushX, t.burstPushY), heavy = true, knockdown = true, hitstop = 9, shake = .3f, radius = .1f,
                 };
                 var info = new HitInfo
                 {
                     attacker = by, w = w, dmg = DamageCalc.For(by == f ? null : by, f, w.dmg, false, false), kb = new Vector2(w.kb.x * away, w.kb.y),
-                    zone = HitZone.Body, contact = body, moveId = "thing.keg.burst", window = -1, origin = HitOrigin.Hazard,
+                    zone = HitZone.Body, contact = body, moveId = moveId, window = -1, origin = HitOrigin.Hazard,
                 };
                 if (by != f) ExternalHit.Deliver(by, f, info, out _);
                 else if (f.HittableBy(w)) f.ReceiveHit(info);
             }
-            // what lies near it: another keg catches, the rest breaks
+        }
+
+        /// <summary>What lies near a burst: another keg catches, the rest breaks. Where bearers are about a third one does not catch.</summary>
+        void Catches(Vector2 at, float radius, ArenaThing burst)
+        {
             foreach (var other in _all.ToArray())
             {
-                if (other == g || other.Gone || other.Holder != null || other.Flight != null || (other.Centre - at).magnitude > t.burstRadius) continue;
-                if (other.Kind == RoadThing.Keg) Light(other, 14); else Break(other);
+                if (other == burst || other.Gone || other.Holder != null || other.Flight != null || (other.Centre - at).magnitude > radius) continue;
+                if (other.Kind != RoadThing.Keg) Break(other);
+                else if (!_powder || other.Burns || Alight() < MostAlight) Light(other, 14);
             }
         }
 
@@ -422,8 +440,9 @@ namespace Kage
                     Vfx.I.Embers(new Vector2(x + Mathf.Sin(fire.Age * 2.4f) * half * .9f, y + .06f), new Vector2(0f, 1.5f), new Color(1f, .6f, .2f), .1f, .45f);
             }
 
-            if (encounter < 0) return;
-            int whole = Whole(encounter), most = _road.Encounters[encounter].Arena.MostThings;
+            TickRacks();
+            if (encounter < 0 || _road.Encounters[encounter].Arena is not { } arena) return;
+            int whole = Whole(encounter), most = arena.MostThings;
             foreach (var s in _spots)
             {
                 if (s.encounter != encounter || s.thing != null) continue;

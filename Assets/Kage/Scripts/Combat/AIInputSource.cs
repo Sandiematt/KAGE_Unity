@@ -60,6 +60,7 @@ namespace Kage
             oneButtonGuard = def.oneButtonGuard;
             ledgeWay = def.ledgeWay;
             ownThing = def.ownThing;
+            ownThrow = def.ownThrow;
             _characterParryRate = def.parryRate;
             parryRate = _characterParryRate > 0f ? _characterParryRate : profile?.parryRate ?? 0f;
             UseStyle(FoeStyles.For(def.id, chapter)); // the character's foe style, if it has one (ADR-0012); Act II road foes get theirs
@@ -107,6 +108,7 @@ namespace Kage
             var input = Decides(self);
             if (floors) MindsTheLevels(self, ref input);
             if (things) MeetsThings(self, ref input);               // and one with things to throw (AIInputSource.Things.cs)
+            if (things && ownThrow != null) LeavesTheFire(self, ref input);
             return input;
         }
 

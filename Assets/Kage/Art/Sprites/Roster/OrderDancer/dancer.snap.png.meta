@@ -1,0 +1,996 @@
+fileFormatVersion: 2
+guid: 5c9dd35536ce68a40a441e6a92b76ded
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dancer.snap_00
+      rect:
+        serializedVersion: 2
+        x: 2646
+        y: 220
+        width: 156
+        height: 198
+      alignment: 9
+      pivot: {x: 0.5641026, y: 0.013131313}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c26cbfaf3bc0b0f479d9d8d8a2305d34
+      internalID: 554150766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_01
+      rect:
+        serializedVersion: 2
+        x: 2806
+        y: 220
+        width: 180
+        height: 194
+      alignment: 9
+      pivot: {x: 0.54444444, y: 0.008247423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b99e3f89d8a2e3e4faade81c257c3ec0
+      internalID: -729164141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 220
+        width: 182
+        height: 202
+      alignment: 9
+      pivot: {x: 0.49175823, y: 0.012871287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5ba1f22f142ad54a867d6b88120d666
+      internalID: 220019724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_03
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 2
+        width: 154
+        height: 212
+      alignment: 9
+      pivot: {x: 0.46753246, y: 0.014622642}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2df93dddbfed9264e90858938c0124cc
+      internalID: -828161169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_04
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 2
+        width: 120
+        height: 212
+      alignment: 9
+      pivot: {x: 0.39166668, y: 0.0099056605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 756d563c98ec150409a779c752853252
+      internalID: -1137913017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_05
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 2
+        width: 110
+        height: 214
+      alignment: 9
+      pivot: {x: 0.33636364, y: 0.012149532}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51217f6ccdc09534d82a87cc7c5417eb
+      internalID: -1422042797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_06
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 2
+        width: 108
+        height: 214
+      alignment: 9
+      pivot: {x: 0.32407406, y: 0.014485981}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ecab2949aaf9b64daf6ea1b767c6ff5
+      internalID: -746861927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_07
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 2
+        width: 108
+        height: 214
+      alignment: 9
+      pivot: {x: 0.30555555, y: 0.012149532}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9114229a5019f344bbb27280e4f93363
+      internalID: 2143926769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_08
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 2
+        width: 116
+        height: 214
+      alignment: 9
+      pivot: {x: 0.27155173, y: 0.0074766357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5445b30125dc4b3419be74188773b7e3
+      internalID: 300687510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 142
+        height: 214
+      alignment: 9
+      pivot: {x: 0.27112675, y: 0.014485981}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa55ca7965a0489499c694a380e85c53
+      internalID: 50249297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_10
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 2
+        width: 168
+        height: 208
+      alignment: 9
+      pivot: {x: 0.27083334, y: 0.0076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b15d17fea7c7e2243be40309a7162de1
+      internalID: 20596560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_11
+      rect:
+        serializedVersion: 2
+        x: 2434
+        y: 2
+        width: 212
+        height: 202
+      alignment: 9
+      pivot: {x: 0.19339623, y: 0.007920792}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0495e26b1893dc342a5c16db4cffb42c
+      internalID: 1380476007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_12
+      rect:
+        serializedVersion: 2
+        x: 2650
+        y: 2
+        width: 206
+        height: 202
+      alignment: 9
+      pivot: {x: 0.19660194, y: 0.01039604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 619a99aa37ca9704bb684736730603b9
+      internalID: -1441781187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_13
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 2
+        width: 198
+        height: 202
+      alignment: 9
+      pivot: {x: 0.20959596, y: 0.012871287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 846ab06002fd73d4cb89df192600e08b
+      internalID: -137009626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_14
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 220
+        width: 196
+        height: 200
+      alignment: 9
+      pivot: {x: 0.21428572, y: 0.0105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eae7387ba9323640b9b69017da29bdd
+      internalID: 379629468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_15
+      rect:
+        serializedVersion: 2
+        x: 2442
+        y: 220
+        width: 200
+        height: 198
+      alignment: 9
+      pivot: {x: 0.2125, y: 0.008080808}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c468f626d6fc3804aa8d268e7a9be0a5
+      internalID: -683117876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_16
+      rect:
+        serializedVersion: 2
+        x: 2228
+        y: 220
+        width: 210
+        height: 198
+      alignment: 9
+      pivot: {x: 0.2, y: 0.013131313}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f17e0be459f892d4db572e2d6cbe22f6
+      internalID: -1009828975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_17
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 220
+        width: 218
+        height: 198
+      alignment: 9
+      pivot: {x: 0.19036697, y: 0.015656566}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13a4268c5f981094f97a97278740bcfa
+      internalID: -1068155277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_18
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 220
+        width: 216
+        height: 198
+      alignment: 9
+      pivot: {x: 0.1875, y: 0.015656566}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 846ba87e32797b9489997c1b67f5681b
+      internalID: 267676893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_19
+      rect:
+        serializedVersion: 2
+        x: 2012
+        y: 220
+        width: 212
+        height: 198
+      alignment: 9
+      pivot: {x: 0.18867925, y: 0.010606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97d3d41c223aacb47856f21cbff86a48
+      internalID: -302467625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_20
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 220
+        width: 202
+        height: 200
+      alignment: 9
+      pivot: {x: 0.19554456, y: 0.0155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22780f07ecc641047b46e92c594d2513
+      internalID: -1675029982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_21
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 220
+        width: 180
+        height: 200
+      alignment: 9
+      pivot: {x: 0.21388888, y: 0.008}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 414eabeefe92cc1409a077c5cef4ecae
+      internalID: -503816033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_22
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 220
+        width: 154
+        height: 202
+      alignment: 9
+      pivot: {x: 0.24025974, y: 0.01039604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e9de5fcdaf77b44683519a9f438e1d7
+      internalID: 848452471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_23
+      rect:
+        serializedVersion: 2
+        x: 2056
+        y: 2
+        width: 132
+        height: 204
+      alignment: 9
+      pivot: {x: 0.2689394, y: 0.015196078}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 841330d6567f8f145acf0a3858e016d5
+      internalID: 1557420889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_24
+      rect:
+        serializedVersion: 2
+        x: 2314
+        y: 2
+        width: 116
+        height: 204
+      alignment: 9
+      pivot: {x: 0.28448275, y: 0.010294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66adb665139572c48809e5f5406e2679
+      internalID: 1370777435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_25
+      rect:
+        serializedVersion: 2
+        x: 2192
+        y: 2
+        width: 118
+        height: 204
+      alignment: 9
+      pivot: {x: 0.2584746, y: 0.007843138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9bbe5bbfa6ad024b957896bbe685ae1
+      internalID: 1291223473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_26
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 2
+        width: 120
+        height: 206
+      alignment: 9
+      pivot: {x: 0.24583334, y: 0.015048544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f02a55e49efc2f4fb702800b6a80e21
+      internalID: -2048218456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_27
+      rect:
+        serializedVersion: 2
+        x: 1642
+        y: 2
+        width: 126
+        height: 206
+      alignment: 9
+      pivot: {x: 0.2936508, y: 0.012621359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfdff4b5a0c1fa84badb505485bbe0f7
+      internalID: 1548977204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_28
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 2
+        width: 132
+        height: 208
+      alignment: 9
+      pivot: {x: 0.3560606, y: 0.014903846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47c66d066380a9e43814c26d0dd97931
+      internalID: -1247882939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_29
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 2
+        width: 142
+        height: 206
+      alignment: 9
+      pivot: {x: 0.45422536, y: 0.0077669905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fd9eba6146ffc14dbc29299aa7149a9
+      internalID: 1244796714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_30
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 2
+        width: 144
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5173611, y: 0.014903846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16a813d4ac0e0564c92edfbf13309365
+      internalID: 1621963914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_31
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 2
+        width: 148
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5371622, y: 0.014903846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb526a4841c5c6e44a15fc78f9f43194
+      internalID: -1406960909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_32
+      rect:
+        serializedVersion: 2
+        x: 1896
+        y: 2
+        width: 156
+        height: 204
+      alignment: 9
+      pivot: {x: 0.55448717, y: 0.007843138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcbbdad802f100b4ea716cad77b7bc61
+      internalID: -1059724194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_33
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 220
+        width: 156
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5641026, y: 0.007920792}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6639cef291bd5b43a393db71990516e
+      internalID: -1842442464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_34
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 220
+        width: 160
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5375, y: 0.012871287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63b7a4217597dad4ebd46b8fd24c912e
+      internalID: -1645528766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_35
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 220
+        width: 152
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5427632, y: 0.008}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2de0e8542c6f5e24383cd6efd53e2479
+      internalID: -1279144814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.snap_36
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 220
+        width: 150
+        height: 200
+      alignment: 9
+      pivot: {x: 0.52666664, y: 0.013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dd600e2c76f64044aabb678e52e0b72
+      internalID: 383017068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3164f7b1003ad2240aab8398d3b0366b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dancer.snap_00: 554150766
+      dancer.snap_01: -729164141
+      dancer.snap_02: 220019724
+      dancer.snap_03: -828161169
+      dancer.snap_04: -1137913017
+      dancer.snap_05: -1422042797
+      dancer.snap_06: -746861927
+      dancer.snap_07: 2143926769
+      dancer.snap_08: 300687510
+      dancer.snap_09: 50249297
+      dancer.snap_10: 20596560
+      dancer.snap_11: 1380476007
+      dancer.snap_12: -1441781187
+      dancer.snap_13: -137009626
+      dancer.snap_14: 379629468
+      dancer.snap_15: -683117876
+      dancer.snap_16: -1009828975
+      dancer.snap_17: -1068155277
+      dancer.snap_18: 267676893
+      dancer.snap_19: -302467625
+      dancer.snap_20: -1675029982
+      dancer.snap_21: -503816033
+      dancer.snap_22: 848452471
+      dancer.snap_23: 1557420889
+      dancer.snap_24: 1370777435
+      dancer.snap_25: 1291223473
+      dancer.snap_26: -2048218456
+      dancer.snap_27: 1548977204
+      dancer.snap_28: -1247882939
+      dancer.snap_29: 1244796714
+      dancer.snap_30: 1621963914
+      dancer.snap_31: -1406960909
+      dancer.snap_32: -1059724194
+      dancer.snap_33: -1842442464
+      dancer.snap_34: -1645528766
+      dancer.snap_35: -1279144814
+      dancer.snap_36: 383017068
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

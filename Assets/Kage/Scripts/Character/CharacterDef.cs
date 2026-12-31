@@ -145,6 +145,8 @@ namespace Kage
         /// what he finds. Only on a road with things.
         /// </summary>
         public string ownThing;
+        /// <summary>The ability he throws it up with, if he has a throw of his own: he then never fetches what lies about. Null: he throws as Kage does (<see cref="Things.ThrowUp"/>).</summary>
+        public string ownThrow;
         /// <summary>Ability ids this character may use, in slot order (ADR-0008).</summary>
         public List<string> abilities = new();
         /// <summary>BossDef id when the character has phases (ADR-0008); else null.</summary>

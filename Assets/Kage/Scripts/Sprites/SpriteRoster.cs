@@ -216,6 +216,8 @@ namespace Kage
             ["order_ironclad"] = (23, 11),
             ["order_runner"] = (15, 7),
             ["order_shieldbearer"] = (27, 12),
+            ["order_dancer"] = (25, 11),
+            ["order_powder"] = (34, 16),
             ["order_stalker"] = (23, 11),
             ["raikon"] = (240, 107),
             ["sayo"] = (126, 56),

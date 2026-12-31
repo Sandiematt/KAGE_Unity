@@ -1,0 +1,2353 @@
+fileFormatVersion: 2
+guid: 5d1d03f647164614ca4675c3f0820f88
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dancer.cross_00
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 2
+        width: 136
+        height: 202
+      alignment: 9
+      pivot: {x: 0.4742647, y: 0.0074257427}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b1231e89cebb8647929c8c0e042308c
+      internalID: -93084525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_01
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 2
+        width: 120
+        height: 202
+      alignment: 9
+      pivot: {x: 0.1625, y: 0.00990099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23f4f61a81977a448adcb3e17456949d
+      internalID: 1317763997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_02
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 612
+        width: 96
+        height: 184
+      alignment: 9
+      pivot: {x: -0.041666668, y: 0.013586956}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5944f4617750869418ecd648b357072a
+      internalID: -388053928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_03
+      rect:
+        serializedVersion: 2
+        x: 1988
+        y: 612
+        width: 108
+        height: 180
+      alignment: 9
+      pivot: {x: -0.037037037, y: 0.011111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36e6d5e29b5ea6c4b85b32088e4d1924
+      internalID: -1416535135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_04
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 612
+        width: 116
+        height: 180
+      alignment: 9
+      pivot: {x: -0.01724138, y: 0.011111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a46943bb146a2ec4fb7ad349f97211f2
+      internalID: -2119899609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_05
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 612
+        width: 132
+        height: 180
+      alignment: 9
+      pivot: {x: 0.022727273, y: 0.013888889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d094cf121a77af74d9509acac4d14a23
+      internalID: 1226249021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_06
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 800
+        width: 148
+        height: 176
+      alignment: 9
+      pivot: {x: 0.091216214, y: 0.017045455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af64dffa416ac184990a9fd2ef33a600
+      internalID: 627624181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_07
+      rect:
+        serializedVersion: 2
+        x: 1896
+        y: 800
+        width: 154
+        height: 174
+      alignment: 9
+      pivot: {x: 0.09415584, y: 0.014367816}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac8fa6aca3d554e45a280dc8407f21f6
+      internalID: 649895453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_08
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 982
+        width: 156
+        height: 166
+      alignment: 9
+      pivot: {x: 0.118589744, y: 0.012048192}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5eaba304611ccb40b1d06f6c68567a1
+      internalID: 631654739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_09
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1160
+        width: 158
+        height: 154
+      alignment: 9
+      pivot: {x: 0.14240506, y: 0.012987013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a5a824f1df660f4a82b76e3719f2205
+      internalID: 102570844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_10
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 1160
+        width: 160
+        height: 164
+      alignment: 9
+      pivot: {x: 0.175, y: 0.027439024}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1789c8d0f7e3a194987bacebfe6d79c3
+      internalID: 996910552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_11
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 982
+        width: 158
+        height: 172
+      alignment: 9
+      pivot: {x: 0.21202531, y: 0.02616279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bd1f3ca517b2ca47be4f4dbeb7c02d8
+      internalID: 296017337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_12
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 800
+        width: 162
+        height: 178
+      alignment: 9
+      pivot: {x: 0.23765433, y: 0.02247191}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68507ff546e59454fa62c2004fd850e9
+      internalID: -881410339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_13
+      rect:
+        serializedVersion: 2
+        x: 1726
+        y: 800
+        width: 166
+        height: 174
+      alignment: 9
+      pivot: {x: 0.26506025, y: 0.031609196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 226bdd6a92953034480c87a9ee509716
+      internalID: 1792530873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_14
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 1160
+        width: 190
+        height: 150
+      alignment: 9
+      pivot: {x: 0.26052633, y: 0.036666665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad03d4cdb44ca1c4a86037083592ac68
+      internalID: -86046064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_15
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 1328
+        width: 204
+        height: 128
+      alignment: 9
+      pivot: {x: 0.23039216, y: 0.0390625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5666131866fdbbd429f9d8b8d26503a1
+      internalID: 106416600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_16
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 1160
+        width: 200
+        height: 150
+      alignment: 9
+      pivot: {x: 0.18, y: 0.043333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d32865376bd35641a323c69e912c042
+      internalID: -1573070743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_17
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 982
+        width: 190
+        height: 166
+      alignment: 9
+      pivot: {x: 0.15789473, y: 0.03313253}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96a0f892b62f1ee4283546d5ff72fd2b
+      internalID: 1136723243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_18
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 612
+        width: 190
+        height: 182
+      alignment: 9
+      pivot: {x: 0.2263158, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcee803ba7d386b4981c6bc23cdf3c45
+      internalID: 934693659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_19
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 210
+        width: 194
+        height: 196
+      alignment: 9
+      pivot: {x: 0.31185567, y: 0.048469387}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f649b1a7cf87d0246a171a482ef88dec
+      internalID: -513873261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_20
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 2
+        width: 196
+        height: 200
+      alignment: 9
+      pivot: {x: 0.4030612, y: 0.03}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be05f2e3bb278024790f19a054af484b
+      internalID: -1784820494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_21
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 210
+        width: 198
+        height: 198
+      alignment: 9
+      pivot: {x: 0.479798, y: 0.007575758}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09f2ccfac4fbf9c47b10453b976fdd00
+      internalID: 364176102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_22
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 210
+        width: 198
+        height: 196
+      alignment: 9
+      pivot: {x: 0.530303, y: 0.0127551025}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 043d1eb0f695c044a88a6bf281936369
+      internalID: 2093827277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_23
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 414
+        width: 196
+        height: 192
+      alignment: 9
+      pivot: {x: 0.56632656, y: 0.018229166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8a03250b12ad3b43897f72bbbe10268
+      internalID: -1776311175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_24
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 612
+        width: 192
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5989583, y: 0.013888889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 126f63cad8da42f48b3e6f223e477ec4
+      internalID: -1335872933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_25
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 1160
+        width: 208
+        height: 158
+      alignment: 9
+      pivot: {x: 0.5625, y: 0.012658228}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72d5fd1299dd8a0469c894298e79acd6
+      internalID: 97802260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_26
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1160
+        width: 210
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5309524, y: 0.0121951215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9549fdae32ba664f844e0498dd31742
+      internalID: 539819682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_27
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 800
+        width: 206
+        height: 174
+      alignment: 9
+      pivot: {x: 0.5169903, y: 0.020114943}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1268c75bafae614a97835531ec84950
+      internalID: 473200470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_28
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 800
+        width: 206
+        height: 174
+      alignment: 9
+      pivot: {x: 0.47572815, y: 0.020114943}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5839e384a4febf4488f109279deff401
+      internalID: 1989473154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_29
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 800
+        width: 200
+        height: 178
+      alignment: 9
+      pivot: {x: 0.4925, y: 0.008426966}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d63d17dc8d993f34fa08abc696d1de33
+      internalID: -1341000605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_30
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 414
+        width: 182
+        height: 186
+      alignment: 9
+      pivot: {x: 0.5192308, y: -0.002688172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b429c38e1031803459f1f50ec972bdb5
+      internalID: 914479131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_31
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 414
+        width: 162
+        height: 192
+      alignment: 9
+      pivot: {x: 0.35185185, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41534db729d3df0418998ab9194e5847
+      internalID: 856988802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_32
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 210
+        width: 166
+        height: 194
+      alignment: 9
+      pivot: {x: 0.10843374, y: 0.005154639}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8844830b7ce09fd4aa538db63cbd1044
+      internalID: 1517169142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_33
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 210
+        width: 166
+        height: 194
+      alignment: 9
+      pivot: {x: -0.0873494, y: 0.010309278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82f1a0cb930096848898a0352854138b
+      internalID: -1568380941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_34
+      rect:
+        serializedVersion: 2
+        x: 1922
+        y: 210
+        width: 166
+        height: 194
+      alignment: 9
+      pivot: {x: -0.16566265, y: 0.030927835}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fbefbe495d53d143853b5d866793c8d
+      internalID: 1636804624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_35
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 414
+        width: 164
+        height: 186
+      alignment: 9
+      pivot: {x: -0.14939025, y: 0.034946237}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41d24ff9cea79c248ae8996d45c7ddd5
+      internalID: 1610128308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_36
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 1160
+        width: 162
+        height: 164
+      alignment: 9
+      pivot: {x: -0.14506173, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84fd84f4097992f43a2e53d7e2406ff5
+      internalID: -1338917999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_37
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 1328
+        width: 172
+        height: 136
+      alignment: 9
+      pivot: {x: -0.037790697, y: 0.018382354}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d01004d296022ad4e85d8af07524c588
+      internalID: -220175839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_38
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 1328
+        width: 178
+        height: 126
+      alignment: 9
+      pivot: {x: 0.061797753, y: 0.011904762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d695d626f4943144ca158ab1af4edaa3
+      internalID: 98457152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_39
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 1328
+        width: 180
+        height: 126
+      alignment: 9
+      pivot: {x: 0.13055556, y: 0.023809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe29df001e70bb84c990d9c1f085dd93
+      internalID: -851405055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_40
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 1328
+        width: 178
+        height: 124
+      alignment: 9
+      pivot: {x: 0.18820225, y: 0.016129032}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dae38b79d4530a04b9d2529c47731a5b
+      internalID: 851336215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_41
+      rect:
+        serializedVersion: 2
+        x: 1876
+        y: 1328
+        width: 174
+        height: 122
+      alignment: 9
+      pivot: {x: 0.22988506, y: 0.020491803}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5af989f1a32555347b47c01bcd6bba64
+      internalID: -1223209004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_42
+      rect:
+        serializedVersion: 2
+        x: 1698
+        y: 1328
+        width: 174
+        height: 124
+      alignment: 9
+      pivot: {x: 0.25862068, y: 0.02016129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3cbaec48dcc4404687aa3279074b003
+      internalID: -1113369380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_43
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 1328
+        width: 172
+        height: 132
+      alignment: 9
+      pivot: {x: 0.2877907, y: 0.011363637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9dca3520012d6842a9332acf56c52de
+      internalID: 1224107161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_44
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 1328
+        width: 182
+        height: 148
+      alignment: 9
+      pivot: {x: 0.36263737, y: 0.02027027}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5cb0e7a9dc4254419d5daa60fdef58d
+      internalID: 1258419306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_45
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 1160
+        width: 192
+        height: 160
+      alignment: 9
+      pivot: {x: 0.41145834, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11b623c9c4340ee46acd9f7ecd663917
+      internalID: 886301667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_46
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 982
+        width: 192
+        height: 170
+      alignment: 9
+      pivot: {x: 0.49739584, y: 0.011764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a07a811e31d31eb4489ada091c1782f4
+      internalID: -1956424252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_47
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 800
+        width: 170
+        height: 176
+      alignment: 9
+      pivot: {x: 0.62647057, y: 0.0085227275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba00d9804dd5e3346ac1f960cdd3c3d3
+      internalID: -1599143015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_48
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 612
+        width: 158
+        height: 180
+      alignment: 9
+      pivot: {x: 0.613924, y: 0.011111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0b3fcbc02e29414faf6346454677341
+      internalID: 757205688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_49
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 612
+        width: 134
+        height: 180
+      alignment: 9
+      pivot: {x: 0.48134327, y: 0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9cc36774ec73c74982d2c605bca72e8
+      internalID: -2058201256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_50
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 612
+        width: 156
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5576923, y: 0.013736264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b5530f9e19d5cb449df006d9d12dc97
+      internalID: 1960546038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_51
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 612
+        width: 178
+        height: 182
+      alignment: 9
+      pivot: {x: 0.58146065, y: 0.016483517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90d394ea2c6841a4283c5d9659681fee
+      internalID: 1873310496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_52
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 612
+        width: 186
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5860215, y: 0.010989011}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a51c6d9c672234f438b015e8a141c69a
+      internalID: 1882148785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_53
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 612
+        width: 194
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5463917, y: 0.011111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f80b75890a5283147982faca05f34237
+      internalID: -1955827072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_54
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 800
+        width: 216
+        height: 178
+      alignment: 9
+      pivot: {x: 0.4537037, y: 0.011235955}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a3273f0dfede4542b90b228416fc32d
+      internalID: 1381299284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_55
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 800
+        width: 230
+        height: 176
+      alignment: 9
+      pivot: {x: 0.3869565, y: 0.011363637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4df0471ab2603f4291c0ede63af4ab5
+      internalID: -309290048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_56
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 982
+        width: 230
+        height: 172
+      alignment: 9
+      pivot: {x: 0.35, y: 0.008720931}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c794f806931182458a8e9bb5691d00e
+      internalID: 1215917306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_57
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 982
+        width: 222
+        height: 168
+      alignment: 9
+      pivot: {x: 0.32882884, y: 0.008928572}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ffb84edcbfa4cc4890b243073cb8661
+      internalID: 2017730726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_58
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 982
+        width: 214
+        height: 172
+      alignment: 9
+      pivot: {x: 0.3084112, y: 0.014534884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58d4586769923654099b1c0748e69982
+      internalID: -1162049093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_59
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 612
+        width: 206
+        height: 182
+      alignment: 9
+      pivot: {x: 0.29126215, y: 0.016483517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e0b55e3f18e8564da7d5d089c77b08e
+      internalID: -432224186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_60
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 414
+        width: 202
+        height: 186
+      alignment: 9
+      pivot: {x: 0.27227724, y: 0.008064516}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0a1cc35ab5627f47b64ea687ece0f74
+      internalID: 1734719117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_61
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 414
+        width: 198
+        height: 190
+      alignment: 9
+      pivot: {x: 0.25757575, y: 0.015789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 921df09d6a91ece488786925e547864a
+      internalID: -1553721907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_62
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 414
+        width: 190
+        height: 192
+      alignment: 9
+      pivot: {x: 0.24736843, y: 0.015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d199d820703ad841af508eb3fdea6c8
+      internalID: -1204361352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_63
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 210
+        width: 178
+        height: 194
+      alignment: 9
+      pivot: {x: 0.24719101, y: 0.0077319588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 160cbb3f9be03c44bbd7955bdf85a475
+      internalID: -169507570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_64
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 210
+        width: 158
+        height: 196
+      alignment: 9
+      pivot: {x: 0.25632912, y: 0.010204081}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82e18c690b4b89b42a14b8f1bf0fa572
+      internalID: 1265069897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_65
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 414
+        width: 142
+        height: 194
+      alignment: 9
+      pivot: {x: 0.26760563, y: 0.012886598}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 531241934aaddac48b0bc235093168e1
+      internalID: -534311547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_66
+      rect:
+        serializedVersion: 2
+        x: 1788
+        y: 414
+        width: 126
+        height: 186
+      alignment: 9
+      pivot: {x: 0.2777778, y: 0.01344086}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e8010eaab61aa443a728304190b586a
+      internalID: 1131509484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_67
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 982
+        width: 116
+        height: 174
+      alignment: 9
+      pivot: {x: 0.27586207, y: 0.014367816}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d72c8666c1acc84429e1dc099f2f9207
+      internalID: 972119950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_68
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 1160
+        width: 106
+        height: 156
+      alignment: 9
+      pivot: {x: 0.2735849, y: 0.016025642}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 712f04da0fc01614aba2a9824c11883a
+      internalID: -237920731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_69
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 1328
+        width: 96
+        height: 150
+      alignment: 9
+      pivot: {x: 0.27083334, y: 0.02}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbc5a0fe189fe7448af9e997841c9b28
+      internalID: 1624905278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_70
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 1328
+        width: 92
+        height: 150
+      alignment: 9
+      pivot: {x: 0.25543478, y: 0.02}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6d49ab57020ce844b155e37cb48158a
+      internalID: 232823401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_71
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 1328
+        width: 92
+        height: 150
+      alignment: 9
+      pivot: {x: 0.23913044, y: 0.02}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83892b7a2dadd444ab1cbacfe99d6965
+      internalID: -225535674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_72
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1328
+        width: 106
+        height: 150
+      alignment: 9
+      pivot: {x: 0.3301887, y: 0.016666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a94d4bdd884ae74f8b7c0d979ad9c0c
+      internalID: 996002787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_73
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 1160
+        width: 118
+        height: 150
+      alignment: 9
+      pivot: {x: 0.3855932, y: 0.013333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34734412fc3b831409bda4ab09ddfad1
+      internalID: 299001384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_74
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 1160
+        width: 126
+        height: 154
+      alignment: 9
+      pivot: {x: 0.42460316, y: 0.016233766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22c9a77bd24db5840839c2d9ce6f0a32
+      internalID: -1106168637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_75
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 1160
+        width: 132
+        height: 160
+      alignment: 9
+      pivot: {x: 0.4659091, y: 0.01875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b030d1bb53f88d349a79143949bf4761
+      internalID: 2133745547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_76
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 982
+        width: 138
+        height: 166
+      alignment: 9
+      pivot: {x: 0.5, y: 0.018072288}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb17c48969072ab4aaf412b85659a201
+      internalID: 496161322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_77
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 982
+        width: 144
+        height: 170
+      alignment: 9
+      pivot: {x: 0.5243056, y: 0.014705882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c74939ecc2eca2a43b2ecdef09a49500
+      internalID: -602657241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_78
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 982
+        width: 146
+        height: 174
+      alignment: 9
+      pivot: {x: 0.5376712, y: 0.011494253}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0786eb0ba44bfae46acbefda99086cf2
+      internalID: 741907357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_79
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 800
+        width: 150
+        height: 178
+      alignment: 9
+      pivot: {x: 0.5366667, y: 0.011235955}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6aa126b60767724eb717c648329754c
+      internalID: 507014753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_80
+      rect:
+        serializedVersion: 2
+        x: 1918
+        y: 414
+        width: 152
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5427632, y: 0.008152174}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a4330649e16b024ab488d134613073c
+      internalID: 1661525709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_81
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 414
+        width: 154
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5487013, y: 0.013157895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9ee9e5f71af606418fd7d475cb8d234
+      internalID: -162225211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_82
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 414
+        width: 156
+        height: 194
+      alignment: 9
+      pivot: {x: 0.5608974, y: 0.010309278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09113ebe83612884a86d48dcf32545a0
+      internalID: 1662447589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_83
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 210
+        width: 158
+        height: 198
+      alignment: 9
+      pivot: {x: 0.56962025, y: 0.01010101}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df8e644112c946442802afe169dc5471
+      internalID: -1332780732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_84
+      rect:
+        serializedVersion: 2
+        x: 1830
+        y: 2
+        width: 162
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5771605, y: 0.0075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb9ac0a953572d041b63a546d75ee232
+      internalID: -910068822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_85
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 2
+        width: 164
+        height: 202
+      alignment: 9
+      pivot: {x: 0.58536583, y: 0.0074257427}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 840103a41b494b644b074eeeb5d29358
+      internalID: -353288858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_86
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 2
+        width: 166
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5873494, y: 0.012254902}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08b2e765d757fd94aa6dc238b2da767f
+      internalID: -676490244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_87
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 168
+        height: 204
+      alignment: 9
+      pivot: {x: 0.58928573, y: 0.012254902}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73a9d64003be7af4084e02d3ed72266b
+      internalID: -820486035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_88
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 2
+        width: 168
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5952381, y: 0.0074257427}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d11ee986c03ab74683cf952672b81ab
+      internalID: 817622682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_89
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 2
+        width: 168
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5952381, y: 0.00990099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b09f673b49b295742b9cf5defa98926b
+      internalID: -157972954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_90
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 2
+        width: 168
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5952381, y: 0.012376238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01dffaec97bbbef418ac8744f1a1a014
+      internalID: -265394789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_91
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 2
+        width: 166
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5933735, y: 0.014851485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38f0997b12c2c214886b581806dffbd2
+      internalID: 1638226286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_92
+      rect:
+        serializedVersion: 2
+        x: 1662
+        y: 2
+        width: 164
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5792683, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f82e479e233d50d408f757a05d961e62
+      internalID: -50604724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_93
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 210
+        width: 158
+        height: 200
+      alignment: 9
+      pivot: {x: 0.56962025, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92800f410a0cca14cb3a2fed23e1fe49
+      internalID: 1120382619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_94
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 210
+        width: 152
+        height: 200
+      alignment: 9
+      pivot: {x: 0.55263156, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71a3c93592e85334aba1aaeb1dec66b5
+      internalID: 1453421937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dancer.cross_95
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 210
+        width: 150
+        height: 200
+      alignment: 9
+      pivot: {x: 0.52666664, y: 0.015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 120ff54a4e94350449af0d16f22fe363
+      internalID: -1994127358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ae64130eeadc1534495ba05eca86d1d9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dancer.cross_00: -93084525
+      dancer.cross_01: 1317763997
+      dancer.cross_02: -388053928
+      dancer.cross_03: -1416535135
+      dancer.cross_04: -2119899609
+      dancer.cross_05: 1226249021
+      dancer.cross_06: 627624181
+      dancer.cross_07: 649895453
+      dancer.cross_08: 631654739
+      dancer.cross_09: 102570844
+      dancer.cross_10: 996910552
+      dancer.cross_11: 296017337
+      dancer.cross_12: -881410339
+      dancer.cross_13: 1792530873
+      dancer.cross_14: -86046064
+      dancer.cross_15: 106416600
+      dancer.cross_16: -1573070743
+      dancer.cross_17: 1136723243
+      dancer.cross_18: 934693659
+      dancer.cross_19: -513873261
+      dancer.cross_20: -1784820494
+      dancer.cross_21: 364176102
+      dancer.cross_22: 2093827277
+      dancer.cross_23: -1776311175
+      dancer.cross_24: -1335872933
+      dancer.cross_25: 97802260
+      dancer.cross_26: 539819682
+      dancer.cross_27: 473200470
+      dancer.cross_28: 1989473154
+      dancer.cross_29: -1341000605
+      dancer.cross_30: 914479131
+      dancer.cross_31: 856988802
+      dancer.cross_32: 1517169142
+      dancer.cross_33: -1568380941
+      dancer.cross_34: 1636804624
+      dancer.cross_35: 1610128308
+      dancer.cross_36: -1338917999
+      dancer.cross_37: -220175839
+      dancer.cross_38: 98457152
+      dancer.cross_39: -851405055
+      dancer.cross_40: 851336215
+      dancer.cross_41: -1223209004
+      dancer.cross_42: -1113369380
+      dancer.cross_43: 1224107161
+      dancer.cross_44: 1258419306
+      dancer.cross_45: 886301667
+      dancer.cross_46: -1956424252
+      dancer.cross_47: -1599143015
+      dancer.cross_48: 757205688
+      dancer.cross_49: -2058201256
+      dancer.cross_50: 1960546038
+      dancer.cross_51: 1873310496
+      dancer.cross_52: 1882148785
+      dancer.cross_53: -1955827072
+      dancer.cross_54: 1381299284
+      dancer.cross_55: -309290048
+      dancer.cross_56: 1215917306
+      dancer.cross_57: 2017730726
+      dancer.cross_58: -1162049093
+      dancer.cross_59: -432224186
+      dancer.cross_60: 1734719117
+      dancer.cross_61: -1553721907
+      dancer.cross_62: -1204361352
+      dancer.cross_63: -169507570
+      dancer.cross_64: 1265069897
+      dancer.cross_65: -534311547
+      dancer.cross_66: 1131509484
+      dancer.cross_67: 972119950
+      dancer.cross_68: -237920731
+      dancer.cross_69: 1624905278
+      dancer.cross_70: 232823401
+      dancer.cross_71: -225535674
+      dancer.cross_72: 996002787
+      dancer.cross_73: 299001384
+      dancer.cross_74: -1106168637
+      dancer.cross_75: 2133745547
+      dancer.cross_76: 496161322
+      dancer.cross_77: -602657241
+      dancer.cross_78: 741907357
+      dancer.cross_79: 507014753
+      dancer.cross_80: 1661525709
+      dancer.cross_81: -162225211
+      dancer.cross_82: 1662447589
+      dancer.cross_83: -1332780732
+      dancer.cross_84: -910068822
+      dancer.cross_85: -353288858
+      dancer.cross_86: -676490244
+      dancer.cross_87: -820486035
+      dancer.cross_88: 817622682
+      dancer.cross_89: -157972954
+      dancer.cross_90: -265394789
+      dancer.cross_91: 1638226286
+      dancer.cross_92: -50604724
+      dancer.cross_93: 1120382619
+      dancer.cross_94: 1453421937
+      dancer.cross_95: -1994127358
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

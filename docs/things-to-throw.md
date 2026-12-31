@@ -50,6 +50,15 @@ Each is a place. `Kind` with a bar draws one of them each time, on the stream `t
 
 A foe with `d.ledgeWay = LedgeWay.Throws` fetches a thing from his own floor when Kage is above him. With `d.ownThing = "keg"` he has his own when none lies near. When Kage comes down to him he throws it at him like Kage does, forwards. `LedgeWay.Breaks` strikes the ledge out from under Kage.
 
+### The Powder Bearers (SAN-351)
+
+`ArenaThings.Powder.cs`. A road whose waves have a Powder Bearer has an `ArenaThings` even when nothing lies about on it, because he brings his kegs. They are kegs like any other: Kage picks one up, strikes it back, or lets it burst among the foes.
+
+- **Three ways to be rid of one**, each a move and an ability: a high arc that comes down where Kage stands, ledge or road (`powder.lob`); along the floor, low, 5.4 m/s and slowing down (`powder.roll`, drawn by `ArenaPropState.Rolling`); set down before his feet, and a hop back (`powder.leave`). Struck before it leaves his hands he drops it, burning if it was lit.
+- **Two at once.** `ArenaThings.MayLight` lets nobody begin with a keg while two burn (`MostAlight`). It counts every burning keg, every rack on fire, and every bearer who has begun with a keg that he has not lit yet. A burst sets no third one alight on such a road. Only Kage can: a keg he picks up and throws himself is lit whatever burns.
+- **The rack.** A blow from behind, a burst, any blow while he is bent double in `powder.ram` or lies on his back is one on the rack (`Fighter.MeetsRack`). At a quarter of his full health it catches, `RackFuse` 96 frames later it goes up: 2.4 m, 18 damage to everybody in it, and he is dead. With two alight already it waits for one to be out. A finisher holds the fuse, his death puts it out.
+- With nothing else to do he walks away from a keg that lies there burning. Other foes don't.
+
 ## The clips (SAN-317)
 
 `PickUp`, `CarryIdle`, `CarryWalk`, `CarryJump`, `ThrowObject`, `ThrowUp` and `ThrowDown` are shown as soon as a set, or the one beside it, has them.
