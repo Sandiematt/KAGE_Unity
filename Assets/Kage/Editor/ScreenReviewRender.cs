@@ -18,7 +18,7 @@ namespace KageEditor
     /// <code>py Tools/kage_unity.py screens -executeMethod KageEditor.ScreenReviewRender.CommandLine -screenOut DIR -shots title,map:act1,map:act2,map:act2:act2.boss,loadout:act1.boss -at 0.3,1,6</code>
     /// A shot is <c>title</c>, <c>map:CHAPTER</c>, <c>map:CHAPTER:STAGE</c> (that stage's card open) or <c>loadout:STAGE</c>. <c>-at</c> lists seconds after the screen opened (6 when left out); a shot can have its own: <c>unlock@0.5/1.4/3</c>.
     /// <c>change:CHAPTER:CHAPTER</c> goes from one chapter to another on the map, and <c>-at</c> counts from the press; more chapters are more presses, the last after half of the change.
-    /// <c>unlock</c> is Act II unlocked as he comes from the results, <c>unlock:CHAPTER</c> as he picks it on the map from that chapter; <c>+skip</c> after a shot presses a key 1.6 s into it, <c>+hitch</c> has one frame of 0.8 s after 0.7 s.
+    /// <c>unlock</c> is Act II unlocked as he comes from the results, <c>unlock:act3</c> is Act III's, <c>unlock:CHAPTER</c> (for an earlier chapter) as he picks Act II on the map from that chapter, and <c>unlock:FROM:TO</c> as he picks TO from FROM; <c>+skip</c> after a shot presses a key 1.6 s into it, <c>+hitch</c> has one frame of 0.8 s after 0.7 s.
     /// Everything is unlocked, unless <c>-cleared STAGE</c> says how far the save has come: all stages up to and with that one. A card's fighter is not drawn: his studio only runs in play.
     /// </summary>
     public static class ScreenReviewRender
@@ -60,7 +60,7 @@ namespace KageEditor
         public static SaveData Save(string cleared)
         {
             var save = GameRules.DefaultSave(cleared == null);
-            ActTwoUnlock.Remember(save);            // only the unlock shots show it
+            ActUnlock.RememberAll(save);            // only the unlock shots show it
             if (cleared == null) return save;
             foreach (var stage in GameRules.Stages)
             {
@@ -89,7 +89,28 @@ namespace KageEditor
                 var flow = root.AddComponent<GameFlow>();         // for the screens to ask things of. Its own start, which opens the player's save, does not run here
                 var part = shot.Split('+')[0].Split(':');
                 bool unlock = part[0] == "unlock", skips = shot.EndsWith("+skip"), hitch = shot.EndsWith("+hitch");
-                var save = Save(cleared ?? (unlock ? "interlude.spar" : null));
+                ActUnlock targetAct = null;
+                string fromChapter = null;
+                if (unlock)
+                {
+                    targetAct = ActUnlock.ActTwo;
+                    if (part.Length == 2)
+                    {
+                        var named = ActUnlock.For(part[1]);
+                        if (named != null) targetAct = named;
+                        else fromChapter = part[1];
+                    }
+                    else if (part.Length >= 3)
+                    {
+                        var toNamed = ActUnlock.For(part[2]);
+                        var fromNamed = ActUnlock.For(part[1]);
+                        if (toNamed != null) { fromChapter = part[1]; targetAct = toNamed; }
+                        else if (fromNamed != null) { targetAct = fromNamed; fromChapter = part[2]; }
+                        else throw new ArgumentException("no unlock act in " + shot);
+                    }
+                }
+                string defaultCleared = targetAct == ActUnlock.ActThree ? GameRules.PreludeStageId : "interlude.spar";
+                var save = Save(cleared ?? (unlock ? defaultCleared : null));
                 if (unlock) save.storyFlags.Clear();
                 var control = new FlowController(save, _ => { });
                 Set(flow, "Controller", control);
@@ -123,13 +144,15 @@ namespace KageEditor
                 else if (unlock || part[0] == "change")
                 {
                     control.OpenCampaign();
-                    if (part.Length > 1) control.SelectStage(GameRules.Chapters.First(c => c.Id == part[1]).Stages[0].Id);
+                    string startChapter = unlock ? fromChapter : (part.Length > 1 ? part[1] : null);
+                    if (startChapter != null) control.SelectStage(GameRules.Chapters.First(c => c.Id == startChapter).Stages[0].Id);
+                    else if (unlock) control.SelectStage(GameRules.Chapter(targetAct.Chapter).Stages[0].Id);
                     panel = new CampaignScreen(flow, stage);
                 }
                 else throw new ArgumentException("no screen " + shot);
                 panel.Show();
                 if (part[0] == "map" && part.Length > 2) OpenCard(panel, part[2]);
-                if (part.Length > 1 && (unlock || part[0] == "change"))
+                if ((unlock && fromChapter != null) || (part[0] == "change" && part.Length > 1))
                 {
                     control.Changed += panel.Refresh;
                     void Pass(float seconds) { for (float s = 0f; s < seconds; s += Dt) { UiClock.Advance(Dt); Step(root); } }
@@ -142,10 +165,11 @@ namespace KageEditor
                         Debug.Log($"ScreenReviewRender: to {chapter} built in {built:0} ms, drawn first in {watch.Elapsed.TotalMilliseconds - built:0} ms, {root.GetComponentsInChildren<UnityEngine.UI.Graphic>().Length} graphics on show");
                     }
                     Pass(2f);
-                    foreach (string to in unlock ? new[] { ActTwoUnlock.Chapter } : part.Skip(2).ToArray())
+                    var targets = unlock ? new[] { targetAct.Chapter } : part.Skip(2).ToArray();
+                    for (int i = 0; i < targets.Length; i++)
                     {
-                        if (to != part[Math.Min(2, part.Length - 1)]) Pass(MapChange.OpenSeconds * .5f);
-                        Pick(to);
+                        if (i > 0) Pass(MapChange.OpenSeconds * .5f);
+                        Pick(targets[i]);
                     }
                 }
 

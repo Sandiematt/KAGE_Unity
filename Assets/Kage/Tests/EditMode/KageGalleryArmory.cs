@@ -29,10 +29,13 @@ namespace Kage.Tests
 
         /// <summary>
         /// The armours, hairstyles and helmets that were named, each selected in its tab; with none named, every hairstyle and helmet, and of the armours the first
-        /// and the last, which are the two ends of the row, and four weapons.
+        /// and the last, which are the two ends of the row, and four weapons. A weapon of the second phase that was named is shown in its phase and in the merchant's
+        /// catalogue, after the two phases as a player finds them before the merchant has come.
         /// </summary>
         public static void Draw(KageGalleryOptions o, KageGalleryFiles files)
         {
+            var second = o.weapons.Where(w => GameRules.PhaseOf(w) == WeaponPhase.Second).ToArray();
+            if (second.Length > 0) { Phases(o, files, second); return; }
             using var armory = new KageGalleryArmory(o.width, o.height);
             var wanted = new List<(ArmoryTab tab, string id)>();
             // the armours that are rewards of the road are never listed there
@@ -53,7 +56,52 @@ namespace Kage.Tests
             files.Save(sheet, "armory", "armory.png");
         }
 
-        KageGalleryArmory(int width, int height)
+        static void Phases(KageGalleryOptions o, KageGalleryFiles files, string[] weapons)
+        {
+            using var sheet = new ActTwoGallerySheet(3, o.TileWidth, o.TileHeight, "The two phases");
+            void Add(KageGalleryArmory from, string name, string caption)
+            {
+                var shot = from.Shoot();
+                sheet.Add(KageGalleryFiles.Smaller(shot, o.Smaller), caption);
+                files.Save(shot, "armory", name + ".png");
+            }
+            files.Try("the Armory before the merchant", () =>
+            {
+                using var early = new KageGalleryArmory(o.width, o.height);
+                early.Open(WeaponPhase.First, null);
+                Add(early, "phase-first", "first phase");
+                early.Open(WeaponPhase.Second, null);
+                Add(early, "phase-second-closed", "second phase, not open yet");
+            });
+            var met = GameRules.DefaultSave(false);
+            foreach (var stage in GameRules.Stages)
+            {
+                met.cleared[stage.Id] = true;
+                if (stage.Id == GameRules.PreludeStageId) break;
+            }
+            met.coins = 2600;
+            using var late = new KageGalleryArmory(o.width, o.height, met);
+            foreach (string id in weapons)
+                files.Try($"the Armory's second phase, {id}", () => { late.Open(WeaponPhase.Second, id); Add(late, "phase-second-" + id, "second phase: " + id); });
+            late._flow.Back();
+            if (!late._flow.OpenCatalogue(WeaponPhase.Second, "The Merchant's Catalogue", () => { })) throw new InvalidOperationException("the catalogue did not open");
+            foreach (string id in weapons)
+                files.Try($"the catalogue, {id}", () => { late.Open(WeaponPhase.Second, id); Add(late, "catalogue-" + id, "catalogue: " + id); });
+            files.Save(sheet, "armory", "phases.png");
+        }
+
+        /// <summary>The Weapons tab at a phase, with this weapon selected if one is named.</summary>
+        void Open(WeaponPhase phase, string id)
+        {
+            var armory = _flow.Armory;
+            if (armory.Tab != ArmoryTab.Weapons) armory.SelectTab(ArmoryTab.Weapons);
+            armory.SelectPhase(phase);
+            if (armory.Phase != phase) throw new InvalidOperationException("the phase did not open");
+            if (id == null) { Redraw("phase"); return; }
+            Select(ArmoryTab.Weapons, id);
+        }
+
+        KageGalleryArmory(int width, int height, SaveData save = null)
         {
             _root = new GameObject("Gallery Armory");
             _target = new RenderTexture(width, height, 24) { antiAliasing = 4 };
@@ -68,7 +116,7 @@ namespace Kage.Tests
                 _cam.aspect = width / (float)height;
                 // GameFlow is only there for the screen to ask it things. Its own start would open the player's save.
                 var flow = _root.AddComponent<GameFlow>();
-                _flow = new FlowController(GameRules.DefaultSave(false), _ => { });
+                _flow = new FlowController(save ?? GameRules.DefaultSave(false), _ => { });
                 typeof(GameFlow).GetProperty("Controller", Any).SetValue(flow, _flow);
                 typeof(GameFlow).GetProperty("ArmoryWorld", Any).SetValue(flow, _world);
 
@@ -109,11 +157,16 @@ namespace Kage.Tests
             if (armory.Tab != tab) armory.SelectTab(tab);
             armory.Select(id);
             if (armory.SelectedId != id) throw new InvalidOperationException("the tab doesn't list it");
+            Redraw("tile:" + id);
+            if (_world.Fighters.Count == 0) throw new InvalidOperationException("nobody stands in the studio");
+        }
+
+        void Redraw(string focus)
+        {
             // what the last build left behind, which the screen would have destroyed later: nothing is destroyed later in edit mode
             foreach (var parent in new Transform[] { _screen.Root, _world.BackRoot })
                 for (int i = parent.childCount - 1; i >= 0; i--) Object.DestroyImmediate(parent.GetChild(i).gameObject);
-            _screen.Rebuild("tile:" + id);
-            if (_world.Fighters.Count == 0) throw new InvalidOperationException("nobody stands in the studio");
+            _screen.Rebuild(focus);
             for (int i = 0; i < 70; i++) Step();
         }
 

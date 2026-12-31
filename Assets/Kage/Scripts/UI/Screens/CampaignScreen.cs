@@ -155,20 +155,21 @@ namespace Kage
             Nav.SetFocus("chapter:" + id);
         }
 
-        // Act II opening before the player's eyes, once in a save, and the change between it and the other chapters after that
-        ActTwoCeremony unlock;
+        // Acts II and III opening before the player's eyes, once in a save, and the change between landscapes after that
+        ActCeremony unlock;
         MapChange change;
 
         /// <summary>The unlock has the player's input: whatever he presses skips it.</summary>
         public bool Unlocking { get { return unlock != null && unlock.HoldsInput; } }
 
-        /// <summary>The map is built: Act II is unlocked over it, or the map that was here before goes.</summary>
+        /// <summary>The map is built: the act is unlocked over it, or the map that was here before goes.</summary>
         void Arrive()
         {
             bool goes = change != null && change.Waiting;
-            if (C.TakeActTwoUnlock())
+            var act = C.TakeActUnlock();
+            if (act != null)
             {
-                unlock = ActTwoCeremony.Play(Root, goes ? (RectTransform)change.transform : null, p => Backdrop(p, ActLook.Night), () => Group.alpha <= 0f || (flow.Wipe != null && flow.Wipe.Holding));
+                unlock = ActCeremony.Play(Root, act, goes ? (RectTransform)change.transform : null, p => Backdrop(p, ActLook.Night), () => Group.alpha <= 0f || (flow.Wipe != null && flow.Wipe.Holding));
                 change = null;
             }
             else if (goes) change.Arrive(Root);

@@ -831,7 +831,7 @@ namespace Kage
             // an act is being unlocked on the map: any press belongs to that
             if (Controller.Screen == FlowScreen.Campaign && ((CampaignScreen)panels[FlowScreen.Campaign]).Unlocking)
             {
-                if (ActTwoCeremony.AnyPress()) panels[FlowScreen.Campaign].Handle(MenuCommand.Submit);
+                if (ActCeremony.AnyPress()) panels[FlowScreen.Campaign].Handle(MenuCommand.Submit);
                 if (Mouse.current != null) lastMouse = Mouse.current.position.ReadValue();
                 return;
             }

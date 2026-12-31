@@ -35,52 +35,52 @@ namespace Kage.Tests
         static FightResult Win() { return new FightResult { win = true, hpLeft = 0.8, time = 40, maxCombo = 4 }; }
 
         /// <summary>What the map does each time it is built with the flow as it is: true when the unlock plays.</summary>
-        static bool MapIsBuilt(FlowController f) { return f.Screen == FlowScreen.Campaign && f.TakeActTwoUnlock(); }
+        static bool MapIsBuilt(FlowController f) { return f.Screen == FlowScreen.Campaign && f.TakeActUnlock() == ActUnlock.ActTwo; }
 
         // ---- the rule ----
 
         [Test]
         public void Not_due_while_the_act_is_locked()
         {
-            Assert.IsFalse(ActTwoUnlock.Due(GameRules.DefaultSave(false)));
-            Assert.IsFalse(ActTwoUnlock.Due(Before(Spar)), "the brothers' spar comes first");
-            Assert.IsFalse(ActTwoUnlock.Due(null));
+            Assert.IsFalse(ActUnlock.Due(GameRules.DefaultSave(false), ActUnlock.ActTwo));
+            Assert.IsFalse(ActUnlock.Due(Before(Spar), ActUnlock.ActTwo), "the brothers' spar comes first");
+            Assert.IsFalse(ActUnlock.Due(null, ActUnlock.ActTwo));
         }
 
         [Test]
         public void Due_once_the_interlude_is_cleared_and_never_after_it_was_shown()
         {
             var save = Before(First);
-            Assert.IsTrue(ActTwoUnlock.Due(save));
-            Assert.IsTrue(ActTwoUnlock.Remember(save));
-            Assert.IsFalse(ActTwoUnlock.Due(save));
-            Assert.IsFalse(ActTwoUnlock.Remember(save), "it is remembered already");
+            Assert.IsTrue(ActUnlock.Due(save, ActUnlock.ActTwo));
+            Assert.IsTrue(ActUnlock.Remember(save, ActUnlock.ActTwo));
+            Assert.IsFalse(ActUnlock.Due(save, ActUnlock.ActTwo));
+            Assert.IsFalse(ActUnlock.Remember(save, ActUnlock.ActTwo), "it is remembered already");
         }
 
         [Test]
         public void Only_a_stage_of_the_act_brings_him_to_it()
         {
             var save = Before(First);
-            Assert.IsTrue(ActTwoUnlock.DueAt(save, First));
-            Assert.IsTrue(ActTwoUnlock.DueAt(save, "act2.boss"), "the act's locked stages can be looked at");
-            Assert.IsFalse(ActTwoUnlock.DueAt(save, Spar));
-            Assert.IsFalse(ActTwoUnlock.DueAt(save, null));
-            Assert.IsFalse(ActTwoUnlock.DueAt(save, "act9.nope"));
+            Assert.AreEqual(ActUnlock.ActTwo, ActUnlock.DueAt(save, First));
+            Assert.AreEqual(ActUnlock.ActTwo, ActUnlock.DueAt(save, "act2.boss"), "the act's locked stages can be looked at");
+            Assert.IsNull(ActUnlock.DueAt(save, Spar));
+            Assert.IsNull(ActUnlock.DueAt(save, null));
+            Assert.IsNull(ActUnlock.DueAt(save, "act9.nope"));
         }
 
         [Test]
         public void An_old_save_that_has_played_the_act_does_not_get_it()
         {
             var won = Before("act2.sub1");
-            Assert.IsFalse(ActTwoUnlock.Due(won), "a stage of the act is cleared");
+            Assert.IsFalse(ActUnlock.Due(won, ActUnlock.ActTwo), "a stage of the act is cleared");
 
             var earlier = Before(First);
             earlier.defeated[First] = 1;
-            Assert.IsFalse(ActTwoUnlock.Due(earlier), "it was won in an earlier cycle");
+            Assert.IsFalse(ActUnlock.Due(earlier, ActUnlock.ActTwo), "it was won in an earlier cycle");
 
             var seen = Before(First);
             GameRules.MarkSceneSeen(seen, First + ".before");
-            Assert.IsFalse(ActTwoUnlock.Due(seen), "he has been in its first stage");
+            Assert.IsFalse(ActUnlock.Due(seen, ActUnlock.ActTwo), "he has been in its first stage");
         }
 
         [Test]
@@ -89,18 +89,18 @@ namespace Kage.Tests
             var save = GameRules.DefaultSave(true);
             save.cleared["act2.boss"] = true;
             save.defeated["act2.boss"] = 20;
-            Assert.IsTrue(ActTwoUnlock.Due(save));
-            ActTwoUnlock.Remember(save);
-            Assert.IsFalse(ActTwoUnlock.Due(save));
+            Assert.IsTrue(ActUnlock.Due(save, ActUnlock.ActTwo));
+            ActUnlock.Remember(save, ActUnlock.ActTwo);
+            Assert.IsFalse(ActUnlock.Due(save, ActUnlock.ActTwo));
         }
 
         [Test]
         public void It_is_remembered_in_the_save_file()
         {
             var save = Before(First);
-            ActTwoUnlock.Remember(save);
+            ActUnlock.Remember(save, ActUnlock.ActTwo);
             var back = GameRules.OpenSave(SaveSerializer.Serialize(save)).Save;
-            Assert.IsFalse(ActTwoUnlock.Due(back));
+            Assert.IsFalse(ActUnlock.Due(back, ActUnlock.ActTwo));
         }
 
         // ---- every way into the act ----
@@ -115,13 +115,13 @@ namespace Kage.Tests
             f.BeginLoadout();
             if (f.Screen == FlowScreen.Loadout) f.StartStage();
             f.FinishStage(Win());
-            Assert.IsFalse(f.TakeActTwoUnlock(), "the results are no map");
+            Assert.IsNull(f.TakeActUnlock(), "the results are no map");
             f.ContinueFromResults();
             Assert.AreEqual(First, f.SelectedStage);
             int before = persisted.Count;
             Assert.IsTrue(MapIsBuilt(f));
             Assert.AreEqual(before + 1, persisted.Count, "written at once");
-            StringAssert.Contains(ActTwoUnlock.Flag, persisted.Last());
+            StringAssert.Contains(ActUnlock.ActTwo.Flag, persisted.Last());
             Assert.IsFalse(MapIsBuilt(f), "a second build of the map does not play it");
         }
 
@@ -180,19 +180,19 @@ namespace Kage.Tests
         [Test]
         public void The_ceremony_runs_in_order_and_ends_open()
         {
-            Assert.Less(ActTwoUnlock.WakeAt, ActTwoUnlock.TurnAt);
-            Assert.Less(ActTwoUnlock.TurnAt, ActTwoUnlock.SpillAt);
-            Assert.Less(ActTwoUnlock.SpillAt, ActTwoUnlock.TitleAt);
-            Assert.LessOrEqual(ActTwoUnlock.SpillAt + ActTwoUnlock.OpenFor, ActTwoUnlock.LandAt, "the night is gone before the map comes alive");
-            Assert.LessOrEqual(ActTwoUnlock.LandAt + ActTwoUnlock.TitleFlight, ActTwoUnlock.End);
-            Assert.That(ActTwoUnlock.End, Is.InRange(4f, 6f));
-            Assert.AreEqual(0f, ActTwoUnlock.Opened(ActTwoUnlock.TurnAt), 1e-4f);
-            Assert.AreEqual(ActTwoUnlock.Face, ActTwoUnlock.Opened(ActTwoUnlock.SpillAt), 1e-4f);
-            Assert.AreEqual(1f, ActTwoUnlock.Opened(ActTwoUnlock.SpillAt + ActTwoUnlock.OpenFor), 1e-4f);
+            Assert.Less(ActUnlock.WakeAt, ActUnlock.TurnAt);
+            Assert.Less(ActUnlock.TurnAt, ActUnlock.SpillAt);
+            Assert.Less(ActUnlock.SpillAt, ActUnlock.TitleAt);
+            Assert.LessOrEqual(ActUnlock.SpillAt + ActUnlock.OpenFor, ActUnlock.LandAt, "the night is gone before the map comes alive");
+            Assert.LessOrEqual(ActUnlock.LandAt + ActUnlock.TitleFlight, ActUnlock.End);
+            Assert.That(ActUnlock.End, Is.InRange(4f, 6f));
+            Assert.AreEqual(0f, ActUnlock.Opened(ActUnlock.TurnAt), 1e-4f);
+            Assert.AreEqual(ActUnlock.Face, ActUnlock.Opened(ActUnlock.SpillAt), 1e-4f);
+            Assert.AreEqual(1f, ActUnlock.Opened(ActUnlock.SpillAt + ActUnlock.OpenFor), 1e-4f);
             float last = 0f;
-            for (float t = 0f; t < ActTwoUnlock.End; t += .02f)
+            for (float t = 0f; t < ActUnlock.End; t += .02f)
             {
-                float now = ActTwoUnlock.Opened(t);
+                float now = ActUnlock.Opened(t);
                 Assert.GreaterOrEqual(now, last - 1e-4f);
                 last = now;
             }
@@ -211,7 +211,7 @@ namespace Kage.Tests
                 while (ActOpening.Radius(openAt(t)) < radius && t < 10f) t += .01f;
                 return t;
             }
-            foreach (var openAt in new System.Func<float, float>[] { ActTwoUnlock.Opened, t => MapChange.OpenAt(t, 0f, true) })
+            foreach (var openAt in new System.Func<float, float>[] { ActUnlock.Opened, t => MapChange.OpenAt(t, 0f, true) })
                 Assert.Greater(Until(openAt, 900f) - Until(openAt, 450f), .5f);
         }
 

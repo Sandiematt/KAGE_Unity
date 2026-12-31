@@ -7,7 +7,7 @@ namespace Kage
 {
     /// <summary>
     /// The way a chapter opens on the campaign map: a hole with a ragged, lit edge grows out of the middle of the screen that goes, or closes into it on the way back, and what comes lies under it. One look for the
-    /// unlock (<see cref="ActTwoCeremony"/>) and for every change after it (<see cref="MapChange"/>). The parts that go wear one material (Kage/ActOpening); a step of the opening is five shader
+    /// unlock (<see cref="ActCeremony"/>) and for every change after it (<see cref="MapChange"/>). The parts that go wear one material (Kage/ActOpening); a step of the opening is five shader
     /// numbers, so nothing is drawn anew for it. Px of the 1600 x 900 stage, y down.
     /// </summary>
     public static class ActOpening
@@ -262,7 +262,7 @@ namespace Kage
                 }
                 if (old.Card != null && old.Card.childCount > 0) UiFx.In(old.Card, new UiAnim("cardOut", .18f).Eased(UiEase.EaseIn).FromTo(UiProp.Alpha, 1f, 0f));
             }
-            if (first && opening && arriving == ActLook.Sakura) PetalRush.Loose(screen, PlatformQuality.Constrained ? 26 : 44);
+            if (first && opening && arriving.PetalLight.a > 0f) PetalRush.Loose(screen, PlatformQuality.Constrained ? 26 : 44, arriving);
             Step(open);
         }
 

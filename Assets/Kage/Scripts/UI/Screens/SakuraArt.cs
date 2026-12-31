@@ -351,6 +351,21 @@ namespace Kage
         /// </summary>
         public static void BrushStroke(Transform p, float x, float y, float len)
         {
+            DrawBrushStroke(p, x, y, len,
+                Ui.A(Ui.Hex("#d3303e"), 0.95f), Ui.A(Ui.Hex("#c22a38"), 0.85f), Ui.A(Ui.Hex("#a82232"), 0.15f),
+                Ui.A(Ui.Hex("#d3303e"), 0.55f), Ui.A(Ui.Hex("#e0505c"), 0.45f));
+        }
+
+        /// <summary>A dry brush stroke in custom ink and dry-streak colours (used for non-sakura unlock ceremonies).</summary>
+        public static void BrushStroke(Transform p, float x, float y, float len, Color ink, Color streak)
+        {
+            DrawBrushStroke(p, x, y, len,
+                Ui.A(ink, 0.95f), Ui.A(Color.Lerp(ink, Color.black, 0.12f), 0.85f), Ui.A(Color.Lerp(ink, Color.black, 0.24f), 0.15f),
+                Ui.A(ink, 0.55f), Ui.A(streak, 0.45f));
+        }
+
+        static void DrawBrushStroke(Transform p, float x, float y, float len, Color c0, Color c1, Color c2, Color tail1, Color tail2)
+        {
             var rt = Ui.Node(p, "Brush", x, y - 12f, len + 8f, 24f);
             const int n = 36;
             var top = new List<Vector2>();
@@ -367,10 +382,10 @@ namespace Kage
             }
             bot.Reverse();
             top.AddRange(bot);
-            Ui.Shape(rt, 0, 0, len + 8f, 24f, top.ToArray(), Ui.A(Ui.Hex("#d3303e"), 0.95f), Ui.A(Ui.Hex("#c22a38"), 0.85f), Ui.A(Ui.Hex("#a82232"), 0.15f), true, "Stroke");
+            Ui.Shape(rt, 0, 0, len + 8f, 24f, top.ToArray(), c0, c1, c2, true, "Stroke");
             // the dry streaks: thin lines that run past the stroke's tail
-            Ui.Line(rt, new[] { new Vector2(len * 0.35f, 15.5f), new Vector2(len * 0.8f, 13.2f), new Vector2(len * 1.02f, 12.4f) }, 1.1f, Ui.A(Ui.Hex("#d3303e"), 0.55f)).rectTransform.sizeDelta = new Vector2(len + 8f, 24f);
-            Ui.Line(rt, new[] { new Vector2(len * 0.55f, 9.2f), new Vector2(len * 0.92f, 8.6f) }, 0.9f, Ui.A(Ui.Hex("#e0505c"), 0.45f)).rectTransform.sizeDelta = new Vector2(len + 8f, 24f);
+            Ui.Line(rt, new[] { new Vector2(len * 0.35f, 15.5f), new Vector2(len * 0.8f, 13.2f), new Vector2(len * 1.02f, 12.4f) }, 1.1f, tail1).rectTransform.sizeDelta = new Vector2(len + 8f, 24f);
+            Ui.Line(rt, new[] { new Vector2(len * 0.55f, 9.2f), new Vector2(len * 0.92f, 8.6f) }, 0.9f, tail2).rectTransform.sizeDelta = new Vector2(len + 8f, 24f);
         }
 
         // ---------------- the map panel's picture ----------------

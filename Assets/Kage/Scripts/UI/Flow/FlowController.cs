@@ -107,7 +107,7 @@ namespace Kage
         {
             if (Screen != FlowScreen.Title) return false;
             SelectedStage = FrontierOrLast();
-            if (ActTwoUnlock.DueAt(Save, SelectedStage))
+            if (ActUnlock.DueAt(Save, SelectedStage) != null)
             {
                 Screen = FlowScreen.Campaign;
                 Raise();
@@ -133,15 +133,17 @@ namespace Kage
         }
 
         /// <summary>
-        /// The map is up on Act II for the first time with the act open: it is unlocked before the player's eyes (<see cref="ActTwoUnlock"/>). Every way into the act leads over the map, and the
-        /// map asks here when it is built. True once in a save, which is written at once.
+        /// The map is up on an act for the first time with it open: it is unlocked before the player's eyes (<see cref="ActUnlock"/>). Every way into the act leads over the map, and the
+        /// map asks here when it is built. Returns the act once in a save, which is written at once; null otherwise.
         /// </summary>
-        public bool TakeActTwoUnlock()
+        public ActUnlock TakeActUnlock()
         {
-            if (Screen != FlowScreen.Campaign || !ActTwoUnlock.DueAt(Save, SelectedStage)) return false;
-            ActTwoUnlock.Remember(Save);
+            if (Screen != FlowScreen.Campaign) return null;
+            var act = ActUnlock.DueAt(Save, SelectedStage);
+            if (act == null) return null;
+            ActUnlock.Remember(Save, act);
             Persist();
-            return true;
+            return act;
         }
 
         // ---------------- loadout and stage ----------------
