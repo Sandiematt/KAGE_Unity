@@ -1,0 +1,766 @@
+fileFormatVersion: 2
+guid: 9bcda478b1f82b5438758fdf7909ff7d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hibari.drop_00
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 270
+        width: 194
+        height: 236
+      alignment: 9
+      pivot: {x: 0.632732, y: 0.013665254}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e26ff3a6a1c6f74fa85714eaf15cbe8
+      internalID: 289190436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 216
+        height: 264
+      alignment: 9
+      pivot: {x: 0.7025463, y: 0.01032197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15974d705188bcf4d9ee1971c2f8a458
+      internalID: 263653469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_02
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 2
+        width: 232
+        height: 262
+      alignment: 9
+      pivot: {x: 0.69935346, y: 0.010400764}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc7c65b9412c9764f84f7aa5e3bfb1d0
+      internalID: 1255496517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_03
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 270
+        width: 232
+        height: 240
+      alignment: 9
+      pivot: {x: 0.6864224, y: 0.009270833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd36c117a0e0b80449a109c91050b550
+      internalID: -978606541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 514
+        width: 230
+        height: 228
+      alignment: 9
+      pivot: {x: 0.6836957, y: 0.009758772}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cef54ca1cbe1ecc4dba5eb2f91622d0a
+      internalID: 1176533312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_05
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 514
+        width: 230
+        height: 228
+      alignment: 9
+      pivot: {x: 0.6793478, y: 0.0075657894}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ec004ac53d122148820d862a3330c51
+      internalID: 270193447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_06
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 270
+        width: 226
+        height: 230
+      alignment: 9
+      pivot: {x: 0.6847345, y: 0.014021739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3974f16edf532384f982752dc6575edd
+      internalID: 581885845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_07
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 2
+        width: 212
+        height: 248
+      alignment: 9
+      pivot: {x: 0.682783, y: 0.008971774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bc39533d3ec3fa439c55f1b98fe3996
+      internalID: 1386751604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_08
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 514
+        width: 230
+        height: 210
+      alignment: 9
+      pivot: {x: 0.4902174, y: 0.008214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae7e5c44054e8084b924f3f2eb334415
+      internalID: 468423779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 746
+        width: 218
+        height: 208
+      alignment: 9
+      pivot: {x: 0.48050457, y: 0.013100961}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 344a8ceaef883ae45bcd7fcd5cf276a6
+      internalID: 478131573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_10
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 746
+        width: 210
+        height: 206
+      alignment: 9
+      pivot: {x: 0.47738096, y: 0.013228156}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ad8e61dd49132e4baec3b64f494d890
+      internalID: -79562880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_11
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 746
+        width: 202
+        height: 204
+      alignment: 9
+      pivot: {x: 0.4789604, y: 0.015808824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0da8ccf776bf66942af3c9cac0616769
+      internalID: 1988081945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 958
+        width: 200
+        height: 202
+      alignment: 9
+      pivot: {x: 0.47625, y: 0.011014852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e6bc0a18d8444b449fbce589384b282
+      internalID: -147302565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_13
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 958
+        width: 196
+        height: 202
+      alignment: 9
+      pivot: {x: 0.48086736, y: 0.015965346}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59e582d6b23d2e94b968ff6ea93e186f
+      internalID: 548201551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1368
+        width: 192
+        height: 200
+      alignment: 9
+      pivot: {x: 0.4856771, y: 0.013625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 963db0a00a844934587da062802b6432
+      internalID: -1682978452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_15
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 1572
+        width: 190
+        height: 198
+      alignment: 9
+      pivot: {x: 0.49078947, y: 0.008712121}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 645fed87178e10548a1011f67c03123c
+      internalID: -1467032488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_16
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 1572
+        width: 188
+        height: 198
+      alignment: 9
+      pivot: {x: 0.5013298, y: 0.016287878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7d115ff8c552544f89a51f9e1a201ba
+      internalID: 664171291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_17
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 1774
+        width: 184
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5258152, y: 0.013903061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fe0c6b5ed5a99a4c89c53172a456931
+      internalID: -563079990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_18
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 1774
+        width: 188
+        height: 194
+      alignment: 9
+      pivot: {x: 0.53324467, y: 0.008891753}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cf556ce4f8790d45b82aebf0f7f4a72
+      internalID: 1620647979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1774
+        width: 192
+        height: 196
+      alignment: 9
+      pivot: {x: 0.55338544, y: 0.013903061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3e7e60476568184bad6988792d279bc
+      internalID: 1740833031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1572
+        width: 198
+        height: 198
+      alignment: 9
+      pivot: {x: 0.5871212, y: 0.016287878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90d2c92f9eca9844fad93a5f9e8dbe8b
+      internalID: 981677710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_21
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1368
+        width: 216
+        height: 198
+      alignment: 9
+      pivot: {x: 0.5914352, y: 0.011237374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b720dd1595240043ab78b6e7150f046
+      internalID: -1832763691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_22
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 1368
+        width: 222
+        height: 198
+      alignment: 9
+      pivot: {x: 0.6002252, y: 0.008712121}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f8b576feb356544db30b54c1e63a179
+      internalID: 589376435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1164
+        width: 224
+        height: 200
+      alignment: 9
+      pivot: {x: 0.60379463, y: 0.016125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95a264d7465458e41b5adc8a3a3521c3
+      internalID: 674896015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_24
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 1164
+        width: 224
+        height: 200
+      alignment: 9
+      pivot: {x: 0.61272323, y: 0.013625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 424d3d959f5989448b93ca56b0b1cb04
+      internalID: -668454346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_25
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1164
+        width: 224
+        height: 200
+      alignment: 9
+      pivot: {x: 0.61941963, y: 0.011125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d9604fee0862d94cb5b1f898cdc2f58
+      internalID: 1021677023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.drop_26
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 958
+        width: 226
+        height: 200
+      alignment: 9
+      pivot: {x: 0.6227876, y: 0.008625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 344d092ea0de4444ebcf73e48cba6db5
+      internalID: 302827907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 31933123c2840194f8a7ff5461f62950
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hibari.drop_00: 289190436
+      hibari.drop_01: 263653469
+      hibari.drop_02: 1255496517
+      hibari.drop_03: -978606541
+      hibari.drop_04: 1176533312
+      hibari.drop_05: 270193447
+      hibari.drop_06: 581885845
+      hibari.drop_07: 1386751604
+      hibari.drop_08: 468423779
+      hibari.drop_09: 478131573
+      hibari.drop_10: -79562880
+      hibari.drop_11: 1988081945
+      hibari.drop_12: -147302565
+      hibari.drop_13: 548201551
+      hibari.drop_14: -1682978452
+      hibari.drop_15: -1467032488
+      hibari.drop_16: 664171291
+      hibari.drop_17: -563079990
+      hibari.drop_18: 1620647979
+      hibari.drop_19: 1740833031
+      hibari.drop_20: 981677710
+      hibari.drop_21: -1832763691
+      hibari.drop_22: 589376435
+      hibari.drop_23: 674896015
+      hibari.drop_24: -668454346
+      hibari.drop_25: 1021677023
+      hibari.drop_26: 302827907
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

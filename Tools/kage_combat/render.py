@@ -210,6 +210,7 @@ if deep:
 LEGS, SHINS = getattr(costume, 'legs', 1.), getattr(costume, 'shins', 1.)
 # Its trunk may be longer as well (torso): the chest, the neck and all that hangs from them move up the spine.
 TORSO = getattr(costume, 'torso', 1.)
+TORSO = 1. if callable(TORSO) else TORSO       # Kage's costume has a method of that name, which draws his gi
 TRUNK = ('mixamorig:Spine1','mixamorig:Spine2','mixamorig:Neck') if TORSO!=1 else ()
 KNEES = ('mixamorig:LeftLeg','mixamorig:RightLeg')
 ANKLES = ('mixamorig:LeftFoot','mixamorig:RightFoot') if SHINS!=1 else ()

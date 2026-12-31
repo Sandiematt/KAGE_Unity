@@ -1,0 +1,789 @@
+fileFormatVersion: 2
+guid: 7f3fe55ce7d57134097964b0d9af1932
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HookPunch_00
+      rect:
+        serializedVersion: 2
+        x: 2414
+        y: 240
+        width: 202
+        height: 208
+      alignment: 9
+      pivot: {x: 0.6398515, y: 0.010697115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9f3c42b1bbbd8e429b91121399fa998
+      internalID: -644829401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_01
+      rect:
+        serializedVersion: 2
+        x: 2818
+        y: 240
+        width: 190
+        height: 202
+      alignment: 9
+      pivot: {x: 0.64078945, y: 0.011014852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9f05850f811fc5449bf37d626a91bb0
+      internalID: 412842838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_02
+      rect:
+        serializedVersion: 2
+        x: 2620
+        y: 240
+        width: 194
+        height: 206
+      alignment: 9
+      pivot: {x: 0.6353093, y: 0.013228156}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34d2e9a922f314f4c9d3cd4da89946b4
+      internalID: -1332807565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_03
+      rect:
+        serializedVersion: 2
+        x: 1988
+        y: 240
+        width: 196
+        height: 210
+      alignment: 9
+      pivot: {x: 0.6339286, y: 0.015357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c763658e7a0fb2c439095a776300dc75
+      internalID: 979833082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_04
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 240
+        width: 196
+        height: 212
+      alignment: 9
+      pivot: {x: 0.6364796, y: 0.015212264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4daa35e9b14e2c4abb23d69ca9f8247
+      internalID: 1940753609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_05
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 240
+        width: 194
+        height: 216
+      alignment: 9
+      pivot: {x: 0.632732, y: 0.014930556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85013cb89921ed74eb7bbfc70053d759
+      internalID: -1859215177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_06
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 2
+        width: 184
+        height: 226
+      alignment: 9
+      pivot: {x: 0.6263587, y: 0.0076327436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a3e1dad3138854478d375592bda3d1d
+      internalID: 187037013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_07
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 2
+        width: 204
+        height: 224
+      alignment: 9
+      pivot: {x: 0.55514705, y: 0.009933036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57ddb2fe39d4b244eba336dcbdc61320
+      internalID: 1481616943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_08
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 2
+        width: 206
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5497573, y: 0.014397321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6935c2a5e77a17841a1628d933aaa098
+      internalID: -1372258434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_09
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 2
+        width: 206
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5497573, y: 0.014397321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53edb9341594dd04598712e549c2d2e4
+      internalID: 935216869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_10
+      rect:
+        serializedVersion: 2
+        x: 2272
+        y: 2
+        width: 208
+        height: 222
+      alignment: 9
+      pivot: {x: 0.54447114, y: 0.010022523}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f79c65d9d8d5f942830d6307415b104
+      internalID: 2136247119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_11
+      rect:
+        serializedVersion: 2
+        x: 2484
+        y: 2
+        width: 202
+        height: 222
+      alignment: 9
+      pivot: {x: 0.5581683, y: 0.010022523}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8f27bee827ebec4ca2c7fa3b9272ae6
+      internalID: -855910032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_12
+      rect:
+        serializedVersion: 2
+        x: 2690
+        y: 2
+        width: 194
+        height: 222
+      alignment: 9
+      pivot: {x: 0.5811856, y: 0.00777027}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d5a5604748f7bd44b7c1c331834c351
+      internalID: -1674225958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_13
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 2
+        width: 194
+        height: 226
+      alignment: 9
+      pivot: {x: 0.58891755, y: 0.014269912}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5034dc6a58c9b44fa86aea5be7231e4
+      internalID: -556737290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_14
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 2
+        width: 192
+        height: 230
+      alignment: 9
+      pivot: {x: 0.60286456, y: 0.011847826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b90d7de03ffcdb74fb783afd0c4baf6d
+      internalID: -900320665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_15
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 2
+        width: 198
+        height: 234
+      alignment: 9
+      pivot: {x: 0.594697, y: 0.013782051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 096a5a2c6ca4d054e859e86b0724734c
+      internalID: -572574560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 206
+        height: 234
+      alignment: 9
+      pivot: {x: 0.5764563, y: 0.011645299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2355ad6c2360f3044872d4a9671d0a7d
+      internalID: 336645722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_17
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 2
+        width: 210
+        height: 232
+      alignment: 9
+      pivot: {x: 0.5654762, y: 0.013900862}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1916bf46138268b439b4dc3ddfaa0b17
+      internalID: -79558690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_18
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 2
+        width: 212
+        height: 228
+      alignment: 9
+      pivot: {x: 0.5601415, y: 0.011951755}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18c062ac8cecc95438d314af27c3b19f
+      internalID: 271197544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_19
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 2
+        width: 214
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5525701, y: 0.012165179}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 782e4f8a94fae1641a3841ce591a2983
+      internalID: -26734118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 240
+        width: 216
+        height: 220
+      alignment: 9
+      pivot: {x: 0.5497685, y: 0.014659091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8f74ae1fcb772d45a34af109037d1e5
+      internalID: 1196070025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_21
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 240
+        width: 218
+        height: 216
+      alignment: 9
+      pivot: {x: 0.5516055, y: 0.014930556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e57c39877d699ad4db22725c02860e4a
+      internalID: 998070592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_22
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 240
+        width: 222
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5574324, y: 0.008060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94ea82b4a257a344daf87dadd5e4f7bc
+      internalID: -177858053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_23
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 240
+        width: 226
+        height: 216
+      alignment: 9
+      pivot: {x: 0.5608407, y: 0.014930556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2147263f571053d4ca5fc383d9bec330
+      internalID: 1436097838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_24
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 240
+        width: 228
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5625, y: 0.008060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8643534a873c98d44bdeae1a9f52484b
+      internalID: 875169037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_25
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 240
+        width: 226
+        height: 214
+      alignment: 9
+      pivot: {x: 0.57632744, y: 0.015070094}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1760aabe005a0bd4187fae3a599ac4e7
+      internalID: 579926957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_26
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 240
+        width: 224
+        height: 210
+      alignment: 9
+      pivot: {x: 0.59040177, y: 0.010595238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db476409286141f4bbe86f84445cebec
+      internalID: 2113982416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HookPunch_27
+      rect:
+        serializedVersion: 2
+        x: 2188
+        y: 240
+        width: 222
+        height: 208
+      alignment: 9
+      pivot: {x: 0.606982, y: 0.013100961}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25e2b2056511b0d49b37139ea2d6e8d7
+      internalID: -234849317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 351e6c88133e7964783821a733091cf7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HookPunch_00: -644829401
+      HookPunch_01: 412842838
+      HookPunch_02: -1332807565
+      HookPunch_03: 979833082
+      HookPunch_04: 1940753609
+      HookPunch_05: -1859215177
+      HookPunch_06: 187037013
+      HookPunch_07: 1481616943
+      HookPunch_08: -1372258434
+      HookPunch_09: 935216869
+      HookPunch_10: 2136247119
+      HookPunch_11: -855910032
+      HookPunch_12: -1674225958
+      HookPunch_13: -556737290
+      HookPunch_14: -900320665
+      HookPunch_15: -572574560
+      HookPunch_16: 336645722
+      HookPunch_17: -79558690
+      HookPunch_18: 271197544
+      HookPunch_19: -26734118
+      HookPunch_20: 1196070025
+      HookPunch_21: 998070592
+      HookPunch_22: -177858053
+      HookPunch_23: 1436097838
+      HookPunch_24: 875169037
+      HookPunch_25: 579926957
+      HookPunch_26: 2113982416
+      HookPunch_27: -234849317
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

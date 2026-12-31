@@ -42,7 +42,8 @@ namespace Kage.Tests
         static readonly string[] Kinds = { "lineup", "strips", "hits", "finisher", "art", "armory", "hud", "shots" };
 
         /// <summary>What the playable game shows of him.</summary>
-        static readonly string[] Weapons = { "fists", "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki" };
+        static readonly string[] Weapons = { "fists", "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki",
+            "kannuki", "hibari", "tetsugan", "yamaneko", "shiranui", "kurokiba", "nisshoku", "ryujin", "tenkai" };
         static readonly string[] Armors =
         {
             "tachibana_yoroi", "ronin_yoroi", "yami_yoroi", "shinsen_yoroi", "raiko_yoroi", "kagehira_yoroi", "yurei_yoroi", "mugen_yoroi",

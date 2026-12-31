@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: 4b0384da48a5e914f90e6bb3db06d07f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hibari.turn_00
+      rect:
+        serializedVersion: 2
+        x: 1906
+        y: 698
+        width: 218
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5974771, y: 0.010697115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62ff90b90d20c27408b043676701022e
+      internalID: -2004207336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 698
+        width: 206
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5764563, y: -0.0036904763}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 401dca989d3b38445a8204abcac4285f
+      internalID: -1886968944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_02
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 2
+        width: 198
+        height: 232
+      alignment: 9
+      pivot: {x: 0.60227275, y: -0.018426724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb8bcf5f26fca8f46b08a432a56e9dc8
+      internalID: -135106694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_03
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 2
+        width: 186
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5981183, y: -0.0211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c43b59454f087b744b129c7eb7d41823
+      internalID: 1453240311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 180
+        height: 256
+      alignment: 9
+      pivot: {x: 0.6097222, y: -0.026464844}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2806df9f31110349977bd0ab8ff6f64
+      internalID: 1337013168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_05
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 2
+        width: 174
+        height: 252
+      alignment: 9
+      pivot: {x: 0.65373564, y: -0.022916667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9c3e6fa1fa831a47a3d4032f29ff10d
+      internalID: -1609016087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_06
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 2
+        width: 168
+        height: 254
+      alignment: 9
+      pivot: {x: 0.7098214, y: -0.014862205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8bb41620a505c74ab78e07b7a1c4e8e
+      internalID: 2120459047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_07
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 2
+        width: 168
+        height: 254
+      alignment: 9
+      pivot: {x: 0.7098214, y: -0.003051181}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab675cd3739a6944b8b9bd96633c0a66
+      internalID: 398580788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_08
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 2
+        width: 166
+        height: 254
+      alignment: 9
+      pivot: {x: 0.7183735, y: 0.010728346}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7a9cd87bf244d4488dd214303740327
+      internalID: 176413581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_09
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 2
+        width: 176
+        height: 250
+      alignment: 9
+      pivot: {x: 0.64914775, y: 0.0109}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2afa5a72362b8549acf6990035b984a
+      internalID: 1133872660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_10
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 2
+        width: 188
+        height: 228
+      alignment: 9
+      pivot: {x: 0.61037236, y: 0.009758772}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81458b655953e4249a7e43650364ccdb
+      internalID: -1950095280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_11
+      rect:
+        serializedVersion: 2
+        x: 1642
+        y: 2
+        width: 202
+        height: 218
+      alignment: 9
+      pivot: {x: 0.58539605, y: 0.014793578}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b87e31fe85561734a943261ad12325ae
+      internalID: 965165984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_12
+      rect:
+        serializedVersion: 2
+        x: 1934
+        y: 262
+        width: 208
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5829327, y: 0.012733645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba2559cfba38d84478a6435b8fb07911
+      internalID: 487991023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_13
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 482
+        width: 208
+        height: 212
+      alignment: 9
+      pivot: {x: 0.5901442, y: 0.012853773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 414cb6fa8bb135e44bb4f4f056b264f4
+      internalID: -2212419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_14
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 482
+        width: 210
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5940476, y: 0.010595238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da0c0fb6ec8668143af53f2d9e3acda3
+      internalID: -899018383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_15
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 262
+        width: 252
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5843254, y: 0.008060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c44d8be50baef145b55d283944a85b3
+      internalID: -1331204386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_16
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 698
+        width: 296
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5616554, y: 0.015504807}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c68c75cf3a015d1478d1eecbb4e07241
+      internalID: 2043572495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_17
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 698
+        width: 294
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5535714, y: 0.013100961}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d18b37be89df7c647bbb0a4382df8d65
+      internalID: -1455018182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_18
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 698
+        width: 290
+        height: 208
+      alignment: 9
+      pivot: {x: 0.54568964, y: 0.010697115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 341c71bf9cabdae45a0a0b68d47cd6a5
+      internalID: 1925740186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_19
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 698
+        width: 286
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5375874, y: 0.008293269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 851e68f26a3b7464083885370dc09cbe
+      internalID: -1645913890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_20
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 698
+        width: 284
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5290493, y: 0.008293269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d133bf7a8bb6c14486bb689ebb0085c
+      internalID: -1507717525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_21
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 482
+        width: 280
+        height: 210
+      alignment: 9
+      pivot: {x: 0.52767855, y: 0.015357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b3a376d4cb90db439b71ba7abc61a82
+      internalID: 1036831772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_22
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 482
+        width: 276
+        height: 210
+      alignment: 9
+      pivot: {x: 0.52264494, y: 0.015357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 695aed080a512e24d8b724b53332fd90
+      internalID: 657471260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_23
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 482
+        width: 270
+        height: 210
+      alignment: 9
+      pivot: {x: 0.51944447, y: 0.010595238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18ca6302bcdb7b24781c52a1be4853ae
+      internalID: 610885022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 482
+        width: 270
+        height: 212
+      alignment: 9
+      pivot: {x: 0.53055555, y: 0.010495283}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 801f2706cfb569244af1357858286790
+      internalID: 1876804389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_25
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 262
+        width: 264
+        height: 214
+      alignment: 9
+      pivot: {x: 0.5520833, y: 0.010397196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 448aca94dbbc7e346aa03ae2734ba8e4
+      internalID: -802303936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_26
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 2
+        width: 256
+        height: 216
+      alignment: 9
+      pivot: {x: 0.56933594, y: 0.01261574}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b05f5ecf310680468b6fee4eff99999
+      internalID: -1188875448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 262
+        width: 250
+        height: 216
+      alignment: 9
+      pivot: {x: 0.575, y: 0.010300926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e1ceaea87f4f0b429dca3a3d3519a35
+      internalID: -1387684574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_28
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 262
+        width: 240
+        height: 216
+      alignment: 9
+      pivot: {x: 0.5864583, y: 0.010300926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8e7bdd49b2f5474197e96fcfadfe49a
+      internalID: 2104367202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_29
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 262
+        width: 230
+        height: 216
+      alignment: 9
+      pivot: {x: 0.598913, y: 0.01261574}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 006dcf6a421dbca4db1aad7c1cf21809
+      internalID: 1276669460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_30
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 262
+        width: 224
+        height: 216
+      alignment: 9
+      pivot: {x: 0.6015625, y: 0.014930556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a95d551bef4651342ba6873a95ccac4e
+      internalID: 2131369327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_31
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 262
+        width: 220
+        height: 214
+      alignment: 9
+      pivot: {x: 0.60568184, y: 0.008060748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86f90c0886606e04682e40d8454cfbf9
+      internalID: -2078278726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_32
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 262
+        width: 220
+        height: 214
+      alignment: 9
+      pivot: {x: 0.60795456, y: 0.012733645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03836ef435a0e084684a32005bdf8357
+      internalID: -574816008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_33
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 482
+        width: 220
+        height: 212
+      alignment: 9
+      pivot: {x: 0.6102273, y: 0.012853773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aae5b3fefbe69e8449cb34dc7bb03d04
+      internalID: 439691198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_34
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 482
+        width: 220
+        height: 210
+      alignment: 9
+      pivot: {x: 0.6125, y: 0.015357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea3176730887ca4449b3929a1707cd33
+      internalID: -1776358605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hibari.turn_35
+      rect:
+        serializedVersion: 2
+        x: 1682
+        y: 698
+        width: 220
+        height: 208
+      alignment: 9
+      pivot: {x: 0.61477274, y: 0.015504807}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a05bc7a5f8dd02d4cb8007b111525954
+      internalID: -307196672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: efc8ddde53c96f042b31e202405e1c5d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hibari.turn_00: -2004207336
+      hibari.turn_01: -1886968944
+      hibari.turn_02: -135106694
+      hibari.turn_03: 1453240311
+      hibari.turn_04: 1337013168
+      hibari.turn_05: -1609016087
+      hibari.turn_06: 2120459047
+      hibari.turn_07: 398580788
+      hibari.turn_08: 176413581
+      hibari.turn_09: 1133872660
+      hibari.turn_10: -1950095280
+      hibari.turn_11: 965165984
+      hibari.turn_12: 487991023
+      hibari.turn_13: -2212419
+      hibari.turn_14: -899018383
+      hibari.turn_15: -1331204386
+      hibari.turn_16: 2043572495
+      hibari.turn_17: -1455018182
+      hibari.turn_18: 1925740186
+      hibari.turn_19: -1645913890
+      hibari.turn_20: -1507717525
+      hibari.turn_21: 1036831772
+      hibari.turn_22: 657471260
+      hibari.turn_23: 610885022
+      hibari.turn_24: 1876804389
+      hibari.turn_25: -802303936
+      hibari.turn_26: -1188875448
+      hibari.turn_27: -1387684574
+      hibari.turn_28: 2104367202
+      hibari.turn_29: 1276669460
+      hibari.turn_30: 2131369327
+      hibari.turn_31: -2078278726
+      hibari.turn_32: -574816008
+      hibari.turn_33: 439691198
+      hibari.turn_34: -1776358605
+      hibari.turn_35: -307196672
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
