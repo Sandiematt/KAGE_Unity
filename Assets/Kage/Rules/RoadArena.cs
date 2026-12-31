@@ -23,6 +23,8 @@ namespace Kage.Rules
         public double From, To;
         /// <summary>Its top, px over the road's floor. A jump reaches 135 px and one with a second jump 230, at their best.</summary>
         public double Top;
+        /// <summary>The deck to draw: plank, stone, hanging or scaffold. All four let a fighter drop through.</summary>
+        public string Look = "plank";
     }
 
     /// <summary>A marked place to climb (a chain, a ladder, a post): Up takes hold of it, and its top puts the climber on a ledge.</summary>
@@ -34,7 +36,7 @@ namespace Kage.Rules
         public double Foot;
         /// <summary>The ledge at its top (<see cref="RoadLedge.Id"/>).</summary>
         public string Onto;
-        /// <summary>What it is drawn as.</summary>
+        /// <summary>What to climb: chain or studs.</summary>
         public string Look = "chain";
     }
 
@@ -43,6 +45,7 @@ namespace Kage.Rules
     {
         public string Id;
         public double From, To, Top;
+        public string Look = "plank";
     }
 
     /// <summary>A <see cref="RoadClimb"/> in metres, with the ledge at its top found.</summary>
@@ -77,7 +80,7 @@ namespace Kage.Rules
             {
                 var l = arena.Ledges[i];
                 if (l.To - l.From < 115 || l.Top <= 0) throw new InvalidOperationException($"{where}: ledge '{l.Id}' is shorter than a metre or has no height");
-                a.Ledges[i] = new StretchLedge { Id = l.Id, From = JsUnits.PxToMetres(l.From), To = JsUnits.PxToMetres(l.To), Top = JsUnits.PxToMetres(l.Top) };
+                a.Ledges[i] = new StretchLedge { Id = l.Id, Look = l.Look, From = JsUnits.PxToMetres(l.From), To = JsUnits.PxToMetres(l.To), Top = JsUnits.PxToMetres(l.Top) };
             }
             a.Climbs = new StretchClimb[arena.Climbs.Length];
             for (int i = 0; i < a.Climbs.Length; i++)

@@ -46,6 +46,7 @@ namespace Kage
         float _size = 2.3f;
         float _look;
         float _low;             // the lowest floor in the picture: 0 but in an arena with ledges (SAN-315)
+        bool _arena;
 
         // ---- a rage art's camera (RageArts/Fighter.RageArt.cs) ----
         object _taker;
@@ -130,7 +131,18 @@ namespace Kage
         {
             if (_taker is Object gone && gone == null) Give(_taker);        // whoever held it was destroyed
             _low = 0f;
+            _arena = false;
             if (useOverride) { center = overrideCenter; size = overrideSize; return; }
+            if (_fight?.Floors != null && _bounds is StretchSession { GateClosed: true } road)
+            {
+                var arena = road.Data.Encounters[road.EncounterNumber - 1].Arena;
+                if (arena is { Empty: false })
+                {
+                    _arena = true;
+                    FrameArena(road, arena, out center, out size);
+                    return;
+                }
+            }
             float minX = float.MaxValue, maxX = float.MinValue, maxY = 0f;
             int n = 0;
             void Include(Transform t)
@@ -172,6 +184,20 @@ namespace Kage
             (center, size) = Back(new Vector2(cx, cy), size);
             center.y += _low;
             center.x = ClampX(cx, size * aspect);
+        }
+
+        // Keep the road and the highest deck in view even between waves. A tell starts 2.3 m above
+        // the feet and rises another .45. Leave the top 17% for the HUD and 10% below the road.
+        void FrameArena(StretchSession road, Rules.StretchArena arena, out Vector2 center, out float size)
+        {
+            float high = 0f;
+            foreach (var l in arena.Ledges) high = Mathf.Max(high, (float)l.Top + 2.85f);
+            // A leap above the top deck can widen the view, but changing floors or targets doesn't.
+            foreach (var f in _fight.Fighters)
+                if (f != null && f.isActiveAndEnabled && f.state != FState.KO) high = Mathf.Max(high, f.Pos.y + 2.2f);
+            float width = (road.CameraRight - road.CameraLeft) * PullBack;
+            size = Mathf.Max(minSize * PullBack, .5f * Mathf.Max(width / cam.aspect, high / .73f));
+            center = new Vector2((road.CameraLeft + road.CameraRight) * .5f, size * .8f);
         }
 
         /// <summary>The lowest floor that Kage or a foe engaged on him has under him, and somewhat below it, so that whoever stands on a ledge sees where it ends.</summary>
@@ -235,8 +261,9 @@ namespace Kage
                 c.y = Mathf.Max(c.y, _low + s - .55f);
                 if (_attackWidth > 0f) c.x = ClampX(c.x, s * cam.aspect);
             }
-            _pos = KMath.Damp(_pos, c, 6f * _pace, dt);
-            _size = KMath.Damp(_size, s, 4f * _pace, dt);
+            // Pull out during the gate's 21-frame warning. Its release uses the usual softer follow.
+            _pos = KMath.Damp(_pos, c, (_arena ? 14f : 6f) * _pace, dt);
+            _size = KMath.Damp(_size, s, (_arena ? 14f : 4f) * _pace, dt);
             if (track && !actor.Vanished) KeepAttackInView(actor);
             Apply();
         }

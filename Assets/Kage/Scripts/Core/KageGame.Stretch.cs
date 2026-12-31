@@ -186,7 +186,7 @@ namespace Kage
         {
             if (kb.f10Key.wasPressedThisFrame)
             {
-                string next = kb.ctrlKey.isPressed ? StretchData.DevArenaId
+                string next = kb.ctrlKey.isPressed ? StretchData.NextDevArena(stretchId)
                             : kb.shiftKey.isPressed ? NextStretch(string.IsNullOrEmpty(stretchId) ? StretchData.DevFootmenId : stretchId)
                             : mode == Mode.Stretch ? "" : StretchData.DevFootmenId;
                 ReloadWithStretch(next);

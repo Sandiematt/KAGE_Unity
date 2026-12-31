@@ -73,6 +73,13 @@ namespace Kage.Rules
         public const string DevFootmenId = "dev.footmen";
         /// <summary>The id of the sample arena with two ledges and a climb (not a campaign stage, SAN-315).</summary>
         public const string DevArenaId = "dev.arena";
+        const string Steps = "dev.steps", Hoist = "dev.hoist", Crossing = "dev.crossing";
+        static readonly string[] Arenas = { DevArenaId, Steps, Hoist, Crossing };
+
+        /// <summary>Ctrl+F10 starts with the original arena and cycles through the four layouts.</summary>
+        public static string NextDevArena(string id) => Arenas[(Array.IndexOf(Arenas, id) + 1) % Arenas.Length];
+
+        public static bool IsDevArena(string id) => Array.IndexOf(Arenas, id) >= 0;
 
         /// <summary>JS STRETCH.arena: the width of a locked encounter arena, ending at its gate (1500 px).</summary>
         public static readonly double ArenaWidth = JsUnits.PxToMetres(1500);
@@ -141,11 +148,11 @@ namespace Kage.Rules
             return d;
         }
 
-        /// <summary>The road to play: a campaign stretch stage (<see cref="FromStage"/>), the dev test stretch (<see cref="DevFootmenId"/>) or the sample arena (<see cref="DevArenaId"/>); null for anything else.</summary>
+        /// <summary>The road to play: a campaign stretch stage, the dev test stretch or one of the sample arenas. Null for anything else.</summary>
         public static StretchData FromId(string id) => Dev(id) ?? FromStage(id);
 
         /// <summary>A road that is no campaign stage, or null.</summary>
-        public static StretchData Dev(string id) => id == DevFootmenId ? DevFootmen() : id == DevArenaId ? DevArena() : null;
+        public static StretchData Dev(string id) => id == DevFootmenId ? DevFootmen() : IsDevArena(id) ? DevArena(id) : null;
 
         /// <summary>
         /// The test stretch of Footmen: a 3000 px road with two encounters (a pair, then three; a pair, then four), for the dev arena
@@ -174,29 +181,69 @@ namespace Kage.Rules
         /// The sample arena (SAN-315): a short road whose one encounter has a ledge that a second jump reaches, a higher one that only its chain leads to, one
         /// foe and then two. To try ledges and climbing by hand; not JS data.
         /// </summary>
-        public static StretchData DevArena()
+        public static StretchData DevArena() => DevArena(DevArenaId);
+
+        static StretchData DevArena(string id)
         {
-            var arena = new RoadArena
+            var (name, arena) = id switch
             {
-                Ledges = new[]
+                Steps => ("Stone Steps", new RoadArena
                 {
-                    new RoadLedge { Id = "low", From = 620, To = 1040, Top = 195 },
-                    new RoadLedge { Id = "high", From = 1130, To = 1480, Top = 450 },
-                },
-                Climbs = new[] { new RoadClimb { X = 1300, Onto = "high" } },
+                    Ledges = new[]
+                    {
+                        new RoadLedge { Id = "step", Look = "stone", From = 380, To = 780, Top = 185 },
+                        new RoadLedge { Id = "wall", Look = "stone", From = 920, To = 1540, Top = 360 },
+                    },
+                    Climbs = new[] { new RoadClimb { X = 880, Onto = "wall", Look = "studs" } },
+                }),
+                Hoist => ("The Hoist", new RoadArena
+                {
+                    Ledges = new[]
+                    {
+                        new RoadLedge { Id = "work", Look = "scaffold", From = 460, To = 980, Top = 205 },
+                        new RoadLedge { Id = "lift", Look = "hanging", From = 810, To = 1520, Top = 505 },
+                    },
+                    Climbs = new[] { new RoadClimb { X = 920, Foot = 205, Onto = "lift" } },
+                }),
+                Crossing => ("High Crossing", new RoadArena
+                {
+                    Ledges = new[]
+                    {
+                        new RoadLedge { Id = "left", Look = "scaffold", From = 320, To = 705, Top = 265 },
+                        new RoadLedge { Id = "span", Look = "hanging", From = 660, To = 1230, Top = 530 },
+                        new RoadLedge { Id = "right", Look = "stone", From = 1200, To = 1580, Top = 300 },
+                        new RoadLedge { Id = "short", Look = "plank", From = 805, To = 1080, Top = 175 },
+                    },
+                    Climbs = new[]
+                    {
+                        new RoadClimb { X = 480, Onto = "left", Look = "studs" },
+                        new RoadClimb { X = 640, Foot = 265, Onto = "span" },
+                        new RoadClimb { X = 1420, Onto = "right" },
+                    },
+                }),
+                _ => ("Sample Arena", new RoadArena
+                {
+                    Ledges = new[]
+                    {
+                        new RoadLedge { Id = "low", From = 620, To = 1040, Top = 195 },
+                        new RoadLedge { Id = "high", From = 1130, To = 1480, Top = 450 },
+                    },
+                    Climbs = new[] { new RoadClimb { X = 1300, Onto = "high" } },
+                }),
             };
             return new StretchData
             {
-                Id = DevArenaId,
-                Name = "Sample Arena",
+                Id = id,
+                Name = name,
                 Length = JsUnits.PxToMetres(2100),
                 Start = JsUnits.PxToMetres(300),
                 Encounters = new[]
                 {
                     new StretchEncounter
                     {
-                        X = JsUnits.PxToMetres(520), Gate = JsUnits.PxToMetres(1700), Arena = StretchArena.From(arena, DevArenaId),
-                        Waves = new[] { new[] { "order_footman" }, new[] { "order_footman", "order_footman" } },
+                        X = JsUnits.PxToMetres(520), Gate = JsUnits.PxToMetres(1700), Arena = StretchArena.From(arena, id),
+                        Waves = id == DevArenaId ? new[] { new[] { "order_footman" }, new[] { "order_footman", "order_footman" } }
+                            : new[] { new[] { "order_footman", "order_footman", "order_footman", "order_footman" } },
                     },
                 },
             };
