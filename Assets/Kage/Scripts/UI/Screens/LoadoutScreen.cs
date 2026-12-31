@@ -29,6 +29,8 @@ namespace Kage
         {
             { "mumei", "無銘" }, { "kagetsu", "影月" }, { "tsubame", "燕" }, { "shizuka", "静" }, { "onikiri", "鬼斬" }, { "mizuchi", "蛟" }, { "nichirin", "槍" },
             { "yamigama", "闇鎌" }, { "iwakudaki", "岩砕き" }, { "shinsen", "神閃" }, { "raiko_no_tachi", "雷" },
+            { "kannuki", "閂" }, { "hibari", "雲雀" }, { "tetsugan", "鉄眼" }, { "yamaneko", "山猫" }, { "shiranui", "不知火" }, { "kurokiba", "黒牙" },
+            { "nisshoku", "日蝕" }, { "ryujin", "龍神" }, { "tenkai", "天開" },
         };
 
         public LoadoutScreen(GameFlow flow, RectTransform stage) : base(flow, stage, "Loadout") { }

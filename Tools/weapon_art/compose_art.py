@@ -1,87 +1,170 @@
-"""Compose the 27 weapon UI PNGs (big_w_*, ui_w_*, icon_w_*) from Blender masters
-and build a before/after contact sheet beside the in-game Kage sprites.
+"""Compose weapon UI PNGs (big_w_*, ui_w_*, icon_w_*) and .meta files from Blender masters,
+and build review contact sheets.
 
 Run after Tools/weapon_art/render_weapons.py:
-    python Tools/weapon_art/compose_art.py --masters D:/kage_renders/ui/masters --before D:/kage_renders/ui/before --sheet D:/kage_renders/ui/weapons_before_after.png
+    python Tools/weapon_art/compose_art.py --masters <tmp_dir> --weapons kannuki hibari --review Screenshots/review/act3-weapons/armory.png
 """
 import argparse
 import json
+import sys
+import uuid
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-REPO = Path(__file__).resolve().parents[2]
-UI_IMG = REPO / "Assets" / "Kage" / "Resources" / "UI" / "Img"
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+from catalog import CATALOG, PHASE1_WEAPONS
+
+UI_IMG = REPO / "Assets" / "Kage" / "Content" / "CoreUI" / "UI" / "Img"
 SPRITES = REPO / "Assets" / "Kage" / "Art" / "Sprites"
+REF_DIR = REPO / "docs" / "reference" / "final-act-weapons"
 
-WEAPONS = [
-    "mumei", "kagetsu", "tsubame", "shizuka", "onikiri",
-    "mizuchi", "yamigama", "nichirin", "iwakudaki",
-]
+# Exact TextureImporter settings of Assets/Kage/Content/CoreUI/UI/Img/{big_w_tsubame,icon_w_tsubame,ui_w_nichirin}.png.meta
+# (matches UiTexturePostprocessor in Assets/Kage/Editor/FlowSceneBuilder.cs: Default, no mipmaps, uncompressed, bilinear, clamp, 2048).
+META_TEMPLATE = """fileFormatVersion: 2
+guid: {guid}
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {{}}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {{x: 0.5, y: 0.5}}
+  spritePixelsToUnits: 100
+  spriteBorder: {{x: 0, y: 0, z: 0, w: 0}}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {{}}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+"""
 
-# Exact target dimensions (preserving every existing file's size and .meta)
-UI_SIZES = {
-    "mumei": (392, 230),
-    "kagetsu": (392, 230),
-    "tsubame": (302, 219),
-    "shizuka": (429, 233),
-    "onikiri": (544, 350),
-    "mizuchi": (994, 444),
-    "yamigama": (265, 288),
-    "nichirin": (1024, 512),
-    "iwakudaki": (667, 397),
-}
 
-ICON_SIZES = {
-    "mumei": (300, 174),
-    "kagetsu": (300, 174),
-    "tsubame": (300, 174),
-    "shizuka": (300, 174),
-    "onikiri": (300, 174),
-    "mizuchi": (300, 174),
-    "yamigama": (300, 174),
-    "nichirin": (512, 256),
-    "iwakudaki": (300, 174),
-}
-
-# Diagonal tilt angles (degrees CCW, hilt bottom-left -> tip top-right) matching the original UI art
-DIAG_ANGLES = {
-    "mumei": 34.0,
-    "kagetsu": 31.0,
-    "tsubame": 32.0,
-    "shizuka": 29.0,
-    "onikiri": 28.0,
-    "mizuchi": 24.0,
-    "yamigama": 22.0,
-    "nichirin": 25.0,
-    "iwakudaki": 26.0,
-}
-
-# big_w_* (1800x900) framing: matches ArmoryBladeSway pivot (525, 450) and original spans with safe margins
-BIG_SPECS = {
-    # mode "pivot": align weapon pivot_px to (525, 450) and scale to target_w
-    "mumei":     {"master": "mumei",        "mode": "pivot",  "target_w": 740,  "max_h": 240, "px": 525, "py": 450},
-    "kagetsu":   {"master": "kagetsu",      "mode": "pivot",  "target_w": 740,  "max_h": 260, "px": 525, "py": 450},
-    "tsubame":   {"master": "tsubame_pair", "mode": "pivot",  "target_w": 590,  "max_h": 340, "px": 525, "py": 450},
-    "shizuka":   {"master": "shizuka",      "mode": "pivot",  "target_w": 770,  "max_h": 260, "px": 525, "py": 450},
-    "onikiri":   {"master": "onikiri",      "mode": "pivot",  "target_w": 890,  "max_h": 280, "px": 525, "py": 450},
-    # mode "center": long polearms/hammer/chain-sickle centered in the 1800x900 canvas like the originals
-    "mizuchi":   {"master": "mizuchi",      "mode": "center", "max_w": 1640,    "max_h": 320, "cx": 880, "cy": 450},
-    "yamigama":  {"master": "yamigama",     "mode": "center", "max_w": 920,     "max_h": 700, "cx": 900, "cy": 450},
-    "nichirin":  {"master": "nichirin",     "mode": "center", "max_w": 1620,    "max_h": 320, "cx": 880, "cy": 450},
-    "iwakudaki": {"master": "iwakudaki",    "mode": "center", "max_w": 1420,    "max_h": 460, "cx": 900, "cy": 450},
-}
-
-SPRITE_FOLDERS = {
-    "mumei": "KageCombat",
-    "kagetsu": "KageKagetsu",
-    "tsubame": "KageTsubame",
-    "shizuka": "KageShizuka",
-    "onikiri": "KageOnikiri",
-    "mizuchi": "KageMizuchi",
-    "yamigama": "KageYamigama",
-    "nichirin": "KageNichirin",
-    "iwakudaki": "KageIwakudaki",
-}
+def ensure_meta(png_path: Path):
+    """Create a Unity .meta file with a fresh GUID if one does not already exist."""
+    meta_path = png_path.with_name(png_path.name + ".meta")
+    if meta_path.exists():
+        return False
+    guid = uuid.uuid4().hex
+    meta_path.write_text(META_TEMPLATE.format(guid=guid), encoding="utf8", newline="\r\n")
+    return True
 
 
 def load_master(masters_dir, meta, key):
@@ -95,39 +178,36 @@ def load_master(masters_dir, meta, key):
 
 
 def make_big(masters_dir, meta, wid):
-    spec = BIG_SPECS[wid]
-    crop, (px, py) = load_master(masters_dir, meta, spec["master"])
+    spec = CATALOG[wid]
+    master_key = f"{wid}_pair" if (spec.pair is not None and not spec.pair_ui) else wid
+    crop, (px, py) = load_master(masters_dir, meta, master_key)
     W, H = 1800, 900
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    span_w, span_h = spec.big_span
+    pos_x, pos_y = spec.big_pos
 
-    if spec["mode"] == "pivot":
-        scale = min(spec["target_w"] / crop.width, spec["max_h"] / crop.height)
-        nw = max(1, int(round(crop.width * scale)))
-        nh = max(1, int(round(crop.height * scale)))
-        resized = crop.resize((nw, nh), Image.LANCZOS)
-        dx = int(round(spec["px"] - px * scale))
-        dy = int(round(spec["py"] - py * scale))
-        # Clamp within canvas with safe margin
-        dx = max(24, min(W - nw - 24, dx))
-        dy = max(24, min(H - nh - 24, dy))
+    scale = min(span_w / crop.width, span_h / crop.height)
+    nw = max(1, int(round(crop.width * scale)))
+    nh = max(1, int(round(crop.height * scale)))
+    resized = crop.resize((nw, nh), Image.LANCZOS)
+
+    if spec.big_mode == "pivot":
+        dx = int(round(pos_x - px * scale))
+        dy = int(round(pos_y - py * scale))
     else:
-        scale = min(spec["max_w"] / crop.width, spec["max_h"] / crop.height)
-        nw = max(1, int(round(crop.width * scale)))
-        nh = max(1, int(round(crop.height * scale)))
-        resized = crop.resize((nw, nh), Image.LANCZOS)
-        dx = int(round(spec["cx"] - nw * 0.5))
-        dy = int(round(spec["cy"] - nh * 0.5))
-        dx = max(24, min(W - nw - 24, dx))
-        dy = max(24, min(H - nh - 24, dy))
+        dx = int(round(pos_x - nw * 0.5))
+        dy = int(round(pos_y - nh * 0.5))
 
+    dx = max(24, min(W - nw - 24, dx))
+    dy = max(24, min(H - nh - 24, dy))
     canvas.alpha_composite(resized, (dx, dy))
     return canvas
 
 
 def make_diagonal(masters_dir, meta, wid, size, pad_frac=0.04):
+    spec = CATALOG[wid]
     crop, _ = load_master(masters_dir, meta, wid)
-    angle = DIAG_ANGLES[wid]
-    rotated = crop.rotate(angle, resample=Image.BICUBIC, expand=True)
+    rotated = crop.rotate(spec.angle, resample=Image.BICUBIC, expand=True)
     bb = rotated.getbbox()
     if bb:
         rotated = rotated.crop(bb)
@@ -149,28 +229,7 @@ def make_diagonal(masters_dir, meta, wid, size, pad_frac=0.04):
     return canvas
 
 
-def extract_ingame_sprite(wid):
-    folder = SPRITES / SPRITE_FOLDERS[wid]
-    jfiles = list(folder.glob("*_anims.json"))
-    if not jfiles:
-        return None
-    data = json.loads(jfiles[0].read_text(encoding="utf8"))
-    clips = data.get("clips", [])
-    idle = next((c for c in clips if c.get("name") == "Idle"), clips[0])
-    sheet = folder / (idle.get("sheet") or (idle.get("name", "Idle") + ".png"))
-    if not sheet.exists():
-        sheet = folder / "Idle.png"
-    im = Image.open(sheet).convert("RGBA")
-    img0 = (idle.get("images") or idle.get("frames"))[0]
-    rx, ry, rw, rh = img0["rect"]
-    cell = im.crop((rx, im.height - ry - rh, rx + rw, im.height - ry))
-    if not cell.getbbox():
-        cell = im.crop((rx, ry, rx + rw, ry + rh))
-    bb = cell.getbbox()
-    return cell.crop(bb) if bb else cell
-
-
-def paste_fit(sheet, im, box, crop_first=False):
+def paste_fit(sheet, im, box, crop_first=False, fixed_scale=None):
     x0, y0, x1, y1 = box
     if im is None:
         return
@@ -180,91 +239,169 @@ def paste_fit(sheet, im, box, crop_first=False):
         if bb:
             src = src.crop(bb)
     bw, bh = x1 - x0, y1 - y0
-    scale = min(bw / src.width, bh / src.height)
+    if fixed_scale is not None:
+        scale = min(fixed_scale, bw / src.width, bh / src.height)
+    else:
+        scale = min(bw / src.width, bh / src.height)
     nw = max(1, int(round(src.width * scale)))
     nh = max(1, int(round(src.height * scale)))
     resized = src.resize((nw, nh), Image.LANCZOS)
     sheet.alpha_composite(resized, (x0 + (bw - nw) // 2, y0 + (bh - nh) // 2))
 
 
-def build_contact_sheet(before_dir, out_dir, sheet_path):
-    """Side-by-side contact sheet: Old ui_w | Old big_w | New big_w | New ui_w | New icon_w | In-game sprite."""
-    col_w = [260, 380, 380, 260, 220, 240]
-    headers = ["OLD ui_w", "OLD big_w (cropped)", "NEW big_w (cropped)", "NEW ui_w", "NEW icon_w", "IN-GAME SPRITE"]
-    row_h = 200
-    head_h = 36
+def crop_white_bg(im, thresh=246):
+    """Trim pure-white padding on owner reference PNGs so they compare cleanly at the same scale."""
+    rgba = im.convert("RGBA")
+    px = rgba.load()
+    w, h = rgba.size
+    x0, y0, x1, y1 = w, h, 0, 0
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a > 16 and not (r >= thresh and g >= thresh and b >= thresh):
+                if x < x0: x0 = x
+                if y < y0: y0 = y
+                if x + 1 > x1: x1 = x + 1
+                if y + 1 > y1: y1 = y + 1
+    return rgba.crop((x0, y0, x1, y1)) if x1 > x0 and y1 > y0 else rgba
+
+
+def build_review_sheet(out_dir: Path, weapons, neighbors, sheet_path: Path):
+    """Review contact sheet: each new weapon beside the owner's picture and two of today's weapons at the exact same scale."""
+    n1, n2 = neighbors[0], neighbors[1]
+    col_w = [260, 320, 260, 320, 320, 320]
+    headers = [
+        "OWNER REF",
+        "NEW ui_w (0.72x)",
+        "NEW icon_w (0.76x)",
+        "NEW big_w (1800x900)",
+        f"TODAY: {n1} (0.72x / big_w)",
+        f"TODAY: {n2} (0.72x / big_w)",
+    ]
+    row_h = 376
+    head_h = 40
     W = sum(col_w)
-    H = head_h + row_h * len(WEAPONS)
-    sheet = Image.new("RGBA", (W, H), (72, 76, 86, 255))
+    H = head_h + row_h * len(weapons)
+    sheet = Image.new("RGBA", (W, H), (54, 58, 68, 255))
     draw = ImageDraw.Draw(sheet)
 
     x = 0
     for cw, h in zip(col_w, headers):
-        draw.rectangle([x, 0, x + cw - 1, head_h - 1], fill=(42, 46, 54, 255))
-        draw.text((x + 10, 10), h, fill=(255, 224, 130, 255))
+        draw.rectangle([x, 0, x + cw - 1, head_h - 1], fill=(32, 35, 42, 255))
+        draw.text((x + 10, 12), h, fill=(255, 224, 130, 255))
         x += cw
 
-    for r, wid in enumerate(WEAPONS):
+    # Exact uniform scale across new ui_w and both today's ui_w (392x230 * 0.72 = 282x166 fits inside 296x176 with zero clamping)
+    ui_scale = 0.72
+    big_scale = 296.0 / 1800.0  # 1800x900 -> 296x148 at identical scale across new and today's weapons
+
+    for r, wid in enumerate(weapons):
+        spec = CATALOG[wid]
         y = head_h + r * row_h
-        bg = (68, 72, 82, 255) if r % 2 == 0 else (58, 62, 72, 255)
+        bg = (64, 68, 78, 255) if r % 2 == 0 else (54, 58, 68, 255)
         draw.rectangle([0, y, W - 1, y + row_h - 1], fill=bg)
         draw.line([0, y, W - 1, y], fill=(95, 100, 112, 255))
 
-        old_ui = Image.open(before_dir / f"ui_w_{wid}.png").convert("RGBA") if (before_dir / f"ui_w_{wid}.png").exists() else None
-        old_big = Image.open(before_dir / f"big_w_{wid}.png").convert("RGBA") if (before_dir / f"big_w_{wid}.png").exists() else None
-        new_big = Image.open(out_dir / f"big_w_{wid}.png").convert("RGBA")
+        ref_im = None
+        if spec.ref and (REF_DIR / spec.ref).exists():
+            ref_im = crop_white_bg(Image.open(REF_DIR / spec.ref))
         new_ui = Image.open(out_dir / f"ui_w_{wid}.png").convert("RGBA")
         new_icon = Image.open(out_dir / f"icon_w_{wid}.png").convert("RGBA")
-        ingame = extract_ingame_sprite(wid)
+        new_big = Image.open(out_dir / f"big_w_{wid}.png").convert("RGBA")
 
-        cells = [
-            (old_ui, False),
-            (old_big, True),
-            (new_big, True),
-            (new_ui, False),
-            (new_icon, False),
-            (ingame, True),
-        ]
         x = 0
-        for idx, (im, crop_first) in enumerate(cells):
-            cw = col_w[idx]
-            if idx > 0:
-                draw.line([x, y, x, y + row_h - 1], fill=(84, 88, 98, 255))
-            paste_fit(sheet, im, (x + 10, y + 26, x + cw - 10, y + row_h - 10), crop_first=crop_first)
-            if idx == 0:
-                draw.text((x + 8, y + 6), wid.upper(), fill=(255, 224, 130, 255))
+        # Col 0: Owner ref (on white card for crisp contrast, matching ref)
+        cw = col_w[0]
+        draw.rectangle([x + 10, y + 28, x + cw - 10, y + row_h - 12], fill=(245, 244, 240, 255))
+        paste_fit(sheet, ref_im, (x + 16, y + 34, x + cw - 16, y + row_h - 18))
+        draw.text((x + 10, y + 8), f"{wid.upper()} ({spec.ref or 'no ref'})", fill=(255, 224, 130, 255))
+        x += cw
+
+        # Col 1: NEW ui_w (same 0.72x scale as today's ui_w, same 296x180 box)
+        cw = col_w[1]
+        draw.line([x, y, x, y + row_h - 1], fill=(84, 88, 98, 255))
+        draw.rectangle([x + 12, y + 28, x + 308, y + 208], fill=(40, 42, 50, 255), outline=(120, 106, 72, 255))
+        paste_fit(sheet, new_ui, (x + 14, y + 30, x + 306, y + 206), fixed_scale=ui_scale)
+        # Lower half: zoomed crop of ui_w on light card to check ink edges & alpha cleanliness
+        draw.rectangle([x + 12, y + 216, x + 308, y + row_h - 12], fill=(235, 234, 230, 255))
+        paste_fit(sheet, new_ui, (x + 16, y + 220, x + 304, y + row_h - 16), fixed_scale=0.62)
+        draw.text((x + 10, y + 8), f"ui_w_{wid} {new_ui.size[0]}x{new_ui.size[1]}", fill=(220, 226, 236, 255))
+        x += cw
+
+        # Col 2: NEW icon_w
+        cw = col_w[2]
+        draw.line([x, y, x, y + row_h - 1], fill=(84, 88, 98, 255))
+        draw.rectangle([x + 10, y + 28, x + cw - 10, y + 208], fill=(40, 42, 50, 255), outline=(120, 106, 72, 255))
+        paste_fit(sheet, new_icon, (x + 14, y + 32, x + cw - 14, y + 204), fixed_scale=0.76)
+        # Simulated Armory tile (96x58 weapon inside 127x110 card) at 1:1
+        tx, ty = x + (cw - 127) // 2, y + 236
+        draw.rectangle([tx, ty, tx + 127, ty + 110], fill=(22, 22, 28, 255), outline=(180, 150, 90, 255))
+        paste_fit(sheet, new_ui, (tx + 15, ty + 10, tx + 111, ty + 68))
+        draw.text((tx + 28, ty + 84), wid.upper(), fill=(235, 225, 200, 255))
+        draw.text((x + 10, y + 8), f"icon_w_{wid} {new_icon.size[0]}x{new_icon.size[1]}", fill=(220, 226, 236, 255))
+        x += cw
+
+        # Col 3: NEW big_w (exact 1800x900 canvas box at identical scale + zoomed crop below)
+        cw = col_w[3]
+        draw.line([x, y, x, y + row_h - 1], fill=(84, 88, 98, 255))
+        draw.rectangle([x + 12, y + 28, x + 308, y + 176], fill=(34, 36, 44, 255), outline=(160, 130, 80, 255))
+        paste_fit(sheet, new_big, (x + 12, y + 28, x + 308, y + 176), fixed_scale=big_scale)
+        draw.rectangle([x + 12, y + 216, x + 308, y + row_h - 12], fill=(44, 46, 54, 255))
+        paste_fit(sheet, new_big, (x + 18, y + 220, x + 302, y + row_h - 16), crop_first=True)
+        draw.text((x + 10, y + 8), f"big_w_{wid} {new_big.size[0]}x{new_big.size[1]}", fill=(220, 226, 236, 255))
+        x += cw
+
+        # Cols 4 & 5: Today's two neighbours at the EXACT same ui_scale (296x180 box) and big_scale (296x148 box)
+        for nid in (n1, n2):
+            cw = col_w[4]
+            draw.line([x, y, x, y + row_h - 1], fill=(84, 88, 98, 255))
+            n_ui = Image.open(out_dir / f"ui_w_{nid}.png").convert("RGBA")
+            n_big = Image.open(out_dir / f"big_w_{nid}.png").convert("RGBA")
+            draw.rectangle([x + 12, y + 28, x + 308, y + 208], fill=(40, 42, 50, 255), outline=(120, 106, 72, 255))
+            paste_fit(sheet, n_ui, (x + 14, y + 30, x + 306, y + 206), fixed_scale=ui_scale)
+            draw.rectangle([x + 12, y + 216, x + 308, y + row_h - 12], fill=(34, 36, 44, 255), outline=(160, 130, 80, 255))
+            paste_fit(sheet, n_big, (x + 12, y + 216, x + 308, y + row_h - 12), fixed_scale=big_scale)
+            draw.text((x + 10, y + 8), f"{nid} ui:{n_ui.size[0]}x{n_ui.size[1]}", fill=(180, 210, 240, 255))
             x += cw
 
     sheet_path.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(sheet_path)
-    print(f"[compose_art] Saved contact sheet -> {sheet_path}")
+    print(f"[compose_art] Saved review contact sheet -> {sheet_path} ({sheet.size[0]}x{sheet.size[1]})")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--masters", default="D:/kage_renders/ui/masters")
-    ap.add_argument("--before", default="D:/kage_renders/ui/before")
+    ap.add_argument("--masters", required=True)
     ap.add_argument("--out", default=str(UI_IMG))
-    ap.add_argument("--sheet", default="D:/kage_renders/ui/weapons_before_after.png")
+    ap.add_argument("--weapons", nargs="*", default=list(PHASE1_WEAPONS))
+    ap.add_argument("--review", default=None, help="Path for review contact sheet beside owner ref & today's weapons")
+    ap.add_argument("--neighbors", nargs=2, default=["tsubame", "kagetsu"], help="Two existing weapons to compare against")
     ns = ap.parse_args()
 
     masters_dir = Path(ns.masters)
-    before_dir = Path(ns.before)
     out_dir = Path(ns.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
     meta = json.loads((masters_dir / "masters.json").read_text(encoding="utf8"))
 
-    for wid in WEAPONS:
-        big = make_big(masters_dir, meta, wid)
-        big.save(out_dir / f"big_w_{wid}.png")
+    for wid in ns.weapons:
+        spec = CATALOG[wid]
+        big_path = out_dir / f"big_w_{wid}.png"
+        ui_path = out_dir / f"ui_w_{wid}.png"
+        icon_path = out_dir / f"icon_w_{wid}.png"
 
-        ui = make_diagonal(masters_dir, meta, wid, UI_SIZES[wid])
-        ui.save(out_dir / f"ui_w_{wid}.png")
+        make_big(masters_dir, meta, wid).save(big_path)
+        make_diagonal(masters_dir, meta, wid, spec.ui_size).save(ui_path)
+        make_diagonal(masters_dir, meta, wid, spec.icon_size).save(icon_path)
 
-        icon = make_diagonal(masters_dir, meta, wid, ICON_SIZES[wid])
-        icon.save(out_dir / f"icon_w_{wid}.png")
-        print(f"[compose_art] Wrote big_w_{wid}, ui_w_{wid} ({UI_SIZES[wid]}), icon_w_{wid} ({ICON_SIZES[wid]})")
+        m_big = ensure_meta(big_path)
+        m_ui = ensure_meta(ui_path)
+        m_icon = ensure_meta(icon_path)
+        metas_made = [n for n, made in (("big", m_big), ("ui", m_ui), ("icon", m_icon)) if made]
+        meta_note = f" (+meta: {','.join(metas_made)})" if metas_made else ""
+        print(f"[compose_art] Wrote big_w_{wid} (1800x900), ui_w_{wid} ({spec.ui_size[0]}x{spec.ui_size[1]}), icon_w_{wid} ({spec.icon_size[0]}x{spec.icon_size[1]}){meta_note}")
 
-    build_contact_sheet(before_dir, out_dir, Path(ns.sheet))
+    if ns.review:
+        build_review_sheet(out_dir, ns.weapons, ns.neighbors, Path(ns.review))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,973 @@
+fileFormatVersion: 2
+guid: 2b54d33548d44050a45675f74ad15d08
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tetsugan.barrel_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 228
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5986842, y: 0.00546875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e5ce7e3516372b40bb209580709e3a5
+      internalID: 2050141300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_01
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 2
+        width: 232
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5969828, y: 0.011885246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c58063f3d6c7627439ff30f2647de437
+      internalID: 882496768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_02
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 510
+        width: 232
+        height: 200
+      alignment: 9
+      pivot: {x: 0.56681037, y: 0.012}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23ce22ad50460f54f9c597a737e2d862
+      internalID: -1357746465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_03
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 736
+        width: 244
+        height: 174
+      alignment: 9
+      pivot: {x: 0.58811474, y: 0.008045977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f0fd726f816c5f4c874775f6a1c27e7
+      internalID: 1946021263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_04
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 736
+        width: 260
+        height: 166
+      alignment: 9
+      pivot: {x: 0.61153847, y: 0.014457831}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be5cb1c1f693d214b8e60f5e5732d361
+      internalID: -1839113478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_05
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 914
+        width: 264
+        height: 156
+      alignment: 9
+      pivot: {x: 0.6193182, y: 0.008974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53855ae66386d664d8205c2dc8040f1d
+      internalID: -1111534638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_06
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 914
+        width: 254
+        height: 150
+      alignment: 9
+      pivot: {x: 0.6043307, y: 0.016}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eede7f60cac74414eb153c0f7928d7c6
+      internalID: -652939829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1074
+        width: 238
+        height: 140
+      alignment: 9
+      pivot: {x: 0.5777311, y: 0.017142856}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 098638843a5fcc74b9d29ecd568c2763
+      internalID: -1401524039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_08
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 1074
+        width: 234
+        height: 132
+      alignment: 9
+      pivot: {x: 0.5662393, y: 0.029545454}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9099df0a9543c684c8d846ed317e307b
+      internalID: -2013651869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_09
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 1218
+        width: 230
+        height: 124
+      alignment: 9
+      pivot: {x: 0.5565217, y: 0.011290323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adfedf3c9d5af8249b74b5190f182efa
+      internalID: -953852402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_10
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 1218
+        width: 306
+        height: 124
+      alignment: 9
+      pivot: {x: 0.4019608, y: 0.011290323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e415c89e9f8438b4392c8adcb917177f
+      internalID: -1118970613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1218
+        width: 310
+        height: 128
+      alignment: 9
+      pivot: {x: 0.38548386, y: 0.034375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e9b60a9dcc5aeb49aff5bc842f00390
+      internalID: 1799118488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_12
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1218
+        width: 306
+        height: 128
+      alignment: 9
+      pivot: {x: 0.38071895, y: 0.02265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cecf769f24bfc5c499b624eac34dfeb0
+      internalID: 1973585039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_13
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 1074
+        width: 298
+        height: 130
+      alignment: 9
+      pivot: {x: 0.37919462, y: 0.022307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a776368c3780d9246a9cefe2d2bbf3d1
+      internalID: 27452866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_14
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1074
+        width: 290
+        height: 134
+      alignment: 9
+      pivot: {x: 0.37758622, y: 0.02164179}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19e4f09886b4c1f4999fcaed2ff93f70
+      internalID: -1005970950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_15
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 1074
+        width: 282
+        height: 138
+      alignment: 9
+      pivot: {x: 0.38297874, y: 0.013768116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 396006eb532ead245a2f11b4012372b5
+      internalID: 1439798243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_16
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 914
+        width: 270
+        height: 144
+      alignment: 9
+      pivot: {x: 0.4, y: 0.009722223}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffa2fe19f62632948b9749dbb454c6da
+      internalID: -1437895025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_17
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 914
+        width: 266
+        height: 150
+      alignment: 9
+      pivot: {x: 0.41165414, y: 0.016}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4cb62f1953e74b4d814b86249e09399
+      internalID: 240253389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_18
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 914
+        width: 268
+        height: 156
+      alignment: 9
+      pivot: {x: 0.41231343, y: 0.015384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1337ba46384d3f64698c1691c5cd79ee
+      internalID: 223917420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_19
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 736
+        width: 270
+        height: 162
+      alignment: 9
+      pivot: {x: 0.41296297, y: 0.011728395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39bf46595b5b704498b59148a924f0ba
+      internalID: 207866797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_20
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 736
+        width: 272
+        height: 168
+      alignment: 9
+      pivot: {x: 0.41360295, y: 0.017261906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60ed39b3d542ac247900d8798e65b309
+      internalID: -1018257016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_21
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 736
+        width: 268
+        height: 170
+      alignment: 9
+      pivot: {x: 0.42537314, y: 0.017058823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d4101f7d56ebd34394702f2bc02ae2b
+      internalID: 1427869948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_22
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 510
+        width: 266
+        height: 196
+      alignment: 9
+      pivot: {x: 0.43796992, y: 0.009693878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a123ab5be6f11c409bba1d0e3783178
+      internalID: 1566010068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_23
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 510
+        width: 260
+        height: 220
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.008636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df1bac2fcb731524caf4062db8b019a0
+      internalID: 1268784930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_24
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 262
+        width: 252
+        height: 236
+      alignment: 9
+      pivot: {x: 0.4861111, y: 0.0122881355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbb007c9c7be6a44b8441bdec7f1116a
+      internalID: 249331648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_25
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 2
+        width: 238
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5147059, y: 0.011885246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1f940cf8ba5c0041941bbd5cce00630
+      internalID: -47036178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_26
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 2
+        width: 222
+        height: 246
+      alignment: 9
+      pivot: {x: 0.545045, y: 0.011788618}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d727144800908ef48be6affa0629912c
+      internalID: 1764655353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 262
+        width: 220
+        height: 244
+      alignment: 9
+      pivot: {x: 0.53636366, y: 0.009836066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89108b39f0e524040a17d52cb453e568
+      internalID: -384726876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_28
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 262
+        width: 218
+        height: 240
+      alignment: 9
+      pivot: {x: 0.5321101, y: 0.012083333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1c3b6a8a4ff4b74f883d8a0ea89061d
+      internalID: 1802737046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_29
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 262
+        width: 216
+        height: 230
+      alignment: 9
+      pivot: {x: 0.5347222, y: 0.0060869567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19412337786f0cc4fac61966606d4b9e
+      internalID: -659294817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_30
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 510
+        width: 218
+        height: 222
+      alignment: 9
+      pivot: {x: 0.5344037, y: 0.010810811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0f629483fa97754199d8189a1f72ed4
+      internalID: 1731616678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_31
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 510
+        width: 220
+        height: 222
+      alignment: 9
+      pivot: {x: 0.5409091, y: 0.010810811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 441a5beba33595a43819946e2a17792f
+      internalID: 1285754067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_32
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 262
+        width: 220
+        height: 230
+      alignment: 9
+      pivot: {x: 0.55454546, y: 0.008260869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2437f7e88c808849ab3f8758074ed41
+      internalID: -427597406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_33
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 262
+        width: 220
+        height: 240
+      alignment: 9
+      pivot: {x: 0.575, y: 0.0058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f49d1bce5466e3419b187975acb3313
+      internalID: 78951714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_34
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 2
+        width: 220
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5931818, y: 0.0096}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c8a37d455ca86d4abdfbd2ceae1269e
+      internalID: -389308849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.barrel_35
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 2
+        width: 220
+        height: 256
+      alignment: 9
+      pivot: {x: 0.6068182, y: 0.011328125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af7929f14aa227340b50297361a73baa
+      internalID: 2049588928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8c6e47c3c4d3d5f468e9e7a2df782810
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tetsugan.barrel_00: 2050141300
+      tetsugan.barrel_01: 882496768
+      tetsugan.barrel_02: -1357746465
+      tetsugan.barrel_03: 1946021263
+      tetsugan.barrel_04: -1839113478
+      tetsugan.barrel_05: -1111534638
+      tetsugan.barrel_06: -652939829
+      tetsugan.barrel_07: -1401524039
+      tetsugan.barrel_08: -2013651869
+      tetsugan.barrel_09: -953852402
+      tetsugan.barrel_10: -1118970613
+      tetsugan.barrel_11: 1799118488
+      tetsugan.barrel_12: 1973585039
+      tetsugan.barrel_13: 27452866
+      tetsugan.barrel_14: -1005970950
+      tetsugan.barrel_15: 1439798243
+      tetsugan.barrel_16: -1437895025
+      tetsugan.barrel_17: 240253389
+      tetsugan.barrel_18: 223917420
+      tetsugan.barrel_19: 207866797
+      tetsugan.barrel_20: -1018257016
+      tetsugan.barrel_21: 1427869948
+      tetsugan.barrel_22: 1566010068
+      tetsugan.barrel_23: 1268784930
+      tetsugan.barrel_24: 249331648
+      tetsugan.barrel_25: -47036178
+      tetsugan.barrel_26: 1764655353
+      tetsugan.barrel_27: -384726876
+      tetsugan.barrel_28: 1802737046
+      tetsugan.barrel_29: -659294817
+      tetsugan.barrel_30: 1731616678
+      tetsugan.barrel_31: 1285754067
+      tetsugan.barrel_32: -427597406
+      tetsugan.barrel_33: 78951714
+      tetsugan.barrel_34: -389308849
+      tetsugan.barrel_35: 2049588928
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

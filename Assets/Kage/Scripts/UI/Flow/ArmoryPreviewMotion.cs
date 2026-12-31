@@ -70,6 +70,8 @@ namespace Kage
                 case "yamigama":  return new WeaponFrame(0.500f, 0.500f, 0.88f, 494f, 338f);
                 case "nichirin":  return new WeaponFrame(0.489f, 0.501f, 0.62f, 464f, 344f);
                 case "iwakudaki": return new WeaponFrame(0.500f, 0.500f, 0.70f, 448f, 356f);
+                case "kannuki":   return new WeaponFrame(0.317f, 0.519f, 1.48f, 488f, 330f);
+                case "hibari":    return new WeaponFrame(0.338f, 0.499f, 1.32f, 492f, 332f);
                 default:          return DefaultFrame;
             }
         }

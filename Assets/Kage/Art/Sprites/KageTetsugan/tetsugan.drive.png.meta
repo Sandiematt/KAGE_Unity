@@ -1,0 +1,996 @@
+fileFormatVersion: 2
+guid: 1cfe091306794f42904da060afe78c83
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tetsugan.drive_00
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 278
+        width: 214
+        height: 262
+      alignment: 9
+      pivot: {x: 0.61915886, y: 0.011068703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 336768e605dbb5541977c389396901a7
+      internalID: -752304751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 278
+        width: 188
+        height: 264
+      alignment: 9
+      pivot: {x: 0.64893615, y: 0.00719697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88eccfc924a2ff34abb37f5f813363b4
+      internalID: -2055003104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_02
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 546
+        width: 174
+        height: 256
+      alignment: 9
+      pivot: {x: 0.6695402, y: 0.011328125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03206213a7723404ead49141d35ecfea
+      internalID: -1617517055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_03
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 204
+        height: 272
+      alignment: 9
+      pivot: {x: 0.57843137, y: 0.00882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bbdc7a147d78ad4094c06d514d116de
+      internalID: -2010868543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_04
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 278
+        width: 242
+        height: 260
+      alignment: 9
+      pivot: {x: 0.50619835, y: 0.009230769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d544f3945d6729a4dad8315aa87da05d
+      internalID: -62638057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 810
+        width: 272
+        height: 228
+      alignment: 9
+      pivot: {x: 0.46507353, y: 0.006140351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9e1ba2bce9cef24fb5a4641f01b1b6e
+      internalID: 126449159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_06
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 1042
+        width: 280
+        height: 196
+      alignment: 9
+      pivot: {x: 0.4625, y: 0.009693878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 866f4848c6a60c4499d4910b4ea7fb37
+      internalID: -458300787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_07
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1252
+        width: 284
+        height: 184
+      alignment: 9
+      pivot: {x: 0.47359154, y: 0.0076086954}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9062266c93e8db14a904c81c3a8444fc
+      internalID: -298847059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_08
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 1252
+        width: 284
+        height: 178
+      alignment: 9
+      pivot: {x: 0.48943663, y: 0.010674157}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5de52fa8c1b55ff44830110ae7dbacd1
+      internalID: 1274105335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1440
+        width: 282
+        height: 172
+      alignment: 9
+      pivot: {x: 0.4893617, y: 0.008139535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40ad350472b7cd04f93bed39ed1a15fa
+      internalID: 1956164374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_10
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1440
+        width: 288
+        height: 170
+      alignment: 9
+      pivot: {x: 0.4565972, y: 0.017058823}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 095a79a9f55038442902cc00b0c4eb5d
+      internalID: 221368342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_11
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 1440
+        width: 292
+        height: 168
+      alignment: 9
+      pivot: {x: 0.4229452, y: 0.017261906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7cf236b2c9c7d14b8f4bf16b4c78e25
+      internalID: -1567993841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_12
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 1616
+        width: 290
+        height: 166
+      alignment: 9
+      pivot: {x: 0.40344828, y: 0.01746988}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf39894eb558f604181c543a0b08c6d3
+      internalID: 116551186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_13
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 1616
+        width: 302
+        height: 164
+      alignment: 9
+      pivot: {x: 0.37251654, y: 0.011585366}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f114943818c22643b2b60e6ff2ff6e8
+      internalID: 1633997835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_14
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 1616
+        width: 310
+        height: 164
+      alignment: 9
+      pivot: {x: 0.3532258, y: 0.014634146}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67c0d809a68f0414fb5301c25bb37fec
+      internalID: 234839754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_15
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1616
+        width: 312
+        height: 166
+      alignment: 9
+      pivot: {x: 0.33814102, y: 0.01746988}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1052f50b8f0354048bb4bc84423f71ca
+      internalID: 1531857041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1440
+        width: 308
+        height: 170
+      alignment: 9
+      pivot: {x: 0.32954547, y: 0.008235294}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fee870d198f55d4a878e578a190f0e1
+      internalID: 940981157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_17
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 1252
+        width: 298
+        height: 176
+      alignment: 9
+      pivot: {x: 0.3305369, y: 0.013636364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8429a4ab3d9bac4aa838374b8ac2183
+      internalID: 2003873725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_18
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1252
+        width: 280
+        height: 184
+      alignment: 9
+      pivot: {x: 0.34642857, y: 0.015760869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e456c7ad862c8144f8fe0605d7efdde5
+      internalID: -299799288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_19
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 1042
+        width: 278
+        height: 190
+      alignment: 9
+      pivot: {x: 0.3327338, y: 0.007368421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 302167b2d0feded40a3f0cb1062862a7
+      internalID: -164938630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_20
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 1042
+        width: 278
+        height: 198
+      alignment: 9
+      pivot: {x: 0.33093524, y: 0.007070707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 141f95364389e7d4e8b7c442e2621651
+      internalID: -367766783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1042
+        width: 280
+        height: 206
+      alignment: 9
+      pivot: {x: 0.34285715, y: 0.0067961165}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8485d46be168aae4d91ec88bd013fc4a
+      internalID: -1705108534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_22
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 810
+        width: 284
+        height: 212
+      alignment: 9
+      pivot: {x: 0.36619717, y: 0.008962264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69f987dece91de0448502e22309cd011
+      internalID: -483257611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_23
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 810
+        width: 282
+        height: 212
+      alignment: 9
+      pivot: {x: 0.39007092, y: 0.008962264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94ffbc3a4c860a64b8c383d94116d76f
+      internalID: -1504838230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_24
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 810
+        width: 276
+        height: 214
+      alignment: 9
+      pivot: {x: 0.40942028, y: 0.013551402}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83f74d9fa9489294f9155ef10e4dff4e
+      internalID: -170826911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_25
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 546
+        width: 260
+        height: 230
+      alignment: 9
+      pivot: {x: 0.43269232, y: 0.008260869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdf7c16aa94f1c046858b40b64b9e0c2
+      internalID: -1138098402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_26
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 546
+        width: 234
+        height: 252
+      alignment: 9
+      pivot: {x: 0.48290598, y: 0.011507937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 693013fe3b69e3d40bbf225d56ac6441
+      internalID: 1637200576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_27
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 2
+        width: 196
+        height: 264
+      alignment: 9
+      pivot: {x: 0.57908165, y: 0.0053030304}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 015516d732596284192e0cfd686948a5
+      internalID: -1861563384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_28
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 2
+        width: 178
+        height: 268
+      alignment: 9
+      pivot: {x: 0.6376405, y: 0.0089552235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae3de0ce3ad044f4bb1b44524d72d3f1
+      internalID: 1400615978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_29
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 278
+        width: 178
+        height: 264
+      alignment: 9
+      pivot: {x: 0.64044946, y: 0.010984848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 324987ae04e975f48ad3de8587480b8d
+      internalID: 1488207151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 546
+        width: 182
+        height: 260
+      alignment: 9
+      pivot: {x: 0.63461536, y: 0.005384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d94e6f86b561b6479afa82c8143aae0
+      internalID: -382317023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_31
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 278
+        width: 186
+        height: 262
+      alignment: 9
+      pivot: {x: 0.6317204, y: 0.0072519085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c13a457299df10d4cb35bc1226414d24
+      internalID: 403837963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_32
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 2
+        width: 194
+        height: 264
+      alignment: 9
+      pivot: {x: 0.62371135, y: 0.010984848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 113b015ec5446fe41a4eb5b7904c1574
+      internalID: -328817099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_33
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 2
+        width: 202
+        height: 264
+      alignment: 9
+      pivot: {x: 0.61633664, y: 0.009090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f13a23a825e526e40a18a832a4b710d5
+      internalID: -1269810621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_34
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 2
+        width: 208
+        height: 264
+      alignment: 9
+      pivot: {x: 0.61778843, y: 0.010984848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b535897b4599d664dae514e7a418d102
+      internalID: 1490564144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_35
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 278
+        width: 214
+        height: 260
+      alignment: 9
+      pivot: {x: 0.614486, y: 0.005384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c33c627617114e4999728453d1eca36
+      internalID: 1469093246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.drive_36
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 546
+        width: 218
+        height: 258
+      alignment: 9
+      pivot: {x: 0.61238533, y: 0.007364341}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a805c141606e14e4ebbd1102eb43ed4b
+      internalID: 173390780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 70d15c3d55a55f245bfe76948b9b7fa2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tetsugan.drive_00: -752304751
+      tetsugan.drive_01: -2055003104
+      tetsugan.drive_02: -1617517055
+      tetsugan.drive_03: -2010868543
+      tetsugan.drive_04: -62638057
+      tetsugan.drive_05: 126449159
+      tetsugan.drive_06: -458300787
+      tetsugan.drive_07: -298847059
+      tetsugan.drive_08: 1274105335
+      tetsugan.drive_09: 1956164374
+      tetsugan.drive_10: 221368342
+      tetsugan.drive_11: -1567993841
+      tetsugan.drive_12: 116551186
+      tetsugan.drive_13: 1633997835
+      tetsugan.drive_14: 234839754
+      tetsugan.drive_15: 1531857041
+      tetsugan.drive_16: 940981157
+      tetsugan.drive_17: 2003873725
+      tetsugan.drive_18: -299799288
+      tetsugan.drive_19: -164938630
+      tetsugan.drive_20: -367766783
+      tetsugan.drive_21: -1705108534
+      tetsugan.drive_22: -483257611
+      tetsugan.drive_23: -1504838230
+      tetsugan.drive_24: -170826911
+      tetsugan.drive_25: -1138098402
+      tetsugan.drive_26: 1637200576
+      tetsugan.drive_27: -1861563384
+      tetsugan.drive_28: 1400615978
+      tetsugan.drive_29: 1488207151
+      tetsugan.drive_30: -382317023
+      tetsugan.drive_31: 403837963
+      tetsugan.drive_32: -328817099
+      tetsugan.drive_33: -1269810621
+      tetsugan.drive_34: 1490564144
+      tetsugan.drive_35: 1469093246
+      tetsugan.drive_36: 173390780
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

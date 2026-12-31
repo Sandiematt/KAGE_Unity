@@ -1,0 +1,582 @@
+fileFormatVersion: 2
+guid: 4b8ffc7758255774eae9145de1507eb3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yamaneko.chase_00
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 460
+        width: 206
+        height: 168
+      alignment: 9
+      pivot: {x: 0.54126215, y: 0.011011905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aed68c4249f88340b3241b33a22166f
+      internalID: 1440902377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 460
+        width: 206
+        height: 202
+      alignment: 9
+      pivot: {x: 0.59951454, y: 0.0066831685}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e4d75f8a4069e747bd84d35d63221b0
+      internalID: -105307847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_02
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 460
+        width: 188
+        height: 200
+      alignment: 9
+      pivot: {x: 0.56914896, y: 0.01175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32aebe9f9b80b1e43a7c3232a1b1fd8d
+      internalID: -1766430181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_03
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 460
+        width: 186
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5322581, y: 0.014540817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe99f885f5b6df34a863258166232fad
+      internalID: -1084288280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_04
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 460
+        width: 196
+        height: 198
+      alignment: 9
+      pivot: {x: 0.53571427, y: 0.006818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a3ed0dac5731334aa4c6f8863447fdd
+      internalID: 775558045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_05
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 460
+        width: 198
+        height: 202
+      alignment: 9
+      pivot: {x: 0.57323235, y: 0.009158416}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b9913a63b2f47e4d9d72420181e81d6
+      internalID: 1561655077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_06
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 238
+        width: 200
+        height: 212
+      alignment: 9
+      pivot: {x: 0.615, y: 0.013443396}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ead8180b5e4046469c51d9bc5c643ab
+      internalID: 565709742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_07
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 2
+        width: 192
+        height: 224
+      alignment: 9
+      pivot: {x: 0.6692708, y: 0.006026786}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec672ad498cecfb4faa452f3e637bc78
+      internalID: -529613758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_08
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 2
+        width: 188
+        height: 228
+      alignment: 9
+      pivot: {x: 0.68351066, y: 0.008114035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c7f1e1a99a7e3b4495480aa3c416466
+      internalID: 1216746480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_09
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 2
+        width: 182
+        height: 230
+      alignment: 9
+      pivot: {x: 0.6923077, y: 0.010217391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a0fe2cfc38f14447ab4b2247cc8206c
+      internalID: -1022657845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 176
+        height: 232
+      alignment: 9
+      pivot: {x: 0.69602275, y: 0.012284483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5874a064aa5a368409b074122d7316c7
+      internalID: 1067402657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_11
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 2
+        width: 186
+        height: 228
+      alignment: 9
+      pivot: {x: 0.6451613, y: 0.010307018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42c58922b230f5a42ae09c2bce15793f
+      internalID: -189057807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_12
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 2
+        width: 192
+        height: 224
+      alignment: 9
+      pivot: {x: 0.6171875, y: 0.006026786}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4424b0ebc7e4f63449ef2106fd0fa0a5
+      internalID: -1282333421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_13
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 2
+        width: 196
+        height: 222
+      alignment: 9
+      pivot: {x: 0.60459185, y: 0.012837837}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 686b3e488f538774dbcad4613f7c22d1
+      internalID: -620259244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_14
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 238
+        width: 208
+        height: 218
+      alignment: 9
+      pivot: {x: 0.57211536, y: 0.0061926604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8993743967b57844a57fbbe657829b6
+      internalID: 2106225757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_15
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 238
+        width: 218
+        height: 218
+      alignment: 9
+      pivot: {x: 0.47247708, y: 0.013073394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeaaad0fec0c93b4b87cce82bcf3aa0e
+      internalID: 2035869952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_16
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 238
+        width: 212
+        height: 214
+      alignment: 9
+      pivot: {x: 0.4292453, y: 0.0063084112}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b980ab41112332c408a6e5230531314c
+      internalID: -204163666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_17
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 238
+        width: 210
+        height: 214
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.00864486}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83f123dbea713744a949a733785cc1e9
+      internalID: -865712493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.chase_18
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 238
+        width: 210
+        height: 214
+      alignment: 9
+      pivot: {x: 0.42619047, y: 0.010981308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64de04cb9de78764f99ae7c2d2a5a0db
+      internalID: -1028168247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0a1302bfe8a823644b72855f494a5018
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yamaneko.chase_00: 1440902377
+      yamaneko.chase_01: -105307847
+      yamaneko.chase_02: -1766430181
+      yamaneko.chase_03: -1084288280
+      yamaneko.chase_04: 775558045
+      yamaneko.chase_05: 1561655077
+      yamaneko.chase_06: 565709742
+      yamaneko.chase_07: -529613758
+      yamaneko.chase_08: 1216746480
+      yamaneko.chase_09: -1022657845
+      yamaneko.chase_10: 1067402657
+      yamaneko.chase_11: -189057807
+      yamaneko.chase_12: -1282333421
+      yamaneko.chase_13: -620259244
+      yamaneko.chase_14: 2106225757
+      yamaneko.chase_15: 2035869952
+      yamaneko.chase_16: -204163666
+      yamaneko.chase_17: -865712493
+      yamaneko.chase_18: -1028168247
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

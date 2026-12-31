@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: c86b62ed6b99e9d4880ce10cd82dfb84
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yamaneko.turn_00
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 850
+        width: 214
+        height: 192
+      alignment: 9
+      pivot: {x: 0.50584114, y: 0.014192709}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f614630677285dd4a97a3bfe4aa832bb
+      internalID: 1538002146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 850
+        width: 194
+        height: 204
+      alignment: 9
+      pivot: {x: 0.65335053, y: 0.010906863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad5cf3afa52549548bb0272c28e9549e
+      internalID: -1794753198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_02
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 640
+        width: 202
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5556931, y: 0.013357843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e64a9d29cd5f68e47b03948e1e83f097
+      internalID: -1199764848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_03
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 640
+        width: 206
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5497573, y: 0.013228156}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c538dbf244034f74caef723b104ac559
+      internalID: -1786684139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 218
+        width: 216
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5891204, y: 0.015504807}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06f145bb013685c458cc0718d6e4909e
+      internalID: 2045846236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_05
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 430
+        width: 290
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5422414, y: 0.013228156}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6177727ce2c2124591921e8754f27de
+      internalID: -765580842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_06
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 218
+        width: 306
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5285948, y: 0.013228156}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f45212557615fcd4aaad55a185557b56
+      internalID: 682823806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_07
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 218
+        width: 294
+        height: 206
+      alignment: 9
+      pivot: {x: 0.5110544, y: 0.013228156}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c7f1df8f9134b5418c4f9bf47fbb67d
+      internalID: 1831584478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_08
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 430
+        width: 282
+        height: 206
+      alignment: 9
+      pivot: {x: 0.49911347, y: 0.010800971}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac84a5f18e9517142937098716e3209e
+      internalID: -1721255919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_09
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 430
+        width: 264
+        height: 206
+      alignment: 9
+      pivot: {x: 0.4782197, y: 0.010800971}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc7886f6d020d1e4091193042b1fa1f7
+      internalID: -416328037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_10
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 640
+        width: 236
+        height: 206
+      alignment: 9
+      pivot: {x: 0.43538135, y: 0.013228156}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5316a88376d30df42ae04cc2a852ce9e
+      internalID: -1095383482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 640
+        width: 252
+        height: 206
+      alignment: 9
+      pivot: {x: 0.44940478, y: 0.008373787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77b33db35c9065d4aaf76ef8edbd7dea
+      internalID: 569352306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_12
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 2
+        width: 226
+        height: 210
+      alignment: 9
+      pivot: {x: 0.6050885, y: 0.010595238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 906b5ebffff22d34284efa7584753cbc
+      internalID: 1363463240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 220
+        height: 212
+      alignment: 9
+      pivot: {x: 0.5875, y: 0.015212264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2db09969bee6c904186d8cb1ac189720
+      internalID: -1194691562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_14
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 2
+        width: 228
+        height: 210
+      alignment: 9
+      pivot: {x: 0.59320176, y: 0.015357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7419eff287f366142af2b4c8867b3b9c
+      internalID: 2048054281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_15
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 2
+        width: 228
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5888158, y: 0.010697115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5f4e96b15217354baf332775449bea0
+      internalID: -1236719294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_16
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 850
+        width: 224
+        height: 202
+      alignment: 9
+      pivot: {x: 0.5546875, y: 0.013490099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e81ae28454ec074e93b93e0a286a1c9
+      internalID: 1251174124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.turn_17
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 850
+        width: 214
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5081776, y: 0.016973684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80ec40f6f165b5b458547556e4e699b0
+      internalID: -1254157064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 31326065f937ffe4ba7ee15f73bd07c8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yamaneko.turn_00: 1538002146
+      yamaneko.turn_01: -1794753198
+      yamaneko.turn_02: -1199764848
+      yamaneko.turn_03: -1786684139
+      yamaneko.turn_04: 2045846236
+      yamaneko.turn_05: -765580842
+      yamaneko.turn_06: 682823806
+      yamaneko.turn_07: 1831584478
+      yamaneko.turn_08: -1721255919
+      yamaneko.turn_09: -416328037
+      yamaneko.turn_10: -1095383482
+      yamaneko.turn_11: 569352306
+      yamaneko.turn_12: 1363463240
+      yamaneko.turn_13: -1194691562
+      yamaneko.turn_14: 2048054281
+      yamaneko.turn_15: -1236719294
+      yamaneko.turn_16: 1251174124
+      yamaneko.turn_17: -1254157064
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

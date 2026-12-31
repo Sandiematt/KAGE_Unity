@@ -1,0 +1,950 @@
+fileFormatVersion: 2
+guid: ac60a7f7c2d5438cbba065366801941b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tetsugan.airDrop_00
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 330
+        width: 202
+        height: 296
+      alignment: 9
+      pivot: {x: 0.67574257, y: 0.008108108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e2336333d8a2a6489ebef7be1b92356
+      internalID: 1613264312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_01
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 330
+        width: 210
+        height: 306
+      alignment: 9
+      pivot: {x: 0.85, y: 0.0045751636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27b32af01bf11d14384aabdcf17124e0
+      internalID: 473974803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_02
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 2
+        width: 214
+        height: 322
+      alignment: 9
+      pivot: {x: 0.8551402, y: 0.004347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48f8670cd1b95fd4b84c20f21c2714bd
+      internalID: 2018122183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_03
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 216
+        height: 324
+      alignment: 9
+      pivot: {x: 0.8472222, y: 0.008950617}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2362a6b7852bca14daded54747a94ddc
+      internalID: 1704816559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_04
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 2
+        width: 198
+        height: 324
+      alignment: 9
+      pivot: {x: 0.8333333, y: 0.0074074073}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d7aaedd0ce52364e8b2d978b7fe70b7
+      internalID: 1347750665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_05
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 2
+        width: 192
+        height: 318
+      alignment: 9
+      pivot: {x: 0.7708333, y: 0.004402516}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d17ae8af27d7c942bfdc4c9911e7be5
+      internalID: 578701257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_06
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 330
+        width: 192
+        height: 274
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.005109489}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c741aa3e5d582342a9f56c1f2e81d27
+      internalID: 330635301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_07
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 640
+        width: 202
+        height: 240
+      alignment: 9
+      pivot: {x: 0.38613862, y: 0.0058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daf69b069cac1084a9a7a0bfc2dca3c4
+      internalID: -2143720322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1564
+        width: 288
+        height: 148
+      alignment: 9
+      pivot: {x: 0.2534722, y: 0.012837837}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83048ccfe32dda043b12237740144e9d
+      internalID: -973074179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_09
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 1564
+        width: 288
+        height: 148
+      alignment: 9
+      pivot: {x: 0.2534722, y: 0.019594595}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01d526de6606e4b4181d72cdfdf11043
+      internalID: -1587336724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1716
+        width: 284
+        height: 146
+      alignment: 9
+      pivot: {x: 0.25704226, y: 0.009589041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99c66afd7ca645e448820b4501d2be39
+      internalID: -1010791530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_11
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1716
+        width: 282
+        height: 146
+      alignment: 9
+      pivot: {x: 0.25886524, y: 0.013013699}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d99a2d1df34877e4882307271b4b6e20
+      internalID: 598593535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_12
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1716
+        width: 282
+        height: 146
+      alignment: 9
+      pivot: {x: 0.25886524, y: 0.019863013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 715ee24b7636f994b891e6e722c4c29c
+      internalID: 792489801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1866
+        width: 282
+        height: 146
+      alignment: 9
+      pivot: {x: 0.25886524, y: 0.019863013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b206467c5efb6b546a4c48856d7f7a64
+      internalID: 524585410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_14
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1866
+        width: 282
+        height: 146
+      alignment: 9
+      pivot: {x: 0.25886524, y: 0.016438356}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 024e159d1dc684046b822a2f80b8cfcd
+      internalID: 1256216711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_15
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 1866
+        width: 280
+        height: 146
+      alignment: 9
+      pivot: {x: 0.2607143, y: 0.016438356}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f945598e61a3e54094c2cf17598cf9d
+      internalID: 857422615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2016
+        width: 280
+        height: 146
+      alignment: 9
+      pivot: {x: 0.2607143, y: 0.016438356}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f56a9aafd546fc49869ccf30bc3dc59
+      internalID: -1615096089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_17
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 2016
+        width: 280
+        height: 146
+      alignment: 9
+      pivot: {x: 0.2607143, y: 0.009589041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b3368a1220555b48803f80f0367b015
+      internalID: 364765834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_18
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 1564
+        width: 278
+        height: 148
+      alignment: 9
+      pivot: {x: 0.26258993, y: 0.016216217}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e681665edc214624487b236ef44a3bb5
+      internalID: 1409996304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_19
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 1408
+        width: 280
+        height: 150
+      alignment: 9
+      pivot: {x: 0.26785713, y: 0.019333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 526fc357ff74ea14cb1d850fc77a20aa
+      internalID: -2029968626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_20
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1408
+        width: 284
+        height: 150
+      alignment: 9
+      pivot: {x: 0.27640846, y: 0.012666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dd129882a282df449ce7b4f0cae0c4d
+      internalID: 1797226508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1408
+        width: 286
+        height: 152
+      alignment: 9
+      pivot: {x: 0.28321677, y: 0.019078948}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf327590f2b7bb241a6a2c14e3565083
+      internalID: -191579056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_22
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 1250
+        width: 288
+        height: 152
+      alignment: 9
+      pivot: {x: 0.28993055, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1fca4770da195941ac00de5c883a066
+      internalID: 669361651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_23
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 1250
+        width: 288
+        height: 154
+      alignment: 9
+      pivot: {x: 0.29166666, y: 0.015584416}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1a56c07b78de744393ac7c56dd0193b
+      internalID: 291380238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1250
+        width: 290
+        height: 154
+      alignment: 9
+      pivot: {x: 0.2913793, y: 0.009090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7964bce731f7aa54a92b9ad8c3a552dd
+      internalID: 1626265446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_25
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 1082
+        width: 288
+        height: 156
+      alignment: 9
+      pivot: {x: 0.2934028, y: 0.015384615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad72f825d6177f349b78da86d484d2a5
+      internalID: -1614113393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_26
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1082
+        width: 290
+        height: 160
+      alignment: 9
+      pivot: {x: 0.29655173, y: 0.015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77d175ee3a3db2e48ac163e72577cf29
+      internalID: 394378098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1082
+        width: 284
+        height: 164
+      alignment: 9
+      pivot: {x: 0.2940141, y: 0.014634146}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63ed3baba29ae674e957a1fbc9fe6439
+      internalID: -640866354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_28
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 890
+        width: 284
+        height: 168
+      alignment: 9
+      pivot: {x: 0.31161973, y: 0.014285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3860b3cc85d086469ed2fd3ed4af581
+      internalID: -680128832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_29
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 890
+        width: 294
+        height: 180
+      alignment: 9
+      pivot: {x: 0.32312927, y: 0.007777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf43050d289cc5a46b4d3590e6e43ff9
+      internalID: 1835590157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 890
+        width: 280
+        height: 188
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.0074468087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e22d05a78547d42439e66f5e5187de9a
+      internalID: -1620416140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_31
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 640
+        width: 218
+        height: 232
+      alignment: 9
+      pivot: {x: 0.55733943, y: 0.0060344827}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 404965d38b063184f9275ef16ed5aac7
+      internalID: -40575551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_32
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 640
+        width: 214
+        height: 236
+      alignment: 9
+      pivot: {x: 0.57009345, y: 0.0059322035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0493a9603eb734f4eb1675c7ffa3e831
+      internalID: -1853210790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_33
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 640
+        width: 216
+        height: 246
+      alignment: 9
+      pivot: {x: 0.5856481, y: 0.0077235773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f69941c9715eaf44abf0bf711c9846a
+      internalID: -1900315685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tetsugan.airDrop_34
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 330
+        width: 218
+        height: 254
+      alignment: 9
+      pivot: {x: 0.6055046, y: 0.005511811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cc3f891cafff8e439dce39274a6fbdc
+      internalID: 383717913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: db587d90e5e0e984d9cf6ff47e4ba661
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tetsugan.airDrop_00: 1613264312
+      tetsugan.airDrop_01: 473974803
+      tetsugan.airDrop_02: 2018122183
+      tetsugan.airDrop_03: 1704816559
+      tetsugan.airDrop_04: 1347750665
+      tetsugan.airDrop_05: 578701257
+      tetsugan.airDrop_06: 330635301
+      tetsugan.airDrop_07: -2143720322
+      tetsugan.airDrop_08: -973074179
+      tetsugan.airDrop_09: -1587336724
+      tetsugan.airDrop_10: -1010791530
+      tetsugan.airDrop_11: 598593535
+      tetsugan.airDrop_12: 792489801
+      tetsugan.airDrop_13: 524585410
+      tetsugan.airDrop_14: 1256216711
+      tetsugan.airDrop_15: 857422615
+      tetsugan.airDrop_16: -1615096089
+      tetsugan.airDrop_17: 364765834
+      tetsugan.airDrop_18: 1409996304
+      tetsugan.airDrop_19: -2029968626
+      tetsugan.airDrop_20: 1797226508
+      tetsugan.airDrop_21: -191579056
+      tetsugan.airDrop_22: 669361651
+      tetsugan.airDrop_23: 291380238
+      tetsugan.airDrop_24: 1626265446
+      tetsugan.airDrop_25: -1614113393
+      tetsugan.airDrop_26: 394378098
+      tetsugan.airDrop_27: -640866354
+      tetsugan.airDrop_28: -680128832
+      tetsugan.airDrop_29: 1835590157
+      tetsugan.airDrop_30: -1620416140
+      tetsugan.airDrop_31: -40575551
+      tetsugan.airDrop_32: -1853210790
+      tetsugan.airDrop_33: -1900315685
+      tetsugan.airDrop_34: 383717913
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

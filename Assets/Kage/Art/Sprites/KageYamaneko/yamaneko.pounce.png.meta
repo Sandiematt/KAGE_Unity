@@ -1,0 +1,927 @@
+fileFormatVersion: 2
+guid: bb93889c05db1ea4087093f5f243acc5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yamaneko.pounce_00
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 222
+        width: 210
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47619048, y: 0.010277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bb355823c08bd945a5ac68f3da6f466
+      internalID: -363706155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_01
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 594
+        width: 210
+        height: 174
+      alignment: 9
+      pivot: {x: 0.47142857, y: 0.010632184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae6d0c29a04664b4c869084aaa5941a5
+      internalID: -12447778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_02
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 594
+        width: 200
+        height: 166
+      alignment: 9
+      pivot: {x: 0.495, y: 0.011144578}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b60affef645cfa40bd7bc691654af06
+      internalID: -1009425902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_03
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 772
+        width: 196
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5255102, y: 0.014506172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5188cef5b6a2fd441870ad6eb1572b3e
+      internalID: 36975628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_04
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 2
+        width: 176
+        height: 212
+      alignment: 9
+      pivot: {x: 0.6051136, y: -0.007783019}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8c019c4f1c68314f9f02858fd246e4f
+      internalID: 1027064434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_05
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 2
+        width: 204
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5416667, y: -0.042894736}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d8f2a5bb1fbde54e8acf4fb9a3f64d7
+      internalID: 317803920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_06
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 410
+        width: 202
+        height: 180
+      alignment: 9
+      pivot: {x: 0.49257424, y: -0.0675}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58517f5ca20c3904bb0bdaa2c61f78ed
+      internalID: 1739168552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_07
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 594
+        width: 226
+        height: 174
+      alignment: 9
+      pivot: {x: 0.5, y: -0.10431034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccf9ef15ca92be24880acefc09b02103
+      internalID: -1411334968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_08
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 594
+        width: 238
+        height: 174
+      alignment: 9
+      pivot: {x: 0.52310926, y: -0.10431034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 381f1b4751315ec4994878067d3db6cb
+      internalID: -1831274848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_09
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 222
+        width: 226
+        height: 184
+      alignment: 9
+      pivot: {x: 0.47345132, y: -0.095923916}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcafb29151300bf42a93bdc3ca92d58e
+      internalID: 1322680378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_10
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 2
+        width: 234
+        height: 200
+      alignment: 9
+      pivot: {x: 0.4551282, y: -0.05825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 487274cb91043f645815fe57313a403d
+      internalID: 2020137295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_11
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 2
+        width: 232
+        height: 214
+      alignment: 9
+      pivot: {x: 0.4375, y: -0.031074766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e384210db2e48d47b3ee447ae1ca16c
+      internalID: 1581141840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 220
+        height: 216
+      alignment: 9
+      pivot: {x: 0.41363636, y: -0.014583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e7c77ac38f05ee44b187b4cff36b0c9
+      internalID: 308251884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_13
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 2
+        width: 210
+        height: 212
+      alignment: 9
+      pivot: {x: 0.3904762, y: 0.011084906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: babf06726961ba84a82375a8206c1ac6
+      internalID: -1775678431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_14
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 2
+        width: 206
+        height: 188
+      alignment: 9
+      pivot: {x: 0.37621358, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21de2c12d57f3eb4688af88a45d00238
+      internalID: 945398845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_15
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 594
+        width: 208
+        height: 166
+      alignment: 9
+      pivot: {x: 0.38701922, y: 0.011144578}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c34b242f2bfdc943a2b79e656fa5f36
+      internalID: 1145017213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_16
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 772
+        width: 212
+        height: 152
+      alignment: 9
+      pivot: {x: 0.3938679, y: 0.01875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f4c97eb1b4013747b042084a0a72397
+      internalID: 1724264056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_17
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 772
+        width: 212
+        height: 154
+      alignment: 9
+      pivot: {x: 0.38915095, y: 0.008766234}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7945f2c3ac6a048499b443137a78e634
+      internalID: 2113630531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_18
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 772
+        width: 212
+        height: 158
+      alignment: 9
+      pivot: {x: 0.38679245, y: 0.014873418}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91c5d99f75fdf5541bb0e3af1e0ff1f9
+      internalID: 344433534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_19
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 772
+        width: 210
+        height: 160
+      alignment: 9
+      pivot: {x: 0.3857143, y: 0.0084375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e443ab5c792c86f4c851355de46983db
+      internalID: -2017097821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 772
+        width: 208
+        height: 164
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0.011280488}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bd2641183f89e9448fa0691a970f446
+      internalID: -1460614693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_21
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 594
+        width: 204
+        height: 168
+      alignment: 9
+      pivot: {x: 0.3872549, y: 0.016964287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0a2477d79861994e802d2274be79c81
+      internalID: -900841543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_22
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 594
+        width: 202
+        height: 172
+      alignment: 9
+      pivot: {x: 0.38118812, y: 0.013662791}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e32df80cb45616a4793053b0a1bca7e2
+      internalID: 2146710300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_23
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 410
+        width: 204
+        height: 176
+      alignment: 9
+      pivot: {x: 0.39950982, y: 0.0076704547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c820d125ba9d5843ad97837c40390cb
+      internalID: -1959611459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_24
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 410
+        width: 206
+        height: 180
+      alignment: 9
+      pivot: {x: 0.41990292, y: 0.0075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ef366bb74ab5604f8216e97243649bc
+      internalID: -254321627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_25
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 222
+        width: 206
+        height: 184
+      alignment: 9
+      pivot: {x: 0.44417477, y: 0.0073369564}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0c0196571ac7ad478537c82ee77a3d0
+      internalID: 1743851229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_26
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 222
+        width: 208
+        height: 182
+      alignment: 9
+      pivot: {x: 0.44471154, y: 0.0101648355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36a5654fdc0cff64cb674f5b112570c5
+      internalID: 1473821815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_27
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 410
+        width: 208
+        height: 180
+      alignment: 9
+      pivot: {x: 0.45192307, y: 0.0130555555}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2948d25d6e4d79449c9b572125b0181
+      internalID: -2144361394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_28
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 410
+        width: 208
+        height: 178
+      alignment: 9
+      pivot: {x: 0.45673078, y: 0.016011236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1556d81ca6cf69c46accee33c5f6107e
+      internalID: -220114411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_29
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 410
+        width: 208
+        height: 176
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.0076704547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 933bae4c0fd81ca42817d0e105522e07
+      internalID: -1138944345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_30
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 410
+        width: 210
+        height: 178
+      alignment: 9
+      pivot: {x: 0.46190476, y: 0.010393258}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 670e54776e4ee8940ab06a68a07199f4
+      internalID: 446359730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_31
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 222
+        width: 210
+        height: 180
+      alignment: 9
+      pivot: {x: 0.4690476, y: 0.015833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfaa07f2fffd3304782ddde23d0d0002
+      internalID: -2122377341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_32
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 222
+        width: 210
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47619048, y: 0.0130555555}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d59616220c00c5418b826c74981ea94
+      internalID: 274855814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yamaneko.pounce_33
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 222
+        width: 210
+        height: 180
+      alignment: 9
+      pivot: {x: 0.48095238, y: 0.010277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf9697cfcb7f47341810c656334003b7
+      internalID: -17197106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9526662a933b30947a58e78f6995a7fd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yamaneko.pounce_00: -363706155
+      yamaneko.pounce_01: -12447778
+      yamaneko.pounce_02: -1009425902
+      yamaneko.pounce_03: 36975628
+      yamaneko.pounce_04: 1027064434
+      yamaneko.pounce_05: 317803920
+      yamaneko.pounce_06: 1739168552
+      yamaneko.pounce_07: -1411334968
+      yamaneko.pounce_08: -1831274848
+      yamaneko.pounce_09: 1322680378
+      yamaneko.pounce_10: 2020137295
+      yamaneko.pounce_11: 1581141840
+      yamaneko.pounce_12: 308251884
+      yamaneko.pounce_13: -1775678431
+      yamaneko.pounce_14: 945398845
+      yamaneko.pounce_15: 1145017213
+      yamaneko.pounce_16: 1724264056
+      yamaneko.pounce_17: 2113630531
+      yamaneko.pounce_18: 344433534
+      yamaneko.pounce_19: -2017097821
+      yamaneko.pounce_20: -1460614693
+      yamaneko.pounce_21: -900841543
+      yamaneko.pounce_22: 2146710300
+      yamaneko.pounce_23: -1959611459
+      yamaneko.pounce_24: -254321627
+      yamaneko.pounce_25: 1743851229
+      yamaneko.pounce_26: 1473821815
+      yamaneko.pounce_27: -2144361394
+      yamaneko.pounce_28: -220114411
+      yamaneko.pounce_29: -1138944345
+      yamaneko.pounce_30: 446359730
+      yamaneko.pounce_31: -2122377341
+      yamaneko.pounce_32: 274855814
+      yamaneko.pounce_33: -17197106
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
